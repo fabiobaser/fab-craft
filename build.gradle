@@ -128,7 +128,19 @@ configurations {
 dependencies {
     // Optional for players: shows the genome of a planted crop.
     compileOnly "maven.modrinth:jade:${jade_version}"
-    localRuntime "maven.modrinth:jade:${jade_version}"
+    // Optional for players: lists the seeds of all crops and how to breed them.
+    compileOnly "maven.modrinth:emi:${emi_version}"
+    // Optional for players: shows the guide book.
+    compileOnly "maven.modrinth:guideme:${guideme_version}"
+
+    // "-Pwithout_optional_mods" tests that the mod also runs alone.
+    if (!project.hasProperty('without_optional_mods')) {
+        localRuntime "maven.modrinth:jade:${jade_version}"
+        localRuntime "maven.modrinth:emi:${emi_version}"
+        localRuntime "maven.modrinth:guideme:${guideme_version}"
+        // Only to test its crops.
+        localRuntime "maven.modrinth:farmers-delight:${farmers_delight_version}"
+    }
 
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html

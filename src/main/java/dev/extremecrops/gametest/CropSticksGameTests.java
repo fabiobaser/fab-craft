@@ -21,6 +21,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -53,6 +54,35 @@ public class CropSticksGameTests {
         reloaded.loadWithComponents(sticks.getUpdateTag(registries), registries);
         helper.assertValueEqual(reloaded.genome().orElseThrow(), genome, "genome after save and load");
         helper.succeed();
+    }
+
+    /** The recipe must be skipped without GuideME, because its result is an item of GuideME. */
+    @GameTest(template = "gametest_empty")
+    public static void guideBookHasARecipe(GameTestHelper helper) {
+        boolean hasRecipe = helper.getLevel()
+                .getRecipeManager()
+                .byKey(ExtremeCrops.id("guide"))
+                .isPresent();
+        helper.assertValueEqual(hasRecipe, ModList.get().isLoaded("guideme"), "guide book has a recipe");
+        helper.succeed();
+    }
+
+    @GameTest(template = "gametest_empty")
+    public static void breakingTakesOneSecondWithAnAxe(GameTestHelper helper) {
+        placeSticks(helper);
+        assertTicksToBreak(helper, ItemStack.EMPTY, 60);
+        assertTicksToBreak(helper, new ItemStack(Items.NETHERITE_HOE), 60);
+        assertTicksToBreak(helper, new ItemStack(Items.WOODEN_AXE), 20);
+        assertTicksToBreak(helper, new ItemStack(Items.NETHERITE_AXE), 20);
+        helper.succeed();
+    }
+
+    private static void assertTicksToBreak(GameTestHelper helper, ItemStack tool, int expected) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, tool);
+        float progress = helper.getBlockState(STICKS)
+                .getDestroyProgress(player, helper.getLevel(), helper.absolutePos(STICKS));
+        helper.assertValueEqual(Math.round(1 / progress), expected, "ticks to break with " + tool);
     }
 
     @GameTest(template = "gametest_empty")

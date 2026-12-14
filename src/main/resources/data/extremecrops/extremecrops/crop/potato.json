@@ -2,30 +2,17 @@
   "seed": "minecraft:potato",
   "plant": "minecraft:potatoes",
   "soil": "#extremecrops:soil/farmland",
+  "growth_seconds": 1200,
+  "harvest": [
+    { "item": "minecraft:potato", "count": 2 },
+    { "item": "minecraft:poisonous_potato", "count": 0.02 }
+  ],
   "genome": {
-    "growth": [
-      2,
-      3
-    ],
-    "yield": [
-      3,
-      2
-    ],
-    "fertility": [
-      2,
-      2
-    ],
-    "resilience": [
-      4,
-      3
-    ],
-    "climate": [
-      "temperate",
-      "temperate"
-    ],
-    "trait": [
-      "none",
-      "none"
-    ]
+    "growth": [2, 3],
+    "yield": [2, 3],
+    "fertility": [2, 2],
+    "resilience": [3, 4],
+    "climate": ["temperate", "temperate"],
+    "trait": ["none", "none"]
   }
 }

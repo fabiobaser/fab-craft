@@ -24,6 +24,6 @@ public class CropSticksRenderer implements BlockEntityRenderer<CropSticksBlockEn
             int light,
             int overlay) {
         sticks.crop().ifPresent(crop -> blockRenderer.renderSingleBlock(
-                crop.plant().defaultBlockState(), poseStack, buffers, light, overlay));
+                crop.plantState(sticks.progress()), poseStack, buffers, light, overlay));
     }
 }

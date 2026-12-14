@@ -1,0 +1,52 @@
+---
+navigation:
+  title: Crop Analyzer
+  parent: index.md
+  icon: crop_analyzer
+  position: 45
+item_ids:
+  - crop_analyzer
+---
+
+# Crop Analyzer
+
+<RecipeFor id="crop_analyzer" />
+
+The <ItemLink id="crop_analyzer" /> calculates what two plants give when you [breed](breeding.md) them.
+
+## Choose the Parents
+
+**Plants:** right-click two plants in <ItemLink id="crop_sticks" />. After the second one, the screen opens. The selected
+plants are marked in the world while you hold the analyzer.
+
+- Right-click a selected plant to deselect it.
+- Right-click a third plant to start a new selection.
+- Right-click into the air to open the screen again. Sneak and right-click into the air to clear the selection.
+
+**Seeds:** right-click into the air and put seeds into the slots. You get them back when you close the screen. Seeds take
+the place of selected plants, so you can also compare a plant with a seed.
+
+## Results
+
+The screen shows:
+
+- **Crops:** which crop the child can be. If the parents are good enough for a [new crop](new-crops.md), it is in the list.
+- **Time:** how long the crossed sticks need on average.
+- **Genes:** a table with one line for each gene.
+
+The columns of the table:
+
+- **The parents:** their two [alleles](genetics.md). The bright one takes effect. Climate and Trait are shown with their
+  first letter.
+- **Child:** the values that the child can have. The wider a value is, the more likely it is. Green is better than both
+  parents, orange is worse than both, and gray is in between. For Climate and Trait, gray is the most likely value and
+  yellow are the others.
+- **Better:** the chance that the child is better than both parents.
+
+Hover over the alleles of a parent to see them in full. Hover over the rest of the line to see which alleles the child can
+get.
+
+**With Fertilizer** shows the chances for parents with enough [Nutrients](soil.md). It is on by itself if you selected two
+plants that both have enough. You can switch it to compare. It does not fertilize the plants.
+
+With only one parent, it shows the copy that you get from one parent.

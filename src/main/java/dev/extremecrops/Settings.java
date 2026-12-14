@@ -1,0 +1,130 @@
+package dev.extremecrops;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.extremecrops.genetics.Inheritance;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceKey;
+
+/**
+ * Balancing that applies to all crops, loaded from {@code data/extremecrops/extremecrops/settings/default.json}.
+ * The client gets a copy, because the Crop Analyzer and breaking crop sticks need them there.
+ */
+public record Settings(
+        CropSticks cropSticks, Growth growth, Harvest harvest, Soil soil, Breeding breeding, Inheritance mutation) {
+    public static final ResourceKey<Registry<Settings>> REGISTRY =
+            ResourceKey.createRegistryKey(ExtremeCrops.id("settings"));
+    private static final ResourceKey<Settings> DEFAULT = ResourceKey.create(REGISTRY, ExtremeCrops.id("default"));
+
+    /**
+     * @param axeBreakSeconds   how long it takes to break crop sticks with any axe
+     * @param otherBreakSeconds the same by hand or with another item
+     */
+    public record CropSticks(float axeBreakSeconds, float otherBreakSeconds) {
+        private static final Codec<Float> SECONDS = Codec.floatRange(0, 1000);
+
+        static final Codec<CropSticks> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                        SECONDS.fieldOf("axe_break_seconds").forGetter(CropSticks::axeBreakSeconds),
+                        SECONDS.fieldOf("other_break_seconds").forGetter(CropSticks::otherBreakSeconds))
+                .apply(instance, CropSticks::new));
+    }
+
+    /**
+     * @param tickInterval  game ticks between two growth ticks
+     * @param speedPerPoint extra growth speed for each point of Growth above 1
+     */
+    public record Growth(int tickInterval, float speedPerPoint) {
+        static final Codec<Growth> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                        Codec.intRange(1, 24000).fieldOf("tick_interval").forGetter(Growth::tickInterval),
+                        Codec.floatRange(0, 100).fieldOf("speed_per_point").forGetter(Growth::speedPerPoint))
+                .apply(instance, Growth::new));
+
+        public float speed(int expressedGrowth) {
+            return 1 + (expressedGrowth - 1) * speedPerPoint;
+        }
+    }
+
+    /** @param yieldPerPoint extra products for each point of Yield above 1 */
+    public record Harvest(float yieldPerPoint) {
+        static final Codec<Harvest> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                        Codec.floatRange(0, 100).fieldOf("yield_per_point").forGetter(Harvest::yieldPerPoint))
+                .apply(instance, Harvest::new));
+
+        public float productMultiplier(int expressedYield) {
+            return 1 + (expressedYield - 1) * yieldPerPoint;
+        }
+    }
+
+    /**
+     * @param moistureUse              moisture that a growing plant uses per minute
+     * @param dryGrowthMultiplier      growth speed without moisture
+     * @param drynessResistance        how much of the normal speed each point of Resilience gives back without moisture
+     * @param naturalNutrients         the nutrient demand that a soil covers for free, if it has no value of its own in the
+     *                                 data map {@code natural_nutrients}
+     * @param nutrientUsePerDemand     nutrients that a growing plant uses per minute for each point of demand above that
+     * @param underfedGrowthMultiplier growth speed of a plant that needs nutrients but has none
+     * @param frugalReduction          how much the trait Frugal lowers the demand
+     */
+    public record Soil(
+            float moistureUse,
+            float dryGrowthMultiplier,
+            float drynessResistance,
+            int naturalNutrients,
+            float nutrientUsePerDemand,
+            float underfedGrowthMultiplier,
+            int frugalReduction) {
+        // Without a lower limit, a plant could stop forever and would have no time until ripe.
+        private static final Codec<Float> GROWTH_MULTIPLIER = Codec.floatRange(0.01F, 1);
+
+        static final Codec<Soil> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                        Codec.floatRange(0, 1000).fieldOf("moisture_use_per_minute").forGetter(Soil::moistureUse),
+                        GROWTH_MULTIPLIER.fieldOf("dry_growth_multiplier").forGetter(Soil::dryGrowthMultiplier),
+                        Codec.floatRange(0, 1)
+                                .fieldOf("dryness_resistance_per_resilience")
+                                .forGetter(Soil::drynessResistance),
+                        Codec.intRange(0, 100).fieldOf("natural_nutrients").forGetter(Soil::naturalNutrients),
+                        Codec.floatRange(0, 1000)
+                                .fieldOf("nutrient_use_per_demand_per_minute")
+                                .forGetter(Soil::nutrientUsePerDemand),
+                        GROWTH_MULTIPLIER
+                                .fieldOf("underfed_growth_multiplier")
+                                .forGetter(Soil::underfedGrowthMultiplier),
+                        Codec.intRange(0, 100).fieldOf("frugal_demand_reduction").forGetter(Soil::frugalReduction))
+                .apply(instance, Soil::new));
+    }
+
+    /**
+     * @param chancePerFertility   chance per growth tick of a new plant in crossed sticks, for each point of Fertility
+     * @param fertilizerCost       nutrients that each of two parents pays for a child with more good mutations
+     * @param fertilizerMultiplier multiplies the chances of higher numbers and new traits if both parents can pay
+     */
+    public record Breeding(float chancePerFertility, float fertilizerCost, float fertilizerMultiplier) {
+        static final Codec<Breeding> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                        Codec.floatRange(0, 1).fieldOf("chance_per_fertility").forGetter(Breeding::chancePerFertility),
+                        Codec.floatRange(0, 100).fieldOf("fertilizer_cost").forGetter(Breeding::fertilizerCost),
+                        Codec.floatRange(1, 100)
+                                .fieldOf("fertilizer_mutation_multiplier")
+                                .forGetter(Breeding::fertilizerMultiplier))
+                .apply(instance, Breeding::new));
+    }
+
+    private static final Codec<Inheritance> MUTATION_CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                    Codec.floatRange(0, 1).fieldOf("chance").forGetter(Inheritance::chance),
+                    Codec.floatRange(0, 1).fieldOf("trait_chance").forGetter(Inheritance::traitChance),
+                    Codec.floatRange(0, 1).fieldOf("increase_chance").forGetter(Inheritance::increaseChance))
+            .apply(instance, Inheritance::new));
+
+    public static final Codec<Settings> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                    CropSticks.CODEC.fieldOf("crop_sticks").forGetter(Settings::cropSticks),
+                    Growth.CODEC.fieldOf("growth").forGetter(Settings::growth),
+                    Harvest.CODEC.fieldOf("harvest").forGetter(Settings::harvest),
+                    Soil.CODEC.fieldOf("soil").forGetter(Settings::soil),
+                    Breeding.CODEC.fieldOf("breeding").forGetter(Settings::breeding),
+                    MUTATION_CODEC.fieldOf("mutation").forGetter(Settings::mutation))
+            .apply(instance, Settings::new));
+
+    public static Settings get(HolderLookup.Provider registries) {
+        return registries.lookupOrThrow(REGISTRY).getOrThrow(DEFAULT).value();
+    }
+}
