@@ -1,6 +1,7 @@
 package dev.fabmods.core;
 
 import com.mojang.logging.LogUtils;
+import dev.fabmods.core.multiblock.Mbd2Definitions;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -14,6 +15,7 @@ public class FabCore {
 
     public FabCore(IEventBus modEventBus, ModContainer modContainer) {
         ModContent.register(modEventBus);
+        Mbd2Definitions.register(modEventBus, modContainer);
         LOGGER.info("Fab Core {} loaded", modContainer.getModInfo().getVersion());
     }
 

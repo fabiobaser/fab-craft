@@ -56,7 +56,8 @@ repositories {
             }
         }
         filter {
-            includeGroup 'com.lowdragmc.ldlib2'
+            // LDLib2, Multiblocked2, KilaGraph
+            includeGroupAndSubgroups 'com.lowdragmc'
         }
     }
 }
@@ -155,6 +156,8 @@ if (localPropertiesFile.exists()) {
     localPropertiesFile.withInputStream { localProperties.load(it) }
 }
 def playgroundModsDir = localProperties.getProperty('playground_mods_dir')
+// The game folder of the playground instance, for tasks that read from it (null if not set).
+ext.playgroundDir = playgroundModsDir ? new File(playgroundModsDir).parentFile : null
 
 tasks.register('deploy', Copy) {
     group = 'build'

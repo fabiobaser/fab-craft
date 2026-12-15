@@ -3,3 +3,20 @@ plugins {
 }
 
 // Fab Core depends on no other mod of this repository: the other mods depend on it.
+
+dependencies {
+    // Required: Fab Core's multiblocks are Multiblocked2 machines. Mods that use Fab Core get these too.
+    implementation("com.lowdragmc.multiblocked2:Multiblocked2-1.21-${minecraft_version}:${mbd2_version}:all") { transitive = false }
+    implementation("com.lowdragmc.ldlib2:ldlib2-neoforge-${minecraft_version}:${ldlib2_version}:all") { transitive = false }
+    runtimeOnly("com.lowdragmc.kilagraph:kilagraph-neoforge-${minecraft_version}:${kilagraph_version}") { transitive = false }
+}
+
+// "gradlew :fab-core:importMultiblocks" copies the Multiblocked2 recipe types and machines with a fabcore: ID, and the resources they
+// refer to, from the playground instance (ldlib2/assets/mbd2) into Fab Core. See Mbd2Importer in build-logic.
+tasks.register('importMultiblocks', dev.fabmods.build.ImportMbd2Task) {
+    group = 'build'
+    description = 'Copies the fabcore: recipe types and machines of Multiblocked2 from the playground instance into Fab Core.'
+    instanceAssets = file("${playgroundDir}/ldlib2/assets")
+    modAssets = file("src/main/resources/assets/${mod_id}")
+    namespace = mod_id
+}

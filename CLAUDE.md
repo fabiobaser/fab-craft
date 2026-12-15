@@ -14,6 +14,7 @@ All mods share one Gradle build:
 - `settings.gradle`: lists the mods (`include '<folder>'`)
 - `gradle.properties`: Gradle settings and the versions all mods share (Minecraft, NeoForge, Parchment, other mods of the modpack)
 - `build-logic/src/main/groovy/fabmods.neoforge-mod.gradle`: the shared setup (ModDevGradle, runs, `neoforge.mods.toml` template, game tests left out of the jar, `deploy`). Change things that apply to every mod here, not in a mod's `build.gradle`.
+- `build-logic/src/main/java/dev/fabmods/build`: Java code for build tasks, such as the import of Multiblocked2 machines. Its unit tests run with `./gradlew -p build-logic test`.
 - `<mod>/gradle.properties`: `mod_id`, `mod_name`, `mod_version`, `mod_group_id`
 - `<mod>/build.gradle`: applies `fabmods.neoforge-mod` and adds the mod's own dependencies
 

@@ -4,9 +4,18 @@ plugins {
 
 repositories {
     gradlePluginPortal()
+    mavenCentral()
 }
 
 dependencies {
     // ModDevGradle, used by all mods through "fabmods.neoforge-mod".
     implementation 'net.neoforged.moddev:net.neoforged.moddev.gradle.plugin:2.0.150'
+
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
 }
