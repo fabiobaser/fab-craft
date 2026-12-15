@@ -39,11 +39,11 @@ All code is in `src/main/java/dev/fabmods/core`:
 
 Multiblocked2 (MBD2) is a required dependency. Its recipe types (`.rt`), multiblocks (`.mb`) and single machines (`.sm`) are built in its in-game editor in the playground instance and then shipped in Fab Core; the design document says how.
 
-1. Build or change it in the playground instance. Its ID (for a recipe type the registry name) must be `fabcore:<name>`. A copy in the instance wins over the one in Fab Core.
-2. When it is finished, run `./gradlew :fab-core:importMultiblocks` (Minecraft may stay open). It copies every `fabcore:` definition and the resources it refers to into Fab Core and changes the references.
-3. Run `./gradlew :fab-core:runGameTestServer`, then commit.
+Everything that belongs to one machine or recipe type is in one folder, `src/main/mbd2/<name>/`: Blockbench file, exported model (`.json`), textures (`.png`, `.png.mcmeta`), definition (`.rt`, `.mb`, `.sm`) and predicates (`*.predicate.nbt`). The build puts each file where Minecraft and MBD2 expect it; the table is in the design document.
 
-- Definitions: `assets/fabcore/mbd2/recipe_type/<name>.rt`, `assets/fabcore/mbd2/multiblock/<name>.mb` and `assets/fabcore/mbd2/machine/<name>.sm`. Every file there is registered.
-- Block predicates and other LDLib2 resources they use: `assets/fabcore/mbd2/<kind>/`, referred to as `file(./ldlib2/assets/fabcore/mbd2/...)`. A reference to `ldlib2/resources/global` works only in the instance where it was made; the import fixes it.
-- Models: `assets/fabcore/models/block/multiblock/<name>.json`, model location `fabcore:block/multiblock/<name>`, with the Blockbench file next to it. Textures: `assets/fabcore/textures/block/multiblock`.
+1. Build or change it in the playground instance. Its ID (for a recipe type the registry name) must be `fabcore:<name>`. A copy in the instance wins over the one in Fab Core.
+2. Export the Blockbench model and textures into its folder. Textures are referred to as `fabcore:block/multiblock/<folder>/<texture>` (Blockbench: namespace `fabcore`, folder `block/multiblock/<folder>`); the model location in MBD2 is `fabcore:block/multiblock/<model name>`.
+3. When it is finished, run `./gradlew :fab-core:importMultiblocks` (Minecraft may stay open). It copies every `fabcore:` definition and the resources it refers to into its folder and changes the references.
+4. Run `./gradlew :fab-core:runGameTestServer`, then commit.
+
 - `MultiblockGameTests` checks that each machine is registered and that its shape loads.

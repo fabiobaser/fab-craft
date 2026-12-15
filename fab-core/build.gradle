@@ -11,12 +11,23 @@ dependencies {
     runtimeOnly("com.lowdragmc.kilagraph:kilagraph-neoforge-${minecraft_version}:${kilagraph_version}") { transitive = false }
 }
 
-// "gradlew :fab-core:importMultiblocks" copies the Multiblocked2 recipe types and machines with a fabcore: ID, and the resources they
-// refer to, from the playground instance (ldlib2/assets/mbd2) into Fab Core. See Mbd2Importer in build-logic.
+// Multiblocked2 content is in src/main/mbd2, one folder per machine or recipe type with everything that belongs to it
+// (Blockbench file, model, textures, definition, predicates). The build puts each file where Minecraft and
+// Multiblocked2 expect it; see Mbd2Layout in build-logic.
+def mbd2Assets = tasks.register('mbd2Assets', dev.fabmods.build.Mbd2AssetsTask) {
+    sourceDir = file('src/main/mbd2')
+    namespace = mod_id
+    outputDir = layout.buildDirectory.dir('generated/mbd2Assets')
+}
+sourceSets.main.resources.srcDir mbd2Assets
+neoForge.ideSyncTask mbd2Assets
+
+// "gradlew :fab-core:importMultiblocks" copies the Multiblocked2 recipe types and machines with a fabcore: ID, and the
+// resources they refer to, from the playground instance (ldlib2/assets/mbd2) into src/main/mbd2. See Mbd2Importer.
 tasks.register('importMultiblocks', dev.fabmods.build.ImportMbd2Task) {
     group = 'build'
     description = 'Copies the fabcore: recipe types and machines of Multiblocked2 from the playground instance into Fab Core.'
     instanceAssets = file("${playgroundDir}/ldlib2/assets")
-    modAssets = file("src/main/resources/assets/${mod_id}")
+    modAssets = file('src/main/mbd2')
     namespace = mod_id
 }

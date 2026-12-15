@@ -3,6 +3,7 @@ package dev.fabmods.build;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
@@ -43,11 +44,11 @@ class Mbd2ImporterTest {
 
         new Mbd2Importer(instance, mod, "fabcore").run();
 
-        Nbt.Root imported = Nbt.read(mod.resolve("mbd2/multiblock/mine.mb"));
+        Nbt.Root imported = Nbt.read(mod.resolve("mine/mine.mb"));
         assertEquals("file(./ldlib2/assets/fabcore/mbd2/predicate/states_iron.predicate.nbt)",
                 imported.tag().get("data").get("predicate").string());
-        assertTrue(Files.isRegularFile(mod.resolve("mbd2/predicate/states_iron.predicate.nbt")));
-        assertFalse(Files.exists(mod.resolve("mbd2/multiblock/other.mb")));
+        assertTrue(Files.isRegularFile(mod.resolve("mine/states_iron.predicate.nbt")));
+        assertFalse(Files.exists(mod.resolve("machine")));
     }
 
     @Test
@@ -61,7 +62,40 @@ class Mbd2ImporterTest {
 
         new Mbd2Importer(instance, mod, "fabcore").run();
 
-        assertTrue(Files.isRegularFile(mod.resolve("mbd2/recipe_type/mine.rt")));
+        assertTrue(Files.isRegularFile(mod.resolve("mine/mine.rt")));
+    }
+
+    @Test
+    void layoutPutsFilesOfAFolderInPlace() throws IOException {
+        Path source = dir.resolve("mbd2");
+        Path folder = source.resolve("mine");
+        Files.createDirectories(folder);
+        for (String file : List.of("mine.bbmodel", "mine.json", "mine.png", "mine.png.mcmeta", "mine.mb", "x.predicate.nbt")) {
+            Files.writeString(folder.resolve(file), file);
+        }
+        Path assets = dir.resolve("out/assets/fabcore");
+
+        Mbd2Layout.assemble(source, assets);
+
+        assertTrue(Files.isRegularFile(assets.resolve("models/block/multiblock/mine.json")));
+        assertTrue(Files.isRegularFile(assets.resolve("textures/block/multiblock/mine/mine.png")));
+        assertTrue(Files.isRegularFile(assets.resolve("textures/block/multiblock/mine/mine.png.mcmeta")));
+        assertTrue(Files.isRegularFile(assets.resolve("mbd2/multiblock/mine.mb")));
+        assertTrue(Files.isRegularFile(assets.resolve("mbd2/predicate/x.predicate.nbt")));
+        assertFalse(Files.exists(assets.resolve("models/block/multiblock/mine.bbmodel")));
+    }
+
+    @Test
+    void layoutAllowsEqualCopiesButNotDifferentFilesInOnePlace() throws IOException {
+        Path source = dir.resolve("mbd2");
+        Files.createDirectories(source.resolve("a"));
+        Files.createDirectories(source.resolve("b"));
+        Files.writeString(source.resolve("a/x.predicate.nbt"), "same");
+        Files.writeString(source.resolve("b/x.predicate.nbt"), "same");
+        Mbd2Layout.assemble(source, dir.resolve("out1"));
+
+        Files.writeString(source.resolve("b/x.predicate.nbt"), "other");
+        assertThrows(IOException.class, () -> Mbd2Layout.assemble(source, dir.resolve("out2")));
     }
 
     private static void writeMachine(Path file, String id, String predicate) throws IOException {

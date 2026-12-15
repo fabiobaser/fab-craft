@@ -17,7 +17,7 @@ public abstract class ImportMbd2Task extends DefaultTask {
     @Internal
     public abstract DirectoryProperty getInstanceAssets();
 
-    /** {@code src/main/resources/assets/<namespace>} of the mod. */
+    /** {@code src/main/mbd2} of the mod: one folder per machine or recipe type. */
     @Internal
     public abstract DirectoryProperty getModAssets();
 
