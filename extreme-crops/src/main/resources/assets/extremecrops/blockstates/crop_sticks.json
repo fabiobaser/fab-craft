@@ -1,0 +1,28 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "crossed": "false"
+      },
+      "apply": {
+        "model": "extremecrops:block/crop_sticks"
+      }
+    },
+    {
+      "when": {
+        "crossed": "true"
+      },
+      "apply": {
+        "model": "extremecrops:block/crop_sticks_crossed"
+      }
+    },
+    {
+      "when": {
+        "mulched": "true"
+      },
+      "apply": {
+        "model": "extremecrops:block/mulch"
+      }
+    }
+  ]
+}

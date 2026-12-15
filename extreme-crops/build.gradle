@@ -1,0 +1,24 @@
+plugins {
+    id 'fabmods.neoforge-mod'
+}
+
+dependencies {
+    // Optional for players: shows the genome of a planted crop.
+    compileOnly "maven.modrinth:jade:${jade_version}"
+    // Optional for players: lists the seeds of all crops and how to breed them.
+    compileOnly "maven.modrinth:emi:${emi_version}"
+    // Optional for players: shows the guide book.
+    compileOnly "maven.modrinth:guideme:${guideme_version}"
+    // Optional for players: an experimental Crossbreeding view built with LDLib2's UI.
+    compileOnly "com.lowdragmc.ldlib2:ldlib2-neoforge-${minecraft_version}:${ldlib2_version}:all"
+
+    // "-Pwithout_optional_mods" tests that the mod also runs alone.
+    if (!project.hasProperty('without_optional_mods')) {
+        localRuntime "maven.modrinth:jade:${jade_version}"
+        localRuntime "maven.modrinth:emi:${emi_version}"
+        localRuntime "maven.modrinth:guideme:${guideme_version}"
+        localRuntime "com.lowdragmc.ldlib2:ldlib2-neoforge-${minecraft_version}:${ldlib2_version}:all"
+        // Only to test its crops.
+        localRuntime "maven.modrinth:farmers-delight:${farmers_delight_version}"
+    }
+}

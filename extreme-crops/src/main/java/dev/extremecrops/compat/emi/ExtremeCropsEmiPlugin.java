@@ -1,0 +1,44 @@
+package dev.extremecrops.compat.emi;
+
+import dev.emi.emi.api.EmiEntrypoint;
+import dev.emi.emi.api.EmiPlugin;
+import dev.emi.emi.api.EmiRegistry;
+import dev.emi.emi.api.stack.Comparison;
+import dev.emi.emi.api.stack.EmiStack;
+import dev.extremecrops.ModContent;
+import dev.extremecrops.Settings;
+import dev.extremecrops.breeding.CrossbreedingRecipe;
+import dev.extremecrops.crop.Crop;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.HolderLookup;
+
+/** Found and loaded by EMI itself, so the mod also runs without EMI. */
+@EmiEntrypoint
+public class ExtremeCropsEmiPlugin implements EmiPlugin {
+    @Override
+    public void register(EmiRegistry registry) {
+        // Seeds of one crop are the same thing for EMI, whatever their genome is. EMI finds the seeds themselves in the
+        // creative tab.
+        registry.setDefaultComparison(
+                ModContent.SEED.get(), Comparison.compareData(stack -> stack.get(ModContent.CROP.get())));
+
+        EmiStack cropSticks = EmiStack.of(ModContent.CROP_STICKS_ITEM.get());
+        registry.addCategory(CropEmiRecipe.CATEGORY);
+        registry.addWorkstation(CropEmiRecipe.CATEGORY, cropSticks);
+        registry.addCategory(CrossbreedingEmiRecipe.CATEGORY);
+        registry.addWorkstation(CrossbreedingEmiRecipe.CATEGORY, cropSticks);
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level == null) {
+            return;
+        }
+        HolderLookup.RegistryLookup<Crop> crops = level.registryAccess().lookupOrThrow(Crop.REGISTRY);
+        Settings settings = Settings.get(level.registryAccess());
+        crops.listElements().map(crop -> new CropEmiRecipe(crop, settings)).forEach(registry::addRecipe);
+        level.registryAccess()
+                .lookupOrThrow(CrossbreedingRecipe.REGISTRY)
+                .listElements()
+                .flatMap(recipe -> CrossbreedingEmiRecipe.of(recipe, crops).stream())
+                .forEach(registry::addRecipe);
+    }
+}

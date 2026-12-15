@@ -1,0 +1,177 @@
+// Shared setup for every NeoForge mod in this repository.
+//
+// A mod applies it with:
+//     plugins { id 'fabmods.neoforge-mod' }
+// and sets mod_id, mod_name, mod_version and mod_group_id in its own gradle.properties.
+// Minecraft, NeoForge and Parchment versions come from the gradle.properties in the repository root.
+//
+// Conventions:
+// - Templates in src/main/templates (such as META-INF/neoforge.mods.toml) are expanded with the properties below.
+// - Game tests are in the package <mod_group_id>.gametest and are left out of the released jar,
+//   together with data/<mod_id>/structure/gametest_*.nbt.
+// - "gradlew :<mod>:deploy" copies the jar into playground_mods_dir from local.properties in the repository root.
+
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.neoforged.moddev'
+}
+
+def modId = project.property('mod_id') as String
+
+version = project.property('mod_version')
+group = project.property('mod_group_id')
+
+base {
+    archivesName = modId
+}
+
+// Mojang ships Java 21 to end users in 1.21.1, so mods target Java 21.
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets.main.resources {
+    // Resources made by data generators.
+    srcDir('src/generated/resources')
+    exclude('**/*.bbmodel') // BlockBench project files
+    exclude('src/generated/**/.cache') // datagen cache files
+}
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'FirstDark'
+                url = 'https://maven.firstdark.dev/snapshots'
+            }
+        }
+        filter {
+            includeGroup 'com.lowdragmc.ldlib2'
+        }
+    }
+}
+
+neoForge {
+    version = project.property('neo_version')
+
+    parchment {
+        mappingsVersion = project.property('parchment_mappings_version')
+        minecraftVersion = project.property('parchment_minecraft_version')
+    }
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', modId
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', modId
+        }
+        // Runs all game tests of the mod, then exits.
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', modId
+        }
+        data {
+            data()
+            programArguments.addAll '--mod', modId, '--all',
+                    '--output', file('src/generated/resources/').absolutePath,
+                    '--existing', file('src/main/resources/').absolutePath
+        }
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        "${modId}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+// "localRuntime": mods that are present in the development runs, but not a dependency of the released mod.
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+// Expands the properties in src/main/templates, for example in META-INF/neoforge.mods.toml.
+def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    def replaceProperties = [
+            minecraft_version      : project.property('minecraft_version'),
+            minecraft_version_range: project.property('minecraft_version_range'),
+            neo_version            : project.property('neo_version'),
+            loader_version_range   : project.property('loader_version_range'),
+            mod_id                 : modId,
+            mod_name               : project.property('mod_name'),
+            mod_license            : project.property('mod_license'),
+            mod_version            : project.property('mod_version'),
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}
+
+// Game tests are for development only and are not shipped.
+def gameTestPackage = (project.property('mod_group_id') as String).replace('.', '/') + '/gametest/**'
+tasks.named('jar', Jar) {
+    exclude gameTestPackage
+    exclude "data/${modId}/structure/gametest_*.nbt"
+}
+
+// "gradlew :<mod>:deploy" builds the mod and replaces its previous version in the playground instance.
+// The target folder is playground_mods_dir in local.properties in the repository root (not in version control).
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+def playgroundModsDir = localProperties.getProperty('playground_mods_dir')
+
+tasks.register('deploy', Copy) {
+    group = 'build'
+    description = 'Builds the mod and copies it into the playground instance.'
+    from tasks.named('jar')
+    into playgroundModsDir ?: layout.buildDirectory.dir('deploy')
+
+    def modsDir = playgroundModsDir
+    def oldJars = ~/${modId}-.*\.jar/
+    doFirst {
+        if (modsDir == null || !new File(modsDir).isDirectory()) {
+            throw new GradleException("Set playground_mods_dir in local.properties to an existing mods folder (is: ${modsDir})")
+        }
+        new File(modsDir).listFiles().findAll { it.name ==~ oldJars }.each {
+            if (!it.delete()) {
+                throw new GradleException("Cannot replace ${it}. Close Minecraft first.")
+            }
+        }
+    }
+}

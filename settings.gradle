@@ -1,4 +1,6 @@
 pluginManagement {
+    // Shared build logic for all mods: the plugin "fabmods.neoforge-mod".
+    includeBuild 'build-logic'
     repositories {
         gradlePluginPortal()
     }
@@ -7,4 +9,9 @@ pluginManagement {
 plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
-rootProject.name = 'extreme-crops'
+
+rootProject.name = 'fab-mods'
+
+// One folder per mod.
+include 'fab-core'
+include 'extreme-crops'
