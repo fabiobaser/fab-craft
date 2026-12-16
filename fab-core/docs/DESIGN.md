@@ -8,6 +8,7 @@ Fab Core holds what more than one mod of the modpack could use.
 |---|---|---|
 | Mod skeleton (registrations, game tests) | **Built** | |
 | Multiblocks with Multiblocked2 | **Built** | See [Multiblocks](#multiblocks) |
+| Creative tab | **Built** | Tab "Fab Core" (`fabcore:fabcore`, icon Fire Bricks) with every item of the namespace `fabcore`, also the machine items of the Multiblocked2 definitions |
 | Fire clay ceramics | **Built** | See [Primitive stages](#primitive-stages) |
 | Shared items | **Open** | Which further items, and which mods use them |
 
@@ -18,7 +19,7 @@ The modpack's technology follows a plan by material, in stages, each opened by a
 - **Decided:** Metals and their forms (ingots, plates, rods, dusts, raw ores of tin, zinc and others) come from FTB Materials, which is in the playground instance. Fab Core adds only what FTB Materials lacks.
 - **Decided:** The early stages are meant to be laborious. Their ore processing uses the FTB Materials forms chunk and cluster: the Stamp Mill crushes raw ore into chunks, the Sluice turns chunks into clusters, and clusters are what the early furnaces smelt. Dirty dust and dust are kept for the later ore processing, so that it can give a higher yield than the early chain.
 - **Decided:** The Clay Kiln is built from clay bricks of its own that differ from the vanilla bricks: tan, not red.
-- **Built:** The fire clay ceramics of stage 1, with textures of our own: Fire Clay (`fabcore:fire_clay`), Unfired Fire Brick (`fabcore:unfired_fire_brick`), Fire Brick (`fabcore:fire_brick`) and the block Fire Bricks (`fabcore:fire_bricks`, mined with a pickaxe, as hard as vanilla bricks). The items are in the vanilla creative tab Ingredients, the block in Building Blocks. The recipes are JSON in `data/fabcore/recipe`, so a modpack can replace them:
+- **Built:** The fire clay ceramics of stage 1, with textures of our own: Fire Clay (`fabcore:fire_clay`), Unfired Fire Brick (`fabcore:unfired_fire_brick`), Fire Brick (`fabcore:fire_brick`) and the block Fire Bricks (`fabcore:fire_bricks`, mined with a pickaxe, as hard as vanilla bricks). The recipes are JSON in `data/fabcore/recipe`, so a modpack can replace them:
   | Recipe | Input | Output |
   |---|---|---|
   | `fire_clay` (shapeless) | clay ball + one of `#c:sands` | 1 Fire Clay |
@@ -61,7 +62,3 @@ The first multiblocks are made with Multiblocked2 (MBD2): structure, logic and t
 - **Built:** MBD2 (and with it LDLib2) is a required dependency of Fab Core. Its classes may be used anywhere in Fab Core, not only in a `compat` package.
 - **Built:** `gradlew :fab-core:importMultiblocks` brings finished recipe types and machines from the playground instance into Fab Core. It copies every `.rt`, `.mb` and `.sm` with a `fabcore:` ID into the folder `src/main/mbd2/<path of the ID>/`, together with every resource it refers to (also inside those resources). The reference is changed to where the build puts the resource, `mbd2/<kind>/<file name>` (the kind from the name, `x.predicate.nbt` is a `predicate`). Resources whose name has no kind are not copied, and the task says so. The code is `Mbd2Importer` in `build-logic`.
 - **Built:** Fab Core compiles against MBD2 `21.1.1.a` (an alpha version) from the FirstDark Maven; the development runs also load LDLib2 and KilaGraph.
-
-## Open questions
-
-- Does Fab Core get its own creative tab, or does each mod show the core items it uses?

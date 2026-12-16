@@ -1,17 +1,19 @@
 package dev.fabmods.core;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -30,6 +32,19 @@ public final class ModContent {
             BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.SAND));
     public static final DeferredItem<BlockItem> FIRE_BRICKS_ITEM = ITEMS.registerSimpleBlockItem(FIRE_BRICKS);
 
+    /**
+     * Fab Core's own tab: every item with the namespace fabcore, also the machine items Multiblocked2 registers for
+     * Fab Core's definitions, in the order they were registered.
+     */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = CREATIVE_TABS.register("fabcore",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.fabcore"))
+                    .icon(() -> new ItemStack(FIRE_BRICKS_ITEM.get()))
+                    .displayItems((parameters, output) -> BuiltInRegistries.ITEM.stream()
+                            .filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(FabCore.MOD_ID))
+                            .forEach(output::accept))
+                    .build());
+
     private ModContent() {
     }
 
@@ -37,17 +52,5 @@ public final class ModContent {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
-        modEventBus.addListener(ModContent::addToCreativeTabs);
-    }
-
-    // Fab Core has no creative tab of its own yet (an open question in the design document).
-    private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            event.accept(FIRE_CLAY);
-            event.accept(UNFIRED_FIRE_BRICK);
-            event.accept(FIRE_BRICK);
-        } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
-            event.accept(FIRE_BRICKS_ITEM);
-        }
     }
 }
