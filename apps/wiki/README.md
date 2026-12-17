@@ -79,7 +79,7 @@ mods, such as Create); they are left out.
 In the browser:
 
 - Drag turns the scene; Ctrl + wheel or the + and − buttons zoom; ⟲ resets the view.
-- The Ortho/Persp button switches between orthographic and perspective view.
+- The Persp/Ortho button switches between perspective view (the default) and orthographic view.
 - Scenes with more than one layer get a layer slider: all layers, or one layer at a time from the bottom up.
 - The block under the pointer shows its name and icon (as `<Item>`), and its `BlockAnnotation` text if it has one.
   Names of Minecraft's blocks come from the language file in the client jar.

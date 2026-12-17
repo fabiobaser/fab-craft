@@ -16,6 +16,8 @@ type Props = {
 
 type Projection = 'orthographic' | 'perspective';
 
+const DEFAULT_PROJECTION: Projection = 'perspective';
+
 type Hover = {x: number; y: number; id: string; text?: string};
 
 type SceneApi = {
@@ -41,7 +43,7 @@ export default function GameScene({scene, zoom = 2}: Props): ReactNode {
   const [hover, setHover] = useState<Hover>();
   const [layers, setLayers] = useState<number[]>([]);
   const [layer, setLayer] = useState(0);
-  const [projection, setProjection] = useState<Projection>('orthographic');
+  const [projection, setProjection] = useState<Projection>(DEFAULT_PROJECTION);
   const api = useRef<SceneApi>(undefined);
 
   useEffect(() => {
@@ -95,7 +97,7 @@ export default function GameScene({scene, zoom = 2}: Props): ReactNode {
   };
   const reset = () => {
     api.current?.reset();
-    setProjection('orthographic');
+    setProjection(DEFAULT_PROJECTION);
     setLayer(0);
   };
 
@@ -227,7 +229,7 @@ async function mount(
 
   const initial = {yaw: data.camera.yaw ?? 225, pitch: data.camera.pitch ?? 30, scale: 1};
   const view = {...initial};
-  let projection: Projection = 'orthographic';
+  let projection: Projection = DEFAULT_PROJECTION;
   const ortho = new T.OrthographicCamera(-1, 1, 1, -1, -4000, 4000);
   ortho.position.set(0, 0, 2000);
   const perspective = new T.PerspectiveCamera(FOV, 1, 1, 10000);
@@ -356,7 +358,7 @@ async function mount(
   api.current = {
     reset: () => {
       Object.assign(view, initial);
-      projection = 'orthographic';
+      projection = DEFAULT_PROJECTION;
       showLayer(undefined);
     },
     zoomBy: (factor) => {
