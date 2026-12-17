@@ -1,0 +1,73 @@
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1.25rem;
+  margin: 0 0 1.5rem;
+  font-size: 0.9rem;
+}
+
+.facts dt {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.6rem;
+  text-transform: uppercase;
+  color: var(--wiki-muted);
+}
+
+.facts dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+}
+
+.recipes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.none {
+  color: var(--wiki-muted);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.25rem 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.4rem;
+  border-radius: 0.375rem;
+  color: var(--wiki-fg);
+  font-size: 0.9rem;
+}
+
+.entry:hover {
+  background: var(--wiki-hover);
+  text-decoration: none;
+}
+
+.icon {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+
+.iconFlat {
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: 0.2rem;
+  flex: none;
+  image-rendering: pixelated;
+}

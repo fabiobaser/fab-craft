@@ -19,15 +19,20 @@ export default function DocItemContent({children}: {children: ReactNode}): React
   const since = (frontMatter as {since?: string}).since;
   const showTitle = !frontMatter.hide_title && typeof contentTitle === 'undefined';
   const {items} = useModData();
-  const firstItem = ((frontMatter as {items?: string[]}).items ?? [])[0];
-  const blockIcon = useModelIcon(firstItem ? items[firstItem]?.model : undefined);
+  // An item page shows its item, other pages the first item they are about
+  const itemPage = (frontMatter as {item?: string}).item;
+  const firstItem = itemPage ?? ((frontMatter as {items?: string[]}).items ?? [])[0];
+  const modelIcon = useModelIcon(firstItem ? items[firstItem]?.model : undefined);
+  const blockIcon = modelIcon ?? (itemPage ? items[itemPage]?.icon : undefined);
   return (
     <div className={clsx(ThemeClassNames.docs.docMarkdown, 'markdown')}>
       {showTitle || since ? (
         <header className="doc-header">
           {showTitle ? (
             <div className="doc-title">
-              {blockIcon ? <img className="doc-title-icon" src={blockIcon} alt="" /> : null}
+              {blockIcon ? (
+                <img className={clsx('doc-title-icon', !modelIcon && 'doc-title-icon-flat')} src={blockIcon} alt="" />
+              ) : null}
               <Heading as="h1">{metadata.title}</Heading>
             </div>
           ) : null}

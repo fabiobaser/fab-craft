@@ -16,8 +16,8 @@ function useCurrentPermalink(): string | undefined {
 }
 
 /**
- * An item or block of the game: its icon and name. Links to the page that lists the item under `items` in its front
- * matter. Names and icons come from the mods' assets; items of other mods show a name made from their id. Blocks
+ * An item or block of the game: its icon and name. Links to the item's own page, or for items of other mods to the
+ * page that lists the item under `items` in its front matter. Names and icons come from the mods' assets; items of other mods show a name made from their id. Blocks
  * with a model get a 3D icon once the page has loaded.
  */
 export default function Item({id, iconOnly}: {id: string; iconOnly?: boolean}) {
@@ -43,8 +43,9 @@ export default function Item({id, iconOnly}: {id: string; iconOnly?: boolean}) {
       {iconOnly ? null : <span>{name}</span>}
     </span>
   );
-  return item?.permalink && item.permalink !== current ? (
-    <Link className={styles.link} to={item.permalink}>
+  const target = item?.page ?? item?.described?.[0]?.permalink;
+  return target && target !== current ? (
+    <Link className={styles.link} to={target}>
       {content}
     </Link>
   ) : (

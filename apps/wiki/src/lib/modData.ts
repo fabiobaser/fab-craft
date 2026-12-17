@@ -1,4 +1,5 @@
 import {usePluginData} from '@docusaurus/useGlobalData';
+import type {Recipe} from './recipes';
 
 /** A change found in the docs: a page with `since` in its front matter, or a section with a <Since> tag. */
 export type HistoryEntry = {
@@ -28,13 +29,18 @@ export type ItemInfo = {
   icon?: string;
   /** URL of the resolved block model (src/lib/blockModel.ts), for a 3D icon */
   model?: string;
-  /** Page whose front matter lists this item */
-  permalink?: string;
+  /** The item's own page (docs/<mod>/items/) */
+  page?: string;
+  /** Pages whose front matter lists this item under `items` */
+  described?: {title: string; permalink: string}[];
 };
 
 export type ModData = {
   mods: ModInfo[];
   items: Record<string, ItemInfo>;
+  recipes: Recipe[];
+  /** Item tags of the mods: tag → item ids */
+  tags: Record<string, string[]>;
 };
 
 export function useModData(): ModData {

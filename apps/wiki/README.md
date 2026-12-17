@@ -21,6 +21,8 @@ Set `WIKI_BASE_URL` (for example `/fab-mods/`) when the site is not served from 
 | `plugins/mod-data.ts` | Reads name and version (`gradle.properties`), item names (lang files) and item icons from the mods, compiles the 3D scenes, collects the version history and writes the search index |
 | `plugins/blocks.ts` | Everything about blocks: models and textures of the mods and of Minecraft, block states, Fab Crops plants, formed machines (Blockbench files) |
 | `plugins/models.ts` | Resolves block models with their parents into elements and texture URLs |
+| `plugins/item-pages.ts` | Writes a page per item to `docs/<mod>/items/` when the wiki starts (not in version control) |
+| `plugins/recipes.ts` | Reads the recipes for the item pages |
 | `plugins/vanilla.ts` | Extracts Minecraft's own models and textures from the client jar |
 | `plugins/scenes.ts`, `plugins/remark-game-scene.ts` | Compile each `<GameScene>` of a page to `scenes/<hash>.json` and point the page to it |
 | `src/lib/render3d.ts` | Renders models in the browser (three.js) as inventory icons |
@@ -83,6 +85,28 @@ In the browser:
 - Scenes with more than one layer get a layer slider: all layers, or one layer at a time from the bottom up.
 - The block under the pointer shows its name and icon (as `<Item>`), and its `BlockAnnotation` text if it has one.
   Names of Minecraft's blocks come from the language file in the client jar.
+
+## Item pages
+
+Every item and block of a mod (`item.<mod id>.*` and `block.<mod id>.*` in its lang file) gets a page under **Items** in
+the sidebar, `/<mod>/items/<item>`, with its id, its tags, the pages that list it under `items`, and two lists of
+recipes: **Made by** and **Used in**. `<Item>` links to these pages. The pages are written to `docs/<mod>/items/` each
+time the wiki starts or builds; that folder is not in version control, so do not edit it. A new item needs a restart of
+`npm start`.
+
+The recipes come from:
+
+| Source | Recipes |
+|---|---|
+| `data/<namespace>/recipe/**/*.json` of the mods | Crafting (shaped, shapeless), smelting, blasting, smoking, campfire |
+| `data/<namespace>/fabcrops/crop/*.json` | Harvest of a crop: seed → harvest items |
+| `data/<namespace>/fabcrops/crossbreeding/*.json` | Crossbreeding: parent seeds → new seed |
+| The `## Recipes` section of a page with `items` | Machine recipes, one per table row; the machine is the first entry of `items` |
+
+Machine recipes come from the pages because the Multiblocked2 recipe types are not yet in the repository. A recipe table
+needs an `Output` column; `Time`, `Duration`, `Power`, `Energy` and `Fuel` columns are shown as facts, every other
+column as inputs. In a cell, `+` and `,` separate the stacks; a stack is `<Item id="..." />` with an optional count
+(`2 <Item .../>`) or chance (`25 % <Item .../>`), or a fluid as text (`100 mB Water`).
 
 ## Search
 

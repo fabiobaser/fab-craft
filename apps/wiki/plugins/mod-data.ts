@@ -4,12 +4,14 @@ import GithubSlugger from 'github-slugger';
 import type {LoadContext, Plugin} from '@docusaurus/types';
 import type {ModConfig} from '../mods.config';
 import type {HistoryEntry, ItemInfo, ModData, ModInfo} from '../src/lib/modData';
+import type {Recipe} from '../src/lib/recipes';
 import {fallbackItemName} from '../src/lib/itemName';
 import type {SearchDoc} from '../src/lib/search';
 import {searchDocs} from './search-index';
 import {BlockWorld, splitId} from './blocks';
 import {compileScenes} from './scenes';
 import {vanillaAssets} from './vanilla';
+import {readDataRecipes, readItemTags, readMachineRecipes, STATION_IDS} from './recipes';
 
 export type Options = {
   /** Root of the fab-mods repository */
@@ -19,7 +21,7 @@ export type Options = {
   generatedStaticDir: string;
 };
 
-type Loaded = {mods: Omit<ModInfo, 'history'>[]; items: Record<string, ItemInfo>};
+type Loaded = {mods: Omit<ModInfo, 'history'>[]; items: Record<string, ItemInfo>; cropNames: Record<string, string>};
 
 /**
  * Reads what the wiki needs from the mods themselves: name and version from gradle.properties, item names from the
@@ -60,7 +62,16 @@ export default function modDataPlugin(context: LoadContext, rawOptions: unknown)
       const docsDir = path.join(context.siteDir, 'docs');
       const sceneIds = compileScenes(docsDir, world, generatedStaticDir);
       const vanillaNames = vanilla ? readItemNames(vanilla) : {};
-      const ids = new Set([...world.modItemIds(mods.map(assetsDir)), ...vanillaIdsInDocs(docsDir), ...sceneIds]);
+      const recipeIds = readDataRecipes(modDirs.map((m) => m.dir), {}).flatMap((r) =>
+        [...r.inputs, ...r.outputs].flatMap((s) => (s.id ? [s.id] : [])),
+      );
+      const ids = new Set([
+        ...world.modItemIds(mods.map(assetsDir)),
+        ...vanillaIdsInDocs(docsDir),
+        ...sceneIds,
+        ...recipeIds,
+        ...STATION_IDS,
+      ]);
       // Names of Minecraft's items only for those the wiki shows, to keep the site data small
       for (const id of ids) if (!items[id] && vanillaNames[id]) items[id] = {...vanillaNames[id]};
       for (const id of ids) {
@@ -90,7 +101,7 @@ export default function modDataPlugin(context: LoadContext, rawOptions: unknown)
           iconModel: items[mod.icon]?.model,
         };
       });
-      return {mods: loadedMods, items};
+      return {mods: loadedMods, items, cropNames: readCropNames(mods.map(assetsDir))};
     },
 
     async allContentLoaded({allContent, actions}) {
@@ -98,21 +109,28 @@ export default function modDataPlugin(context: LoadContext, rawOptions: unknown)
       const items = structuredClone(loaded.items);
       const docsPlugins = allContent['docusaurus-plugin-content-docs'] ?? {};
       const searchPages: Parameters<typeof searchDocs>[0][] = [];
+      const machineRecipes: Recipe[] = [];
+      const readDoc = (doc: {source: string}) =>
+        fs.readFileSync(path.join(context.siteDir, doc.source.replace(/^@site[\\/]/, '')), 'utf8');
       const modsWithHistory: ModInfo[] = loaded.mods.map((mod) => {
         const content = docsPlugins[mod.id] as
           | {loadedVersions: {docs: {title: string; permalink: string; source: string; frontMatter: Record<string, unknown>}[]}[]}
           | undefined;
         const history: HistoryEntry[] = [];
-        for (const doc of content?.loadedVersions[0]?.docs ?? []) {
+        const docs = content?.loadedVersions[0]?.docs ?? [];
+        machineRecipes.push(...readMachineRecipes(docs, readDoc));
+        for (const doc of docs) {
           const since = doc.frontMatter.since;
           if (since !== undefined) {
             history.push({version: checkVersion(since, doc.source), title: doc.title, permalink: doc.permalink});
           }
+          const itemPage = doc.frontMatter.item as string | undefined;
+          if (itemPage) items[itemPage] = {...(items[itemPage] ?? {name: itemPage}), page: doc.permalink};
           for (const id of (doc.frontMatter.items as string[] | undefined) ?? []) {
-            items[id] = {...(items[id] ?? {name: id}), permalink: doc.permalink};
+            const item = (items[id] = {...(items[id] ?? {name: id})});
+            item.described = [...(item.described ?? []), {title: doc.title, permalink: doc.permalink}];
           }
-          const file = path.join(context.siteDir, doc.source.replace(/^@site[\\/]/, ''));
-          const source = fs.readFileSync(file, 'utf8');
+          const source = readDoc(doc);
           history.push(...readSinceTags(source, doc.title, doc.permalink));
           searchPages.push({modId: mod.id, modName: mod.name, title: doc.title, permalink: doc.permalink, source});
         }
@@ -122,7 +140,9 @@ export default function modDataPlugin(context: LoadContext, rawOptions: unknown)
       const search: SearchDoc[] = searchPages.flatMap((page) => searchDocs(page, itemName));
       fs.writeFileSync(path.join(generatedStaticDir, 'search-index.json'), JSON.stringify(search));
 
-      const data: ModData = {mods: modsWithHistory, items};
+      const modDirs = mods.map((mod) => modDir(mod));
+      const recipes = [...readDataRecipes(modDirs, loaded.cropNames), ...machineRecipes];
+      const data: ModData = {mods: modsWithHistory, items, recipes, tags: readItemTags(modDirs)};
       actions.setGlobalData(data);
     },
   };
@@ -210,4 +230,20 @@ function vanillaIdsInDocs(docsDir: string): string[] {
   };
   walk(docsDir);
   return [...ids];
+}
+
+/** Names of the Fab Crops crops (crop.<namespace>.<name> in the lang files) */
+function readCropNames(assetDirs: string[]): Record<string, string> {
+  const names: Record<string, string> = {};
+  for (const assets of assetDirs) {
+    if (!fs.existsSync(assets)) continue;
+    for (const namespace of fs.readdirSync(assets)) {
+      const lang = readJson(path.join(assets, namespace, 'lang/en_us.json')) ?? {};
+      for (const [key, name] of Object.entries<string>(lang)) {
+        const match = key.match(/^crop\.([a-z0-9_]+)\.([a-z0-9_/]+)$/);
+        if (match) names[`${match[1]}:${match[2]}`] = name;
+      }
+    }
+  }
+  return names;
 }

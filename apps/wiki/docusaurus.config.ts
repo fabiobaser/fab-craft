@@ -6,11 +6,14 @@ import type * as Preset from '@docusaurus/preset-classic';
 import mods from './mods.config';
 import modDataPlugin from './plugins/mod-data';
 import remarkGameScene from './plugins/remark-game-scene';
+import {writeItemPages} from './plugins/item-pages';
 
 const repoRoot = path.resolve(__dirname, '../..');
 const generatedStaticDir = path.join(__dirname, '.generated/static');
 fs.mkdirSync(generatedStaticDir, {recursive: true});
 for (const dir of ['models', 'scenes', 'img/textures']) fs.mkdirSync(path.join(generatedStaticDir, dir), {recursive: true});
+
+writeItemPages(repoRoot, __dirname, mods);
 
 /** The mod's name from its gradle.properties, for the footer. */
 function modName(folder: string): string {

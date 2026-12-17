@@ -1,0 +1,147 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--wiki-border);
+  border-radius: 0.5rem;
+  background: var(--wiki-bg);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.headIcon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.note {
+  margin-left: auto;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--wiki-muted);
+}
+
+.body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.grid {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.stacks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.arrow {
+  font-size: 1.25rem;
+  color: var(--wiki-muted);
+}
+
+.slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.3rem;
+  background: var(--wiki-hover);
+  box-shadow: inset 0 0 0 1px var(--wiki-border);
+}
+
+a.slot:hover {
+  box-shadow: inset 0 0 0 1px var(--wiki-muted);
+  text-decoration: none;
+}
+
+.slotIcon {
+  width: 2.3rem;
+  height: 2.3rem;
+}
+
+.flat {
+  width: 1.9rem;
+  height: 1.9rem;
+  image-rendering: pixelated;
+}
+
+.headIcon.flat {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.missing {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+  color: var(--wiki-muted);
+}
+
+.tag .missing {
+  font-size: 1rem;
+}
+
+.count,
+.chance {
+  position: absolute;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--wiki-fg);
+  text-shadow:
+    0 0 2px var(--wiki-bg),
+    0 0 2px var(--wiki-bg);
+}
+
+.count {
+  right: 0.15rem;
+  bottom: 0.15rem;
+}
+
+.chance {
+  left: 0.15rem;
+  top: 0.15rem;
+  font-size: 0.6rem;
+  font-weight: 400;
+}
+
+.fluid {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.6rem;
+  padding: 0 0.6rem;
+  border-radius: 0.3rem;
+  background: var(--wiki-hover);
+  box-shadow: inset 0 0 0 1px var(--wiki-border);
+  font-size: 0.8rem;
+}
+
+.fluid strong {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+}
+
+.info {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.72rem;
+  color: var(--wiki-muted);
+}
