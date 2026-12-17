@@ -24,7 +24,7 @@ Set `WIKI_BASE_URL` (for example `/fab-mods/`) when the site is not served from 
 | `plugins/vanilla.ts` | Extracts Minecraft's own models and textures from the client jar |
 | `plugins/scenes.ts`, `plugins/remark-game-scene.ts` | Compile each `<GameScene>` of a page to `scenes/<hash>.json` and point the page to it |
 | `src/lib/render3d.ts` | Renders models in the browser (three.js) as inventory icons |
-| `src/components/GameScene.tsx` | Draws a compiled scene that can be turned and zoomed |
+| `src/components/GameScene.tsx` | Draws a compiled scene: turn, zoom, projection, layers, block names under the pointer |
 | `plugins/search-index.ts` | Splits each page into one search entry per section, as plain text |
 | `src/css/custom.css` | The look: dark zinc theme with Inter and JetBrains Mono, after the docs of Effect (effect.website) |
 | `src/components/` | Mod switcher, version badges, `Item`, `VersionHistory` |
@@ -74,7 +74,15 @@ The build resolves each scene to models (block states of the mods and Minecraft)
 Block entities are drawn as in the game where the wiki knows how: Crop Sticks with a `plant` show the crop's plant at
 its `progress`, and a multiblock controller with `managed.isFormed` shows the formed machine from
 `mods/<mod>/src/main/mbd2/<name>/<name>.bbmodel`. The build warns about blocks without a model (for example blocks of other
-mods, such as Create); they are left out. In the browser, drag turns the scene, Ctrl + wheel or the buttons zoom.
+mods, such as Create); they are left out.
+
+In the browser:
+
+- Drag turns the scene; Ctrl + wheel or the + and − buttons zoom; ⟲ resets the view.
+- The Ortho/Persp button switches between orthographic and perspective view.
+- Scenes with more than one layer get a layer slider: all layers, or one layer at a time from the bottom up.
+- The block under the pointer shows its name and icon (as `<Item>`), and its `BlockAnnotation` text if it has one.
+  Names of Minecraft's blocks come from the language file in the client jar.
 
 ## Search
 

@@ -7,7 +7,8 @@ export type ScenePart = {model: number; x?: number; y?: number};
 export type Scene = {
   /** The models the blocks use, each once */
   models: BlockModel[];
-  blocks: {pos: [number, number, number]; parts: ScenePart[]}[];
+  /** id: the block, for its name and icon under the pointer */
+  blocks: {pos: [number, number, number]; id: string; parts: ScenePart[]}[];
   /** Text shown when the pointer is on a block */
   annotations: {pos: [number, number, number]; text: string}[];
   /** View direction in degrees; Minecraft's inventory view (225, 30) when not set */

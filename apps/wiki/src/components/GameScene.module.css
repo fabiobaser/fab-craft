@@ -31,7 +31,8 @@
   gap: 0.3rem;
 }
 
-.controls button {
+.controls button,
+.layers button {
   width: 1.75rem;
   height: 1.75rem;
   border: 1px solid var(--wiki-border);
@@ -43,7 +44,17 @@
   cursor: pointer;
 }
 
-.controls button:hover {
+.controls button.wide {
+  width: auto;
+  padding: 0 0.5rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.controls button:hover,
+.layers button:hover:not(:disabled) {
   border-color: var(--zinc-600);
   color: var(--wiki-fg);
 }
@@ -79,4 +90,58 @@
   padding: 1rem;
   font-size: 0.85rem;
   color: var(--wiki-muted);
+}
+
+.tooltipText {
+  margin-top: 0.25rem;
+  color: var(--zinc-300);
+}
+
+/* The tooltip is always dark: the item name keeps its light colour in both themes */
+.tooltip a,
+.tooltip span {
+  color: var(--zinc-50);
+}
+
+.layers {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem;
+  border: 1px solid var(--wiki-border);
+  border-radius: 0.5rem;
+  background: var(--wiki-bg);
+}
+
+.layers button {
+  font-size: 0.6rem;
+}
+
+.layers button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.layers input[type='range'] {
+  width: 6.5rem;
+  accent-color: var(--wiki-fg);
+  cursor: pointer;
+}
+
+.layerLabel {
+  min-width: 6.5rem;
+  padding-right: 0.25rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.7rem;
+  color: var(--wiki-muted);
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .hint {
+    display: none;
+  }
 }

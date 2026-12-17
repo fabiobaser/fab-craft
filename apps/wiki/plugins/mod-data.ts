@@ -58,7 +58,11 @@ export default function modDataPlugin(context: LoadContext, rawOptions: unknown)
       const items: Record<string, ItemInfo> = {};
       for (const mod of mods) Object.assign(items, readItemNames(assetsDir(mod)));
       const docsDir = path.join(context.siteDir, 'docs');
-      const ids = new Set([...world.modItemIds(mods.map(assetsDir)), ...vanillaIdsInDocs(docsDir)]);
+      const sceneIds = compileScenes(docsDir, world, generatedStaticDir);
+      const vanillaNames = vanilla ? readItemNames(vanilla) : {};
+      const ids = new Set([...world.modItemIds(mods.map(assetsDir)), ...vanillaIdsInDocs(docsDir), ...sceneIds]);
+      // Names of Minecraft's items only for those the wiki shows, to keep the site data small
+      for (const id of ids) if (!items[id] && vanillaNames[id]) items[id] = {...vanillaNames[id]};
       for (const id of ids) {
         const icon = world.flatTexture(id);
         const model = world.itemModel(id);
@@ -73,7 +77,6 @@ export default function modDataPlugin(context: LoadContext, rawOptions: unknown)
           entry.model = `${context.baseUrl}models/${ns}/${p}.json`;
         }
       }
-      compileScenes(docsDir, world, generatedStaticDir);
 
       const loadedMods = mods.map((mod) => {
         const props = readProperties(path.join(modDir(mod), 'gradle.properties'));

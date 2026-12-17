@@ -13,20 +13,23 @@ export function sceneKey(source: string): string {
 
 const SCENE = /<GameScene\b[\s\S]*?<\/GameScene>/g;
 
-/** Finds every <GameScene> in the pages, compiles it and writes it to scenes/<key>.json in the static folder. */
-export function compileScenes(docsDir: string, world: BlockWorld, staticDir: string): number {
+/**
+ * Finds every <GameScene> in the pages, compiles it and writes it to scenes/<key>.json in the static folder. Returns the
+ * ids of the blocks in them, which need a name and an icon.
+ */
+export function compileScenes(docsDir: string, world: BlockWorld, staticDir: string): Set<string> {
   const outDir = path.join(staticDir, 'scenes');
   fs.mkdirSync(outDir, {recursive: true});
-  let count = 0;
+  const ids = new Set<string>();
   for (const file of walk(docsDir)) {
     const text = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
     for (const match of text.matchAll(SCENE)) {
       const scene = compileScene(match[0], path.dirname(file), world, path.relative(docsDir, file));
       fs.writeFileSync(path.join(outDir, `${sceneKey(match[0])}.json`), JSON.stringify(scene));
-      count++;
+      for (const block of scene.blocks) ids.add(block.id);
     }
   }
-  return count;
+  return ids;
 }
 
 function walk(dir: string): string[] {
@@ -103,7 +106,7 @@ function compileScene(source: string, dir: string, world: BlockWorld, page: stri
     const placed = blockModels(block, world);
     if (placed.length === 0) missing.add(block.state.id);
     const parts: ScenePart[] = placed.map((p) => ({model: indexOf(p.model), x: p.x || undefined, y: p.y || undefined}));
-    sceneBlocks.push({pos: block.pos, parts});
+    sceneBlocks.push({pos: block.pos, id: block.state.id, parts});
   }
   if (missing.size) console.warn(`[mod-data] ${page}: no model for ${[...missing].join(', ')}`);
   return {models, blocks: sceneBlocks, annotations, camera};
