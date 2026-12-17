@@ -23,6 +23,10 @@ falls on the anvil.
 
 ## Building it
 
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/hammer_mill_structure.snbt" />
+</GameScene>
+
 The Hammer Mill is 3 × 3 × 2 blocks (width × height × depth) of <Item id="fabcore:bronze_bound_planks" />:
 
 - The controller, <Item id="fabcore:hammer_mill" />, is in the middle of the front bottom row.
@@ -33,6 +37,10 @@ The Hammer Mill is 3 × 3 × 2 blocks (width × height × depth) of <Item id="fa
 Connect Create rotation to the rotation input from the west side. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/hammer_mill_formed.snbt" />
+</GameScene>
 
 A timber frame bound with bronze, with a cam shaft at the back, the helve and hammer head over the anvil in front. While
 working, the cam shaft turns and the hammer strikes.

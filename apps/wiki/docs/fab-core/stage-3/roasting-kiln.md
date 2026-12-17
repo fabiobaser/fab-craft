@@ -21,12 +21,20 @@ flicker and the heap of ore glows.
 
 ## Building it
 
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/roasting_kiln_structure.snbt" />
+</GameScene>
+
 The Roasting Kiln is 3 × 2 × 3 blocks (width × height × depth) of <Item id="minecraft:stone_bricks" />. The middle
 block of the top layer may be anything, also air.
 
 Place the controller, <Item id="fabcore:roasting_kiln" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/roasting_kiln_formed.snbt" />
+</GameScene>
 
 An open clamp: low stone walls with two fire arches in front around a smouldering heap of ore. While working, the fires
 burn and the heap glows.

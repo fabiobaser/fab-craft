@@ -23,11 +23,19 @@ the ignition hood glows.
 
 ## Building it
 
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/sinter_plant_structure.snbt" />
+</GameScene>
+
 The Sinter Plant is 5 × 2 × 3 blocks (width × height × depth), all <Item id="fabcore:riveted_iron_casing" />.
 
 Place the controller, <Item id="fabcore:sinter_plant" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/sinter_plant_formed.snbt" />
+</GameScene>
 
 A sinter strand: grate pallets between two rails over the windboxes, under the feed bin, the glowing ignition hood and
 the long hood, with the drive sprocket at the east end. While working, the pallets run west to east.

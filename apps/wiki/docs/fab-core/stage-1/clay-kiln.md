@@ -23,12 +23,22 @@ spy holes and the chimney throat glow, and smoke rises from the chimney.
 
 ## Building it
 
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/clay_kiln_structure.snbt" />
+  <IsometricCamera yaw="195" pitch="30" />
+</GameScene>
+
 The Clay Kiln is 3 × 3 × 3 blocks (width × height × depth) of <Item id="fabcore:fire_bricks" />. The block in the
 centre and the middle block of the top layer may be anything, also air.
 
 Place the controller, <Item id="fabcore:clay_kiln" />, in the middle of the front bottom row. The kiln forms by itself.
 
 ## Formed
+
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/clay_kiln_formed.snbt" />
+  <IsometricCamera yaw="195" pitch="30" />
+</GameScene>
 
 A bottle kiln of tan fire bricks on a darker plinth, with two iron hoops, a spy hole on each side and a hollow chimney
 neck. The controller is the fire mouth with an iron door. While working, the fire burns and the openings glow.

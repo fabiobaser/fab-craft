@@ -22,6 +22,10 @@ works without. While it works, the fire in the firebox flickers and the melt in 
 
 ## Building it
 
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/crucible_furnace_structure.snbt" />
+</GameScene>
+
 The Crucible Furnace is 3 × 3 × 3 blocks (width × height × depth) of <Item id="fabcore:fire_bricks" />. The block
 in the centre and the middle block of the top layer may be anything, also air.
 
@@ -29,6 +33,10 @@ Place the controller, <Item id="fabcore:crucible_furnace" />, in the middle of t
 itself.
 
 ## Formed
+
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/crucible_furnace_formed.snbt" />
+</GameScene>
 
 A square furnace with a crucible sunk into its top, a firebox with its mouth in front and a chimney at the back. While
 working, the fire burns and the melt glows.

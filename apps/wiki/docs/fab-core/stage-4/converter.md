@@ -24,12 +24,20 @@ trunnions, flames flare from the mouth and the melt glows.
 
 ## Building it
 
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="./scenes/converter_structure.snbt" />
+</GameScene>
+
 The Converter is 3 × 4 × 3 blocks (width × height × depth) of <Item id="fabcore:riveted_iron_casing" />. The centre
 blocks of the second and third layer may be anything, also air.
 
 Place the controller, <Item id="fabcore:converter" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="./scenes/converter_formed.snbt" />
+</GameScene>
 
 A pear-shaped converter on trunnions between two riveted stands, with the tilting gear on the east trunnion, a hood and
 offtake above the mouth and a ladle on a car in front. While working, the vessel rocks and fire flares from its mouth.

@@ -21,12 +21,20 @@ winds onto the other, and the windows of the three heating zones glow one after 
 
 ## Building it
 
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/carbon_oven_structure.snbt" />
+</GameScene>
+
 The Carbon Oven is 5 × 3 × 3 blocks (width × height × depth) of <Item id="fabcore:titanium_casing" />. The three
 blocks in the middle of the middle layer (in the centre row, from left to right) may be anything, also air.
 
 Place the controller, <Item id="fabcore:carbon_oven" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/carbon_oven_formed.snbt" />
+</GameScene>
 
 A long tube furnace with three heating zones whose windows glow brighter towards the east, a spool of white precursor
 fibre at the west end and a spool of black carbon fibre at the east end. While working, the spools turn.

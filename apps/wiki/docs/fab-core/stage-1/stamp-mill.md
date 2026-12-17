@@ -25,6 +25,11 @@ once. While it works, you see the shaft turn and the stamps rise and fall in tur
 
 ## Building it
 
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/stamp_mill_structure.snbt" />
+  <IsometricCamera yaw="195" pitch="30" />
+</GameScene>
+
 The Stamp Mill is 1 block deep and 5 blocks high. It is 3 to 7 blocks wide: two frame columns and 1 to 5 stamp columns
 between them. Seen from the front, from bottom to top:
 
@@ -43,6 +48,11 @@ Connect a Create shaft to it from the outside, along the mill.
 It forms by itself. Each stamp column you add between the frames is one more stamp.
 
 ## Formed
+
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/stamp_mill_formed.snbt" />
+  <IsometricCamera yaw="195" pitch="30" />
+</GameScene>
 
 A wooden frame with a stone trough at the bottom, upright stamps with iron heads, and the cam shaft across the top. While
 working, the shaft turns and the stamps fall one after another.

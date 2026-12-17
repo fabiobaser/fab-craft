@@ -23,6 +23,10 @@ turns and the status lamp blinks.
 
 ## Building it
 
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/calciner_structure.snbt" />
+</GameScene>
+
 The Calciner is 3 × 5 × 3 blocks (width × height × depth):
 
 - The bottom two layers are <Item id="fabcore:refractory_bricks" />.
@@ -32,6 +36,10 @@ The Calciner is 3 × 5 × 3 blocks (width × height × depth):
 Place the controller, <Item id="fabcore:calciner" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/calciner_formed.snbt" />
+</GameScene>
 
 A vertical steel furnace shell on a column frame with an inspection window onto the glowing lining, the burner in the
 west, a cyclone on the east side, the fan at the back and a control cabinet. While working, the lining glows and the fan

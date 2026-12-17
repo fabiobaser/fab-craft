@@ -22,6 +22,11 @@ pipe.
 
 ## Building it
 
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/washing_trommel_structure.snbt" />
+  <IsometricCamera yaw="195" pitch="30" />
+</GameScene>
+
 The Washing Trommel is 3 × 2 × 2 blocks (width × height × depth):
 
 - Bottom layer: 6 <Item id="fabcore:copper_bound_planks" />, with the controller,
@@ -32,6 +37,11 @@ The Washing Trommel is 3 × 2 × 2 blocks (width × height × depth):
 Connect Create rotation to the rotation input from the side. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/washing_trommel_formed.snbt" />
+  <IsometricCamera yaw="195" pitch="30" />
+</GameScene>
 
 A copper-clad drum on a timber bed, with a hopper at the west end and a water pipe. While working, the drum turns and the
 water spray pulses.

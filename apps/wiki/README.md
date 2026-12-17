@@ -18,9 +18,13 @@ Set `WIKI_BASE_URL` (for example `/fab-mods/`) when the site is not served from 
 | `mods.config.ts` | The mods of the wiki: URL id, folder in `mods/`, description, icon item |
 | `docs/<mod id>/` | The pages of a mod. The sidebar is made from this folder |
 | `docs/<mod id>/changelog.mdx` | The mod's version history, made from the pages |
-| `plugins/mod-data.ts` | Reads name and version (`gradle.properties`), item names (lang files) and item icons (textures) from the mods, collects the version history and writes the search index |
-| `plugins/models.ts` | Resolves block models with their parents into elements and texture URLs, for the 3D icons |
-| `src/lib/render3d.ts` | Renders those models in the browser (three.js) as inventory icons |
+| `plugins/mod-data.ts` | Reads name and version (`gradle.properties`), item names (lang files) and item icons from the mods, compiles the 3D scenes, collects the version history and writes the search index |
+| `plugins/blocks.ts` | Everything about blocks: models and textures of the mods and of Minecraft, block states, Fab Crops plants, formed machines (Blockbench files) |
+| `plugins/models.ts` | Resolves block models with their parents into elements and texture URLs |
+| `plugins/vanilla.ts` | Extracts Minecraft's own models and textures from the client jar |
+| `plugins/scenes.ts`, `plugins/remark-game-scene.ts` | Compile each `<GameScene>` of a page to `scenes/<hash>.json` and point the page to it |
+| `src/lib/render3d.ts` | Renders models in the browser (three.js) as inventory icons |
+| `src/components/GameScene.tsx` | Draws a compiled scene that can be turned and zoomed |
 | `plugins/search-index.ts` | Splits each page into one search entry per section, as plain text |
 | `src/css/custom.css` | The look: dark zinc theme with Inter and JetBrains Mono, after the docs of Effect (effect.website) |
 | `src/components/` | Mod switcher, version badges, `Item`, `VersionHistory` |
@@ -40,8 +44,37 @@ resolved models to `models/` and their textures to `img/textures/`; the browser 
 and shows the flat texture until then. A page about a block (the first entry of `items`) shows it large next to its
 title.
 
-A model whose textures are not in the mods, such as Minecraft's own (the Crop Sticks use `minecraft:block/oak_planks`),
-gets no 3D icon: Minecraft's textures may not be published with the wiki. Flat items (`item/generated`) stay flat.
+Minecraft's own models and textures come from the Minecraft client jar that the Gradle build of the mods downloads
+(`~/.gradle/caches/neoformruntime/artifacts/minecraft_<version>_client.jar`, version from the root `gradle.properties`;
+`MINECRAFT_CLIENT_JAR` sets another path). The build extracts them once to `.generated/vanilla/`. So run a Gradle build
+of the mods once before the first wiki build; without the jar the wiki still builds, without Minecraft's blocks.
+`<Item id="minecraft:...">` in a page gets its icon from there too. Flat items (`item/generated`) stay flat.
+
+## 3D scenes
+
+A `<GameScene>` shows blocks in 3D, as in the GuideME books, and takes the same child tags:
+
+```mdx
+<GameScene zoom="4" interactive={true}>
+  <ImportStructure src="./scenes/blast_furnace_structure.snbt" />
+  <Block x="0" y="1" id="fabcrops:crop_sticks" state="crossed=true" />
+  <BlockAnnotation x="0" y="1">Shown under the pointer.</BlockAnnotation>
+  <IsometricCamera yaw="195" pitch="30" />
+</GameScene>
+```
+
+| Tag | Meaning |
+|---|---|
+| `ImportStructure` | Blocks from a GuideME structure file (SNBT), relative to the page. Keep the files in a `scenes/` folder next to the page |
+| `Block` | One block. `id` with namespace, block state properties in `state` (`a=b,c=d`) |
+| `BlockAnnotation` | Text shown when the pointer is on the block at `x`, `y`, `z`, which gets an outline |
+| `IsometricCamera` | Start view in degrees; default `yaw` 225, `pitch` 30 |
+
+The build resolves each scene to models (block states of the mods and Minecraft) and writes it to `scenes/<hash>.json`.
+Block entities are drawn as in the game where the wiki knows how: Crop Sticks with a `plant` show the crop's plant at
+its `progress`, and a multiblock controller with `managed.isFormed` shows the formed machine from
+`mods/<mod>/src/main/mbd2/<name>/<name>.bbmodel`. The build warns about blocks without a model (for example blocks of other
+mods, such as Create); they are left out. In the browser, drag turns the scene, Ctrl + wheel or the buttons zoom.
 
 ## Search
 
@@ -99,6 +132,7 @@ These work in every page without an import:
 | `<Item id="fabcore:pig_iron" iconOnly />` | Only the icon, for tables |
 | `<Since version="1.1.0" />` | Version badge for a section |
 | `<DocCardList />` | Cards of the pages in a category, in its `index.md` |
+| `<GameScene>` | 3D scene of blocks, see [3D scenes](#3d-scenes) |
 | `<VersionHistory />` | The version history of the mod |
 
 Links between pages are relative paths to the Markdown files, for example `[Converter](./converter.md)`.

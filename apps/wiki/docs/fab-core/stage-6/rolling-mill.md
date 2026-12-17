@@ -22,11 +22,19 @@ status light pulses.
 
 ## Building it
 
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/rolling_mill_structure.snbt" />
+</GameScene>
+
 The Rolling Mill is 5 × 3 × 2 blocks (width × height × depth), all <Item id="fabcore:aluminium_casing" />.
 
 Place the controller, <Item id="fabcore:rolling_mill" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/rolling_mill_formed.snbt" />
+</GameScene>
 
 A four-high stand in the middle: two blue housings with work rolls and backup rolls, the entry and exit roller tables
 to the west and east, and the pinion stand, the motor and the power cabinet at the back. While working, the rolls turn.

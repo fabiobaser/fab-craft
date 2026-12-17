@@ -22,6 +22,11 @@ chute shakes, and you hear water and washed gravel.
 
 ## Building it
 
+<GameScene zoom="4.0" interactive={true}>
+  <ImportStructure src="./scenes/wooden_sluice_structure.snbt" />
+  <IsometricCamera yaw="195" pitch="30" />
+</GameScene>
+
 The Wooden Sluice is 1 block wide, 1 high and 2 deep:
 
 - the controller, <Item id="fabcore:wooden_sluice" />, in front;
@@ -31,6 +36,11 @@ It forms by itself. When it is formed, the slab is hidden under the chute, and a
 screen.
 
 ## Formed
+
+<GameScene zoom="4.0" interactive={true}>
+  <ImportStructure src="./scenes/wooden_sluice_formed.snbt" />
+  <IsometricCamera yaw="195" pitch="30" />
+</GameScene>
 
 A wooden chute with a hopper at its top end, reaching over both blocks. While working, water runs down the chute and
 the chute shakes.

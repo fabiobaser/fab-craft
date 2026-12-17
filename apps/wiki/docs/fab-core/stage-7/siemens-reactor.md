@@ -24,6 +24,10 @@ the silicon rods glow and pulse behind the viewing port.
 
 ## Building it
 
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/siemens_reactor_structure.snbt" />
+</GameScene>
+
 The Siemens Reactor is 3 × 5 × 3 blocks (width × height × depth) of <Item id="fabcore:titanium_casing" />. The centre
 blocks of the second, third and fourth layer may be anything, also air.
 
@@ -31,6 +35,10 @@ Place the controller, <Item id="fabcore:siemens_reactor" />, in the middle of th
 itself.
 
 ## Formed
+
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/siemens_reactor_formed.snbt" />
+</GameScene>
 
 A tall domed steel bell on a base plate, the gas inlet on the west and the offgas outlet on the east, a viewing port
 onto the glowing silicon rods, and cooling water and the power cabinet at the back. While working, the rods glow.

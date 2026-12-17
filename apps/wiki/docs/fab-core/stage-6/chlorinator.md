@@ -24,12 +24,20 @@ column flickers with the glow of the bed and the status light pulses.
 
 ## Building it
 
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="./scenes/chlorinator_structure.snbt" />
+</GameScene>
+
 The Chlorinator is 3 × 4 × 3 blocks (width × height × depth) of <Item id="fabcore:aluminium_casing" />. The centre
 blocks of the second and third layer may be anything, also air.
 
 Place the controller, <Item id="fabcore:chlorinator" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="./scenes/chlorinator_formed.snbt" />
+</GameScene>
 
 A tall fluidised-bed reactor column with the chlorine manifold at its foot on the east side, and the offgas pipe that
 climbs to the condenser across the top, which drains into a receiver. While working, the sight glass flickers.

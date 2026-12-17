@@ -21,6 +21,10 @@ flicker under the electrodes, the electrodes twitch, the sight window glows and 
 
 ## Building it
 
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="./scenes/slag_furnace_structure.snbt" />
+</GameScene>
+
 The Slag Furnace is 3 × 4 × 3 blocks (width × height × depth):
 
 - The bottom two layers are <Item id="fabcore:refractory_bricks" />.
@@ -30,6 +34,10 @@ The Slag Furnace is 3 × 4 × 3 blocks (width × height × depth):
 Place the controller, <Item id="fabcore:slag_furnace" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="./scenes/slag_furnace_formed.snbt" />
+</GameScene>
 
 A round steel vessel lined with refractory, three graphite electrodes through the roof held by arms from a mast at the
 back, and a door with a sight window and the slag tap in front. While working, the arcs flicker and slag runs from

@@ -21,6 +21,10 @@ sight window and the status light pulses.
 
 ## Building it
 
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/vacuum_remelter_structure.snbt" />
+</GameScene>
+
 The Vacuum Remelter is 3 × 5 × 3 blocks (width × height × depth) of <Item id="fabcore:aluminium_casing" />. The
 centre blocks of the second, third and fourth layer may be anything, also air.
 
@@ -28,6 +32,10 @@ Place the controller, <Item id="fabcore:vacuum_remelter" />, in the middle of th
 itself.
 
 ## Formed
+
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/vacuum_remelter_formed.snbt" />
+</GameScene>
 
 A water-cooled copper crucible at the bottom with a sight window on the arc, a tall vacuum chamber, the electrode ram
 between two guide posts on top, the vacuum pump on the west side and the power cabinet at the back. While working, the

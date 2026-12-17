@@ -8,9 +8,22 @@ not count.
 
 ## One Parent: Copy
 
+<GameScene zoom="4">
+  <ImportStructure src="./scenes/copy.snbt" />
+  <BlockAnnotation x="1" y="1">A ripe plant</BlockAnnotation>
+  <BlockAnnotation x="0" y="1">An exact copy of the plant grows here.</BlockAnnotation>
+</GameScene>
+
 The new plant is an exact copy. This is the only way to multiply a bred plant.
 
 ## Two Parents: Cross
+
+<GameScene zoom="4">
+  <ImportStructure src="./scenes/cross.snbt" />
+  <BlockAnnotation x="2" y="1">Parent: Wheat</BlockAnnotation>
+  <BlockAnnotation x="1" y="1">The child grows here.</BlockAnnotation>
+  <BlockAnnotation x="0" y="1">Parent: Potato</BlockAnnotation>
+</GameScene>
 
 For each gene, the child gets one random allele from each parent. With more than two ripe plants around the sticks, two
 random ones are the parents.

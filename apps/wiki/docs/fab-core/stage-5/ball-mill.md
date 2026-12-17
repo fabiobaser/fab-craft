@@ -22,12 +22,20 @@ In the game, the Ball Mill runs on FE. While it works, the drum and the pinion t
 
 ## Building it
 
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/ball_mill_structure.snbt" />
+</GameScene>
+
 The Ball Mill is 5 × 3 × 3 blocks (width × height × depth) of <Item id="fabcore:steel_casing" />. The three blocks in
 the middle of the middle layer (in the centre row, from left to right) may be anything, also air.
 
 Place the controller, <Item id="fabcore:ball_mill" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/ball_mill_formed.snbt" />
+</GameScene>
 
 A drum turning about the east-west axis in two bearings, with a girth gear driven by a pinion from the blue electric
 motor in front, a feed hopper in the west, a discharge hood in the east and the control cabinet at the back. While

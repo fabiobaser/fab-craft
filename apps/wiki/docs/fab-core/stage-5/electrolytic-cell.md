@@ -26,6 +26,10 @@ of FE. While it works, the anodes move, the bath glows along the edges of the cr
 
 ## Building it
 
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/electrolytic_cell_structure.snbt" />
+</GameScene>
+
 The Electrolytic Cell is 5 × 3 × 3 blocks (width × height × depth) of <Item id="fabcore:steel_casing" />. The three
 blocks in the middle of the middle layer (in the centre row, from left to right) may be anything, also air.
 
@@ -33,6 +37,10 @@ Place the controller, <Item id="fabcore:electrolytic_cell" />, in the middle of 
 itself.
 
 ## Formed
+
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/electrolytic_cell_formed.snbt" />
+</GameScene>
 
 A long potline cell: a ribbed steel pot on insulators, the alumina crust with the molten bath glowing between the anode
 rows, ten carbon anodes on copper stems hung from two copper busbars under the anode beam. While working, the bath glows

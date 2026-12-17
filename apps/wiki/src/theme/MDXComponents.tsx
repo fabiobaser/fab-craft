@@ -1,5 +1,6 @@
 import MDXComponents from '@theme-original/MDXComponents';
 import DocCardList from '@theme/DocCardList';
+import GameScene from '@site/src/components/GameScene';
 import Item from '@site/src/components/Item';
 import Since from '@site/src/components/Since';
 import VersionHistory from '@site/src/components/VersionHistory';
@@ -8,6 +9,7 @@ import VersionHistory from '@site/src/components/VersionHistory';
 export default {
   ...MDXComponents,
   DocCardList,
+  GameScene,
   Item,
   Since,
   VersionHistory,

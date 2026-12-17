@@ -6,6 +6,15 @@ items:
   - fabcrops:crop_sticks
   - fabcrops:spade
 ---
+<GameScene zoom="4">
+  <Block x="0" id="minecraft:farmland" />
+  <Block x="2" id="minecraft:farmland" />
+  <Block x="2" y="1" id="fabcrops:crop_sticks" />
+  <Block x="0" y="1" id="fabcrops:crop_sticks" state="crossed=true" />
+  <BlockAnnotation x="2" y="1">Crop Sticks hold one plant.</BlockAnnotation>
+  <BlockAnnotation x="0" y="1">Crossed Crop Sticks are for breeding.</BlockAnnotation>
+</GameScene>
+
 **Simple sticks** hold one plant. Right-click them with a seed to plant it. They can stand on farmland, grass and dirt, but
 each crop grows only on its own soil. All crops so far need farmland.
 

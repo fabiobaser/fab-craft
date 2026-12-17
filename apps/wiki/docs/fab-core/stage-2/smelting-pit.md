@@ -21,12 +21,22 @@ without. While it works, the fire in the front mouth flickers and the melt in th
 
 ## Building it
 
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/smelting_pit_structure.snbt" />
+  <IsometricCamera yaw="195" pitch="30" />
+</GameScene>
+
 The Smelting Pit is 3 × 2 × 3 blocks (width × height × depth) of <Item id="fabcore:fire_bricks" />. The middle
 block of the top layer may be anything, also air.
 
 Place the controller, <Item id="fabcore:smelting_pit" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/smelting_pit_formed.snbt" />
+  <IsometricCamera yaw="195" pitch="30" />
+</GameScene>
 
 A sunken pit with a clay pot in a bed of embers, the fire mouth and tap spout in front and the tuyere for air on the east
 side. While working, the embers flicker and the melt glows.

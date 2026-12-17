@@ -24,6 +24,10 @@ the tap arch flickers and the glowing bloom sits in the arch.
 
 ## Building it
 
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/bloomery_structure.snbt" />
+</GameScene>
+
 The Bloomery is 3 × 3 × 3 blocks (width × height × depth) of <Item id="fabcore:fire_bricks" />:
 
 - Bottom layer: 9 Fire Bricks, with the controller, <Item id="fabcore:bloomery" />, in the middle of the front row.
@@ -33,6 +37,10 @@ The Bloomery is 3 × 3 × 3 blocks (width × height × depth) of <Item id="fabco
 It forms by itself.
 
 ## Formed
+
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/bloomery_formed.snbt" />
+</GameScene>
 
 A clay shaft furnace on a stone base, bound with bronze, with a tap arch in front and the tuyere on the east side. While
 working, the fire burns and the bloom glows in the arch.

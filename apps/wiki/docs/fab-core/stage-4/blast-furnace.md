@@ -27,6 +27,10 @@ car runs up the tower to charge the furnace.
 
 ## Building it
 
+<GameScene zoom="1.3" interactive={true}>
+  <ImportStructure src="./scenes/blast_furnace_structure.snbt" />
+</GameScene>
+
 The Blast Furnace is 5 × 7 × 5 blocks (width × height × depth):
 
 - The bottom six layers are <Item id="fabcore:refractory_bricks" />. In the second to sixth layer, the inner
@@ -36,6 +40,10 @@ The Blast Furnace is 5 × 7 × 5 blocks (width × height × depth):
 Place the controller, <Item id="fabcore:blast_furnace" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="1.3" interactive={true}>
+  <ImportStructure src="./scenes/blast_furnace_formed.snbt" />
+</GameScene>
 
 A refractory hearth, bosh and stack bound with iron bands on a stone foundation, with four columns carrying the mantle. A
 bustle pipe rings the furnace and feeds eight tuyeres. On top sit the receiving hopper, fed by a skip that runs up the

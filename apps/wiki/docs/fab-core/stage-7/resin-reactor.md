@@ -25,6 +25,10 @@ status light pulses.
 
 ## Building it
 
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="./scenes/resin_reactor_structure.snbt" />
+</GameScene>
+
 The Resin Reactor is 3 × 4 × 3 blocks (width × height × depth) of <Item id="fabcore:titanium_casing" />. The centre
 blocks of the second and third layer may be anything, also air.
 
@@ -32,6 +36,10 @@ Place the controller, <Item id="fabcore:resin_reactor" />, in the middle of the 
 itself.
 
 ## Formed
+
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="./scenes/resin_reactor_formed.snbt" />
+</GameScene>
 
 A jacketed stainless reactor vessel on four legs, the agitator motor with its coupling on top, feed pipes, a gauge panel
 in front and the drive cabinet at the back. While working, the agitator drive turns.

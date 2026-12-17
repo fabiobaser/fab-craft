@@ -21,12 +21,20 @@ the die, and the ram returns.
 
 ## Building it
 
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/extrusion_press_structure.snbt" />
+</GameScene>
+
 The Extrusion Press is 5 × 3 × 2 blocks (width × height × depth), all <Item id="fabcore:steel_casing" />.
 
 Place the controller, <Item id="fabcore:extrusion_press" />, in the middle of the front bottom row. It forms by
 itself.
 
 ## Formed
+
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/extrusion_press_formed.snbt" />
+</GameScene>
 
 A horizontal hydraulic press: the main cylinder at the west end, four tie rods to the die platen, the ram and the billet
 container, the die at the east end with the profile coming out over the run-out table, and the blue hydraulic power

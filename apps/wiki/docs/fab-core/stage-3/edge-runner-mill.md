@@ -23,6 +23,10 @@ round the pan.
 
 ## Building it
 
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/edge_runner_mill_structure.snbt" />
+</GameScene>
+
 The Edge Runner Mill is 3 × 2 × 3 blocks (width × height × depth):
 
 - Bottom layer: 9 <Item id="minecraft:stone_bricks" />, with the controller,
@@ -33,6 +37,10 @@ The Edge Runner Mill is 3 × 2 × 3 blocks (width × height × depth):
 The rotation input takes rotation from any side, also from above. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/edge_runner_mill_formed.snbt" />
+</GameScene>
 
 A round stone pan with two millstones on an arm and the drive shaft in the middle. While working, the arm turns and the
 stones roll.

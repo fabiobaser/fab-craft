@@ -23,12 +23,20 @@ the inside glows and smoke rises from the top.
 
 ## Building it
 
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/lime_kiln_structure.snbt" />
+</GameScene>
+
 The Lime Kiln is 3 × 3 × 3 blocks (width × height × depth) of <Item id="minecraft:stone_bricks" />. The block in the
 centre and the middle block of the top layer may be anything, also air.
 
 Place the controller, <Item id="fabcore:lime_kiln" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/lime_kiln_formed.snbt" />
+</GameScene>
 
 A tapering stone shaft kiln with the fire arch in front. While working, the fire burns and the kiln glows.
 

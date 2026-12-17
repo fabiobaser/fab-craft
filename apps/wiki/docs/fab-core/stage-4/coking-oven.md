@@ -22,12 +22,20 @@ rises.
 
 ## Building it
 
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="./scenes/coking_oven_structure.snbt" />
+</GameScene>
+
 The Coking Oven is 3 × 4 × 3 blocks (width × height × depth) of <Item id="fabcore:refractory_bricks" />. The centre
 blocks of the second and third layer may be anything, also air.
 
 Place the controller, <Item id="fabcore:coking_oven" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="./scenes/coking_oven_formed.snbt" />
+</GameScene>
 
 A refractory oven chamber held by iron buckstays and tie rods, with a riveted door in front, charging lids on the roof
 and an ascension pipe into the collecting main. While working, the door seams and peep holes glow.

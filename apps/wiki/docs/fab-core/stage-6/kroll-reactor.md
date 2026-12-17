@@ -29,6 +29,10 @@ the status light pulses.
 
 ## Building it
 
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="./scenes/kroll_reactor_structure.snbt" />
+</GameScene>
+
 The Kroll Reactor is 3 × 4 × 3 blocks (width × height × depth) of <Item id="fabcore:aluminium_casing" />. The centre
 blocks of the second and third layer may be anything, also air.
 
@@ -36,6 +40,10 @@ Place the controller, <Item id="fabcore:kroll_reactor" />, in the middle of the 
 itself.
 
 ## Formed
+
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="./scenes/kroll_reactor_formed.snbt" />
+</GameScene>
 
 A sealed steel retort in a furnace shell with heater bands. Argon (west) and TiCl4 (east) come in through flanged pipes
 in the lid; magnesium chloride is drawn at the back. While working, the heater bands glow.

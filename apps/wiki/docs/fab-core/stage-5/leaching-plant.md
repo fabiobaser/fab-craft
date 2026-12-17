@@ -24,6 +24,10 @@ rake in the settling tank goes round and the status lamp blinks.
 
 ## Building it
 
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="./scenes/leaching_plant_structure.snbt" />
+</GameScene>
+
 The Leaching Plant is 3 × 4 × 3 blocks (width × height × depth) of <Item id="fabcore:steel_casing" />. The centre
 blocks of the second and third layer may be anything, also air.
 
@@ -31,6 +35,10 @@ Place the controller, <Item id="fabcore:leaching_plant" />, in the middle of the
 itself.
 
 ## Formed
+
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="./scenes/leaching_plant_formed.snbt" />
+</GameScene>
 
 A tall stirred digester tank with the stirrer drive on top, a smaller settling tank in front with its rake bridge, pipes
 between them and a control cabinet. While working, the stirrer and the rake turn.

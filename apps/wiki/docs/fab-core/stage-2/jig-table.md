@@ -19,6 +19,11 @@ In the game, the eccentric is driven by Create rotation. While it works, the roc
 
 ## Building it
 
+<GameScene zoom="4.0" interactive={true}>
+  <ImportStructure src="./scenes/jig_table_structure.snbt" />
+  <IsometricCamera yaw="195" pitch="30" />
+</GameScene>
+
 The Jig Table is 2 × 2 × 1 blocks (width × height × depth):
 
 - Bottom right (west): the controller, <Item id="fabcore:jig_table" />.
@@ -28,6 +33,11 @@ The Jig Table is 2 × 2 × 1 blocks (width × height × depth):
 Right and left are seen from the front. Connect Create rotation to the rotation input from the side. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="4.0" interactive={true}>
+  <ImportStructure src="./scenes/jig_table_formed.snbt" />
+  <IsometricCamera yaw="195" pitch="30" />
+</GameScene>
 
 A water box with a sieve and a rocker arm. While working, the eccentric turns and the arm jerks the sieve.
 

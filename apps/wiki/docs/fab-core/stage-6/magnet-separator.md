@@ -22,6 +22,10 @@ In the game, most sand holds no ilmenite. While it works, the drum turns and the
 
 ## Building it
 
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/magnet_separator_structure.snbt" />
+</GameScene>
+
 The Magnet Separator is 3 × 3 × 3 blocks (width × height × depth) of <Item id="fabcore:aluminium_casing" />. The
 block in the centre may be anything, also air.
 
@@ -29,6 +33,10 @@ Place the controller, <Item id="fabcore:magnet_separator" />, in the middle of t
 itself.
 
 ## Formed
+
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/magnet_separator_formed.snbt" />
+</GameScene>
 
 A hopper at the back, an inclined chute onto a magnetic drum between two casing cheeks, and two bins below, one in front
 for the magnetic grains and one at the back for the rest. While working, the drum turns.

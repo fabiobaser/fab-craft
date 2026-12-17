@@ -5,10 +5,12 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import mods from './mods.config';
 import modDataPlugin from './plugins/mod-data';
+import remarkGameScene from './plugins/remark-game-scene';
 
 const repoRoot = path.resolve(__dirname, '../..');
 const generatedStaticDir = path.join(__dirname, '.generated/static');
 fs.mkdirSync(generatedStaticDir, {recursive: true});
+for (const dir of ['models', 'scenes', 'img/textures']) fs.mkdirSync(path.join(generatedStaticDir, dir), {recursive: true});
 
 /** The mod's name from its gradle.properties, for the footer. */
 function modName(folder: string): string {
@@ -54,6 +56,7 @@ const config: Config = {
         routeBasePath: mod.id,
         sidebarPath: './sidebars.ts',
         breadcrumbs: false,
+        beforeDefaultRemarkPlugins: [remarkGameScene],
       },
     ]),
   ],

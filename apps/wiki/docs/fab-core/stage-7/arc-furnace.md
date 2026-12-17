@@ -25,6 +25,10 @@ twitch, the tap glows and the status light pulses.
 
 ## Building it
 
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="./scenes/arc_furnace_structure.snbt" />
+</GameScene>
+
 The Arc Furnace is 3 × 4 × 3 blocks (width × height × depth):
 
 - The bottom two layers are <Item id="fabcore:refractory_bricks" />.
@@ -34,6 +38,10 @@ The Arc Furnace is 3 × 4 × 3 blocks (width × height × depth):
 Place the controller, <Item id="fabcore:arc_furnace" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="./scenes/arc_furnace_formed.snbt" />
+</GameScene>
 
 A refractory shell with a roof through which three big graphite electrodes reach, held in copper contact shoes, a fume
 hood on four posts above it and the transformer at the back. While working, the arcs flicker and the tap glows.

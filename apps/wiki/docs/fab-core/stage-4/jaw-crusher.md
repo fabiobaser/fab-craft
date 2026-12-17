@@ -25,12 +25,20 @@ and crushed ore pours down the chute.
 
 ## Building it
 
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/jaw_crusher_structure.snbt" />
+</GameScene>
+
 The Jaw Crusher is 3 × 3 × 3 blocks (width × height × depth) of <Item id="fabcore:riveted_iron_casing" />. The block
 in the centre may be anything, also air.
 
 Place the controller, <Item id="fabcore:jaw_crusher" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/jaw_crusher_formed.snbt" />
+</GameScene>
 
 A Blake jaw crusher between two riveted cheek plates: the fixed jaw in front, the swing jaw hung from the eccentric shaft
 at the back, a flywheel on each end of the shaft, the feed hopper on top and the discharge chute in front. While working,

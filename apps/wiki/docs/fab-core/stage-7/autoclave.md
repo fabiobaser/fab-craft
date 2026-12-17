@@ -21,12 +21,20 @@ softly while it cures.
 
 ## Building it
 
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/autoclave_structure.snbt" />
+</GameScene>
+
 The Autoclave is 5 × 3 × 3 blocks (width × height × depth) of <Item id="fabcore:titanium_casing" />. The three blocks
 in the middle of the middle layer (in the centre row, from left to right) may be anything, also air.
 
 Place the controller, <Item id="fabcore:autoclave" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/autoclave_formed.snbt" />
+</GameScene>
 
 A horizontal pressure vessel on three saddles, with a dished head at the west end and the big round door at the east
 end, whose locking ring has eight lugs. The control cabinet is at the back and the gas inlet in front. While working,

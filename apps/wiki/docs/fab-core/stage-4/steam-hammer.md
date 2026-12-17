@@ -20,11 +20,19 @@ slowly, falls hard on the anvil, and the exhaust puffs.
 
 ## Building it
 
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="./scenes/steam_hammer_structure.snbt" />
+</GameScene>
+
 The Steam Hammer is 3 × 4 × 2 blocks (width × height × depth), all <Item id="fabcore:riveted_iron_casing" />.
 
 Place the controller, <Item id="fabcore:steam_hammer" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
+
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="./scenes/steam_hammer_formed.snbt" />
+</GameScene>
 
 A Nasmyth steam hammer: a riveted A-frame over the anvil, the steam cylinder on the crown, the piston rod and the heavy
 tup sliding in guides, and the steam pipe at the back. While working, the tup strikes and the exhaust puffs.

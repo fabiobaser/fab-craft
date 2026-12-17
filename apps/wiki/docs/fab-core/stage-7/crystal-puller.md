@@ -21,6 +21,10 @@ and turns, and the melt glows in the viewport.
 
 ## Building it
 
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/crystal_puller_structure.snbt" />
+</GameScene>
+
 The Crystal Puller is 3 × 5 × 3 blocks (width × height × depth) of <Item id="fabcore:titanium_casing" />. The centre
 blocks of the second, third and fourth layer may be anything, also air.
 
@@ -28,6 +32,10 @@ Place the controller, <Item id="fabcore:crystal_puller" />, in the middle of the
 itself.
 
 ## Formed
+
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/crystal_puller_formed.snbt" />
+</GameScene>
 
 A control cabinet carrying the round crucible chamber with a viewport onto the melt. Above the isolation valve rises the
 narrow pull chamber with a window slot in front, and the pull head sits on top, held by a mast at the back. While

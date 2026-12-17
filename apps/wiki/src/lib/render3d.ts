@@ -14,6 +14,11 @@ const SHADE: Record<string, number> = {up: 1, down: 0.5, north: 0.8, south: 0.8,
 const BOX_FACES = ['east', 'west', 'up', 'down', 'south', 'north'];
 
 let three: Promise<typeof import('three')> | undefined;
+
+export function loadThree(): Promise<typeof import('three')> {
+  three ??= import('three');
+  return three;
+}
 let renderer: THREE.WebGLRenderer | undefined;
 const textures = new Map<string, Promise<THREE.Texture>>();
 const icons = new Map<string, Promise<string>>();
@@ -30,8 +35,7 @@ export function renderModelIcon(modelUrl: string): Promise<string> {
 }
 
 async function render(modelUrl: string): Promise<string> {
-  three ??= import('three');
-  const T = await three;
+  const T = await loadThree();
   const model = (await fetch(modelUrl).then((r) => r.json())) as BlockModel;
 
   renderer ??= new T.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
@@ -40,8 +44,7 @@ async function render(modelUrl: string): Promise<string> {
   renderer.outputColorSpace = T.SRGBColorSpace;
 
   const scene = new T.Scene();
-  const root = new T.Group();
-  for (const element of model.elements) root.add(await elementMesh(T, element));
+  const root = await modelGroup(T, model);
 
   // Block coordinates 0..16 with the centre of the block at the origin, then the inventory transform.
   root.position.set(-8, -8, -8);
@@ -76,6 +79,16 @@ async function render(modelUrl: string): Promise<string> {
   return url;
 }
 
+/** A model as three.js meshes, in block coordinates (0 to 16). */
+export async function modelGroup(T: typeof import('three'), model: BlockModel): Promise<THREE.Group> {
+  const group = new T.Group();
+  for (const element of model.elements) group.add(await elementMesh(T, element));
+  return group;
+}
+
+/** Grass and foliage colour of the plains, for faces with a tint index */
+const TINT = [0.47, 0.71, 0.3];
+
 async function elementMesh(T: typeof import('three'), element: ModelElement): Promise<THREE.Object3D> {
   const size = [0, 1, 2].map((i) => Math.max(element.to[i] - element.from[i], 0.001));
   const geometry = new T.BoxGeometry(size[0], size[1], size[2]);
@@ -95,10 +108,10 @@ async function elementMesh(T: typeof import('three'), element: ModelElement): Pr
       [fx, fy] = rotateCorner(fx, fy, face.rotation ?? 0);
       uv.setXY(v, (u1 + fx * (u2 - u1)) / 16, frameV(map, (v1 + fy * (v2 - v1)) / 16));
     }
-    const shade = SHADE[name];
-    materials.push(
-      new T.MeshBasicMaterial({map, color: new T.Color(shade, shade, shade), transparent: true, alphaTest: 0.1, side: T.FrontSide}),
-    );
+    const shade = element.shade === false ? 1 : SHADE[name];
+    const [r, g, b] = face.tint ? TINT.map((c) => c * shade) : [shade, shade, shade];
+    const color = new T.Color().setRGB(r, g, b, T.SRGBColorSpace);
+    materials.push(new T.MeshBasicMaterial({map, color, transparent: true, alphaTest: 0.1, side: T.FrontSide}));
   }
   uv.needsUpdate = true;
   const mesh = new T.Mesh(geometry, materials);
@@ -107,6 +120,21 @@ async function elementMesh(T: typeof import('three'), element: ModelElement): Pr
     (element.from[1] + element.to[1]) / 2,
     (element.from[2] + element.to[2]) / 2,
   );
+  if (element.transforms?.length) {
+    // Blockbench: each rotation turns about its origin in the order Z, Y, X; bones wrap their elements.
+    let object: THREE.Object3D = mesh;
+    for (const {origin, angles} of element.transforms) {
+      const pivot = new T.Group();
+      pivot.position.set(...origin);
+      object.position.sub(pivot.position);
+      pivot.add(object);
+      pivot.rotation.set(...(angles.map((a) => T.MathUtils.degToRad(a)) as [number, number, number]), 'ZYX');
+      const outer = new T.Group();
+      outer.add(pivot);
+      object = outer;
+    }
+    return object;
+  }
   const rotation = element.rotation;
   if (!rotation || !rotation.angle) return mesh;
   // Turn about the element's origin.
@@ -156,7 +184,7 @@ function frameV(map: THREE.Texture, v: number): number {
   return 1 - v / frames;
 }
 
-function texture(T: typeof import('three'), url: string): Promise<THREE.Texture> {
+export function texture(T: typeof import('three'), url: string): Promise<THREE.Texture> {
   let result = textures.get(url);
   if (!result) {
     result = new T.TextureLoader().loadAsync(url).then((map) => {

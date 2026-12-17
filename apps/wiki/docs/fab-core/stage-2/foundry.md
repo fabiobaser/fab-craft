@@ -21,6 +21,10 @@ While it works, the ladle on the crane tilts over the mould, pours, and the cast
 
 ## Building it
 
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/foundry_structure.snbt" />
+</GameScene>
+
 The Foundry is 3 × 2 × 2 blocks (width × height × depth). Seen from the front:
 
 - Right column (west): 4 <Item id="fabcore:fire_bricks" />, the hearth.
@@ -33,6 +37,10 @@ The Foundry is 3 × 2 × 2 blocks (width × height × depth). Seen from the fron
 It forms by itself.
 
 ## Formed
+
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="./scenes/foundry_formed.snbt" />
+</GameScene>
 
 A fire-brick hearth in the west and a casting table of copper-bound planks with a clay mould on it, under a ladle on a
 crane. While working, the ladle tilts and pours.

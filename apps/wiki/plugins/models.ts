@@ -85,7 +85,7 @@ export function resolveBlockModel(
   const outElements: ModelElement[] = [];
   for (const element of elements) {
     const faces: Record<string, ModelFace> = {};
-    for (const [name, face] of Object.entries<ModelFace>(element.faces ?? {})) {
+    for (const [name, face] of Object.entries<ModelFace & {tintindex?: number}>(element.faces ?? {})) {
       const id = resolveVariable(face.texture);
       if (!id) return undefined;
       if (!urls[id]) {
@@ -93,9 +93,9 @@ export function resolveBlockModel(
         if (!file) return undefined;
         urls[id] = publish(id, file);
       }
-      faces[name] = {uv: face.uv, texture: urls[id], rotation: face.rotation};
+      faces[name] = {uv: face.uv, texture: urls[id], rotation: face.rotation, tint: face.tintindex !== undefined || undefined};
     }
-    outElements.push({from: element.from, to: element.to, rotation: element.rotation, faces});
+    outElements.push({from: element.from, to: element.to, rotation: element.rotation, shade: element.shade, faces});
   }
   return {elements: outElements, gui: gui ?? (isBlock || elements ? DEFAULT_BLOCK_GUI : undefined)};
 }
