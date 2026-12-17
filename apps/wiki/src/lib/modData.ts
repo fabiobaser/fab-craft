@@ -17,6 +17,8 @@ export type ModInfo = {
   version: string;
   description: string;
   icon?: string;
+  /** URL of the icon item's block model */
+  iconModel?: string;
   history: HistoryEntry[];
 };
 
@@ -24,6 +26,8 @@ export type ItemInfo = {
   name: string;
   /** URL of the texture */
   icon?: string;
+  /** URL of the resolved block model (src/lib/blockModel.ts), for a 3D icon */
+  model?: string;
   /** Page whose front matter lists this item */
   permalink?: string;
 };

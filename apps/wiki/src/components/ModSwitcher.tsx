@@ -4,6 +4,7 @@ import Link from '@docusaurus/Link';
 import {useLocation} from '@docusaurus/router';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import {useModData, type ModInfo} from '@site/src/lib/modData';
+import {useModelIcon} from '@site/src/lib/useModelIcon';
 import styles from './ModSwitcher.module.css';
 
 /** The mod whose docs are open, from the first part of the URL path. */
@@ -16,8 +17,10 @@ export function useActiveMod(): ModInfo | undefined {
 }
 
 export function ModIcon({mod, size = 20}: {mod: ModInfo; size?: number}) {
-  return mod.icon ? (
-    <img className={styles.icon} src={mod.icon} alt="" width={size} height={size} />
+  const modelIcon = useModelIcon(mod.iconModel);
+  const icon = modelIcon ?? mod.icon;
+  return icon ? (
+    <img className={clsx(styles.icon, modelIcon && styles.icon3d)} src={icon} alt="" width={size} height={size} />
   ) : (
     <span className={styles.iconFallback} style={{width: size, height: size}}>
       {mod.name.replace(/^Fab /, '').charAt(0)}

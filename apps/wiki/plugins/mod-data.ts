@@ -7,6 +7,7 @@ import type {HistoryEntry, ItemInfo, ModData, ModInfo} from '../src/lib/modData'
 import {fallbackItemName} from '../src/lib/itemName';
 import type {SearchDoc} from '../src/lib/search';
 import {searchDocs} from './search-index';
+import {modelReader, resolveBlockModel} from './models';
 
 export type Options = {
   /** Root of the fab-mods repository */
@@ -36,6 +37,8 @@ export default function modDataPlugin(context: LoadContext, rawOptions: unknown)
       return mods.flatMap((mod) => [
         path.join(modDir(mod), 'gradle.properties'),
         path.join(assetsDir(mod), '*/lang/en_us.json'),
+        path.join(assetsDir(mod), '*/models/**/*.json'),
+        path.join(modDir(mod), 'src/main/mbd2/*/*_controller.json'),
       ]);
     },
 
@@ -46,6 +49,7 @@ export default function modDataPlugin(context: LoadContext, rawOptions: unknown)
       for (const mod of mods) {
         Object.assign(items, readItems(assetsDir(mod), iconDir, context.baseUrl));
       }
+      addModels(items, mods.map((mod) => ({dir: modDir(mod), assets: assetsDir(mod)})), generatedStaticDir, context.baseUrl);
       const loadedMods = mods.map((mod) => {
         const props = readProperties(path.join(modDir(mod), 'gradle.properties'));
         if (!props.mod_version) throw new Error(`mods/${mod.folder}/gradle.properties has no mod_version`);
@@ -55,6 +59,7 @@ export default function modDataPlugin(context: LoadContext, rawOptions: unknown)
           version: props.mod_version,
           description: mod.description,
           icon: items[mod.icon]?.icon,
+          iconModel: items[mod.icon]?.model,
         };
       });
       return {mods: loadedMods, items};
@@ -199,4 +204,78 @@ function findTexture(assets: string, model: any): {namespace: string; path: stri
 function splitId(id: string): [string, string] {
   const i = id.indexOf(':');
   return i < 0 ? ['minecraft', id] : [id.slice(0, i), id.slice(i + 1)];
+}
+
+/**
+ * Adds a 3D model to every item that is a block with geometry: blocks with a cube or element model, and the
+ * controllers of the Multiblocked2 machines (src/main/mbd2/<name>/<name>_controller.json). The resolved models are
+ * written to models/<namespace>/<path>.json in the static folder, their textures to img/textures/.
+ */
+function addModels(
+  items: Record<string, ItemInfo>,
+  mods: {dir: string; assets: string}[],
+  staticDir: string,
+  baseUrl: string,
+) {
+  const assetDirs = mods.map((m) => m.assets);
+  const mbd2Dirs = mods.map((m) => path.join(m.dir, 'src/main/mbd2'));
+  const readModel = modelReader(assetDirs);
+  fs.rmSync(path.join(staticDir, 'models'), {recursive: true, force: true});
+  fs.rmSync(path.join(staticDir, 'img/textures'), {recursive: true, force: true});
+
+  const findTexture = (id: string): string | undefined => {
+    const [ns, p] = splitId(id);
+    for (const assets of assetDirs) {
+      const file = path.join(assets, ns, 'textures', `${p}.png`);
+      if (fs.existsSync(file)) return file;
+    }
+    // Multiblock textures stay in the machine's folder until the build moves them.
+    const multiblock = p.match(/^block\/multiblock\/([^/]+)\/(.+)$/);
+    if (multiblock) {
+      for (const dir of mbd2Dirs) {
+        const file = path.join(dir, multiblock[1], `${multiblock[2]}.png`);
+        if (fs.existsSync(file)) return file;
+      }
+    }
+    return undefined;
+  };
+  const publish = (id: string, file: string): string => {
+    const [ns, p] = splitId(id);
+    const target = path.join(staticDir, 'img/textures', ns, `${p}.png`);
+    if (!fs.existsSync(target)) {
+      fs.mkdirSync(path.dirname(target), {recursive: true});
+      fs.copyFileSync(file, target);
+    }
+    return `${baseUrl}img/textures/${ns}/${p}.png`;
+  };
+  const write = (id: string, model: unknown) => {
+    const [ns, p] = splitId(id);
+    const target = path.join(staticDir, 'models', ns, `${p}.json`);
+    fs.mkdirSync(path.dirname(target), {recursive: true});
+    fs.writeFileSync(target, JSON.stringify(model));
+    (items[id] ??= {name: id}).model = `${baseUrl}models/${ns}/${p}.json`;
+  };
+
+  for (const assets of assetDirs) {
+    if (!fs.existsSync(assets)) continue;
+    for (const ns of fs.readdirSync(assets)) {
+      const dir = path.join(assets, ns, 'models/item');
+      if (!fs.existsSync(dir)) continue;
+      for (const file of fs.readdirSync(dir)) {
+        if (!file.endsWith('.json')) continue;
+        const model = resolveBlockModel(readJson(path.join(dir, file)), readModel, findTexture, publish);
+        if (model) write(`${ns}:${file.slice(0, -5)}`, model);
+      }
+    }
+  }
+  for (const [i, dir] of mbd2Dirs.entries()) {
+    if (!fs.existsSync(dir)) continue;
+    const modId = readProperties(path.join(mods[i].dir, 'gradle.properties')).mod_id;
+    for (const name of fs.readdirSync(dir)) {
+      const json = readJson(path.join(dir, name, `${name}_controller.json`));
+      if (!json) continue;
+      const model = resolveBlockModel(json, readModel, findTexture, publish);
+      if (model) write(`${modId}:${name}`, model);
+    }
+  }
 }

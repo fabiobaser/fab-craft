@@ -21,6 +21,20 @@
   background: var(--ifm-color-emphasis-200);
 }
 
+/* A rendered block fills its image; the flat texture before it is a little smaller, like a block in a slot */
+.icon3d {
+  image-rendering: auto;
+  width: 1.6em;
+  height: 1.6em;
+  margin: -0.1em 0;
+}
+
+table .icon3d {
+  width: 2.25em;
+  height: 2.25em;
+  margin: -0.125em;
+}
+
 table .icon,
 table .placeholder {
   width: 2em;

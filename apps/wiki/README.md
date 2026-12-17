@@ -19,6 +19,8 @@ Set `WIKI_BASE_URL` (for example `/fab-mods/`) when the site is not served from 
 | `docs/<mod id>/` | The pages of a mod. The sidebar is made from this folder |
 | `docs/<mod id>/changelog.mdx` | The mod's version history, made from the pages |
 | `plugins/mod-data.ts` | Reads name and version (`gradle.properties`), item names (lang files) and item icons (textures) from the mods, collects the version history and writes the search index |
+| `plugins/models.ts` | Resolves block models with their parents into elements and texture URLs, for the 3D icons |
+| `src/lib/render3d.ts` | Renders those models in the browser (three.js) as inventory icons |
 | `plugins/search-index.ts` | Splits each page into one search entry per section, as plain text |
 | `src/css/custom.css` | The look: dark zinc theme with Inter and JetBrains Mono, after the docs of Effect (effect.website) |
 | `src/components/` | Mod switcher, version badges, `Item`, `VersionHistory` |
@@ -28,6 +30,18 @@ Set `WIKI_BASE_URL` (for example `/fab-mods/`) when the site is not served from 
 
 1. Add an entry to `mods.config.ts`.
 2. Create `docs/<id>/index.md` (with `sidebar_label: Overview`) and copy `changelog.mdx` from another mod.
+
+## Block icons
+
+Items that are blocks with a model are shown in 3D, as in the inventory of the game: blocks with a cube model
+(`minecraft:block/cube_all`, `cube`, `cube_column`, `cube_bottom_top`, `orientable`), blocks with their own elements, and
+the controllers of the multiblocks (`mods/<mod>/src/main/mbd2/<name>/<name>_controller.json`). The build writes the
+resolved models to `models/` and their textures to `img/textures/`; the browser renders each one once with three.js
+and shows the flat texture until then. A page about a block (the first entry of `items`) shows it large next to its
+title.
+
+A model whose textures are not in the mods, such as Minecraft's own (the Crop Sticks use `minecraft:block/oak_planks`),
+gets no 3D icon: Minecraft's textures may not be published with the wiki. Flat items (`item/generated`) stay flat.
 
 ## Search
 

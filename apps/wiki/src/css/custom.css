@@ -503,3 +503,31 @@ blockquote {
     font-size: 1.6rem;
   }
 }
+
+/* Page title with the block the page is about */
+.doc-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.doc-title-icon {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: -0.5rem -0.25rem -0.5rem -0.5rem;
+  animation: doc-title-icon-in 0.25s ease-out;
+}
+
+@keyframes doc-title-icon-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (max-width: 996px) {
+  .doc-title-icon {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+}
