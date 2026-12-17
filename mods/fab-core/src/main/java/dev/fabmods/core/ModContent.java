@@ -32,6 +32,31 @@ public final class ModContent {
             BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.SAND));
     public static final DeferredItem<BlockItem> FIRE_BRICKS_ITEM = ITEMS.registerSimpleBlockItem(FIRE_BRICKS);
 
+    // Stage 2 (bronze): clay moulds for the Foundry, fired from fire clay. A mould is not used up when casting.
+    public static final DeferredItem<Item> UNFIRED_INGOT_MOULD = ITEMS.registerSimpleItem("unfired_ingot_mould");
+    public static final DeferredItem<Item> INGOT_MOULD = ITEMS.registerSimpleItem("ingot_mould");
+    public static final DeferredItem<Item> UNFIRED_PLATE_MOULD = ITEMS.registerSimpleItem("unfired_plate_mould");
+    public static final DeferredItem<Item> PLATE_MOULD = ITEMS.registerSimpleItem("plate_mould");
+    public static final DeferredItem<Item> UNFIRED_ROD_MOULD = ITEMS.registerSimpleItem("unfired_rod_mould");
+    public static final DeferredItem<Item> ROD_MOULD = ITEMS.registerSimpleItem("rod_mould");
+    public static final DeferredItem<Item> UNFIRED_GEAR_MOULD = ITEMS.registerSimpleItem("unfired_gear_mould");
+    public static final DeferredItem<Item> GEAR_MOULD = ITEMS.registerSimpleItem("gear_mould");
+
+    // Stage 3 (iron): the bloomery chain. Ground ore is roasted, then reduced to a bloom that the Hammer Mill forges.
+    public static final DeferredItem<Item> GROUND_IRON_ORE = ITEMS.registerSimpleItem("ground_iron_ore");
+    public static final DeferredItem<Item> ROASTED_IRON_ORE = ITEMS.registerSimpleItem("roasted_iron_ore");
+    public static final DeferredItem<Item> QUICKLIME = ITEMS.registerSimpleItem("quicklime");
+    public static final DeferredItem<Item> IRON_BLOOM = ITEMS.registerSimpleItem("iron_bloom");
+    public static final DeferredItem<Item> SLAG = ITEMS.registerSimpleItem("slag");
+
+    // Building blocks of the stage 2 and stage 3 machines: planks bound with metal bands.
+    public static final DeferredBlock<Block> COPPER_BOUND_PLANKS = BLOCKS.registerSimpleBlock("copper_bound_planks",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.5F, 4.0F));
+    public static final DeferredItem<BlockItem> COPPER_BOUND_PLANKS_ITEM = ITEMS.registerSimpleBlockItem(COPPER_BOUND_PLANKS);
+    public static final DeferredBlock<Block> BRONZE_BOUND_PLANKS = BLOCKS.registerSimpleBlock("bronze_bound_planks",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(3.0F, 5.0F));
+    public static final DeferredItem<BlockItem> BRONZE_BOUND_PLANKS_ITEM = ITEMS.registerSimpleBlockItem(BRONZE_BOUND_PLANKS);
+
     /**
      * Fab Core's own tab: every item with the namespace fabcore, also the machine items Multiblocked2 registers for
      * Fab Core's definitions, in the order they were registered.

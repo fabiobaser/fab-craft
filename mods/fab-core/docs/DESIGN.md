@@ -36,6 +36,20 @@ The modpack's technology follows a plan by material, in stages, each opened by a
   - Inputs that the support machines will provide later get real ports now: Create rotation like the Stamp Mill for the Washing Trommel, Jig Table, Edge Runner Mill and Hammer Mill; steam as a fluid port; electricity as a Mekanism energy port.
   - Air of the Bellows Bank is an optional boost: the Smelting Pit, Crucible Furnace and Bloomery get a fluid port for a new fluid Compressed Air (Fab Core) and work faster with it, but also work without.
   - Recipes, durations, sizes and port positions are Claude's proposals and stay **Open** until the user has checked them.
+- **Built:** The materials of stages 2 and 3 that FTB Materials lacks, with placeholder textures (drawn by `.claude/skills/new-multiblock/scripts/examples/stage2_3_textures.py`). Recipes are JSON in `data/fabcore/recipe`.
+  | Material | ID | Made by |
+  |---|---|---|
+  | Clay moulds (ingot, plate, rod, gear) | `fabcore:<shape>_mould`, unfired `fabcore:unfired_<shape>_mould` | Fire Clay shaped like the mould (ingot `F F / FFF`, plate `FFF / FFF`, rod three in a column, gear a ring of four), fired in the vanilla furnace (400 ticks) or the Clay Kiln |
+  | Ground Iron Ore | `fabcore:ground_iron_ore` | Edge Runner Mill |
+  | Roasted Iron Ore | `fabcore:roasted_iron_ore` | Roasting Kiln |
+  | Quicklime | `fabcore:quicklime` | Lime Kiln |
+  | Iron Bloom, Slag | `fabcore:iron_bloom`, `fabcore:slag` | Bloomery |
+  | Copper-Bound Planks, Bronze-Bound Planks (blocks, axe) | `fabcore:copper_bound_planks`, `fabcore:bronze_bound_planks` | 4 planks and 4 copper or bronze ingots (`#c:ingots/...`) → 4 |
+  | Molten Copper, Molten Tin, Molten Bronze, Compressed Air (fluids with block and bucket) | `fabcore:molten_copper` ..., buckets `fabcore:<fluid>_bucket` | Smelting Pit, Crucible Furnace; Compressed Air later the Bellows Bank |
+
+  The fluids are drawn with the water textures in their own colour (`fluid/client/ModFluidsClient`). The molten metals glow (light 12), are heavy and hot like lava; Compressed Air is lighter than air.
+- **Open:** Claude's proposal changed one agreed point: stage 2 machines are built from **copper**-bound planks, not bronze-bound ones, because bronze only exists after the Foundry, the gate of stage 2, and the Washing Trommel and Jig Table come before it. Bronze-bound planks are the building block of stage 3.
+- **Open:** Whether the moulds wear out (durability) instead of lasting for ever. Mekanism chemicals and electricity are not needed in stages 2–3, so none were added.
 - **Open:** The Crude Blast Furnace (below) smelts raw iron with coal and stands before everything else; the stage plan has iron only in stage 3 (Bloomery). Whether it is dropped, moved to stage 3 or becomes one of the stage 1–2 machines.
 
 ## Multiblocks

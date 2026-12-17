@@ -2,6 +2,7 @@ package dev.fabmods.core;
 
 import com.mojang.logging.LogUtils;
 import dev.fabmods.core.compat.create.KineticColumns;
+import dev.fabmods.core.fluid.ModFluids;
 import dev.fabmods.core.multiblock.Mbd2Definitions;
 import dev.fabmods.core.multiblock.RepeatedColumns;
 import dev.fabmods.core.sound.ModSounds;
@@ -18,6 +19,7 @@ public class FabCore {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public FabCore(IEventBus modEventBus, ModContainer modContainer) {
+        ModFluids.register(modEventBus);
         ModContent.register(modEventBus);
         ModSounds.register(modEventBus, modContainer);
         Mbd2Definitions.register(modEventBus, modContainer);
