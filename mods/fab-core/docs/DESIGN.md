@@ -29,6 +29,13 @@ The modpack's technology follows a plan by material, in stages, each opened by a
   | `fire_brick` (vanilla furnace) | 1 Unfired Fire Brick, 400 ticks (twice a vanilla brick) | 1 Fire Brick |
   | `fire_bricks` (shaped, 2 × 2) | 4 Fire Bricks | 1 Fire Bricks block |
 - **Open:** The recipes above are a first proposal: whether Fire Clay takes sand, gravel or flint, the amounts, and whether the Unfired Fire Brick needs more than one Fire Clay. Also stairs, slab and wall for Fire Bricks.
+- **Decided:** The remaining multiblocks of stages 1–3 are made next, without the support machines (Charcoal Pit, Bellows Bank, Waterwheel Array): Washing Trommel, Jig Table, Smelting Pit, Crucible Furnace, Foundry (stage 2), Edge Runner Mill, Roasting Kiln, Lime Kiln, Bloomery, Hammer Mill (stage 3).
+  - Primitive look like the Clay Kiln and the Stamp Mill (stone, wood, bricks, more iron in stage 3), each animated with GeckoLib (`idle`, `working`).
+  - Built from vanilla blocks and Fire Bricks, with a few new building blocks only where needed (for example a bronze-bound block for stage 2 and an iron casing for stage 3).
+  - Materials FTB Materials lacks (intermediate products such as iron bloom or slag, building blocks, fluids) are registered in Java in Fab Core, like the fire clay ceramics. Liquids are NeoForge fluids of Fab Core; gases are Mekanism chemicals, reusing Mekanism's where they exist.
+  - Inputs that the support machines will provide later get real ports now: Create rotation like the Stamp Mill for the Washing Trommel, Jig Table, Edge Runner Mill and Hammer Mill; steam as a fluid port; electricity as a Mekanism energy port.
+  - Air of the Bellows Bank is an optional boost: the Smelting Pit, Crucible Furnace and Bloomery get a fluid port for a new fluid Compressed Air (Fab Core) and work faster with it, but also work without.
+  - Recipes, durations, sizes and port positions are Claude's proposals and stay **Open** until the user has checked them.
 - **Open:** The Crude Blast Furnace (below) smelts raw iron with coal and stands before everything else; the stage plan has iron only in stage 3 (Bloomery). Whether it is dropped, moved to stage 3 or becomes one of the stage 1–2 machines.
 
 ## Multiblocks

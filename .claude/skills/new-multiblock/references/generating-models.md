@@ -16,6 +16,10 @@ How the parts fit together:
 - Keep the generated file reproducible: seeded `random.Random`, never Python's `hash()` of strings (it changes on every run).
 - Writing the file as a Blockbench project instead of the exported model keeps it editable: the user opens it, changes it, and exports from Blockbench.
 
+## Exporting without Blockbench
+
+[scripts/geoexport.py](../scripts/geoexport.py) writes what Blockbench's GeckoLib plugin exports: `python -I geoexport.py <model.bbmodel> <out folder>` gives `<name>.geo.json`, `<name>.animation.json` and the embedded texture `<name>.png`. It reads both project layouts (Blockbench 4 keeps the bone fields in `outliner`, Blockbench 5 in a separate list `groups`). [scripts/geoexport_check.py](../scripts/geoexport_check.py) compares its model with a Blockbench export; the Clay Kiln, Crude Blast Furnace, Stamp Mill and Wooden Sluice match bone for bone and UV for UV (only `visible_bounds` differ, which Blockbench takes from its viewport). Animations match for linear and catmullrom keyframes; it refuses `step` keyframes except a single one at time 0 (hiding a bone), because Blockbench exports a jump with a step keyframe by dropping the keyframe before it (seen in the Wooden Sluice's `bit_2`). For a jump, put two linear keyframes 0.01 s apart instead.
+
 Once the user has edited the file in Blockbench, it is theirs: change it by hand, or ask before you regenerate it, which would throw their edits away.
 
 ## Looking at a model without Blockbench
