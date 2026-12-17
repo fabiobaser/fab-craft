@@ -84,6 +84,8 @@ This happens in game, by the user. Remind them of:
 
 The definitions land in `<instance>/ldlib2/assets/mbd2/<kind>/`, their resources in `<instance>/ldlib2/assets/fabcore/mbd2/<kind>/` (see above). To change them without the editor (Minecraft closed, or the editor saves over it), use [scripts/nbtio.py](scripts/nbtio.py): it loads and saves the uncompressed NBT byte for byte and keeps tag types; copy a finished machine's parts (traits, UI, recipe logic) from its `.mb` as a template. Read them with `python -I scripts/nbtdump.py <file> [max list items]` (prints NBT as a tree; the `.mb` is long because of the UI, so filter or search the output).
 
+To make many machines without the editor, [scripts/mbd2gen.py](scripts/mbd2gen.py) generates `.mb`, `.rt`, fuel `.rt`, `.cm` (Create input), predicates and GeckoLib renderer from a short spec (pattern layers, key, traits, recipes) with copies of finished machines in `scripts/templates/` as the base. [scripts/examples/stage2_3_machines.py](scripts/examples/stage2_3_machines.py) is the worked example (ten machines, models and exports included). The output is unchecked in game until the user forms each machine once.
+
 Settings that are easy to get wrong in the editor:
 
 - **Item slot traits:** every trait has a `recipeHandlerIO`. Input slots need `IN`, output slots `OUT`. An output slot left on `IN` (the default) means the recipe finds no place for its output and never starts, without any message. `capabilityIO` (which sides pipes may use) and `guiIO` are separate settings.
