@@ -154,9 +154,11 @@ MACHINES = [
 
 def build(gen, instance, repo, machines, models):
     """Writes every machine's MBD2 files, its Blockbench project in the repository (mods/fab-core/src/main/mbd2/<name>),
-    the GeckoLib export of it in the instance's KubeJS assets, and its block names in the instance's language file."""
+    the GeckoLib export of it in the instance's KubeJS assets, and its block and recipe type names in Fab Core's
+    language file (shipped with Fab Core, so the guide book and EMI show them too)."""
     kubejs = os.path.join(instance, 'kubejs', 'assets', 'fabcore')
-    lang_path = os.path.join(kubejs, 'lang', 'en_us.json')
+    lang_path = os.path.join(repo, 'mods', 'fab-core', 'src', 'main', 'resources', 'assets', 'fabcore', 'lang',
+                             'en_us.json')
     with open(lang_path, encoding='utf-8') as f:
         lang = json.load(f)
     tmp = os.path.join(instance, 'ldlib2', 'export_tmp')
@@ -164,6 +166,7 @@ def build(gen, instance, repo, machines, models):
         name = m['name']
         gen.machine(m)
         lang[f'block.fabcore.{name}'] = m['title']
+        lang[f'recipe_type.fabcore.{name}'] = m['title']
         if 'rotation' in m:
             lang[f'block.fabcore.{name}_input'] = f'{m["title"]} Rotation Input'
         folder = os.path.join(repo, 'mods', 'fab-core', 'src', 'main', 'mbd2', name)
@@ -181,7 +184,7 @@ def build(gen, instance, repo, machines, models):
     if os.path.isdir(tmp):
         os.rmdir(tmp)
     with open(lang_path, 'w', encoding='utf-8', newline='\n') as f:
-        json.dump(lang, f, indent=2)
+        json.dump(lang, f, indent=2, ensure_ascii=False)
         f.write('\n')
     for p in gen.written:
         print(os.path.relpath(p, instance))

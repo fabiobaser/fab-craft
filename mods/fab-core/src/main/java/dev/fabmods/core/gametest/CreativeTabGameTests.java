@@ -27,9 +27,14 @@ public class CreativeTabGameTests {
         var vendingMachine = BuiltInRegistries.ITEM.get(FabCore.id("vending_machine"));
         helper.assertTrue(items.stream().anyMatch(stack -> stack.is(vendingMachine)),
                 "The Fab Core tab has no vending machine");
+        // besides Fab Core's items only the guide book, which is GuideME's item with Fab Core's guide id
         helper.assertTrue(items.stream().map(ItemStack::getItem).map(BuiltInRegistries.ITEM::getKey)
-                        .allMatch(key -> key.getNamespace().equals(FabCore.MOD_ID)),
+                        .allMatch(key -> key.getNamespace().equals(FabCore.MOD_ID) || key.toString().equals("guideme:guide")),
                 "The Fab Core tab holds items of other mods");
+        if (net.neoforged.fml.ModList.get().isLoaded("guideme")) {
+            helper.assertTrue(items.stream().anyMatch(stack -> ItemStack.isSameItemSameComponents(stack,
+                    dev.fabmods.core.compat.guideme.GuideBook.item())), "The Fab Core tab has no guide book");
+        }
         helper.succeed();
     }
 }

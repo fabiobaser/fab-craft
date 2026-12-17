@@ -1,5 +1,6 @@
 package dev.fabmods.core;
 
+import dev.fabmods.core.compat.guideme.GuideBook;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -12,6 +13,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -98,16 +100,21 @@ public final class ModContent {
     public static final DeferredItem<BlockItem> TITANIUM_CASING_ITEM = ITEMS.registerSimpleBlockItem(TITANIUM_CASING);
 
     /**
-     * Fab Core's own tab: every item with the namespace fabcore, also the machine items Multiblocked2 registers for
+     * Fab Core's own tab: the guide book (with GuideME), then every item with the namespace fabcore, also the machine items Multiblocked2 registers for
      * Fab Core's definitions, in the order they were registered.
      */
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = CREATIVE_TABS.register("fabcore",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.fabcore"))
                     .icon(() -> new ItemStack(FIRE_BRICKS_ITEM.get()))
-                    .displayItems((parameters, output) -> BuiltInRegistries.ITEM.stream()
-                            .filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(FabCore.MOD_ID))
-                            .forEach(output::accept))
+                    .displayItems((parameters, output) -> {
+                        if (ModList.get().isLoaded("guideme")) {
+                            output.accept(GuideBook.item());
+                        }
+                        BuiltInRegistries.ITEM.stream()
+                                .filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(FabCore.MOD_ID))
+                                .forEach(output::accept);
+                    })
                     .build());
 
     private ModContent() {

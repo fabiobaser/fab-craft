@@ -112,6 +112,17 @@ public class MaterialsGameTests {
         helper.succeed();
     }
 
+    /** With GuideME (the development runs load it), a book and a fire brick make the Fab Core guide. */
+    @GameTest(template = "gametest_empty")
+    public static void bookAndFireBrickMakeTheGuide(GameTestHelper helper) {
+        if (net.neoforged.fml.ModList.get().isLoaded("guideme")) {
+            ItemStack result = craft(helper, grid(2, 1, net.minecraft.world.item.Items.BOOK, ModContent.FIRE_BRICK.get()));
+            ItemStack guide = dev.fabmods.core.compat.guideme.GuideBook.item();
+            helper.assertTrue(ItemStack.isSameItemSameComponents(result, guide), "Book and fire brick gave " + result);
+        }
+        helper.succeed();
+    }
+
     private static CraftingInput grid(int w, int h, Item... items) {
         List<ItemStack> stacks = new ArrayList<>();
         for (Item item : items) {

@@ -59,6 +59,24 @@ def resource(kind, file):
     return f'file(./ldlib2/assets/fabcore/mbd2/{kind}/{file})'
 
 
+# ---------------------------------------------------------------- controller look and UI title
+
+def set_controller_model(definition, name):
+    """The controller's own block model (`fabcore:block/multiblock/<name>_controller`, from
+    examples/controller_models.py) for the root state: the placed block before it forms, and the item."""
+    definition['stateMachine']['root']['renderer'] = C({'_enable': B(True), 'value': C({
+        'data': C({'modelLocation': S(f'fabcore:block/multiblock/{name}_controller')}), 'type': S('json_model')})})
+
+
+def set_ui_title(definition, name):
+    """The machine UI's title label (the template's 'Machine UI') shows the machine's name."""
+    for n in ui_nodes(definition['machineSettings']['uiTemplate']):
+        if n['type'].v == 'label' and 'text' in n['data'].v and n['data']['text'].t == 10:
+            t = n['data']['text']
+            if 'translate' in t.v and t['translate'].v in ('Machine UI', f'block.fabcore.{name}'):
+                t['translate'] = S(f'block.fabcore.{name}')
+
+
 # ---------------------------------------------------------------- UI helpers
 
 def ui_nodes(tag):
@@ -399,6 +417,7 @@ class Generator:
         d = data['definition']
         d['id'] = S(f'fabcore:{name}')
         d['recipeLogicSettings']['recipeType'] = S(f'fabcore:{name}')
+        set_controller_model(d, name)
         # states: base -> formed (renderer) -> working (light, fx) -> waiting; formed -> suspend
         base = d['stateMachine']['root']
         formed = base['children'].v[1][0]
@@ -441,6 +460,7 @@ class Generator:
         ms = d['machineSettings']
         ms['traitDefinitions'] = L(10, specs)
         self.machine_ui(ms['uiTemplate'], traits, m.get('fuel'))
+        set_ui_title(d, name)
         return self.save(mb, 'mbd2', 'multiblock', f'{name}.mb')
 
     def machine(self, m):

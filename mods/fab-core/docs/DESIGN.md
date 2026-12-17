@@ -10,7 +10,8 @@ Fab Core holds what more than one mod of the modpack could use.
 | Sounds | **Built** | See [Sounds](#sounds) |
 | Machine effects (Photon) | **Planned** | See [Effects](#effects) |
 | Multiblocks with Multiblocked2 | **Built** | See [Multiblocks](#multiblocks) |
-| Creative tab | **Built** | Tab "Fab Core" (`fabcore:fabcore`, icon Fire Bricks) with every item of the namespace `fabcore`, also the machine items of the Multiblocked2 definitions |
+| Creative tab | **Built** | Tab "Fab Core" (`fabcore:fabcore`, icon Fire Bricks) with the guide book (with GuideME) and every item of the namespace `fabcore`, also the machine items of the Multiblocked2 definitions |
+| Guide book (GuideME) | **Built** | See [Guide book](#guide-book) |
 | Fire clay ceramics | **Built** | See [Primitive stages](#primitive-stages) |
 | Shared items | **Open** | Which further items, and which mods use them |
 
@@ -197,6 +198,8 @@ The first multiblocks are made with Multiblocked2 (MBD2): structure, logic and t
   | `*.<kind>.nbt` | `mbd2/<kind>/<file>`, for example `mbd2/predicate/` |
 
   Two folders may hold the same file (for example a predicate both use) if the copies are equal; different files for the same place stop the build.
+- **Built:** Each multiblock controller has its own static block model, so the controller block (placed, before the structure forms) and its item show which machine it is: `fabcore:block/multiblock/<name>_controller`, made by the skill's `scripts/examples/controller_models.py` into `src/main/mbd2/<name>/` (`<name>_controller.bbmodel`, `.json`, `.png`). It is the renderer of the root state of the `.mb` (type `json_model`). Not the formed model made smaller, but one feature that names the machine on the front.
+- **Built:** The names of the machines and of their recipe types (`block.fabcore.<name>`, `recipe_type.fabcore.<name>`, shown by EMI) are in Fab Core's language file, not in the instance's KubeJS assets. The machine UI's title shows the machine's name (`block.fabcore.<name>`).
 - **Built:** Models and textures of multiblocks are resources of Fab Core, because LDLib2 loads a model by its location through the normal Minecraft model loader. A model in `<game dir>/ldlib2/assets/mbd2/...` is not found. The model location in MBD2 is `fabcore:block/multiblock/<model file name>`; the model refers to its textures as `fabcore:block/multiblock/<folder>/<texture>` (in Blockbench: namespace `fabcore`, folder `block/multiblock/<folder>`).
 - **Built:** Vending machine model (`fabcore:block/multiblock/vending_machine`): 2 blocks wide, 3 high, 1 deep, front facing north, with an animated screen. Relative to the block the model belongs to, it reaches one block to the east, one down and one up.
 - **Open:** What the vending machine does, and which block of it is the controller.
@@ -209,6 +212,14 @@ The first multiblocks are made with Multiblocked2 (MBD2): structure, logic and t
 - **Built:** MBD2 (and with it LDLib2) is a required dependency of Fab Core. Its classes may be used anywhere in Fab Core, not only in a `compat` package.
 - **Built:** `gradlew :fab-core:importMultiblocks` brings finished recipe types and machines from the playground instance into Fab Core. It copies every `.rt`, `.mb` and `.sm` with a `fabcore:` ID into the folder `src/main/mbd2/<path of the ID>/`, together with every resource it refers to (also inside those resources). The reference is changed to where the build puts the resource, `mbd2/<kind>/<file name>` (the kind from the name, `x.predicate.nbt` is a `predicate`). Resources whose name has no kind are not copied, and the task says so. The code is `Mbd2Importer` in `build-logic`.
 - **Built:** Fab Core compiles against MBD2 `21.1.1.a` (an alpha version) from the FirstDark Maven; the development runs also load LDLib2 and KilaGraph.
+
+## Guide book
+
+- **Decided:** Fab Core has a GuideME guide book (`fabcore:guide`) that explains every multiblock machine: one page per machine with what it does and how the real process works, the structure to build in 3D, the formed machine in 3D, its inputs and outputs and its default recipes; an overview page per stage and a start page.
+- **Built:** GuideME is optional (`compat/guideme/GuideBook`, `compileOnly` plus `localRuntime`). The book is crafted from a book and a Fire Brick (`data/fabcore/recipe/guide.json`, only with GuideME) and is in the creative tab. Its pages are in `assets/fabcore/guides/fabcore/guide/`: `index.md`, `stage-<n>.md`, `machines/<name>.md`.
+- **Built:** The 3D scenes are generated from the machine definitions by the skill's `scripts/examples/guide_scenes.py` into `machines/scenes/`: `<name>_structure.snbt` (the blocks to build, from the `.mb` pattern, the first block state each predicate allows) and `<name>_formed.snbt` (the controller alone with the block entity data of a formed machine in the state `working`, `managed: {isFormed: 1b, machineState: "working"}`, so MBD2 draws the formed model with its working animation). GuideME frames a scene around its visible blocks and entities, so the formed scene gets two invisible `minecraft:marker` entities in opposite corners of the structure. The script also puts the scenes into the pages where they have the lines `<!-- structure scene -->` and `<!-- formed scene -->`. Run it again after a structure changes.
+- **Open (found while writing the guide):** gaps in the chain with the current default recipes. Nothing makes copper or iron clusters (`ftbmaterials:copper_cluster`, `iron_cluster`), which the Clay Kiln, Smelting Pit and Edge Runner Mill need; the Wooden Sluice's recipe is raw iron → iron chunk (like the Stamp Mill), not chunks → clusters as planned, and it runs on its own, not by hand. Nothing grinds coal coke into `ftbmaterials:coal_coke_dust` for the Sinter Plant. Nothing makes argon (Mekanism has none; the Air Separator is not built) or Compressed Air (the Bellows Bank is not built). No Fab Core machine makes iron or steel rods for the casings. Aluminium plates come only from the Rolling Mill, which needs Aluminium Casing. The Stamp Mill's recipe has 100 strokes (100 s at 60 RPM), probably meant as ticks. The instance still has test definitions (`new.rt`, `test-furnace`, `test_multiblock`).
+- **Open:** The pages list the default recipes as text; a modpack that changes recipes has to change the pages too. GuideME cannot show MBD2 recipes itself.
 
 ## Effects
 

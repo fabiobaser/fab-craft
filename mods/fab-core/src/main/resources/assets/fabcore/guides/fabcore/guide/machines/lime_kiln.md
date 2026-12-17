@@ -1,0 +1,62 @@
+---
+navigation:
+  parent: stage-3.md
+  title: Lime Kiln
+  icon: fabcore:lime_kiln
+  position: 3
+item_ids:
+  - fabcore:lime_kiln
+---
+
+# Lime Kiln
+
+The Lime Kiln burns calcite into quicklime. Quicklime is the flux of the [Bloomery](bloomery.md) and the
+[Blast Furnace](blast_furnace.md), and it goes into <ItemLink id="fabcore:refractory_bricks" />.
+
+## How it works
+
+Calcite and limestone are calcium carbonate. Heated to about 900 °C, calcium carbonate gives off carbon dioxide and
+leaves calcium oxide: quicklime. The process is called calcination. It needs a lot of heat for a long time, so lime
+kilns are tall shafts: limestone is filled in at the top, sinks slowly through the hot zone and is drawn out as burnt
+lime at the bottom, where the fire is. A shaft kiln can run for weeks without stopping.
+
+In a furnace, quicklime is a flux. It bonds with the sand and clay in the ore and turns them into a slag that melts
+easily and runs off, instead of clogging the furnace.
+
+In the game, the kiln burns <ItemLink id="minecraft:charcoal" />. While it works, the fire in the front arch flickers,
+the inside glows and smoke rises from the top.
+
+## Building it
+
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="scenes/lime_kiln_structure.snbt" />
+</GameScene>
+
+The Lime Kiln is 3 × 3 × 3 blocks (width × height × depth) of <ItemLink id="minecraft:stone_bricks" />. The block in the
+centre and the middle block of the top layer may be anything, also air.
+
+Place the controller, <ItemLink id="fabcore:lime_kiln" />, in the middle of the front bottom row. It forms by itself.
+
+## Formed
+
+<GameScene zoom="3.0" interactive={true}>
+  <ImportStructure src="scenes/lime_kiln_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="3" y="3" z="3" />
+</GameScene>
+
+A tapering stone shaft kiln with the fire arch in front. While working, the fire burns and the kiln glows.
+
+## Inputs and outputs
+
+- 1 input slot
+- 1 output slot
+- 1 fuel slot for <ItemLink id="minecraft:charcoal" />; one charcoal burns for 40 s
+
+## Recipes
+
+| Input | Output | Time |
+|---|---|---|
+| <ItemLink id="minecraft:calcite" /> | 2 <ItemLink id="fabcore:quicklime" /> | 10 s |
+
+Next: [Bloomery](bloomery.md), [Sinter Plant](sinter_plant.md), [Blast Furnace](blast_furnace.md)

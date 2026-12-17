@@ -1,0 +1,30 @@
+---
+navigation:
+  parent: index.md
+  title: "Stage 5: Aluminium"
+  icon: fabcore:electrolytic_cell
+  position: 5
+---
+
+# Stage 5: Aluminium
+
+Aluminium is common in the ground but holds on to its oxygen so tightly that no fire can free it. It takes two
+processes: the Bayer process makes pure alumina (aluminium oxide) from bauxite, and the Hall-Héroult process splits the
+alumina with electric current.
+
+The chain: the [Ball Mill](machines/ball_mill.md) grinds bauxite into a slurry, the
+[Leaching Plant](machines/leaching_plant.md) dissolves the alumina out of it, the [Calciner](machines/calciner.md) burns
+the hydrate into alumina, and the [Electrolytic Cell](machines/electrolytic_cell.md), the gate machine of this stage,
+makes aluminium. The [Extrusion Press](machines/extrusion_press.md) shapes aluminium into profiles.
+
+The Leaching Plant and the Electrolytic Cell also make magnesium from brine. Stage 6 needs it for titanium.
+
+The machines are built from <ItemLink id="fabcore:steel_casing" />, the Calciner also from
+<ItemLink id="fabcore:refractory_bricks" />.
+
+What this stage unlocks:
+
+- <ItemLink id="ftbmaterials:aluminum_ingot" /> for the <ItemLink id="fabcore:aluminium_casing" /> of stage 6.
+- <ItemLink id="fabcore:magnesium_ingot" /> and chlorine for the titanium chain.
+
+<SubPages />

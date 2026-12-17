@@ -19,6 +19,9 @@ dependencies {
     // Optional: gases of the later stages are Mekanism chemicals (compat/mekanism); the development runs load Mekanism.
     compileOnly "mekanism:Mekanism:${mekanism_version}:api"
     localRuntime "mekanism:Mekanism:${mekanism_version}"
+    // Optional: the guide book of the machines (compat/guideme).
+    compileOnly "maven.modrinth:guideme:${guideme_version}"
+    localRuntime "maven.modrinth:guideme:${guideme_version}"
 }
 
 repositories {

@@ -1,0 +1,76 @@
+---
+navigation:
+  parent: stage-4.md
+  title: Blast Furnace
+  icon: fabcore:blast_furnace
+  position: 4
+item_ids:
+  - fabcore:blast_furnace
+---
+
+# Blast Furnace
+
+The Blast Furnace smelts iron ore with coke into liquid pig iron. It is the largest machine of stage 4.
+
+## How it works
+
+A blast furnace is a tall shaft lined with refractory bricks. Ore, coke and lime are charged at the top in layers and
+sink slowly down the shaft. At the bottom, hot air, the blast, is blown in through a ring of nozzles, the tuyeres. The
+coke burns in the blast and reaches about 2000 °C. With little oxygen left, it burns to carbon monoxide, and this hot
+gas rises through the charge and takes the oxygen out of the iron ore on the way. Lower down the reduced iron takes up
+carbon from the coke and melts.
+
+At the bottom, in the hearth, two liquids collect. The lime has bonded with the waste rock into slag, which is lighter
+and floats on the iron. Both are tapped through holes in the hearth: the iron into the runner, the slag aside. A blast
+furnace runs without a break for years.
+
+The iron from a blast furnace is pig iron. It holds about 4 % carbon, which makes it hard and brittle. The
+[Converter](converter.md) turns it into steel.
+
+In the game, the Blast Furnace runs on FE. While it works, the tuyere eyes glow, iron runs from the tap hole and the skip
+car runs up the tower to charge the furnace.
+
+## Building it
+
+<GameScene zoom="1.3" interactive={true}>
+  <ImportStructure src="scenes/blast_furnace_structure.snbt" />
+</GameScene>
+
+The Blast Furnace is 5 × 7 × 5 blocks (width × height × depth):
+
+- The bottom six layers are <ItemLink id="fabcore:refractory_bricks" />. In the second to sixth layer, the inner
+  3 × 3 blocks may be anything, also air: that is the shaft.
+- The top layer is <ItemLink id="fabcore:riveted_iron_casing" />.
+
+Place the controller, <ItemLink id="fabcore:blast_furnace" />, in the middle of the front bottom row. It forms by itself.
+
+## Formed
+
+<GameScene zoom="1.3" interactive={true}>
+  <ImportStructure src="scenes/blast_furnace_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="5" y="7" z="5" />
+</GameScene>
+
+A refractory hearth, bosh and stack bound with iron bands on a stone foundation, with four columns carrying the mantle. A
+bustle pipe rings the furnace and feeds eight tuyeres. On top sit the receiving hopper, fed by a skip that runs up the
+tower on the east side, and the gas pipes to the dust catcher at the back. While working, the tuyeres glow, the tap runs
+and the skip goes up and down.
+
+## Inputs and outputs
+
+- 3 input slots
+- 2 output slots
+- FE storage of 50 000 FE
+
+## Recipes
+
+| Input | Output | Time | Power |
+|---|---|---|---|
+| 2 <ItemLink id="fabcore:iron_sinter" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> + <ItemLink id="fabcore:quicklime" /> | 2 <ItemLink id="fabcore:pig_iron" />, <ItemLink id="fabcore:slag" /> | 15 s | 128 FE/t |
+| 2 <ItemLink id="ftbmaterials:iron_chunk" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> + <ItemLink id="fabcore:quicklime" /> | 2 <ItemLink id="fabcore:pig_iron" />, <ItemLink id="fabcore:slag" /> | 20 s | 128 FE/t |
+
+Sinter makes the same pig iron faster than chunks.
+
+Before: [Sinter Plant](sinter_plant.md), [Jaw Crusher](jaw_crusher.md), [Coking Oven](coking_oven.md). Next:
+[Converter](converter.md)

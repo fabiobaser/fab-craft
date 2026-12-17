@@ -1,0 +1,64 @@
+---
+navigation:
+  parent: stage-4.md
+  title: Steam Hammer
+  icon: fabcore:steam_hammer
+  position: 6
+item_ids:
+  - fabcore:steam_hammer
+---
+
+# Steam Hammer
+
+The Steam Hammer forges iron and steel ingots into plates, and steel plates into steel beams.
+
+## How it works
+
+James Nasmyth built the first steam hammer in 1839, to forge the huge paddle shaft of a steamship. A steam cylinder sits
+on top of a heavy frame, and its piston rod carries the hammer block, the tup. Steam let in under the piston lifts the
+tup; when the steam is let out, the tup falls on the work on the anvil. Because the operator controls the steam, the
+hammer can strike with full force or so gently that it cracks an egg in a glass without breaking the glass. That made it
+possible to forge pieces far larger than any water-driven hammer could.
+
+In the game, the Steam Hammer takes steam as a Mekanism gas and FE for its valves and pumps. While it works, the tup rises
+slowly, falls hard on the anvil, and the exhaust puffs.
+
+## Building it
+
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="scenes/steam_hammer_structure.snbt" />
+</GameScene>
+
+The Steam Hammer is 3 × 4 × 2 blocks (width × height × depth), all <ItemLink id="fabcore:riveted_iron_casing" />.
+
+Place the controller, <ItemLink id="fabcore:steam_hammer" />, in the middle of the front bottom row. It forms by itself.
+
+## Formed
+
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="scenes/steam_hammer_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="3" y="4" z="2" />
+</GameScene>
+
+A Nasmyth steam hammer: a riveted A-frame over the anvil, the steam cylinder on the crown, the piston rod and the heavy
+tup sliding in guides, and the steam pipe at the back. While working, the tup strikes and the exhaust puffs.
+
+## Inputs and outputs
+
+- 1 input slot
+- 1 gas tank of 16 000 mB for steam
+- 1 output slot
+- FE storage of 50 000 FE
+
+Steam comes from Mekanism, for example from a Boiler, or from Mekanism Diesel Generators.
+
+## Recipes
+
+| Input | Output | Time | Power |
+|---|---|---|---|
+| <ItemLink id="ftbmaterials:steel_ingot" /> + 250 mB Steam | <ItemLink id="ftbmaterials:steel_plate" /> | 5 s | 64 FE/t |
+| <ItemLink id="minecraft:iron_ingot" /> + 250 mB Steam | <ItemLink id="ftbmaterials:iron_plate" /> | 4 s | 64 FE/t |
+| 2 <ItemLink id="ftbmaterials:steel_plate" /> + 500 mB Steam | <ItemLink id="fabcore:steel_beam" /> | 8 s | 64 FE/t |
+
+Before: [Converter](converter.md)
