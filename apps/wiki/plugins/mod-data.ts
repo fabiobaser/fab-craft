@@ -4,6 +4,9 @@ import GithubSlugger from 'github-slugger';
 import type {LoadContext, Plugin} from '@docusaurus/types';
 import type {ModConfig} from '../mods.config';
 import type {HistoryEntry, ItemInfo, ModData, ModInfo} from '../src/lib/modData';
+import {fallbackItemName} from '../src/lib/itemName';
+import type {SearchDoc} from '../src/lib/search';
+import {searchDocs} from './search-index';
 
 export type Options = {
   /** Root of the fab-mods repository */
@@ -61,6 +64,7 @@ export default function modDataPlugin(context: LoadContext, rawOptions: unknown)
       const loaded = allContent['mod-data']?.default as Loaded;
       const items = structuredClone(loaded.items);
       const docsPlugins = allContent['docusaurus-plugin-content-docs'] ?? {};
+      const searchPages: Parameters<typeof searchDocs>[0][] = [];
       const modsWithHistory: ModInfo[] = loaded.mods.map((mod) => {
         const content = docsPlugins[mod.id] as
           | {loadedVersions: {docs: {title: string; permalink: string; source: string; frontMatter: Record<string, unknown>}[]}[]}
@@ -75,10 +79,16 @@ export default function modDataPlugin(context: LoadContext, rawOptions: unknown)
             items[id] = {...(items[id] ?? {name: id}), permalink: doc.permalink};
           }
           const file = path.join(context.siteDir, doc.source.replace(/^@site[\\/]/, ''));
-          history.push(...readSinceTags(fs.readFileSync(file, 'utf8'), doc.title, doc.permalink));
+          const source = fs.readFileSync(file, 'utf8');
+          history.push(...readSinceTags(source, doc.title, doc.permalink));
+          searchPages.push({modId: mod.id, modName: mod.name, title: doc.title, permalink: doc.permalink, source});
         }
         return {...mod, history};
       });
+      const itemName = (id: string) => (items[id]?.name && items[id].name !== id ? items[id].name : fallbackItemName(id));
+      const search: SearchDoc[] = searchPages.flatMap((page) => searchDocs(page, itemName));
+      fs.writeFileSync(path.join(generatedStaticDir, 'search-index.json'), JSON.stringify(search));
+
       const data: ModData = {mods: modsWithHistory, items};
       actions.setGlobalData(data);
     },

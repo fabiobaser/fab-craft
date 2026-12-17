@@ -18,15 +18,23 @@ Set `WIKI_BASE_URL` (for example `/fab-mods/`) when the site is not served from 
 | `mods.config.ts` | The mods of the wiki: URL id, folder in `mods/`, description, icon item |
 | `docs/<mod id>/` | The pages of a mod. The sidebar is made from this folder |
 | `docs/<mod id>/changelog.mdx` | The mod's version history, made from the pages |
-| `plugins/mod-data.ts` | Reads name and version (`gradle.properties`), item names (lang files) and item icons (textures) from the mods, and collects the version history |
+| `plugins/mod-data.ts` | Reads name and version (`gradle.properties`), item names (lang files) and item icons (textures) from the mods, collects the version history and writes the search index |
+| `plugins/search-index.ts` | Splits each page into one search entry per section, as plain text |
 | `src/css/custom.css` | The look: dark zinc theme with Inter and JetBrains Mono, after the docs of Effect (effect.website) |
 | `src/components/` | Mod switcher, version badges, `Item`, `VersionHistory` |
-| `src/theme/` | Changes to the Docusaurus theme: mod switcher in the navbar, version badge under the page title, components every page can use |
+| `src/theme/` | Changes to the Docusaurus theme: mod switcher in the navbar, version badge under the page title, components every page can use, search |
 
 ### Adding a mod
 
 1. Add an entry to `mods.config.ts`.
 2. Create `docs/<id>/index.md` (with `sidebar_label: Overview`) and copy `changelog.mdx` from another mod.
+
+## Search
+
+The search button in the navbar, `Ctrl K` (`⌘ K`) or `/` opens a search over all mods, with hits of the open mod first.
+It runs in the browser with [MiniSearch](https://github.com/lucaong/minisearch): the build writes `search-index.json`
+with one entry per page intro and per `##`/`###` section, and the dialog loads it when it opens for the first time. New
+pages are found without any further step.
 
 ## Writing pages
 
