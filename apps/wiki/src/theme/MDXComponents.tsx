@@ -1,0 +1,14 @@
+import MDXComponents from '@theme-original/MDXComponents';
+import DocCardList from '@theme/DocCardList';
+import Item from '@site/src/components/Item';
+import Since from '@site/src/components/Since';
+import VersionHistory from '@site/src/components/VersionHistory';
+
+// Components every page can use without an import.
+export default {
+  ...MDXComponents,
+  DocCardList,
+  Item,
+  Since,
+  VersionHistory,
+};

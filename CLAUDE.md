@@ -7,6 +7,20 @@ Monorepo for the mods of Fabio's modpack: Minecraft 1.21.1, NeoForge 21.1 and Ja
 | [fab-core](mods/fab-core) | Fab Core: shared items, blocks and systems (such as multiblocks) for the other mods |
 | [fab-crops](mods/fab-crops) | Fab Crops: crop breeding with genomes |
 
+Apps that are not mods are in `apps/`:
+
+| Folder | App |
+|---|---|
+| [wiki](apps/wiki) | The official wiki of all mods: Docusaurus (React), English only. Its [README](apps/wiki/README.md) says how to write pages |
+
+## Wiki
+
+Every mod has its pages in `apps/wiki/docs/<mod id>/`. The wiki reads mod names, versions, item names and icons from the mods themselves.
+
+- When you build or change something players see, update its wiki page in the same change, like the guide book pages.
+- A page about something new gets `since: "<version>"` in its front matter; a new section of an existing page gets `<Since version="<version>" />` under its heading. Use the `mod_version` that will release it. The badge then shows "Coming in version ..." until that version is in `gradle.properties`.
+- Run `npm run build` in `apps/wiki` to check the pages; it fails on broken links.
+
 ## Build
 
 All mods share one Gradle build:
@@ -45,6 +59,8 @@ Run them in the repository root; `<mod>` is the folder name in `mods/`, for exam
 | `./gradlew :<mod>:deploy` | Build the mod and replace the old version in the playground instance. Close Minecraft first. |
 | `./gradlew :<mod>:runGameTestServer` | Run the game tests of the mod without a window |
 | `./gradlew :<mod>:runClient` | Start a development client with the mod |
+| `npm start --prefix apps/wiki` | Start the wiki on http://localhost:3000 (run `npm install --prefix apps/wiki` once) |
+| `npm run build --prefix apps/wiki` | Build the wiki and check its links |
 | `./gradlew build` | Build all mods |
 
 `deploy` needs the file `local.properties` in the repository root, which is not in version control:

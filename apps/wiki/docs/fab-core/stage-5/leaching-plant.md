@@ -1,0 +1,56 @@
+---
+title: Leaching Plant
+sidebar_position: 2
+since: "0.10.0"
+items:
+  - fabcore:leaching_plant
+---
+The Leaching Plant dissolves the alumina out of bauxite slurry and leaves the red mud behind. It also makes magnesium
+chloride from brine for the titanium chain.
+
+## How it works
+
+**Bauxite.** Leaching means dissolving the wanted part of an ore and leaving the rest. In the Bayer process the bauxite
+slurry is heated with caustic soda (sodium hydroxide) in tall, stirred tanks, the digesters. The aluminium hydroxide in
+the bauxite dissolves; the iron oxides and sand do not. In settling tanks the undissolved rest sinks to the bottom as red
+mud, coloured by its iron, and slow rakes push it out. The clear liquor is cooled and seeded with a few crystals, and
+pure aluminium hydroxide, alumina hydrate, crystallises out of it.
+
+**Brine.** Sea water and salt lakes hold a lot of magnesium. Adding lime makes it settle out as magnesium hydroxide, and
+hydrochloric acid dissolves that into magnesium chloride. This is the old Dow process for magnesium.
+
+In the game, sodium (a Mekanism gas) stands for the caustic soda. While it works, the stirrer in the digester turns, the
+rake in the settling tank goes round and the status lamp blinks.
+
+## Building it
+
+The Leaching Plant is 3 × 4 × 3 blocks (width × height × depth) of <Item id="fabcore:steel_casing" />. The centre
+blocks of the second and third layer may be anything, also air.
+
+Place the controller, <Item id="fabcore:leaching_plant" />, in the middle of the front bottom row. It forms by
+itself.
+
+## Formed
+
+A tall stirred digester tank with the stirrer drive on top, a smaller settling tank in front with its rake bridge, pipes
+between them and a control cabinet. While working, the stirrer and the rake turn.
+
+## Inputs and outputs
+
+- 1 input slot
+- 1 input tank of 8000 mB for slurry
+- 2 gas tanks of 16 000 mB each
+- 2 output slots
+- FE storage of 50 000 FE
+
+Sodium, brine and hydrogen chloride come from Mekanism: an Electrolytic Separator splits brine into sodium and chlorine,
+and a Chemical Infuser makes hydrogen chloride from hydrogen and chlorine.
+
+## Recipes
+
+| Input | Output | Time | Power |
+|---|---|---|---|
+| 1000 mB Bauxite Slurry + 200 mB Sodium | 2 <Item id="fabcore:alumina_hydrate" />, <Item id="fabcore:red_mud" /> | 10 s | 128 FE/t |
+| 1000 mB Brine + 200 mB Hydrogen Chloride + <Item id="fabcore:quicklime" /> | <Item id="fabcore:magnesium_chloride" /> | 8 s | 96 FE/t |
+
+Before: [Ball Mill](./ball-mill.md). Next: [Calciner](./calciner.md), [Electrolytic Cell](./electrolytic-cell.md)

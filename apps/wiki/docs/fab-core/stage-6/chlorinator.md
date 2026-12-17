@@ -1,0 +1,53 @@
+---
+title: Chlorinator
+sidebar_position: 3
+since: "0.10.0"
+items:
+  - fabcore:chlorinator
+---
+The Chlorinator turns titanium slag into titanium tetrachloride, a liquid from which the
+[Kroll Reactor](./kroll-reactor.md) makes titanium metal.
+
+## How it works
+
+Titanium oxide cannot be reduced with carbon like iron oxide. Instead it is turned into a chloride first. In a tall
+reactor column, a bed of fine slag and coke is kept floating by chlorine gas blown in from below: a fluidised bed, which
+behaves almost like a boiling liquid. At about 1000 °C the chlorine and the carbon together take the titanium out of its
+oxide. Titanium tetrachloride (TiCl4) forms, which is a gas at this heat, and the carbon leaves as carbon dioxide.
+
+The hot gas climbs out of the top of the column to a condenser, where it cools to a clear liquid; TiCl4 boils at 136 °C.
+Other metals in the slag form chlorides too, and are separated by distillation, so the TiCl4 is very pure. It fumes
+strongly in moist air.
+
+In the game, the Chlorinator takes chlorine as a Mekanism gas and runs on FE. While it works, the sight glass on the
+column flickers with the glow of the bed and the status light pulses.
+
+## Building it
+
+The Chlorinator is 3 × 4 × 3 blocks (width × height × depth) of <Item id="fabcore:aluminium_casing" />. The centre
+blocks of the second and third layer may be anything, also air.
+
+Place the controller, <Item id="fabcore:chlorinator" />, in the middle of the front bottom row. It forms by itself.
+
+## Formed
+
+A tall fluidised-bed reactor column with the chlorine manifold at its foot on the east side, and the offgas pipe that
+climbs to the condenser across the top, which drains into a receiver. While working, the sight glass flickers.
+
+## Inputs and outputs
+
+- 2 input slots
+- 1 gas tank of 16 000 mB for chlorine
+- 1 output tank of 8000 mB for titanium tetrachloride
+- FE storage of 50 000 FE
+
+Chlorine comes from the [Electrolytic Cell](../stage-5/electrolytic-cell.md), or from Mekanism (an Electrolytic Separator splits
+brine into sodium and chlorine).
+
+## Recipes
+
+| Input | Output | Time | Power |
+|---|---|---|---|
+| <Item id="fabcore:titanium_slag" /> + <Item id="ftbmaterials:coal_coke_gem" /> + 500 mB Chlorine | 500 mB Titanium Tetrachloride | 10 s | 192 FE/t |
+
+Before: [Slag Furnace](./slag-furnace.md). Next: [Kroll Reactor](./kroll-reactor.md)

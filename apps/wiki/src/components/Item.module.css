@@ -1,0 +1,36 @@
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  vertical-align: bottom;
+}
+
+.icon,
+.placeholder {
+  width: 1.4em;
+  height: 1.4em;
+  flex: none;
+  image-rendering: pixelated;
+  object-fit: cover;
+  object-position: top;
+}
+
+.placeholder {
+  display: inline-block;
+  border-radius: 0.2em;
+  background: var(--ifm-color-emphasis-200);
+}
+
+table .icon,
+table .placeholder {
+  width: 2em;
+  height: 2em;
+}
+
+.link:hover {
+  text-decoration: none;
+}
+
+.link:hover span span {
+  text-decoration: underline;
+}

@@ -1,0 +1,64 @@
+.hero {
+  padding: 4rem 0 3rem;
+  background:
+    linear-gradient(135deg, rgba(47, 133, 90, 0.14), rgba(201, 123, 63, 0.1)),
+    var(--ifm-background-color);
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.tagline {
+  max-width: 40rem;
+  font-size: 1.2rem;
+  color: var(--ifm-color-emphasis-800);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.75rem;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.card:hover {
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--ifm-global-shadow-md);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.card p {
+  flex: 1;
+  margin: 1rem 0;
+  color: var(--ifm-color-emphasis-800);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.cardTitle {
+  margin: 0;
+}
+
+.version {
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.more {
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+}

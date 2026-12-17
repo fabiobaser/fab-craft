@@ -1,0 +1,50 @@
+---
+title: Clay Kiln
+sidebar_position: 3
+since: "0.8.3"
+items:
+  - fabcore:clay_kiln
+---
+The Clay Kiln is the gate machine of stage 1. It smelts copper and fires Fire Bricks, the building block of the furnaces
+of stage 2.
+
+## How it works
+
+The Clay Kiln is a bottle kiln, the kind of kiln potteries used for centuries. The fire burns in a firebox at the bottom.
+The hot gases rise through the round chamber, where the goods stand, and leave through the narrow chimney neck at the
+top. The bottle shape makes a strong draught, so the fire gets enough air to reach about 1000 °C without bellows.
+
+That heat is enough for two things. Clay that is fired turns into hard, heat-proof ceramic: the water is driven out and
+the clay minerals fuse. And copper, which melts at 1085 °C, can be won from a rich, clean ore concentrate with charcoal,
+which takes the oxygen out of the copper ore.
+
+In the game, the kiln burns <Item id="minecraft:charcoal" />. While it works, flames flicker in the fire mouth, the
+spy holes and the chimney throat glow, and smoke rises from the chimney.
+
+## Building it
+
+The Clay Kiln is 3 × 3 × 3 blocks (width × height × depth) of <Item id="fabcore:fire_bricks" />. The block in the
+centre and the middle block of the top layer may be anything, also air.
+
+Place the controller, <Item id="fabcore:clay_kiln" />, in the middle of the front bottom row. The kiln forms by itself.
+
+## Formed
+
+A bottle kiln of tan fire bricks on a darker plinth, with two iron hoops, a spy hole on each side and a hollow chimney
+neck. The controller is the fire mouth with an iron door. While working, the fire burns and the openings glow.
+
+## Inputs and outputs
+
+- 1 input slot
+- 1 output slot
+- 1 fuel slot for <Item id="minecraft:charcoal" />; one charcoal burns for 40 s
+
+## Recipes
+
+| Input | Output | Time |
+|---|---|---|
+| <Item id="ftbmaterials:copper_cluster" /> | <Item id="minecraft:copper_ingot" /> | 8 s |
+| <Item id="fabcore:unfired_fire_brick" /> | <Item id="fabcore:fire_brick" /> | 10 s |
+
+Before: [Stamp Mill](./stamp-mill.md), [Wooden Sluice](./wooden-sluice.md). Next stage: [Washing Trommel](../stage-2/washing-trommel.md),
+[Smelting Pit](../stage-2/smelting-pit.md)

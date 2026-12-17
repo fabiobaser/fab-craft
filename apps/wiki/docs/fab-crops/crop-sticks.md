@@ -1,0 +1,26 @@
+---
+title: Crop Sticks
+sidebar_position: 10
+since: "0.3.0"
+items:
+  - fabcrops:crop_sticks
+  - fabcrops:spade
+---
+**Simple sticks** hold one plant. Right-click them with a seed to plant it. They can stand on farmland, grass and dirt, but
+each crop grows only on its own soil. All crops so far need farmland.
+
+**Crossed sticks** are for [breeding](./breeding.md). Use a second <Item id="fabcrops:crop_sticks" /> on empty sticks to make them.
+You cannot plant seeds in them.
+
+Break the sticks with an axe. This takes 1 second, and 3 seconds without an axe. You also get the seed of the plant.
+
+Crop Sticks also store water and fertilizer, see [Soil](./soil.md).
+
+## Spade
+
+Use the <Item id="fabcrops:spade" /> on a plant to take it out. You get its seed, and the harvest too if it is ripe. The sticks
+stay and keep their soil values. Use it on empty crossed sticks to turn them back into simple sticks.
+
+## Without Sticks
+
+A crop that you plant on farmland without sticks is a normal plant. It has no genome.

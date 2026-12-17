@@ -1,0 +1,23 @@
+.version h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.current,
+.unreleased {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.1rem 0.55rem;
+  border-radius: 1rem;
+}
+
+.current {
+  background: var(--ifm-color-success-contrast-background);
+  color: var(--ifm-color-success-contrast-foreground);
+}
+
+.unreleased {
+  background: var(--ifm-color-warning-contrast-background);
+  color: var(--ifm-color-warning-contrast-foreground);
+}

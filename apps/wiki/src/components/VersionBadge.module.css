@@ -1,0 +1,42 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.65rem;
+  border-radius: 1rem;
+  border: 1px solid var(--ifm-color-success-dark);
+  background: var(--ifm-color-success-contrast-background);
+  color: var(--ifm-color-success-contrast-foreground);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.6;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.badge:hover {
+  text-decoration: none;
+  color: var(--ifm-color-success-contrast-foreground);
+  filter: brightness(0.97);
+}
+
+.dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--ifm-color-success);
+}
+
+.unreleased {
+  border-color: var(--ifm-color-warning-dark);
+  background: var(--ifm-color-warning-contrast-background);
+  color: var(--ifm-color-warning-contrast-foreground);
+}
+
+.unreleased:hover {
+  color: var(--ifm-color-warning-contrast-foreground);
+}
+
+.unreleased .dot {
+  background: var(--ifm-color-warning);
+}
