@@ -10,14 +10,19 @@ Usage: see examples/stage2_3_machines.py. A machine is a dict:
                 over x (index 0 = west). One character per block, looked up in `key`.
     key         char -> 'C' (controller), 'any' (any block, also air), 'rotation' (the machine's Create input),
                 or a block ID ('fabcore:fire_bricks', 'minecraft:stone_bricks'), proxied while formed
-    traits      list of trait dicts: {'type': 'item'|'fluid', 'name', 'io': 'IN'|'OUT', 'slots' (item) | 'tanks' and
-                'capacity' (fluid), 'filter': [ids] (optional)}
+    traits      list of trait dicts: {'type': 'item'|'fluid'|'chemical'|'energy', 'name', 'io': 'IN'|'OUT',
+                'slots' (item) | 'tanks' and 'capacity' (fluid, chemical) | 'capacity' (energy, FE),
+                'filter': [ids] (optional)}
     recipes     list of {'id', 'duration', 'in': [...], 'out': [...], 'priority' (optional)}; an entry is
-                ('item', id, count[, chance]) or ('fluid', id, amount[, chance]); 'rotation' adds Create rotation (RPM)
+                ('item', id, count[, chance]), ('fluid', id, amount[, chance]), ('chemical', id, amount[, chance])
+                (a Mekanism chemical) or ('energy', FE per tick); 'rotation' adds Create rotation (RPM)
     fuel        True: the machine burns fabcore:charcoal_fuel (a trait 'fuel' is added and the UI gets a fuel bar)
     rotation    {'torque': su per RPM, 'max_rpm': 64, 'rotation_state': 'NON_Y_AXIS'} for machines with a Create input
     light       light level while working (0 = none)
     fx          {'location': 'fabcore:clay_kiln_smoke', 'offset': (x, y, z)} effect while working, or None
+    sound       block sound of the machine: 'wood', 'metal' or None (stone, from the template); 'wood': True works too
+    box         rendering box (min xyz, max xyz) in blocks from the controller block's corner, front north; set it
+                for machines larger than 3 x 3 x 3, or parts of the model are culled when the controller is off screen
 
 Coordinates of `fx.offset` are blocks from the centre of the controller block, +y up, +z towards the back.
 """
@@ -120,6 +125,34 @@ def item_trait(spec, templates):
     return t
 
 
+def energy_trait(spec):
+    """An FE storage (MBD2 'forge_energy_storage'); Mekanism cables and other mods' FE fill it."""
+    cap = spec.get('capacity', 100000)
+    return C({
+        'type': S('forge_energy_storage'), 'name': S(spec['name']), 'recipeHandlerIO': S(spec['io']),
+        'guiIO': S('BOTH'), 'capabilityIO': io_sides(spec['io']), 'priority': I(0), 'isDistinct': B(False),
+        'slotNames': L(0, []), 'capacity': I(cap), 'maxReceive': I(spec.get('max_receive', max(cap // 10, 1000))),
+        'maxExtract': I(spec.get('max_extract', 0 if spec['io'] == 'IN' else cap)),
+        'autoIO': C({'_enable': B(False)}), 'fancyRendererSettings': C({'_enable': B(False)})})
+
+
+def chemical_trait(spec):
+    """Mekanism chemical tanks (MBD2 'chemical_tank'), for gases such as steam, oxygen, chlorine or argon."""
+    t = C({
+        'type': S('chemical_tank'), 'name': S(spec['name']), 'recipeHandlerIO': S(spec['io']),
+        'guiIO': S('BOTH' if spec['io'] == 'IN' else 'OUT'),
+        'capabilityIO': io_sides('BOTH' if spec['io'] == 'IN' else 'OUT'), 'priority': I(0), 'isDistinct': B(False),
+        'slotNames': L(0, []), 'tankSize': I(spec.get('tanks', 1)), 'capacity': Tag(4, spec.get('capacity', 16000)),
+        'allowSameChemicals': B(spec.get('tanks', 1) == 1), 'autoIO': C({'_enable': B(False)}),
+        'fancyRendererSettings': C({'_enable': B(False)})})
+    if spec.get('filter'):
+        t['filterSettings'] = C({'enable': B(True), '_enable': B(True), 'isWhitelist': B(True),
+                                 'filterChemicals': L(8, [S(c) for c in spec['filter']]), 'filterTags': L(0, [])})
+    else:
+        t['filterSettings'] = C({'_enable': B(False)})
+    return t
+
+
 def fluid_trait(spec, templates):
     t = deep(templates['fluid'])
     t['name'] = S(spec['name'])
@@ -198,8 +231,12 @@ class Generator:
     # recipe types -----------------------------------------------------
     @staticmethod
     def content(entry):
+        if entry[0] == 'energy':
+            return C({'content': I(entry[1]), 'perTick': B(True)})
         kind, ident, amount = entry[:3]
-        if kind == 'item':
+        if kind == 'chemical':
+            c = C({'content': C({'amount': Tag(4, amount), 'chemical': S(ident)})})
+        elif kind == 'item':
             c = C({'content': C({'item': S(ident), 'count': I(amount)})})
         elif kind == 'fluid':
             c = C({'content': C({'amount': I(amount), 'fluid': S(ident)})})
@@ -215,7 +252,8 @@ class Generator:
             for e in entries:
                 if e == 'rotation':
                     continue
-                groups.setdefault(e[0], []).append(self.content(e))
+                key = {'energy': 'forge_energy', 'chemical': 'mek_chemical'}.get(e[0], e[0])
+                groups.setdefault(key, []).append(self.content(e))
             out = C({k: L(10, v) for k, v in groups.items()})
             if rotation:
                 out['create_rotation'] = L(10, [C({'content': C({
@@ -295,6 +333,10 @@ class Generator:
 
         def element(t):
             e = deep(item_el if t['type'] == 'item' else fluid_el)
+            if t['type'] == 'chemical':
+                for n in ui_nodes(e):
+                    if n['type'].v == 'fluid-slot':
+                        n['type'] = S('chemical-slot')
             slot = e['data']['children'].v[1][0]
             slots = []
             for i in range(t.get('slots', 1) if t['type'] == 'item' else t.get('tanks', 1)):
@@ -310,9 +352,17 @@ class Generator:
                            for c in n['data']['children'].v[1]))
         if not fuel:
             set_children(row, [c for c in row['data']['children'].v[1] if not ui_contains(c, 'ui:fuel_bar')])
-        set_children(ui_find(ui, 'trait_input'),
-                     [element(t) for t in traits if t['io'] == 'IN' and t['name'] != 'fuel'])
-        set_children(ui_find(ui, 'trait_output'), [element(t) for t in traits if t['io'] == 'OUT'])
+        set_children(ui_find(ui, 'trait_input'), [element(t) for t in traits
+                                                  if t['io'] == 'IN' and t['name'] != 'fuel' and t['type'] != 'energy'])
+        set_children(ui_find(ui, 'trait_output'), [element(t) for t in traits
+                                                   if t['io'] == 'OUT' and t['type'] != 'energy'])
+        bars = []
+        for t in traits:
+            if t['type'] == 'energy':
+                b = deep(ui_find(kiln_ui, 'ui:progress_bar'))
+                b['data']['id'] = S(f'ui:{t["name"]}')
+                bars.append(b)
+        set_children(ui_find(ui, 'trait_bar'), bars)
 
     def multiblock(self, m):
         name = m['name']
@@ -365,14 +415,26 @@ class Generator:
             p['offset'] = L(5, [F(v) for v in fx['offset']])
         else:
             working['machineFXs'] = C({'_enable': B(False)})
-        if m.get('wood'):
+        sound = m.get('sound', 'wood' if m.get('wood') else None)
+        if sound:
             for k in ('place', 'step', 'break', 'hit', 'fall'):
-                d['blockProperties']['blockSound'][f'{k}Sound'] = S(f'minecraft:block.wood.{k}')
+                d['blockProperties']['blockSound'][f'{k}Sound'] = S(f'minecraft:block.{sound}.{k}')
+        if m.get('box'):
+            (x0, y0, z0), (x1, y1, z1) = m['box']
+            formed['renderingBox'] = C({'_enable': B(True), 'value': C({
+                'min': L(6, [D(x0), D(y0), D(z0)]), 'max': L(6, [D(x1), D(y1), D(z1)])})})
         # traits
         traits = list(m['traits'])
         specs = []
         for t in traits:
-            specs.append(item_trait(t, self.templates) if t['type'] == 'item' else fluid_trait(t, self.templates))
+            if t['type'] == 'item':
+                specs.append(item_trait(t, self.templates))
+            elif t['type'] == 'fluid':
+                specs.append(fluid_trait(t, self.templates))
+            elif t['type'] == 'chemical':
+                specs.append(chemical_trait(t))
+            else:
+                specs.append(energy_trait(t))
         if m.get('fuel'):
             specs.append(deep(self.templates['item_fuel']))
             traits.append({'type': 'item', 'name': 'fuel', 'io': 'IN'})

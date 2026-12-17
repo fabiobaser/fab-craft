@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** The materials of stages 2 and 3: clay moulds, metal-bound planks and the fluids. */
+/** The materials of stages 2 to 7: clay moulds, building blocks, fluids and gases. */
 @GameTestHolder(FabCore.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class MaterialsGameTests {
@@ -67,7 +67,7 @@ public class MaterialsGameTests {
     /** Each fluid has a source, a flowing form, a block and a bucket that holds it, so pipes and tanks can use it. */
     @GameTest(template = "gametest_empty")
     public static void fluidsHaveBucketsAndBlocks(GameTestHelper helper) {
-        helper.assertTrue(ModFluids.ALL.size() == 4, "Expected 4 fluids, got " + ModFluids.ALL.size());
+        helper.assertTrue(ModFluids.ALL.size() == 7, "Expected 7 fluids, got " + ModFluids.ALL.size());
         for (ModFluids.FabFluid fluid : ModFluids.ALL) {
             helper.assertTrue(fluid.source().get().getFluidType() == fluid.type().get(), fluid.name() + " type");
             helper.assertTrue(fluid.flowing().get().getSource() == fluid.source().get(), fluid.name() + " flowing");
@@ -77,6 +77,37 @@ public class MaterialsGameTests {
             helper.setBlock(pos, fluid.block().get());
             helper.assertTrue(helper.getLevel().getFluidState(helper.absolutePos(pos)).getType() == fluid.source().get(),
                     fluid.name() + " block holds no source");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "gametest_empty")
+    public static void casingsAndRefractoryBricksDropThemselves(GameTestHelper helper) {
+        for (Block block : List.of(ModContent.REFRACTORY_BRICKS.get(), ModContent.RIVETED_IRON_CASING.get(),
+                ModContent.STEEL_CASING.get(), ModContent.ALUMINIUM_CASING.get(), ModContent.TITANIUM_CASING.get())) {
+            BlockPos pos = new BlockPos(1, 1, 1);
+            helper.setBlock(pos, block);
+            var drops = Block.getDrops(helper.getBlockState(pos), helper.getLevel(), helper.absolutePos(pos), null);
+            helper.assertTrue(drops.size() == 1 && drops.get(0).is(block.asItem()), block + " dropped " + drops);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "gametest_empty")
+    public static void fireBricksAndQuicklimeMakeRefractoryBricks(GameTestHelper helper) {
+        Item b = ModContent.FIRE_BRICK.get();
+        Item q = ModContent.QUICKLIME.get();
+        ItemStack result = craft(helper, grid(3, 3, b, q, b, q, b, q, b, q, b));
+        helper.assertTrue(result.is(ModContent.REFRACTORY_BRICKS_ITEM.get()) && result.getCount() == 4,
+                "Fire bricks and quicklime gave " + result);
+        helper.succeed();
+    }
+
+    /** Argon is a Mekanism chemical, so it exists only when Mekanism is loaded (the development runs load it). */
+    @GameTest(template = "gametest_empty")
+    public static void argonIsAMekanismChemical(GameTestHelper helper) {
+        if (net.neoforged.fml.ModList.get().isLoaded("mekanism")) {
+            helper.assertTrue(dev.fabmods.core.compat.mekanism.ModChemicals.ARGON.isBound(), "Argon is not registered");
         }
         helper.succeed();
     }

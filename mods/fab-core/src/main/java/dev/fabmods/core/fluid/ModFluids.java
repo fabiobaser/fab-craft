@@ -47,8 +47,19 @@ public final class ModFluids {
                     .canSwim(false).canExtinguish(false)
                     .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
                     .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY));
+    // Liquids of the stage 5 to 7 chemistry.
+    public static final FabFluid BAUXITE_SLURRY = liquid("bauxite_slurry", 0xFFB0603A, 1400, 2500);
+    public static final FabFluid TITANIUM_TETRACHLORIDE = liquid("titanium_tetrachloride", 0xC0E8E8D0, 1700, 800);
+    public static final FabFluid EPOXY_RESIN = liquid("epoxy_resin", 0xE0E0B050, 1200, 8000);
 
     private ModFluids() {
+    }
+
+    private static FabFluid liquid(String name, int tint, int density, int viscosity) {
+        return register(name, tint, 0, FluidType.Properties.create().density(density).viscosity(viscosity)
+                .canExtinguish(true)
+                .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+                .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY));
     }
 
     private static FabFluid molten(String name, int tint) {

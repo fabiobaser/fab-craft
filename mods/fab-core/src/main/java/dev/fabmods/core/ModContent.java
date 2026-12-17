@@ -57,6 +57,46 @@ public final class ModContent {
             BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(3.0F, 5.0F));
     public static final DeferredItem<BlockItem> BRONZE_BOUND_PLANKS_ITEM = ITEMS.registerSimpleBlockItem(BRONZE_BOUND_PLANKS);
 
+    // Stage 4 (steel): intermediate products of the iron and steel chain.
+    public static final DeferredItem<Item> IRON_ORE_FINES = ITEMS.registerSimpleItem("iron_ore_fines");
+    public static final DeferredItem<Item> IRON_SINTER = ITEMS.registerSimpleItem("iron_sinter");
+    public static final DeferredItem<Item> PIG_IRON = ITEMS.registerSimpleItem("pig_iron");
+    public static final DeferredItem<Item> STEEL_BEAM = ITEMS.registerSimpleItem("steel_beam");
+
+    // Stage 5 (aluminium): the Bayer process, and magnesium for the Kroll process of stage 6.
+    public static final DeferredItem<Item> RED_MUD = ITEMS.registerSimpleItem("red_mud");
+    public static final DeferredItem<Item> ALUMINA_HYDRATE = ITEMS.registerSimpleItem("alumina_hydrate");
+    public static final DeferredItem<Item> ALUMINA = ITEMS.registerSimpleItem("alumina");
+    public static final DeferredItem<Item> MAGNESIUM_CHLORIDE = ITEMS.registerSimpleItem("magnesium_chloride");
+    public static final DeferredItem<Item> MAGNESIUM_INGOT = ITEMS.registerSimpleItem("magnesium_ingot");
+    public static final DeferredItem<Item> ALUMINIUM_PROFILE = ITEMS.registerSimpleItem("aluminium_profile");
+
+    // Stage 6 (titanium): from ilmenite sand to titanium sponge.
+    public static final DeferredItem<Item> ILMENITE_SAND = ITEMS.registerSimpleItem("ilmenite_sand");
+    public static final DeferredItem<Item> TITANIUM_SLAG = ITEMS.registerSimpleItem("titanium_slag");
+    public static final DeferredItem<Item> TITANIUM_SPONGE = ITEMS.registerSimpleItem("titanium_sponge");
+
+    // Stage 7 (composites and chips): silicon and carbon fibre.
+    public static final DeferredItem<Item> METALLURGICAL_SILICON = ITEMS.registerSimpleItem("metallurgical_silicon");
+    public static final DeferredItem<Item> POLYSILICON = ITEMS.registerSimpleItem("polysilicon");
+    public static final DeferredItem<Item> SILICON_BOULE = ITEMS.registerSimpleItem("silicon_boule");
+    public static final DeferredItem<Item> PRECURSOR_FIBRE = ITEMS.registerSimpleItem("precursor_fibre");
+    public static final DeferredItem<Item> CARBON_FIBRE = ITEMS.registerSimpleItem("carbon_fibre");
+    public static final DeferredItem<Item> CARBON_COMPOSITE = ITEMS.registerSimpleItem("carbon_composite");
+
+    // Building blocks of the stage 4 to 7 machines: one casing per stage, refractory bricks for the hot furnaces.
+    public static final DeferredBlock<Block> REFRACTORY_BRICKS = BLOCKS.registerSimpleBlock("refractory_bricks",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.TERRACOTTA_WHITE).strength(3.0F, 8.0F));
+    public static final DeferredItem<BlockItem> REFRACTORY_BRICKS_ITEM = ITEMS.registerSimpleBlockItem(REFRACTORY_BRICKS);
+    public static final DeferredBlock<Block> RIVETED_IRON_CASING = casing("riveted_iron_casing", MapColor.METAL, 5.0F);
+    public static final DeferredItem<BlockItem> RIVETED_IRON_CASING_ITEM = ITEMS.registerSimpleBlockItem(RIVETED_IRON_CASING);
+    public static final DeferredBlock<Block> STEEL_CASING = casing("steel_casing", MapColor.COLOR_GRAY, 5.5F);
+    public static final DeferredItem<BlockItem> STEEL_CASING_ITEM = ITEMS.registerSimpleBlockItem(STEEL_CASING);
+    public static final DeferredBlock<Block> ALUMINIUM_CASING = casing("aluminium_casing", MapColor.SNOW, 5.0F);
+    public static final DeferredItem<BlockItem> ALUMINIUM_CASING_ITEM = ITEMS.registerSimpleBlockItem(ALUMINIUM_CASING);
+    public static final DeferredBlock<Block> TITANIUM_CASING = casing("titanium_casing", MapColor.COLOR_LIGHT_BLUE, 6.0F);
+    public static final DeferredItem<BlockItem> TITANIUM_CASING_ITEM = ITEMS.registerSimpleBlockItem(TITANIUM_CASING);
+
     /**
      * Fab Core's own tab: every item with the namespace fabcore, also the machine items Multiblocked2 registers for
      * Fab Core's definitions, in the order they were registered.
@@ -71,6 +111,11 @@ public final class ModContent {
                     .build());
 
     private ModContent() {
+    }
+
+    private static DeferredBlock<Block> casing(String name, MapColor color, float hardness) {
+        return BLOCKS.registerSimpleBlock(name, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+                .mapColor(color).strength(hardness, 6.0F));
     }
 
     static void register(IEventBus modEventBus) {

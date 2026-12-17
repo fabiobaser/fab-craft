@@ -33,7 +33,7 @@ The modpack's technology follows a plan by material, in stages, each opened by a
   - Primitive look like the Clay Kiln and the Stamp Mill (stone, wood, bricks, more iron in stage 3), each animated with GeckoLib (`idle`, `working`).
   - Built from vanilla blocks and Fire Bricks, with a few new building blocks only where needed (for example a bronze-bound block for stage 2 and an iron casing for stage 3).
   - Materials FTB Materials lacks (intermediate products such as iron bloom or slag, building blocks, fluids) are registered in Java in Fab Core, like the fire clay ceramics. Liquids are NeoForge fluids of Fab Core; gases are Mekanism chemicals, reusing Mekanism's where they exist.
-  - Inputs that the support machines will provide later get real ports now: Create rotation like the Stamp Mill for the Washing Trommel, Jig Table, Edge Runner Mill and Hammer Mill; steam as a fluid port; electricity as a Mekanism energy port.
+  - Inputs that the support machines will provide later get real ports now: Create rotation like the Stamp Mill for the Washing Trommel, Jig Table, Edge Runner Mill and Hammer Mill; steam as the Mekanism chemical `mekanism:steam` and electricity as an FE port (both only from stage 4 on, see below).
   - Air of the Bellows Bank is an optional boost: the Smelting Pit, Crucible Furnace and Bloomery get a fluid port for a new fluid Compressed Air (Fab Core) and work faster with it, but also work without.
   - Recipes, durations, sizes and port positions are Claude's proposals and stay **Open** until the user has checked them.
 - **Built:** The materials of stages 2 and 3 that FTB Materials lacks, with placeholder textures (drawn by `.claude/skills/new-multiblock/scripts/examples/stage2_3_textures.py`). Recipes are JSON in `data/fabcore/recipe`.
@@ -69,7 +69,64 @@ The modpack's technology follows a plan by material, in stages, each opened by a
 - **Open:** Whether the Clay Kiln should also fire the moulds (now only the vanilla furnace does). Port sides and auto IO are copied from the templates and not yet set per machine.
 - **Open:** Claude's proposal changed one agreed point: stage 2 machines are built from **copper**-bound planks, not bronze-bound ones, because bronze only exists after the Foundry, the gate of stage 2, and the Washing Trommel and Jig Table come before it. Bronze-bound planks are the building block of stage 3.
 - **Open:** Whether the moulds wear out (durability) instead of lasting for ever. Mekanism chemicals and electricity are not needed in stages 2–3, so none were added.
-- **Open:** The Crude Blast Furnace (below) smelts raw iron with coal and stands before everything else; the stage plan has iron only in stage 3 (Bloomery). Whether it is dropped, moved to stage 3 or becomes one of the stage 1–2 machines.
+- **Decided:** The multiblocks of stages 4–7 are made next, all 23 at once, without the support machines (Boiler House, Dynamo Hall, Air Separator) and without the Cleanroom, which comes later on its own because it is more complex:
+  - Stage 4 Steel: Jaw Crusher, Sinter Plant, Coking Oven, Blast Furnace, Converter (gate), Steam Hammer.
+  - Stage 5 Aluminium: Ball Mill, Leaching Plant, Calciner, Electrolytic Cell (gate), Extrusion Press.
+  - Stage 6 Titanium alloys: Magnet Separator, Slag Furnace, Chlorinator, Kroll Reactor, Vacuum Remelter (gate), Rolling Mill.
+  - Stage 7 Composites & Chips: Arc Furnace, Carbon Oven, Resin Reactor, Siemens Reactor, Crystal Puller, Autoclave.
+- **Decided:** The look changes gradually: stage 4 is heavy riveted iron of the steam era; stages 5–7 are industrial in the style of Mekanism Diesel Generators (casings, coloured ports). All GeckoLib with `idle` and `working`.
+- **Decided:** Every machine from stage 4 on runs on electricity (an FE energy port, which Mekanism cables fill). Fab Core makes no electricity: power comes only from other mods, above all Mekanism Diesel Generators. So the Dynamo Hall is not made.
+- **Decided:** The Steam Hammer takes steam as the Mekanism chemical `mekanism:steam` (as MDG and the Mekanism boilers make it), besides electricity.
+- **Decided:** Each stage gets its own casing block in Fab Core: Riveted Iron Casing (4), Steel Casing (5), Aluminium Casing (6), Titanium Casing (7), plus refractory bricks for the hot furnaces.
+- **Decided:** The machines may be as large as the machine needs; there is no size limit.
+- **Decided:** The stage 4 Blast Furnace replaces the Crude Blast Furnace, which is removed.
+- **Built:** The materials of stages 4 to 7 that FTB Materials and Mekanism lack, with placeholder textures and resources from `.claude/skills/new-multiblock/scripts/examples/stage4_7_materials.py`. FTB Materials provides steel, aluminium, titanium, silicon, graphite and coal coke (with ores, plates, rods, wires); Mekanism the gases oxygen, chlorine, hydrogen, hydrogen chloride, steam, brine, sodium and ethene.
+  | Material | ID | Made by |
+  |---|---|---|
+  | Iron Ore Fines, Iron Sinter, Pig Iron, Steel Beam | `fabcore:iron_ore_fines`, `iron_sinter`, `pig_iron`, `steel_beam` | Jaw Crusher, Sinter Plant, Blast Furnace, Steam Hammer |
+  | Red Mud, Alumina Hydrate, Alumina | `fabcore:red_mud`, `alumina_hydrate`, `alumina` | Leaching Plant, Calciner |
+  | Magnesium Chloride, Magnesium Ingot | `fabcore:magnesium_chloride`, `magnesium_ingot` | Leaching Plant (from brine) and Kroll Reactor; Electrolytic Cell |
+  | Aluminium Profile | `fabcore:aluminium_profile` | Extrusion Press |
+  | Ilmenite Sand, Titanium Slag, Titanium Sponge | `fabcore:ilmenite_sand`, `titanium_slag`, `titanium_sponge` | Magnet Separator, Slag Furnace, Kroll Reactor |
+  | Metallurgical Silicon, Polysilicon, Silicon Boule | `fabcore:metallurgical_silicon`, `polysilicon`, `silicon_boule` | Arc Furnace, Siemens Reactor, Crystal Puller |
+  | Precursor Fibre, Carbon Fibre, Carbon Composite | `fabcore:precursor_fibre`, `carbon_fibre`, `carbon_composite` | Resin Reactor, Carbon Oven, Autoclave |
+  | Refractory Bricks (block) | `fabcore:refractory_bricks` | 5 Fire Bricks + 4 Quicklime → 4 |
+  | Riveted Iron, Steel, Aluminium, Titanium Casing (blocks) | `fabcore:<metal>_casing` | 4 plates + 4 rods of the metal (`#c:plates/...`, `#c:rods/...`) → 4 |
+  | Bauxite Slurry, Titanium Tetrachloride, Epoxy Resin (fluids with block and bucket) | `fabcore:bauxite_slurry` ... | Ball Mill, Chlorinator, Resin Reactor |
+  | Argon (Mekanism chemical, gas) | `fabcore:argon` | later the Air Separator; registered only with Mekanism (`compat/mekanism/ModChemicals`) |
+- **Planned (phase 1, in the playground instance, not yet tested in game):** the 23 multiblocks of stages 4 to 7, generated by `scripts/examples/stage4_7_machines.py` like those of stages 2–3; models from `stage4_5_models.py` and `stage6_7_models.py`. Each structure is a solid box of the stage's casing (the lower layers of the hot furnaces of Refractory Bricks), any block inside, the controller in the middle of the front bottom row. All items, fluids, gases and power go through the controller. Every recipe below is a first proposal (**Open**); FE values are per tick.
+  | Machine | Stage | Size | Recipes |
+  |---|---|---|---|
+  | Jaw Crusher | 4 | 3 × 3 × 3 | raw iron → iron chunk + iron ore fines, 100 ticks, 32 FE |
+  | Sinter Plant | 4 | 5 × 2 × 3 | 4 fines + quicklime + coal coke dust → 3 iron sinter, 200 ticks, 64 FE |
+  | Coking Oven | 4 | 3 × 4 × 3, refractory | coal → coal coke, 300 ticks, 32 FE |
+  | Blast Furnace | 4 | 5 × 7 × 5, refractory below the top layer | 2 sinter (or 2 iron chunks, 400 ticks) + coke + quicklime → 2 pig iron + slag, 300 ticks, 128 FE |
+  | Converter (gate 4) | 4 | 3 × 4 × 3 | 4 pig iron + 1000 mB oxygen → 4 steel ingots + slag, 400 ticks, 256 FE |
+  | Steam Hammer | 4 | 3 × 4 × 2 | steel or iron ingot + 250 mB steam → plate; 2 steel plates + 500 mB steam → steel beam; 64 FE |
+  | Ball Mill | 5 | 5 × 3 × 3 | 2 bauxite dust + 1000 mB water → 1000 mB bauxite slurry, 200 ticks, 96 FE |
+  | Leaching Plant | 5 | 3 × 4 × 3 | 1000 mB slurry + 200 mB sodium → 2 alumina hydrate + red mud, 128 FE; 1000 mB brine + 200 mB hydrogen chloride + quicklime → magnesium chloride, 96 FE |
+  | Calciner | 5 | 3 × 5 × 3 | alumina hydrate → alumina, 160 ticks, 128 FE |
+  | Electrolytic Cell (gate 5) | 5 | 5 × 3 × 3 | 2 alumina + graphite ingot → 2 aluminium ingots, 200 ticks, 512 FE; magnesium chloride → magnesium ingot + 500 mB chlorine, 384 FE |
+  | Extrusion Press | 5 | 5 × 3 × 2 | aluminium ingot → 2 profiles, 120 ticks, 128 FE |
+  | Magnet Separator | 6 | 3 × 3 × 3 | sand → 25 % ilmenite sand, 80 ticks, 64 FE |
+  | Slag Furnace | 6 | 3 × 4 × 3 | 2 ilmenite sand + coke → titanium slag + 50 % pig iron; titanium raw ore + coke → 2 titanium slag; 240 ticks, 384 FE |
+  | Chlorinator | 6 | 3 × 4 × 3 | titanium slag + coke + 500 mB chlorine → 500 mB titanium tetrachloride, 200 ticks, 192 FE |
+  | Kroll Reactor | 6 | 3 × 4 × 3 | 500 mB TiCl4 + 2 magnesium + 100 mB argon → titanium sponge + 2 magnesium chloride, 400 ticks, 256 FE |
+  | Vacuum Remelter (gate 6) | 6 | 3 × 5 × 3 | 2 titanium sponge → titanium ingot, 300 ticks, 512 FE |
+  | Rolling Mill | 6 | 5 × 3 × 2 | steel, aluminium or titanium ingot → plate; rod → 2 wire; 128 / 96 FE |
+  | Arc Furnace | 7 | 3 × 4 × 3 | 2 quartz + coke → metallurgical silicon, 200 ticks, 1024 FE |
+  | Carbon Oven | 7 | 5 × 3 × 3 | precursor fibre + 50 mB argon → carbon fibre, 200 ticks, 256 FE |
+  | Resin Reactor | 7 | 3 × 4 × 3 | 200 mB ethene + 100 mB oxygen → 250 mB epoxy resin, 128 FE; 200 mB ethene + string → 2 precursor fibre, 96 FE |
+  | Siemens Reactor | 7 | 3 × 5 × 3 | metallurgical silicon + 300 mB hydrogen chloride + 200 mB hydrogen → polysilicon, 300 ticks, 512 FE |
+  | Crystal Puller | 7 | 3 × 5 × 3 | 4 polysilicon + 100 mB argon → silicon boule, 600 ticks, 512 FE |
+  | Autoclave | 7 | 5 × 3 × 3 | 4 carbon fibre + 250 mB epoxy resin → carbon composite, 400 ticks, 256 FE |
+
+  - The ports are derived from the recipes (`traits_for`): item slots, fluid tanks and Mekanism chemical tanks as the largest recipe needs, and an FE storage for 200 ticks of the hungriest recipe. No filters.
+  - Each machine has a rendering box as large as its structure, so the model is not culled when the controller is off screen. The AABB format in the `.mb` (`min`/`max` lists, like the shape) is inferred, not yet seen in game.
+- **Open:** The recipe pages (EMI and the MBD2 recipe UI) show only item and fluid slots; energy and chemicals of a recipe are not drawn there yet. The machine UI shows chemical tanks as `chemical-slot` elements copied from the fluid tank's layout and the energy as a bar; not yet seen in game.
+- **Open:** How rods of steel, aluminium and titanium are made (the Rolling Mill makes wire from them). Rolling Mill, Steam Hammer and Extrusion Press have one output per input, because MBD2 runs the first recipe that matches; choosing between plate, rod and wire would need non-consumed tools like the moulds.
+- **Open:** Whether the Boiler House and the Air Separator remain support machines to make (steam and argon/oxygen come from Mekanism for now), and what the Cleanroom does.
+- **Open:** The magnesium loop: the Leaching Plant makes the first magnesium chloride from brine, the Kroll Reactor gives it back, the Electrolytic Cell splits it into magnesium and chlorine for the Chlorinator.
 
 ## Multiblocks
 
@@ -80,7 +137,7 @@ The first multiblocks are made with Multiblocked2 (MBD2): structure, logic and t
 - **Decided:** Animated multiblocks use GeckoLib, through MBD2's GeckoLib renderer (model `.geo.json`, animations `.animation.json`, texture). GeckoLib is a dependency of Fab Core, and the playground instance needs it too. A GeckoLib model has no size limit.
 - **Open:** How a multiblock larger than 3 × 3 × 3 around its controller is rendered when it needs no animation: a Java block model only allows coordinates from −16 to 32.
 - **Open:** Where the GeckoLib files go in the jar, and how `Mbd2Layout` handles `.geo.json` and `.animation.json`.
-- **Planned:** Crude Blast Furnace (`fabcore:crude_blast_furnace`): the very first ore processing. A primitive furnace of stone, 3 × 3 × 3, that smelts raw ores and burns coal (the recipes are made by the user). Unlike the later steel machines it is built from rough stone, bricks, wood and a little iron. The controller is the front middle block at the bottom, with the fire mouth; the front faces north. GeckoLib animations `idle` (no fire, no smoke) and `working` (bellows on the west side pump, the fire flares with each push, smoke rises from the chimney). The Blockbench file is `src/main/mbd2/crude_blast_furnace/crude_blast_furnace.bbmodel`. It works in the playground instance (recipe raw iron → iron ingot, animations per state); not yet moved into Fab Core.
+- **Removed:** Crude Blast Furnace (`fabcore:crude_blast_furnace`), the first primitive furnace (raw iron with coal). The stage 4 Blast Furnace replaces it. Its generator `scripts/examples/crude_blast_furnace.py` stays in the skill as an example; its Blockbench file is in the git history.
 - **Planned:** Wooden Sluice (`fabcore:wooden_sluice`): the Sluice of the early ore processing (chunks → clusters, see [Primitive stages](#primitive-stages)). An MBD2 multiblock (`.mb`) of 1 × 2 blocks: the machine block (controller) in front and a bottom oak slab behind it (south), hidden while formed. It forms without a catalyst, and its UI also opens from the slab. It was first a single machine, but a single machine can only be clicked on its own block, so the half of the model that reaches beyond it could not be used. A wooden chute with a hopper at the top, over both blocks. It takes chunks and water from a fluid tank (water per recipe set in the recipe). It works by hand, not on its own. GeckoLib animations `idle` (dry chute) and `working` (water runs down the chute, the chute shakes). While working it plays its own sound `fabcore:machine.wooden_sluice` (running water with washed gravel, made by the user) in a loop. The Blockbench file is `src/main/mbd2/wooden_sluice/wooden_sluice.bbmodel`.
 - **Open:** How the Wooden Sluice is worked by hand in MBD2 (right-click per step, or holding), and whether it gives byproducts besides the cluster.
 - **Planned:** Clay Kiln (`fabcore:clay_kiln`): the gate machine of stage 1 (smelts copper and fires ceramics, see [Primitive stages](#primitive-stages)). A bottle kiln of tan fire bricks, 3 × 3 × 3, GeckoLib. A plinth of darker bricks, a round body (a cross of three boxes) with two iron hoops and a spy hole on each side, a stepped shoulder and a hollow chimney neck. The controller is the front middle block at the bottom, with the fire mouth (iron frame, ember bed, an open iron fire door to the east). Animations `idle` (no fire, no glow) and `working` (flames flicker in the mouth, spy holes and chimney throat glow). The Blockbench file is `src/main/mbd2/clay_kiln/clay_kiln.bbmodel`.

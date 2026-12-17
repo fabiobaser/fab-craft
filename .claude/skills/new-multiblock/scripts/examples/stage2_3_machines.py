@@ -152,27 +152,25 @@ MACHINES = [
 ]
 
 
-def main(instance, repo, only):
-    gen = Generator(instance)
-    gen.fuel_type('charcoal_fuel', [('minecraft:charcoal', 800)])
+def build(gen, instance, repo, machines, models):
+    """Writes every machine's MBD2 files, its Blockbench project in the repository (mods/fab-core/src/main/mbd2/<name>),
+    the GeckoLib export of it in the instance's KubeJS assets, and its block names in the instance's language file."""
     kubejs = os.path.join(instance, 'kubejs', 'assets', 'fabcore')
     lang_path = os.path.join(kubejs, 'lang', 'en_us.json')
     with open(lang_path, encoding='utf-8') as f:
         lang = json.load(f)
-    for m in MACHINES:
+    tmp = os.path.join(instance, 'ldlib2', 'export_tmp')
+    for m in machines:
         name = m['name']
-        if only and name not in only:
-            continue
         gen.machine(m)
         lang[f'block.fabcore.{name}'] = m['title']
         if 'rotation' in m:
             lang[f'block.fabcore.{name}_input'] = f'{m["title"]} Rotation Input'
-        # Blockbench project in the repository, its export in the instance's KubeJS assets
         folder = os.path.join(repo, 'mods', 'fab-core', 'src', 'main', 'mbd2', name)
         os.makedirs(folder, exist_ok=True)
         bb = os.path.join(folder, f'{name}.bbmodel')
-        stage2_3_models.MACHINES[name]().save(bb, os.path.join(folder, f'{name}.png'))
-        export = os.path.join(instance, 'ldlib2', 'export_tmp', name)
+        models[name]().save(bb, os.path.join(folder, f'{name}.png'))
+        export = os.path.join(tmp, name)
         geoexport.export(bb, export)
         for src, dst in ((f'{name}.geo.json', ('geo',)), (f'{name}.animation.json', ('animations',)),
                          (f'{name}.png', ('textures', 'block', 'multiblock', name))):
@@ -180,12 +178,19 @@ def main(instance, repo, only):
             os.makedirs(d, exist_ok=True)
             os.replace(os.path.join(export, src), os.path.join(d, src))
         os.rmdir(export)
-    os.rmdir(os.path.join(instance, 'ldlib2', 'export_tmp'))
+    if os.path.isdir(tmp):
+        os.rmdir(tmp)
     with open(lang_path, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(lang, f, indent=2)
         f.write('\n')
     for p in gen.written:
         print(os.path.relpath(p, instance))
+
+
+def main(instance, repo, only):
+    gen = Generator(instance)
+    gen.fuel_type('charcoal_fuel', [('minecraft:charcoal', 800)])
+    build(gen, instance, repo, [m for m in MACHINES if not only or m['name'] in only], stage2_3_models.MACHINES)
 
 
 if __name__ == '__main__':

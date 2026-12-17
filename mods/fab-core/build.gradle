@@ -16,6 +16,9 @@ dependencies {
     // Ponder is inside the Create jar; the compiler needs it for Create's block entity classes.
     compileOnly "maven.modrinth:create:${create_modrinth_id}"
     compileOnly("net.createmod.ponder:ponder-neoforge:${ponder_version}") { transitive = false }
+    // Optional: gases of the later stages are Mekanism chemicals (compat/mekanism); the development runs load Mekanism.
+    compileOnly "mekanism:Mekanism:${mekanism_version}:api"
+    localRuntime "mekanism:Mekanism:${mekanism_version}"
 }
 
 repositories {
@@ -28,6 +31,17 @@ repositories {
         }
         filter {
             includeGroup 'net.createmod.ponder'
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'ModMaven'
+                url = 'https://modmaven.dev'
+            }
+        }
+        filter {
+            includeGroup 'mekanism'
         }
     }
 }

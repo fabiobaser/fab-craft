@@ -2,6 +2,7 @@ package dev.fabmods.core;
 
 import com.mojang.logging.LogUtils;
 import dev.fabmods.core.compat.create.KineticColumns;
+import dev.fabmods.core.compat.mekanism.ModChemicals;
 import dev.fabmods.core.fluid.ModFluids;
 import dev.fabmods.core.multiblock.Mbd2Definitions;
 import dev.fabmods.core.multiblock.RepeatedColumns;
@@ -26,6 +27,9 @@ public class FabCore {
         RepeatedColumns.register();
         if (ModList.get().isLoaded("create")) {
             KineticColumns.register();
+        }
+        if (ModList.get().isLoaded("mekanism")) {
+            ModChemicals.register(modEventBus);
         }
         LOGGER.info("Fab Core {} loaded", modContainer.getModInfo().getVersion());
     }
