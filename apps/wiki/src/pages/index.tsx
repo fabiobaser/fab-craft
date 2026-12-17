@@ -32,7 +32,7 @@ export default function Home() {
                 </div>
               </div>
               <p>{mod.description}</p>
-              <span className={styles.more}>Read the docs →</span>
+              <span className={styles.more}>Read the docs ›</span>
             </Link>
           ))}
         </div>

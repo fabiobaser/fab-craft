@@ -1,46 +1,49 @@
 .hero {
-  padding: 4rem 0 3rem;
-  background:
-    linear-gradient(135deg, rgba(47, 133, 90, 0.14), rgba(201, 123, 63, 0.1)),
-    var(--ifm-background-color);
-  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  padding: 6rem 0 4rem;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
 }
 
 .tagline {
-  max-width: 40rem;
-  font-size: 1.2rem;
-  color: var(--ifm-color-emphasis-800);
+  max-width: 36rem;
+  font-size: 1.15rem;
+  color: var(--wiki-muted);
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
-  gap: 1.25rem;
+  gap: 1rem;
+  margin-bottom: 4rem;
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  padding: 1.4rem;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 0.75rem;
-  background: var(--ifm-background-surface-color);
-  color: var(--ifm-font-color-base);
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  padding: 1.5rem;
+  border: 1px solid var(--wiki-border);
+  border-radius: 0.5rem;
+  color: var(--wiki-text);
+  transition: border-color 0.15s, background-color 0.15s;
 }
 
 .card:hover {
-  border-color: var(--ifm-color-primary);
-  box-shadow: var(--ifm-global-shadow-md);
-  color: var(--ifm-font-color-base);
+  border-color: var(--zinc-600);
+  background: var(--wiki-hover);
+  color: var(--wiki-text);
   text-decoration: none;
-  transform: translateY(-2px);
 }
 
 .card p {
   flex: 1;
-  margin: 1rem 0;
-  color: var(--ifm-color-emphasis-800);
+  margin: 1rem 0 1.25rem;
+  font-size: 0.925rem;
+  color: var(--wiki-muted);
 }
 
 .cardHead {
@@ -51,14 +54,20 @@
 
 .cardTitle {
   margin: 0;
+  font-size: 1.15rem;
 }
 
 .version {
-  font-size: 0.85rem;
-  color: var(--ifm-color-emphasis-700);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+  color: var(--wiki-muted);
 }
 
 .more {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
   font-weight: 600;
-  color: var(--ifm-color-primary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wiki-fg);
 }

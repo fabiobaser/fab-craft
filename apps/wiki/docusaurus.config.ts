@@ -10,6 +10,12 @@ const repoRoot = path.resolve(__dirname, '../..');
 const generatedStaticDir = path.join(__dirname, '.generated/static');
 fs.mkdirSync(generatedStaticDir, {recursive: true});
 
+/** The mod's name from its gradle.properties, for the footer. */
+function modName(folder: string): string {
+  const props = fs.readFileSync(path.join(repoRoot, 'mods', folder, 'gradle.properties'), 'utf8');
+  return props.match(/^mod_name=(.*)$/m)?.[1].trim() ?? folder;
+}
+
 const config: Config = {
   title: 'Fab Mods Wiki',
   tagline: 'The official documentation of the Fab mods',
@@ -47,25 +53,31 @@ const config: Config = {
         path: `docs/${mod.id}`,
         routeBasePath: mod.id,
         sidebarPath: './sidebars.ts',
-        editUrl: undefined,
+        breadcrumbs: false,
       },
     ]),
   ],
 
   themeConfig: {
-    colorMode: {respectPrefersColorScheme: true},
-    docs: {sidebar: {hideable: true, autoCollapseCategories: false}},
+    colorMode: {defaultMode: 'dark', respectPrefersColorScheme: false},
+    docs: {sidebar: {hideable: false, autoCollapseCategories: false}},
     navbar: {
       title: 'Fab Mods Wiki',
-      logo: {alt: 'Fab Mods', src: 'img/logo.svg'},
-      items: [{type: 'custom-modSwitcher', position: 'left'}],
+      logo: {alt: 'Fab Mods', src: 'img/logo.svg', srcDark: 'img/logo-dark.svg'},
+      items: [
+        {type: 'custom-modSwitcher', position: 'left'},
+        {type: 'custom-modVersion', position: 'right'},
+      ],
     },
     footer: {
-      style: 'dark',
+      links: [
+        {title: 'Mods', items: mods.map((mod) => ({label: modName(mod.folder), to: `/${mod.id}/`}))},
+        {title: 'Version history', items: mods.map((mod) => ({label: modName(mod.folder), to: `/${mod.id}/changelog`}))},
+      ],
       copyright: 'Fab Mods for Minecraft 1.21.1 and NeoForge. Numbers are the defaults of the mods; a modpack can change them.',
     },
     tableOfContents: {minHeadingLevel: 2, maxHeadingLevel: 3},
-    prism: {theme: prismThemes.github, darkTheme: prismThemes.dracula, additionalLanguages: ['json']},
+    prism: {theme: prismThemes.github, darkTheme: prismThemes.vsDark, additionalLanguages: ['json']},
   } satisfies Preset.ThemeConfig,
 };
 

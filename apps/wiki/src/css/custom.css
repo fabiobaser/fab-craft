@@ -1,44 +1,505 @@
+/*
+ * Look of the wiki: a dark zinc theme with Inter and JetBrains Mono, thin borders and white accents, after the docs of
+ * Effect (effect.website). Colours are the Tailwind zinc scale.
+ */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
 :root {
-  --ifm-color-primary: #2f855a;
-  --ifm-color-primary-dark: #2a7851;
-  --ifm-color-primary-darker: #28714c;
-  --ifm-color-primary-darkest: #215d3f;
-  --ifm-color-primary-light: #349263;
-  --ifm-color-primary-lighter: #369968;
-  --ifm-color-primary-lightest: #3dad75;
-  --ifm-color-primary-contrast-background: #e6f4ec;
-  --ifm-code-font-size: 95%;
-  --ifm-navbar-height: 3.75rem;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --zinc-50: oklch(0.985 0 0);
+  --zinc-100: oklch(0.967 0.001 286.375);
+  --zinc-200: oklch(0.92 0.004 286.32);
+  --zinc-300: oklch(0.871 0.006 286.286);
+  --zinc-400: oklch(0.705 0.015 286.067);
+  --zinc-500: oklch(0.552 0.016 285.938);
+  --zinc-600: oklch(0.442 0.017 285.786);
+  --zinc-700: oklch(0.37 0.013 285.805);
+  --zinc-800: oklch(0.274 0.006 286.033);
+  --zinc-900: oklch(0.21 0.006 285.885);
+  --zinc-950: oklch(0.141 0.005 285.823);
+
+  /* light */
+  --wiki-bg: #fff;
+  --wiki-fg: var(--zinc-950);
+  --wiki-text: var(--zinc-700);
+  --wiki-muted: var(--zinc-500);
+  --wiki-heading: var(--zinc-800);
+  --wiki-border: var(--zinc-200);
+  --wiki-hover: var(--zinc-100);
+  --wiki-active: var(--zinc-100);
+  --wiki-code-bg: var(--zinc-100);
+  --wiki-pre-bg: var(--zinc-50);
+
+  --ifm-font-family-base: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ifm-font-family-monospace: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --ifm-heading-font-weight: 600;
+  --ifm-font-weight-bold: 600;
+  --ifm-line-height-base: 1.75;
+  --ifm-navbar-height: 4rem;
+  --ifm-navbar-padding-horizontal: 1.5rem;
+  --ifm-navbar-shadow: none;
+  --ifm-global-shadow-lw: none;
+  --ifm-global-radius: 0.5rem;
+  --ifm-code-font-size: 85%;
+  --ifm-code-border-radius: 0.375rem;
+  --ifm-code-padding-horizontal: 0.375rem;
+  --ifm-code-padding-vertical: 0.125rem;
+  --ifm-pre-padding: 1rem;
+  --ifm-toc-border-color: transparent;
+  --ifm-menu-link-padding-horizontal: 0.75rem;
+  --ifm-menu-link-padding-vertical: 0.375rem;
+  --ifm-table-border-color: var(--wiki-border);
+  --ifm-table-stripe-background: transparent;
+  --ifm-table-head-background: transparent;
+  --ifm-hr-border-color: var(--wiki-border);
+  --doc-sidebar-width: 16rem;
+
+  --ifm-color-primary: var(--zinc-900);
+  --ifm-color-primary-dark: var(--zinc-950);
+  --ifm-color-primary-darker: var(--zinc-950);
+  --ifm-color-primary-darkest: var(--zinc-950);
+  --ifm-color-primary-light: var(--zinc-700);
+  --ifm-color-primary-lighter: var(--zinc-600);
+  --ifm-color-primary-lightest: var(--zinc-500);
+  --ifm-color-primary-contrast-background: var(--zinc-100);
+
+  --ifm-background-color: var(--wiki-bg);
+  --ifm-background-surface-color: var(--wiki-bg);
+  --ifm-font-color-base: var(--wiki-text);
+  --ifm-heading-color: var(--wiki-fg);
+  --ifm-link-color: var(--wiki-fg);
+  --ifm-link-hover-color: var(--wiki-fg);
+  --ifm-color-content-secondary: var(--wiki-muted);
+  --ifm-toc-link-color: var(--wiki-muted);
+  --ifm-menu-color: var(--wiki-muted);
+  --ifm-menu-color-active: var(--wiki-fg);
+  --ifm-menu-color-background-active: var(--wiki-active);
+  --ifm-menu-color-background-hover: var(--wiki-hover);
+  --ifm-navbar-link-color: var(--wiki-muted);
+  --ifm-navbar-link-hover-color: var(--wiki-fg);
+  --ifm-dropdown-background-color: var(--wiki-bg);
+  --ifm-code-background: var(--wiki-code-bg);
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.06);
 }
 
 [data-theme='dark'] {
-  --ifm-color-primary: #5cc58f;
-  --ifm-color-primary-dark: #45bc7f;
-  --ifm-color-primary-darker: #3fb277;
-  --ifm-color-primary-darkest: #349262;
-  --ifm-color-primary-light: #73ce9f;
-  --ifm-color-primary-lighter: #7ed2a7;
-  --ifm-color-primary-lightest: #a1dfbf;
-  --ifm-color-primary-contrast-background: #1d3a2b;
-  --ifm-background-color: #16181b;
-  --ifm-background-surface-color: #1d2024;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --wiki-bg: var(--zinc-950);
+  --wiki-fg: var(--zinc-50);
+  --wiki-text: var(--zinc-300);
+  --wiki-muted: var(--zinc-400);
+  --wiki-heading: var(--zinc-300);
+  --wiki-border: var(--zinc-800);
+  --wiki-hover: oklch(0.21 0.006 285.885 / 0.6);
+  --wiki-active: var(--zinc-800);
+  --wiki-code-bg: var(--zinc-800);
+  --wiki-pre-bg: oklch(0.21 0.006 285.885 / 0.6);
+
+  --ifm-color-primary: var(--zinc-50);
+  --ifm-color-primary-dark: var(--zinc-100);
+  --ifm-color-primary-darker: var(--zinc-200);
+  --ifm-color-primary-darkest: var(--zinc-300);
+  --ifm-color-primary-light: var(--zinc-50);
+  --ifm-color-primary-lighter: var(--zinc-50);
+  --ifm-color-primary-lightest: var(--zinc-50);
+  --ifm-color-primary-contrast-background: var(--zinc-800);
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.06);
 }
 
-.doc-header {
-  margin-bottom: 1.5rem;
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.doc-header h1 {
+/* Navbar */
+
+.navbar {
+  background: var(--wiki-bg);
+  border-bottom: 1px solid var(--wiki-border);
+}
+
+.navbar__brand {
+  margin-right: 2rem;
+}
+
+.navbar__title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  color: var(--wiki-fg);
+}
+
+.navbar__logo {
+  height: 1.6rem;
+}
+
+.navbar__link {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.navbar__toggle {
+  color: var(--wiki-fg);
+}
+
+.navbar-sidebar,
+.navbar-sidebar__brand {
+  background: var(--wiki-bg);
+  box-shadow: none;
+}
+
+[class*='colorModeToggle'] button {
+  color: var(--wiki-muted);
+  width: 2rem;
+  height: 2rem;
+}
+
+[class*='colorModeToggle'] button:hover {
+  color: var(--wiki-fg);
+  background: var(--wiki-hover);
+}
+
+/* Sidebar */
+
+.theme-doc-sidebar-container {
+  border-right: 1px solid var(--wiki-border) !important;
+}
+
+.theme-doc-sidebar-menu {
+  padding: 1.5rem 1rem 2rem !important;
+  font-size: 0.875rem;
+}
+
+.menu__link {
+  line-height: 1.5;
+  border-radius: 0.375rem;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.menu__link:hover {
+  color: var(--wiki-fg);
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  font-weight: 600;
+}
+
+/* Top-level pages and category headings: bright and bold, like section headings */
+.theme-doc-sidebar-menu > .theme-doc-sidebar-item-link > .menu__link,
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link {
+  color: var(--wiki-heading);
+  font-weight: 600;
+}
+
+.theme-doc-sidebar-item-category-level-1 {
+  margin-top: 0.25rem;
+}
+
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link--active {
+  color: var(--wiki-fg);
+  background: transparent;
+}
+
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link:hover {
+  color: var(--wiki-fg);
+}
+
+.menu__list-item-collapsible,
+.menu__list-item-collapsible:hover {
+  background: transparent;
+}
+
+.menu__list-item-collapsible--active {
+  background: transparent;
+}
+
+.menu__list .menu__list {
+  margin-top: 0.125rem;
   margin-bottom: 0.5rem;
+  padding-left: 0;
+}
+
+.menu__list .menu__list .menu__link--active {
+  background: var(--wiki-active);
+  color: var(--wiki-fg);
+}
+
+.menu__caret:before,
+.menu__link--sublist-caret:after {
+  background-size: 1.1rem;
+  opacity: 0.6;
+}
+
+.menu__caret:hover,
+.menu__link--sublist-caret:hover {
+  background: transparent;
+}
+
+[class*='collapseSidebarButton'] {
+  border-top: 1px solid var(--wiki-border);
+  background: var(--wiki-bg);
+}
+
+/* Page */
+
+.theme-doc-markdown {
+  font-size: 1rem;
+}
+
+.markdown h1,
+.doc-header h1 {
+  font-size: 3rem;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+.markdown h2 {
+  font-size: 1.95rem;
+  line-height: 1.375;
+  letter-spacing: -0.025em;
+  margin-top: 3rem;
+}
+
+.markdown h3 {
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+
+.markdown > p,
+.markdown li {
+  line-height: 1.75;
+}
+
+.markdown a:not(.card):not([class*='badge']):not([class*='link_']) {
+  text-decoration: underline;
+  text-decoration-color: var(--zinc-500);
+  text-underline-offset: 4px;
+  font-weight: 500;
+}
+
+.markdown a:not(.card):hover {
+  text-decoration-color: var(--wiki-fg);
+}
+
+code {
+  border: none;
+  color: var(--wiki-fg);
+  vertical-align: baseline;
+}
+
+pre,
+.theme-code-block {
+  border: 1px solid var(--wiki-border);
+  border-radius: 0.5rem;
+  background: var(--wiki-pre-bg) !important;
+}
+
+.theme-code-block pre {
+  border: none;
+  background: transparent !important;
+}
+
+blockquote {
+  border-left: 2px solid var(--wiki-border);
+  color: var(--wiki-muted);
 }
 
 .markdown table {
   display: table;
   width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
 }
 
-.markdown td {
+.markdown table thead tr {
+  border-bottom: 1px solid var(--wiki-border);
+}
+
+.markdown table th {
+  text-align: left;
+  color: var(--wiki-fg);
+  font-weight: 600;
+}
+
+.markdown table th,
+.markdown table td {
+  border: none;
+  border-bottom: 1px solid var(--wiki-border);
+  padding: 0.6rem 0.75rem;
   vertical-align: middle;
+}
+
+.markdown table tr {
+  border-top: none;
+}
+
+.doc-header {
+  margin-bottom: 2rem;
+}
+
+.doc-header h1 {
+  margin-bottom: 0.75rem;
+}
+
+/* Table of contents */
+
+.col.col--3:has(.theme-doc-toc-desktop) {
+  border-left: 1px solid var(--wiki-border);
+}
+
+.theme-doc-toc-desktop {
+  padding: 0.5rem 0 0 0.5rem;
+}
+
+.table-of-contents {
+  font-size: 0.875rem;
+  border-left: none;
+  padding-left: 0;
+}
+
+.table-of-contents li {
+  margin: 0.75rem 0;
+}
+
+.table-of-contents__link {
+  line-height: 1.375;
+}
+
+.table-of-contents__link:hover,
+.table-of-contents__link--active {
+  color: var(--wiki-fg);
+}
+
+.table-of-contents__link--active {
+  font-weight: 600;
+}
+
+.toc-title {
+  margin: 0 0 1rem;
+  padding-left: var(--ifm-toc-padding-horizontal);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--wiki-heading);
+}
+
+/* Previous / next */
+
+.pagination-nav {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--wiki-border);
+}
+
+.pagination-nav__link {
+  border: 1px solid var(--wiki-border);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--zinc-600);
+  background: var(--wiki-hover);
+}
+
+.pagination-nav__sublabel {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wiki-muted);
+  margin-bottom: 0.15rem;
+}
+
+.pagination-nav__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--wiki-fg);
+}
+
+/* Cards of <DocCardList> */
+
+.markdown .card {
+  border: 1px solid var(--wiki-border);
+  border-radius: 0.5rem;
+  box-shadow: none;
+  background: transparent;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.markdown .card:hover {
+  border-color: var(--zinc-600);
+  background: var(--wiki-hover);
+}
+
+.markdown .card h2 {
+  font-size: 1rem;
+  letter-spacing: 0;
+  color: var(--wiki-fg);
+}
+
+.markdown .card p {
+  font-size: 0.85rem;
+  color: var(--wiki-muted);
+}
+
+/* Footer */
+
+.footer {
+  background: var(--wiki-bg);
+  border-top: 1px solid var(--wiki-border);
+  padding: 3.5rem 1.5rem 2.5rem;
+}
+
+.footer__title {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wiki-fg);
+  margin-bottom: 1rem;
+}
+
+.footer__link-item {
+  font-size: 0.875rem;
+  color: var(--wiki-muted);
+  line-height: 2.2;
+}
+
+.footer__link-item:hover {
+  color: var(--wiki-fg);
+  text-decoration: none;
+}
+
+.footer__bottom {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--wiki-border);
+}
+
+.footer__copyright {
+  font-size: 0.8rem;
+  color: var(--wiki-muted);
+  text-align: left;
+}
+
+.markdown table tr:nth-child(2n) {
+  background: transparent;
+}
+
+.markdown table tbody tr:hover {
+  background: var(--wiki-hover);
+}
+
+@media (max-width: 996px) {
+  .markdown h1,
+  .doc-header h1 {
+    font-size: 2.25rem;
+  }
+
+  .markdown h2 {
+    font-size: 1.6rem;
+  }
 }

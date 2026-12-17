@@ -39,7 +39,9 @@ function ModEntry({mod}: {mod: ModInfo}) {
   );
 }
 
-/** Navbar item to choose the mod: a dropdown on wide screens, a list in the mobile menu. */
+const MAX_INLINE = 5;
+
+/** Navbar item to choose the mod: text links (a dropdown when there are many mods), a list in the mobile menu. */
 export default function ModSwitcher({mobile}: {mobile?: boolean}) {
   const {mods} = useModData();
   const active = useActiveMod();
@@ -77,6 +79,22 @@ export default function ModSwitcher({mobile}: {mobile?: boolean}) {
     );
   }
 
+  // A few mods are text links side by side; with many, they move into a dropdown.
+  if (mods.length <= MAX_INLINE) {
+    return (
+      <div className={styles.links}>
+        {mods.map((mod) => (
+          <Link
+            key={mod.id}
+            to={`/${mod.id}/`}
+            className={clsx('navbar__link', styles.link, mod.id === active?.id && styles.linkActive)}>
+            {mod.name}
+          </Link>
+        ))}
+      </div>
+    );
+  }
+
   return (
     <div ref={ref} className={clsx('navbar__item', styles.switcher)}>
       <button
@@ -107,5 +125,16 @@ export default function ModSwitcher({mobile}: {mobile?: boolean}) {
         </ul>
       ) : null}
     </div>
+  );
+}
+
+/** Navbar item: the version of the open mod, as a link to its version history. */
+export function ModVersion({mobile}: {mobile?: boolean}) {
+  const active = useActiveMod();
+  if (!active || mobile) return null;
+  return (
+    <Link to={`/${active.id}/changelog`} className={clsx('navbar__item', styles.versionPill)} title="Version history">
+      v{active.version}
+    </Link>
   );
 }

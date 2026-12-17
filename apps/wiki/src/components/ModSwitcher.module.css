@@ -104,8 +104,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 0.25rem;
-  background: var(--ifm-color-primary);
-  color: var(--ifm-color-white);
+  border: 1px solid var(--wiki-border);
+  background: var(--wiki-active);
+  color: var(--wiki-fg);
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -122,4 +123,44 @@
 .mobileName {
   flex: 1;
   margin: 0 0.5rem;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.link {
+  padding: 0;
+}
+
+.linkActive,
+.linkActive:hover {
+  color: var(--wiki-fg);
+}
+
+.versionPill {
+  padding: 0.2rem 0.6rem;
+  margin-right: 0.5rem;
+  border: 1px solid var(--wiki-border);
+  border-radius: 0.375rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--wiki-fg);
+}
+
+.versionPill:hover {
+  color: var(--wiki-fg);
+  text-decoration: none;
+  background: var(--wiki-hover);
+}
+
+/* On narrow screens the mods are in the mobile menu */
+@media (max-width: 996px) {
+  .links,
+  .versionPill {
+    display: none;
+  }
 }

@@ -19,6 +19,7 @@ Set `WIKI_BASE_URL` (for example `/fab-mods/`) when the site is not served from 
 | `docs/<mod id>/` | The pages of a mod. The sidebar is made from this folder |
 | `docs/<mod id>/changelog.mdx` | The mod's version history, made from the pages |
 | `plugins/mod-data.ts` | Reads name and version (`gradle.properties`), item names (lang files) and item icons (textures) from the mods, and collects the version history |
+| `src/css/custom.css` | The look: dark zinc theme with Inter and JetBrains Mono, after the docs of Effect (effect.website) |
 | `src/components/` | Mod switcher, version badges, `Item`, `VersionHistory` |
 | `src/theme/` | Changes to the Docusaurus theme: mod switcher in the navbar, version badge under the page title, components every page can use |
 
