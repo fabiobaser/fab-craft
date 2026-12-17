@@ -16,6 +16,7 @@ Library mod for the other mods in this repository: items, blocks and systems tha
 - Fab Core depends on no other mod of this repository. The other mods depend on it.
 - Classes other mods use are an API: keep them stable, and when you change one, build and test every mod that uses it.
 - Move something into Fab Core only when the user agrees that it is shared.
+- When you build or change a machine, material or block, update the guide book pages in `assets/fabcore/guides/fabcore/guide` and the wiki pages in `apps/wiki/docs/fab-core` in the same change. Both must always say the same (see the root `CLAUDE.md`).
 
 ## Commands
 

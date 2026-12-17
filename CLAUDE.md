@@ -17,7 +17,8 @@ Apps that are not mods are in `apps/`:
 
 Every mod has its pages in `apps/wiki/docs/<mod id>/`. The wiki reads mod names, versions, item names and icons from the mods themselves.
 
-- When you build or change something players see, update its wiki page in the same change, like the guide book pages.
+- The guide books (GuideME, in `mods/<mod>/src/main/resources/assets/<mod id>/guides/`) and the wiki must always say the same. Every change to a guide book page goes into its wiki page in the same change, and the other way round: text, tables, recipes, item lists and scenes. A page in one without a counterpart in the other is a mistake, unless the user decided otherwise.
+- When you build or change something players see, update its guide book page and its wiki page in the same change.
 - A page about something new gets `since: "<version>"` in its front matter; a new section of an existing page gets `<Since version="<version>" />` under its heading. Use the `mod_version` that will release it. The badge then shows "Coming in version ..." until that version is in `gradle.properties`.
 - A `<GameScene>` in a guide book page goes into the wiki page too, with its structure files in a `scenes/` folder next to the page (see the wiki README).
 - Run `npm run build` in `apps/wiki` to check the pages; it fails on broken links.

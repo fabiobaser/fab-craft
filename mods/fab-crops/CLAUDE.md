@@ -24,7 +24,7 @@ per screen with a README. Read it before you change a screen or design a new one
 - Code, configuration, in-game text and documentation are in English. Use the terms from the design document (Growth, Yield, Allele, ...) in German conversation too.
 - Do not copy code or textures from CropsNH.
 - Jade, EMI, GuideME and LDLib2 are optional. Use their classes only in `compat/jade`, `compat/emi`, `compat/guideme` and `compat/ldlib2`.
-- When you build or change a mechanic, update the guide book pages in `assets/fabcrops/guides/fabcrops/guide` in the same change.
+- When you build or change a mechanic, update the guide book pages in `assets/fabcrops/guides/fabcrops/guide` and the wiki pages in `apps/wiki/docs/fab-crops` in the same change. Both must always say the same (see the root `CLAUDE.md`).
 
 ## Commands
 
