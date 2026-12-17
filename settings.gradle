@@ -12,6 +12,8 @@ plugins {
 
 rootProject.name = 'fab-mods'
 
-// One folder per mod.
+// One folder per mod in mods/. The Gradle project keeps the folder name, for example :fab-crops.
 include 'fab-core'
-include 'extreme-crops'
+include 'fab-crops'
+
+rootProject.children.each { it.projectDir = file("mods/${it.name}") }

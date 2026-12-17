@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>bbmodel preview</title>
+<style>body{margin:0;background:#87a8c8;font:13px sans-serif}#ui{position:fixed;top:8px;left:8px}button{margin-right:4px}</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head><body><div id="ui"></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const params = new URLSearchParams(location.search);
+const m = await (await fetch(params.get('model') || 'model.bbmodel')).json();
+const W = m.resolution.width, H = m.resolution.height;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(innerWidth, innerHeight); document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 1, 2000);
+// camera on the centre of all cubes, far enough to see them all
+const lo = [0, 1, 2].map(i => Math.min(...m.elements.map(e => e.from[i])));
+const hi = [0, 1, 2].map(i => Math.max(...m.elements.map(e => e.to[i])));
+const ctr = [0, 1, 2].map(i => (lo[i] + hi[i]) / 2), size = Math.max(...[0, 1, 2].map(i => hi[i] - lo[i]));
+const yaw = +(params.get('yaw') ?? 35) * Math.PI / 180, dist = +(params.get('dist') ?? size * 2.7);
+const pitch = +(params.get('pitch') ?? 28) * Math.PI / 180;
+cam.position.set(ctr[0] + Math.sin(yaw + Math.PI) * Math.cos(pitch) * dist, ctr[1] + Math.sin(pitch) * dist,
+  ctr[2] + Math.cos(yaw + Math.PI) * Math.cos(pitch) * dist);
+const controls = new OrbitControls(cam, renderer.domElement); controls.target.set(...ctr); controls.update();
+scene.add(new THREE.AmbientLight(0xffffff, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-40, 100, -60); scene.add(sun);
+const tex = new THREE.TextureLoader().load(m.textures[0].source);
+tex.magFilter = THREE.NearestFilter; tex.minFilter = THREE.NearestFilter; tex.colorSpace = THREE.SRGBColorSpace;
+const mat = new THREE.MeshLambertMaterial({ map: tex, alphaTest: 0.5 });
+const els = Object.fromEntries(m.elements.map(e => [e.uuid, e]));
+const order = ['east', 'west', 'up', 'down', 'south', 'north'];
+const groups = {};
+function addCube(e, parent, pivot) {
+  const s = [0, 1, 2].map(i => Math.max(e.to[i] - e.from[i], 0.01));
+  const g = new THREE.BoxGeometry(...s);
+  const uv = g.attributes.uv;
+  order.forEach((f, fi) => {
+    const fc = e.faces[f];
+    if (!fc) { for (let k = 0; k < 4; k++) uv.setXY(fi * 4 + k, 0, 0); return; }
+    const [x1, y1, x2, y2] = fc.uv;
+    const c = [[x1, y1], [x2, y1], [x1, y2], [x2, y2]];
+    c.forEach(([x, y], k) => uv.setXY(fi * 4 + k, x / W, 1 - y / H));
+  });
+  const mesh = new THREE.Mesh(g, mat);
+  if (e.rotation && e.rotation.some(v => v)) {  // a rotated cube turns around its own origin
+    const o = new THREE.Object3D();
+    o.position.set(...e.origin.map((v, i) => v - pivot[i]));
+    o.rotation.set(...e.rotation.map(r => r * Math.PI / 180), 'ZYX');
+    mesh.position.set(...[0, 1, 2].map(i => (e.from[i] + e.to[i]) / 2 - e.origin[i]));
+    o.add(mesh); parent.add(o); return;
+  }
+  mesh.position.set(...[0, 1, 2].map(i => (e.from[i] + e.to[i]) / 2 - pivot[i]));
+  parent.add(mesh);
+}
+function build(node, parent, parentPivot) {
+  if (typeof node === 'string') { addCube(els[node], parent, parentPivot); return; }
+  const o = new THREE.Object3D();
+  o.position.set(...node.origin.map((v, i) => v - parentPivot[i]));
+  o.rotation.set(...(node.rotation || [0, 0, 0]).map(r => r * Math.PI / 180), 'ZYX');
+  o.userData.base = o.position.clone(); o.userData.rot = o.rotation.clone();
+  groups[node.uuid] = o; parent.add(o);
+  node.children.forEach(c => build(c, o, node.origin));
+}
+m.outliner.forEach(n => build(n, scene, [0, 0, 0]));
+// ground grid in blocks, covering all cubes
+const blocks = Math.ceil(Math.max(hi[0] - lo[0], hi[2] - lo[2]) / 16) + 1;
+const grid = new THREE.GridHelper(blocks * 16, blocks, 0x333333, 0x333333);
+grid.position.set(Math.round(ctr[0] / 16) * 16 + (blocks % 2 ? 0 : 8), 0, Math.round(ctr[2] / 16) * 16 + (blocks % 2 ? 0 : 8));
+scene.add(grid);
+let current = null, t0 = performance.now();
+const ui = document.getElementById('ui');
+for (const a of m.animations) {
+  const b = document.createElement('button'); b.textContent = a.name.split('.').pop();
+  b.onclick = () => { current = a; t0 = performance.now(); }; ui.appendChild(b);
+}
+current = m.animations.find(a => a.name.endsWith(params.get('anim') || 'working'));
+function sample(frames, t) {
+  frames = [...frames].sort((a, b) => a.time - b.time);
+  const v = f => ['x', 'y', 'z'].map(k => +f.data_points[0][k]);
+  if (t <= frames[0].time) return v(frames[0]);
+  for (let i = 0; i < frames.length - 1; i++) {
+    const a = frames[i], b = frames[i + 1];
+    if (t >= a.time && t <= b.time) {
+      if (b.interpolation === 'step') return v(a);
+      const k = (t - a.time) / (b.time - a.time || 1);
+      return v(a).map((x, j) => x + (v(b)[j] - x) * k);
+    }
+  }
+  return v(frames[frames.length - 1]);
+}
+function animate() {
+  requestAnimationFrame(animate);
+  Object.values(groups).forEach(o => { o.position.copy(o.userData.base); o.rotation.copy(o.userData.rot); o.scale.set(1, 1, 1); });
+  if (current) {
+    const fixed = params.get('t');
+    const t = fixed !== null ? +fixed : ((performance.now() - t0) / 1000) % current.length;
+    for (const [id, an] of Object.entries(current.animators)) {
+      const o = groups[id]; if (!o) continue;
+      const pos = an.keyframes.filter(k => k.channel === 'position'), sc = an.keyframes.filter(k => k.channel === 'scale');
+      const rot = an.keyframes.filter(k => k.channel === 'rotation');
+      // Blockbench's animator: position x and rotation x, y are negated
+      if (pos.length) { const p = sample(pos, t); o.position.add(new THREE.Vector3(-p[0], p[1], p[2])); }
+      if (rot.length) {
+        const r = sample(rot, t).map(v => v * Math.PI / 180);
+        o.rotation.set(o.userData.rot.x - r[0], o.userData.rot.y - r[1], o.userData.rot.z + r[2], 'ZYX');
+      }
+      if (sc.length) { const s = sample(sc, t); o.scale.set(s[0] || 1e-4, s[1] || 1e-4, s[2] || 1e-4); }
+    }
+  }
+  renderer.render(scene, cam);
+}
+animate();
+</script></body></html>

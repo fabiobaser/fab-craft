@@ -1,26 +1,26 @@
 # fab-mods
 
-Monorepo for the mods of Fabio's modpack: Minecraft 1.21.1, NeoForge 21.1 and Java 21. One folder per mod; each has its own `CLAUDE.md`. Read it before you work on that mod.
+Monorepo for the mods of Fabio's modpack: Minecraft 1.21.1, NeoForge 21.1 and Java 21. One folder per mod in `mods/`; each has its own `CLAUDE.md`. Read it before you work on that mod.
 
 | Folder | Mod |
 |---|---|
-| [fab-core](fab-core) | Fab Core: shared items, blocks and systems (such as multiblocks) for the other mods |
-| [extreme-crops](extreme-crops) | Extreme Crops: crop breeding with genomes |
+| [fab-core](mods/fab-core) | Fab Core: shared items, blocks and systems (such as multiblocks) for the other mods |
+| [fab-crops](mods/fab-crops) | Fab Crops: crop breeding with genomes |
 
 ## Build
 
 All mods share one Gradle build:
 
-- `settings.gradle`: lists the mods (`include '<folder>'`)
+- `settings.gradle`: lists the mods (`include '<folder>'`) and points each to `mods/<folder>`
 - `gradle.properties`: Gradle settings and the versions all mods share (Minecraft, NeoForge, Parchment, other mods of the modpack)
 - `build-logic/src/main/groovy/fabmods.neoforge-mod.gradle`: the shared setup (ModDevGradle, runs, `neoforge.mods.toml` template, game tests left out of the jar, `deploy`). Change things that apply to every mod here, not in a mod's `build.gradle`.
 - `build-logic/src/main/java/dev/fabmods/build`: Java code for build tasks, such as the import of Multiblocked2 machines. Its unit tests run with `./gradlew -p build-logic test`.
-- `<mod>/gradle.properties`: `mod_id`, `mod_name`, `mod_version`, `mod_group_id`
-- `<mod>/build.gradle`: applies `fabmods.neoforge-mod` and adds the mod's own dependencies
+- `mods/<mod>/gradle.properties`: `mod_id`, `mod_name`, `mod_version`, `mod_group_id`
+- `mods/<mod>/build.gradle`: applies `fabmods.neoforge-mod` and adds the mod's own dependencies
 
 ### Adding a mod
 
-1. Create `<folder>/` with `build.gradle` (`plugins { id 'fabmods.neoforge-mod' }`), `gradle.properties` and `src/main/templates/META-INF/neoforge.mods.toml`.
+1. Create `mods/<folder>/` with `build.gradle` (`plugins { id 'fabmods.neoforge-mod' }`), `gradle.properties` and `src/main/templates/META-INF/neoforge.mods.toml`.
 2. Put game tests in the package `<mod_group_id>.gametest`.
 3. Add `include '<folder>'` to `settings.gradle` and a row to the table above.
 
@@ -38,7 +38,7 @@ and a `required` dependency on `fabcore` to its `neoforge.mods.toml`. The develo
 
 ## Commands
 
-Run them in the repository root; `<mod>` is the folder name, for example `extreme-crops`.
+Run them in the repository root; `<mod>` is the folder name in `mods/`, for example `fab-crops`.
 
 | Command | Purpose |
 |---|---|
@@ -53,7 +53,7 @@ Run them in the repository root; `<mod>` is the folder name, for example `extrem
 playground_mods_dir=C:/path/to/instance/mods
 ```
 
-Raise `mod_version` in `<mod>/gradle.properties` for each version that goes to the playground.
+Raise `mod_version` in `mods/<mod>/gradle.properties` for each version that goes to the playground.
 
 ## Rules for all mods
 
