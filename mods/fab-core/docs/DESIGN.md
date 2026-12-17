@@ -122,7 +122,7 @@ The modpack's technology follows a plan by material, in stages, each opened by a
   | Autoclave | 7 | 5 × 3 × 3 | 4 carbon fibre + 250 mB epoxy resin → carbon composite, 400 ticks, 256 FE |
 
   - The ports are derived from the recipes (`traits_for`): item slots, fluid tanks and Mekanism chemical tanks as the largest recipe needs, and an FE storage for 200 ticks of the hungriest recipe. No filters.
-  - Each machine has a rendering box as large as its structure, so the model is not culled when the controller is off screen. The AABB format in the `.mb` (`min`/`max` lists, like the shape) is inferred, not yet seen in game.
+  - Each machine has a rendering box as large as its structure, so the model is not culled when the controller is off screen. The box is in block units from the controller's corner (`min`/`max` lists of doubles, LDLib2's AABB codec), turned with the facing like the shape; read in the code, not yet seen in game.
 - **Open:** The recipe pages (EMI and the MBD2 recipe UI) show only item and fluid slots; energy and chemicals of a recipe are not drawn there yet. The machine UI shows chemical tanks as `chemical-slot` elements copied from the fluid tank's layout and the energy as a bar; not yet seen in game.
 - **Open:** How rods of steel, aluminium and titanium are made (the Rolling Mill makes wire from them). Rolling Mill, Steam Hammer and Extrusion Press have one output per input, because MBD2 runs the first recipe that matches; choosing between plate, rod and wire would need non-consumed tools like the moulds.
 - **Open:** Whether the Boiler House and the Air Separator remain support machines to make (steam and argon/oxygen come from Mekanism for now), and what the Cleanroom does.
