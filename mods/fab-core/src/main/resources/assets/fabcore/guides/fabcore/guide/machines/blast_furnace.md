@@ -48,14 +48,10 @@ Place the controller, <ItemLink id="fabcore:blast_furnace" />, in the middle of 
 
 <GameScene zoom="1.3" interactive={true}>
   <ImportStructure src="scenes/blast_furnace_formed.snbt" />
-  <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="5" y="7" z="5" />
 </GameScene>
 
-A refractory hearth, bosh and stack bound with iron bands on a stone foundation, with four columns carrying the mantle. A
-bustle pipe rings the furnace and feeds eight tuyeres. On top sit the receiving hopper, fed by a skip that runs up the
-tower on the east side, and the gas pipes to the dust catcher at the back. While working, the tuyeres glow, the tap runs
-and the skip goes up and down.
+Formed, the machine keeps its blocks. The Riveted Iron Casing blocks join into one frame: the bevelled edge stays only
+around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

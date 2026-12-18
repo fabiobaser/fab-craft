@@ -37,9 +37,8 @@ Place the controller, <Item id="fabcore:ball_mill" />, in the middle of the fron
   <ImportStructure src="./scenes/ball_mill_formed.snbt" />
 </GameScene>
 
-A drum turning about the east-west axis in two bearings, with a girth gear driven by a pinion from the blue electric
-motor in front, a feed hopper in the west, a discharge hood in the east and the control cabinet at the back. While
-working, the drum turns.
+Formed, the machine keeps its blocks. The Steel Casing blocks join into one frame: the bevelled edge stays only around
+the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

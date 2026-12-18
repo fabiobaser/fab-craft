@@ -43,13 +43,10 @@ Place the controller, <ItemLink id="fabcore:jaw_crusher" />, in the middle of th
 
 <GameScene zoom="3.0" interactive={true}>
   <ImportStructure src="scenes/jaw_crusher_formed.snbt" />
-  <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="3" y="3" z="3" />
 </GameScene>
 
-A Blake jaw crusher between two riveted cheek plates: the fixed jaw in front, the swing jaw hung from the eccentric shaft
-at the back, a flywheel on each end of the shaft, the feed hopper on top and the discharge chute in front. While working,
-the jaw rocks, the flywheels turn and ore pours from the chute.
+Formed, the machine keeps its blocks. The Riveted Iron Casing blocks join into one frame: the bevelled edge stays only
+around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

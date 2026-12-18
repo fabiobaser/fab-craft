@@ -44,12 +44,10 @@ itself.
 
 <GameScene zoom="2.2" interactive={true}>
   <ImportStructure src="scenes/resin_reactor_formed.snbt" />
-  <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="3" y="4" z="3" />
 </GameScene>
 
-A jacketed stainless reactor vessel on four legs, the agitator motor with its coupling on top, feed pipes, a gauge panel
-in front and the drive cabinet at the back. While working, the agitator drive turns.
+Formed, the machine keeps its blocks. The Titanium Casing blocks join into one frame: the bevelled edge stays only
+around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

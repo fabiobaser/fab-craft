@@ -37,12 +37,10 @@ Place the controller, <ItemLink id="fabcore:steam_hammer" />, in the middle of t
 
 <GameScene zoom="2.2" interactive={true}>
   <ImportStructure src="scenes/steam_hammer_formed.snbt" />
-  <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="3" y="4" z="2" />
 </GameScene>
 
-A Nasmyth steam hammer: a riveted A-frame over the anvil, the steam cylinder on the crown, the piston rod and the heavy
-tup sliding in guides, and the steam pipe at the back. While working, the tup strikes and the exhaust puffs.
+Formed, the machine keeps its blocks. The Riveted Iron Casing blocks join into one frame: the bevelled edge stays only
+around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 
@@ -59,6 +57,7 @@ Steam comes from Mekanism, for example from a Boiler, or from Mekanism Diesel Ge
 |---|---|---|---|
 | <ItemLink id="ftbmaterials:steel_ingot" /> + 250 mB Steam | <ItemLink id="ftbmaterials:steel_plate" /> | 5 s | 64 FE/t |
 | <ItemLink id="minecraft:iron_ingot" /> + 250 mB Steam | <ItemLink id="ftbmaterials:iron_plate" /> | 4 s | 64 FE/t |
+| <ItemLink id="ftbmaterials:aluminum_ingot" /> + 250 mB Steam | <ItemLink id="ftbmaterials:aluminum_plate" /> | 6 s | 64 FE/t |
 | 2 <ItemLink id="ftbmaterials:steel_plate" /> + 500 mB Steam | <ItemLink id="fabcore:steel_beam" /> | 8 s | 64 FE/t |
 
 Before: [Converter](converter.md)

@@ -4,8 +4,10 @@ python -I guide_scenes.py <instance> <guide folder>.
 For each machine two GuideME structures in <guide folder>/machines/scenes/:
 - <name>_structure.snbt: the blocks to build, from the .mb pattern (the first block state each predicate allows;
   'any' stays empty), controller facing north;
-- <name>_formed.snbt: the controller alone as a formed machine in the state 'working', so MBD2 draws its formed
-  model with the working animation.
+- <name>_formed.snbt: the formed machine in the state 'working'. From stage 4 on there is no formed model (see
+  DESIGN.md, "Multiblocks"): the scene is the whole structure, the casings in their state formed=true, so that they
+  connect, and the controller with the data of a formed machine. The primitive machines (PRIMITIVE) show their
+  formed model, so their scene is the controller alone.
 Then it replaces the lines `<!-- structure scene -->` and `<!-- formed scene -->` in machines/<name>.md with the
 GameScene tags. The formed scene gets two invisible marker entities in opposite corners of the structure: GuideME
 frames a scene around its visible blocks and entities, and would otherwise frame only the controller block."""
@@ -18,6 +20,13 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nbtio  # noqa: E402
 from patch_controllers import MACHINES  # noqa: E402
+
+# stages 1 to 3: machines with a formed model that replaces the structure
+PRIMITIVE = {'clay_kiln', 'stamp_mill', 'wooden_sluice', 'crucible_furnace', 'foundry', 'jig_table', 'smelting_pit',
+             'washing_trommel', 'bloomery', 'edge_runner_mill', 'hammer_mill', 'lime_kiln', 'roasting_kiln'}
+# blocks with the state formed=true while they belong to a formed machine (ConnectedCasingBlock)
+CONNECTED_CASINGS = {'fabcore:aluminium_casing', 'fabcore:riveted_iron_casing', 'fabcore:steel_casing',
+                     'fabcore:titanium_casing'}
 
 # extra data of the formed controller, for machines whose renderer reads it
 FORMED_DATA = {
@@ -87,7 +96,11 @@ def main(instance, guide):
         write(os.path.join(out, f'{name}_structure.snbt'), (X, Y, Z), blocks)
         formed_nbt = ('{id: "fabcore:%s", managed: {isFormed: 1b, machineState: "working", %s'
                       'recipeLogic: {status: "WORKING"}}}' % (name, FORMED_DATA.get(name, '')))
-        formed = {ctrl_pos: states[controller]}
+        if name in PRIMITIVE:
+            formed = {ctrl_pos: states[controller]}
+        else:
+            formed = {pos: state + '{formed:true}' if state in CONNECTED_CASINGS else state
+                      for pos, state in blocks.items()}
         write(os.path.join(out, f'{name}_formed.snbt'), (X, Y, Z), formed, {ctrl_pos: formed_nbt})
         sizes[name] = {'size': [X, Y, Z], 'controller': list(ctrl_pos)}
         fill_page(os.path.join(guide, 'machines', f'{name}.md'), name, (X, Y, Z))

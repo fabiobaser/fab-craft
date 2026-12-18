@@ -78,8 +78,9 @@ A `<GameScene>` shows blocks in 3D, as in the GuideME books, and takes the same 
 
 The build resolves each scene to models (block states of the mods and Minecraft) and writes it to `scenes/<hash>.json`.
 Block entities are drawn as in the game where the wiki knows how: Crop Sticks with a `plant` show the crop's plant at
-its `progress`, and a multiblock controller with `managed.isFormed` shows the formed machine from
-`mods/<mod>/src/main/mbd2/<name>/<name>.bbmodel`. The build warns about blocks without a model (for example blocks of other
+its `progress`, and the formed casings of Fab Core (`formed=true`, model loader `fabcore:connected_casing`) join with
+their neighbours as in the game. Formed models of machines (MBD2 renderers) are not drawn: they live in the instance's
+machine definitions, which the wiki does not read. The build warns about blocks without a model (for example blocks of other
 mods, such as Create); they are left out.
 
 In the browser:

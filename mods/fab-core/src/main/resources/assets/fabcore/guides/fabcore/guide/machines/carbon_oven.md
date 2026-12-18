@@ -39,12 +39,10 @@ Place the controller, <ItemLink id="fabcore:carbon_oven" />, in the middle of th
 
 <GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/carbon_oven_formed.snbt" />
-  <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="5" y="3" z="3" />
 </GameScene>
 
-A long tube furnace with three heating zones whose windows glow brighter towards the east, a spool of white precursor
-fibre at the west end and a spool of black carbon fibre at the east end. While working, the spools turn.
+Formed, the machine keeps its blocks. The Titanium Casing blocks join into one frame: the bevelled edge stays only
+around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

@@ -45,8 +45,8 @@ itself.
   <ImportStructure src="./scenes/kroll_reactor_formed.snbt" />
 </GameScene>
 
-A sealed steel retort in a furnace shell with heater bands. Argon (west) and TiCl4 (east) come in through flanged pipes
-in the lid; magnesium chloride is drawn at the back. While working, the heater bands glow.
+Formed, the machine keeps its blocks. The Aluminium Casing blocks join into one frame: the bevelled edge stays only
+around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

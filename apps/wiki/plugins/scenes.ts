@@ -103,7 +103,7 @@ function compileScene(source: string, dir: string, world: BlockWorld, page: stri
   const sceneBlocks: Scene['blocks'] = [];
   for (const block of blocks.values()) {
     if (block.state.id === 'minecraft:air' || block.state.id === 'minecraft:structure_void') continue;
-    const placed = blockModels(block, world);
+    const placed = blockModels(block, world, blocks);
     if (placed.length === 0) missing.add(block.state.id);
     const parts: ScenePart[] = placed.map((p) => ({model: indexOf(p.model), x: p.x || undefined, y: p.y || undefined}));
     sceneBlocks.push({pos: block.pos, id: block.state.id, parts});
@@ -112,13 +112,10 @@ function compileScene(source: string, dir: string, world: BlockWorld, page: stri
   return {models, blocks: sceneBlocks, annotations, camera};
 }
 
-/** The models of a block, with what its block entity draws: a Fab Crops plant, or a formed machine. */
-function blockModels(block: SceneBlock, world: BlockWorld): PlacedModel[] {
-  const facingY = {north: 0, east: 90, south: 180, west: 270}[block.state.properties.facing ?? 'north'] ?? 0;
-  if (block.nbt?.managed?.isFormed) {
-    const formed = world.formedModel(block.state.id);
-    if (formed) return [{model: formed, y: facingY}];
-  }
+/** The models of a block, with what its block entity draws (a Fab Crops plant), and connected casings. */
+function blockModels(block: SceneBlock, world: BlockWorld, blocks: Map<string, SceneBlock>): PlacedModel[] {
+  const connected = world.connectedCasingTextures(block.state);
+  if (connected) return [{model: connectedCasing(block, connected, blocks)}];
   const placed = world.stateModels(block.state);
   const crop = block.nbt?.plant?.crop;
   if (crop) {
@@ -136,4 +133,63 @@ function readStructure(text: string): SceneBlock[] {
     const raw = typeof entry.state === 'number' ? palette[entry.state] : entry.state;
     return {pos: entry.pos as [number, number, number], state: parseBlockState(raw), nbt: entry.nbt};
   });
+}
+
+type Vec = [number, number, number];
+const DIRECTIONS: Record<string, Vec> = {
+  down: [0, -1, 0],
+  up: [0, 1, 0],
+  north: [0, 0, -1],
+  south: [0, 0, 1],
+  west: [-1, 0, 0],
+  east: [1, 0, 0],
+};
+/** The direction to the right and downwards on a face's texture, as vanilla maps a cube's faces */
+const RIGHT: Record<string, string> = {north: 'west', south: 'east', up: 'east', down: 'east', west: 'south', east: 'north'};
+const DOWN: Record<string, string> = {up: 'south', down: 'north', north: 'down', south: 'down', west: 'down', east: 'down'};
+
+/**
+ * A formed connected casing as Fab Core's ConnectedCasingModel draws it: each face in four quarters, each quarter
+ * from one of the textures 0, h, v, i, c, chosen by whether the neighbours on that corner's two sides and the diagonal
+ * one are the same casing, also formed.
+ */
+function connectedCasing(block: SceneBlock, textures: string[], blocks: Map<string, SceneBlock>): BlockModel {
+  const connects = (offset: Vec) => {
+    const other = blocks.get(block.pos.map((v, i) => v + offset[i]).join(','));
+    return other?.state.id === block.state.id && other.state.properties.formed === 'true';
+  };
+  const add = (a: Vec, b: Vec): Vec => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const neg = (a: Vec): Vec => [-a[0], -a[1], -a[2]];
+  const elements: BlockModel['elements'] = [];
+  for (const face of Object.keys(DIRECTIONS)) {
+    const right = DIRECTIONS[RIGHT[face]];
+    const down = DIRECTIONS[DOWN[face]];
+    for (let quarter = 0; quarter < 4; quarter++) {
+      const side = quarter & 1 ? right : neg(right);
+      const upDown = quarter & 2 ? down : neg(down);
+      const h = connects(side);
+      const v = connects(upDown);
+      const d = connects(add(side, upDown));
+      const variant = h && v ? (d ? 4 : 3) : h ? 1 : v ? 2 : 0;
+      const u0 = (quarter & 1) * 8;
+      const v0 = (quarter & 2) * 4;
+      const [u1, v1] = [u0 + 8, v0 + 8];
+      let [x0, x1, y0, y1, z0, z1] = [0, 16, 0, 16, 0, 16];
+      if (face === 'north') [x0, x1, y0, y1] = [16 - u1, 16 - u0, 16 - v1, 16 - v0];
+      else if (face === 'south') [x0, x1, y0, y1] = [u0, u1, 16 - v1, 16 - v0];
+      else if (face === 'west') [z0, z1, y0, y1] = [u0, u1, 16 - v1, 16 - v0];
+      else if (face === 'east') [z0, z1, y0, y1] = [16 - u1, 16 - u0, 16 - v1, 16 - v0];
+      else if (face === 'up') [x0, x1, z0, z1] = [u0, u1, v0, v1];
+      else [x0, x1, z0, z1] = [u0, u1, 16 - v1, 16 - v0];
+      // Flat elements on the cube's face, so that the faces of one quarter do not cover each other
+      if (face === 'north') z1 = 0;
+      if (face === 'south') z0 = 16;
+      if (face === 'west') x1 = 0;
+      if (face === 'east') x0 = 16;
+      if (face === 'down') y1 = 0;
+      if (face === 'up') y0 = 16;
+      elements.push({from: [x0, y0, z0], to: [x1, y1, z1], faces: {[face]: {uv: [u0, v0, u1, v1], texture: textures[variant]}}});
+    }
+  }
+  return {elements};
 }

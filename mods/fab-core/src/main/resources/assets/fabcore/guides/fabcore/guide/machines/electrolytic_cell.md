@@ -45,13 +45,10 @@ itself.
 
 <GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/electrolytic_cell_formed.snbt" />
-  <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="5" y="3" z="3" />
 </GameScene>
 
-A long potline cell: a ribbed steel pot on insulators, the alumina crust with the molten bath glowing between the anode
-rows, ten carbon anodes on copper stems hung from two copper busbars under the anode beam. While working, the bath glows
-and the anodes move.
+Formed, the machine keeps its blocks. The Steel Casing blocks join into one frame: the bevelled edge stays only around
+the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

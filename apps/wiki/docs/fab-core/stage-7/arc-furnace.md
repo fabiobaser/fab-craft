@@ -43,8 +43,8 @@ Place the controller, <Item id="fabcore:arc_furnace" />, in the middle of the fr
   <ImportStructure src="./scenes/arc_furnace_formed.snbt" />
 </GameScene>
 
-A refractory shell with a roof through which three big graphite electrodes reach, held in copper contact shoes, a fume
-hood on four posts above it and the transformer at the back. While working, the arcs flicker and the tap glows.
+Formed, the machine keeps its blocks. The Titanium Casing blocks join into one frame: the bevelled edge stays only
+around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

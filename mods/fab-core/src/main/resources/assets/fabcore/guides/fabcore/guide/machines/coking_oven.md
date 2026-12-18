@@ -40,12 +40,9 @@ Place the controller, <ItemLink id="fabcore:coking_oven" />, in the middle of th
 
 <GameScene zoom="2.2" interactive={true}>
   <ImportStructure src="scenes/coking_oven_formed.snbt" />
-  <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="3" y="4" z="3" />
 </GameScene>
 
-A refractory oven chamber held by iron buckstays and tie rods, with a riveted door in front, charging lids on the roof
-and an ascension pipe into the collecting main. While working, the door seams and peep holes glow.
+Formed, the machine keeps its blocks. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

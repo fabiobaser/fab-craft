@@ -36,9 +36,8 @@ Place the controller, <Item id="fabcore:autoclave" />, in the middle of the fron
   <ImportStructure src="./scenes/autoclave_formed.snbt" />
 </GameScene>
 
-A horizontal pressure vessel on three saddles, with a dished head at the west end and the big round door at the east
-end, whose locking ring has eight lugs. The control cabinet is at the back and the gas inlet in front. While working,
-the locking ring turns and the vessel glows.
+Formed, the machine keeps its blocks. The Titanium Casing blocks join into one frame: the bevelled edge stays only
+around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

@@ -38,8 +38,8 @@ itself.
   <ImportStructure src="./scenes/magnet_separator_formed.snbt" />
 </GameScene>
 
-A hopper at the back, an inclined chute onto a magnetic drum between two casing cheeks, and two bins below, one in front
-for the magnetic grains and one at the back for the rest. While working, the drum turns.
+Formed, the machine keeps its blocks. The Aluminium Casing blocks join into one frame: the bevelled edge stays only
+around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

@@ -42,12 +42,10 @@ Place the controller, <ItemLink id="fabcore:chlorinator" />, in the middle of th
 
 <GameScene zoom="2.2" interactive={true}>
   <ImportStructure src="scenes/chlorinator_formed.snbt" />
-  <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="3" y="4" z="3" />
 </GameScene>
 
-A tall fluidised-bed reactor column with the chlorine manifold at its foot on the east side, and the offgas pipe that
-climbs to the condenser across the top, which drains into a receiver. While working, the sight glass flickers.
+Formed, the machine keeps its blocks. The Aluminium Casing blocks join into one frame: the bevelled edge stays only
+around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

@@ -40,12 +40,10 @@ Place the controller, <ItemLink id="fabcore:sinter_plant" />, in the middle of t
 
 <GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/sinter_plant_formed.snbt" />
-  <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="5" y="2" z="3" />
 </GameScene>
 
-A sinter strand: grate pallets between two rails over the windboxes, under the feed bin, the glowing ignition hood and
-the long hood, with the drive sprocket at the east end. While working, the pallets run west to east.
+Formed, the machine keeps its blocks. The Riveted Iron Casing blocks join into one frame: the bevelled edge stays only
+around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

@@ -42,13 +42,10 @@ Place the controller, <ItemLink id="fabcore:slag_furnace" />, in the middle of t
 
 <GameScene zoom="2.2" interactive={true}>
   <ImportStructure src="scenes/slag_furnace_formed.snbt" />
-  <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="3" y="4" z="3" />
 </GameScene>
 
-A round steel vessel lined with refractory, three graphite electrodes through the roof held by arms from a mast at the
-back, and a door with a sight window and the slag tap in front. While working, the arcs flicker and slag runs from
-the tap.
+Formed, the machine keeps its blocks. The Aluminium Casing blocks join into one frame: the bevelled edge stays only
+around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

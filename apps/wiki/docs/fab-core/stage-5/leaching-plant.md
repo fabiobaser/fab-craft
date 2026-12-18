@@ -40,8 +40,8 @@ itself.
   <ImportStructure src="./scenes/leaching_plant_formed.snbt" />
 </GameScene>
 
-A tall stirred digester tank with the stirrer drive on top, a smaller settling tank in front with its rake bridge, pipes
-between them and a control cabinet. While working, the stirrer and the rake turn.
+Formed, the machine keeps its blocks. The Steel Casing blocks join into one frame: the bevelled edge stays only around
+the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

@@ -42,12 +42,10 @@ Place the controller, <ItemLink id="fabcore:converter" />, in the middle of the 
 
 <GameScene zoom="2.2" interactive={true}>
   <ImportStructure src="scenes/converter_formed.snbt" />
-  <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="3" y="4" z="3" />
 </GameScene>
 
-A pear-shaped converter on trunnions between two riveted stands, with the tilting gear on the east trunnion, a hood and
-offtake above the mouth and a ladle on a car in front. While working, the vessel rocks and fire flares from its mouth.
+Formed, the machine keeps its blocks. The Riveted Iron Casing blocks join into one frame: the bevelled edge stays only
+around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

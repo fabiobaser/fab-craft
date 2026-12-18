@@ -41,9 +41,8 @@ Place the controller, <Item id="fabcore:calciner" />, in the middle of the front
   <ImportStructure src="./scenes/calciner_formed.snbt" />
 </GameScene>
 
-A vertical steel furnace shell on a column frame with an inspection window onto the glowing lining, the burner in the
-west, a cyclone on the east side, the fan at the back and a control cabinet. While working, the lining glows and the fan
-turns.
+Formed, the machine keeps its blocks. The Steel Casing blocks join into one frame: the bevelled edge stays only around
+the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

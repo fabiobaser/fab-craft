@@ -39,9 +39,8 @@ Place the controller, <Item id="fabcore:slag_furnace" />, in the middle of the f
   <ImportStructure src="./scenes/slag_furnace_formed.snbt" />
 </GameScene>
 
-A round steel vessel lined with refractory, three graphite electrodes through the roof held by arms from a mast at the
-back, and a door with a sight window and the slag tap in front. While working, the arcs flicker and slag runs from
-the tap.
+Formed, the machine keeps its blocks. The Aluminium Casing blocks join into one frame: the bevelled edge stays only
+around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

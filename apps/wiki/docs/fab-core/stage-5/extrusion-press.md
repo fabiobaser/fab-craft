@@ -36,9 +36,8 @@ itself.
   <ImportStructure src="./scenes/extrusion_press_formed.snbt" />
 </GameScene>
 
-A horizontal hydraulic press: the main cylinder at the west end, four tie rods to the die platen, the ram and the billet
-container, the die at the east end with the profile coming out over the run-out table, and the blue hydraulic power
-unit. While working, the ram pushes and the profile comes out.
+Formed, the machine keeps its blocks. The Steel Casing blocks join into one frame: the bevelled edge stays only around
+the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

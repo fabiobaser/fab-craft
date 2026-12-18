@@ -39,12 +39,10 @@ Place the controller, <ItemLink id="fabcore:rolling_mill" />, in the middle of t
 
 <GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/rolling_mill_formed.snbt" />
-  <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="5" y="3" z="2" />
 </GameScene>
 
-A four-high stand in the middle: two blue housings with work rolls and backup rolls, the entry and exit roller tables
-to the west and east, and the pinion stand, the motor and the power cabinet at the back. While working, the rolls turn.
+Formed, the machine keeps its blocks. The Aluminium Casing blocks join into one frame: the bevelled edge stays only
+around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

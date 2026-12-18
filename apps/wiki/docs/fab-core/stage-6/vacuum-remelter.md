@@ -37,9 +37,8 @@ itself.
   <ImportStructure src="./scenes/vacuum_remelter_formed.snbt" />
 </GameScene>
 
-A water-cooled copper crucible at the bottom with a sight window on the arc, a tall vacuum chamber, the electrode ram
-between two guide posts on top, the vacuum pump on the west side and the power cabinet at the back. While working, the
-ram sinks and the arc flickers.
+Formed, the machine keeps its blocks. The Aluminium Casing blocks join into one frame: the bevelled edge stays only
+around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

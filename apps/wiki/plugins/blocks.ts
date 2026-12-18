@@ -14,11 +14,14 @@ export type ModDirs = {
 export type BlockState = {id: string; properties: Record<string, string>};
 
 /** One model of a block in a scene, turned like a block state variant (x and y in 90° steps). */
+/** The textures of a connected casing's model, in this order */
+export const CONNECTED_VARIANTS = ['0', 'h', 'v', 'i', 'c'];
+
 export type PlacedModel = {model: BlockModel; x?: number; y?: number};
 
 /**
  * Everything the wiki knows about blocks: models and textures of the mods and of Minecraft, block states, the plants
- * of Fab Crops and the formed models of the Multiblocked2 machines. Textures it uses are copied to the static folder.
+ * of Fab Crops and the connected casings of formed Fab Core machines. Textures it uses are copied to the static folder.
  */
 export class BlockWorld {
   readonly assetDirs: string[];
@@ -144,8 +147,41 @@ export class BlockWorld {
     return undefined;
   }
 
+  /**
+   * The five textures (0, h, v, i, c) of a formed Fab Core casing, whose model has the loader
+   * `fabcore:connected_casing`: the scene picks one per quarter of each face by the neighbours (see scenes.ts).
+   */
+  connectedCasingTextures(state: BlockState): string[] | undefined {
+    const variant = this.stateVariants(state)?.[0];
+    const json = variant && this.readModel(variant.model);
+    if (json?.loader !== 'fabcore:connected_casing') return undefined;
+    const textures = CONNECTED_VARIANTS.map((key) => {
+      const id = json.textures?.[key];
+      const file = id && this.findTexture(id);
+      return file ? this.publish(id, file) : undefined;
+    });
+    return textures.every(Boolean) ? (textures as string[]) : undefined;
+  }
+
   /** The models a block state shows, from the block state file (variants or multipart). */
   stateModels(state: BlockState): PlacedModel[] {
+    const applies = this.stateVariants(state);
+    if (!applies) {
+      // Multiblock controllers have no block state file in the sources: their model is the controller model.
+      const controller = this.controllerFile(state.id);
+      const model = controller && this.model(JSON.parse(fs.readFileSync(controller, 'utf8')));
+      return model ? [{model, y: FACING_Y[state.properties.facing] ?? 0}] : [];
+    }
+    const result: PlacedModel[] = [];
+    for (const variant of applies) {
+      const model = this.modelById(variant.model);
+      if (model) result.push({model, x: variant.x, y: variant.y});
+    }
+    return result;
+  }
+
+  /** The variants of a block state file that apply to a state; undefined without a block state file */
+  private stateVariants(state: BlockState): {model: string; x?: number; y?: number}[] | undefined {
     const [ns, p] = splitId(state.id);
     let json: any;
     for (const assets of this.assetDirs) {
@@ -155,12 +191,7 @@ export class BlockWorld {
         break;
       }
     }
-    if (!json) {
-      // Multiblock controllers have no block state file in the sources: their model is the controller model.
-      const controller = this.controllerFile(state.id);
-      const model = controller && this.model(JSON.parse(fs.readFileSync(controller, 'utf8')));
-      return model ? [{model, y: FACING_Y[state.properties.facing] ?? 0}] : [];
-    }
+    if (!json) return undefined;
     const applies: any[] = [];
     if (json.variants) {
       const key = Object.keys(json.variants).find((k) => matchesVariant(k, state.properties));
@@ -171,13 +202,7 @@ export class BlockWorld {
     }
     // A state without the properties a multipart needs: show its first part, as Minecraft's default state mostly does
     if (applies.length === 0 && json.multipart?.length) applies.push(json.multipart[0].apply);
-    const result: PlacedModel[] = [];
-    for (const apply of applies) {
-      const variant = Array.isArray(apply) ? apply[0] : apply;
-      const model = this.modelById(variant.model);
-      if (model) result.push({model, x: variant.x, y: variant.y});
-    }
-    return result;
+    return applies.map((apply) => (Array.isArray(apply) ? apply[0] : apply));
   }
 
   /** The block state of a Fab Crops crop's plant at a progress from 0 to 1, as Crop.plantState sets its age. */
@@ -197,19 +222,6 @@ export class BlockWorld {
       return {id: plant, properties: {age: String(first + Math.floor(Math.min(1, progress) * (last - first)))}};
     }
     return {id: plant, properties: {}};
-  }
-
-  /**
-   * The model a formed multiblock shows instead of its controller: the GeckoLib model of the machine, from the
-   * Blockbench file src/main/mbd2/<name>/<name>.bbmodel, in its rest pose.
-   */
-  formedModel(controllerId: string): BlockModel | undefined {
-    const [, name] = splitId(controllerId);
-    for (const {dir} of this.mbd2Dirs) {
-      const file = path.join(dir, name, `${name}.bbmodel`);
-      if (fs.existsSync(file)) return this.blockbenchModel(file, `bbmodel/${name}`);
-    }
-    return undefined;
   }
 
   private controllerFile(id: string): string | undefined {
@@ -232,64 +244,6 @@ export class BlockWorld {
         if (crop.plant) this.crops.set(`${ns}:${file.slice(0, -5)}`, crop.plant);
       }
     }
-  }
-
-  /**
-   * A Blockbench project as block model elements. Blockbench coordinates have the block's centre at x = z = 0, so
-   * they move by 8; UVs are in pixels of the texture and become 0 to 16. Element and bone rotations are kept.
-   */
-  private blockbenchModel(file: string, textureName: string): BlockModel {
-    const project = JSON.parse(fs.readFileSync(file, 'utf8'));
-    const textures: string[] = project.textures.map((texture: any, i: number) => {
-      const data = String(texture.source ?? '').replace(/^data:image\/png;base64,/, '');
-      return this.publishBytes(`${textureName}_${i}`, Buffer.from(data, 'base64'));
-    });
-    const sizes = project.textures.map((t: any) => [
-      t.uv_width ?? project.resolution?.width ?? 16,
-      t.uv_height ?? project.resolution?.height ?? 16,
-    ]);
-    const shift = (v: number[]): [number, number, number] => [v[0] + 8, v[1], v[2] + 8];
-
-    // The bones each element is in, innermost first
-    const bones = new Map<string, {origin: [number, number, number]; angles: [number, number, number]}[]>();
-    const walk = (node: any, chain: {origin: [number, number, number]; angles: [number, number, number]}[]) => {
-      if (typeof node === 'string') {
-        bones.set(node, chain);
-        return;
-      }
-      const rotation = node.rotation as number[] | undefined;
-      const own = rotation?.some((r) => r) ? [{origin: shift(node.origin ?? [0, 0, 0]), angles: rotation as [number, number, number]}] : [];
-      for (const child of node.children ?? []) walk(child, [...own, ...chain]);
-    };
-    for (const node of project.outliner ?? []) walk(node, []);
-
-    const elements: ModelElement[] = [];
-    for (const element of project.elements ?? []) {
-      if (element.type && element.type !== 'cube') continue;
-      if (element.visibility === false) continue;
-      const faces: Record<string, ModelFace> = {};
-      for (const [name, face] of Object.entries<any>(element.faces ?? {})) {
-        if (face.texture === null || face.texture === undefined) continue;
-        const [w, h] = sizes[face.texture] ?? [16, 16];
-        const uv = face.uv as number[];
-        faces[name] = {
-          uv: [(uv[0] * 16) / w, (uv[1] * 16) / h, (uv[2] * 16) / w, (uv[3] * 16) / h],
-          texture: textures[face.texture],
-          rotation: face.rotation,
-        };
-      }
-      const inflate = element.inflate ?? 0;
-      const own = element.rotation?.some((r: number) => r)
-        ? [{origin: shift(element.origin ?? [0, 0, 0]), angles: element.rotation as [number, number, number]}]
-        : [];
-      elements.push({
-        from: shift(element.from.map((v: number) => v - inflate)),
-        to: shift(element.to.map((v: number) => v + inflate)),
-        transforms: [...own, ...(bones.get(element.uuid) ?? [])],
-        faces,
-      });
-    }
-    return {elements};
   }
 }
 

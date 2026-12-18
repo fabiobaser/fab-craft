@@ -40,13 +40,10 @@ itself.
 
 <GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/crystal_puller_formed.snbt" />
-  <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="3" y="5" z="3" />
 </GameScene>
 
-A control cabinet carrying the round crucible chamber with a viewport onto the melt. Above the isolation valve rises the
-narrow pull chamber with a window slot in front, and the pull head sits on top, held by a mast at the back. While
-working, the boule rises and turns in the window.
+Formed, the machine keeps its blocks. The Titanium Casing blocks join into one frame: the bevelled edge stays only
+around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 
