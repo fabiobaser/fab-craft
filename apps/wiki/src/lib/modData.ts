@@ -31,6 +31,8 @@ export type ItemInfo = {
   model?: string;
   /** The item's own page (docs/<mod>/items/) */
   page?: string;
+  /** Whether the Recipe Viewer has a plan for it */
+  plannable?: boolean;
   /** Pages whose front matter lists this item under `items` */
   described?: {title: string; permalink: string}[];
 };

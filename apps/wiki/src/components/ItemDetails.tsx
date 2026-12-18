@@ -38,6 +38,14 @@ export default function ItemDetails({id}: {id: string}): ReactNode {
             </dd>
           </>
         ) : null}
+        {item?.plannable ? (
+          <>
+            <dt>Plan</dt>
+            <dd>
+              <Link to={`/recipes?item=${encodeURIComponent(`item/${id.replace(':', '/')}`)}`}>Open in the Recipe Viewer</Link>
+            </dd>
+          </>
+        ) : null}
         {item?.described?.length ? (
           <>
             <dt>Described in</dt>

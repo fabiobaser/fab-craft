@@ -15,9 +15,11 @@ export function readDataRecipes(modDirs: string[], cropNames: Record<string, str
     const data = path.join(modDir, 'src/main/resources/data');
     if (!fs.existsSync(data)) continue;
     for (const ns of fs.readdirSync(data)) {
-      for (const file of jsonFiles(path.join(data, ns, 'recipe'))) {
+      const recipeDir = path.join(data, ns, 'recipe');
+      for (const file of jsonFiles(recipeDir)) {
         const recipe = vanillaRecipe(JSON.parse(fs.readFileSync(file, 'utf8')));
-        if (recipe) recipes.push(recipe);
+        const id = `${ns}:${path.relative(recipeDir, file).replace(/\\/g, '/').replace(/\.json$/, '')}`;
+        if (recipe) recipes.push({id, ...recipe});
       }
     }
     // Crops first, so that crossbreeding knows their seeds

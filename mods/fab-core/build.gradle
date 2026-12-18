@@ -19,9 +19,23 @@ dependencies {
     // Optional: gases of the later stages are Mekanism chemicals (compat/mekanism); the development runs load Mekanism.
     compileOnly "mekanism:Mekanism:${mekanism_version}:api"
     localRuntime "mekanism:Mekanism:${mekanism_version}"
+    // Optional: /recipedump exports every recipe EMI knows for the wiki's Recipe Viewer (compat/emi). The full jar,
+    // since the export reads EmiReloadManager, which is not in EMI's API package.
+    compileOnly "maven.modrinth:emi:${emi_version}"
+    localRuntime "maven.modrinth:emi:${emi_version}"
     // Optional: the guide book of the machines (compat/guideme).
     compileOnly "maven.modrinth:guideme:${guideme_version}"
     localRuntime "maven.modrinth:guideme:${guideme_version}"
+
+    // Unit tests of the recipe dump's writer (plain JUnit, no game)
+    testImplementation 'com.google.code.gson:gson:2.10.1'
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test', Test).configure {
+    useJUnitPlatform()
 }
 
 repositories {

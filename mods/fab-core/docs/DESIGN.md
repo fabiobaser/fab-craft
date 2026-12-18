@@ -13,6 +13,7 @@ Fab Core holds what more than one mod of the modpack could use.
 | Creative tab | **Built** | Tab "Fab Core" (`fabcore:fabcore`, icon Fire Bricks) with the guide book (with GuideME) and every item of the namespace `fabcore`, also the machine items of the Multiblocked2 definitions |
 | Guide book (GuideME) | **Built** | See [Guide book](#guide-book) |
 | Fire clay ceramics | **Built** | See [Primitive stages](#primitive-stages) |
+| Recipe dump for the wiki | **Built** | See [Recipe dump](#recipe-dump) |
 | Shared items | **Open** | Which further items, and which mods use them |
 
 ## Primitive stages
@@ -235,3 +236,12 @@ The first multiblocks are made with Multiblocked2 (MBD2): structure, logic and t
 - **Open** (my proposal, used for the first sound, not yet confirmed): sounds are mono `.ogg` files (stereo sounds do not fade with distance), loudness about −20 dB, machine loops cut so their end runs into their start. Machine sounds are named `machine.<machine>`, with a subtitle `subtitles.fabcore.machine.<machine>`.
 - **Built:** `machine.wooden_sluice`, the working sound of the Wooden Sluice.
 - **Open:** Machine sounds of MBD2 are silent in game: MBD2 21.1.1.a with LDLib2 2.2.51 starts on the client the sound of the state the machine has just left, which stops at once (details in the skill `new-multiblock`). The user decided to leave it for now: no fix in Fab Core, the sound stays set in the Wooden Sluice's `working` state. Check newer MBD2 versions.
+
+## Recipe dump
+
+- **Built:** The recipe export of the former RecipeDump mod is part of Fab Core (`compat/emi/recipedump`), so the playground instance needs no extra mod. With EMI installed (optional), the client command `/recipedump` exports every recipe EMI knows, with rendered icons: `animated`, `static` (no animation, much faster), `noicons`, `stats` (counts items and recipes), `clear` (deletes all dumps and icons in `recipe-dumps/`) and `clear old` (only the dated dumps). The format (version 3) is unchanged; `meta.exporter` is now `fabcore` with Fab Core's version.
+- **Built:** The wiki shows the dump in its Recipe Viewer (`/recipes`, the former minecraft-recipe-visualizer) and uses it for **Made by** and **Used in** of the item pages. `npm run import-recipes` in `apps/wiki` copies it from the playground instance.
+- **Open:** The dump is not in version control (about 8 MB plus 60 MB of icons); each machine that builds the wiki imports its own. Whether a smaller, committed dump is wanted for a published wiki.
+- **Open:** The import keeps the recipes around the wiki's mods (what makes or uses their items, and what makes their ingredients, down to raw materials), not the whole modpack. `--all` takes everything.
+- **Open:** The item pages skip the dump's recipe categories of the mods themselves and of Multiblocked2, because the data files and the machine pages say more (time, power, genes). Whether EMI's view of the machines should replace the `## Recipes` tables once the dump has them.
+- **Open:** The old RecipeDump jar is still in the Viewer instance; with Fab Core in the same instance both would register `/recipedump`.

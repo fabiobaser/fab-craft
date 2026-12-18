@@ -13,9 +13,13 @@ export type Stack = {
 };
 
 export type Recipe = {
+  /** Id of the data pack recipe */
+  id?: string;
   kind: 'shaped' | 'shapeless' | 'smelting' | 'machine' | 'harvest' | 'crossbreeding';
   /** The block that makes it: a machine, a crafting table, a furnace, crop sticks */
   by?: string;
+  /** Icon URL when there is no `by`, such as the icon of an EMI recipe category */
+  byIcon?: string;
   /** What the recipe is, such as "Crafting" or "Blast Furnace" */
   label: string;
   /** Page that describes it */

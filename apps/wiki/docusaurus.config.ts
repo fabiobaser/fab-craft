@@ -72,6 +72,7 @@ const config: Config = {
       logo: {alt: 'Fab Mods', src: 'img/logo.svg', srcDark: 'img/logo-dark.svg'},
       items: [
         {type: 'custom-modSwitcher', position: 'left'},
+        {to: '/recipes', label: 'Recipes', position: 'left'},
         {type: 'search', position: 'right'},
         {type: 'custom-modVersion', position: 'right'},
       ],

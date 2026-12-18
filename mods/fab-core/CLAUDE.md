@@ -25,6 +25,8 @@ Library mod for the other mods in this repository: items, blocks and systems tha
 | `./gradlew :fab-core:runGameTestServer` | Run the game tests without a window |
 | `./gradlew :fab-core:runClient` | Start a development client with Fab Core alone |
 | `./gradlew :fab-core:deploy` | Build the mod and replace the old version in the playground instance |
+| `./gradlew :fab-core:test` | Run the unit tests (the recipe dump's writer); `build` runs them too |
+| `/recipedump static` (in game, with EMI) | Export every recipe EMI knows to `<game dir>/recipe-dumps/` for the wiki's Recipe Viewer; see the wiki README |
 | `./gradlew :fab-core:importMultiblocks` | Copy the finished `fabcore:` recipe types and machines of Multiblocked2 from the playground instance into Fab Core |
 
 ## Code
@@ -36,6 +38,7 @@ All code is in `src/main/java/dev/fabmods/core`:
 - `sound`: `ModSounds` registers a sound event for every entry of `assets/fabcore/sounds.json`
 - `multiblock`: `Mbd2Definitions` registers the Multiblocked2 recipe types and machines of `assets/fabcore/mbd2` with MBD2; `RepeatedColumns` counts the repeated columns of a formed multiblock (settings in `data/<namespace>/repeated_columns`); `client/RepeatingGeckolibRenderer` is the MBD2 renderer that draws a repeated bone once per column
 - `compat/create`: `KineticColumns` sets the torque of an MBD2 Create kinetic part from the number of columns, and passes its speed to the renderer. Create is optional; its classes are used only here
+- `compat/emi/recipedump`: the client commands `/recipedump animated|static|noicons|stats|clear [old]`, which export every recipe EMI knows, with rendered icons, as JSON (format version 3) to `<game dir>/recipe-dumps/` (`latest.json`, `recipes-<time>.json`, `icons/`). `RecipeDump` registers them, only on the client and only with EMI. The wiki imports the dump for its Recipe Viewer and item pages (`apps/wiki/src/lib/recipe-viewer/dump.ts` is the format; change both together). Moved here from the separate RecipeDump mod; unit tests in `src/test`
 - `gametest`: game tests, left out of the released jar
 
 ## Multiblocks

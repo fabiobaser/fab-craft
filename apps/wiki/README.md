@@ -7,6 +7,7 @@ npm install
 npm start          # development server on http://localhost:3000
 npm run build      # static site in build/; fails on broken links
 npm run typecheck
+npm run import-recipes   # recipe dump of the playground instance for the Recipe Viewer, see below
 ```
 
 Set `WIKI_BASE_URL` (for example `/fab-mods/`) when the site is not served from the root of its domain.
@@ -23,6 +24,9 @@ Set `WIKI_BASE_URL` (for example `/fab-mods/`) when the site is not served from 
 | `plugins/models.ts` | Resolves block models with their parents into elements and texture URLs |
 | `plugins/item-pages.ts` | Writes a page per item to `docs/<mod>/items/` when the wiki starts (not in version control) |
 | `plugins/recipes.ts` | Reads the recipes for the item pages |
+| `plugins/dump-recipes.ts` | Turns the imported recipe dump into recipes for the item pages |
+| `scripts/import-recipes.mjs` | Copies a recipe dump of Fab Core's `/recipedump` into `static/recipes/` (not in version control) |
+| `src/pages/recipes.tsx`, `src/components/RecipeViewer/`, `src/lib/recipe-viewer/` | The Recipe Viewer |
 | `plugins/vanilla.ts` | Extracts Minecraft's own models and textures from the client jar |
 | `plugins/scenes.ts`, `plugins/remark-game-scene.ts` | Compile each `<GameScene>` of a page to `scenes/<hash>.json` and point the page to it |
 | `src/lib/render3d.ts` | Renders models in the browser (three.js) as inventory icons |
@@ -102,11 +106,35 @@ The recipes come from:
 | `data/<namespace>/fabcrops/crop/*.json` | Harvest of a crop: seed → harvest items |
 | `data/<namespace>/fabcrops/crossbreeding/*.json` | Crossbreeding: parent seeds → new seed |
 | The `## Recipes` section of a page with `items` | Machine recipes, one per table row; the machine is the first entry of `items` |
+| The imported recipe dump, if there is one | Every other recipe EMI knows that makes or uses an item of the mods, also of other mods. Data pack recipes it has replace the wiki's own copy; its categories of the mods themselves and of Multiblocked2 are left out, since the rows above say more |
+
+With a dump, an item that a recipe makes also gets a link to its plan in the Recipe Viewer, and items of other mods get
+their names and icons from it.
 
 Machine recipes come from the pages because the Multiblocked2 recipe types are not yet in the repository. A recipe table
 needs an `Output` column; `Time`, `Duration`, `Power`, `Energy` and `Fuel` columns are shown as facts, every other
 column as inputs. In a cell, `+` and `,` separate the stacks; a stack is `<Item id="..." />` with an optional count
 (`2 <Item .../>`) or chance (`25 % <Item .../>`), or a fluid as text (`100 mB Water`).
+
+## Recipe Viewer
+
+`/recipes` shows every imported recipe as a plan: pick an item on the left, and the graph shows its ingredients down to
+raw materials, with amounts, machines and excess. Click a node to choose another recipe or another item of a group, to
+mark an item as input, or to set the amount. **Calculation** lists machines, tools and raw materials. **Defaults** keeps
+preferred recipes, group items and inputs for all plans in the browser (localStorage).
+
+The recipes come from Fab Core's client command `/recipedump` (needs EMI):
+
+1. In the playground instance, join a world, wait until EMI has loaded, and run `/recipedump static` (or `animated` for
+   moving icons, which takes longer). It writes `<instance>/recipe-dumps/latest.json` and `icons/`.
+2. Run `npm run import-recipes`. It finds the instance through `playground_mods_dir` in the repository's
+   `local.properties`; `-- --dump <file>` takes another dump. It keeps the recipes that make or use an item of the mods,
+   and the recipes of their ingredients down to raw materials (`-- --all` keeps all), and only the icons they show.
+3. Restart `npm start`, so that the item pages read the new dump.
+
+`static/recipes/` is not in version control. Without it the Recipe Viewer says that there is no dump, and the item pages
+use only the sources above. The Babel setup of Docusaurus compiles spread syntax loosely: write `Array.from(set)`, not
+`[...set]`, for a Set, Map or other iterator in browser code.
 
 ## Search
 

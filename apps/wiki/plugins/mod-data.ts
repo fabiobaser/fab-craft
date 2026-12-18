@@ -12,6 +12,7 @@ import {BlockWorld, splitId} from './blocks';
 import {compileScenes} from './scenes';
 import {vanillaAssets} from './vanilla';
 import {readDataRecipes, readItemTags, readMachineRecipes, STATION_IDS} from './recipes';
+import {readDumpRecipes} from './dump-recipes';
 
 export type Options = {
   /** Root of the fab-mods repository */
@@ -45,7 +46,7 @@ export default function modDataPlugin(context: LoadContext, rawOptions: unknown)
         path.join(assetsDir(mod), '*/models/**/*.json'),
         path.join(modDir(mod), 'src/main/mbd2/*/*.{json,bbmodel,png}'),
         path.join(modDir(mod), 'src/main/resources/data/*/fabcrops/crop/*.json'),
-      ]).concat(path.join(context.siteDir, 'docs/**/*.{md,mdx,snbt}'));
+      ]).concat(path.join(context.siteDir, 'docs/**/*.{md,mdx,snbt}'), path.join(context.siteDir, 'static/recipes/dump.json'));
     },
 
     async loadContent() {
@@ -141,8 +142,19 @@ export default function modDataPlugin(context: LoadContext, rawOptions: unknown)
       fs.writeFileSync(path.join(generatedStaticDir, 'search-index.json'), JSON.stringify(search));
 
       const modDirs = mods.map((mod) => modDir(mod));
-      const recipes = [...readDataRecipes(modDirs, loaded.cropNames), ...machineRecipes];
-      const data: ModData = {mods: modsWithHistory, items, recipes, tags: readItemTags(modDirs)};
+      const modIds = modDirs.map((dir) => readProperties(path.join(dir, 'gradle.properties')).mod_id);
+      // With an imported recipe dump, its recipes replace the wiki's copies of the same data pack recipes.
+      const dump = readDumpRecipes(path.join(context.siteDir, 'static'), modIds, context.baseUrl);
+      const ownRecipes = readDataRecipes(modDirs, loaded.cropNames).filter((r) => !r.id || !dump?.recipeIds.has(r.id));
+      const recipes = [...ownRecipes, ...machineRecipes, ...(dump?.recipes ?? [])];
+      for (const [id, {name, icon}] of Object.entries(dump?.items ?? {})) {
+        const item = (items[id] ??= {name});
+        if (item.name === id) item.name = name;
+        if (!item.icon && !item.model) item.icon = icon;
+      }
+      for (const id of dump?.plannable ?? []) if (items[id]) items[id].plannable = true;
+      const tags = {...dump?.tags, ...readItemTags(modDirs)};
+      const data: ModData = {mods: modsWithHistory, items, recipes, tags};
       actions.setGlobalData(data);
     },
   };

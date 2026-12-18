@@ -15,6 +15,7 @@ export default function RecipeCard({recipe, current}: {recipe: Recipe; current?:
     <div className={styles.card}>
       <div className={styles.head}>
         {recipe.by ? <Icon id={recipe.by} /> : null}
+        {!recipe.by && recipe.byIcon ? <img className={clsx(styles.headIcon, styles.flat)} src={recipe.byIcon} alt="" /> : null}
         {byPage ? <Link to={byPage}>{label}</Link> : label}
         {recipe.kind === 'shapeless' ? <span className={styles.note}>shapeless</span> : null}
       </div>

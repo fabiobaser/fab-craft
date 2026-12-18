@@ -22,6 +22,7 @@ Every mod has its pages in `apps/wiki/docs/<mod id>/`. The wiki reads mod names,
 - A page about something new gets `since: "<version>"` in its front matter; a new section of an existing page gets `<Since version="<version>" />` under its heading. Use the `mod_version` that will release it. The badge then shows "Coming in version ..." until that version is in `gradle.properties`.
 - A `<GameScene>` in a guide book page goes into the wiki page too, with its structure files in a `scenes/` folder next to the page (see the wiki README).
 - Every item gets a generated item page with **Made by** and **Used in**. Machine recipes for it come from the `## Recipes` tables of the machine pages, so keep those tables in the format the wiki README describes.
+- The Recipe Viewer (`/recipes`) and the item pages read a recipe dump of the playground instance, which `npm run import-recipes` copies into `apps/wiki/static/recipes/` (not in version control). Fab Core's `/recipedump` writes it; its format is in `apps/wiki/src/lib/recipe-viewer/dump.ts`.
 - Run `npm run build` in `apps/wiki` to check the pages; it fails on broken links.
 
 ## Build
@@ -64,6 +65,7 @@ Run them in the repository root; `<mod>` is the folder name in `mods/`, for exam
 | `./gradlew :<mod>:runClient` | Start a development client with the mod |
 | `npm start --prefix apps/wiki` | Start the wiki on http://localhost:3000 (run `npm install --prefix apps/wiki` once) |
 | `npm run build --prefix apps/wiki` | Build the wiki and check its links |
+| `npm run import-recipes --prefix apps/wiki` | Import the playground's recipe dump (Fab Core's `/recipedump`) for the wiki's Recipe Viewer and item pages |
 | `./gradlew build` | Build all mods |
 
 `deploy` needs the file `local.properties` in the repository root, which is not in version control:
