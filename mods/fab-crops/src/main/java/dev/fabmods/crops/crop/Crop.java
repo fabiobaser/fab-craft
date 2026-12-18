@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.fabmods.crops.FabCrops;
 import dev.fabmods.crops.ModContent;
+import dev.fabmods.crops.genetics.GeneRequirements;
 import dev.fabmods.crops.genetics.Genome;
 import java.util.Collections;
 import java.util.List;
@@ -37,6 +38,10 @@ import org.apache.commons.lang3.text.WordUtils;
  * @param growthSeconds the time from planting to ripe at Growth 1
  * @param harvest the items a ripe plant gives, without seeds
  * @param genome the genes of a seed that was not bred
+ * @param tier   the step of this crop in its families: a family gives only crops up to the highest tier of the parents
+ *               plus 1
+ * @param weight how often this crop is chosen against the other crops a family can give
+ * @param requires the genes that both parents need for this crop to come from a family
  */
 public record Crop(
         Optional<Item> seed,
@@ -45,7 +50,10 @@ public record Crop(
         HolderSet<Block> soil,
         float growthSeconds,
         List<Product> harvest,
-        Genome genome) {
+        Genome genome,
+        int tier,
+        float weight,
+        GeneRequirements requires) {
     public static final ResourceKey<Registry<Crop>> REGISTRY = ResourceKey.createRegistryKey(FabCrops.id("crop"));
 
     public static final Codec<Crop> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -55,7 +63,12 @@ public record Crop(
                     RegistryCodecs.homogeneousList(Registries.BLOCK).fieldOf("soil").forGetter(Crop::soil),
                     Codec.floatRange(1, 1_000_000).fieldOf("growth_seconds").forGetter(Crop::growthSeconds),
                     Product.CODEC.listOf().fieldOf("harvest").forGetter(Crop::harvest),
-                    Genome.CODEC.fieldOf("genome").forGetter(Crop::genome))
+                    Genome.CODEC.fieldOf("genome").forGetter(Crop::genome),
+                    Codec.intRange(1, 1000).optionalFieldOf("tier", 1).forGetter(Crop::tier),
+                    Codec.floatRange(0, 1_000_000).optionalFieldOf("weight", 1F).forGetter(Crop::weight),
+                    GeneRequirements.CODEC
+                            .optionalFieldOf("requires", GeneRequirements.NONE)
+                            .forGetter(Crop::requires))
             .apply(instance, Crop::new));
 
     public boolean growsOn(BlockState state) {

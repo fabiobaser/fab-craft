@@ -1,6 +1,6 @@
 # EMI views: mockups
 
-**Both views are built.** What they show is described in [DESIGN.md](../../DESIGN.md#new-crops-through-crossbreeding).
+**All views are built.** What they show is described in [DESIGN.md](../../DESIGN.md#new-crops-through-crossbreeding).
 The code is in `compat/emi`: `CropEmiRecipe`, `CrossbreedingEmiRecipe` and `CropWidgets`.
 
 | Crop | Crossbreeding |
@@ -19,10 +19,31 @@ them. Below them the view was too tall for small screens.
 
 Two earlier proposals for the Crossbreeding view (a compact one and one with a bar of all children) were dropped.
 
+## Crop Family
+
+The view of a [crop family](../../DESIGN.md#crop-families). **Version A was chosen and is built since 0.21.0**
+(`compat/emi/FamilyEmiRecipe`). The family "Metal" and the crops Copper Wheat and Gold Wheat are examples; their seed
+bags are drawn only for the mockup.
+
+- **A: tier rows** (`Family-A.dc.html`, chosen): name, chance and tier rule at the top, then one row of seeds per tier.
+  The tooltip of a seed shows its tier, weight and the genes both parents need.
+- **B: compact** (`Family-B.dc.html`, dropped): all seeds in one row, sorted by tier, with the tier as a number in the
+  slot. In EMI that number looks like a stack count.
+- **E: Crop with families** (`Crop-E.dc.html`): the Crop view with the line "Families: ..." below the time to ripe.
+
+| Crop Family | Tooltip | Crop with families |
+| --- | --- | --- |
+| ![Crop Family](family.png) | ![Tooltip](family-tooltip.png) | ![Crop with families](crop-families.png) |
+
+The game differs from mockup E in one point: the line "Families: ..." is beside the empty subsoil slot, not below the
+time to ripe, so that the view is not higher on small screens. If it does not fit there, or the harvest needs more than
+one row, it is the last line. The screenshots use a family "Metal" made only for the check.
+
 ## Files
 
 - One pixel of the game is 3 pixels in the mockups. The font is VT323, which only looks similar to the one of Minecraft.
 - `canvas/` is the source of the design canvas on claude.ai: https://claude.ai/artifact/XJDwYFx2i8yMFrEcJYwzp3 (private,
   only its owner can open it). The canvas can be newer than this copy. Its pictures are the seeds in
   `../crop-analyzer/textures`.
-- `crop.png`, `crossbreeding.png` and `crossbreeding-scene.png` (with LDLib2) are screenshots of the game.
+- `crop.png`, `crossbreeding.png`, `crossbreeding-scene.png` (with LDLib2), `family.png`, `family-tooltip.png` and
+  `crop-families.png` are screenshots of the game.

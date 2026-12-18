@@ -186,7 +186,8 @@ The numbers that apply to all crops are in `data/fabcrops/fabcrops/settings/defa
   "breeding": {
     "chance_per_fertility": 0.01,
     "fertilizer_cost": 25,
-    "fertilizer_mutation_multiplier": 2
+    "fertilizer_mutation_multiplier": 2,
+    "family_chance": 0.05
   },
   "mutation": { "chance": 0.05, "trait_chance": 0.005, "increase_chance": 0.5 }
 }
@@ -225,6 +226,7 @@ The numbers that apply to all crops are in `data/fabcrops/fabcrops/settings/defa
 - `growth_seconds`: the time from planting to ripe at Growth 1.
 - `harvest`: the items a ripe plant gives, without seeds. `count` is the average amount at Yield 1 and can be a fraction.
 - `genome`: the genes of a seed that was not bred. `climate` and `trait` are optional.
+- `tier` (optional, default 1), `weight` (optional, default 1) and `requires` (optional, in the format of the [crossbreeding recipes](#new-crops-through-crossbreeding)): how the crop comes from its [families](#crop-families).
 
 The starting crops are potato, carrot, wheat and beetroot. They have low, dominant values. High values come from mutation.
 
@@ -258,7 +260,7 @@ Limits:
 - **One parent:** the new plant is an exact copy of it, without mutation. This is the only way to multiply a bred plant.
 - **Two or more parents:** two random ones are crossed. The child inherits from both, see [Inheritance](#inheritance).
 - **Chance:** there is one attempt per growth tick (5 seconds). It succeeds with a chance of 1 % per point of expressed Fertility; with two parents, their average counts. At Fertility 3 this takes just under 3 minutes on average.
-- **Crop of the child:** if a [crossbreeding recipe](#new-crops-through-crossbreeding) fits the parents, the child is the new crop with the chance of that recipe. Otherwise it is one of the two parent crops, 50/50.
+- **Crop of the child:** if a [crossbreeding recipe](#new-crops-through-crossbreeding) fits the parents, the child is the new crop with the chance of that recipe. Then, if both parents share a family, it can be another crop of that family, see [Crop families](#crop-families). Otherwise it is one of the two parent crops, 50/50.
 - The child must be able to grow on the soil below the sticks. If only one parent crop can, the child is that crop.
 - The child starts at 0 % in simple sticks. The second crop sticks item is used up. The parents stay as they are.
 
@@ -323,21 +325,34 @@ The only recipe so far is Ferrowheat, the first crop that can only be bred. It g
 
 ## Crop families
 
-**Planned.** Being discussed, not ready to build.
+**Built.** Families are the counterpart of the mutation pools of CropsNH, with tiers so that a family is climbed step by step.
 
-- Crops belong to **families**. A family is a tag of the crop registry, so data packs and KubeJS can change it.
-- New crops come from mutation within a family: if both parents are in the same family, the child can be a crop of that family.
+- **Families** are tags of the crop registry in `data/<namespace>/tags/fabcrops/crop/<family>.json`, so data packs and KubeJS can change them. A crop can be in several families.
+- **Recipes stay.** The [crossbreeding recipes](#new-crops-through-crossbreeding) are for special crosses, also across families. They are checked first, each with its own chance.
+- **Family chance:** if both parents are in the same family, the child is another crop of that family with the chance `family_chance` (in the `breeding` section of the settings; 5 % as a first value). Otherwise, and in the rest of the cases, it is one of the two parent crops, 50/50. If no crop of the family is possible, the parents keep this chance.
+- **Same crop:** two parents of the same crop can also give another crop of their family.
+- **Several shared families:** the candidates of all families that both parents share are put together. Each crop counts once.
+- **Tier:** each crop gets a `tier` in its crop file (default 1). Only crops with a tier of at most the highest tier of the parents plus 1 can come from a family.
+- **Weight:** an optional `weight` in the crop file (default 1) sets how often a candidate is chosen against the others. The family chance is split by weight.
+- **Genes:** an optional `requires` in the crop file, in the format of the recipes: the expressed values that both parents need, for every way to this crop. A candidate whose `requires` the parents do not meet is left out.
+- As with recipes, the child must be able to grow on the soil below the sticks.
+- The Crop Analyzer shows the family crops with their exact chances, because breeding and the forecast use the same chances (class `Chances`).
+
+**EMI:** a view **Crop Family** per family, with the crop sticks as workstation. Showing every pair of parents as its own Crossbreeding view would give too many entries (55 pairs for 10 crops). The user chose version A of the mockups ("tier rows") in [design/emi-views](design/emi-views/README.md).
+
+- At the top the name of the family, its chance ("Two parents in it: 5% another member") and the tier rule ("Child tier: highest parent tier + 1 at most").
+- Below one row of seeds per tier, with "Tier 1", "Tier 2" ... in front. The tooltip of each seed shows its tier, weight and the genes both parents need.
+- All members are inputs and outputs, so EMI shows a family under "Uses" and "Recipes" of each member seed.
+- The Crop view also lists the families of the crop, for example "Families: Metal, Root". The line is beside the empty subsoil slot, so that the view is not higher on small screens; if it does not fit there, it is the last line.
+- The name of a family is the translation of `family.<namespace>.<family>`. Without one, it is made from the name of the tag: `metal` becomes "Metal". This is an assumption, see below.
+- The code is `crop/CropFamily` and `Breeding.cropsOfChild`; the view is `compat/emi/FamilyEmiRecipe`.
 
 **Open:**
 
-- How families relate to the [crossbreeding recipes](#new-crops-through-crossbreeding): whether they replace them, or recipes stay for special crosses, also across families.
-- Which crop of the family the child becomes, and with which chance: all members alike, a weight per crop, or tiers so that a family is climbed step by step.
-- Whether a crop needs certain genes of the parents to arise, as with `requires` today, and where that is written: in the crop file or in the family.
-- Whether a crop can be in several families, and what happens when the parents share more than one.
-- Whether two parents of the same crop can also give another crop of the family.
-- Which families there are, and which crops are in them.
-- The tag path, for example `data/<namespace>/tags/fabcrops/crop/<family>.json`, and the name of a family in the game.
-- How EMI and the Crop Analyzer show it.
+- The final value of `family_chance`.
+- Which families there are, and which crops are in them. The mod has none yet; all Fab Crops crops have tier 1.
+- Whether the translation key `family.<namespace>.<family>` is right for the name of a family: it was built so without a decision.
+- Every tag of the crop registry counts as a family. If crop tags are needed for something else later, families may need their own folder.
 
 ## Weeds
 
@@ -416,7 +431,7 @@ The section `weeds` of the settings file, with the defaults:
 
 ## Modpack integration
 
-- **Built:** crops, crossbreeding recipes, settings, soils, the crop sticks recipe and loot are data pack files. KubeJS should be able to change them, but this is **not tested** yet.
+- **Built:** crops, crop families (tags), crossbreeding recipes, settings, soils, the crop sticks recipe and loot are data pack files. KubeJS should be able to change them, but this is **not tested** yet.
 - **Planned:** the value range 1–10 and the limit for recessive alleles (8) are fixed in `NumericGene`. Move them to the settings file.
 - **Built:** crops of other mods need only a crop file that names their items and blocks, see [Crops of other mods](#crops-of-other-mods).
 - **Open:** KubeJS events, for example on harvest and crossbreeding, for effects that JSON cannot describe.
@@ -429,6 +444,6 @@ The section `weeds` of the settings file, with the defaults:
 4. **Done:** breeding with one parent (multiplying) and two parents, inheritance, mutation, the EMI view and Ferrowheat.
 5. **Done:** soil values in the crop sticks (moisture and nutrients), fertilized breeding, the Spade, and the trait Frugal.
 6. **Done:** the Crop Analyzer.
-7. **Done:** weeds, infested plants, Plant Fiber and Mulch; the EMI views Crop and Crossbreeding. **Next:** the Seed Analyzer and the "Infested" button in the Crop Analyzer.
+7. **Done:** weeds, infested plants, Plant Fiber and Mulch; the EMI views Crop and Crossbreeding; crop families with tiers and their EMI view (0.21.0). **Next:** the Seed Analyzer and the "Infested" button in the Crop Analyzer.
 8. About 15 crops in several tiers, with their own seed textures.
 9. Climate and traits; more vanilla crops; later trees and machines.

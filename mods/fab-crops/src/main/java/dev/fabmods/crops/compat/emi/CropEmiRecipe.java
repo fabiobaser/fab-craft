@@ -14,6 +14,7 @@ import dev.emi.emi.api.widget.WidgetHolder;
 import dev.fabmods.crops.FabCrops;
 import dev.fabmods.crops.Settings;
 import dev.fabmods.crops.crop.Crop;
+import dev.fabmods.crops.crop.CropFamily;
 import dev.fabmods.crops.crop.Product;
 import dev.fabmods.crops.genetics.NumericGene;
 import java.util.ArrayList;
@@ -21,6 +22,7 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.Items;
 
@@ -44,8 +46,10 @@ class CropEmiRecipe extends BasicEmiRecipe {
     private final EmiIngredient seeds;
     private final List<Product> products;
     private final List<FormattedCharSequence> text;
+    /** The families of the crop beside the subsoil slot, if they fit there. */
+    private FormattedCharSequence families;
 
-    CropEmiRecipe(Holder.Reference<Crop> crop, Settings settings) {
+    CropEmiRecipe(Holder.Reference<Crop> crop, Settings settings, List<CropFamily> families) {
         // EMI expects a path that starts with a slash for recipes that are not in the recipe manager.
         super(CATEGORY, crop.key().location().withPrefix("/crop/"), MIN_WIDTH, 0);
         this.crop = crop;
@@ -54,7 +58,7 @@ class CropEmiRecipe extends BasicEmiRecipe {
 
         int growth = NumericGene.express(crop.value().genome().growth());
         int seconds = Math.round(crop.value().growthSeconds() / settings.growth().speed(growth));
-        List<Component> lines = List.of(
+        List<Component> lines = new ArrayList<>(List.of(
                 Crop.displayName(crop.key()),
                 CropWidgets.biome().copy().withColor(DIM),
                 Component.translatable(
@@ -63,11 +67,28 @@ class CropEmiRecipe extends BasicEmiRecipe {
                                 settings.soil().naturalNutrients())
                         .withColor(DIM),
                 Component.translatable("emi.fabcrops.time_to_ripe", seconds, growth)
-                        .withColor(DIM));
+                        .withColor(DIM)));
+        List<Component> familyNames = families.stream()
+                .filter(family -> family.contains(crop))
+                .map(CropFamily::displayName)
+                .toList();
         int columns = Math.min(products.size(), PRODUCTS_PER_ROW);
         width = Math.max(
                 Math.max(MIN_WIDTH, PRODUCTS_X + columns * SLOT),
                 lines.stream().mapToInt(font()::width).max().orElse(0));
+        if (!familyNames.isEmpty()) {
+            Component names = ComponentUtils.formatList(familyNames, Component.literal(", "));
+            Component familiesLine = Component.translatable("emi.fabcrops.families", names).withColor(DIM);
+            // Beside the subsoil slot there is room, as long as the products fill only one row. There the line does not
+            // make the view higher, which matters on small screens.
+            boolean fitsBesideSoil = products.size() <= PRODUCTS_PER_ROW
+                    && font().width(familiesLine) <= width - ARROW_X;
+            if (fitsBesideSoil) {
+                this.families = familiesLine.getVisualOrderText();
+            } else {
+                lines.add(familiesLine);
+            }
+        }
         text = lines.stream().flatMap(line -> CropWidgets.wrap(line, width).stream()).toList();
         height = TEXT_TOP + text.size() * CropWidgets.LINE_HEIGHT - 1;
 
@@ -118,5 +139,8 @@ class CropEmiRecipe extends BasicEmiRecipe {
             }
         }
         CropWidgets.addLines(widgets, text, 0, TEXT_TOP, TEXT);
+        if (families != null) {
+            widgets.addText(families, ARROW_X, 2 * SLOT + 5, DIM, false);
+        }
     }
 }

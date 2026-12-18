@@ -29,3 +29,20 @@ Ferrowheat grows iron nuggets.
 
 Normal Wheat has Resilience 3 and normal Potatoes have 4. Breed both to 6 first. Start with the Potato, then cross it with
 the Wheat to pass on its Resilience.
+
+## Crop families
+
+Crops belong to families. If both parents are in the same family, each child has a 5% chance to be another crop of
+that family instead of one of the parent crops. The chances of [new crops](#ferrowheat) from both parents come first.
+
+- Each crop has a tier. A family gives only crops up to one tier above the highest parent, so you climb a family step by
+  step.
+- Some crops come more often than others, and some need certain genes in both parents.
+- Two parents of the same crop can also give another crop of their family.
+- As always, the child must be able to grow on the soil below the crossed crop sticks.
+
+If EMI is installed, look up a seed there. The Crop Family view lists all crops of a family by tier. The tooltip of each
+seed shows its tier, its weight (how often it comes against the others) and the genes both parents need. The Crop view
+lists the families of a crop.
+
+Fab Crops itself has no families yet. Modpacks can add them.

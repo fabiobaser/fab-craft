@@ -9,6 +9,8 @@ import dev.fabmods.crops.ModContent;
 import dev.fabmods.crops.Settings;
 import dev.fabmods.crops.breeding.CrossbreedingRecipe;
 import dev.fabmods.crops.crop.Crop;
+import dev.fabmods.crops.crop.CropFamily;
+import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.HolderLookup;
@@ -28,13 +30,19 @@ public class FabCropsEmiPlugin implements EmiPlugin {
         registry.addWorkstation(CropEmiRecipe.CATEGORY, cropSticks);
         registry.addCategory(CrossbreedingEmiRecipe.CATEGORY);
         registry.addWorkstation(CrossbreedingEmiRecipe.CATEGORY, cropSticks);
+        registry.addCategory(FamilyEmiRecipe.CATEGORY);
+        registry.addWorkstation(FamilyEmiRecipe.CATEGORY, cropSticks);
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) {
             return;
         }
         HolderLookup.RegistryLookup<Crop> crops = level.registryAccess().lookupOrThrow(Crop.REGISTRY);
         Settings settings = Settings.get(level.registryAccess());
-        crops.listElements().map(crop -> new CropEmiRecipe(crop, settings)).forEach(registry::addRecipe);
+        List<CropFamily> families = CropFamily.all(level.registryAccess());
+        crops.listElements()
+                .map(crop -> new CropEmiRecipe(crop, settings, families))
+                .forEach(registry::addRecipe);
+        families.stream().map(family -> new FamilyEmiRecipe(family, settings)).forEach(registry::addRecipe);
         level.registryAccess()
                 .lookupOrThrow(CrossbreedingRecipe.REGISTRY)
                 .listElements()

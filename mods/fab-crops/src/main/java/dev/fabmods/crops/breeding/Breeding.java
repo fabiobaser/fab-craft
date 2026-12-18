@@ -3,6 +3,7 @@ package dev.fabmods.crops.breeding;
 import dev.fabmods.crops.ModContent;
 import dev.fabmods.crops.Settings;
 import dev.fabmods.crops.crop.Crop;
+import dev.fabmods.crops.crop.CropFamily;
 import dev.fabmods.crops.genetics.Chances;
 import dev.fabmods.crops.genetics.Genome;
 import dev.fabmods.crops.genetics.Inheritance;
@@ -96,6 +97,21 @@ public final class Breeding {
      */
     static Chances<Holder.Reference<Crop>> cropsOfChild(
             HolderLookup.Provider registries, Plant a, Plant b, Predicate<Crop> growsOnSoil) {
+        return cropsOfChild(registries, a, b, growsOnSoil, CropFamily.all(registries));
+    }
+
+    /**
+     * The crop of a child of two parents, with the given families. First come the crossbreeding recipes, each with its
+     * own chance; then, if both parents share a family, another crop of it; the rest is one of the parent crops.
+     *
+     * @param growsOnSoil whether a crop can grow on the soil of the child
+     */
+    public static Chances<Holder.Reference<Crop>> cropsOfChild(
+            HolderLookup.Provider registries,
+            Plant a,
+            Plant b,
+            Predicate<Crop> growsOnSoil,
+            List<CropFamily> families) {
         HolderLookup.RegistryLookup<Crop> crops = registries.lookupOrThrow(Crop.REGISTRY);
         List<CrossbreedingRecipe> recipes = registries
                 .lookupOrThrow(CrossbreedingRecipe.REGISTRY)
@@ -118,6 +134,20 @@ public final class Breeding {
                 chanceOfParents += chance;
             }
         }
+
+        List<Holder.Reference<Crop>> fromFamilies = familyCrops(a, b, growsOnSoil, families);
+        if (!fromFamilies.isEmpty()) {
+            double familyChance = Math.min(chanceLeft, Settings.get(registries).breeding().familyChance());
+            chanceLeft -= familyChance;
+            double weights = fromFamilies.stream().mapToDouble(crop -> crop.value().weight()).sum();
+            for (Holder.Reference<Crop> crop : fromFamilies) {
+                result.add(crop, weights > 0 ? familyChance * crop.value().weight() / weights : 0);
+            }
+            if (weights <= 0) {
+                chanceOfParents += familyChance;
+            }
+        }
+
         chanceOfParents += chanceLeft;
         List<Plant> possible = Stream.of(a, b)
                 .filter(plant -> growsOnSoil.test(plant.crop.value()))
@@ -126,5 +156,24 @@ public final class Breeding {
             result.add(parent.crop, chanceOfParents / possible.size());
         }
         return result;
+    }
+
+    /**
+     * The crops that the families of both parents can give: the other members of all families they share, up to the
+     * highest tier of the parents plus 1, whose genes the parents have and which grow on the soil. Each crop once.
+     */
+    private static List<Holder.Reference<Crop>> familyCrops(
+            Plant a, Plant b, Predicate<Crop> growsOnSoil, List<CropFamily> families) {
+        int maxTier = Math.max(a.crop.value().tier(), b.crop.value().tier()) + 1;
+        return families.stream()
+                .filter(family -> family.contains(a.crop) && family.contains(b.crop))
+                .flatMap(family -> family.members().stream())
+                .filter(crop -> !crop.is(a.crop.key()) && !crop.is(b.crop.key()))
+                .filter(crop -> crop.value().tier() <= maxTier)
+                .filter(crop -> crop.value().requires().areMetBy(a.genome)
+                        && crop.value().requires().areMetBy(b.genome))
+                .filter(crop -> growsOnSoil.test(crop.value()))
+                .distinct()
+                .toList();
     }
 }
