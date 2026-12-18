@@ -1,5 +1,6 @@
 package dev.fabmods.crops.gametest;
 
+import dev.fabmods.crops.genetics.Chances;
 import dev.fabmods.crops.FabCrops;
 import dev.fabmods.crops.ModContent;
 import dev.fabmods.crops.analyzer.AnalyzerMenu;
@@ -43,9 +44,16 @@ public class AnalyzerGameTests {
         HolderLookup.Provider registries = helper.getLevel().registryAccess();
         List<Breeding.Plant> parents = List.of(plant(helper, "wheat"), plant(helper, "potato"));
         Forecast forecast = Forecast.of(registries, parents, false, false);
-        assertNear(helper, "ferrowheat", forecast.crops().of(crop(helper, "ferrowheat")), 0.15);
-        assertNear(helper, "wheat", forecast.crops().of(crop(helper, "wheat")), 0.425);
-        assertNear(helper, "potato", forecast.crops().of(crop(helper, "potato")), 0.425);
+        // The forecast has the same chances that breeding picks from, also of new crops.
+        Chances<Holder.Reference<Crop>> crops =
+                Breeding.cropsOfChild(registries, parents.get(0), parents.get(1), crop -> true);
+        for (String name : List.of("wheat", "potato")) {
+            assertNear(helper, name, forecast.crops().of(crop(helper, name)), crops.of(crop(helper, name)));
+        }
+        assertNear(helper, "wheat as often as potato",
+                forecast.crops().of(crop(helper, "wheat")), forecast.crops().of(crop(helper, "potato")));
+        double allCrops = forecast.crops().mostLikelyFirst().stream().mapToDouble(entry -> entry.getValue()).sum();
+        assertNear(helper, "sum of all crops", allCrops, 1);
 
         // An allele is passed on as 9 if it is picked and does not mutate.
         assertNear(helper, "[9 | 9]", forecast.growth().of(AllelePair.purebred(9)), 0.475 * 0.475);
@@ -102,14 +110,14 @@ public class AnalyzerGameTests {
     public static void plantsAreSelectedInTheWorld(GameTestHelper helper) {
         Breeding.Plant wheat = plant(helper, "wheat");
         Breeding.Plant potato = plant(helper, "potato");
-        Breeding.Plant ferrowheat = plant(helper, "ferrowheat");
+        Breeding.Plant carrot = plant(helper, "carrot");
         BlockPos a = new BlockPos(0, 2, 0);
         BlockPos b = new BlockPos(2, 2, 2);
         BlockPos c = new BlockPos(0, 2, 2);
         CropSticksBlockEntity ripe = sticks(helper, a, wheat);
         ripe.grow(1_000_000);
         sticks(helper, b, potato);
-        sticks(helper, c, ferrowheat);
+        sticks(helper, c, carrot);
         ServerPlayer player = FakePlayerFactory.getMinecraft(helper.getLevel());
         player.getInventory().clearContent();
         player.getInventory().setItem(2, new ItemStack(Items.CARROT));
@@ -130,7 +138,7 @@ public class AnalyzerGameTests {
 
         click(helper, player, a);
         click(helper, player, c);
-        helper.assertValueEqual(menu.parents(), List.of(ferrowheat), "a third plant starts a new selection");
+        helper.assertValueEqual(menu.parents(), List.of(carrot), "a third plant starts a new selection");
 
         helper.setBlock(c, Blocks.AIR);
         player.getMainHandItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
@@ -186,7 +194,7 @@ public class AnalyzerGameTests {
         helper.assertTrue(Math.abs(value - expected) < 0.0001, name + ": " + value + " instead of " + expected);
     }
 
-    /** Good enough for ferrowheat, with a hidden 9 for Growth. */
+    /** With a hidden 9 for Growth. */
     private static Breeding.Plant plant(GameTestHelper helper, String crop) {
         return new Breeding.Plant(
                 crop(helper, crop),

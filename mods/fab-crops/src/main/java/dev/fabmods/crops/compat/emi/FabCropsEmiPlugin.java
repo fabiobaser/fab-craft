@@ -42,7 +42,9 @@ public class FabCropsEmiPlugin implements EmiPlugin {
         crops.listElements()
                 .map(crop -> new CropEmiRecipe(crop, settings, families))
                 .forEach(registry::addRecipe);
-        families.stream().map(family -> new FamilyEmiRecipe(family, settings)).forEach(registry::addRecipe);
+        families.stream()
+                .flatMap(family -> FamilyEmiRecipe.of(family, settings).stream())
+                .forEach(registry::addRecipe);
         level.registryAccess()
                 .lookupOrThrow(CrossbreedingRecipe.REGISTRY)
                 .listElements()

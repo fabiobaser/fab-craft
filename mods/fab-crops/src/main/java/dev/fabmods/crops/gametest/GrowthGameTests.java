@@ -1,5 +1,7 @@
 package dev.fabmods.crops.gametest;
 
+import dev.fabmods.crops.compat.mysticalagriculture.MysticalAgricultureCrops;
+import dev.fabmods.crops.compat.mysticalagriculture.MysticalAgriculturePack;
 import dev.fabmods.crops.FabCrops;
 import dev.fabmods.crops.ModContent;
 import dev.fabmods.crops.block.CropSticksBlockEntity;
@@ -22,6 +24,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -165,12 +168,21 @@ public class GrowthGameTests {
     public static void allCropsGrowAndGiveProducts(GameTestHelper helper) {
         List<Holder.Reference<Crop>> crops =
                 helper.getLevel().registryAccess().lookupOrThrow(Crop.REGISTRY).listElements().toList();
-        assertCropCount(helper, crops, FabCrops.MOD_ID, 5);
+        assertCropCount(helper, crops, FabCrops.MOD_ID, 4);
         // The files for other mods must be skipped when the mod is missing.
         assertCropCount(helper, crops, "farmersdelight", ModList.get().isLoaded("farmersdelight") ? 4 : 0);
+        // Mystical Agriculture leaves out crops whose material no installed mod has, and so does Fab Crops.
+        assertCropCount(helper, crops, MysticalAgriculturePack.MOD_ID,
+                ModList.get().isLoaded(MysticalAgriculturePack.MOD_ID)
+                        ? MysticalAgricultureCrops.availableIds().size()
+                        : 0);
         for (Holder.Reference<Crop> crop : crops) {
+            // On farmland if it can, otherwise on the first block of its soil.
+            Block soil = crop.value().growsOn(Blocks.FARMLAND.defaultBlockState())
+                    ? Blocks.FARMLAND
+                    : crop.value().soil().stream().findFirst().orElseThrow().value();
             CropSticksBlockEntity sticks =
-                    plant(helper, crop.value().seedWith(crop.key(), crop.value().genome()));
+                    plant(helper, crop.value().seedWith(crop.key(), crop.value().genome()), soil);
             helper.assertTrue(
                     crop.value().plantState(0) != crop.value().plantState(1), crop.key() + " does not change its look");
             ripen(sticks);
@@ -205,8 +217,12 @@ public class GrowthGameTests {
     }
 
     private static CropSticksBlockEntity plant(GameTestHelper helper, ItemStack seed) {
+        return plant(helper, seed, Blocks.FARMLAND);
+    }
+
+    private static CropSticksBlockEntity plant(GameTestHelper helper, ItemStack seed, Block soil) {
         helper.setBlock(STICKS, Blocks.AIR);
-        helper.setBlock(STICKS.below(), Blocks.FARMLAND);
+        helper.setBlock(STICKS.below(), soil);
         helper.setBlock(STICKS, ModContent.CROP_STICKS.get());
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.setItemInHand(InteractionHand.MAIN_HAND, seed);

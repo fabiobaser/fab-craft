@@ -1,5 +1,9 @@
 package dev.fabmods.crops.gametest;
 
+import net.minecraft.advancements.critereon.MinMaxBounds;
+import dev.fabmods.crops.genetics.GeneRequirements;
+import dev.fabmods.crops.genetics.Chances;
+import dev.fabmods.crops.breeding.CrossbreedingRecipe;
 import dev.fabmods.crops.FabCrops;
 import dev.fabmods.crops.ModContent;
 import dev.fabmods.crops.block.CropSticksBlock;
@@ -81,24 +85,32 @@ public class BreedingGameTests {
 
     @GameTest(template = "gametest_empty")
     public static void newCropNeedsTheGenesInBothParents(GameTestHelper helper) {
-        assertFerrowheatShare(helper, 6, 6, 0.15);
-        assertFerrowheatShare(helper, 6, 5, 0);
+        // A recipe made only for this test: wheat and potato with Resilience 6 give carrots.
+        GeneRequirements resilience6 = new GeneRequirements(
+                MinMaxBounds.Ints.ANY,
+                MinMaxBounds.Ints.ANY,
+                MinMaxBounds.Ints.ANY,
+                MinMaxBounds.Ints.atLeast(6),
+                Optional.empty(),
+                Optional.empty());
+        CrossbreedingRecipe recipe =
+                new CrossbreedingRecipe(List.of(key("wheat"), key("potato")), key("carrot"), 0.15F, resilience6);
+        assertRecipeShare(helper, recipe, 6, 6, 0.15);
+        assertRecipeShare(helper, recipe, 6, 5, 0);
         helper.succeed();
     }
 
-    private static void assertFerrowheatShare(
-            GameTestHelper helper, int wheatResilience, int potatoResilience, double share) {
-        List<Breeding.Plant> parents = List.of(
-                new Breeding.Plant(crop(helper, "wheat"), genome(AllelePair.purebred(1), 10, wheatResilience)),
-                new Breeding.Plant(crop(helper, "potato"), genome(AllelePair.purebred(1), 10, potatoResilience)));
-        // About 2,000 children.
-        List<Breeding.Plant> children = children(helper, parents, Blocks.FARMLAND);
-        double ferrowheat = share(children, child -> child.crop().is(key("ferrowheat")));
-        double wheat = share(children, child -> child.crop().is(key("wheat")));
-        double potatoes = share(children, child -> child.crop().is(key("potato")));
-        assertNear(helper, "share of ferrowheat", ferrowheat, share, share == 0 ? 0 : 0.05);
-        assertNear(helper, "share of wheat", wheat, (1 - share) / 2, 0.06);
-        assertNear(helper, "share of potatoes", potatoes, (1 - share) / 2, 0.06);
+    private static void assertRecipeShare(
+            GameTestHelper helper, CrossbreedingRecipe recipe, int wheatResilience, int potatoResilience, double share) {
+        Breeding.Plant wheat =
+                new Breeding.Plant(crop(helper, "wheat"), genome(AllelePair.purebred(1), 10, wheatResilience));
+        Breeding.Plant potato =
+                new Breeding.Plant(crop(helper, "potato"), genome(AllelePair.purebred(1), 10, potatoResilience));
+        Chances<Holder.Reference<Crop>> chances = Breeding.cropsOfChild(
+                helper.getLevel().registryAccess(), wheat, potato, crop -> true, List.of(), List.of(recipe));
+        assertNear(helper, "share of the new crop", chances.of(crop(helper, "carrot")), share, 1e-6);
+        assertNear(helper, "share of wheat", chances.of(wheat.crop()), (1 - share) / 2, 1e-6);
+        assertNear(helper, "share of potatoes", chances.of(potato.crop()), (1 - share) / 2, 1e-6);
     }
 
     @GameTest(template = "gametest_empty")

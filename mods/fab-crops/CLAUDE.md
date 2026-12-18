@@ -23,7 +23,7 @@ per screen with a README. Read it before you change a screen or design a new one
 - Make every mechanic configurable through JSON from the start. The mod must work well with KubeJS in a modpack.
 - Code, configuration, in-game text and documentation are in English. Use the terms from the design document (Growth, Yield, Allele, ...) in German conversation too.
 - Do not copy code or textures from CropsNH.
-- Jade, EMI, GuideME and LDLib2 are optional. Use their classes only in `compat/jade`, `compat/emi`, `compat/guideme` and `compat/ldlib2`.
+- Jade, EMI, GuideME, LDLib2 and Mystical Agriculture are optional. Use their classes only in `compat/jade`, `compat/emi`, `compat/guideme`, `compat/ldlib2` and `compat/mysticalagriculture`.
 - When you build or change a mechanic, update the guide book pages in `assets/fabcrops/guides/fabcrops/guide` and the wiki pages in `apps/wiki/docs/fab-crops` in the same change. Both must always say the same (see the root `CLAUDE.md`).
 
 ## Commands
@@ -34,8 +34,8 @@ The build is shared with the other mods of this repository; see [../CLAUDE.md](.
 |---|---|
 | `./gradlew :fab-crops:deploy` | Build the mod and replace the old version in the playground instance. Close Minecraft first. |
 | `./gradlew :fab-crops:runGameTestServer` | Run the game tests without a window |
-| `./gradlew :fab-crops:runGameTestServer -Pwithout_optional_mods` | The same without Jade, EMI, GuideME, LDLib2 and Farmer's Delight, to test that the mod runs alone |
-| `./gradlew :fab-crops:runClient` | Start a development client with Jade, EMI, GuideME, LDLib2 and Farmer's Delight |
+| `./gradlew :fab-crops:runGameTestServer -Pwithout_optional_mods` | The same without Jade, EMI, GuideME, LDLib2, Farmer's Delight and Mystical Agriculture, to test that the mod runs alone |
+| `./gradlew :fab-crops:runClient` | Start a development client with Jade, EMI, GuideME, LDLib2, Farmer's Delight and Mystical Agriculture |
 
 Raise `mod_version` in `mods/fab-crops/gradle.properties` for each version that goes to the playground.
 
@@ -56,9 +56,12 @@ All code is in `src/main/java/dev/fabmods/crops`:
 - `compat/emi`: how EMI compares seeds, the Crop view (recipe of the harvest items) and the Crossbreeding view, which shows the 3D scene of `client/CrossbreedingScene` if LDLib2 provides one
 - `compat/guideme`: the guide book item
 - `compat/ldlib2`: `SetupScene`, the 3D scene of the crossbreeding setup for EMI; and an experiment, the Crossbreeding view built with the UI of LDLib2 (client command `/fabcropsui crossbreeding <recipe>`). The layout is `assets/fabcrops/ui/crossbreeding.xml`, which the LDLib2 editor can open; a copy in `<game dir>/ldlib2/assets/fabcrops/ui/` takes precedence, so editor changes show without a rebuild. The editor shows hierarchy and inspector only for UI templates, not for XML; a template `<game dir>/ldlib2/assets/ldlib2/resources/global/fabcrops_crossbreeding.ui.nbt` takes precedence over both XML files. It is made from the XML with `UITemplate.of(root, mc.lss)` plus the `<style>` text as built-in styles. LDLib2 2.2.51 reads translations as `<lang key="..."/>`, not `<translate>` as its docs say
+- `compat/mysticalagriculture`: adds the built-in data pack with the crops of Mystical Agriculture when it is installed, and lists MA's crops for the game tests
 - `gametest`: game tests, left out of the released jar
 
 Data files are in `src/main/resources/data/fabcrops`. Crop files for other mods are in the namespace of that mod, for example `data/farmersdelight`.
+
+The crops of Mystical Agriculture are not written by hand. The table `src/generator/mystical_agriculture.json` names the tier and families of each; the build task `generateMysticalAgriculture` (code in build-logic, `MysticalAgricultureGenerator`) makes the built-in data pack from it into `build/generated/mysticalAgriculture`. Change the table, not the generated files.
 
 ## Checking a change
 

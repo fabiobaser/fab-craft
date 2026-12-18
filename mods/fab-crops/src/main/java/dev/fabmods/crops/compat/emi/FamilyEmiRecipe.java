@@ -32,13 +32,17 @@ import net.minecraft.util.FormattedCharSequence;
  * A crop family: its name, its chance and the tier rule at the top, then one row of seeds per tier. The tooltip of a
  * seed shows its tier, weight and the genes both parents need. All members are inputs and outputs, so the family shows
  * under "Uses" and "Recipes" of each of them.
+ *
+ * <p>A large family is split into pages of whole tiers, so that the view fits on small screens: see {@link #of}.
  */
 class FamilyEmiRecipe extends BasicEmiRecipe {
     static final EmiRecipeCategory CATEGORY =
             new EmiRecipeCategory(FabCrops.id("family"), EmiStack.of(ModContent.CROP_STICKS_ITEM.get()));
 
     private static final int MIN_WIDTH = 140;
-    private static final int SLOTS_PER_ROW = 6;
+    private static final int SLOTS_PER_ROW = 9;
+    /** The most rows of seeds on one page. A tier with more gets a page of its own. */
+    private static final int ROWS_PER_PAGE = 3;
     private static final int ROW_GAP = 3;
 
     private final List<FormattedCharSequence> text;
@@ -47,14 +51,57 @@ class FamilyEmiRecipe extends BasicEmiRecipe {
     /** The members by tier, lowest first. */
     private final Map<Integer, List<Holder.Reference<Crop>>> tiers = new TreeMap<>();
 
-    FamilyEmiRecipe(CropFamily family, Settings settings) {
-        // EMI expects a path that starts with a slash for recipes that are not in the recipe manager.
-        super(CATEGORY, family.key().location().withPrefix("/family/"), MIN_WIDTH, 0);
+    /** The pages of a family: one, or more if its tiers need more than {@link #ROWS_PER_PAGE} rows. */
+    static List<FamilyEmiRecipe> of(CropFamily family, Settings settings) {
+        Map<Integer, List<Holder.Reference<Crop>>> all = new TreeMap<>();
         family.members().forEach(crop ->
-                tiers.computeIfAbsent(crop.value().tier(), tier -> new ArrayList<>()).add(crop));
+                all.computeIfAbsent(crop.value().tier(), tier -> new ArrayList<>()).add(crop));
+        List<Map<Integer, List<Holder.Reference<Crop>>>> pages = new ArrayList<>();
+        Map<Integer, List<Holder.Reference<Crop>>> page = new TreeMap<>();
+        int rows = 0;
+        for (Map.Entry<Integer, List<Holder.Reference<Crop>>> tier : all.entrySet()) {
+            int tierRows = rows(tier.getValue());
+            if (!page.isEmpty() && rows + tierRows > ROWS_PER_PAGE) {
+                pages.add(page);
+                page = new TreeMap<>();
+                rows = 0;
+            }
+            page.put(tier.getKey(), tier.getValue());
+            rows += tierRows;
+        }
+        if (!page.isEmpty()) {
+            pages.add(page);
+        }
+        List<FamilyEmiRecipe> recipes = new ArrayList<>();
+        for (int i = 0; i < pages.size(); i++) {
+            recipes.add(new FamilyEmiRecipe(family, settings, pages.get(i), i + 1, pages.size()));
+        }
+        return recipes;
+    }
 
+    private static int rows(List<?> members) {
+        return (members.size() + SLOTS_PER_ROW - 1) / SLOTS_PER_ROW;
+    }
+
+    private FamilyEmiRecipe(
+            CropFamily family,
+            Settings settings,
+            Map<Integer, List<Holder.Reference<Crop>>> tiers,
+            int page,
+            int pages) {
+        // EMI expects a path that starts with a slash for recipes that are not in the recipe manager.
+        super(
+                CATEGORY,
+                family.key().location().withPrefix("/family/").withSuffix(page == 1 ? "" : "/" + page),
+                MIN_WIDTH,
+                0);
+        this.tiers.putAll(tiers);
+
+        Component name = pages == 1
+                ? family.displayName()
+                : Component.translatable("emi.fabcrops.family.page", family.displayName(), page, pages);
         List<Component> lines = List.of(
-                family.displayName(),
+                name,
                 Component.translatable(
                                 "emi.fabcrops.family.chance",
                                 Component.literal(CropWidgets.percent(settings.breeding().familyChance()) + "%")
@@ -72,12 +119,10 @@ class FamilyEmiRecipe extends BasicEmiRecipe {
                 Math.max(MIN_WIDTH, rowWidth), lines.stream().mapToInt(font()::width).max().orElse(0));
         text = lines.stream().flatMap(line -> CropWidgets.wrap(line, width).stream()).toList();
         separatorY = text.size() * LINE_HEIGHT + 2;
-        int rows = tiers.values().stream()
-                .mapToInt(members -> (members.size() + SLOTS_PER_ROW - 1) / SLOTS_PER_ROW)
-                .sum();
+        int rows = tiers.values().stream().mapToInt(FamilyEmiRecipe::rows).sum();
         height = separatorY + 5 + rows * SLOT + (tiers.size() - 1) * ROW_GAP;
 
-        family.members().forEach(crop -> {
+        tiers.values().stream().flatMap(List::stream).forEach(crop -> {
             EmiIngredient seeds = EmiIngredient.of(CrossbreedingEmiRecipe.allSeeds(crop));
             inputs.add(seeds);
             outputs.addAll(CrossbreedingEmiRecipe.allSeeds(crop));
@@ -109,7 +154,7 @@ class FamilyEmiRecipe extends BasicEmiRecipe {
                         .recipeContext(this);
                 tooltip(crop.value()).forEach(slot::appendTooltip);
             }
-            y += (members.size() + SLOTS_PER_ROW - 1) / SLOTS_PER_ROW * SLOT + ROW_GAP;
+            y += rows(members) * SLOT + ROW_GAP;
         }
     }
 

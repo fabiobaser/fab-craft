@@ -95,14 +95,13 @@ public final class Breeding {
      *
      * @param growsOnSoil whether a crop can grow on the soil of the child
      */
-    static Chances<Holder.Reference<Crop>> cropsOfChild(
+    public static Chances<Holder.Reference<Crop>> cropsOfChild(
             HolderLookup.Provider registries, Plant a, Plant b, Predicate<Crop> growsOnSoil) {
         return cropsOfChild(registries, a, b, growsOnSoil, CropFamily.all(registries));
     }
 
     /**
-     * The crop of a child of two parents, with the given families. First come the crossbreeding recipes, each with its
-     * own chance; then, if both parents share a family, another crop of it; the rest is one of the parent crops.
+     * The crop of a child of two parents, with the given families and the crossbreeding recipes of the registry.
      *
      * @param growsOnSoil whether a crop can grow on the soil of the child
      */
@@ -112,13 +111,30 @@ public final class Breeding {
             Plant b,
             Predicate<Crop> growsOnSoil,
             List<CropFamily> families) {
-        HolderLookup.RegistryLookup<Crop> crops = registries.lookupOrThrow(Crop.REGISTRY);
         List<CrossbreedingRecipe> recipes = registries
                 .lookupOrThrow(CrossbreedingRecipe.REGISTRY)
                 .listElements()
                 .map(Holder.Reference::value)
-                .filter(recipe -> recipe.matches(a, b))
                 .toList();
+        return cropsOfChild(registries, a, b, growsOnSoil, families, recipes);
+    }
+
+    /**
+     * The crop of a child of two parents, with the given families and recipes. First come the crossbreeding recipes, each with its
+     * own chance; then, if both parents share a family, another crop of it; the rest is one of the parent crops.
+     *
+     * @param growsOnSoil whether a crop can grow on the soil of the child
+     */
+    public static Chances<Holder.Reference<Crop>> cropsOfChild(
+            HolderLookup.Provider registries,
+            Plant a,
+            Plant b,
+            Predicate<Crop> growsOnSoil,
+            List<CropFamily> families,
+            List<CrossbreedingRecipe> allRecipes) {
+        HolderLookup.RegistryLookup<Crop> crops = registries.lookupOrThrow(Crop.REGISTRY);
+        List<CrossbreedingRecipe> recipes =
+                allRecipes.stream().filter(recipe -> recipe.matches(a, b)).toList();
         Chances<Holder.Reference<Crop>> result = new Chances<>();
         // Each recipe has its own chance, as long as they are not more than 1 together.
         double chanceLeft = 1;

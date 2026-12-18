@@ -2,6 +2,7 @@ package dev.fabmods.crops;
 
 import com.mojang.logging.LogUtils;
 import dev.fabmods.crops.command.FabCropsCommand;
+import dev.fabmods.crops.compat.mysticalagriculture.MysticalAgriculturePack;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -16,6 +17,7 @@ public class FabCrops {
 
     public FabCrops(IEventBus modEventBus, ModContainer modContainer) {
         ModContent.register(modEventBus);
+        modEventBus.addListener(MysticalAgriculturePack::addPack);
         NeoForge.EVENT_BUS.addListener(FabCropsCommand::register);
         LOGGER.info("Fab Crops {} loaded", modContainer.getModInfo().getVersion());
     }

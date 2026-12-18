@@ -2,7 +2,7 @@
 navigation:
   title: New Crops
   parent: index.md
-  icon: minecraft:iron_nugget
+  icon: minecraft:wheat_seeds
   position: 50
 ---
 
@@ -15,25 +15,15 @@ If EMI is installed, look up a seed there. It shows both parents, the chance, th
 genome of a new seed, and what you can breed from it. With LDLib2 installed, it also shows the setup in 3D: both
 parents ripe on their soil, with crossed crop sticks between them.
 
-## Ferrowheat
+## Crossbreeding recipes
 
-<ItemImage id="seed" components='fabcrops:crop="fabcrops:ferrowheat"' scale="2" />
-
-Ferrowheat grows iron nuggets.
-
-| | |
-| --- | --- |
-| Parents | Wheat and Potato |
-| Both parents need | Resilience 6 or more |
-| Chance | 15% |
-
-Normal Wheat has Resilience 3 and normal Potatoes have 4. Breed both to 6 first. Start with the Potato, then cross it with
-the Wheat to pass on its Resilience.
+A crossbreeding recipe names two parent crops, the new crop, its chance and the genes both parents need. Fab Crops
+itself has none at the moment; modpacks add them with data packs.
 
 ## Crop families
 
 Crops belong to families. If both parents are in the same family, each child has a 5% chance to be another crop of
-that family instead of one of the parent crops. The chances of [new crops](#ferrowheat) from both parents come first.
+that family instead of one of the parent crops. The chances of [crossbreeding recipes](#crossbreeding-recipes) from both parents come first.
 
 - Each crop has a tier. A family gives only crops up to one tier above the highest parent, so you climb a family step by
   step.
@@ -45,4 +35,4 @@ If EMI is installed, look up a seed there. The Crop Family view lists all crops 
 seed shows its tier, its weight (how often it comes against the others) and the genes both parents need. The Crop view
 lists the families of a crop.
 
-Fab Crops itself has no families yet. Modpacks can add them.
+With [Mystical Agriculture](mystical-agriculture.md) installed, Fab Crops has families for its crops. Modpacks can add more.

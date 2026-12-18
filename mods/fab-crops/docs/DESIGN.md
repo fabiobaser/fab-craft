@@ -253,6 +253,77 @@ Limits:
 - Only the model of the named `plant` block is drawn. Rice is two blocks high in Farmer's Delight, so its upper part with the grains is missing here.
 - Rules in the code of the other mod do not apply. Rice grows on farmland instead of in water, and tomatoes do not climb ropes.
 
+### Mystical Agriculture
+
+**Built** (0.22.0). Fab Crops takes over the crops of Mystical Agriculture (MA). This opens many more resources to breeding and makes MA harder (a nerf).
+
+- **Breeding only:** the recipes that make MA seeds are removed: those of the Infusion Altar, the crafting recipes that MA's config can turn on, and the recipe for Inferium Seeds. MA crops come only from breeding in crop sticks, as all new seeds do (see [Principles](#principles)).
+- **Farmland gate:** an MA crop grows only on the essence farmland of its MA tier or a higher one, for example an Iron crop of tier Tertium on Tertium, Imperium or Supremium Farmland. So the farmland of MA stays a step of the climb. Its `soil` is a tag per tier, for example `#fabcrops:soil/tertium_farmland`, which holds that farmland and the higher ones. The essence farmlands must also be in `#fabcrops:soil/farmland` or `crop_sticks_placeable_on`, so that crop sticks stand on them.
+- **All crops, generated:** every MA crop comes in, also those for resources of other mods (MA has over 130). Their crop files are made by a generator, not written by hand. Each file has conditions, so that it is skipped when MA or the items it names are missing.
+- **Tiers:** the MA tier is the `tier` of the crop: Inferium 1, Prudentium 2, Tertium 3, Imperium 4, Supremium 5. The vanilla crops stay at tier 1. The Elemental crops of MA (Air, Earth, Fire, Water) are tier 2 and grow on Prudentium Farmland.
+- **Families:** each family has members on every step, so that it can be climbed with the rule "highest parent tier + 1". A crop can be in several, which links them: Coal from *Stone* also leads on in *Metal*.
+
+  | Family | Tier 1 | Tier 2 | Tier 3 | Tier 4 | Tier 5 |
+  |---|---|---|---|---|---|
+  | Farm (the way in) | Wheat, Carrot, Potato, Beetroot, Inferium | Chicken, Cow, Pig, Sheep, Honey, Air | | | |
+  | Stone | Inferium, Stone, Deepslate, Dirt | Earth, Coal, Basalt, Limestone, Marble | Obsidian | | |
+  | Metal | Stone, Deepslate | Coal, Aluminum | Iron, Copper, Tin, Lead, Silver, Zinc | Gold, Nickel, Osmium, Steel | Netherite, Platinum, Iridium |
+  | Gem | Stone, Deepslate | Amethyst, Apatite | Redstone, Nether Quartz, Certus Quartz | Lapis Lazuli, Ruby, Sapphire, Peridot | Diamond, Emerald |
+  | Nature | Wood, Dirt | Nature, Mystical Flower, Dye, Rubber | Ironwood, Steeleaf, Manasteel | Elementium | Terrasteel |
+  | Water | Ice, Inferium | Water, Coral, Fish, Squid, Turtle | Prismarine | | |
+  | Nether | Stone, Deepslate | Fire, Nether, Sulfur, Saltpeter | Glowstone, Nether Quartz | Blaze, Ghast | Netherite, Wither Skeleton |
+  | Mob | | Chicken, Cow, Pig, Sheep, Slime, Armadillo | Zombie, Skeleton, Spider, Creeper, Rabbit, Phantom | Enderman, Blaze, Ghast, Breeze | Wither Skeleton |
+  | End | | | Sculk | End, Enderman, Experience | |
+
+  The vanilla crops give Inferium and the first animals in *Farm*; from there *Stone* and *Water* open. *Mob* has no tier 1: two animals of tier 2 from *Farm* give tier 3 there directly. *End* is reached through Enderman from *Mob*, or through Sculk from *Stone*.
+- **Crops of other mods:** the 61 MA crops for resources of other mods go into the family of their theme. Some are in two, which gives the thin families more steps. The alloys have their own family *Alloy*, so that *Metal* does not get too large; it starts with Coal and Aluminum, which it shares with *Metal*.
+
+  | Family | Tier 2 | Tier 3 | Tier 4 | Tier 5 |
+  |---|---|---|---|---|
+  | Stone | Grains of Infinity | Graphite, Sky Stone, Sculk | HOP Graphite | |
+  | Metal | | Quartz Enriched Iron | Cobalt, Compressed Iron, Refined Obsidian, Uranium, Starmetal, Knightmetal | Yellorium, Cyanite, Uraninite |
+  | Alloy | Coal, Aluminum | Bronze, Brass, Amethyst Bronze, Pig Iron, Slimesteel, Copper Alloy, Conductive Alloy, Redstone Alloy | Steel, Electrum, Invar, Constantan, Rose Gold, Dark Steel, Energetic Alloy, Pulsating Alloy, Signalum, Lumium, Energized Steel, Flux Infused Ingot | Manyullyn, Hepatizon, Queen's Slime, Vibrant Alloy, End Steel, Enderium |
+  | Gem | Silicon | Aquamarine | Fluix, Fluorite | Rock Crystal, Niotic Crystal, Spirited Crystal, Flux Infused Gem |
+  | Nature | Menril | | Knightmetal, Fiery Ingot | |
+  | Water | | Aquamarine, Blizz | | |
+  | Nether | | Basalz | Fiery Ingot, Refined Glowstone, Blazing Crystal | |
+  | Mob | | Basalz, Blitz, Blizz | Soularium, Soulium | Queen's Slime |
+  | End | | | | Draconium, End Steel, Enderium |
+
+  Steel is in *Metal* and *Alloy*. Most of these crops are only enabled in MA when their mod is installed, so in a modpack the families are much smaller.
+- **Generator table:** the table `src/generator/mystical_agriculture.json` names the tier and families of every MA crop, the values per tier, and the members of families that are not MA crops (the vanilla crops in *Farm*). The build task `generateMysticalAgriculture` (code in build-logic, `MysticalAgricultureGenerator`) makes a built-in data pack from it: a crop file per MA crop in `data/mysticalagriculture/fabcrops/crop/`, the family tags, and files with the condition `neoforge:false` that hide MA's seed recipes of the same name. The game test `everyCropOfMysticalAgricultureHasACropFile` compares the table with MA's crop registry, so a crop missing from it is noticed.
+- **Built-in data pack:** the pack is in the jar at `data/fabcrops/datapacks/mystical_agriculture` and is added only when MA is installed, always on and above the data of the mods (`compat/mysticalagriculture/MysticalAgriculturePack`). Without MA there are no MA crops and no families. A modpack can bring a seed recipe back with its own data pack.
+- **Conditions:** each crop file has the conditions of MA's own seed recipes: `mysticalagriculture:crop_enabled` and `mysticalagriculture:crop_has_material`. So crops for resources of mods that are not installed are left out, as in MA.
+- **Soil tags:** `#fabcrops:soil/<tier>_farmland` for Inferium to Supremium, each with that farmland and the higher ones, and all five essence farmlands in `#fabcrops:soil/farmland`, all with `"required": false`.
+- **Ferrowheat is removed.** The game tests that used it have a recipe made only for them.
+
+**Assumptions** (built without a decision, **Open** until the user agrees):
+
+- Values per tier, in the generator table:
+
+  | Tier | Farmland | `growth_seconds` | Genome Resilience | `requires` Resilience |
+  |---|---|---|---|---|
+  | 1 | Inferium | 1200 | 3 | none |
+  | 2 | Prudentium | 1800 | 4 | 4+ |
+  | 3 | Tertium | 2400 | 5 | 5+ |
+  | 4 | Imperium | 3000 | 6 | 6+ |
+  | 5 | Supremium | 3600 | 7 | 7+ |
+
+  The rest of the genome is Growth 2, Yield 1 and Fertility 2 on every tier. All MA crops have weight 1.
+- A harvest gives 1 essence at Yield 1. MA's recipes from essence to resources (8 Iron Essence → 6 iron ingots) are unchanged.
+- The crop files have no `seed`: the seed item shows the essence as its `icon`. MA's seed items are not used.
+- Essence farmland has the nutrients of normal farmland (no entry in `natural_nutrients`).
+- The guide book page has the icon of farmland, not an MA item, so that it does not show a missing item without MA.
+
+**Open:**
+
+- The assumptions above.
+- Whether removing the MA seed recipes needs a switch in the settings, beyond a modpack's own data pack.
+- What soil MA crops above Supremium need (Awakened Supremium), since MA has no farmland for them. MA 8.0.30 has no crop above Supremium; this matters only for addons.
+- Whether a crossbred child that cannot grow on the farmland below the crossed sticks is lost as today (see [Breeding](#breeding)): the player must then put the crossed sticks on the farmland of the child's tier.
+- Without MA, Fab Crops has no crop that can only be bred and no crossbreeding recipe. Whether it needs some of its own.
+- *Mob*, *Alloy* and *End* have no tier 1 member, so they are entered from another family. Whether that is wanted.
+
 ## Breeding
 
 **Built.** Crossed crop sticks get a new plant from the ripe plants on their four sides. Plants at the corners do not count.
@@ -311,7 +382,7 @@ A bred new crop also inherits from its parents. The genome in its crop file is o
 - `requires` (optional): the expressed values that **both** parents need. Number genes take a number, or `min`, `max` or both. `climate` and `trait` take an ID.
 - A recipe with a crop that does not exist is ignored, so recipes with crops of other mods need no condition.
 
-The only recipe so far is Ferrowheat, the first crop that can only be bred. It gives iron nuggets. It is a test crop and still looks like wheat.
+Fab Crops has no recipe at the moment. The first one, Ferrowheat, was removed when the crops of [Mystical Agriculture](#mystical-agriculture) came, whose Iron crop replaces it. The game tests use a recipe made only for them.
 
 **EMI.** **Built:** two views, designed on the canvas "EMI views" (https://claude.ai/artifact/XJDwYFx2i8yMFrEcJYwzp3, private). Both have the crop sticks as workstation.
 
@@ -341,7 +412,8 @@ The only recipe so far is Ferrowheat, the first crop that can only be bred. It g
 **EMI:** a view **Crop Family** per family, with the crop sticks as workstation. Showing every pair of parents as its own Crossbreeding view would give too many entries (55 pairs for 10 crops). The user chose version A of the mockups ("tier rows") in [design/emi-views](design/emi-views/README.md).
 
 - At the top the name of the family, its chance ("Two parents in it: 5% another member") and the tier rule ("Child tier: highest parent tier + 1 at most").
-- Below one row of seeds per tier, with "Tier 1", "Tier 2" ... in front. The tooltip of each seed shows its tier, weight and the genes both parents need.
+- Below one row of seeds per tier, with "Tier 1", "Tier 2" ... in front, up to 9 seeds per row. The tooltip of each seed shows its tier, weight and the genes both parents need.
+- A family that needs more than 3 rows is split into pages of whole tiers, for example "Metal (1 of 2)", so that the view fits on small screens. This came up with the MA families and was built without a mockup.
 - All members are inputs and outputs, so EMI shows a family under "Uses" and "Recipes" of each member seed.
 - The Crop view also lists the families of the crop, for example "Families: Metal, Root". The line is beside the empty subsoil slot, so that the view is not higher on small screens; if it does not fit there, it is the last line.
 - The name of a family is the translation of `family.<namespace>.<family>`. Without one, it is made from the name of the tag: `metal` becomes "Metal". This is an assumption, see below.
@@ -350,7 +422,7 @@ The only recipe so far is Ferrowheat, the first crop that can only be bred. It g
 **Open:**
 
 - The final value of `family_chance`.
-- Which families there are, and which crops are in them. The mod has none yet; all Fab Crops crops have tier 1.
+- Which families there are without Mystical Agriculture. The families come with the MA crops; Fab Crops alone has none, and all its crops have tier 1.
 - Whether the translation key `family.<namespace>.<family>` is right for the name of a family: it was built so without a decision.
 - Every tag of the crop registry counts as a family. If crop tags are needed for something else later, families may need their own folder.
 
@@ -444,6 +516,6 @@ The section `weeds` of the settings file, with the defaults:
 4. **Done:** breeding with one parent (multiplying) and two parents, inheritance, mutation, the EMI view and Ferrowheat.
 5. **Done:** soil values in the crop sticks (moisture and nutrients), fertilized breeding, the Spade, and the trait Frugal.
 6. **Done:** the Crop Analyzer.
-7. **Done:** weeds, infested plants, Plant Fiber and Mulch; the EMI views Crop and Crossbreeding; crop families with tiers and their EMI view (0.21.0). **Next:** the Seed Analyzer and the "Infested" button in the Crop Analyzer.
+7. **Done:** weeds, infested plants, Plant Fiber and Mulch; the EMI views Crop and Crossbreeding; crop families with tiers and their EMI view (0.21.0); the crops of Mystical Agriculture (0.22.0). **Next:** the Seed Analyzer and the "Infested" button in the Crop Analyzer.
 8. About 15 crops in several tiers, with their own seed textures.
 9. Climate and traits; more vanilla crops; later trees and machines.

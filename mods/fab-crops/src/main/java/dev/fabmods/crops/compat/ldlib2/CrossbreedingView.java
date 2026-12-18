@@ -50,7 +50,7 @@ import org.w3c.dom.Document;
 
 /**
  * EXPERIMENT: the Crossbreeding view of EMI, built with the UI of LDLib2 to compare both. The client command
- * {@code /fabcropsui crossbreeding <recipe>} opens it, for example {@code fabcrops:ferrowheat}. The layout is the XML
+ * {@code /fabcropsui crossbreeding <recipe>} opens it, for example {@code fabcrops:<recipe>}. The layout is the XML
  * file {@code assets/fabcrops/ui/crossbreeding.xml}; this class only fills in the data.
  */
 public final class CrossbreedingView {
