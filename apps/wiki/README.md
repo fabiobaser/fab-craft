@@ -120,7 +120,7 @@ column as inputs. In a cell, `+` and `,` separate the stacks; a stack is `<Item 
 
 `/recipes` shows every imported recipe as a plan: pick an item on the left, and the graph shows its ingredients down to
 raw materials, with amounts, machines and excess. Click a node to choose another recipe or another item of a group, to
-mark an item as input, or to set the amount. **Calculation** lists machines, tools and raw materials. **Defaults** keeps
+mark an item as input, or to set the amount. When the wiki has a page about the item (or, for a recipe, about its machine), **Show in Guide** opens it. **Calculation** lists machines, tools and raw materials. **Defaults** keeps
 preferred recipes, group items and inputs for all plans in the browser (localStorage).
 
 The recipes come from Fab Core's client command `/recipedump` (needs EMI):

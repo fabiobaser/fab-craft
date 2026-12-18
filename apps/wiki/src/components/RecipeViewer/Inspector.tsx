@@ -1,11 +1,23 @@
 import React, {type ReactNode} from 'react';
 import clsx from 'clsx';
+import Link from '@docusaurus/Link';
+import {useModData} from '@site/src/lib/modData';
 import type {Recipe} from '@site/src/lib/recipe-viewer/dump';
 import {stackKey, type ItemLink} from '@site/src/lib/recipe-viewer/items';
 import type {Choices, StackEdge, StackNode} from '@site/src/lib/recipe-viewer/recipeGraph';
 import {RecipeList} from './RecipeList';
 import {Entry, ItemLinkTo, StackIcon} from './parts';
 import styles from './styles.module.css';
+
+/**
+ * The wiki page about an item: the first page that lists it under `items`. A recipe node's machine is the item with
+ * the id of its recipe category, such as `fabcore:blast_furnace`.
+ */
+function useGuidePage(node: StackNode | undefined): string | undefined {
+  const {items} = useModData();
+  const id = node?.data.role === 'recipe' ? node.data.recipe?.category : node?.data.id;
+  return id ? items[id]?.described?.[0]?.permalink : undefined;
+}
 
 const roleNames = {
   input: 'Raw material',
@@ -38,6 +50,7 @@ type InspectorProps = {
 /** Details of the selected node, and the choices for it */
 export function Inspector(props: InspectorProps): ReactNode {
   const {node, link, nodes, edges, onSelect, onChoose, onToggleInput, onChooseRecipe, recipeDefaults} = props;
+  const guidePage = useGuidePage(node);
   /** The direct neighbours of the node on one side */
   const neighbours = (title: string, own: 'source' | 'target', other: 'source' | 'target') => {
     const list = edges.filter((edge) => edge[own] === node?.id);
@@ -83,11 +96,18 @@ export function Inspector(props: InspectorProps): ReactNode {
         </button>
       </header>
       <div className={styles.inspectorBody}>
-        {link ? (
-          <div className={styles.pad}>
-            <ItemLinkTo link={link} className={clsx(styles.button, styles.buttonFull, styles.buttonOutline)}>
-              Plan this item
-            </ItemLinkTo>
+        {link || guidePage ? (
+          <div className={clsx(styles.pad, styles.actions)}>
+            {link ? (
+              <ItemLinkTo link={link} className={clsx(styles.button, styles.buttonFull, styles.buttonOutline)}>
+                Plan this item
+              </ItemLinkTo>
+            ) : null}
+            {guidePage ? (
+              <Link to={guidePage} className={clsx(styles.button, styles.buttonFull, styles.buttonOutline)}>
+                Show in Guide
+              </Link>
+            ) : null}
           </div>
         ) : null}
         <dl className={styles.facts}>
