@@ -13,7 +13,7 @@ export type DumpRecipes = {
   recipes: Recipe[];
   /** Ids of the dump's recipes, so that the wiki's own copy of a data pack recipe is dropped */
   recipeIds: Set<string>;
-  /** Names and icons of the items in these recipes */
+  /** Names and icons of all items of the dump */
   items: Record<string, {name: string; icon?: string}>;
   /** Items the Recipe Viewer can plan: all that a recipe of the dump makes */
   plannable: Set<string>;
@@ -61,19 +61,22 @@ export function readDumpRecipes(staticDir: string, namespaces: string[], baseUrl
 
   for (const recipe of dump.recipes as DumpRecipe[]) {
     for (const output of recipe.outputs) if (output.kind === 'item' && output.id) result.plannable.add(output.id);
+    recipe.outputs.forEach(remember);
+    recipe.inputs.forEach((slot) => slot.options.forEach(remember));
     const id = recipe.backingRecipe?.id ?? recipe.id;
     if (id) result.recipeIds.add(id);
     if (skipped.has(recipe.category.split(':')[0])) continue;
     const slots = [...recipe.inputs, ...recipe.catalysts];
     if (!recipe.outputs.some(ours) && !slots.some(uses)) continue;
+    // A block that drops itself is no recipe worth a card.
+    const outputIds = new Set(recipe.outputs.map((o) => o.id));
+    if (recipe.inputs.length > 0 && recipe.inputs.every((slot) => outputIds.has(slot.options[0].id))) continue;
     for (const slot of slots) {
       if (slot.tag && slot.options[0].kind === 'item') {
         result.tags[slot.tag] = Array.from(new Set([...(result.tags[slot.tag] ?? []), ...slot.options.flatMap((o) => (o.id ? [o.id] : []))]));
       }
     }
 
-    recipe.outputs.forEach(remember);
-    slots.forEach((slot) => remember(slot.options[0]));
     const category = categories.get(recipe.category);
     const station = STATIONS[recipe.category];
     const shaped = recipe.backingRecipe?.serializer === 'minecraft:crafting_shaped' ? recipe.backingRecipe.json : undefined;

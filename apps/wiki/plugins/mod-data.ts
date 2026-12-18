@@ -147,7 +147,11 @@ export default function modDataPlugin(context: LoadContext, rawOptions: unknown)
       const dump = readDumpRecipes(path.join(context.siteDir, 'static'), modIds, context.baseUrl);
       const ownRecipes = readDataRecipes(modDirs, loaded.cropNames).filter((r) => !r.id || !dump?.recipeIds.has(r.id));
       const recipes = [...ownRecipes, ...machineRecipes, ...(dump?.recipes ?? [])];
+      // Names and icons from the dump only for the items the pages show, to keep the site data small
+      const shown = new Set(recipes.flatMap((r) => [...r.inputs, ...r.outputs, ...(r.grid?.flat() ?? [])].flatMap((s) => (s?.id ? [s.id] : []))));
+      for (const id of Object.keys(items)) shown.add(id);
       for (const [id, {name, icon}] of Object.entries(dump?.items ?? {})) {
+        if (!shown.has(id)) continue;
         const item = (items[id] ??= {name});
         if (item.name === id) item.name = name;
         if (!item.icon && !item.model) item.icon = icon;
