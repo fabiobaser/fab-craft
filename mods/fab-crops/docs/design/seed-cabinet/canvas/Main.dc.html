@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seed Cabinet: families and table</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.ec button{font-family:'VT323',monospace;cursor:pointer}
+.ec img{image-rendering:pixelated}
+#seed-search::placeholder{color:#5aa868}
+</style>
+</helmet>
+<div class="ec" style="position: relative; width: 744px; height: 690px; box-sizing: border-box; overflow: hidden; font-family: 'VT323', monospace; background: #cf7a56; border: 3px solid #3a170c; box-shadow: inset 6px 6px 0 #eba583, inset -6px -6px 0 #8f4a33">
+<h1 style="position: absolute; left: 24px; top: 18px; margin: 0; font-size: 35px; font-weight: 400; line-height: 24px; white-space: nowrap; color: #3a170c">Seed Cabinet</h1>
+<div style="position: absolute; left: 246px; top: 21px; font-size: 28px; line-height: 21px; color: #3a170c; white-space: nowrap">{{totalLabel}}</div>
+<label for="seed-search" style="position: absolute; left: 432px; top: 15px; width: 1px; height: 1px; overflow: hidden">Search crops</label>
+<input id="seed-search" type="text" placeholder="Search crops..." style="position: absolute; left: 432px; top: 12px; width: 297px; height: 36px; box-sizing: border-box; padding: 0 9px; font-family: 'VT323', monospace; font-size: 28px; color: #f0fff1; background: #12241d; border: 3px solid #3a170c; box-shadow: inset 6px 6px 0 #0a1511; outline: none">
+
+<!-- Families -->
+<div style="position: absolute; left: 15px; top: 54px; width: 228px; height: 372px; box-sizing: border-box; background: #12241d; border: 3px solid #3a170c; box-shadow: inset 6px 6px 0 #0a1511"></div>
+<div style="position: absolute; left: 27px; top: 63px; font-size: 28px; line-height: 21px; color: #5aa868">Families</div>
+<div style="position: absolute; left: 21px; top: 87px; width: 216px; display: flex; flex-direction: column">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="9">
+<button onClick="{{n.pick}}" style="display: flex; align-items: center; gap: 6px; height: 30px; box-sizing: border-box; margin: 0; padding: 0 6px 0 {{n.indent}}px; border: 0; background: {{n.bg}}; color: #f0fff1; font-size: 28px; line-height: 21px; text-align: left">
+<sc-if value="{{n.isFamily}}" hint-placeholder-val="{{true}}">
+<svg aria-hidden="true" viewBox="0 0 5 5" shape-rendering="crispEdges" style="width: 15px; height: 15px; flex: none; transform: rotate({{n.rot}}deg)"><path fill="#5aa868" d="M1 0h1v5H1zM2 1h1v3H2zM3 2h1v1H3z"></path></svg>
+</sc-if>
+<sc-if value="{{n.isCrop}}" hint-placeholder-val="{{false}}">
+<span style="position: relative; width: 24px; height: 24px; flex: none"><img src="{{n.icon}}" alt="" style="width: 24px; height: 24px"><sc-if value="{{n.overlay}}" hint-placeholder-val="{{false}}"><img src="{{n.overlay}}" alt="" style="position: absolute; left: 6px; top: 9px; width: 12px; height: 12px"></sc-if></span>
+</sc-if>
+<span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden">{{n.label}}</span>
+<span style="color: #5aa868">{{n.count}}</span>
+</button>
+</sc-for>
+</div>
+
+<!-- Table -->
+<div style="position: absolute; left: 249px; top: 54px; width: 480px; height: 372px; box-sizing: border-box; background: #12241d; border: 3px solid #3a170c; box-shadow: inset 6px 6px 0 #0a1511"></div>
+<div style="position: absolute; left: 261px; top: 63px; font-size: 31px; line-height: 21px; color: #f0fff1; white-space: nowrap">{{title}}</div>
+<div style="position: absolute; left: 420px; top: 63px; width: 294px; text-align: right; font-size: 28px; line-height: 21px; color: #5aa868; white-space: nowrap">{{subtitle}}</div>
+<div style="position: absolute; left: 255px; top: 90px; width: 453px; display: grid; grid-template-columns: 30px 66px 42px 42px 42px 42px 57px minmax(0, 1fr)">
+<div></div>
+<sc-for list="{{heads}}" as="h" hint-placeholder-count="7">
+<button onClick="{{h.sort}}" aria-label="Sort by {{h.full}}" style="display: flex; align-items: center; justify-content: {{h.justify}}; gap: 2px; height: 27px; margin: 0; padding: 0 2px; border: 0; background: transparent; font-size: 28px; line-height: 21px; color: {{h.color}}">
+<span>{{h.label}}</span>
+<sc-if value="{{h.active}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" viewBox="0 0 5 3" shape-rendering="crispEdges" style="width: 12px; height: 9px; transform: rotate({{h.rot}}deg)"><path fill="#f0fff1" d="M0 0h5v1H0zM1 1h3v1H1zM2 2h1v1H2z"></path></svg></sc-if>
+</button>
+</sc-for>
+</div>
+<div style="position: absolute; left: 255px; top: 117px; width: 453px; height: 3px; background: #2f5a48"></div>
+<div style="position: absolute; left: 255px; top: 123px; width: 453px; height: 297px; overflow: hidden; display: flex; flex-direction: column">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+<button onClick="{{r.pick}}" onMouseEnter="{{r.enter}}" onMouseLeave="{{r.leave}}" aria-label="{{r.crop}}, {{r.qty}} seeds" style="flex: none; width: 100%; margin: 0; padding: 0; border: 0; text-align: left; display: grid; grid-template-columns: 30px 66px 42px 42px 42px 42px 57px minmax(0, 1fr); align-items: center; height: 27px; background: {{r.bg}}; font-size: 28px; line-height: 21px; color: #f0fff1">
+<span style="position: relative; width: 24px; height: 24px; margin-left: 3px"><img src="{{r.icon}}" alt="{{r.crop}}" style="width: 24px; height: 24px"><sc-if value="{{r.overlay}}" hint-placeholder-val="{{false}}"><img src="{{r.overlay}}" alt="" style="position: absolute; left: 6px; top: 9px; width: 12px; height: 12px"></sc-if></span>
+<span style="text-align: right; padding-right: 6px">{{r.qty}}</span>
+<span style="text-align: center; color: {{r.grC}}">{{r.gr}}</span>
+<span style="text-align: center; color: {{r.yiC}}">{{r.yi}}</span>
+<span style="text-align: center; color: {{r.feC}}">{{r.fe}}</span>
+<span style="text-align: center; color: {{r.reC}}">{{r.re}}</span>
+<span style="padding-left: 6px; color: {{r.climC}}">{{r.clim}}</span>
+<span style="padding-left: 6px; white-space: nowrap; overflow: hidden; color: {{r.traitC}}">{{r.trait}}</span>
+</button>
+</sc-for>
+</div>
+<div style="position: absolute; left: 711px; top: 123px; width: 9px; height: 297px; background: #1a3329"></div>
+<div style="position: absolute; left: 711px; top: 123px; width: 9px; height: {{thumb}}px; background: #5aa868"></div>
+
+<!-- Deposit -->
+<div style="position: absolute; left: 24px; top: 432px; font-size: 28px; line-height: 21px; color: #3a170c">Deposit</div>
+<div style="position: absolute; left: 24px; top: 453px; width: 54px; height: 54px; box-sizing: border-box; background: #a4553a; box-shadow: inset 3px 3px 0 #54271a, inset -3px -3px 0 #e69a78"></div>
+<button style="position: absolute; left: 87px; top: 460px; width: 150px; height: 39px; box-sizing: border-box; margin: 0; padding: 0; font-size: 28px; line-height: 21px; background: #a82a22; color: #ffffff; border: 3px solid #3a0f0b; box-shadow: inset 3px 3px 0 #dd5a4c, inset -3px -3px 0 #74150f">Deposit all</button>
+
+<!-- Extract -->
+<div style="position: absolute; left: 24px; top: 519px; font-size: 28px; line-height: 21px; color: #3a170c">Extract</div>
+<div style="position: absolute; left: 24px; top: 540px; width: 54px; height: 54px; box-sizing: border-box; background: #a4553a; box-shadow: inset 3px 3px 0 #54271a, inset -3px -3px 0 #e69a78">
+<sc-if value="{{ex.icon}}" hint-placeholder-val="{false}">
+<img src="{{ex.icon}}" alt="{{ex.crop}}" style="position: absolute; left: 3px; top: 3px; width: 48px; height: 48px">
+<sc-if value="{{ex.overlay}}" hint-placeholder-val="{false}"><img src="{{ex.overlay}}" alt="" style="position: absolute; left: 15px; top: 21px; width: 24px; height: 24px"></sc-if>
+</sc-if>
+</div>
+<button onClick="{{ex.minus}}" aria-label="One less" style="position: absolute; left: 87px; top: 540px; width: 36px; height: 36px; box-sizing: border-box; margin: 0; padding: 0; font-size: 28px; line-height: 21px; background: #12241d; color: #8ff09a; border: 3px solid #2f5a48">-</button>
+<div style="position: absolute; left: 126px; top: 540px; width: 72px; height: 36px; box-sizing: border-box; border: 3px solid #3a170c; background: #12241d; box-shadow: inset 3px 3px 0 #0a1511; font-size: 28px; line-height: 30px; text-align: center; color: #f0fff1">{{ex.amount}}</div>
+<button onClick="{{ex.plus}}" aria-label="One more" style="position: absolute; left: 201px; top: 540px; width: 36px; height: 36px; box-sizing: border-box; margin: 0; padding: 0; font-size: 28px; line-height: 21px; background: #12241d; color: #8ff09a; border: 3px solid #2f5a48">+</button>
+<button onClick="{{ex.one}}" style="position: absolute; left: 87px; top: 582px; width: 45px; height: 30px; box-sizing: border-box; margin: 0; padding: 0; font-size: 28px; line-height: 21px; background: #12241d; color: #8ff09a; border: 3px solid #2f5a48">1</button>
+<button onClick="{{ex.stack}}" style="position: absolute; left: 135px; top: 582px; width: 45px; height: 30px; box-sizing: border-box; margin: 0; padding: 0; font-size: 28px; line-height: 21px; background: #12241d; color: #8ff09a; border: 3px solid #2f5a48">64</button>
+<button onClick="{{ex.all}}" style="position: absolute; left: 183px; top: 582px; width: 54px; height: 30px; box-sizing: border-box; margin: 0; padding: 0; font-size: 28px; line-height: 21px; background: #12241d; color: #8ff09a; border: 3px solid #2f5a48">All</button>
+<button onClick="{{ex.go}}" style="position: absolute; left: 24px; top: 624px; width: 213px; height: 42px; box-sizing: border-box; margin: 0; padding: 0; font-size: 28px; line-height: 21px; background: {{ex.bg}}; color: {{ex.color}}; border: 3px solid #3a0f0b; box-shadow: inset 3px 3px 0 {{ex.light}}, inset -3px -3px 0 #74150f">{{ex.label}}</button>
+
+<!-- Player inventory -->
+<div style="position: absolute; left: 243px; top: 432px; font-size: 28px; line-height: 21px; color: #3a170c">Inventory</div>
+<div style="position: absolute; left: 243px; top: 453px; width: 486px; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); row-gap: 0">
+<sc-for list="{{inv}}" as="s" hint-placeholder-count="36">
+<div style="position: relative; height: 54px; margin-top: {{s.gap}}px; box-sizing: border-box; background: #a4553a; box-shadow: inset 3px 3px 0 #54271a, inset -3px -3px 0 #e69a78">
+<sc-if value="{{s.icon}}" hint-placeholder-val="{{false}}">
+<img src="{{s.icon}}" alt="" style="position: absolute; left: 3px; top: 3px; width: 48px; height: 48px">
+<sc-if value="{{s.overlay}}" hint-placeholder-val="{{false}}"><img src="{{s.overlay}}" alt="" style="position: absolute; left: 15px; top: 21px; width: 24px; height: 24px"></sc-if>
+<span style="position: absolute; right: 3px; bottom: 0; font-size: 28px; line-height: 21px; color: #ffffff; text-shadow: 3px 3px 0 #3f3f3f">{{s.qty}}</span>
+</sc-if>
+</div>
+</sc-for>
+</div>
+
+<!-- Tooltip -->
+<sc-if value="{{tip}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; left: 462px; top: {{tip.top}}px; width: 270px; box-sizing: border-box; padding: 9px 12px; background: #100010; border: 3px solid #3b1a7a; font-size: 28px; line-height: 24px; color: #aaaaaa; pointer-events: none">
+<div style="color: #ffffff">{{tip.crop}} Seeds</div>
+<sc-for list="{{tip.lines}}" as="l" hint-placeholder-count="6">
+<div style="display: flex; gap: 9px; white-space: nowrap"><span style="width: 99px">{{l.name}}</span><span style="color: #ffffff">{{l.value}}</span><span>{{l.alleles}}</span></div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":744,"height":690}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const inv = new Array(36).fill(null);
+    inv[0] = { crop: 'wheat', qty: 12, gid: -1 }; inv[1] = { crop: 'copper_wheat', qty: 3, gid: -2 };
+    inv[2] = { crop: 'potato', qty: 20, gid: -3 }; inv[30] = { crop: 'carrot', qty: 7, gid: -4 };
+    this.state = { family: 'metal', crop: 'copper_wheat', sortKey: 'yi', desc: true, hov: null, sel: 0, amt: 64, taken: {}, inv };
+  }
+  extract(id, want) {
+    const s = this.state;
+    const seed = this._seeds[id];
+    let left = Math.min(want, seed.qty);
+    const inv = s.inv.map((e) => e && { ...e });
+    for (const pass of [0, 1]) {
+      for (let i = 0; i < 36 && left > 0; i++) {
+        const e = inv[i];
+        if (pass === 0 && e && e.gid === id && e.qty < 64) { const n = Math.min(64 - e.qty, left); e.qty += n; left -= n; }
+        if (pass === 1 && !e) { const n = Math.min(64, left); inv[i] = { crop: seed.crop, qty: n, gid: id }; left -= n; }
+      }
+    }
+    const moved = Math.min(want, seed.qty) - left;
+    const taken = { ...s.taken, [id]: (s.taken[id] || 0) + moved };
+    this.setState({ inv, taken, sel: seed.qty - moved > 0 ? id : null });
+  }
+  renderVals() {
+    const B = '/_blob/';
+    const BAG = B + 'a9c7c5be9493d47ce9caba5cf911dd0a';
+    const CROPS = {
+      wheat: { name: 'Wheat', icon: B + '7701854a849fe97e1cadeda84e296e02' },
+      ferrowheat: { name: 'Ferrowheat', icon: B + 'cfa8267432a0dffb9f3fbb55a3826eab' },
+      copper_wheat: { name: 'Copper Wheat', icon: BAG, overlay: B + 'c8fa24fcae4c1cf328667877a80ff072' },
+      gold_wheat: { name: 'Gold Wheat', icon: BAG, overlay: B + '746b529f92f5d9afe3ff0f61c9c4a932' },
+      potato: { name: 'Potato', icon: B + '6e239870be935a7cf962e728939b11e7' },
+      carrot: { name: 'Carrot', icon: B + 'ef6ad0de95b3313b7c3e0dae5eb34d00' },
+      beetroot: { name: 'Beetroot', icon: B + '757a457ace6fda6b8d10a797417486ee' },
+      dandelion: { name: 'Dandelion', icon: B + '629ae735ea5307500e65d8077c223f54' }
+    };
+    const FAMILIES = [
+      { id: 'all', name: 'All seeds' },
+      { id: 'grain', name: 'Grain', crops: ['wheat', 'ferrowheat', 'copper_wheat', 'gold_wheat'] },
+      { id: 'metal', name: 'Metal', crops: ['ferrowheat', 'copper_wheat', 'gold_wheat'] },
+      { id: 'root', name: 'Root', crops: ['potato', 'carrot', 'beetroot'] },
+      { id: 'flower', name: 'Flower', crops: ['dandelion'] }
+    ];
+    // crop, amount, Growth, Yield, Fertility, Resilience alleles, Climate alleles, Trait alleles
+    const SEEDS = [
+      ['copper_wheat', 214, 6, 7, 8, 9, 4, 5, 3, 3, 't', 't', 'n', 'n'],
+      ['copper_wheat', 1088, 1, 1, 1, 1, 1, 1, 1, 1, 't', 't', 'n', 'n'],
+      ['copper_wheat', 37, 9, 10, 5, 6, 3, 7, 2, 4, 't', 'c', 'n', 'n'],
+      ['copper_wheat', 5, 8, 8, 10, 10, 6, 6, 5, 9, 'h', 'h', 'f', 'f'],
+      ['copper_wheat', 64, 4, 9, 7, 7, 2, 2, 6, 6, 't', 't', 'n', 'f'],
+      ['copper_wheat', 128, 3, 3, 4, 8, 7, 9, 1, 2, 'c', 'c', 'n', 'n'],
+      ['copper_wheat', 12, 7, 7, 6, 9, 8, 9, 4, 4, 't', 't', 'l', 'l'],
+      ['copper_wheat', 491, 2, 5, 2, 3, 1, 4, 3, 5, 't', 'h', 'n', 'n'],
+      ['copper_wheat', 3, 10, 10, 9, 9, 9, 10, 8, 8, 't', 't', 'n', 'n'],
+      ['copper_wheat', 22, 5, 5, 8, 8, 5, 5, 7, 7, 't', 't', 'd', 'd'],
+      ['copper_wheat', 76, 6, 6, 3, 9, 2, 8, 2, 2, 't', 't', 'n', 'o'],
+      ['copper_wheat', 140, 1, 4, 5, 5, 3, 3, 9, 10, 'c', 't', 'n', 'n'],
+      ['ferrowheat', 320, 1, 1, 1, 1, 1, 1, 1, 1, 't', 't', 'n', 'n'],
+      ['ferrowheat', 18, 7, 8, 7, 7, 5, 6, 3, 4, 't', 't', 'n', 'n'],
+      ['ferrowheat', 9, 9, 9, 6, 6, 4, 4, 2, 2, 'h', 'h', 'n', 'n'],
+      ['gold_wheat', 41, 3, 4, 6, 7, 2, 3, 1, 2, 't', 't', 'n', 'n'],
+      ['gold_wheat', 2, 8, 9, 8, 10, 7, 7, 6, 6, 't', 't', 'f', 'f'],
+      ['wheat', 2304, 1, 1, 1, 1, 1, 1, 1, 1, 't', 't', 'n', 'n'],
+      ['wheat', 96, 5, 6, 7, 8, 4, 4, 3, 3, 't', 't', 'n', 'n'],
+      ['potato', 640, 1, 1, 1, 1, 1, 1, 1, 1, 't', 't', 'n', 'n'],
+      ['potato', 55, 4, 7, 6, 6, 3, 5, 5, 5, 'c', 'c', 'n', 'n'],
+      ['carrot', 412, 1, 1, 1, 1, 1, 1, 1, 1, 't', 't', 'n', 'n'],
+      ['beetroot', 180, 2, 2, 3, 3, 2, 4, 1, 1, 't', 't', 'n', 'n'],
+      ['dandelion', 70, 3, 5, 6, 7, 4, 4, 2, 3, 't', 't', 'n', 'n']
+    ];
+    const CLIM = { c: 'Cold', t: 'Temperate', h: 'Hot' };
+    const CLIM_SHORT = { c: 'Cold', t: 'Temp', h: 'Hot' };
+    const CLIM_ORDER = { c: 0, t: 1, h: 2 };
+    const TRAIT = { n: 'None', f: 'Frugal', l: 'Luminous', o: 'Nocturnal', d: 'Double Harvest' };
+    const TRAIT_SHORT = { n: '-', f: 'Frugal', l: 'Luminous', o: 'Nocturnal', d: '2x Harvest' };
+    const expr = (a, b) => (a <= 7 && b <= 7) ? Math.max(a, b) : a <= 7 ? a : b <= 7 ? b : Math.floor((a + b) / 2);
+    const fmt = (n) => n.toLocaleString('en-US');
+    const stat = (v) => v >= 8 ? '#f0fff1' : v <= 2 ? '#5aa868' : '#8ff09a';
+    const s = this.state;
+
+    const seeds = SEEDS.map((x, i) => ({
+      id: i, crop: x[0], qty: x[1] - (s.taken[i] || 0),
+      g: [x[2], x[3]], y: [x[4], x[5]], f: [x[6], x[7]], r: [x[8], x[9]],
+      c: x[10] === x[11] ? x[10] : 't', ca: [x[10], x[11]],
+      t: x[12] === x[13] ? x[12] : 'n', ta: [x[12], x[13]]
+    })).filter((x) => x.qty > 0);
+    this._seeds = {};
+    seeds.forEach((x) => { this._seeds[x.id] = x; });
+    const sumOf = (list) => list.reduce((a, b) => a + b.qty, 0);
+    const famOf = (id) => FAMILIES.find((f) => f.id === id);
+    const inFamily = (fid) => fid === 'all' ? seeds : seeds.filter((x) => famOf(fid).crops.includes(x.crop));
+
+    const nav = [];
+    FAMILIES.forEach((f) => {
+      const open = f.id === s.family;
+      nav.push({ isFamily: true, isCrop: false, label: f.name, count: fmt(sumOf(inFamily(f.id))), indent: 6, rot: open ? 90 : 0,
+        bg: open && !s.crop ? '#24473a' : 'transparent',
+        pick: () => this.setState({ family: f.id, crop: null, hov: null }) });
+      if (open && f.crops) f.crops.forEach((c) => {
+        nav.push({ isFamily: false, isCrop: true, label: CROPS[c].name, icon: CROPS[c].icon, overlay: CROPS[c].overlay || null,
+          count: '', indent: 27,
+          bg: s.crop === c ? '#24473a' : 'transparent',
+          pick: () => this.setState({ crop: c, hov: null }) });
+      });
+    });
+
+    const list = s.crop ? seeds.filter((x) => x.crop === s.crop) : inFamily(s.family);
+    const key = {
+      qty: (x) => x.qty, gr: (x) => expr(...x.g), yi: (x) => expr(...x.y), fe: (x) => expr(...x.f), re: (x) => expr(...x.r),
+      cl: (x) => CLIM_ORDER[x.c], tr: (x) => x.t === 'n' ? '' : TRAIT[x.t]
+    }[s.sortKey];
+    const sorted = list.slice().sort((a, b) => {
+      const ka = key(a), kb = key(b);
+      const d = ka < kb ? -1 : ka > kb ? 1 : b.qty - a.qty;
+      return s.desc ? -d : d;
+    });
+
+    const HEADS = [['qty', 'Qty', 'Amount', 'flex-end'], ['gr', 'Gr', 'Growth', 'center'], ['yi', 'Yi', 'Yield', 'center'],
+      ['fe', 'Fe', 'Fertility', 'center'], ['re', 'Re', 'Resilience', 'center'], ['cl', 'Clim', 'Climate', 'flex-start'], ['tr', 'Trait', 'Trait', 'flex-start']];
+    const heads = HEADS.map(([k, label, full, justify]) => ({
+      label, full, justify, active: s.sortKey === k, rot: s.desc ? 0 : 180,
+      color: s.sortKey === k ? '#f0fff1' : '#5aa868',
+      sort: () => this.setState({ sortKey: k, desc: s.sortKey === k ? !s.desc : true })
+    }));
+
+    const rows = sorted.map((x, i) => {
+      const gr = expr(...x.g), yi = expr(...x.y), fe = expr(...x.f), re = expr(...x.r);
+      return {
+        crop: CROPS[x.crop].name, icon: CROPS[x.crop].icon, overlay: CROPS[x.crop].overlay || null,
+        qty: fmt(x.qty), gr, yi, fe, re, grC: stat(gr), yiC: stat(yi), feC: stat(fe), reC: stat(re),
+        clim: CLIM_SHORT[x.c], climC: x.c === 't' ? '#5aa868' : x.c === 'c' ? '#7fb8e8' : '#d98a4b',
+        trait: TRAIT_SHORT[x.t], traitC: x.t === 'n' ? '#5aa868' : '#c9b458',
+        bg: s.sel === x.id ? '#2f5a48' : s.hov === x.id ? '#24473a' : i % 2 ? '#162c23' : 'transparent',
+        pick: (e) => e && e.shiftKey ? this.extract(x.id, 64) : this.setState({ sel: x.id }),
+        enter: () => this.setState({ hov: x.id }),
+        leave: () => this.setState({ hov: null })
+      };
+    });
+
+    let tip = null;
+    const hi = sorted.findIndex((x) => x.id === s.hov);
+    if (hi >= 0 && hi < 11) {
+      const x = sorted[hi];
+      const rowTop = 123 + hi * 27;
+      const num = (name, a) => ({ name, value: String(expr(...a)), alleles: '[' + a[0] + ' | ' + a[1] + ']' });
+      tip = {
+        crop: CROPS[x.crop].name,
+        top: rowTop + 225 > 684 ? rowTop - 207 : rowTop + 30,
+        lines: [num('Growth', x.g), num('Yield', x.y), num('Fertility', x.f), num('Resilience', x.r),
+          { name: 'Climate', value: CLIM[x.c], alleles: '[' + x.ca.map((c) => c.toUpperCase()).join(' | ') + ']' },
+          { name: 'Trait', value: TRAIT[x.t], alleles: x.ta[0] === x.ta[1] ? '' : '[' + x.ta.map((t) => TRAIT_SHORT[t]).join(' | ') + ']' }]
+      };
+    }
+
+    const inv = s.inv.map((e, i) => ({ gap: i >= 27 ? 12 : 0,
+      icon: e ? CROPS[e.crop].icon : null, overlay: e ? CROPS[e.crop].overlay || null : null, qty: e ? e.qty : '' }));
+
+    const sel = s.sel !== null ? this._seeds[s.sel] : null;
+    const avail = sel ? sel.qty : 0;
+    const amount = sel ? Math.max(1, Math.min(s.amt, avail)) : s.amt;
+    const ex = {
+      icon: sel ? CROPS[sel.crop].icon : null, overlay: sel ? CROPS[sel.crop].overlay || null : null,
+      crop: sel ? CROPS[sel.crop].name : '', amount,
+      minus: () => this.setState({ amt: Math.max(1, amount - 1) }),
+      plus: () => this.setState({ amt: Math.min(avail || 9999, amount + 1) }),
+      one: () => this.setState({ amt: 1 }), stack: () => this.setState({ amt: 64 }),
+      all: () => this.setState({ amt: avail || 64 }),
+      go: () => { if (sel) this.extract(sel.id, amount); },
+      label: sel ? 'Extract ' + fmt(amount) : 'Select a seed',
+      bg: sel ? '#a82a22' : '#8f4a33', light: sel ? '#dd5a4c' : '#8f4a33', color: sel ? '#ffffff' : '#eba583'
+    };
+
+    const crop = s.crop ? CROPS[s.crop].name : famOf(s.family).name;
+    return {
+      totalLabel: fmt(sumOf(seeds)) + ' seeds',
+      nav, heads, rows, tip, inv, ex,
+      title: crop,
+      subtitle: list.length + (list.length === 1 ? ' genome, ' : ' genomes, ') + fmt(sumOf(list)) + ' seeds',
+      thumb: Math.max(30, Math.min(297, Math.round(297 * 11 / Math.max(11, rows.length))))
+    };
+  }
+}
+</script>
+</body>
+</html>

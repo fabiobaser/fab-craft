@@ -497,6 +497,28 @@ The section `weeds` of the settings file, with the defaults:
 
 **Planned.** Without it, players see only expressed values. It reveals the hidden alleles. Jade and the seed tooltips show both alleles for now because that helps with testing; hide them when the analyzer exists.
 
+## Seed Cabinet
+
+**Built** (0.26.0). A multiblock that stores Fab Crops seeds. Code in `cabinet` (storage, block, block entity, menu, packets, hopper input) and `client/SeedCabinetScreen`; model and textures come from `src/generator/seed_cabinet.py`.
+
+- **Decided:** 3 blocks wide, 2 high and 1 deep. The front looks like an old wooden seed cabinet with many drawers, each with a seed packet label and a handle (photo in [design/seed-cabinet](design/seed-cabinet/README.md)).
+- **Decided:** it stores any number of seeds, without a limit.
+- **Decided:** its screen lets players pick seeds by family and by crop, shows the genes of each stored genome and sorts by them.
+- **Decided:** players can extract seeds from it. In the mockup they select a genome, choose the amount and press Extract; the seeds go into the player inventory.
+- **Decided:** the screen is version A of the mockups ("families and table") in [design/seed-cabinet](design/seed-cabinet/README.md), in the theme of the Crop Analyzer.
+- **Decided:** it is built in Fab Crops in Java, not with Fab Core's Multiblocked2: MBD2 can neither store any number of genomes nor show this screen. It is one item that is placed like a bed or a door and takes 3 × 2 block spaces; breaking one part breaks all of it.
+- **Decided:** it takes only `fabcrops:seed`, not the vanilla and other-mod seeds of crops.
+- **Decided:** a broken cabinet keeps its seeds in its item, like a shulker box.
+- **Decided:** hoppers and pipes can put seeds in, but not take them out; only players take seeds out through the screen.
+
+- **Built, not decided:** the stored item types are the item tag `fabcrops:seed_cabinet` (only `fabcrops:seed`), so a pack can change it.
+
+**Open:**
+
+- The crafting recipe. For now: planks in the corners, paper on the sides, a wooden chest in the middle (`data/fabcrops/recipe/seed_cabinet.json`).
+- Whether the screen shows both alleles while the [Seed Analyzer](#seed-analyzer) does not exist, and hides them later. For now the row tooltip shows both.
+- Which families a crop without a family shows under. For now "All seeds" lists every stored crop.
+
 ## Guide book
 
 **Built.** The "Fab Crops Guide" explains the mod in the game. It needs the optional mod GuideME.
@@ -533,6 +555,6 @@ The section `weeds` of the settings file, with the defaults:
 4. **Done:** breeding with one parent (multiplying) and two parents, inheritance, mutation, the EMI view and Ferrowheat.
 5. **Done:** soil values in the crop sticks (moisture and nutrients), fertilized breeding, the Spade, and the trait Frugal.
 6. **Done:** the Crop Analyzer.
-7. **Done:** weeds, infested plants, Plant Fiber and Mulch; the EMI views Crop and Crossbreeding; crop families with tiers and their EMI view (0.21.0), with even chances from 0.25.0; the crops of Mystical Agriculture (0.22.0); the Dandelion and the Rubber Dandelion for Fab Core (0.23.0). **Next:** the Seed Analyzer and the "Infested" button in the Crop Analyzer.
+7. **Done:** weeds, infested plants, Plant Fiber and Mulch; the EMI views Crop and Crossbreeding; crop families with tiers and their EMI view (0.21.0), with even chances from 0.25.0; the crops of Mystical Agriculture (0.22.0); the Dandelion and the Rubber Dandelion for Fab Core (0.23.0). The Seed Cabinet (0.26.0). **Next:** the Seed Analyzer and the "Infested" button in the Crop Analyzer.
 8. About 15 crops in several tiers, with their own seed textures.
 9. Climate and traits; more vanilla crops; later trees and machines.

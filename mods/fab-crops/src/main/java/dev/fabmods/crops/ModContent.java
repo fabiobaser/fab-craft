@@ -9,6 +9,12 @@ import dev.fabmods.crops.block.CropSticksBlockEntity;
 import dev.fabmods.crops.block.PlantModelBlock;
 import dev.fabmods.crops.block.WeedsBlock;
 import dev.fabmods.crops.breeding.CrossbreedingRecipe;
+import dev.fabmods.crops.cabinet.CabinetInput;
+import dev.fabmods.crops.cabinet.SeedCabinetBlock;
+import dev.fabmods.crops.cabinet.SeedCabinetBlockEntity;
+import dev.fabmods.crops.cabinet.SeedCabinetItem;
+import dev.fabmods.crops.cabinet.SeedCabinetMenu;
+import dev.fabmods.crops.cabinet.SeedStorage;
 import dev.fabmods.crops.compat.guideme.GuideBook;
 import dev.fabmods.crops.crop.Crop;
 import dev.fabmods.crops.crop.SeedItem;
@@ -20,6 +26,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
@@ -36,6 +44,8 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.DataPackRegistryEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -118,6 +128,36 @@ public final class ModContent {
     public static final DeferredHolder<MenuType<?>, MenuType<AnalyzerMenu>> ANALYZER_MENU =
             MENUS.register("crop_analyzer", () -> new MenuType<>(AnalyzerMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
+    /** Stores any number of seeds. Placed as a whole, 3 blocks wide and 2 high. */
+    public static final DeferredBlock<SeedCabinetBlock> SEED_CABINET = BLOCKS.registerBlock(
+            "seed_cabinet",
+            SeedCabinetBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(2.5F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()
+                    // The controller drops the cabinet with its seeds; see SeedCabinetBlock.onRemove.
+                    .noLootTable()
+                    .pushReaction(PushReaction.BLOCK));
+
+    public static final DeferredItem<SeedCabinetItem> SEED_CABINET_ITEM = ITEMS.registerItem(
+            "seed_cabinet",
+            properties -> new SeedCabinetItem(SEED_CABINET.get(), properties),
+            new Item.Properties().stacksTo(1));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SeedCabinetBlockEntity>>
+            SEED_CABINET_BLOCK_ENTITY = BLOCK_ENTITIES.register(
+                    "seed_cabinet",
+                    () -> BlockEntityType.Builder.of(SeedCabinetBlockEntity::new, SEED_CABINET.get())
+                            .build(null));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<SeedCabinetMenu>> SEED_CABINET_MENU =
+            MENUS.register("seed_cabinet", () -> IMenuTypeExtension.create(SeedCabinetMenu::new));
+
+    /** The items a Seed Cabinet takes. */
+    public static final TagKey<Item> SEED_CABINET_ITEMS = ItemTags.create(FabCrops.id("seed_cabinet"));
+
     /** The items that water or fertilize crop sticks. */
     public static final DataMapType<Item, SoilAdditive> SOIL_ADDITIVES = DataMapType.builder(
                     FabCrops.id("soil_additives"), Registries.ITEM, SoilAdditive.CODEC)
@@ -148,6 +188,12 @@ public final class ModContent {
                     .persistent(SelectedPlant.LIST_CODEC)
                     .networkSynchronized(ByteBufCodecs.fromCodec(SelectedPlant.LIST_CODEC)));
 
+    /** The seeds in a broken Seed Cabinet. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<SeedStorage.Entry>>>
+            SEED_CABINET_CONTENTS = DATA_COMPONENTS.registerComponentType("seed_cabinet_contents", builder -> builder
+                    .persistent(SeedStorage.LIST_CODEC)
+                    .networkSynchronized(SeedStorage.LIST_STREAM_CODEC));
+
     static {
         CREATIVE_TABS.register("main", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.fabcrops"))
@@ -158,6 +204,7 @@ public final class ModContent {
                     output.accept(MULCH);
                     output.accept(PLANT_FIBER);
                     output.accept(CROP_ANALYZER);
+                    output.accept(SEED_CABINET_ITEM);
                     if (ModList.get().isLoaded("guideme")) {
                         output.accept(GuideBook.item());
                     }
@@ -175,6 +222,8 @@ public final class ModContent {
         DATA_COMPONENTS.register(modEventBus);
         MENUS.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
+        modEventBus.addListener(RegisterCapabilitiesEvent.class,
+                event -> CabinetInput.register(event, SEED_CABINET.get()));
         modEventBus.addListener(RegisterDataMapTypesEvent.class, event -> {
             event.register(SOIL_ADDITIVES);
             event.register(NATURAL_NUTRIENTS);

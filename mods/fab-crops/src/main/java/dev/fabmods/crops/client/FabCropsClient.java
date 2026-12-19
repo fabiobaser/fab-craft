@@ -18,13 +18,16 @@ public class FabCropsClient {
         NeoForge.EVENT_BUS.addListener(SeedTooltip::addGenome);
         NeoForge.EVENT_BUS.addListener(SelectionHighlight::render);
         NeoForge.EVENT_BUS.addListener(AnalyzerScreen::colorTooltip);
+        NeoForge.EVENT_BUS.addListener(SeedCabinetScreen::colorTooltip);
         if (ModList.get().isLoaded("ldlib2")) {
             dev.fabmods.crops.compat.ldlib2.CrossbreedingView.register();
         }
         modEventBus.addListener(EntityRenderersEvent.RegisterRenderers.class, event ->
                 event.registerBlockEntityRenderer(ModContent.CROP_STICKS_BLOCK_ENTITY.get(), CropSticksRenderer::new));
-        modEventBus.addListener(RegisterMenuScreensEvent.class, event ->
-                event.register(ModContent.ANALYZER_MENU.get(), AnalyzerScreen::new));
+        modEventBus.addListener(RegisterMenuScreensEvent.class, event -> {
+            event.register(ModContent.ANALYZER_MENU.get(), AnalyzerScreen::new);
+            event.register(ModContent.SEED_CABINET_MENU.get(), SeedCabinetScreen::new);
+        });
         modEventBus.addListener(ModelEvent.ModifyBakingResult.class, event -> event.getModels()
                 .computeIfPresent(
                         ModelResourceLocation.inventory(ModContent.SEED.getId()), (id, bag) -> new SeedModel(bag)));
