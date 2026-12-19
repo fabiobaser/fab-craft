@@ -1,0 +1,81 @@
+// The modpack: a CurseForge profile.
+// - "gradlew syncModpack" writes the mods of the playground instance (its minecraftinstance.json) to manifest.json and modlist.md.
+// - "gradlew exportModpack" builds our mods and the CurseForge profile zip in build/modpack: manifest.json, overrides/ and our
+//   mod jars in overrides/mods. Players import it in the CurseForge app (Create Custom Profile > Import).
+
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+def playgroundModsDir = localProperties.getProperty('playground_mods_dir')
+def playgroundDir = playgroundModsDir ? new File(playgroundModsDir).parentFile : null
+
+def packName = property('modpack_name') as String
+def packVersion = property('modpack_version') as String
+def packAuthor = property('modpack_author') as String
+
+def manifestFile = file('manifest.json')
+def modlistFile = file('modlist.md')
+
+tasks.register('syncModpack') {
+    group = 'modpack'
+    description = 'Writes the mods of the playground instance to modpack/manifest.json and modpack/modlist.md.'
+    doLast {
+        def instanceFile = playgroundDir ? new File(playgroundDir, 'minecraftinstance.json') : null
+        if (instanceFile == null || !instanceFile.isFile()) {
+            throw new GradleException("No minecraftinstance.json next to playground_mods_dir from local.properties (is: ${playgroundModsDir})")
+        }
+        def instance = new JsonSlurper().parse(instanceFile, 'UTF-8')
+        def addons = instance.installedAddons.sort { it.name.toLowerCase() }
+        def manifest = [
+                minecraft      : [version: instance.gameVersion, modLoaders: [[id: instance.baseModLoader.name, primary: true]]],
+                manifestType   : 'minecraftModpack',
+                manifestVersion: 1,
+                name           : packName,
+                version        : packVersion,
+                author         : packAuthor,
+                files          : addons.collect { [projectID: it.addonID, fileID: it.installedFile.id, required: true] },
+                overrides      : 'overrides',
+        ]
+        manifestFile.setText(JsonOutput.prettyPrint(JsonOutput.toJson(manifest)) + '\n', 'UTF-8')
+
+        def lines = ['# Mods of the modpack', '', 'Written by `gradlew syncModpack`. Our own mods are not listed; the export adds them.', '',
+                     '| Mod | File |', '|---|---|']
+        addons.each { lines << "| [${it.name}](${it.webSiteURL}) | ${it.installedFile.fileName} |" }
+        modlistFile.setText(lines.join('\n') + '\n', 'UTF-8')
+        logger.lifecycle("${addons.size()} mods written to ${manifestFile}")
+    }
+}
+
+// Our own mods: every project in mods/.
+def ownMods = rootProject.subprojects.findAll { it.projectDir.parentFile == rootProject.file('mods') }
+ownMods.each { evaluationDependsOn(it.path) }
+
+def exportManifestDir = layout.buildDirectory.dir('export-manifest')
+def writeExportManifest = tasks.register('writeExportManifest') {
+    description = 'Writes manifest.json with the name and version from modpack/gradle.properties.'
+    inputs.file(manifestFile)
+    inputs.properties(name: packName, version: packVersion, author: packAuthor)
+    outputs.dir(exportManifestDir)
+    doLast {
+        def manifest = new JsonSlurper().parse(manifestFile, 'UTF-8')
+        manifest.name = packName
+        manifest.version = packVersion
+        manifest.author = packAuthor
+        exportManifestDir.get().file('manifest.json').asFile.setText(JsonOutput.prettyPrint(JsonOutput.toJson(manifest)) + '\n', 'UTF-8')
+    }
+}
+
+tasks.register('exportModpack', Zip) {
+    group = 'modpack'
+    description = 'Builds the CurseForge profile zip of the modpack in modpack/build/modpack.'
+    archiveFileName = "${packName.replace(' ', '-')}-${packVersion}.zip"
+    destinationDirectory = layout.buildDirectory.dir('modpack')
+    from(writeExportManifest)
+    from('overrides') { into 'overrides' }
+    ownMods.each { mod -> from(mod.tasks.named('jar')) { into 'overrides/mods' } }
+}

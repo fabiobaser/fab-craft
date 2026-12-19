@@ -1,67 +1,50 @@
 # Fab Modpack
 
-The modpack, described with [packwiz](https://packwiz.infra.link): one small `.pw.toml` file per mod from CurseForge,
-plus the configuration that ships with the pack (`config/`, `defaultconfigs/`, `kubejs/`). No mod jars are in the repository.
+The modpack is a CurseForge profile. Players import a new profile zip for each version.
 
 | Path | Content |
 |---|---|
-| `pack.toml` | Name, version, Minecraft and NeoForge version |
-| `index.toml` | Every file of the pack with its hash; `packwiz refresh` writes it |
-| `mods/`, `shaderpacks/` | One `.pw.toml` per CurseForge file |
-| `config/`, `defaultconfigs/`, `kubejs/` | Configuration of the pack |
-| `scripts/` | Setup and pre-launch script of the development instance (not part of the pack) |
+| `manifest.json` | Minecraft and NeoForge version and every CurseForge mod (project and file ID); written by `gradlew syncModpack` |
+| `modlist.md` | The same mods with names and links, to read in the Git diff |
+| `overrides/` | `config/`, `defaultconfigs/` and `kubejs/` of the pack |
+| `gradle.properties` | Name, author and version of the pack |
+| `build.gradle` | The tasks `syncModpack` and `exportModpack` |
 
-Our own mods (Fab Core, Fab Crops) are not in the pack yet. In the development instance they come from `gradlew :<mod>:deploy`.
+The playground instance is the CurseForge instance that `playground_mods_dir` in `local.properties` points to.
+Its `config`, `defaultconfigs` and `kubejs` folders are junctions to `overrides/`, so changes made in the game
+(FTB Quests editor, KubeJS, configs) land directly in the repository.
 
-## Tools
+## Adding, updating or removing a mod
 
-- packwiz: `go install github.com/packwiz/packwiz@latest` (needs Go 1.23 or newer; installs to `%USERPROFILE%\go\bin`)
-- [Prism Launcher](https://prismlauncher.org)
+1. Do it in the CurseForge app, in the playground instance.
+2. Run `./gradlew syncModpack` in the repository root. It reads `minecraftinstance.json` of the instance and writes
+   `manifest.json` and `modlist.md`.
+3. Commit both files.
 
-## Adding a mod
+## A version for the players
 
-Copy the link of the mod on curseforge.com and run in this folder:
+1. Raise `modpack_version` in `gradle.properties`, commit and push.
+2. Tag the commit `modpack-v<version>` and push the tag:
+   ```powershell
+   git tag modpack-v0.2.0; git push origin modpack-v0.2.0
+   ```
+   The GitHub Action `.github/workflows/modpack.yml` runs `gradlew exportModpack` and creates a GitHub Release with the zip.
+   It fails if the tag does not match `modpack_version`. Without a tag, run it by hand (Actions > Modpack > Run workflow):
+   the zip is then an artifact of the run.
+3. Players download the zip from the release and import it in the CurseForge app: **Create Custom Profile > Import**.
+   Each version is a new profile; they copy their worlds from `saves/` of the old profile.
 
-```powershell
-packwiz curseforge add https://www.curseforge.com/minecraft/mc-mods/<mod>
-```
+`./gradlew exportModpack` builds the same zip locally in `build/modpack/Fab-Modpack-<version>.zip`: `manifest.json`,
+`overrides/` and our mod jars in `overrides/mods/`.
 
-packwiz picks the newest file for Minecraft 1.21.1 and NeoForge and asks about missing dependencies. A specific file:
-`packwiz curseforge add --addon-id <project id> --file-id <file id>`. Then start the development instance: the mod is installed
-before the game starts. Commit the new `.pw.toml` and `index.toml`.
+The CurseForge app downloads every mod of the manifest itself, also those that other launchers may not download
+(Mekanism Diesel Generator, Nordlogix Automation).
 
-Other commands: `packwiz remove <name>`, `packwiz update <name>` (or `--all`), `packwiz list`.
-Mods only for the client (shaders, Sodium, Iris, ...) get `side = "client"` in their `.pw.toml`.
+## Setting up the junctions
 
-### Mods that the CurseForge API does not hand out
-
-Some authors forbid downloads outside the CurseForge app. packwiz-installer then stops with
-"This mod is excluded from the CurseForge API" and the link to the file. Download it from there into the `mods` folder of the
-instance; packwiz-installer accepts it if the hash matches. At the moment this applies to:
-
-- Mekanism Diesel Generator
-- Nordlogix Automation
-
-## Development instance
-
-`scripts/setup-dev-instance.ps1` creates the Prism instance "Fab Modpack Dev" (`%APPDATA%\PrismLauncher\instances\fab-modpack-dev`):
-
-- Before every start, `scripts/prelaunch.ps1` serves this folder with `packwiz serve` and runs packwiz-installer, which brings the
-  instance to the state of the repository: new mods are downloaded, removed ones deleted.
-- `config/`, `defaultconfigs/` and `kubejs/` of the instance are junctions to this folder. Changes made in the game
-  (FTB Quests editor, KubeJS, configs) land directly in the repository; `packwiz refresh` (or the next start) updates `index.toml`.
-- `gradlew :<mod>:deploy` copies our own mods into its `mods` folder (`playground_mods_dir` in `local.properties`).
-- `saves/`, `ldlib2/` and other state of the game stay only in the instance.
-
-Create it once (from a PowerShell outside a sandboxed app, because it writes to `%APPDATA%`):
+Once per instance, in PowerShell, with the game closed (rename the old folders first so nothing is lost):
 
 ```powershell
-.\scripts\setup-dev-instance.ps1 -CopyFrom "<game folder of an old instance>"
-```
-
-`-CopyFrom` copies saves, ldlib2, options and all mod jars from there, so the excluded mods are already in place.
-To see the output of packwiz-installer in the console instead of its window:
-
-```powershell
-$env:INST_MC_DIR = "$env:APPDATA\PrismLauncher\instances\fab-modpack-dev\minecraft"; $env:INST_JAVA = (Get-Command java).Source; .\scripts\prelaunch.ps1 -NoGui
+$cf = 'C:\path\to\curseforge\Instances\<instance>'
+foreach ($d in 'config','defaultconfigs','kubejs') { Rename-Item "$cf\$d" "$d.bak"; New-Item -ItemType Junction -Path "$cf\$d" -Target "$PWD\modpack\overrides\$d" }
 ```

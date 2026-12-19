@@ -17,3 +17,7 @@ include 'fab-core'
 include 'fab-crops'
 
 rootProject.children.each { it.projectDir = file("mods/${it.name}") }
+
+// The modpack (not a mod): manifest, overrides and the export of the CurseForge profile.
+include 'modpack'
+project(':modpack').projectDir = file('modpack')

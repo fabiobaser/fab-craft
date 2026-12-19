@@ -15,12 +15,11 @@ Apps that are not mods are in `apps/`:
 
 ## Modpack
 
-The modpack is in [modpack](modpack), described with packwiz: one `.pw.toml` per CurseForge mod, plus `config/`, `defaultconfigs/` and `kubejs/` of the pack. Its [README](modpack/README.md) says how to add mods and how the development instance works.
+The modpack is in [modpack](modpack): a CurseForge profile. `manifest.json` lists the CurseForge mods, `overrides/` holds `config/`, `defaultconfigs/` and `kubejs/` of the pack. Its [README](modpack/README.md) says how to add mods and export a version. Only CurseForge: no packwiz, no Prism or other launcher; players import a new profile zip for each version.
 
-- The **playground instance** is the Prism Launcher instance "Fab Modpack Dev" (`%APPDATA%\PrismLauncher\instances\fab-modpack-dev`). Before every start it installs the state of `modpack/`. Its `config`, `defaultconfigs` and `kubejs` folders are junctions to `modpack/`, so changes there are changes in the repository.
-- Add, update or remove mods of the pack with packwiz in `modpack/`, not by copying jars into the instance. Then run `packwiz refresh`.
-- Our own mods are not in the pack yet; `deploy` puts them into the instance.
-- Folders that this app creates in `%APPDATA%` are seen only by this app; create new folders of the Prism instance through `run_in_terminal`. Files in folders that already exist (such as `deploy` into `mods/`) are fine.
+- The **playground instance** is the CurseForge instance that `playground_mods_dir` points to. Its `config`, `defaultconfigs` and `kubejs` folders are junctions to `modpack/overrides/`, so changes there are changes in the repository.
+- Mods of the pack are added, updated and removed in the CurseForge app, in the playground instance. Then `./gradlew syncModpack` writes `modpack/manifest.json` and `modpack/modlist.md`; commit both.
+- `./gradlew exportModpack` builds our mods and the profile zip with them in `overrides/mods/`. A tag `modpack-v<version>` (matching `modpack_version` in `modpack/gradle.properties`) makes the GitHub Action `.github/workflows/modpack.yml` build it and attach it to a GitHub Release.
 
 ## Wiki
 
@@ -75,14 +74,14 @@ Run them in the repository root; `<mod>` is the folder name in `mods/`, for exam
 | `npm start --prefix apps/wiki` | Start the wiki on http://localhost:3000 (run `npm install --prefix apps/wiki` once) |
 | `npm run build --prefix apps/wiki` | Build the wiki and check its links |
 | `npm run import-recipes --prefix apps/wiki` | Import the playground's recipe dump (Fab Core's `/recipedump`) for the wiki's Recipe Viewer and item pages |
-| `packwiz curseforge add <link>` (in `modpack/`) | Add a mod from CurseForge to the modpack |
-| `packwiz refresh` (in `modpack/`) | Update `modpack/index.toml` after changes to the pack files |
+| `./gradlew syncModpack` | Write the mods of the playground instance to `modpack/manifest.json` and `modpack/modlist.md` |
+| `./gradlew exportModpack` | Build the CurseForge profile zip of the modpack in `modpack/build/modpack/` |
 | `./gradlew build` | Build all mods |
 
 `deploy` needs the file `local.properties` in the repository root, which is not in version control:
 
 ```properties
-playground_mods_dir=C:/Users/<you>/AppData/Roaming/PrismLauncher/instances/fab-modpack-dev/minecraft/mods
+playground_mods_dir=C:/path/to/curseforge/Instances/<instance>/mods
 ```
 
 Raise `mod_version` in `mods/<mod>/gradle.properties` for each version that goes to the playground.
