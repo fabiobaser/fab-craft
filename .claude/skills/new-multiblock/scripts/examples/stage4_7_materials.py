@@ -148,27 +148,49 @@ def bricks(name, cols, mortar, out):
     save(px, out)
 
 
-def casing(name, base, light, darkc, rivets, accent=None, out=None):
+CASINGS = {  # casing block: base, light, dark colour and surface; grey, told apart by their surface, not by colour
+    'riveted_iron_casing': (hexc('#4e5054'), hexc('#7a7c80'), hexc('#2a2c30'), 'rivets'),
+    'steel_casing': (hexc('#8a8e94'), hexc('#b2b6bc'), hexc('#4e5258'), 'brushed'),
+    'aluminium_casing': (hexc('#c4c8ce'), hexc('#e8ecf0'), hexc('#7e8288'), 'plate'),
+    'titanium_casing': (hexc('#5a6672'), hexc('#8a98a6'), hexc('#2e3640'), 'hexbolts'),
+}
+
+
+def casing(name, base, light, darkc, surface, out=None, details='all', frame=True):
+    """A casing block: a bevelled frame around a surface. rivets: plain riveted iron plate; brushed: brushed steel
+    with a recessed panel; plate: a plain mottled aluminium plate with a screw near each corner; hexbolts: plain titanium with a seam and hex bolts.
+    details: 'all' for the casing block; 'corners' for a hatch, which keeps only what fits in the corners outside its
+    port and arrows (rivets, bolts, screws); 'none' under a large inset (the AE2 hatches), which keeps only the corner bolts of a panel.
+    frame: False for the inside of a formed (connected) casing: no bevelled frame."""
     rnd = random.Random(name)
     px = blank()
     for y in range(16):
+        row = shade(base, rnd.choice((0.96, 1.0, 1.0, 1.04))) if surface == 'brushed' else base
         for x in range(16):
-            c = base if rnd.random() > 0.1 else shade(base, 0.95)
-            if x in (0, 15) or y in (0, 15):
+            if surface == 'plate':  # mottled
+                c = shade(row, rnd.choice((0.95, 0.97, 1.0, 1.0, 1.0, 1.02)))
+            else:
+                c = row if rnd.random() > 0.1 else shade(row, 0.95)
+            if not frame:
+                pass
+            elif x in (0, 15) or y in (0, 15):
                 c = darkc
             elif x == 1 or y == 1:
                 c = light
             elif x == 14 or y == 14:
                 c = shade(base, 0.85)
             put(px, x, y, c)
-    if rivets:
-        for x, y in ((3, 3), (12, 3), (3, 12), (12, 12), (7, 3), (7, 12), (3, 7), (12, 7)):
+    if surface == 'rivets' and details != 'none':
+        spots = ((3, 3), (12, 3), (3, 12), (12, 12))
+        if details == 'all':
+            spots += ((7, 3), (7, 12), (3, 7), (12, 7))
+        for x, y in spots:
             put(px, x, y, light)
             put(px, x + 1, y + 1, darkc)
-    else:  # a recessed panel with bolts in the corners
-        for y in range(4, 12):
+    elif surface == 'brushed':  # a recessed panel with bolts in the corners
+        for y in range(4, 12) if details == 'all' else ():
             for x in range(4, 12):
-                c = shade(base, 0.92)
+                c = shade(px[y][x][:3], 0.92)
                 if y == 4 or x == 4:
                     c = darkc
                 elif y == 11 or x == 11:
@@ -176,11 +198,62 @@ def casing(name, base, light, darkc, rivets, accent=None, out=None):
                 put(px, x, y, c)
         for x, y in ((2, 2), (13, 2), (2, 13), (13, 13)):
             put(px, x, y, darkc)
-    if accent:
-        for x in range(5, 11):
-            put(px, x, 7, accent)
-            put(px, x, 8, shade(accent, 0.8))
-    save(px, out)
+    elif surface == 'plate' and details != 'none':  # a screw near each corner, lit from the top left
+        for x, y in ((3, 3), (12, 3), (3, 12), (12, 12)):
+            put(px, x, y, shade(darkc, 1.1))
+            put(px, x + 1, y + 1, light)
+    elif surface == 'hexbolts' and details == 'all':  # a seam across the middle and a hex bolt in each corner
+        for x in range(2, 14) if frame else range(16):  # without a frame it runs on into the next block
+            put(px, x, 7, darkc)
+            put(px, x, 8, shade(base, 1.12))
+        for x, y in ((3, 3), (11, 3), (3, 11), (11, 11)):
+            for dx, dy in ((1, 0), (0, 1), (1, 1), (2, 1), (1, 2)):
+                put(px, x + dx, y + dy, light)
+            put(px, x + 1, y + 1, shade(base, 0.9))
+            for dx, dy in ((2, 2), (3, 1), (1, 3)):
+                put(px, x + dx, y + dy, darkc)
+    if out:
+        save(px, out)
+    return px
+
+
+CTM_VARIANTS = ('0', 'h', 'v', 'i', 'c')
+
+
+def casing_variant(name, base, light, darkc, surface, variant, out=None):
+    """A texture of the connected casing of a formed machine (ConnectedCasingModel in Fab Core). The model draws each
+    quarter of a face from one of these, chosen by the face's neighbours: 0 the frame on all sides (the block itself,
+    an outer corner), h the frame at the top and bottom only (connected to the left and right), v at the left
+    and right only, i no frame but the corner pixels of the frames that meet there (an inner corner), c no frame. All
+    share the same surface and details (rivets, panel, bolts), so that the quarters fit together and each block keeps
+    its motif while the frames between the blocks go."""
+    if variant == '0':
+        return casing(name, base, light, darkc, surface, out=out)
+    px = casing(name, base, light, darkc, surface, frame=False)
+    edge = shade(base, 0.85)
+    for k in range(16):
+        if variant == 'h':
+            for y, c in ((0, darkc), (1, light), (14, edge), (15, darkc)):
+                put(px, k, y, c)
+        elif variant == 'v':
+            for x, c in ((0, darkc), (1, light), (14, edge), (15, darkc)):
+                put(px, x, k, c)
+    if variant == 'i':
+        for x, y, c in ((0, 0, darkc), (1, 1, light), (15, 0, darkc), (14, 1, edge), (0, 15, darkc), (1, 14, edge),
+                        (15, 15, darkc), (14, 14, edge), (1, 0, darkc), (0, 1, darkc), (14, 0, darkc), (15, 1, darkc),
+                        (0, 14, darkc), (1, 15, darkc), (15, 14, darkc), (14, 15, darkc)):
+            put(px, x, y, c)
+    if out:
+        save(px, out)
+    return px
+
+
+def casings(block):
+    """Only the casing textures, into the block texture folder: the block and its connected variants."""
+    for n, args in CASINGS.items():
+        casing(n, *args, out=os.path.join(block, f'{n}.png'))
+        for v in CTM_VARIANTS[1:]:  # 0 is the block's own texture
+            casing_variant(n, *args, v, out=os.path.join(block, f'{n}_ctm_{v}.png'))
 
 
 def textures(res):
@@ -218,14 +291,7 @@ def textures(res):
     weave('carbon_composite', i('carbon_composite'))
     bricks('refractory_bricks', [hexc('#d8d0b8'), hexc('#cfc6ac'), hexc('#e0d8c2')], hexc('#9a9280'),
            os.path.join(block, 'refractory_bricks.png'))
-    casing('riveted_iron_casing', hexc('#4e5054'), hexc('#7a7c80'), hexc('#2a2c30'), True,
-           out=os.path.join(block, 'riveted_iron_casing.png'))
-    casing('steel_casing', hexc('#8a8e94'), hexc('#b2b6bc'), hexc('#4e5258'), False,
-           out=os.path.join(block, 'steel_casing.png'))
-    casing('aluminium_casing', hexc('#c4c8ce'), hexc('#e8ecf0'), hexc('#7e8288'), False, hexc('#5e9ad6'),
-           out=os.path.join(block, 'aluminium_casing.png'))
-    casing('titanium_casing', hexc('#5a6672'), hexc('#8a98a6'), hexc('#2e3640'), False, hexc('#4ad0e0'),
-           out=os.path.join(block, 'titanium_casing.png'))
+    casings(block)
 
 
 # ---------------------------------------------------------------- JSON
@@ -250,7 +316,16 @@ def resources(res):
         write(os.path.join(a, 'models', 'item', f'{n}.json'),
               {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'fabcore:item/{n}'}})
     for n in BLOCKS:
-        write(os.path.join(a, 'blockstates', f'{n}.json'), {'variants': {'': {'model': f'fabcore:block/{n}'}}})
+        if n in CASINGS:  # connected textures while formed (ConnectedCasingModel in Fab Core)
+            write(os.path.join(a, 'blockstates', f'{n}.json'), {'variants': {
+                'formed=false': {'model': f'fabcore:block/{n}'},
+                'formed=true': {'model': f'fabcore:block/{n}_formed'}}})
+            write(os.path.join(a, 'models', 'block', f'{n}_formed.json'), {
+                'loader': 'fabcore:connected_casing',
+                'textures': {'particle': f'fabcore:block/{n}',
+                             '0': f'fabcore:block/{n}', **{v: f'fabcore:block/{n}_ctm_{v}' for v in CTM_VARIANTS[1:]}}})
+        else:
+            write(os.path.join(a, 'blockstates', f'{n}.json'), {'variants': {'': {'model': f'fabcore:block/{n}'}}})
         write(os.path.join(a, 'models', 'block', f'{n}.json'),
               {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'fabcore:block/{n}'}})
         write(os.path.join(a, 'models', 'item', f'{n}.json'), {'parent': f'fabcore:block/{n}'})

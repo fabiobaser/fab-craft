@@ -1,5 +1,5 @@
 """Writes the 3D scenes of the guide book from the machine definitions in the instance:
-python -I guide_scenes.py <instance> <guide folder>.
+python -I guide_scenes.py <instance> <guide folder> [<machine>...].
 
 For each machine two GuideME structures in <guide folder>/machines/scenes/:
 - <name>_structure.snbt: the blocks to build, from the .mb pattern (the first block state each predicate allows;
@@ -23,7 +23,8 @@ from patch_controllers import MACHINES  # noqa: E402
 
 # stages 1 to 3: machines with a formed model that replaces the structure
 PRIMITIVE = {'clay_kiln', 'stamp_mill', 'wooden_sluice', 'crucible_furnace', 'foundry', 'jig_table', 'smelting_pit',
-             'washing_trommel', 'bloomery', 'edge_runner_mill', 'hammer_mill', 'lime_kiln', 'roasting_kiln'}
+             'washing_trommel', 'bloomery', 'edge_runner_mill', 'hammer_mill', 'lime_kiln', 'roasting_kiln',
+             'coagulation_vat'}
 # blocks with the state formed=true while they belong to a formed machine (ConnectedCasingBlock)
 CONNECTED_CASINGS = {'fabcore:aluminium_casing', 'fabcore:riveted_iron_casing', 'fabcore:steel_casing',
                      'fabcore:titanium_casing'}
@@ -66,11 +67,11 @@ def write(path, size, blocks, nbts=None):
         f.write(text)
 
 
-def main(instance, guide):
+def main(instance, guide, only=()):
     out = os.path.join(guide, 'machines', 'scenes')
     os.makedirs(out, exist_ok=True)
     sizes = {}
-    for name in MACHINES:
+    for name in [n for n in MACHINES if not only or n in only]:
         data = nbtio.load(os.path.join(instance, 'ldlib2', 'assets', 'mbd2', 'multiblock', f'{name}.mb'))['data']
         ph = data['placeholders']
         X, Y, Z = ph['x'].v, ph['y'].v, ph['z'].v
@@ -139,4 +140,4 @@ def fill_page(path, name, size):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], sys.argv[3:])

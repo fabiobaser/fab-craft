@@ -14,9 +14,11 @@ Usage: see examples/stage2_3_machines.py. A machine is a dict:
                 'slots' (item) | 'tanks' and 'capacity' (fluid, chemical) | 'capacity' (energy, FE),
                 'filter': [ids] (optional)}
     recipes     list of {'id', 'duration', 'in': [...], 'out': [...], 'priority' (optional)}; an entry is
-                ('item', id, count[, chance]), ('fluid', id, amount[, chance]), ('chemical', id, amount[, chance])
+                ('item', id or '#tag', count[, chance]), ('fluid', id, amount[, chance]), ('chemical', id, amount[, chance])
                 (a Mekanism chemical) or ('energy', FE per tick); 'rotation' adds Create rotation (RPM)
-    fuel        True: the machine burns fabcore:charcoal_fuel (a trait 'fuel' is added and the UI gets a fuel bar)
+    fuel        True: the machine burns fabcore:charcoal_fuel (a trait 'fuel' is added and the UI gets a fuel bar);
+                or {'type': 'boiler_fuel', 'items': [ids]}: it burns that fuel recipe type (made with fuel_type), and
+                the fuel slot takes only these items
     rotation    {'torque': su per RPM, 'max_rpm': 64, 'rotation_state': 'NON_Y_AXIS'} for machines with a Create input
     light       light level while working (0 = none)
     fx          {'location': 'fabcore:clay_kiln_smoke', 'offset': (x, y, z)} effect while working, or None
@@ -66,6 +68,52 @@ def set_controller_model(definition, name):
     examples/controller_models.py) for the root state: the placed block before it forms, and the item."""
     definition['stateMachine']['root']['renderer'] = C({'_enable': B(True), 'value': C({
         'data': C({'modelLocation': S(f'fabcore:block/multiblock/{name}_controller')}), 'type': S('json_model')})})
+
+
+AUTO_IO_PANEL = 'built-in(mbd2:auto_io_panel)'
+FACES = ('front', 'back', 'left', 'right', 'top', 'bottom')
+
+
+def set_auto_io(definition, enabled=True):
+    """Auto IO on for every trait that has it, each face in the trait's own direction (the player changes it in the
+    panel), and MBD2's built-in blueprint `auto_io_panel` bound once per such trait: its variable `trait` names the
+    trait, and without it the blueprint adds no tab. Each binding adds one tab to the side of the machine's UI.
+    Running it again changes nothing."""
+    ms = definition['machineSettings']
+    names = []
+    for t in ms['traitDefinitions'].v[1]:
+        if 'autoIO' not in t.v:
+            continue
+        io = t['recipeHandlerIO'].v if 'recipeHandlerIO' in t.v else 'BOTH'
+        a = C({'_enable': B(True), 'enable': B(enabled), 'interval': I(20)})
+        for f in FACES:
+            a[f'{f}IO'] = S(io)
+        t['autoIO'] = a
+        names.append(t['name'].v)
+    bp = ms['blueprints'] if 'blueprints' in ms.v else C({'uid': I(0), 'payload': L(10, [])})
+    payload = [b for b in bp['payload'].v[1] if b['blueprintPath'].v != AUTO_IO_PANEL]
+    for n in names:
+        payload.append(C({'blueprintPath': S(AUTO_IO_PANEL), 'enabled': B(True), 'inlineGraph': C({}), 'inlined': B(False),
+                          'variableOverrides': C({'trait': C({'defaultValue': S(''), 'type': S('java.lang.String'),
+                                                              'value': S(n)})})}))
+    bp['payload'] = L(10, payload)
+    bp['uid'] = I(len(payload))
+    ms['blueprints'] = bp
+
+
+def no_auto_io(definition):
+    """Auto IO off for every trait, and no auto IO tab: for controllers, which take and give through their hatches.
+    Running it again changes nothing."""
+    ms = definition['machineSettings']
+    for t in ms['traitDefinitions'].v[1]:
+        if 'autoIO' in t.v:
+            t['autoIO']['_enable'] = B(False)
+            t['autoIO']['enable'] = B(False)
+    if 'blueprints' in ms.v:
+        bp = ms['blueprints']
+        payload = [b for b in bp['payload'].v[1] if b['blueprintPath'].v != AUTO_IO_PANEL]
+        bp['payload'] = L(10, payload)
+        bp['uid'] = I(len(payload))
 
 
 def set_ui_title(definition, name):
@@ -127,6 +175,7 @@ def io_sides(io):
 
 
 def item_trait(spec, templates):
+    templates = templates or Generator.TEMPLATES
     t = deep(templates['item_in'] if spec['io'] == 'IN' else templates['item_out'])
     t['name'] = S(spec['name'])
     t['slotSize'] = I(spec.get('slots', 1))
@@ -172,6 +221,7 @@ def chemical_trait(spec):
 
 
 def fluid_trait(spec, templates):
+    templates = templates or Generator.TEMPLATES
     t = deep(templates['fluid'])
     t['name'] = S(spec['name'])
     t['tankSize'] = I(spec.get('tanks', 1))
@@ -191,9 +241,96 @@ def fluid_trait(spec, templates):
     return t
 
 
+def heat_trait(spec):
+    """A Mekanism heat container (MBD2 'mek_heat_container')."""
+    return C({
+        'type': S('mek_heat_container'), 'name': S(spec['name']), 'recipeHandlerIO': S(spec['io']), 'guiIO': S('BOTH'),
+        'capabilityIO': io_sides('BOTH'), 'priority': I(0), 'isDistinct': B(False), 'slotNames': L(0, []),
+        'heatCapacity': D(spec.get('capacity', 1000.0)), 'inverseConductionCoefficient': D(spec.get('inverse_conduction', 1.0)),
+        'autoIO': C({'_enable': B(False)})})
+
+
+def me_trait(spec):
+    """An AE2 ME Interface (MBD2 'ae2_me_interface') or ME Pattern Provider ('ae2_me_pattern_provider'). Both serve
+    inputs and outputs at once, so they have no direction."""
+    t = C({'type': S('ae2_' + spec['type']), 'name': S(spec['name']), 'priority': I(0), 'capabilityIO': io_sides('BOTH'),
+           'guiIO': S('BOTH'), 'slotSize': I(spec.get('slots', 9)), 'itemCapacity': I(spec.get('item_capacity', 64)),
+           'fluidCapacity': I(spec.get('fluid_capacity', 4000))})
+    if spec['type'] == 'me_pattern_provider':
+        t['patternSize'] = I(spec.get('patterns', 9))
+        # MBD2 offers its ingredient cache to pipes and neighbours, so whatever they put in waits there as an
+        # ingredient. Only AE2 fills it and only the machine empties it: no side is open (internal stays BOTH).
+        sides = io_sides('NONE')
+        sides['internal'] = S('BOTH')
+        t['capabilityIO'] = sides
+    return t
+
+
+def me_output_trait(spec):
+    """Fab Core's ME Output Hatch trait ('fabcore_me_output', dev.fabmods.core.ae2.MeOutputTraitDefinition): a cell
+    slot that takes the machine's products, which the hatch moves into the ME network."""
+    return C({'type': S('fabcore_me_output'), 'name': S(spec['name']), 'priority': I(0), 'recipeHandlerIO': S('OUT'),
+              'isDistinct': B(False), 'slotNames': L(0, [])})
+
+
+def me_stocking_trait(spec):
+    """Fab Core's ME Stocking Input Hatch trait ('fabcore_me_stocking', dev.fabmods.core.ae2.MeStockingTraitDefinition):
+    config slots whose ingredients the hatch keeps in stock from the ME network."""
+    return C({'type': S('fabcore_me_stocking'), 'name': S(spec['name']), 'priority': I(0), 'recipeHandlerIO': S('IN'),
+              'isDistinct': B(False), 'slotNames': L(0, [])})
+
+
+# ---------------------------------------------------------------- hatches
+
+# The hatches (DESIGN.md "Hatch rework", decided): one hatch per type, in the material its recipe needs; every hatch
+# fits every casing position of every stage 4 to 7 machine. Type -> material.
+HATCHES = {'item': 'steel', 'fluid': 'steel', 'chemical': 'steel', 'heat': 'steel', 'energy': 'steel',
+           'crude_fluid': 'riveted_iron', 'crude_chemical': 'riveted_iron'}
+ME_HATCHES = {'me_interface': 'aluminium', 'me_pattern_provider': 'aluminium', 'me_output': 'aluminium',
+              'me_stocking_input': 'aluminium'}
+HATCH_MATERIALS = ('riveted_iron', 'steel', 'aluminium', 'titanium')  # the casings of stages 4 to 7
+# The kind of trait of a hatch type whose trait is another type's
+TRAIT_KIND = {'crude_fluid': 'fluid', 'crude_chemical': 'chemical'}
+# Capacities (decided)
+HATCH_TRAITS = {
+    'item': {'slots': 1}, 'fluid': {'capacity': 4000}, 'chemical': {'capacity': 4000},
+    'energy': {'capacity': 100000}, 'heat': {}, 'crude_fluid': {'capacity': 1000}, 'crude_chemical': {'capacity': 1000},
+    'me_interface': {}, 'me_pattern_provider': {}, 'me_output': {}, 'me_stocking_input': {},
+}
+# Hatches that need an optional mod for their trait (AE2 is a required dependency of Fab Core)
+HATCH_MODS = {'chemical': 'mekanism', 'heat': 'mekanism', 'crude_chemical': 'mekanism'}
+
+
+def hatch_name(kind, direction=None):
+    """fabcore:<type>_<input|output>_hatch, or <me type>_hatch."""
+    return '_'.join(p for p in (kind, direction, 'hatch') if p)
+
+
+def hatch_variants():
+    """(name, type, direction) of every hatch; direction None for the AE2 hatches."""
+    out = [(hatch_name(k, d), k, d) for k in HATCHES for d in ('input', 'output')]
+    return out + [(hatch_name(k), k, None) for k in ME_HATCHES]
+
+
+def hatch_material(kind):
+    return HATCHES.get(kind) or ME_HATCHES[kind]
+
+
+def hatch_trait(kind, direction):
+    trait = TRAIT_KIND.get(kind, kind)
+    spec = dict(HATCH_TRAITS[kind], name='hatch', type=trait, io='IN' if direction != 'output' else 'OUT')
+    if trait == 'energy' and direction == 'output':
+        spec['max_receive'] = spec['capacity']
+    return {'item': lambda s: item_trait(s, None), 'fluid': lambda s: fluid_trait(s, None), 'chemical': chemical_trait,
+            'energy': energy_trait, 'heat': heat_trait, 'me_output': me_output_trait,
+            'me_stocking_input': me_stocking_trait}.get(trait, me_trait)(spec), spec
+
+
 # ---------------------------------------------------------------- generator
 
 class Generator:
+    TEMPLATES = None  # the templates of the last generator made, for trait functions called without them
+
     def __init__(self, instance):
         self.instance = instance
         self.assets = os.path.join(instance, 'ldlib2', 'assets')
@@ -207,7 +344,9 @@ class Generator:
             'rt': tpl('clay_kiln.rt'), 'rt_fluid': tpl('wooden_sluice.rt'), 'rt_fuel': tpl('clay_kiln_fuel.rt'),
             'cm': tpl('stamp_mill_input.cm'), 'pred_states': tpl('blockstates.predicate.nbt'),
             'pred_blocks': tpl('blocks.predicate.nbt'), 'renderer': tpl('geckolib.renderer.nbt'),
+            'part': tpl('part.sm'),
         }
+        Generator.TEMPLATES = self.templates
         self.written = []
 
     def save(self, tag, *path):
@@ -218,10 +357,23 @@ class Generator:
         return p
 
     # predicates -------------------------------------------------------
-    def predicate(self, block, machine):
+    def predicate(self, block, machine, visible=False, connected=()):
         """Path of the predicate for a block (written if missing). Blocks of the structure are proxied while formed and
-        drawn empty, so the model shows instead; the Create input stays a real part (type 'blocks', io IN)."""
-        if block == 'rotation':
+        drawn empty, so the model shows instead; the Create input stays a real part (type 'blocks', io IN).
+        visible: the block stays in the world and is drawn while formed (from stage 4 on, no formed model). A block in
+        `connected` is a casing with connected textures: Fab Core sets its block state formed=true while it is part of
+        a formed structure, so the predicate takes both states."""
+        if visible and block != 'rotation':
+            ns, path = block.split(':')
+            file = f'visible_{ns}_{path}.predicate.nbt'
+            p = deep(self.templates['pred_states'])
+            states = [C({'Name': S(block)})]
+            if block in connected:
+                states.append(C({'Name': S(block), 'Properties': C({'formed': S('true')})}))
+            p['data']['states'] = L(10, states)
+            p['data']['proxyWhileFormed']['enable'] = B(False)
+            p['data']['proxyWhileFormed']['_enable'] = B(False)
+        elif block == 'rotation':
             file = f'blocks_fabcore_{machine}_input.predicate.nbt'
             p = deep(self.templates['pred_blocks'])
             p['data']['blocks'] = L(8, [S(f'fabcore:{machine}_input')])
@@ -232,6 +384,66 @@ class Generator:
             p['data']['states'] = L(10, [C({'Name': S(block)})])
         self.save(p, 'fabcore', 'mbd2', 'predicate', file)
         return resource('predicate', file)
+
+    def hatch_predicates(self, stage=None):
+        """The predicates that let a casing position take a hatch: any hatch with a direction, and any AE2 hatch, as
+        many of each as the casings allow (decided). The same for every stage (stage is ignored). Hatches stay real blocks while formed (no proxy): they are
+        parts with contents and a UI."""
+        refs = []
+        for file, names, max_count in (
+                ('hatches.predicate.nbt', [n for n, k, d in hatch_variants() if d], -1),
+                ('me_hatches.predicate.nbt', [n for n, k, d in hatch_variants() if not d], -1)):
+            p = deep(self.templates['pred_blocks'])
+            p['data']['blocks'] = L(8, [S(f'fabcore:{n}') for n in names])
+            p['data']['io'] = S('BOTH')
+            p['data']['maxCount'] = I(max_count)
+            p['data']['proxyWhileFormed'] = C({'_enable': B(False)})
+            p['data']['allowOpenUI'] = B(False)  # a click opens the hatch's own screen, not the machine's
+            self.save(p, 'fabcore', 'mbd2', 'predicate', file)
+            refs.append(resource('predicate', file))
+        return refs
+
+    def hatch(self, kind, direction=None):
+        """The MBD2 part definition (.sm) of one hatch. Every trait is named 'hatch', so the contents stay when only the
+        direction changes. The UI is the Clay Kiln's title and inventory; Fab Core adds the trait's UI and the direction
+        buttons (multiblock/Hatches)."""
+        name = hatch_name(kind, direction)
+        sm = deep(self.templates['part'])
+        d = sm['data']['definition']
+        d['id'] = S(f'fabcore:{name}')
+        root = d['stateMachine']['root']
+        root['renderer'] = C({'_enable': B(True), 'value': C({
+            'data': C({'modelLocation': S(f'fabcore:block/hatch/{name}')}), 'type': S('json_model')})})
+        root['shape'] = C({'_enable': B(False)})
+        ps = d['partSettings']
+        ps['recipeModifiers'] = C({'recipeModifiers': C({'uid': I(0), 'payload': L(10, [])})}) \
+            if 'recipeModifiers' in ps['recipeModifiers'].v else C({'uid': I(0), 'payload': L(10, [])})
+        ps['canShare'] = B(True)
+        bp = d['blockProperties']
+        bp['rotationState'] = S('NONE')
+        bp['destroyTime'] = F(5.0)
+        for k in ('place', 'step', 'break', 'hit', 'fall'):
+            bp['blockSound'][f'{k}Sound'] = S(f'minecraft:block.metal.{k}')
+        ms = d['machineSettings']
+        ui = deep(self.templates['kiln']['data']['definition']['machineSettings']['uiTemplate'])
+        ms['traitDefinitions'] = L(10, [hatch_trait(kind, direction)[0]])
+        # Only the title and the player's inventory: Fab Core adds the trait's own UI (MBD2's createTraitUITemplate, so
+        # energy, heat and AE2 get theirs too) and the direction buttons at runtime (multiblock/Hatches).
+        root = ui['template']
+        kept = [c for c in root['children'].v[1] if c['type'].v in ('label', 'inventory-slots')]
+        for i, c in enumerate(kept):
+            c['index'] = I(i)
+        root['children'] = L(10, kept)
+        for n in ui_nodes(ui):  # the title: the hatch's name
+            if n['type'].v == 'label' and 'text' in n['data'].v and n['data']['text'].t == 10 \
+                    and 'translate' in n['data']['text'].v:
+                n['data']['text']['translate'] = S(f'block.fabcore.{name}')
+        ms['uiTemplate'] = ui
+        ms['hasUI'] = B(True)
+        ms['dropMachineItem'] = B(True)
+        # No MBD2 auto IO and no auto_io_panel: Fab Core's multiblock/HatchAutoIO moves and has its own tab.
+        no_auto_io(d)
+        return self.save(sm, 'mbd2', 'machine', f'{name}.sm')
 
     # renderer ---------------------------------------------------------
     def renderer(self, name):
@@ -254,8 +466,8 @@ class Generator:
         kind, ident, amount = entry[:3]
         if kind == 'chemical':
             c = C({'content': C({'amount': Tag(4, amount), 'chemical': S(ident)})})
-        elif kind == 'item':
-            c = C({'content': C({'item': S(ident), 'count': I(amount)})})
+        elif kind == 'item':  # '#c:dusts/sulfur' is an item tag (NeoForge SizedIngredient, flat form; not yet seen in game)
+            c = C({'content': C({'tag' if ident.startswith('#') else 'item': S(ident.lstrip('#')), 'count': I(amount)})})
         elif kind == 'fluid':
             c = C({'content': C({'amount': I(amount), 'fluid': S(ident)})})
         else:
@@ -314,7 +526,8 @@ class Generator:
         t['registryName'] = S(type_id)
         t['builtinRecipes'] = C(dict(self.recipe(type_id, r) for r in recipes))
         if fuel:
-            t['fuelRecipeConfig'] = C({'fuelRecipeTypes': L(8, [S('fabcore:charcoal_fuel')]), 'enable': B(True),
+            fuel_id = f"fabcore:{fuel['type']}" if isinstance(fuel, dict) else 'fabcore:charcoal_fuel'
+            t['fuelRecipeConfig'] = C({'fuelRecipeTypes': L(8, [S(fuel_id)]), 'enable': B(True),
                                        '_enable': B(True)})
         else:
             t['fuelRecipeConfig'] = C({'_enable': B(False)})
@@ -374,13 +587,9 @@ class Generator:
                                                   if t['io'] == 'IN' and t['name'] != 'fuel' and t['type'] != 'energy'])
         set_children(ui_find(ui, 'trait_output'), [element(t) for t in traits
                                                    if t['io'] == 'OUT' and t['type'] != 'energy'])
-        bars = []
-        for t in traits:
-            if t['type'] == 'energy':
-                b = deep(ui_find(kiln_ui, 'ui:progress_bar'))
-                b['data']['id'] = S(f'ui:{t["name"]}')
-                bars.append(b)
-        set_children(ui_find(ui, 'trait_bar'), bars)
+        # Empty: Fab Core's multiblock/TraitUIs puts MBD2's own energy bar (and the UI of any other trait without an
+        # element) in here at runtime.
+        set_children(ui_find(ui, 'trait_bar'), [])
 
     def multiblock(self, m):
         name = m['name']
@@ -397,10 +606,18 @@ class Generator:
                     if ch not in chars:
                         chars.append(ch)
         holders = []
+        # {'stage': ..., 'casing': block, 'also': (block, ...)}: that casing, and the blocks in 'also', may be replaced
+        # by a hatch of the stage
+        hatches = m.get('hatches')
         for ch in chars:
             block = m['key'][ch]
-            pred = ANY if block in ('C', 'any') else self.predicate(block, name)
-            holders.append(C({'predicates': L(8, [S(pred)]), 'facing': S('north'), 'isController': B(block == 'C')}))
+            pred = ANY if block in ('C', 'any') else self.predicate(block, name, m.get('visible', False),
+                                                                    m.get('connected', ()))
+            preds = [pred]
+            if hatches and (block == hatches['casing'] or block in hatches.get('also', ())):
+                preds += self.hatch_predicates(hatches['stage'])
+            holders.append(C({'predicates': L(8, [S(p) for p in preds]), 'facing': S('north'),
+                              'isController': B(block == 'C')}))
         pattern = [0] * (xs * ys * zs)
         for y, layer in enumerate(layers):
             for z, row in enumerate(layer):
@@ -422,7 +639,10 @@ class Generator:
         base = d['stateMachine']['root']
         formed = base['children'].v[1][0]
         working = formed['children'].v[1][0]
-        formed['renderer']['value']['data']['resourcePath'] = S(self.renderer(name))
+        if m.get('visible'):  # the blocks stay visible: no formed model
+            formed['renderer'] = C({'_enable': B(False)})
+        else:
+            formed['renderer']['value']['data']['resourcePath'] = S(self.renderer(name))
         if m.get('light'):
             working['lightLevel'] = C({'_enable': B(True), 'value': I(m['light'])})
         else:
@@ -438,7 +658,7 @@ class Generator:
         if sound:
             for k in ('place', 'step', 'break', 'hit', 'fall'):
                 d['blockProperties']['blockSound'][f'{k}Sound'] = S(f'minecraft:block.{sound}.{k}')
-        if m.get('box'):
+        if m.get('box') and not m.get('visible'):
             (x0, y0, z0), (x1, y1, z1) = m['box']
             formed['renderingBox'] = C({'_enable': B(True), 'value': C({
                 'min': L(6, [D(x0), D(y0), D(z0)]), 'max': L(6, [D(x1), D(y1), D(z1)])})})
@@ -455,12 +675,17 @@ class Generator:
             else:
                 specs.append(energy_trait(t))
         if m.get('fuel'):
-            specs.append(deep(self.templates['item_fuel']))
+            fuel_trait = deep(self.templates['item_fuel'])
+            if isinstance(m['fuel'], dict):
+                fuel_trait['itemFilterSettings']['filterItems'] = L(10, [C({'count': I(1), 'id': S(i)})
+                                                                        for i in m['fuel']['items']])
+            specs.append(fuel_trait)
             traits.append({'type': 'item', 'name': 'fuel', 'io': 'IN'})
         ms = d['machineSettings']
         ms['traitDefinitions'] = L(10, specs)
         self.machine_ui(ms['uiTemplate'], traits, m.get('fuel'))
         set_ui_title(d, name)
+        no_auto_io(d)  # a controller trades only through its hatches
         return self.save(mb, 'mbd2', 'multiblock', f'{name}.mb')
 
     def machine(self, m):

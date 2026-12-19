@@ -4,10 +4,11 @@ GeckoLib exports (geoexport.py), and the block names.
 
     python -I stage4_7_machines.py <instance> <fab-mods repository> [<machine>...]
 
-Every machine runs on electricity (an FE port), see DESIGN.md. The traits (ports) are derived from the recipes: as many
+Stage 4 is the steam stage (DESIGN.md): its machines run on steam from the Boiler (which burns solid fuel) or Compressed Air from the Blowing Engine, or need no energy at all. From stage 5 on every machine runs on electricity (an FE port). The traits (ports) are derived from the recipes: as many
 item slots, fluid tanks and chemical tanks as the largest recipe needs. Everything here is a first proposal (DESIGN.md:
 Open): recipes, durations, power, sizes. The structures are solid boxes of the stage's casing (hot furnaces partly of
-Refractory Bricks) with the controller in the middle of the front bottom row and any block inside.
+Refractory Bricks) with the controller in the middle of the front bottom row and any block inside. The blocks stay
+visible when the machine is formed (DESIGN.md: way A), and the casings connect their textures.
 """
 import os
 import sys
@@ -18,6 +19,7 @@ sys.path.insert(0, HERE)
 import stage2_3_machines  # noqa: E402  (reuses its export of models and names)
 import stage4_5_models  # noqa: E402
 import stage6_7_models  # noqa: E402
+import rubber_models  # noqa: E402
 from mbd2gen import Generator  # noqa: E402
 
 FTB = 'ftbmaterials'
@@ -87,52 +89,97 @@ def traits_for(recipes):
     if most('chemical', 'out'):
         out.append({'type': 'chemical', 'name': 'gas_out', 'io': 'OUT', 'tanks': most('chemical', 'out'),
                     'capacity': 16000})
-    peak = max(e[1] for r in recipes for e in r['in'] if e[0] == 'energy')
-    out.append({'type': 'energy', 'name': 'energy', 'io': 'IN', 'capacity': max(50000, peak * 200)})
+    peaks = [e[1] for r in recipes for e in r['in'] if e[0] == 'energy']
+    if peaks:
+        out.append({'type': 'energy', 'name': 'energy', 'io': 'IN', 'capacity': max(50000, max(peaks) * 200)})
     return out
 
 
-def machine(name, title, stage, size, recipes, refractory_below=0, light=0, smoke=False):
+def machine(name, title, stage, size, recipes, refractory_below=0, light=0, smoke=False, hatches_in_refractory=False,
+            fuel=None):
+    """`hatches_in_refractory`: the Refractory Bricks take hatches too, for machines built of them alone. `fuel`: a
+    fuel recipe type made in main() and the items it burns, see mbd2gen (`fuel`)."""
     w, h, d = size
     m = dict(name=name, title=title, stage=stage, layers=box(w, h, d, refractory_below),
              key={'X': CASING[stage], 'F': REFRACTORY, 'C': 'C', '.': 'any'}, recipes=recipes,
              traits=traits_for(recipes), sound='metal', light=light,
+             visible=True, connected=(CASING[stage],),
+             hatches={'stage': CASING[stage].split(':')[1].removesuffix('_casing'), 'casing': CASING[stage],
+                      'also': (REFRACTORY,) if hatches_in_refractory else ()},
              box=((-(w // 2) - 0.5, -0.5, -0.5), (w // 2 + 1.5, h + 0.5, d + 0.5)))
+    if fuel:
+        m['fuel'] = fuel
     if smoke:
         m['fx'] = {'location': SMOKE, 'offset': (0, h - 0.4, (d - 1) / 2)}
     return m
+
+
+AIR_ID = 'fabcore:compressed_air'
+
+
+def STEAM(mb):  # noqa: N802
+    return g('mekanism:steam', mb)
+
+
+def AIR(mb):  # noqa: N802
+    return f(AIR_ID, mb)
 
 
 def r(rid, duration, ins, outs, priority=0):
     return {'id': rid, 'duration': duration, 'in': ins, 'out': outs, 'priority': priority}
 
 
+# what the Boiler burns, in ticks: coke burns twice as long as coal
+BOILER_FUEL = [('minecraft:coal', 1600), ('minecraft:charcoal', 1600), (COKE, 3200), ('minecraft:coal_block', 16000)]
+
 MACHINES = [
     # ------------------------------------------------------------ stage 4: steel
     machine('jaw_crusher', 'Jaw Crusher', 4, (3, 3, 3), [
-        r('raw_iron', 100, [i('minecraft:raw_iron'), fe(32)], [i(f'{FTB}:iron_chunk'), i('fabcore:iron_ore_fines')]),
+        r('raw_iron', 100, [i('minecraft:raw_iron'), STEAM(50)], [i(f'{FTB}:iron_chunk'), i('fabcore:iron_ore_fines')]),
+        r('sulfur_gem', 80, [i(f'{FTB}:sulfur_gem'), STEAM(50)], [i(f'{FTB}:sulfur_dust', 2)]),
     ]),
     machine('sinter_plant', 'Sinter Plant', 4, (5, 2, 3), [
         r('iron_ore_fines', 200, [i('fabcore:iron_ore_fines', 4), i('fabcore:quicklime'), i(f'{FTB}:coal_coke_dust'),
-                                  fe(64)], [i('fabcore:iron_sinter', 3)]),
+                                  AIR(200)], [i('fabcore:iron_sinter', 3)]),
     ], light=10, smoke=True),
     machine('coking_oven', 'Coking Oven', 4, (3, 4, 3), [
-        r('coal', 300, [i('minecraft:coal'), fe(32)], [i(COKE)]),
-    ], refractory_below=4, light=12, smoke=True),
+        # Carbon Black stands in for the by-products (coal tar, coke oven gas) until they are built (DESIGN.md: Rubber)
+        r('coal', 300, [i('minecraft:coal')], [i(COKE), i('fabcore:carbon_black', 1, 0.25)]),
+    ], refractory_below=4, light=12, smoke=True, hatches_in_refractory=True),
     machine('blast_furnace', 'Blast Furnace', 4, (5, 7, 5), [
-        r('iron_sinter', 300, [i('fabcore:iron_sinter', 2), i(COKE), i('fabcore:quicklime'), fe(128)],
+        r('iron_sinter', 300, [i('fabcore:iron_sinter', 2), i(COKE), i('fabcore:quicklime'), AIR(500)],
           [i('fabcore:pig_iron', 2), i('fabcore:slag')]),
-        r('iron_chunk', 400, [i(f'{FTB}:iron_chunk', 2), i(COKE), i('fabcore:quicklime'), fe(128)],
+        r('iron_chunk', 400, [i(f'{FTB}:iron_chunk', 2), i(COKE), i('fabcore:quicklime'), AIR(500)],
           [i('fabcore:pig_iron', 2), i('fabcore:slag')]),
     ], refractory_below=6, light=15, smoke=True),
-    machine('converter', 'Converter', 4, (3, 4, 3), [
-        r('pig_iron', 400, [i('fabcore:pig_iron', 4), g('mekanism:oxygen', 1000), fe(256)],
-          [i(f'{FTB}:steel_ingot', 4), i('fabcore:slag')]),
+    # the gate of stage 4: steel the Bessemer way, air blown through pig iron (DESIGN.md: The steam stage)
+    machine('bessemer_converter', 'Bessemer Converter', 4, (3, 4, 3), [
+        r('pig_iron', 400, [i('fabcore:pig_iron', 4), AIR(2000)], [i(f'{FTB}:steel_ingot', 4), i('fabcore:slag')]),
     ], light=15, smoke=True),
     machine('steam_hammer', 'Steam Hammer', 4, (3, 4, 2), [
-        r('steel_plate', 100, [i(f'{FTB}:steel_ingot'), g('mekanism:steam', 250), fe(64)], [i(f'{FTB}:steel_plate')]),
-        r('iron_plate', 80, [i('minecraft:iron_ingot'), g('mekanism:steam', 250), fe(64)], [i(f'{FTB}:iron_plate')]),
-        r('steel_beam', 160, [i(f'{FTB}:steel_plate', 2), g('mekanism:steam', 500), fe(64)], [i('fabcore:steel_beam')]),
+        r('steel_plate', 100, [i(f'{FTB}:steel_ingot'), g('mekanism:steam', 250)], [i(f'{FTB}:steel_plate')]),
+        r('iron_plate', 80, [i('minecraft:iron_ingot'), g('mekanism:steam', 250)], [i(f'{FTB}:iron_plate')]),
+        r('aluminum_plate', 120, [i(f'{FTB}:aluminum_ingot'), g('mekanism:steam', 250)],
+          [i(f'{FTB}:aluminum_plate')]),
+        r('steel_beam', 160, [i(f'{FTB}:steel_plate', 2), g('mekanism:steam', 500)], [i('fabcore:steel_beam')]),
+    ]),
+    # turns steam into Compressed Air for the Sinter Plant, Blast Furnace and Bessemer Converter
+    machine('blowing_engine', 'Blowing Engine', 4, (3, 4, 2), [
+        r('steam', 20, [STEAM(100)], [f(AIR_ID, 200)]),
+    ]),
+    # burns solid fuel: the steam of the whole stage (DESIGN.md: Boiler)
+    machine('boiler', 'Boiler', 4, (3, 4, 3), [
+        r('water', 1, [f('minecraft:water', 10)], [g('mekanism:steam', 10)]),  # 1 tick: steam comes out live, not in batches
+    ], refractory_below=1, light=12, smoke=True,
+        fuel={'type': 'boiler_fuel', 'items': [i for i, _ in BOILER_FUEL]}),
+    # the rubber of the steam stage: steam, no electricity (DESIGN.md: Rubber)
+    machine('rubber_mixing_mill', 'Rubber Mixing Mill', 4, (3, 2, 2), [
+        r('raw_rubber', 200, [i('fabcore:raw_rubber', 2), i('#c:dusts/sulfur'), i('fabcore:carbon_black'),
+                              g('mekanism:steam', 250)], [i('fabcore:rubber_compound', 2)]),
+    ]),
+    machine('vulcanizer', 'Vulcanizer', 4, (3, 3, 3), [
+        r('rubber_compound', 300, [i('fabcore:rubber_compound'), g('mekanism:steam', 500)],
+          [i('fabcore:vulcanized_rubber')]),
     ]),
     # ------------------------------------------------------------ stage 5: aluminium
     machine('ball_mill', 'Ball Mill', 5, (5, 3, 3), [
@@ -155,7 +202,16 @@ MACHINES = [
           [i('fabcore:magnesium_ingot'), g('mekanism:chlorine', 500)]),
     ], light=10),
     machine('extrusion_press', 'Extrusion Press', 5, (5, 3, 2), [
-        r('aluminium_profile', 120, [i(f'{FTB}:aluminum_ingot'), fe(128)], [i('fabcore:aluminium_profile', 2)]),
+        # the profile takes a block, so it does not compete with the rod for the ingot (MBD2 runs the first match)
+        r('aluminium_profile', 600, [i(f'{FTB}:aluminum_block'), fe(128)], [i('fabcore:aluminium_profile', 18)]),
+        r('iron_rod', 60, [i('minecraft:iron_ingot'), fe(128)], [i(f'{FTB}:iron_rod', 2)]),
+        r('steel_rod', 80, [i(f'{FTB}:steel_ingot'), fe(128)], [i(f'{FTB}:steel_rod', 2)]),
+        r('aluminum_rod', 60, [i(f'{FTB}:aluminum_ingot'), fe(128)], [i(f'{FTB}:aluminum_rod', 2)]),
+        r('titanium_rod', 120, [i(f'{FTB}:titanium_ingot'), fe(128)], [i(f'{FTB}:titanium_rod', 2)]),
+    ]),
+    machine('cable_coater', 'Cable Coater', 5, (5, 2, 2), [
+        r('copper_wire', 100, [i(f'{FTB}:copper_wire', 4), i('fabcore:vulcanized_rubber'), fe(64)],
+          [i('fabcore:insulated_copper_wire', 4)]),
     ]),
     # ------------------------------------------------------------ stage 6: titanium alloys
     machine('magnet_separator', 'Magnet Separator', 6, (3, 3, 3), [
@@ -186,6 +242,10 @@ MACHINES = [
         r('aluminum_wire', 60, [i(f'{FTB}:aluminum_rod'), fe(96)], [i(f'{FTB}:aluminum_wire', 2)]),
         r('titanium_wire', 120, [i(f'{FTB}:titanium_rod'), fe(96)], [i(f'{FTB}:titanium_wire', 2)]),
     ]),
+    # synthetic rubber from ethene, which adds to the Rubber Dandelion late (DESIGN.md: Rubber)
+    machine('polymerization_reactor', 'Polymerization Reactor', 6, (3, 4, 3), [
+        r('ethene', 200, [g('mekanism:ethene', 500), fe(256)], [i('fabcore:raw_rubber', 2)]),
+    ]),
     # ------------------------------------------------------------ stage 7: composites and chips
     machine('arc_furnace', 'Arc Furnace', 7, (3, 4, 3), [
         r('quartz', 200, [i('minecraft:quartz', 2), i(COKE), fe(1024)], [i('fabcore:metallurgical_silicon')]),
@@ -214,13 +274,15 @@ MACHINES = [
     ]),
 ]
 
-MODELS = {**stage4_5_models.MACHINES, **stage6_7_models.MACHINES}
+MODELS = {**stage4_5_models.MACHINES, **stage6_7_models.MACHINES, **rubber_models.MACHINES}
 
 
 def main(instance, repo, only):
     gen = Generator(instance)
     assert sorted(MODELS) == sorted(m['name'] for m in MACHINES), set(MODELS) ^ {m['name'] for m in MACHINES}
     selected = [m for m in MACHINES if not only or m['name'] in only]
+    if any(m.get('fuel') for m in selected):
+        gen.fuel_type('boiler_fuel', BOILER_FUEL)
     stage2_3_machines.build(gen, instance, repo, selected, MODELS)
 
 

@@ -491,8 +491,45 @@ def hammer_mill():
     return m
 
 
+def coagulation_vat():
+    """3 x 1 x 2 of Copper-Bound Planks. A long wooden trough of milky latex, bound with copper, with a drying rail
+    along the back on which the coagulated sheets of raw rubber hang. While working the latex surface firms up
+    (slowly turning from milk to the yellow of raw rubber) and a fresh sheet appears on the rail."""
+    name = 'coagulation_vat'
+    m = Model(name, atlas(30))
+    c, g = m.cube, m.group
+    trough = g('trough', [0, 0, 8], [
+        c('floor', [-24, 0, -8], [24, 3, 24], 'planks'),
+        c('wall_n', [-24, 3, -8], [24, 14, -5], 'planks'),
+        c('wall_s', [-24, 3, 21], [24, 14, 24], 'planks'),
+        c('wall_w', [-24, 3, -5], [-21, 14, 21], 'planks'),
+        c('wall_e', [21, 3, -5], [24, 14, 21], 'planks'),
+        c('divider', [-1.5, 3, -5], [1.5, 12, 21], 'planks'),
+        c('band_n', [-24.2, 10, -8.2], [24.2, 12, -7.9], 'copper'),
+        c('band_s', [-24.2, 10, 23.9], [24.2, 12, 24.2], 'copper'),
+        c('latex_w', [-21, 3, -5], [-1.5, 11, 21], 'lime'),
+        c('latex_e', [1.5, 3, -5], [21, 10.5, 21], 'lime'),
+        c('post_w', [-24, 14, 20], [-20, 30, 24], 'log'),
+        c('post_e', [20, 14, 20], [24, 30, 24], 'log'),
+        c('rail', [-24, 30, 20.5], [24, 33, 23.5], 'log'),
+        c('sheet_a', [-18, 18, 21.5], [-8, 30, 22.5], 'leather'),
+        c('sheet_b', [-4, 19, 21.5], [6, 30, 22.5], 'leather'),
+    ])
+    firm = g('firm', [11, 10.6, 8], [c('firm', [2, 10.5, -4], [20, 10.7, 20], 'leather')])
+    fresh = g('fresh', [15, 30, 22], [c('sheet_c', [10, 18, 21.5], [20, 30, 22.5], 'leather')])
+    m.root(name, [trough, firm, fresh])
+    k = m.kf
+    m.animation(f'animation.{name}.idle', 1.0, [(firm, m.hide()), (fresh, m.hide())])
+    m.animation(f'animation.{name}.working', 6.0, [
+        (firm, [k('scale', 0, 0, 0, 0), k('scale', 0.1, 0.2, 1, 0.2), k('scale', 4.5, 1, 1, 1), k('scale', 6.0, 1, 1, 1)]),
+        (fresh, [k('scale', 0, 0, 0, 0), k('scale', 4.5, 0, 0, 0), k('scale', 4.6, 1, 0.2, 1), k('scale', 5.5, 1, 1, 1),
+                 k('scale', 6.0, 1, 1, 1)]),
+    ])
+    return m
+
+
 MACHINES = {f.__name__: f for f in (washing_trommel, jig_table, smelting_pit, crucible_furnace, foundry,
-                                    edge_runner_mill, roasting_kiln, lime_kiln, bloomery, hammer_mill)}
+                                    edge_runner_mill, roasting_kiln, lime_kiln, bloomery, hammer_mill, coagulation_vat)}
 
 if __name__ == '__main__':
     out = sys.argv[1]

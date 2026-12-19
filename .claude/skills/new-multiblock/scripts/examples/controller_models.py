@@ -747,10 +747,10 @@ def blast_furnace():
     return c
 
 
-def converter():
+def bessemer_converter():
     """A pear-shaped Bessemer converter, tilted on its trunnions between two stands, blowing a flame out of its
     mouth."""
-    c = Controller('converter', 118)
+    c = Controller('bessemer_converter', 118)
     industrial(c, 4)
     riveted(c, 'vessel', cols=('#7a7570', '#75706a'), rivet='#a49e98')
     c.noise('iron', 16, 2, ['#8a857f', '#7d7873'], 0.05, ['#a49e98'])
@@ -796,6 +796,52 @@ def steam_hammer():
     c.f('anvil', 4, 1, 12, 3.5, 2, 'anvil')
     c.f('steam_a', 11.3, 13.4, 13.3, 15.2, 1.5, 'steam')
     c.f('steam_b', 12.8, 14.6, 14.4, 15.8, 1.1, 'steam')
+    return c
+
+
+def blowing_engine():
+    """A walking beam rocking over two cylinders: the large blowing cylinder on one side, the steam cylinder on the
+    other, and a gust of air leaving the air main."""
+    c = Controller('blowing_engine', 121)
+    industrial(c, 4)
+    riveted(c, 'cyl', cols=('#77726c', '#726d67'), rivet='#a49e98', w=6, h=8)
+    c.noise('iron', 16, 2, ['#5c5955', '#4a4745'], 0.05, ['#7d7873'])
+    c.noise('dark', 4, 12, ['#2e2c2a', '#34312e'])
+    c.noise('air', 4, 4, ['#cfe8f2', '#dff0f6', '#bfe0ec'])
+    c.noise('rod', 2, 6, ['#5c5955', '#4a4745'])
+    c.f('blowing_cyl', 9.5, 1, 14.5, 9, 1.4, 'cyl')
+    c.f('steam_cyl', 2, 1, 5.5, 7, 1.4, 'cyl')
+    c.f('column', 7.4, 1, 8.6, 12, 1.6, 'dark')
+    c.f('beam', 2, 12, 14, 13.2, 2, 'iron')
+    c.f('rod_a', 11.6, 9, 12.4, 12, 1.8, 'rod')
+    c.f('rod_b', 3.4, 7, 4.2, 12, 1.8, 'rod')
+    c.f('gust', 12.5, 13.8, 14.5, 15.4, 1.2, 'air')
+    return c
+
+
+def boiler():
+    """A vertical boiler: the riveted shell with iron bands on a brick firebox whose door glows, a steam dome with a
+    gauge, the chimney beside it, and steam escaping from the safety valve."""
+    c = Controller('boiler', 120)
+    industrial(c, 4)
+    riveted(c, 'shell', cols=('#77726c', '#726d67'), rivet='#a49e98')
+    bricks(c, 'refractory', ('#cfc8a8', '#c6bf9e', '#d6cfb0', '#bfb896'), '#8f8870', bh=2, bw=4, soot=0.2)
+    c.noise('iron', 16, 2, ['#5c5955', '#4a4745'], 0.05, ['#7d7873'])
+    c.noise('dark', 4, 8, ['#2e2c2a', '#34312e'])
+    c.grad('fire', 4, 2, FIRE)
+    c.noise('steam', 4, 4, ['#e8eaec', '#dfe2e5', '#f2f3f4'])
+    c.f('firebox', 3, 1, 13, 4, 1.2, 'refractory')
+    c.f('fire_door', 6.5, 1.6, 9.5, 3.2, 1.5, 'fire', glow=15)
+    c.f('shell', 4, 4, 12, 11.5, 1.6, 'shell')
+    c.f('band_low', 3.7, 5.5, 12.3, 6.2, 1.9, 'iron')
+    c.f('band_high', 3.7, 9.3, 12.3, 10, 1.9, 'iron')
+    c.f('crown', 4.5, 11.5, 11.5, 12.3, 1.6, 'iron')
+    c.f('dome', 6.5, 12.3, 9.5, 13.8, 1.6, 'shell')
+    c.f('chimney', 11.8, 11.5, 13.2, 15.5, 1.4, 'dark')
+    c.f('gauge', 5.2, 7, 7.2, 9, 2, 'iron')
+    c.f('valve', 7.6, 13.8, 8.4, 14.5, 1.4, 'iron')
+    c.f('steam_a', 6.8, 14.3, 8.8, 15.8, 1.2, 'steam')
+    c.f('steam_b', 5.3, 14.8, 6.9, 15.6, 0.9, 'steam')
     return c
 
 
@@ -1206,13 +1252,102 @@ def autoclave():
     return c
 
 
+# ================================================================ rubber (DESIGN.md: Rubber)
+
+def coagulation_vat():
+    """A wooden vat full of milky latex, with a sheet of raw rubber hung over its rim to drip."""
+    c = Controller('coagulation_vat', 130)
+    copper_planks(c, 'cbp')
+    planks(c, 'wood')
+    c.noise('latex', 16, 7, ['#f2efe4', '#ebe7da', '#f7f5ee'], 0.05, ['#cfc9b8'])
+    c.noise('sheet', 6, 8, ['#c9a86a', '#c09d5e', '#d1b276'], 0.08, ['#8e7040'])
+    c.noise('iron', 16, 2, ['#4a4d52', '#45484c', '#505357'])
+    c.body('cbp', 'cbp', 'wood')
+    c.f('vat_left', 1.5, 1, 3, 9, 1.6, 'wood')
+    c.f('vat_right', 13, 1, 14.5, 9, 1.6, 'wood')
+    c.f('vat_bottom', 1.5, 0.5, 14.5, 1.5, 1.6, 'wood')
+    c.f('latex', 3, 1.5, 13, 8, 1.0, 'latex')
+    c.f('hoop', 1.2, 6.5, 14.8, 7.3, 2, 'iron')
+    c.f('rail', 2, 12.5, 14, 13.3, 1.6, 'wood')
+    c.f('sheet', 5, 9, 9.5, 13, 1.8, 'sheet')
+    c.f('drip', 7, 8, 7.6, 9, 1.8, 'latex')
+    return c
+
+
+def rubber_mixing_mill():
+    """Two rubber-wrapped rolls side by side, the dark compound banded on them, and the steam port below."""
+    c = Controller('rubber_mixing_mill', 131)
+    industrial(c, 4)
+    c.noise('roll', 4, 12, ['#2a2a2c', '#323234', '#242426'], 0.06, ['#4a4a4e'])
+    c.noise('iron', 16, 2, ['#5c5955', '#4a4745'], 0.05, ['#7d7873'])
+    c.noise('steam', 4, 4, ['#e8eaec', '#dfe2e5', '#f2f3f4'])
+    c.f('frame', 2.5, 2, 13.5, 3, 1.6, 'iron')
+    c.f('roll_a', 3.5, 3, 7.5, 13, 1.8, 'roll')
+    c.f('roll_b', 8.5, 3, 12.5, 13, 1.8, 'roll')
+    c.f('nip', 7.5, 6, 8.5, 10, 2, 'roll')
+    c.f('top_bar', 2.5, 13, 13.5, 14, 1.6, 'iron')
+    c.f('steam', 7, 0.6, 9, 1.8, 1.4, 'steam')
+    return c
+
+
+def vulcanizer():
+    """The round door of a horizontal steam autoclave: a riveted ring of clamp lugs and a pressure gauge."""
+    c = Controller('vulcanizer', 132)
+    industrial(c, 4)
+    riveted(c, 'door', cols=('#77726c', '#726d67'), rivet='#a49e98', w=12, h=12)
+    c.noise('lug', 4, 4, ['#3c3a38', '#42403d'])
+    dial(c, 'gauge', ['AWA', 'WRW', 'AWA'])
+    c.noise('steam', 4, 4, ['#e8eaec', '#dfe2e5', '#f2f3f4'])
+    c.disc('door', 8, 7.5, 5.5, 1.4, 'door')
+    for i, (du, dv) in enumerate(((0, 1), (0.72, 0.72), (1, 0), (0.72, -0.72), (0, -1), (-0.72, -0.72), (-1, 0),
+                                  (-0.72, 0.72))):
+        u, v = 8 + du * 5.8, 7.5 + dv * 5.8
+        c.f(f'lug_{i}', u - 0.8, v - 0.8, u + 0.8, v + 0.8, 1.8, 'lug')
+    c.f('hub', 7, 6.5, 9, 8.5, 2, 'lug')
+    c.f('gauge', 11.8, 12.4, 14.8, 15.4, 1.0, 'gauge')
+    c.f('steam', 2, 13, 4, 15, 1.2, 'steam')
+    return c
+
+
+def cable_coater():
+    """A wire running into the crosshead of an extruder and coming out black: bare copper on one side, insulated
+    on the other."""
+    c = Controller('cable_coater', 133)
+    industrial(c, 5)
+    c.noise('copper', 8, 2, ['#c56b3f', '#e2895a'])
+    c.noise('black', 8, 2, ['#1e1e20', '#2a2a2c'])
+    c.noise('head', 6, 8, ['#335b95', '#3e6eb4'], 0.04, ['#244069'])
+    c.noise('hopper', 6, 4, ['#8d939b', '#ced5df'])
+    c.f('wire_in', 10.5, 7.5, 15, 8.5, 1.4, 'copper')
+    c.f('wire_out', 1, 7.4, 5.5, 8.6, 1.6, 'black')
+    c.f('crosshead', 5.5, 4, 10.5, 12, 2, 'head')
+    c.f('hopper', 6, 12, 10, 15, 1.6, 'hopper')
+    return c
+
+
+def polymerization_reactor():
+    """A tall stirred reactor: the vessel with a sight glass showing the pale rubber crumb, the stirrer motor on top."""
+    c = Controller('polymerization_reactor', 134)
+    industrial(c, 6)
+    c.noise('vessel', 10, 12, ['#c4c8ce', '#d2d6dc'], 0.04, ['#7e8288'])
+    c.noise('glass', 4, 6, ['#9fd0e0', '#b4dcea'])
+    c.noise('crumb', 4, 3, ['#e2c88e', '#c9a86a'])
+    c.noise('motor', 6, 3, ['#335b95', '#3e6eb4'])
+    c.f('vessel', 3, 1, 13, 12, 1.4, 'vessel')
+    c.f('glass', 6, 4, 10, 10, 1.6, 'glass')
+    c.f('crumb', 6, 4, 10, 6, 1.8, 'crumb')
+    c.f('motor', 5, 12.5, 11, 15, 1.6, 'motor')
+    return c
+
+
 MACHINES = {f.__name__: f for f in (
     wooden_sluice, stamp_mill, clay_kiln, washing_trommel, jig_table, smelting_pit, crucible_furnace, foundry,
     edge_runner_mill, roasting_kiln, lime_kiln, bloomery, hammer_mill,
-    jaw_crusher, sinter_plant, coking_oven, blast_furnace, converter, steam_hammer,
+    jaw_crusher, sinter_plant, coking_oven, blast_furnace, bessemer_converter, steam_hammer, blowing_engine, boiler,
     ball_mill, leaching_plant, calciner, electrolytic_cell, extrusion_press,
     magnet_separator, slag_furnace, chlorinator, kroll_reactor, vacuum_remelter, rolling_mill,
-    arc_furnace, carbon_oven, resin_reactor, siemens_reactor, crystal_puller, autoclave)}
+    arc_furnace, carbon_oven, resin_reactor, siemens_reactor, crystal_puller, autoclave,
+    coagulation_vat, rubber_mixing_mill, vulcanizer, cable_coater, polymerization_reactor)}
 
 if __name__ == '__main__':
     args = sys.argv[1:]

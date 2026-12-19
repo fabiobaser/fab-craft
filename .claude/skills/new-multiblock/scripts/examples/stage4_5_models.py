@@ -521,10 +521,10 @@ def blast_furnace():
     return m
 
 
-def converter():
+def bessemer_converter():
     """3 x 4 x 3, the gate of stage 4. A pear-shaped Bessemer converter on trunnions between two riveted stands, with
     the tilting gear on the east trunnion, a hood and offtake above the mouth, and a ladle on a car in front."""
-    name = 'converter'
+    name = 'bessemer_converter'
     m = Model(name, atlas(45))
     c, g = m.cube, m.group
     body = g('body', [0, 0, 16], [
@@ -630,6 +630,95 @@ def steam_hammer():
                k('position', 1.5, 0, 0, 0), k('position', 1.6, 0, 0, 0)]),
         (puff, [k('scale', 0, 0, 0, 0), k('scale', 1.34, 0, 0, 0), k('scale', 1.36, 1, 1, 1),
                 k('scale', 1.5, 1.6, 1.8, 1.6), k('scale', 1.6, 0, 0, 0)]),
+    ])
+    return m
+
+
+def blowing_engine():
+    """3 x 4 x 2. A beam blowing engine: a walking beam rocks on an iron column in the middle; on the east it is
+    worked by the steam cylinder, on the west it works the large blowing cylinder that pushes Compressed Air into the
+    air main at the back. Steam port on the east, air port on the west."""
+    name = 'blowing_engine'
+    m = Model(name, atlas(48))
+    c, g = m.cube, m.group
+    body = g('body', [0, 0, 8], [
+        c('foundation', [-24, 0, -8], [24, 4, 24], 'stone'),
+        *octagon(m, 'blowing_cylinder', [-23, 4, -4], [-5, 34, 14], R, 'y'),
+        *octagon(m, 'blowing_band', [-23.5, 26, -4.5], [-4.5, 28, 14.5], IRON, 'y'),
+        c('blowing_cover', [-22, 34, -3], [-6, 36, 13], 'dark_iron'),
+        *octagon(m, 'steam_cylinder', [8, 4, 0], [20, 30, 12], R, 'y'),
+        c('steam_cover', [9, 30, 1], [19, 32, 11], 'dark_iron'),
+        c('column', [-3, 4, 2], [3, 50, 8], 'dark_iron'),
+        c('column_cap', [-4, 50, 1], [4, 53, 9], R),
+        c('air_main', [-20, 6, 16], [-8, 12, 22], 'pipe'),
+        c('steam_pipe', [12, 30, 12], [15, 33, 20], 'pipe'),
+        port_panel(m, 'air_port', 'fluid', 'west', -24, 16, 11, body='dark_iron'),
+        port_panel(m, 'steam_port', 'steam', 'east', 24, 16, 11, body='dark_iron'),
+    ])
+    beam = g('beam', [0, 52, 5], [
+        c('beam', [-20, 50, 3], [20, 55, 7], R),
+        c('rod_w', [-15, 36, 4], [-13, 50, 6], 'rod'),
+        c('rod_e', [13, 32, 4], [15, 50, 6], 'rod'),
+    ])
+    puff = g('puff', [14, 34, 6], [c('puff', [12, 33, 4], [16, 36, 8], 'steam')])
+    m.root(name, [body, beam, puff])
+    k = m.kf
+    m.animation(f'animation.{name}.idle', 1.0, [(puff, m.hide())])
+    m.animation(f'animation.{name}.working', 2.0, [
+        (beam, [k('rotation', 0, 0, 0, 0, 'catmullrom'), k('rotation', 0.5, 0, 0, 8, 'catmullrom'),
+                k('rotation', 1.0, 0, 0, 0, 'catmullrom'), k('rotation', 1.5, 0, 0, -8, 'catmullrom'),
+                k('rotation', 2.0, 0, 0, 0, 'catmullrom')]),
+        pulse(m, puff, 1.0, 1.4),
+    ])
+    return m
+
+
+def boiler():
+    """3 x 4 x 3. A vertical fire-tube boiler: a refractory firebox with a glowing fire door, the riveted shell banded
+    with iron, a steam dome with a safety valve that lifts and puffs, a pressure gauge, the chimney at the back, the
+    water inlet on the west and the steam outlet on the east."""
+    name = 'boiler'
+    m = Model(name, atlas(47))
+    c, g = m.cube, m.group
+    parts = [
+        c('base', [-24, 0, -8], [24, 4, 40], 'stone'),
+        c('firebox', [-22, 4, -6], [22, 16, 38], REF),
+        c('fire_door_frame', [-8, 5, -7], [8, 15, -6], 'dark_iron'),
+        c('fire_door', [-6, 6, -8], [6, 13, -7], R),
+        c('ash_pit', [-6, 4, -7], [6, 5, -6], 'hole'),
+        *octagon(m, 'shell', [-16, 16, 0], [16, 56, 32], R, 'y'),
+        *octagon(m, 'band_low', [-16.5, 22, -0.5], [16.5, 24, 32.5], IRON, 'y'),
+        *octagon(m, 'band_mid', [-16.5, 36, -0.5], [16.5, 38, 32.5], IRON, 'y'),
+        *octagon(m, 'band_high', [-16.5, 50, -0.5], [16.5, 52, 32.5], IRON, 'y'),
+        *octagon(m, 'crown', [-14, 56, 2], [14, 58, 30], 'dark_iron', 'y'),
+        c('dome', [-6, 58, 4], [6, 66, 16], R),
+        c('dome_cap', [-7, 66, 3], [7, 67, 17], 'dark_iron'),
+        c('valve_body', [-1.5, 67, 8.5], [1.5, 70, 11.5], 'dark_iron'),
+        c('chimney', [-4, 56, 22], [4, 64, 30], 'dark_iron'),
+        c('chimney_cap', [-5, 64, 21], [5, 66, 31], 'riveted'),
+        c('gauge', [6, 30, -2], [12, 36, -1], 'glass'),
+        c('water_glass', [-10, 26, -2], [-8, 42, -1], 'glass'),
+        c('water_pipe', [-24, 6, 14], [-22, 10, 18], 'pipe'),
+        port_panel(m, 'water_port', 'fluid', 'west', -24, 16, 11, body='dark_iron'),
+        c('steam_pipe_h', [10, 60, 8], [24, 63, 11], 'pipe'),
+        c('steam_pipe_v', [21, 12, 8], [24, 63, 11], 'pipe'),
+        port_panel(m, 'steam_port', 'steam', 'east', 24, 16, 11, body='dark_iron'),
+    ]
+    body = g('body', [0, 0, 16], parts)
+    fire = g('fire', [0, 9.5, -8], [c('fire', [-5, 7, -8.1], [5, 12, -8.05], 'fire')])
+    valve = g('valve', [0, 70, 10], [c('valve', [-1, 70, 9], [1, 72, 11], 'rod')])
+    puff = g('puff', [0, 73, 10], [c('puff', [-2, 72, 8], [2, 75, 12], 'steam')])
+    smoke = g('smoke', [0, 67, 26], [c('smoke', [-3, 66, 23], [3, 69, 29], 'hole')])
+    m.root(name, [body, fire, valve, puff, smoke])
+    k = m.kf
+    m.animation(f'animation.{name}.idle', 1.0, [(fire, m.hide()), (puff, m.hide()), (smoke, m.hide())])
+    m.animation(f'animation.{name}.working', 3.0, [
+        pulse(m, fire, 3.0, 1.1),
+        (valve, [k('position', 0, 0, 0, 0), k('position', 2.2, 0, 0, 0), k('position', 2.3, 0, 1, 0),
+                 k('position', 2.7, 0, 1, 0), k('position', 2.8, 0, 0, 0), k('position', 3.0, 0, 0, 0)]),
+        (puff, [k('scale', 0, 0, 0, 0), k('scale', 2.25, 0, 0, 0), k('scale', 2.35, 1, 1, 1),
+                k('scale', 2.75, 1.8, 2.2, 1.8), k('scale', 2.85, 0, 0, 0), k('scale', 3.0, 0, 0, 0)]),
+        pulse(m, smoke, 3.0, 1.3),
     ])
     return m
 
@@ -919,7 +1008,7 @@ def extrusion_press():
     return m
 
 
-MACHINES = {f.__name__: f for f in (jaw_crusher, sinter_plant, coking_oven, blast_furnace, converter, steam_hammer,
+MACHINES = {f.__name__: f for f in (jaw_crusher, sinter_plant, coking_oven, blast_furnace, bessemer_converter, steam_hammer, blowing_engine, boiler,
                                     ball_mill, leaching_plant, calciner, electrolytic_cell, extrusion_press)}
 
 if __name__ == '__main__':

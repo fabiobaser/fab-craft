@@ -106,6 +106,13 @@ MACHINES = [
          key={'F': 'fabcore:fire_bricks', 'P': 'fabcore:copper_bound_planks', 'C': 'C', '.': 'any'},
          traits=[fluid('in', capacity=8000), item('mould', filter=MOULDS), item('out', 1, 'OUT')],
          recipes=foundry_recipes()),
+    # latex coagulates on its own, given time: no fuel, no acid (DESIGN.md: Rubber)
+    dict(name='coagulation_vat', title='Coagulation Vat', wood=True,
+         layers=[['PCP', 'PPP']],
+         key={'P': 'fabcore:copper_bound_planks', 'C': 'C'},
+         traits=[item('in'), item('out', 1, 'OUT')],
+         recipes=[{'id': 'latex', 'duration': 600, 'in': [('item', 'fabcore:latex', 4)],
+                   'out': [('item', 'fabcore:raw_rubber', 1)]}]),
     # ------------------------------------------------------------ stage 3
     dict(name='edge_runner_mill', title='Edge Runner Mill',
          layers=[['SCS', 'SSS', 'SSS'], ['...', '.R.', '...']],

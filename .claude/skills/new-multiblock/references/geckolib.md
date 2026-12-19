@@ -42,7 +42,7 @@ Animated multiblocks use GeckoLib through MBD2's GeckoLib renderer (see DESIGN.m
 
 The MBD2 renderer takes full resource locations including the folder and extension (its own test uses `geo/fire_pedestal.geo.json`, `animations/fire_pedestal.animation.json`, `textures/block/fire_pedestal.png`).
 
-**Open:** where these files go in the Fab Core jar, and how `Mbd2Layout` handles `.geo.json` and `.animation.json` (DESIGN.md).
+**Built:** GeckoLib files go in the jar where GeckoLib loads them, like the paths in the renderer: `<name>.geo.json` to `assets/fabcore/geo/`, `<name>.animation.json` to `assets/fabcore/animations/`, the texture to `textures/block/multiblock/<name>/` like every texture. They are kept in the machine's folder `src/main/mbd2/<name>/`, and `Mbd2Layout` puts them in place (tested in `Mbd2ImporterTest`).
 
 ## Setting it up in MBD2
 
