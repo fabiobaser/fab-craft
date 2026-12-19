@@ -18,8 +18,9 @@ their edges into a hard, porous cake, which breaks into lumps when the pallets t
 
 Lime in the sinter is useful later: it is already mixed into the ore, so it melts into slag in the furnace more easily.
 
-In the game, the Sinter Plant runs on FE. While it works, the pallets run along the strand, the drive sprocket turns and
-the ignition hood glows.
+In the game, the Sinter Plant needs no electricity: Compressed Air from the [Blowing Engine](./blowing-engine.md) draws
+the fire through the bed. While it works, the pallets run along the strand, the drive sprocket turns and the ignition
+hood glows.
 
 ## Building it
 
@@ -43,14 +44,14 @@ around the outside, and each block keeps its own pattern. The controller in fron
 ## Inputs and outputs
 
 - 3 input slots
+- 1 fluid tank of 8000 mB for Compressed Air
 - 1 output slot
-- FE storage of 50 000 FE
 
 ## Recipes
 
-| Input | Output | Time | Power |
-|---|---|---|---|
-| 4 <Item id="fabcore:iron_ore_fines" /> + <Item id="fabcore:quicklime" /> + <Item id="ftbmaterials:coal_coke_dust" /> | 3 <Item id="fabcore:iron_sinter" /> | 10 s | 64 FE/t |
+| Input | Output | Time |
+|---|---|---|
+| 4 <Item id="fabcore:iron_ore_fines" /> + <Item id="fabcore:quicklime" /> + <Item id="ftbmaterials:coal_coke_dust" /> + 200 mB Compressed Air | 3 <Item id="fabcore:iron_sinter" /> | 10 s |
 
 Before: [Jaw Crusher](./jaw-crusher.md), [Coking Oven](./coking-oven.md), [Lime Kiln](../stage-3/lime-kiln.md). Next:
 [Blast Furnace](./blast-furnace.md)

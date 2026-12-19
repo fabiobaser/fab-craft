@@ -12,6 +12,8 @@ moulds.
 The machines are built from <Item id="fabcore:copper_bound_planks" /> and <Item id="fabcore:fire_bricks" />. The
 furnaces burn charcoal and work faster with Compressed Air, but they also work without it.
 
+The [Coagulation Vat](./coagulation-vat.md) turns the latex of the Rubber Dandelion, a crop of Fab Crops, into <Item id="fabcore:raw_rubber" />. It needs neither fuel nor power, only time.
+
 What this stage unlocks:
 
 - <Item id="ftbmaterials:bronze_ingot" /> for <Item id="fabcore:bronze_bound_planks" />, the building block of the

@@ -46,6 +46,12 @@ items:
   - fabcore:precursor_fibre
   - fabcore:carbon_fibre
   - fabcore:carbon_composite
+  - fabcore:latex
+  - fabcore:raw_rubber
+  - fabcore:carbon_black
+  - fabcore:rubber_compound
+  - fabcore:vulcanized_rubber
+  - fabcore:insulated_copper_wire
 ---
 The items Fab Core adds besides the machines. Plates, rods, wires, ingots and dusts of the metals come from FTB
 Materials; oxygen, chlorine, hydrogen, steam and the other gases from Mekanism. The machine pages show where each
@@ -53,7 +59,7 @@ item is used.
 
 ## Building blocks
 
-The blocks the structures are built from. Each stage has its own casing; the hot furnaces of stage 4 and later have Refractory Bricks in their lower layers.
+The blocks the structures are built from. Each stage has its own casing; the hot furnaces of stage 4 and later have Refractory Bricks in their lower layers. When a machine forms, its casings join up: the frame between neighbouring casings disappears and runs only around the outside of the casing area. Casings that two machines share stay joined until both machines are broken. The <Item id="ftbmaterials:iron_rod" /> for the Riveted Iron Casing are crafted by hand: two iron ingots, one above the other, give two rods. From stage 5 on, the Extrusion Press makes twice as many.
 
 | | Item | Made by or used for |
 |---|---|---|
@@ -68,11 +74,11 @@ The blocks the structures are built from. Each stage has its own casing; the hot
 
 ## Ceramics and moulds
 
-Fire Clay is shaped by crafting and fired in a furnace. The moulds give molten metal its shape in the Foundry.
+Fire Clay is shaped by crafting and fired in a furnace or, twice as fast, in the Clay Kiln. The moulds give molten metal its shape in the Foundry.
 
 | | Item | Made by or used for |
 |---|---|---|
-| <Item id="fabcore:fire_clay" iconOnly /> | Fire Clay | clay and sand |
+| <Item id="fabcore:fire_clay" iconOnly /> | Fire Clay | clay, sand and gravel (2 at a time) |
 | <Item id="fabcore:unfired_fire_brick" iconOnly /> | Unfired Fire Brick | shaped Fire Clay |
 | <Item id="fabcore:fire_brick" iconOnly /> | Fire Brick | smelted from an Unfired Fire Brick |
 | <Item id="fabcore:unfired_ingot_mould" iconOnly /> | Unfired Ingot Mould |  |
@@ -133,6 +139,21 @@ Fire Clay is shaped by crafting and fired in a furnace. The moulds give molten m
 | <Item id="fabcore:precursor_fibre" iconOnly /> | Precursor Fibre | Resin Reactor |
 | <Item id="fabcore:carbon_fibre" iconOnly /> | Carbon Fibre | Carbon Oven |
 | <Item id="fabcore:carbon_composite" iconOnly /> | Carbon Composite | Autoclave |
+
+## Rubber
+
+<Since version="0.15.0" />
+
+Rubber comes from the latex of the Rubber Dandelion, a crop of Fab Crops, and later also from ethene. Raw Rubber also makes Create belts: six give two belts.
+
+| | Item | Made by or used for |
+|---|---|---|
+| <Item id="fabcore:latex" iconOnly /> | Latex | Rubber Dandelion (Fab Crops); Coagulation Vat |
+| <Item id="fabcore:raw_rubber" iconOnly /> | Raw Rubber | Coagulation Vat, Polymerization Reactor; Rubber Mixing Mill, Create belts |
+| <Item id="fabcore:carbon_black" iconOnly /> | Carbon Black | Coking Oven; Rubber Mixing Mill |
+| <Item id="fabcore:rubber_compound" iconOnly /> | Rubber Compound | Rubber Mixing Mill; Vulcanizer |
+| <Item id="fabcore:vulcanized_rubber" iconOnly /> | Vulcanized Rubber | Vulcanizer; Cable Coater |
+| <Item id="fabcore:insulated_copper_wire" iconOnly /> | Insulated Copper Wire | Cable Coater |
 
 ## Fluids and gases
 

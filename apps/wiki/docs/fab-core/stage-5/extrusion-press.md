@@ -5,7 +5,7 @@ since: "0.10.0"
 items:
   - fabcore:extrusion_press
 ---
-The Extrusion Press presses aluminium ingots into aluminium profiles.
+The Extrusion Press presses ingots into rods (iron, steel, aluminium, titanium), and blocks of aluminium into aluminium profiles.
 
 ## How it works
 
@@ -49,6 +49,10 @@ the outside, and each block keeps its own pattern. The controller in front shows
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| <Item id="ftbmaterials:aluminum_ingot" /> | 2 <Item id="fabcore:aluminium_profile" /> | 6 s | 128 FE/t |
+| <Item id="ftbmaterials:aluminum_block" /> | 18 <Item id="fabcore:aluminium_profile" /> | 30 s | 128 FE/t |
+| <Item id="minecraft:iron_ingot" /> | 2 <Item id="ftbmaterials:iron_rod" /> | 3 s | 128 FE/t |
+| <Item id="ftbmaterials:steel_ingot" /> | 2 <Item id="ftbmaterials:steel_rod" /> | 4 s | 128 FE/t |
+| <Item id="ftbmaterials:aluminum_ingot" /> | 2 <Item id="ftbmaterials:aluminum_rod" /> | 3 s | 128 FE/t |
+| <Item id="ftbmaterials:titanium_ingot" /> | 2 <Item id="ftbmaterials:titanium_rod" /> | 6 s | 128 FE/t |
 
 Before: [Electrolytic Cell](./electrolytic-cell.md)

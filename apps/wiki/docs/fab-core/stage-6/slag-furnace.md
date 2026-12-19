@@ -55,6 +55,6 @@ around the outside, and each block keeps its own pattern. The controller in fron
 | 2 <Item id="fabcore:ilmenite_sand" /> + <Item id="ftbmaterials:coal_coke_gem" /> | <Item id="fabcore:titanium_slag" />, 50 % <Item id="fabcore:pig_iron" /> | 12 s | 384 FE/t |
 | <Item id="ftbmaterials:titanium_raw_ore" /> + <Item id="ftbmaterials:coal_coke_gem" /> | 2 <Item id="fabcore:titanium_slag" /> | 12 s | 384 FE/t |
 
-The pig iron can go into the [Converter](../stage-4/converter.md).
+The pig iron can go into the [Bessemer Converter](../stage-4/bessemer-converter.md).
 
 Before: [Magnet Separator](./magnet-separator.md). Next: [Chlorinator](./chlorinator.md)

@@ -1,0 +1,54 @@
+---
+title: Cable Coater
+sidebar_position: 6
+since: "0.15.0"
+items:
+  - fabcore:cable_coater
+---
+The Cable Coater sheathes copper wire in <Item id="fabcore:vulcanized_rubber" />: the result is
+<Item id="fabcore:insulated_copper_wire" />.
+
+## How it works
+
+Bare wire cannot be laid next to other wire or touched while it carries current. A wire coating line pulls the copper
+from a reel through the crosshead of an extruder, which presses a hot, even sleeve of rubber round it. A water trough
+cools the coating, and a second reel winds up the finished cable. The first electric cables of the 1880s were
+insulated with rubber in just this way.
+
+In the game, the Cable Coater runs on electricity (FE). While it works, its two reels turn.
+
+## Building it
+
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/cable_coater_structure.snbt" />
+</GameScene>
+
+The Cable Coater is 5 × 2 × 2 blocks (width × height × depth), all <Item id="fabcore:steel_casing" />.
+
+Place the controller, <Item id="fabcore:cable_coater" />, in the middle of the front bottom row. It forms by
+itself.
+
+## Formed
+
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/cable_coater_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="5" y="2" z="2" />
+</GameScene>
+
+Formed, the machine keeps its blocks. The Steel Casing blocks join into one frame: the bevelled edge stays only around
+the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
+
+## Inputs and outputs
+
+- 2 input slots
+- 1 output slot
+- FE storage of 50 000 FE
+
+## Recipes
+
+| Input | Output | Time | Power |
+|---|---|---|---|
+| 4 <Item id="ftbmaterials:copper_wire" /> + <Item id="fabcore:vulcanized_rubber" /> | 4 <Item id="fabcore:insulated_copper_wire" /> | 5 s | 64 FE/t |
+
+Before: [Vulcanizer](../stage-4/vulcanizer.md)

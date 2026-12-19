@@ -55,6 +55,10 @@ neck. The controller is the fire mouth with an iron door. While working, the fir
 |---|---|---|
 | <Item id="ftbmaterials:copper_cluster" /> | <Item id="minecraft:copper_ingot" /> | 8 s |
 | <Item id="fabcore:unfired_fire_brick" /> | <Item id="fabcore:fire_brick" /> | 10 s |
+| <Item id="fabcore:unfired_ingot_mould" /> | <Item id="fabcore:ingot_mould" /> | 10 s |
+| <Item id="fabcore:unfired_plate_mould" /> | <Item id="fabcore:plate_mould" /> | 10 s |
+| <Item id="fabcore:unfired_rod_mould" /> | <Item id="fabcore:rod_mould" /> | 10 s |
+| <Item id="fabcore:unfired_gear_mould" /> | <Item id="fabcore:gear_mould" /> | 10 s |
 
 Before: [Stamp Mill](./stamp-mill.md), [Wooden Sluice](./wooden-sluice.md). Next stage: [Washing Trommel](../stage-2/washing-trommel.md),
 [Smelting Pit](../stage-2/smelting-pit.md)

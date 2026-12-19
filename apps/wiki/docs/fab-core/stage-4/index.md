@@ -3,18 +3,33 @@ title: "Stage 4: Steel"
 sidebar_position: 4
 since: "0.10.0"
 ---
-Stage 4 is the steam era of heavy riveted iron, and the first stage that runs on electricity (FE). It makes steel the
-way steel works have made it since the 19th century: crush the ore, bake fine ore into sinter, make coke from coal, smelt
-pig iron in the blast furnace and blow its carbon out with oxygen.
+Stage 4 is the steam era of heavy riveted iron. Nothing in it needs electricity: the
+[Boiler](./boiler.md) burns coal or coke and makes steam, and the [Blowing Engine](./blowing-engine.md)
+turns steam into Compressed Air. It makes steel the way steel works made it in the 19th century: crush the ore, bake
+fine ore into sinter, make coke from coal, smelt pig iron in the blast furnace and blow its carbon out with air.
 
 The chain: [Jaw Crusher](./jaw-crusher.md) and [Coking Oven](./coking-oven.md) feed the
 [Sinter Plant](./sinter-plant.md); sinter, coke and quicklime go into the
-[Blast Furnace](./blast-furnace.md); the [Converter](./converter.md), the gate machine of this stage,
-turns pig iron into steel; and the [Steam Hammer](./steam-hammer.md) forges steel into plates and beams.
+[Blast Furnace](./blast-furnace.md); the [Bessemer Converter](./bessemer-converter.md), the gate machine of
+this stage, turns pig iron into steel; and the [Steam Hammer](./steam-hammer.md) forges iron, steel and
+aluminium into plates, and steel plates into beams.
+
+The power of the stage:
+
+| Machine | Runs on |
+|---|---|
+| Jaw Crusher, Steam Hammer, Blowing Engine, Rubber Mixing Mill, Vulcanizer | steam (Mekanism gas) from the Boiler |
+| Sinter Plant, Blast Furnace, Bessemer Converter | Compressed Air from the Blowing Engine |
+| Coking Oven | nothing: the coal heats itself |
+| Boiler | coal, charcoal or coke |
+
+One Boiler runs a Blowing Engine, a Steam Hammer and a Jaw Crusher; one Blowing Engine runs a Bessemer Converter, a
+Blast Furnace and a Sinter Plant.
 
 The machines are built from <Item id="fabcore:riveted_iron_casing" />, the hot ones also from
-<Item id="fabcore:refractory_bricks" />. The Converter needs oxygen and the Steam Hammer steam, both as Mekanism
-gases.
+<Item id="fabcore:refractory_bricks" />.
+
+Rubber is made with steam alone: the [Rubber Mixing Mill](./rubber-mixing-mill.md) works sulfur and carbon black into raw rubber, and the [Vulcanizer](./vulcanizer.md) cures it into <Item id="fabcore:vulcanized_rubber" />.
 
 What this stage unlocks:
 

@@ -20,6 +20,8 @@ for the Chlorinator.
 The machines are built from <Item id="fabcore:aluminium_casing" />, the Slag Furnace also from
 <Item id="fabcore:refractory_bricks" />.
 
+The [Polymerization Reactor](./polymerization-reactor.md) makes synthetic <Item id="fabcore:raw_rubber" /> from ethene, so that rubber no longer depends on the Rubber Dandelion alone.
+
 What this stage unlocks:
 
 - <Item id="ftbmaterials:titanium_ingot" /> and titanium plates for the <Item id="fabcore:titanium_casing" /> of

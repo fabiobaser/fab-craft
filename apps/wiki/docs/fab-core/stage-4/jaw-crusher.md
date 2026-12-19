@@ -20,8 +20,9 @@ store energy, so the crusher does not stall on a hard stone.
 Crushing always makes some fine dust besides the lumps. A blast furnace cannot use the fines directly, because they
 would choke the flow of gas through the furnace, so they are sintered first.
 
-In the game, the crusher runs on FE. While it works, the eccentric shaft and the flywheels turn, the swing jaw rocks
-and crushed ore pours down the chute.
+In the game, the crusher runs on steam, a Mekanism gas from the [Boiler](./boiler.md): a small steam engine drives its
+flywheels. It needs no electricity. While it works, the eccentric shaft and the flywheels turn, the swing jaw rocks and
+crushed ore pours down the chute.
 
 ## Building it
 
@@ -46,13 +47,14 @@ around the outside, and each block keeps its own pattern. The controller in fron
 ## Inputs and outputs
 
 - 1 input slot
+- 1 gas tank of 16 000 mB for steam
 - 2 output slots
-- FE storage of 50 000 FE
 
 ## Recipes
 
-| Input | Output | Time | Power |
-|---|---|---|---|
-| <Item id="minecraft:raw_iron" /> | <Item id="ftbmaterials:iron_chunk" />, <Item id="fabcore:iron_ore_fines" /> | 5 s | 32 FE/t |
+| Input | Output | Time |
+|---|---|---|
+| <Item id="minecraft:raw_iron" /> + 50 mB Steam | <Item id="ftbmaterials:iron_chunk" />, <Item id="fabcore:iron_ore_fines" /> | 5 s |
+| <Item id="ftbmaterials:sulfur_gem" /> + 50 mB Steam | 2 <Item id="ftbmaterials:sulfur_dust" /> | 4 s |
 
 Next: [Sinter Plant](./sinter-plant.md), [Blast Furnace](./blast-furnace.md)

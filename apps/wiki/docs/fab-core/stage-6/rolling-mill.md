@@ -56,4 +56,4 @@ around the outside, and each block keeps its own pattern. The controller in fron
 | <Item id="ftbmaterials:aluminum_rod" /> | 2 <Item id="ftbmaterials:aluminum_wire" /> | 3 s | 96 FE/t |
 | <Item id="ftbmaterials:titanium_rod" /> | 2 <Item id="ftbmaterials:titanium_wire" /> | 6 s | 96 FE/t |
 
-Before: [Vacuum Remelter](./vacuum-remelter.md), [Converter](../stage-4/converter.md), [Electrolytic Cell](../stage-5/electrolytic-cell.md)
+Before: [Vacuum Remelter](./vacuum-remelter.md), [Bessemer Converter](../stage-4/bessemer-converter.md), [Electrolytic Cell](../stage-5/electrolytic-cell.md)

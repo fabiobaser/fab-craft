@@ -20,10 +20,11 @@ and floats on the iron. Both are tapped through holes in the hearth: the iron in
 furnace runs without a break for years.
 
 The iron from a blast furnace is pig iron. It holds about 4 % carbon, which makes it hard and brittle. The
-[Converter](./converter.md) turns it into steel.
+[Bessemer Converter](./bessemer-converter.md) turns it into steel.
 
-In the game, the Blast Furnace runs on FE. While it works, the tuyere eyes glow, iron runs from the tap hole and the skip
-car runs up the tower to charge the furnace.
+In the game, the Blast Furnace needs no electricity: its blast is Compressed Air from the
+[Blowing Engine](./blowing-engine.md). While it works, the tuyere eyes glow, iron runs from the tap hole and the skip car
+runs up the tower to charge the furnace.
 
 ## Building it
 
@@ -51,17 +52,17 @@ around the outside, and each block keeps its own pattern. The controller in fron
 ## Inputs and outputs
 
 - 3 input slots
+- 1 fluid tank of 8000 mB for Compressed Air
 - 2 output slots
-- FE storage of 50 000 FE
 
 ## Recipes
 
-| Input | Output | Time | Power |
-|---|---|---|---|
-| 2 <Item id="fabcore:iron_sinter" /> + <Item id="ftbmaterials:coal_coke_gem" /> + <Item id="fabcore:quicklime" /> | 2 <Item id="fabcore:pig_iron" />, <Item id="fabcore:slag" /> | 15 s | 128 FE/t |
-| 2 <Item id="ftbmaterials:iron_chunk" /> + <Item id="ftbmaterials:coal_coke_gem" /> + <Item id="fabcore:quicklime" /> | 2 <Item id="fabcore:pig_iron" />, <Item id="fabcore:slag" /> | 20 s | 128 FE/t |
+| Input | Output | Time |
+|---|---|---|
+| 2 <Item id="fabcore:iron_sinter" /> + <Item id="ftbmaterials:coal_coke_gem" /> + <Item id="fabcore:quicklime" /> + 500 mB Compressed Air | 2 <Item id="fabcore:pig_iron" />, <Item id="fabcore:slag" /> | 15 s |
+| 2 <Item id="ftbmaterials:iron_chunk" /> + <Item id="ftbmaterials:coal_coke_gem" /> + <Item id="fabcore:quicklime" /> + 500 mB Compressed Air | 2 <Item id="fabcore:pig_iron" />, <Item id="fabcore:slag" /> | 20 s |
 
 Sinter makes the same pig iron faster than chunks.
 
 Before: [Sinter Plant](./sinter-plant.md), [Jaw Crusher](./jaw-crusher.md), [Coking Oven](./coking-oven.md). Next:
-[Converter](./converter.md)
+[Bessemer Converter](./bessemer-converter.md)

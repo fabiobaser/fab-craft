@@ -7,7 +7,7 @@ The first stage is hand work with wood, stone and clay. Raw ore is crushed in th
 and washed in the [Wooden Sluice](./wooden-sluice.md). The [Clay Kiln](./clay-kiln.md), the gate machine of
 this stage, burns charcoal to smelt copper and to fire clay into <Item id="fabcore:fire_brick" />.
 
-Fire Bricks are made from <Item id="fabcore:fire_clay" /> (clay and sand), formed into an
+Fire Bricks are made from <Item id="fabcore:fire_clay" /> (clay, sand and gravel), formed into an
 <Item id="fabcore:unfired_fire_brick" /> and fired. Four of them make a block of <Item id="fabcore:fire_bricks" />.
 
 What this stage unlocks:

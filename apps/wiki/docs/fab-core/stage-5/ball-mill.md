@@ -53,4 +53,4 @@ the outside, and each block keeps its own pattern. The controller in front shows
 |---|---|---|---|
 | 2 <Item id="ftbmaterials:bauxite_dust" /> + 1000 mB Water | 1000 mB Bauxite Slurry | 10 s | 96 FE/t |
 
-Before: [Converter](../stage-4/converter.md). Next: [Leaching Plant](./leaching-plant.md)
+Before: [Bessemer Converter](../stage-4/bessemer-converter.md). Next: [Leaching Plant](./leaching-plant.md)
