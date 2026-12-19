@@ -64,11 +64,11 @@ public class WeedsGameTests {
 
     @GameTest(template = "gametest_empty")
     public static void nutrientsAndUnderfedNeighborsAttractWeeds(GameTestHelper helper) {
-        assertSpawnChance(helper, false, 0, 0.01);
-        assertSpawnChance(helper, true, 0, 0.03);
-        assertSpawnChance(helper, false, 50, 0.02);
-        assertSpawnChance(helper, false, 100, 0.03);
-        assertSpawnChance(helper, true, 100, 0.09);
+        assertSpawnChance(helper, false, 0, 0.005);
+        assertSpawnChance(helper, true, 0, 0.015);
+        assertSpawnChance(helper, false, 50, 0.01);
+        assertSpawnChance(helper, false, 100, 0.015);
+        assertSpawnChance(helper, true, 100, 0.045);
         helper.succeed();
     }
 
@@ -286,11 +286,11 @@ public class WeedsGameTests {
         sticks.attackByWeeds(helper.getLevel().random);
         helper.assertFalse(sticks.hasWeeds(), "Mulch must keep weeds away");
 
-        // 20 minutes.
-        sticks.useUpMulch(20 * 1200 - GROWTH_TICK);
+        // 60 minutes.
+        sticks.useUpMulch(60 * 1200 - GROWTH_TICK);
         helper.assertTrue(sticks.isMulched(), "Mulch used up too early");
         sticks.useUpMulch(GROWTH_TICK);
-        helper.assertFalse(sticks.isMulched(), "Mulch must be used up after 20 minutes");
+        helper.assertFalse(sticks.isMulched(), "Mulch must be used up after 60 minutes");
         helper.assertBlockProperty(STICKS, CropSticksBlock.MULCHED, false);
         sticks.attackByWeeds(helper.getLevel().random);
         helper.assertTrue(sticks.hasWeeds(), "Weeds must come back without mulch");
@@ -326,16 +326,16 @@ public class WeedsGameTests {
                         helper.getLevel().random))
                 .flatMap(Optional::stream)
                 .toList();
-        // About 10,000 children: 5 % up, 5 % down and 10 % for a new climate.
-        assertShare(helper, "Growth 6", children, g -> g.growth().first() == 6, g -> g.growth().second() == 6, 0.05);
-        assertShare(helper, "Growth 4", children, g -> g.growth().first() == 4, g -> g.growth().second() == 4, 0.05);
+        // About 10,000 children: 10 % up, 10 % down and 20 % for a new climate.
+        assertShare(helper, "Growth 6", children, g -> g.growth().first() == 6, g -> g.growth().second() == 6, 0.1);
+        assertShare(helper, "Growth 4", children, g -> g.growth().first() == 4, g -> g.growth().second() == 4, 0.1);
         assertShare(
                 helper,
                 "Temperate",
                 children,
                 g -> g.climate().first() == Climate.TEMPERATE,
                 g -> g.climate().second() == Climate.TEMPERATE,
-                0.9);
+                0.8);
         helper.succeed();
     }
 

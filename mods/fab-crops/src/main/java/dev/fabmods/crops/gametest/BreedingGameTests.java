@@ -73,8 +73,8 @@ public class BreedingGameTests {
     public static void fertilitySetsTheChance(GameTestHelper helper) {
         Breeding.Plant poor = new Breeding.Plant(crop(helper, "carrot"), genome(AllelePair.purebred(1), 2, 1));
         Breeding.Plant good = new Breeding.Plant(crop(helper, "carrot"), genome(AllelePair.purebred(1), 10, 1));
-        assertNear(helper, "one parent", successes(helper, List.of(poor)), 0.02, 0.01);
-        assertNear(helper, "two parents", successes(helper, List.of(poor, good)), 0.06, 0.01);
+        assertNear(helper, "one parent", successes(helper, List.of(poor)), 0.06, 0.01);
+        assertNear(helper, "two parents", successes(helper, List.of(poor, good)), 0.18, 0.015);
         helper.assertTrue(children(helper, List.of(), Blocks.FARMLAND).isEmpty(), "No child without parents");
         helper.succeed();
     }

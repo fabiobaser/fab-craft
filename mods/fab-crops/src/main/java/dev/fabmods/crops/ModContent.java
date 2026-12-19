@@ -6,6 +6,7 @@ import dev.fabmods.crops.analyzer.AnalyzerMenu;
 import dev.fabmods.crops.analyzer.SelectedPlant;
 import dev.fabmods.crops.block.CropSticksBlock;
 import dev.fabmods.crops.block.CropSticksBlockEntity;
+import dev.fabmods.crops.block.PlantModelBlock;
 import dev.fabmods.crops.block.WeedsBlock;
 import dev.fabmods.crops.breeding.CrossbreedingRecipe;
 import dev.fabmods.crops.compat.guideme.GuideBook;
@@ -89,6 +90,15 @@ public final class ModContent {
                     .instabreak()
                     .sound(SoundType.GRASS)
                     .pushReaction(PushReaction.DESTROY));
+
+    /** The growing look of the Dandelion crop; the vanilla dandelion has only one stage. Only a model, like the weeds. */
+    public static final DeferredBlock<PlantModelBlock> DANDELION = plantModel("dandelion");
+
+    /**
+     * The look of the Rubber Dandelion, a crop of Fab Core's rubber chain (its crop file is in the namespace
+     * {@code fabcore}). Only a model, like the weeds.
+     */
+    public static final DeferredBlock<PlantModelBlock> RUBBER_DANDELION = plantModel("rubber_dandelion");
 
     /** Comes from weeds. It makes mulch and is a weak fertilizer. */
     public static final DeferredItem<Item> PLANT_FIBER = ITEMS.registerSimpleItem("plant_fiber");
@@ -178,5 +188,18 @@ public final class ModContent {
                     CrossbreedingRecipe.REGISTRY, CrossbreedingRecipe.CODEC, CrossbreedingRecipe.CODEC);
             event.dataPackRegistry(Settings.REGISTRY, Settings.CODEC, Settings.CODEC);
         });
+    }
+
+    private static DeferredBlock<PlantModelBlock> plantModel(String name) {
+        return BLOCKS.registerBlock(
+                name,
+                PlantModelBlock::new,
+                BlockBehaviour.Properties.of()
+                        .mapColor(MapColor.PLANT)
+                        .replaceable()
+                        .noCollission()
+                        .instabreak()
+                        .sound(SoundType.GRASS)
+                        .pushReaction(PushReaction.DESTROY));
     }
 }

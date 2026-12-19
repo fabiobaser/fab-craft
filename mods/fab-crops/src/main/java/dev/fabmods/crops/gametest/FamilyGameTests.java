@@ -26,7 +26,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(FabCrops.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class FamilyGameTests {
-    private static final double FAMILY_CHANCE = 0.05;
+    private static final double FAMILY_CHANCE = 0.2;
     private static final Predicate<Crop> ANY_SOIL = crop -> true;
 
     @GameTest(template = "gametest_empty")

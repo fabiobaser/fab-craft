@@ -33,29 +33,29 @@ good gene from one crop into another. Some pairs can also give a [new crop](./ne
 
 ## Time
 
-The sticks try to breed every 5 seconds. The chance is 1% for each point of Fertility. With two parents, their average
+The sticks try to breed every 5 seconds. The chance is 3% for each point of Fertility. With two parents, their average
 counts.
 
 | Fertility | Average time |
 | --- | --- |
-| 3 | just under 3 minutes |
-| 5 | 100 seconds |
-| 10 | 50 seconds |
+| 3 | just under a minute |
+| 5 | 33 seconds |
+| 10 | 17 seconds |
 
 Crossed sticks with [weeds](./weeds.md) do not breed. The child starts as a young plant in simple sticks. The second sticks are used up. The parents do not change.
 
 ## Mutation
 
-When two parents breed, each allele they pass on has a 5% chance to mutate:
+When two parents breed, each allele they pass on has a 10% chance to mutate:
 
 - A number goes up or down by 1.
 - The Climate moves one step, for example from Temperate to Hot.
-- A missing Trait has a smaller chance of 0.5% to become a random Trait.
+- A missing Trait has a smaller chance of 1% to become a random Trait.
 
 Mutation is the only way to get alleles that neither parent has. A copy never mutates.
 
 **Fertilizer doubles only the good chances:** a number that goes up, and a new Trait. Bad mutations do not become more
-likely. Both parents need at least 25% [Nutrients](./soil.md). Each of them pays 25% for the child.
+likely. Both parents need at least 15% [Nutrients](./soil.md). Each of them pays 15% for the child.
 
 **An infested parent doubles all chances**, the good and the bad ones. See [Weeds](./weeds.md).
 

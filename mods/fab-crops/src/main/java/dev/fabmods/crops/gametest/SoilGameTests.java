@@ -68,25 +68,25 @@ public class SoilGameTests {
 
     @GameTest(template = "gametest_empty")
     public static void onlyDemandingPlantsNeedNutrients(GameTestHelper helper) {
-        // Growth 3 is 1.3 times as fast, Growth 4 is 1.45 times as fast.
-        assertSpeed(helper, genome(3, 3, 1, Trait.NONE), WATER, 1.3);
-        assertSpeed(helper, genome(4, 3, 1, Trait.NONE), WATER, 1.45 / 2);
-        assertSpeed(helper, genome(4, 3, 1, Trait.NONE), FULL, 1.45);
-        assertSpeed(helper, genome(4, 6, 1, Trait.FRUGAL), WATER, 1.45);
-        assertSpeed(helper, genome(4, 7, 1, Trait.FRUGAL), WATER, 1.45 / 2);
+        // Growth 3 is 1.5 times as fast, Growth 4 is 1.75 times as fast.
+        assertSpeed(helper, genome(3, 3, 1, Trait.NONE), WATER, 1.5);
+        assertSpeed(helper, genome(4, 3, 1, Trait.NONE), WATER, 1.75 / 2);
+        assertSpeed(helper, genome(4, 3, 1, Trait.NONE), FULL, 1.75);
+        assertSpeed(helper, genome(4, 6, 1, Trait.FRUGAL), WATER, 1.75);
+        assertSpeed(helper, genome(4, 7, 1, Trait.FRUGAL), WATER, 1.75 / 2);
         helper.succeed();
     }
 
-    /** Compares the progress of a minute with the 1/20 of a potato at Growth 1. */
+    /** Compares the progress of a minute with the 1/8 of a potato at Growth 1 (480 seconds). */
     private static void assertSpeed(GameTestHelper helper, Genome genome, SoilAdditive supply, double expected) {
         CropSticksBlockEntity sticks = plant(helper, Blocks.FARMLAND.defaultBlockState(), genome);
         sticks.improveSoil(supply);
         helper.assertValueEqual(
                 sticks.isDry() || sticks.isUnderfed(),
-                expected < 1 + (genome.growth().first() - 1) * 0.15 - 0.001,
+                expected < 1 + (genome.growth().first() - 1) * 0.25 - 0.001,
                 "warning for " + genome + " with " + supply);
         sticks.grow(ONE_MINUTE);
-        double speed = sticks.progress() * 20;
+        double speed = sticks.progress() * 8;
         helper.assertTrue(
                 Math.abs(speed - expected) < 0.001, genome + " with " + supply + " has speed " + speed + ", not " + expected);
     }
@@ -194,9 +194,9 @@ public class SoilGameTests {
 
     @GameTest(template = "gametest_empty")
     public static void fertilizedParentsPayForTheirChild(GameTestHelper helper) {
-        assertNutrientsAfterBreeding(helper, 60, 30, 35, 5);
+        assertNutrientsAfterBreeding(helper, 60, 30, 45, 15);
         // If one of them has too few, nobody pays.
-        assertNutrientsAfterBreeding(helper, 60, 20, 60, 20);
+        assertNutrientsAfterBreeding(helper, 60, 10, 60, 10);
         helper.succeed();
     }
 
@@ -235,11 +235,11 @@ public class SoilGameTests {
                 .flatMap(Optional::stream)
                 .toList();
         // Chances for each of the two alleles. There are about 10,000 children.
-        assertShareOfAlleles(helper, "Growth 6", children, child -> child.growth(), 6, 0.05);
-        assertShareOfAlleles(helper, "Growth 4", children, child -> child.growth(), 4, 0.025);
-        assertShareOfAlleles(helper, "no Trait", children, child -> child.trait(), Trait.NONE, 0.99);
+        assertShareOfAlleles(helper, "Growth 6", children, child -> child.growth(), 6, 0.1);
+        assertShareOfAlleles(helper, "Growth 4", children, child -> child.growth(), 4, 0.05);
+        assertShareOfAlleles(helper, "no Trait", children, child -> child.trait(), Trait.NONE, 0.98);
         assertShareOfAlleles(
-                helper, "Temperate", children, child -> child.climate(), Climate.TEMPERATE, 0.95);
+                helper, "Temperate", children, child -> child.climate(), Climate.TEMPERATE, 0.9);
         helper.succeed();
     }
 

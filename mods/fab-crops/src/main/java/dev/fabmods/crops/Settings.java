@@ -124,7 +124,7 @@ public record Settings(
                                 .fieldOf("fertilizer_mutation_multiplier")
                                 .forGetter(Breeding::fertilizerMultiplier),
                         Codec.floatRange(0, 1)
-                                .optionalFieldOf("family_chance", 0.05F)
+                                .optionalFieldOf("family_chance", 0.2F)
                                 .forGetter(Breeding::familyChance))
                 .apply(instance, Breeding::new));
     }

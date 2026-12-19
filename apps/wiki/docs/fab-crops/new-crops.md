@@ -13,13 +13,14 @@ parents ripe on their soil, with crossed crop sticks between them.
 ## Crossbreeding recipes
 
 A crossbreeding recipe names two parent crops, the new crop, its chance and the genes both parents need. Fab Crops
-itself has none at the moment; modpacks add them with data packs.
+has one, if Fab Core is installed: two dandelions with Yield 6 or more give the [Rubber Dandelion](./rubber-dandelion.md). Modpacks
+add more with data packs.
 
 ## Crop families
 
 <Since version="0.21.0" />
 
-Crops belong to families. If both parents are in the same family, each child has a 5% chance to be another crop of
+Crops belong to families. If both parents are in the same family, each child has a 20% chance to be another crop of
 that family instead of one of the parent crops. The chances of [crossbreeding recipes](#crossbreeding-recipes) from both parents come first.
 
 - Each crop has a tier. A family gives only crops up to one tier above the highest parent, so you climb a family step by

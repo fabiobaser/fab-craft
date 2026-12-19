@@ -27,7 +27,7 @@ Resilience 10, a plant does not need water.
 Better plants need more. The demand of a plant is its Growth plus its Yield. The Trait Frugal lowers it by 4.
 
 Farmland covers a demand of 6 for free. That is enough for all normal seeds. Everything above needs Nutrients from the
-sticks: 0.15% per minute for each point. A plant with Growth 10 and Yield 10 uses about 18% until it is ripe.
+sticks: 0.15% per minute for each point. A plant with Growth 10 and Yield 10 uses about 5% until it is ripe.
 
 Use <Item id="minecraft:bone_meal" /> on the sticks to add 25%. It does not make the plant grow at once.
 <Item id="fabcrops:plant_fiber" /> from [weeds](./weeds.md) adds 5%.

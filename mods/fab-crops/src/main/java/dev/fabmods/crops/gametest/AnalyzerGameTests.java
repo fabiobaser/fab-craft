@@ -56,12 +56,12 @@ public class AnalyzerGameTests {
         assertNear(helper, "sum of all crops", allCrops, 1);
 
         // An allele is passed on as 9 if it is picked and does not mutate.
-        assertNear(helper, "[9 | 9]", forecast.growth().of(AllelePair.purebred(9)), 0.475 * 0.475);
+        assertNear(helper, "[9 | 9]", forecast.growth().of(AllelePair.purebred(9)), 0.45 * 0.45);
         assertNear(helper, "[9 | 9] with fertilizer",
-                Forecast.of(registries, parents, true, false).growth().of(AllelePair.purebred(9)), 0.4625 * 0.4625);
+                Forecast.of(registries, parents, true, false).growth().of(AllelePair.purebred(9)), 0.425 * 0.425);
         // Fertility is [10 | 10], and cannot go higher. Two alleles of 9 give 9, and so do 9 and 10.
-        assertNear(helper, "Fertility 10", forecast.fertility().map(NumericGene::express).of(10), 0.975 * 0.975);
-        assertNear(helper, "seconds", forecast.averageSeconds(), 50);
+        assertNear(helper, "Fertility 10", forecast.fertility().map(NumericGene::express).of(10), 0.95 * 0.95);
+        assertNear(helper, "seconds", forecast.averageSeconds(), 5 / 0.3);
         double sum = forecast.trait().mostLikelyFirst().stream().mapToDouble(entry -> entry.getValue()).sum();
         assertNear(helper, "sum of all traits", sum, 1);
         helper.succeed();

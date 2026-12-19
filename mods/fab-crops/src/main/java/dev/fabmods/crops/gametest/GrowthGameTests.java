@@ -45,10 +45,10 @@ public class GrowthGameTests {
 
     @GameTest(template = "gametest_empty")
     public static void growthGeneSetsTheTimeUntilRipe(GameTestHelper helper) {
-        // 1200 seconds at Growth 1, and 15 % more speed per point.
-        assertSecondsUntilRipe(helper, 1, 1200);
-        assertSecondsUntilRipe(helper, 5, 1200 / 1.6);
-        assertSecondsUntilRipe(helper, 10, 1200 / 2.35);
+        // 480 seconds at Growth 1, and 25 % more speed per point.
+        assertSecondsUntilRipe(helper, 1, 480);
+        assertSecondsUntilRipe(helper, 5, 480 / 2.0);
+        assertSecondsUntilRipe(helper, 10, 480 / 3.25);
         helper.succeed();
     }
 
@@ -87,10 +87,10 @@ public class GrowthGameTests {
 
     @GameTest(template = "gametest_empty")
     public static void yieldGeneSetsTheAmount(GameTestHelper helper) {
-        // 2 potatoes at Yield 1, and 15 % more per point.
+        // 2 potatoes at Yield 1, and 25 % more per point.
         assertAveragePotatoes(helper, 1, 2);
-        assertAveragePotatoes(helper, 5, 3.2);
-        assertAveragePotatoes(helper, 10, 4.7);
+        assertAveragePotatoes(helper, 5, 4.0);
+        assertAveragePotatoes(helper, 10, 6.5);
         helper.succeed();
     }
 
@@ -168,7 +168,9 @@ public class GrowthGameTests {
     public static void allCropsGrowAndGiveProducts(GameTestHelper helper) {
         List<Holder.Reference<Crop>> crops =
                 helper.getLevel().registryAccess().lookupOrThrow(Crop.REGISTRY).listElements().toList();
-        assertCropCount(helper, crops, FabCrops.MOD_ID, 4);
+        assertCropCount(helper, crops, FabCrops.MOD_ID, 5);
+        // The Rubber Dandelion is in the namespace of Fab Core and needs it.
+        assertCropCount(helper, crops, "fabcore", ModList.get().isLoaded("fabcore") ? 1 : 0);
         // The files for other mods must be skipped when the mod is missing.
         assertCropCount(helper, crops, "farmersdelight", ModList.get().isLoaded("farmersdelight") ? 4 : 0);
         // Mystical Agriculture leaves out crops whose material no installed mod has, and so does Fab Crops.

@@ -26,11 +26,11 @@ crossed crop sticks decides which crops a child can become, so the next tier nee
 
 | Tier | Farmland | Growth time | Resilience | Both parents need |
 | --- | --- | --- | --- | --- |
-| 1 | Inferium Farmland | 20 minutes | 3 | |
-| 2 | Prudentium Farmland | 30 minutes | 4 | Resilience 4 or more |
-| 3 | Tertium Farmland | 40 minutes | 5 | Resilience 5 or more |
-| 4 | Imperium Farmland | 50 minutes | 6 | Resilience 6 or more |
-| 5 | Supremium Farmland | 60 minutes | 7 | Resilience 7 or more |
+| 1 | Inferium Farmland | 8 minutes | 3 | |
+| 2 | Prudentium Farmland | 10 minutes | 4 | Resilience 4 or more |
+| 3 | Tertium Farmland | 12 minutes | 5 | Resilience 5 or more |
+| 4 | Imperium Farmland | 14 minutes | 6 | Resilience 6 or more |
+| 5 | Supremium Farmland | 16 minutes | 7 | Resilience 7 or more |
 
 The elemental crops (Air, Earth, Fire and Water) are tier 2. All essence farmland counts as farmland, so Wheat and the
 other crops of farmland grow on it too.

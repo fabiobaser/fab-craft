@@ -99,7 +99,7 @@ Plants never die from bad supply. They only grow slower. Only growing plants use
 **Nutrients**
 
 - The ground covers a nutrient demand of 6 for free. This is enough for all crops with their default genome, so beginners need no fertilizer. New crop files must keep to this: a game test checks it.
-- Each point of demand above that uses 0.15 per minute. Growth 10 with Yield 10 needs about 18 per harvest.
+- Each point of demand above that uses 0.15 per minute. Growth 10 with Yield 10 needs about 5 per harvest of a crop with 480 seconds.
 - At 0, a plant with a demand above 6 is *Underfed* and grows at half speed.
 - More Nutrients do not make a plant grow faster than normal. Speed comes only from Growth. The user considered a growth bonus for well-fed plants and decided against it, so that Growth stays worth breeding.
 - Frugal lowers the demand by 4.
@@ -156,14 +156,16 @@ Planned: own textures for the crops of this mod.
 
 **Built.**
 
-- A plant needs the `growth_seconds` of its crop to ripen at Growth 1. Each further point of expressed Growth adds 15 % speed (Growth 10: 2.35 times as fast).
+- A plant needs the `growth_seconds` of its crop to ripen at Growth 1. Each further point of expressed Growth adds 25 % speed (Growth 10: 3.25 times as fast).
 - Progress is added in growth ticks, every 100 game ticks (5 seconds). Plants grow only in loaded chunks. Nothing about growth is random, so the remaining time is exact.
 - Right-click harvests a ripe plant. The plant stays, keeps its genome and starts again at 0 %.
-- The harvest gives the `harvest` items of the crop. Each point of expressed Yield above 1 adds 15 %. Fractions are the chance of one more item.
+- The harvest gives the `harvest` items of the crop. Each point of expressed Yield above 1 adds 25 %. Fractions are the chance of one more item.
 - A harvest never gives an extra seed. Plants are multiplied only with crossed crop sticks, see [Breeding](#breeding). For crops whose product is also their seed, such as the potato, the product still plants the crop with its default genome.
 - Breaking the sticks, or losing the soil, always returns the seed of the plant. If the plant is ripe, it also gives a full harvest. A bred plant is therefore never lost.
 - The `harvest` items never have a genome.
 - Jade shows the plant instead of the crop sticks: the seed of the plant as icon and the crop name as title, for example "Potato Seeds". Empty sticks show as "Crop Sticks". The first line is `Progress: X% (ETA: Y sec.)`, or `Progress: 100% (Ripe)` with "Ripe" in green. The server sends these values, so Jade must also be installed on a dedicated server.
+
+**Pace** (0.24.0): the user found the first values too tedious and chose faster ones: growth times at 40 % of before (vanilla crops 480 s instead of 1200 s), Growth and Yield 25 % per point instead of 15 %, breeding 3 % per Fertility point instead of 1 %, mutation chances doubled, fertilizer cost 15 instead of 25, half the weed spawn chance and mulch for 60 instead of 20 minutes. The growth times of the MA tiers below are part of this decision.
 
 **Open:** whether plants need light.
 
@@ -172,8 +174,8 @@ The numbers that apply to all crops are in `data/fabcrops/fabcrops/settings/defa
 ```json
 {
   "crop_sticks": { "axe_break_seconds": 1, "other_break_seconds": 3 },
-  "growth": { "tick_interval": 100, "speed_per_point": 0.15 },
-  "harvest": { "yield_per_point": 0.15 },
+  "growth": { "tick_interval": 100, "speed_per_point": 0.25 },
+  "harvest": { "yield_per_point": 0.25 },
   "soil": {
     "moisture_use_per_minute": 5,
     "dry_growth_multiplier": 0.5,
@@ -184,12 +186,12 @@ The numbers that apply to all crops are in `data/fabcrops/fabcrops/settings/defa
     "frugal_demand_reduction": 4
   },
   "breeding": {
-    "chance_per_fertility": 0.01,
-    "fertilizer_cost": 25,
+    "chance_per_fertility": 0.03,
+    "fertilizer_cost": 15,
     "fertilizer_mutation_multiplier": 2,
-    "family_chance": 0.05
+    "family_chance": 0.2
   },
-  "mutation": { "chance": 0.05, "trait_chance": 0.005, "increase_chance": 0.5 }
+  "mutation": { "chance": 0.1, "trait_chance": 0.01, "increase_chance": 0.5 }
 }
 ```
 
@@ -202,7 +204,7 @@ The numbers that apply to all crops are in `data/fabcrops/fabcrops/settings/defa
   "seed": "minecraft:potato",
   "plant": "minecraft:potatoes",
   "soil": "#fabcrops:soil/farmland",
-  "growth_seconds": 1200,
+  "growth_seconds": 480,
   "harvest": [
     { "item": "minecraft:potato", "count": 2 },
     { "item": "minecraft:poisonous_potato", "count": 0.02 }
@@ -228,7 +230,7 @@ The numbers that apply to all crops are in `data/fabcrops/fabcrops/settings/defa
 - `genome`: the genes of a seed that was not bred. `climate` and `trait` are optional.
 - `tier` (optional, default 1), `weight` (optional, default 1) and `requires` (optional, in the format of the [crossbreeding recipes](#new-crops-through-crossbreeding)): how the crop comes from its [families](#crop-families).
 
-The starting crops are potato, carrot, wheat and beetroot. They have low, dominant values. High values come from mutation.
+The starting crops are potato, carrot, wheat, beetroot and dandelion. They have low, dominant values. High values come from mutation.
 
 The name of a crop is the translation of `crop.<namespace>.<name>` in a language file. Without one, it is made from the file name: `iron_wheat` becomes "Iron Wheat Seeds".
 
@@ -303,11 +305,11 @@ Limits:
 
   | Tier | Farmland | `growth_seconds` | Genome Resilience | `requires` Resilience |
   |---|---|---|---|---|
-  | 1 | Inferium | 1200 | 3 | none |
-  | 2 | Prudentium | 1800 | 4 | 4+ |
-  | 3 | Tertium | 2400 | 5 | 5+ |
-  | 4 | Imperium | 3000 | 6 | 6+ |
-  | 5 | Supremium | 3600 | 7 | 7+ |
+  | 1 | Inferium | 480 | 3 | none |
+  | 2 | Prudentium | 600 | 4 | 4+ |
+  | 3 | Tertium | 720 | 5 | 5+ |
+  | 4 | Imperium | 840 | 6 | 6+ |
+  | 5 | Supremium | 960 | 7 | 7+ |
 
   The rest of the genome is Growth 2, Yield 1 and Fertility 2 on every tier. All MA crops have weight 1.
 - A harvest gives 1 essence at Yield 1. MA's recipes from essence to resources (8 Iron Essence → 6 iron ingots) are unchanged.
@@ -321,7 +323,7 @@ Limits:
 - Whether removing the MA seed recipes needs a switch in the settings, beyond a modpack's own data pack.
 - What soil MA crops above Supremium need (Awakened Supremium), since MA has no farmland for them. MA 8.0.30 has no crop above Supremium; this matters only for addons.
 - Whether a crossbred child that cannot grow on the farmland below the crossed sticks is lost as today (see [Breeding](#breeding)): the player must then put the crossed sticks on the farmland of the child's tier.
-- Without MA, Fab Crops has no crop that can only be bred and no crossbreeding recipe. Whether it needs some of its own.
+- Without MA, Fab Crops has no crop that can only be bred and no crossbreeding recipe. The Rubber Dandelion is the first, with Fab Core (see [Fab Core integration](#fab-core-integration)); whether it needs more.
 - *Mob*, *Alloy* and *End* have no tier 1 member, so they are entered from another family. Whether that is wanted.
 
 ## Breeding
@@ -330,7 +332,7 @@ Limits:
 
 - **One parent:** the new plant is an exact copy of it, without mutation. This is the only way to multiply a bred plant.
 - **Two or more parents:** two random ones are crossed. The child inherits from both, see [Inheritance](#inheritance).
-- **Chance:** there is one attempt per growth tick (5 seconds). It succeeds with a chance of 1 % per point of expressed Fertility; with two parents, their average counts. At Fertility 3 this takes just under 3 minutes on average.
+- **Chance:** there is one attempt per growth tick (5 seconds). It succeeds with a chance of 3 % per point of expressed Fertility; with two parents, their average counts. At Fertility 3 this takes just under a minute on average.
 - **Crop of the child:** if a [crossbreeding recipe](#new-crops-through-crossbreeding) fits the parents, the child is the new crop with the chance of that recipe. Then, if both parents share a family, it can be another crop of that family, see [Crop families](#crop-families). Otherwise it is one of the two parent crops, 50/50.
 - The child must be able to grow on the soil below the sticks. If only one parent crop can, the child is that crop.
 - The child starts at 0 % in simple sticks. The second crop sticks item is used up. The parents stay as they are.
@@ -354,14 +356,14 @@ A bred new crop also inherits from its parents. The genome in its crop file is o
 
 **Built.** Mutation changes alleles. It does not create new crops.
 
-- The base chance is 5 % per passed allele.
+- The base chance is 10 % per passed allele.
 - Number genes change by 1, up or down with equal chance, and stay between 1 and 10. When a 7 becomes an 8, the allele changes from dominant to recessive.
 - Climate moves one step: `cold` ↔ `temperate` ↔ `hot`.
-- Trait has its own base chance of 0.5 %. `none` becomes a random trait. An existing trait does not mutate.
+- Trait has its own base chance of 1 %. `none` becomes a random trait. An existing trait does not mutate.
 
-- **Fertilizer** makes only good mutations more likely. If both parents have at least 25 Nutrients, the chance that a number goes up doubles from 2.5 % to 5 %, and the chance of a new trait from 0.5 % to 1 %. The chance that a number goes down stays at 2.5 %, and Climate stays at 5 %, because no climate is better than another. When the child is there, each parent pays 25. A copy from one parent costs nothing. The setting `fertilizer_mutation_multiplier` is the factor.
+- **Fertilizer** makes only good mutations more likely. If both parents have at least 15 Nutrients, the chance that a number goes up doubles from 5 % to 10 %, and the chance of a new trait from 1 % to 2 %. The chance that a number goes down stays at 5 %, and Climate stays at 10 %, because no climate is better than another. When the child is there, each parent pays 15 (setting `fertilizer_cost`). A copy from one parent costs nothing. The setting `fertilizer_mutation_multiplier` is the factor.
 
-- **Infested parents:** at least one infested parent doubles all chances, in both directions (setting `infested_mutation_multiplier`). So fertilizer costs nutrients but helps on purpose, and weeds are free but risky. Both stack: a number then goes up with 10 % and down with 5 %, Climate changes with 10 %, and a new trait has 2 %.
+- **Infested parents:** at least one infested parent doubles all chances, in both directions (setting `infested_mutation_multiplier`). So fertilizer costs nutrients but helps on purpose, and weeds are free but risky. Both stack: a number then goes up with 20 % and down with 10 %, Climate changes with 20 %, and a new trait has 4 %.
 
 ## New crops through crossbreeding
 
@@ -382,12 +384,12 @@ A bred new crop also inherits from its parents. The genome in its crop file is o
 - `requires` (optional): the expressed values that **both** parents need. Number genes take a number, or `min`, `max` or both. `climate` and `trait` take an ID.
 - A recipe with a crop that does not exist is ignored, so recipes with crops of other mods need no condition.
 
-Fab Crops has no recipe at the moment. The first one, Ferrowheat, was removed when the crops of [Mystical Agriculture](#mystical-agriculture) came, whose Iron crop replaces it. The game tests use a recipe made only for them.
+Fab Crops has one recipe, the Rubber Dandelion, which needs Fab Core (see [Fab Core integration](#fab-core-integration)). The first one, Ferrowheat, was removed when the crops of [Mystical Agriculture](#mystical-agriculture) came, whose Iron crop replaces it. The game tests use a recipe made only for them.
 
 **EMI.** **Built:** two views, designed on the canvas "EMI views" (https://claude.ai/artifact/XJDwYFx2i8yMFrEcJYwzp3, private). Both have the crop sticks as workstation.
 
 - **Crossbreeding** is about the seed: the parents are on the left and right. In the middle is the child seed, with its soil below it and the subsoil below that. To the right of them are the chance, the genes both parents need and the biome, and below is the default genome of the new crop. The mockup had these texts below the slots; in the game they are beside them, so that the view fits on small screens. With LDLib2 installed, a 3D scene of the setup is on the right, as high as the view: each parent ripe on its soil, the crossed crop sticks on the soil of the child between them, and the camera turns slowly. The scene is not in the mockup; the user asked for it in the game.
-- **Crop** is about what a crop produces: a column of seed, soil and subsoil, an arrow and the harvest items. The subsoil slot is always shown, also when it is empty. A count shows the average amount; a rare drop shows its chance in the slot, for example "2%". Below are the name, the biome, the nutrient demand, and the time to ripe at the default Growth, for example `Time to Ripe: 923s (at default Growth of 3)`.
+- **Crop** is about what a crop produces: a column of seed, soil and subsoil, an arrow and the harvest items. The subsoil slot is always shown, also when it is empty. A count shows the average amount; a rare drop shows its chance in the slot, for example "2%". Below are the name, the biome, the nutrient demand, and the time to ripe at the default Growth, for example `Time to Ripe: 320s (at default Growth of 3)`.
 - The Crop view is the recipe of the harvest items: it opens when the player looks up how a harvest item, such as a potato, is made.
 - The biome is only text in both views.
 - **Crossbreeding** opens from the seed item and from the normal seed of vanilla or another mod.
@@ -400,7 +402,7 @@ Fab Crops has no recipe at the moment. The first one, Ferrowheat, was removed wh
 
 - **Families** are tags of the crop registry in `data/<namespace>/tags/fabcrops/crop/<family>.json`, so data packs and KubeJS can change them. A crop can be in several families.
 - **Recipes stay.** The [crossbreeding recipes](#new-crops-through-crossbreeding) are for special crosses, also across families. They are checked first, each with its own chance.
-- **Family chance:** if both parents are in the same family, the child is another crop of that family with the chance `family_chance` (in the `breeding` section of the settings; 5 % as a first value). Otherwise, and in the rest of the cases, it is one of the two parent crops, 50/50. If no crop of the family is possible, the parents keep this chance.
+- **Family chance:** if both parents are in the same family, the child is another crop of that family with the chance `family_chance` (in the `breeding` section of the settings; 20 %; it was 5 % at first, which made climbing a family too slow). Otherwise, and in the rest of the cases, it is one of the two parent crops, 50/50. If no crop of the family is possible, the parents keep this chance.
 - **Same crop:** two parents of the same crop can also give another crop of their family.
 - **Several shared families:** the candidates of all families that both parents share are put together. Each crop counts once.
 - **Tier:** each crop gets a `tier` in its crop file (default 1). Only crops with a tier of at most the highest tier of the parents plus 1 can come from a family.
@@ -411,7 +413,7 @@ Fab Crops has no recipe at the moment. The first one, Ferrowheat, was removed wh
 
 **EMI:** a view **Crop Family** per family, with the crop sticks as workstation. Showing every pair of parents as its own Crossbreeding view would give too many entries (55 pairs for 10 crops). The user chose version A of the mockups ("tier rows") in [design/emi-views](design/emi-views/README.md).
 
-- At the top the name of the family, its chance ("Two parents in it: 5% another member") and the tier rule ("Child tier: highest parent tier + 1 at most").
+- At the top the name of the family, its chance ("Two parents in it: 20% another member") and the tier rule ("Child tier: highest parent tier + 1 at most").
 - Below one row of seeds per tier, with "Tier 1", "Tier 2" ... in front, up to 9 seeds per row. The tooltip of each seed shows its tier, weight and the genes both parents need.
 - A family that needs more than 3 rows is split into pages of whole tiers, for example "Metal (1 of 2)", so that the view fits on small screens. This came up with the MA families and was built without a mockup.
 - All members are inputs and outputs, so EMI shows a family under "Uses" and "Recipes" of each member seed.
@@ -421,7 +423,6 @@ Fab Crops has no recipe at the moment. The first one, Ferrowheat, was removed wh
 
 **Open:**
 
-- The final value of `family_chance`.
 - Which families there are without Mystical Agriculture. The families come with the MA crops; Fab Crops alone has none, and all its crops have tier 1.
 - Whether the translation key `family.<namespace>.<family>` is right for the name of a family: it was built so without a decision.
 - Every tag of the crop registry counts as a family. If crop tags are needed for something else later, families may need their own folder.
@@ -430,7 +431,7 @@ Fab Crops has no recipe at the moment. The first one, Ferrowheat, was removed wh
 
 **Built**, except for the button in the Crop Analyzer, which is **Planned**.
 
-- **Spawn:** weeds grow in empty crop sticks, simple and crossed, with a chance of 1 % per growth tick (about every 8 minutes). Nutrients in the empty sticks raise it: the chance is multiplied by `1 + 2 × Nutrients / 100`, so full sticks have 3 times the chance (setting `nutrient_spawn_bonus`). If one of the plants on the four sides is Underfed, the chance is 3 times as high again. Both stack: full sticks next to an Underfed plant have 9 %. Weeds in crossed sticks block breeding there.
+- **Spawn:** weeds grow in empty crop sticks, simple and crossed, with a chance of 0.5 % per growth tick (about every 17 minutes). Nutrients in the empty sticks raise it: the chance is multiplied by `1 + 2 × Nutrients / 100`, so full sticks have 3 times the chance (setting `nutrient_spawn_bonus`). If one of the plants on the four sides is Underfed, the chance is 3 times as high again. Both stack: full sticks next to an Underfed plant have 4.5 %. Weeds in crossed sticks block breeding there.
 - **Growing:** weeds grow in 3 stages and are fully grown after about 2 minutes. Only fully grown weeds spread, so the player has time to react.
 - **Spread:** a fully grown weed spreads with a chance of 5 % per growth tick to a random one of the four sides. Empty sticks there get a young weed, plants become *infested*. Only weeds spread; infested plants do not.
 - **Resilience** resists: the chance to infest a plant is `spread_chance × (1 − resilience × 0.1)`, using the expressed value. Resilience 10 is immune.
@@ -440,7 +441,7 @@ Fab Crops has no recipe at the moment. The first one, Ferrowheat, was removed wh
 - **Breaking** sticks with weeds drops the sticks as usual and Plant Fiber.
 - The Plant Fiber that the hoe and breaking give comes from the loot table of the block `fabcrops:weeds` (`loot_table/blocks/weeds.json`), in the stage the weeds have; an infested plant counts as fully grown weeds. This block is never placed in the world: it only gives the weeds their model and their drops.
 - **Plant Fiber** goes into the vanilla composter (data map `neoforge:compostables`, chance 30 %) and gives 5 Nutrients on crop sticks (data map `soil_additives`). There is no separate fertilizer item.
-- **Mulch:** crafted from 4 Plant Fiber. A right-click on crop sticks, with or without a plant, protects them for 20 minutes from new weeds and infestation. It does not work on sticks that already have weeds. A brown layer at the bottom of the sticks shows it (block state `mulched=true`), and Jade shows the time left. Using mulch on sticks whose mulch is still fresh does not use up the item.
+- **Mulch:** crafted from 4 Plant Fiber. A right-click on crop sticks, with or without a plant, protects them for 60 minutes from new weeds and infestation. It does not work on sticks that already have weeds. A brown layer at the bottom of the sticks shows it (block state `mulched=true`), and Jade shows the time left. Using mulch on sticks whose mulch is still fresh does not use up the item.
 - **Look:** weeds do not look like a crop. They are vines with their own texture that climb up the four sticks: a third of the height, two thirds, and up to the top when fully grown (models `weeds_stage0` to `weeds_stage2`, texture `block/weeds`). An infested plant has the fully grown vines on its sticks around the crop, so that players see it without Jade. Plant Fiber and Mulch have their own textures too.
 - **Jade:** shows "Weeds" as title with their growth, and a red "Infested" on plants.
 - **Crop Analyzer:** **built:** if a selected plant is infested, the forecast uses the higher mutation chances (stored on the item as `infested`). **Planned:** a second button "Infested" next to "With Fertilizer", so that the player can switch it. It needs a mockup first.
@@ -451,7 +452,7 @@ The section `weeds` of the settings file, with the defaults:
 ```json
 "weeds": {
   "enabled": true,
-  "spawn_chance": 0.01,
+  "spawn_chance": 0.005,
   "underfed_spawn_multiplier": 3.0,
   "growth_seconds": 120,
   "spread_chance": 0.05,
@@ -459,7 +460,7 @@ The section `weeds` of the settings file, with the defaults:
   "infested_yield_multiplier": 0.75,
   "infested_mutation_multiplier": 2.0,
   "block_chance_per_resilience": 0.1,
-  "mulch_seconds": 1200,
+  "mulch_seconds": 3600,
   "nutrient_spawn_bonus": 2.0,
   "nutrient_use_per_minute": 2.0
 }
@@ -501,6 +502,19 @@ The section `weeds` of the settings file, with the defaults:
 - Players craft it from a book and crop sticks. It is also in the creative tab.
 - It describes only what is built. The numbers in it are the defaults of the mod and do not follow changed settings.
 
+## Fab Core integration
+
+**Built** (0.23.0) for the crops; Fab Core's Latex item and machines are its part. Fab Crops gives Fab Core raw materials that only breeding provides, so that the two mods depend on each other. The first is rubber, which the modpack has no other source of; Fab Core processes it (see [Rubber](../../fab-core/docs/DESIGN.md#rubber) there).
+
+- **Decided:** the **Rubber Dandelion** (the real Russian dandelion, *Taraxacum kok-saghyz*, whose roots gave rubber in the Second World War) is bred from the vanilla dandelion. It is a crop that can only be bred and gives **Latex**. No tree is needed.
+- **Decided:** Yield gives more latex, so breeding pays off for Fab Core.
+- **Decided:** the vanilla dandelion becomes a crop of its own (`fabcrops:dandelion`, seed `minecraft:dandelion`). The crossbreeding recipe has two dandelions as parents and `requires` Yield 6 or more, as *kok-saghyz* was selected from dandelions. It needs no other mod and rewards breeding.
+- **Decided:** no gene for latex content; Yield covers it, and a new gene would change the genome of every crop for one crop.
+- **Decided:** the Latex item is `fabcore:latex` in Fab Core. The crop file of the Rubber Dandelion is in Fab Crops at `data/fabcore/fabcrops/crop/rubber_dandelion.json`, in the namespace of Fab Core like the crops of other mods, and only counts when Fab Core is loaded. Both mods still run alone.
+- **Built** (0.23.0): the crop `fabcrops:dandelion` (seed `minecraft:dandelion`, harvest 1 dandelion, 400 s at Growth 1), the crop `fabcore:rubber_dandelion` (bred only, seed bag with the Latex icon, harvest 2 `fabcore:latex`, 640 s) and the crossbreeding recipe `data/fabcore/fabcrops/crossbreeding/rubber_dandelion.json` (two dandelions, Yield 6 or more, chance 20 %), both with the condition `mod_loaded fabcore`. Game tests in `RubberDandelionGameTests`.
+- **Built:** both crops draw their plant from model-only blocks of Fab Crops (`fabcrops:dandelion`, `fabcrops:rubber_dandelion`, class `PlantModelBlock`, four stages by `age`), like the weeds: the vanilla dandelion has only one stage, and every crop must change its look while it grows. The textures are placeholders drawn in code (the Rubber Dandelion ripe with a milky white head).
+- **Open:** the values of both crops (growth time, harvest, default genome, the 20 % chance) are Claude's first proposals. Not yet seen in game: the plant looks, and the Rubber Dandelion with Fab Core installed (the development runs of Fab Crops do not load Fab Core, so the tests check the recipe file with carrots in place of the result).
+
 ## Modpack integration
 
 - **Built:** crops, crop families (tags), crossbreeding recipes, settings, soils, the crop sticks recipe and loot are data pack files. KubeJS should be able to change them, but this is **not tested** yet.
@@ -516,6 +530,6 @@ The section `weeds` of the settings file, with the defaults:
 4. **Done:** breeding with one parent (multiplying) and two parents, inheritance, mutation, the EMI view and Ferrowheat.
 5. **Done:** soil values in the crop sticks (moisture and nutrients), fertilized breeding, the Spade, and the trait Frugal.
 6. **Done:** the Crop Analyzer.
-7. **Done:** weeds, infested plants, Plant Fiber and Mulch; the EMI views Crop and Crossbreeding; crop families with tiers and their EMI view (0.21.0); the crops of Mystical Agriculture (0.22.0). **Next:** the Seed Analyzer and the "Infested" button in the Crop Analyzer.
+7. **Done:** weeds, infested plants, Plant Fiber and Mulch; the EMI views Crop and Crossbreeding; crop families with tiers and their EMI view (0.21.0); the crops of Mystical Agriculture (0.22.0); the Dandelion and the Rubber Dandelion for Fab Core (0.23.0). **Next:** the Seed Analyzer and the "Infested" button in the Crop Analyzer.
 8. About 15 crops in several tiers, with their own seed textures.
 9. Climate and traits; more vanilla crops; later trees and machines.

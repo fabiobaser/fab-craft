@@ -5,12 +5,12 @@ since: "0.3.0"
 items:
   - fabcrops:seed
 ---
-A plant grows on its own as long as its chunk is loaded. Most crops need 20 minutes at Growth 1. Each more point of
-[Growth](./genetics.md) makes them 15% faster. Plants without water or with too few nutrients grow slower, see [Soil](./soil.md). So do plants infested by
+A plant grows on its own as long as its chunk is loaded. Most crops need 8 minutes at Growth 1. Each more point of
+[Growth](./genetics.md) makes them 25% faster. Plants without water or with too few nutrients grow slower, see [Soil](./soil.md). So do plants infested by
 [weeds](./weeds.md).
 
 **Right-click** a ripe plant to harvest it. The plant stays in the sticks, keeps its genome and starts to grow again. Each
-point of [Yield](./genetics.md) above 1 gives 15% more items.
+point of [Yield](./genetics.md) above 1 gives 25% more items.
 
 A harvest gives no extra seeds. To get more plants, [breed](./breeding.md) them.
 
