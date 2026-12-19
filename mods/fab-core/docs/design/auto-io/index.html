@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hatch screen: Auto IO panel</title>
+<style>
+body{margin:0;padding:24px;background:#e8e6e1;font-family:system-ui,sans-serif;color:#333}
+h1{font-size:18px;font-weight:500;margin:0 0 4px}
+h2{font-size:14px;font-weight:500;margin:28px 0 6px}
+p{font-size:13px;color:#555;margin:0 0 10px;max-width:820px;line-height:1.45}
+p.lb{text-align:center;margin:0 0 8px;max-width:none}
+.row{display:flex;gap:40px;justify-content:center;flex-wrap:wrap}
+.sc{zoom:2;font-family:Consolas,monospace;font-size:8px;line-height:1;color:#404040;display:flex;align-items:flex-start;gap:2px;justify-content:center;margin-bottom:16px}
+.sc *{box-sizing:border-box}
+.pn{background:#c6c6c6;border:2px solid;border-color:#fff #555 #555 #fff;outline:1px solid #000}
+.sl{width:18px;height:18px;background:#8b8b8b;border:1px solid;border-color:#373737 #fff #fff #373737;position:relative;flex:none}
+.sl b{position:absolute;right:0;bottom:0;color:#fff;font-weight:400;text-shadow:1px 1px #3f3f3f}
+.sl i{position:absolute;inset:3px;background:#6b6b6b}
+.hd{width:20px;height:20px;background:#c6c6c6;border:1px solid;border-color:#fff #555 #555 #fff;outline:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:bold;flex:none}
+.hd.open{background:#d8d8d8}
+.btn{height:12px;padding:0 4px;background:#c6c6c6;border:1px solid;border-color:#fff #555 #555 #fff;display:inline-flex;align-items:center;justify-content:center}
+.btn.off{color:#9a9a9a;background:#b4b4b4;border-color:#888 #ddd #ddd #888}
+.col{display:flex;flex-direction:column;gap:2px;margin:4px 0}
+.inv{display:flex;flex-direction:column}
+/* the cube net */
+.net{display:grid;grid-template-columns:repeat(4,20px);grid-template-rows:repeat(3,20px);gap:2px}
+.face{width:20px;height:20px;border:1px solid;border-color:#373737 #fff #fff #373737;background:#8b8b8b;position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.face svg{width:16px;height:16px}
+.face.locked{cursor:not-allowed;background:repeating-linear-gradient(45deg,#7a7a7a 0 2px,#8b8b8b 2px 4px)}
+.face .k{position:absolute;left:1px;top:1px;font-size:5px;color:#fff;text-shadow:1px 1px #3f3f3f}
+.tip{position:absolute;background:#100010;border:1px solid #2a0a5a;color:#fff;padding:3px 4px;white-space:nowrap;font-size:8px;z-index:3;line-height:1.3}
+.tip .g{color:#aaa}
+.legend{display:flex;flex-direction:column;gap:3px}
+.legend div{display:flex;align-items:center;gap:3px}
+.legend .face{width:12px;height:12px;cursor:default}
+.legend .face svg{width:10px;height:10px}
+/* the world sketch */
+.world{display:grid;grid-template-columns:repeat(7,72px);grid-template-rows:repeat(4,72px);gap:0;margin:0 auto 10px;width:max-content;border:1px solid #bbb}
+.world div{border:1px solid #fff3;display:flex;align-items:center;justify-content:center;font-size:10px;text-align:center;line-height:1.1;position:relative}
+.cs{background:#6e6a66;color:#eee}
+.cs2{background:#7d6f5a;color:#eee}
+.ctl{background:#4b4540;color:#fff;font-weight:600}
+.air{background:#f4f3ef;color:#aaa}
+.ht{background:#6e6a66;color:#fff;font-weight:600}
+.ht{flex-direction:column;gap:4px}
+.ht::before{content:"";width:22px;height:22px;border:3px solid #e3c63a;background:#3a3633;box-sizing:border-box}
+.ht span{font-size:10px}
+.arrow{position:absolute;font-size:18px;color:#c79a00;z-index:2;font-weight:700}
+table{border-collapse:collapse;font-size:13px;margin:6px 0 0}
+td,th{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#ddd;font-weight:500}
+</style>
+</head>
+<body>
+<h1>Hatch screen: Auto IO panel</h1>
+<p>Fab Core's own auto IO panel for hatches, in place of MBD2's <code>auto_io_panel</code>. A side tab (<b>IO</b>) on the right of every hatch screen that has a direction. Each of the six sides is only <b>on</b> or <b>off</b>; what an active side does follows the hatch: an input hatch pulls from the neighbour, an output hatch pushes into it. Sides that face a block of the same machine are locked. Click a side in the mockups to switch it; hover for the tooltip. The hatch screen already shows the rework: no type buttons, only the direction.</p>
+
+<h2>1 · Hatch screen, panel closed</h2>
+<div class="sc">
+<div class="pn" style="width:176px;padding:6px;display:flex;flex-direction:column;gap:5px">
+<span>Crude Chemical Output Hatch</span>
+<div style="display:flex;justify-content:center;gap:8px;align-items:center">
+<div style="width:18px;height:52px;background:#8b8b8b;border:1px solid;border-color:#373737 #fff #fff #373737;display:flex;align-items:flex-end"><div style="width:100%;height:55%;background:#e3c63a"></div></div>
+<span style="color:#666">Steam<br>4,400 / 8,000 mB</span>
+</div>
+<span>Direction</span>
+<div style="display:flex;gap:2px"><span class="btn">Input</span><span class="btn off">Output</span></div>
+<div class="inv"></div>
+</div>
+<div class="col"><div class="hd" style="color:#c79a00">IO</div></div>
+</div>
+
+<h2>2 · Panel open: output hatch (pushes)</h2>
+<p>A crude chemical output hatch in the wall of a Boiler. Back and Left face the Boiler's own casing (locked). Front faces a Jaw Crusher's input hatch, Right a wall of air, Top and Bottom other blocks. Defaults: every side that faces out is on; the player has switched Right off here.</p>
+<div class="sc" id="out"></div>
+
+<h2>3 · Panel open: input hatch (pulls)</h2>
+<p>The same panel on the Jaw Crusher's crude chemical input hatch on the other side. The arrows point into the hatch, as on its texture. Its Front faces the Boiler's output hatch.</p>
+<div class="sc" id="in"></div>
+
+<div class="row">
+<div>
+<p class="lb">Legend</p>
+<div class="sc" style="zoom:2;margin:0"><div class="legend" id="legend"></div></div>
+</div>
+</div>
+
+<h2>4 · In the world: steam before steel</h2>
+<p>Seen from above. The Boiler's output hatch and the Jaw Crusher's input hatch touch; auto IO moves the steam across. Both hatches may have the shared side on: the output pushes, the input pulls, steam only flows from output to input (an input hatch never gives, an output hatch never takes), so nothing moves back. <b>Open:</b> whether one of the two sides should switch off by itself.</p>
+<div class="world" id="world"></div>
+
+<h2>What the panel shows</h2>
+<table>
+<tr><th>Part</th><th>Content</th></tr>
+<tr><td>Title</td><td>"Auto IO" and the hatch's direction in words: "Pushes into neighbours" / "Pulls from neighbours"</td></tr>
+<tr><td>Cube net</td><td>Front in the middle, Left / Right beside it, Back far right, Top above, Bottom below. Front = the side the player faced when placing the hatch, so the net matches what they see when standing in front of it</td></tr>
+<tr><td>Side, on</td><td>The arrow of the hatch texture in the type colour (out for output, in for input)</td></tr>
+<tr><td>Side, off</td><td>Grey, no arrow</td></tr>
+<tr><td>Side, locked</td><td>Hatched, a small lock; cannot be clicked. Faces a block of the same machine</td></tr>
+<tr><td>Tooltip</td><td>Side name, neighbour block (and its machine, if it is a hatch), state; for a locked side "Part of this machine"</td></tr>
+<tr><td>Footer</td><td>"Every 1 s, as much as fits": read only, from the JSON of the hatch type</td></tr>
+<tr><td>Buttons</td><td>All on / All off (locked sides stay locked)</td></tr>
+</table>
+
+<script>
+var COL='#c79a00';
+function arrow(dir,c){ // dir: 'out' | 'in': like the hatch texture, a port with four arrows pointing out or in
+  var o= dir==='out'
+   ? 'M6 3 L8 1 L10 3 M6 13 L8 15 L10 13 M3 6 L1 8 L3 10 M13 6 L15 8 L13 10'
+   : 'M6 1 L8 3 L10 1 M6 15 L8 13 L10 15 M1 6 L3 8 L1 10 M15 6 L13 8 L15 10';
+  return '<svg viewBox="0 0 16 16"><rect x="5" y="5" width="6" height="6" fill="#3a3633" stroke="'+c+'" stroke-width="1.2"/>'+
+    '<path d="'+o+'" stroke="'+c+'" stroke-width="1.4" fill="none"/></svg>';
+}
+function lock(){return '<svg viewBox="0 0 16 16"><rect x="4" y="7" width="8" height="6" fill="#3f3f3f"/><path d="M5.5 7 V5 a2.5 2.5 0 0 1 5 0 V7" stroke="#3f3f3f" stroke-width="1.5" fill="none"/></svg>';}
+var POS={Top:[2,1],Left:[1,2],Front:[2,2],Right:[3,2],Back:[4,2],Bottom:[2,3]};
+function panel(id,title,hatch,dir,sides){
+  var el=document.getElementById(id);
+  var net='';
+  Object.keys(POS).forEach(function(s){
+    var p=POS[s],st=sides[s];
+    net+='<div class="face '+(st.state==='locked'?'locked':'')+'" data-s="'+s+'" style="grid-column:'+p[0]+';grid-row:'+p[1]+'"><span class="k">'+s[0]+'</span>'+
+      (st.state==='locked'?lock():st.state==='on'?arrow(dir,COL):'')+'</div>';
+  });
+  el.innerHTML=
+   '<div class="pn" style="width:176px;height:186px;padding:6px;display:flex;flex-direction:column;gap:5px"><span>'+hatch+'</span><span style="color:#888">…</span></div>'+
+   '<div class="col" style="flex-direction:row;align-items:flex-start;gap:2px"><div class="hd open" style="color:#c79a00">IO</div>'+
+   '<div class="pn" style="padding:5px;display:flex;flex-direction:column;gap:4px;width:118px;position:relative">'+
+   '<span>Auto IO</span><span style="color:#666">'+(dir==='out'?'Pushes into neighbours':'Pulls from neighbours')+'</span>'+
+   '<div class="net">'+net+'</div>'+
+   '<div style="display:flex;gap:2px"><span class="btn">All on</span><span class="btn">All off</span></div>'+
+   '<span style="color:#777">Every 1 s, as much as fits</span></div></div>';
+  var box=el.querySelector('.pn:last-child');
+  el.querySelectorAll('.face').forEach(function(f){
+    var s=f.dataset.s;
+    f.onclick=function(){var st=sides[s];if(st.state==='locked')return;st.state=st.state==='on'?'off':'on';panel(id,title,hatch,dir,sides);};
+    f.onmouseenter=function(){
+      var st=sides[s],t=document.createElement('div');t.className='tip';
+      t.innerHTML=s+'<br><span class="g">'+st.nb+'</span><br>'+(st.state==='locked'?'<span style="color:#ff8080">Part of this machine</span>':st.state==='on'?'<span style="color:#7f7">'+(dir==='out'?'Pushes':'Pulls')+'</span>':'<span class="g">Off</span>');
+      t.style.left=(f.offsetLeft+22)+'px';t.style.top=(f.offsetTop)+'px';box.appendChild(t);f._t=t;};
+    f.onmouseleave=function(){if(f._t)f._t.remove();};
+  });
+}
+panel('out','','Crude Chemical Output Hatch','out',{
+  Front:{state:'on',nb:'Jaw Crusher · Crude Chemical Input Hatch'},
+  Left:{state:'locked',nb:'Riveted Iron Casing (Boiler)'},
+  Back:{state:'locked',nb:'Riveted Iron Casing (Boiler)'},
+  Right:{state:'off',nb:'Air'},
+  Top:{state:'on',nb:'Air'},
+  Bottom:{state:'on',nb:'Stone'}});
+panel('in','','Crude Chemical Input Hatch','in',{
+  Front:{state:'on',nb:'Boiler · Crude Chemical Output Hatch'},
+  Left:{state:'locked',nb:'Riveted Iron Casing (Jaw Crusher)'},
+  Back:{state:'locked',nb:'Riveted Iron Casing (Jaw Crusher)'},
+  Right:{state:'locked',nb:'Riveted Iron Casing (Jaw Crusher)'},
+  Top:{state:'on',nb:'Air'},
+  Bottom:{state:'on',nb:'Stone'}});
+document.getElementById('legend').innerHTML=
+  '<div><span class="face">'+arrow('out',COL)+'</span>On, output hatch: pushes</div>'+
+  '<div><span class="face">'+arrow('in',COL)+'</span>On, input hatch: pulls</div>'+
+  '<div><span class="face"></span>Off</div>'+
+  '<div><span class="face locked">'+lock()+'</span>Locked: faces this machine</div>';
+// world sketch, 7 x 4
+var W=[
+ 'air','air','air','air','air','air','air',
+ 'cs','cs','ho','hi','cs2','cs2','air',
+ 'cs','ctl','cs','cs2','ctl2','cs2','air',
+ 'cs','cs','cs','cs2','cs2','cs2','air'];
+var lab={air:'',cs:'Boiler',cs2:'Jaw Crusher',ctl:'Boiler controller',ctl2:'Jaw Crusher controller',ho:'<span>Output<br>hatch</span>',hi:'<span>Input<br>hatch</span>'};
+var cls={air:'air',cs:'cs',cs2:'cs2',ctl:'ctl',ctl2:'ctl',ho:'ht',hi:'ht'};
+document.getElementById('world').innerHTML=W.map(function(k,i){
+  return '<div class="'+cls[k]+'">'+lab[k]+(i===9?'<span class="arrow" style="right:-11px;top:2px">&#10148;</span><span style="position:absolute;top:-22px;right:-30px;color:#8a6d00;font-size:11px;font-weight:600;white-space:nowrap">steam</span>':'')+'</div>';}).join('');
+document.querySelectorAll('.inv').forEach(function(e){var h='';for(var r=0;r<3;r++){h+='<div style="display:flex">'+'<div class="sl"></div>'.repeat(9)+'</div>'}h+='<div style="display:flex;margin-top:2px">'+'<div class="sl"></div>'.repeat(9)+'</div>';e.innerHTML=h});
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ME Output Hatch: screen mockup</title>
+<style>
+body{margin:0;padding:24px;background:#e8e6e1;font-family:system-ui,sans-serif;color:#333}
+h1{font-size:18px;font-weight:500;margin:0 0 4px}
+h2{font-size:14px;font-weight:500;margin:28px 0 6px}
+p{font-size:13px;color:#555;margin:0 0 10px;max-width:820px;line-height:1.45}
+p.lb{text-align:center;margin:0 0 8px;max-width:none}
+.row{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;align-items:flex-start}
+.sc{zoom:2;font-family:Consolas,monospace;font-size:8px;line-height:1;color:#404040;display:flex;align-items:flex-start;gap:2px;justify-content:center;margin-bottom:16px}
+.sc *{box-sizing:border-box}
+.pn{background:#c6c6c6;border:2px solid;border-color:#fff #555 #555 #fff;outline:1px solid #000;width:176px;padding:6px;display:flex;flex-direction:column;gap:4px;position:relative}
+.sl{width:18px;height:18px;background:#8b8b8b;border:1px solid;border-color:#373737 #fff #fff #373737;position:relative;flex:none;display:flex;align-items:center;justify-content:center}
+.sl b{position:absolute;right:0;bottom:-1px;color:#fff;font-weight:400;font-size:7px;text-shadow:1px 1px #3f3f3f}
+.sl i{width:12px;height:12px;display:block}
+.sl.cell{width:22px;height:22px}
+.sl.cell i{width:14px;height:16px;background:linear-gradient(#5a5a5a 0 30%,#9a9a9a 30% 100%);border:1px solid #2a2a2a}
+.sl.cell.fl i{background:linear-gradient(#5a5a5a 0 30%,#5fb4d8 30% 100%)}
+.sl.empty::after{content:"";width:12px;height:14px;border:1px dashed #6a6a6a}
+.bar{height:5px;background:#555;border:1px solid #373737;position:relative;width:90px}
+.bar span{position:absolute;left:0;top:0;bottom:0;background:#4fb34f}
+.bar.warn span{background:#d9a23b}.bar.full span{background:#c84b3c}
+.st{display:flex;align-items:center;gap:3px}
+.dot{width:5px;height:5px;border-radius:50%;flex:none}
+.g{color:#6a6a6a}
+.grid{display:grid;grid-template-columns:repeat(9,18px)}
+.inv{display:flex;flex-direction:column;margin-top:2px}
+.tip{position:absolute;background:#100010;border:1px solid #2a0a5a;color:#fff;padding:3px 4px;white-space:nowrap;font-size:8px;z-index:3;line-height:1.35}
+.tip .g{color:#aaa}
+.tabs button{font:inherit;font-size:13px;padding:4px 10px;margin-right:4px;border:1px solid #999;background:#f4f3ef;cursor:pointer}
+.tabs button.on{background:#333;color:#fff}
+table{border-collapse:collapse;font-size:13px;margin:6px 0 0;max-width:900px}
+td,th{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#ddd;font-weight:500}
+</style>
+</head>
+<body>
+<h1>ME Output Hatch: screen</h1>
+<p>An aluminium hatch with one slot for an AE2 storage cell (decided in the sheet). The machine puts its products into the cell; the hatch moves them from the cell into the ME network over its own grid node (it needs a channel). While the network is offline or full, the cell is a buffer; when the cell is full, the machine waits. No direction buttons and no IO tab: the hatch only gives, and only to the network. The cell can be taken out only while the hatch is not working into it (as an AE2 drive does).</p>
+
+<h2>1 · The states (click to switch)</h2>
+<div class="tabs" id="tabs"></div>
+<div class="sc" id="one" style="margin-top:12px"></div>
+<p id="note"></p>
+
+<h2>2 · Variant B: two cell slots</h2>
+<p>For machines with item and fluid products, one cell slot means a second ME Output Hatch. Variant B gives the hatch an item cell slot and a fluid cell slot (a chemical cell with Applied Mekanistics goes into the second). Each slot only takes cells of its kind.</p>
+<div class="sc" id="two"></div>
+
+<h2>3 · On the machine screen</h2>
+<p>When a recipe's products do not fit into the cell (simulated insert), the machine does not start and shows the reason in the place where it says <i>Waiting: Not enough energy</i> today. The Hatches tab lists the hatch with its cell's fill.</p>
+<div class="sc"><div class="pn" style="width:176px"><span>Jaw Crusher</span><div class="st"><span class="dot" style="background:#c84b3c"></span><span>Waiting: ME Output Hatch full</span></div></div></div>
+
+<h2>4 · Open questions</h2>
+<table>
+<tr><th>Question</th><th>Proposal</th></tr>
+<tr><td>One cell slot or two (variant B)?</td><td>One (section 1): simpler, and a machine with fluid products takes a second hatch. Two if fluid products are common.</td></tr>
+<tr><td>How much does the hatch move into the network?</td><td>Everything in the cell, every 20 ticks, as long as the network takes it; set in <code>hatches.json</code> (<code>me_output</code>: <code>interval</code>, <code>max_per_move</code>, default unlimited), so a modpack can slow it down.</td></tr>
+<tr><td>Without a cell?</td><td>The machine waits (nothing fits). The screen says "Insert a storage cell".</td></tr>
+<tr><td>Partitioned cell?</td><td>Honoured: a product the cell's partition does not allow does not fit, so the machine waits, or uses another output hatch if it has one.</td></tr>
+<tr><td>Does the hatch keep its cell when it is broken?</td><td>The cell drops as an item with its contents (an AE2 cell keeps what it holds).</td></tr>
+</table>
+
+<script>
+var ITEMS={iron:'#c9c9c9',slag:'#6b5a4a',sand:'#dbcf9a',water:'#3f76e4'};
+function slot(c,n){return '<div class="sl">'+(c?'<i style="background:'+c+'"></i>':'')+(n?'<b>'+n+'</b>':'')+'</div>';}
+function inv(){var h='';for(var r=0;r<3;r++)h+='<div style="display:flex">'+slot().repeat(9)+'</div>';return h+'<div style="display:flex;margin-top:2px">'+slot().repeat(9)+'</div>';}
+function cellBlock(label,cell,used,types,contents,kind){
+  var pct=cell?used/1024*100:0,cls=pct>=100?'full':pct>80?'warn':'';
+  var grid='';for(var i=0;i<9;i++){var c=contents[i];grid+=c?slot(ITEMS[c[0]],c[1]):slot();}
+  return '<div style="display:flex;gap:5px;align-items:center">'+
+    '<div class="sl cell '+(cell?'':'empty')+' '+(kind==='fl'?'fl':'')+'">'+(cell?'<i></i>':'')+'</div>'+
+    '<div style="display:flex;flex-direction:column;gap:2px">'+
+      '<span>'+(cell?label:'<span class="g">Insert a storage cell</span>')+'</span>'+
+      (cell?'<div class="bar '+cls+'"><span style="width:'+Math.min(pct,100)+'%"></span></div><span class="g">'+used+' / 1,024 bytes · '+types+' / 63 types</span>':'')+
+    '</div></div>'+
+    '<span class="g" style="margin-top:2px">In the cell</span><div class="grid">'+grid+'</div>';
+}
+var STATES={
+  online:{name:'Online',dot:'#4fb34f',text:'Online · moves into the network',used:96,contents:[['iron',12],['slag',3]],
+    note:'Normal work: the cell is almost empty, because the hatch moves everything into the network every second.'},
+  offline:{name:'Offline',dot:'#d9a23b',text:'No network · keeps products in the cell',used:812,contents:[['iron','2k'],['slag',412],['sand',96]],
+    note:'The network is off (no power, no channel) or full: the products stay in the cell, and the machine goes on while they fit.'},
+  full:{name:'Cell full',dot:'#c84b3c',text:'Cell full · the machine waits',used:1024,contents:[['iron','2.5k'],['slag',640],['sand',320]],
+    note:'Nothing more fits: the machine does not start its next recipe until the network takes products again or the player empties the cell.'},
+  nocell:{name:'No cell',dot:'#c84b3c',text:'No cell · the machine waits',used:0,contents:[],
+    note:'Without a cell nothing fits, so the machine waits.'}
+};
+function screen(s,two){
+  var st=STATES[s];
+  var body=two?
+    cellBlock('1k ME Item Storage Cell',true,st.used,st.contents.length,st.contents,'it')+cellBlock('1k ME Fluid Storage Cell',true,128,1,[['water','4B']],'fl'):
+    cellBlock('1k ME Item Storage Cell',s!=='nocell',st.used,st.contents.length,st.contents,'it');
+  return '<div class="pn"><span>ME Output Hatch</span>'+body+
+    '<div class="st" style="margin-top:2px"><span class="dot" style="background:'+st.dot+'"></span><span>'+st.text+'</span></div>'+
+    '<div class="inv">'+inv()+'</div></div>';
+}
+var tabs=document.getElementById('tabs');
+Object.keys(STATES).forEach(function(k,i){
+  var b=document.createElement('button');b.textContent=STATES[k].name;b.onclick=function(){show(k);};b.dataset.k=k;tabs.appendChild(b);
+});
+function show(k){
+  document.getElementById('one').innerHTML=screen(k,false);
+  document.getElementById('note').textContent=STATES[k].note;
+  tabs.querySelectorAll('button').forEach(function(b){b.className=b.dataset.k===k?'on':'';});
+}
+show('online');
+document.getElementById('two').innerHTML=screen('online',true);
+</script>
+</body>
+</html>

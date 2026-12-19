@@ -39,6 +39,13 @@ Shared items, blocks and systems for the other fab mods.
     side="BOTH"
 
 [[dependencies.${mod_id}]]
+    modId="ae2"
+    type="required"
+    versionRange="[19.2,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
     modId="create"
     type="optional"
     versionRange="[6.0.10,)"
@@ -47,8 +54,15 @@ Shared items, blocks and systems for the other fab mods.
 
 [[dependencies.${mod_id}]]
     modId="mekanism"
-    type="optional"
+    type="required"
     versionRange="[10.7,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="appmek"
+    type="required"
+    versionRange="[1.6,)"
     ordering="NONE"
     side="BOTH"
 

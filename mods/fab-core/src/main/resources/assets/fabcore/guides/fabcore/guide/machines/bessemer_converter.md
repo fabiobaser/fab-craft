@@ -1,16 +1,16 @@
 ---
 navigation:
   parent: stage-4.md
-  title: Converter
-  icon: fabcore:converter
+  title: Bessemer Converter
+  icon: fabcore:bessemer_converter
   position: 5
 item_ids:
-  - fabcore:converter
+  - fabcore:bessemer_converter
 ---
 
-# Converter
+# Bessemer Converter
 
-The Converter is the gate machine of stage 4. It blows oxygen through pig iron and turns it into steel.
+The Bessemer Converter is the gate machine of stage 4. It blows air through pig iron and turns it into steel.
 
 ## How it works
 
@@ -24,24 +24,25 @@ hotter while it is blown. After about 20 minutes the steel is ready and is poure
 Henry Bessemer blew air through the bottom of the vessel in 1856. Modern steel works blow pure oxygen from a lance onto
 the melt, which is faster and keeps nitrogen out of the steel.
 
-In the game, the Converter takes oxygen as a Mekanism gas and runs on FE. While it works, the vessel rocks on its
-trunnions, flames flare from the mouth and the melt glows.
+In the game, the Bessemer Converter works the way Bessemer's did: it blows Compressed Air from the
+[Blowing Engine](blowing_engine.md) through the melt and needs no fuel and no electricity. While it works, the vessel rocks on its trunnions, flames
+flare from the mouth and the melt glows.
 
 ## Building it
 
 <GameScene zoom="2.2" interactive={true}>
-  <ImportStructure src="scenes/converter_structure.snbt" />
+  <ImportStructure src="scenes/bessemer_converter_structure.snbt" />
 </GameScene>
 
-The Converter is 3 × 4 × 3 blocks (width × height × depth) of <ItemLink id="fabcore:riveted_iron_casing" />. The centre
+The Bessemer Converter is 3 × 4 × 3 blocks (width × height × depth) of <ItemLink id="fabcore:riveted_iron_casing" />. The centre
 blocks of the second and third layer may be anything, also air.
 
-Place the controller, <ItemLink id="fabcore:converter" />, in the middle of the front bottom row. It forms by itself.
+Place the controller, <ItemLink id="fabcore:bessemer_converter" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
 
 <GameScene zoom="2.2" interactive={true}>
-  <ImportStructure src="scenes/converter_formed.snbt" />
+  <ImportStructure src="scenes/bessemer_converter_formed.snbt" />
 </GameScene>
 
 Formed, the machine keeps its blocks. The Riveted Iron Casing blocks join into one frame: the bevelled edge stays only
@@ -50,17 +51,14 @@ around the outside, and each block keeps its own pattern. The controller in fron
 ## Inputs and outputs
 
 - 1 input slot
-- 1 gas tank of 16 000 mB for oxygen
+- 1 fluid tank of 8000 mB for Compressed Air
 - 2 output slots
-- FE storage of 51 200 FE
-
-Oxygen comes from Mekanism, for example from an Electrolytic Separator that splits water.
 
 ## Recipes
 
-| Input | Output | Time | Power |
-|---|---|---|---|
-| 4 <ItemLink id="fabcore:pig_iron" /> + 1000 mB Oxygen | 4 <ItemLink id="ftbmaterials:steel_ingot" />, <ItemLink id="fabcore:slag" /> | 20 s | 256 FE/t |
+| Input | Output | Time |
+|---|---|---|
+| 4 <ItemLink id="fabcore:pig_iron" /> + 2000 mB Compressed Air | 4 <ItemLink id="ftbmaterials:steel_ingot" />, <ItemLink id="fabcore:slag" /> | 20 s |
 
 Before: [Blast Furnace](blast_furnace.md). Next: [Steam Hammer](steam_hammer.md), and stage 5:
 [Ball Mill](ball_mill.md)

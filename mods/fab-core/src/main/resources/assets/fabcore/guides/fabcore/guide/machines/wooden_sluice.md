@@ -22,8 +22,9 @@ years, because they need nothing but wood and a stream.
 
 The sluice does not change the ore chemically. It only sorts by weight, so what is left is richer in metal.
 
-In the game, the sluice takes raw ore and water and gives ore chunks. While it works, water runs down the chute, the
-chute shakes, and you hear water and washed gravel.
+In the game, the sluice takes ore chunks and water and gives ore clusters. It is driven by Create rotation: early on, a
+<ItemLink id="create:hand_crank" /> that you turn by hand, later any Create rotation. While it works, water runs down the
+chute, the chute shakes, and you hear water and washed gravel. Right-click it to open its screen.
 
 ## Building it
 
@@ -32,20 +33,22 @@ chute shakes, and you hear water and washed gravel.
   <IsometricCamera yaw="195" pitch="30" />
 </GameScene>
 
-The Wooden Sluice is 1 block wide, 1 high and 2 deep:
+The Wooden Sluice is 1 block wide, 1 high and 3 deep:
 
 - the controller, <ItemLink id="fabcore:wooden_sluice" />, in front;
-- a bottom <ItemLink id="minecraft:oak_slab" /> directly behind it.
+- a bottom <ItemLink id="minecraft:oak_slab" /> directly behind it;
+- a <ItemLink id="create:shaft" /> behind the slab, lying north to south.
 
-It forms by itself. When it is formed, the slab is hidden under the chute, and a click on the slab also opens the
-screen.
+It forms by itself. When it is formed, the slab is hidden under the chute, you can open its screen from the slab too,
+and the shaft becomes the sluice's rotation input; breaking the sluice turns it back into a shaft. Put a
+<ItemLink id="create:hand_crank" /> on the back end of the shaft and turn it, or connect other Create rotation there.
 
 ## Formed
 
 <GameScene zoom="4.0" interactive={true}>
   <ImportStructure src="scenes/wooden_sluice_formed.snbt" />
   <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="1" y="1" z="2" />
+  <Entity id="minecraft:marker" x="1" y="1" z="3" />
   <IsometricCamera yaw="195" pitch="30" />
 </GameScene>
 
@@ -54,14 +57,16 @@ the chute shakes.
 
 ## Inputs and outputs
 
-- 1 input slot for ore
+- 1 input slot for ore chunks
 - 1 water tank of 1000 mB
 - 1 output slot
+- Create rotation through the shaft: at least 1 RPM, at most 64 RPM, 4 su per RPM (a Hand Crank is enough)
 
 ## Recipes
 
 | Input | Output | Time |
 |---|---|---|
-| <ItemLink id="minecraft:raw_iron" /> + 100 mB Water | <ItemLink id="ftbmaterials:iron_chunk" /> | 5 s |
+| <ItemLink id="ftbmaterials:iron_chunk" /> + 100 mB Water | <ItemLink id="ftbmaterials:iron_cluster" /> | 5 s |
+| <ItemLink id="ftbmaterials:copper_chunk" /> + 100 mB Water | <ItemLink id="ftbmaterials:copper_cluster" /> | 5 s |
 
 Next: [Stamp Mill](stamp_mill.md), [Clay Kiln](clay_kiln.md)

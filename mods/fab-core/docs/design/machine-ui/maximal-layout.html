@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Machine screen: maximal layout</title>
+<style>
+body{margin:0;padding:24px;background:#e8e6e1;font-family:system-ui,sans-serif;color:#333}
+h1{font-size:18px;font-weight:500;margin:0 0 4px}
+p.lb{font-size:13px;color:#666;margin:0 0 12px;text-align:center}
+.sc{zoom:2;font-family:Consolas,monospace;font-size:8px;line-height:1;color:#404040;display:flex;align-items:flex-start;gap:2px;justify-content:center;margin-bottom:24px}
+.sc *{box-sizing:border-box}
+.pn{background:#c6c6c6;border:2px solid;border-color:#fff #555 #555 #fff;outline:1px solid #000}
+.sl{width:18px;height:18px;background:#8b8b8b;border:1px solid;border-color:#373737 #fff #fff #373737;position:relative;flex:none}
+.sl b{position:absolute;right:0;bottom:0;color:#fff;font-weight:400;text-shadow:1px 1px #3f3f3f}
+.sl i{position:absolute;inset:3px;background:#6b6b6b}
+.bar{width:10px;height:52px;background:#8b8b8b;border:1px solid;border-color:#373737 #fff #fff #373737;padding:1px;display:flex;align-items:flex-end;flex:none}
+.bar>div{width:100%}
+.hb{height:8px;background:#8b8b8b;border:1px solid;border-color:#373737 #fff #fff #373737;padding:1px}
+.tk{width:18px;height:52px;background:#8b8b8b;border:1px solid;border-color:#373737 #fff #fff #373737;display:flex;align-items:flex-end;flex:none}
+.tk>div{width:100%}
+.hd{width:20px;height:20px;background:#c6c6c6;border:1px solid;border-color:#fff #555 #555 #fff;outline:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:bold;flex:none}
+.chip{background:#b0b0b0;padding:1px 3px}
+.sb{width:11px;height:11px;background:#c6c6c6;border:1px solid;border-color:#fff #555 #555 #fff;display:flex;align-items:center;justify-content:center;font-size:7px;flex:none}
+.btn{width:24px;height:10px;background:#c6c6c6;border:1px solid;border-color:#fff #555 #555 #fff;display:flex;align-items:center;justify-content:center}
+.col{display:flex;flex-direction:column;gap:2px;align-self:stretch;margin:4px 0}
+</style>
+</head>
+<body>
+<h1>Machine screen: maximal layout</h1>
+<p style="font-size:13px;color:#666;margin:0 0 20px">Left: Rotation (above), Energy. Right: Hatches, Void, and Redstone at the bottom. In the screen: power switch (header), lock (below the progress text).</p>
+<p class="lb">All panels closed</p>
+<div class="sc">
+<div class="col" style="justify-content:flex-end"><div class="hd" style="color:#b07a2a">ROT</div><div class="hd" style="color:#2e9d2e">FE</div></div>
+<div class="pn" style="width:204px;padding:5px;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;height:11px;gap:3px"><span>Example Machine</span><span style="flex:1"></span>
+<span class="sb" style="color:#2e7d32">&#9211;</span>
+<span style="background:#8b8b8b;color:#fff;height:11px;padding:0 3px;display:flex;align-items:center;gap:3px"><span style="width:4px;height:4px;background:#5ee05e"></span>Working</span></div>
+<div style="display:flex;align-items:center;gap:6px;height:54px">
+<div style="display:flex;align-items:center;gap:2px"><div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:11px;color:#e07b24;height:14px">&#9650;</span><div class="sl"><i></i><b>37</b></div></div><div class="bar"><div style="height:70%;background:#3fbf3f"></div></div><div class="bar"><div style="height:45%;background:#e07b24"></div></div></div>
+<div style="display:flex;align-items:center;gap:2px"><div><div class="sl"><i></i></div><div class="sl"></div></div><div class="tk"><div style="height:60%;background:#36c3d3"></div></div></div>
+<div style="flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px"><span>62% · 3.1 s</span><span class="sb" style="width:14px;height:14px;color:#185FA5">&#128274;</span></div>
+<div style="display:flex;align-items:center;gap:2px"><div class="sl"><i></i><b>4</b></div><div class="tk"><div style="height:30%;background:#e3c63a"></div></div></div>
+</div>
+<div style="display:flex;gap:3px"><span class="chip">Parallel x4</span><span class="chip">Columns 3</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span>Inventory</span><div class="inv"></div></div>
+</div>
+<div class="col"><div class="hd" style="color:#9b5de5">HAT</div><div class="hd" style="color:#7b1fa2">VOID</div><span style="flex:1"></span><div class="hd" style="color:#d32f2f">RS</div></div>
+</div>
+<p class="lb">Rotation panel open</p>
+<div class="sc">
+<div class="col" style="justify-content:flex-end;align-items:flex-end"><div style="display:flex;gap:2px;align-items:flex-end">
+<div class="pn" style="padding:5px;display:flex;flex-direction:column;gap:3px;width:132px"><span>Rotation</span>
+<span>Speed: 48 / 256 RPM</span><div class="hb"><div style="height:100%;width:19%;background:#d8a24a"></div></div>
+<span>Stress: 1,536 / 2,048 su</span><div class="hb"><div style="height:100%;width:75%;background:#d8a24a"></div></div>
+<div style="width:122px;height:30px;padding:1px;background:#22272b;display:flex;align-items:flex-end"><div style="flex:1"></div><div style="width:4px;height:22px;background:#d8a24a"></div><div style="width:4px;height:26px;background:#d8a24a"></div><div style="width:4px;height:28px;background:#d8a24a"></div><div style="width:4px;height:28px;background:#d8a24a"></div><div style="width:4px;height:28px;background:#d8a24a"></div></div>
+<div style="display:flex;gap:2px"><div class="btn" style="color:#d8a24a;background:#555">30s</div><div class="btn">2m</div><div class="btn">10m</div></div></div>
+<div class="hd" style="color:#b07a2a">ROT</div></div><div class="hd" style="color:#2e9d2e">FE</div></div>
+<div class="pn" style="width:204px;height:190px;padding:5px"><span>Example Machine</span></div>
+<div class="col"><div class="hd" style="color:#9b5de5">HAT</div><div class="hd" style="color:#7b1fa2">VOID</div><span style="flex:1"></span><div class="hd" style="color:#d32f2f">RS</div></div>
+</div>
+<script>
+document.querySelectorAll('.inv').forEach(function(e){var h='';for(var r=0;r<3;r++){h+='<div style="display:flex">'+'<div class="sl"></div>'.repeat(9)+'</div>'}h+='<div style="display:flex;margin-top:2px">'+'<div class="sl"></div>'.repeat(9)+'</div>';e.innerHTML=h})
+</script>
+</body>
+</html>

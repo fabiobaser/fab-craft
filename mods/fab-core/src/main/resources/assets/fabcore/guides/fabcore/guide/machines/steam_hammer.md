@@ -20,8 +20,8 @@ tup; when the steam is let out, the tup falls on the work on the anvil. Because 
 hammer can strike with full force or so gently that it cracks an egg in a glass without breaking the glass. That made it
 possible to forge pieces far larger than any water-driven hammer could.
 
-In the game, the Steam Hammer takes steam as a Mekanism gas and FE for its valves and pumps. While it works, the tup rises
-slowly, falls hard on the anvil, and the exhaust puffs.
+In the game, the Steam Hammer runs on steam alone, a Mekanism gas from the [Boiler](boiler.md); it needs no
+electricity. While it works, the tup rises slowly, falls hard on the anvil, and the exhaust puffs.
 
 ## Building it
 
@@ -47,17 +47,16 @@ around the outside, and each block keeps its own pattern. The controller in fron
 - 1 input slot
 - 1 gas tank of 16 000 mB for steam
 - 1 output slot
-- FE storage of 50 000 FE
 
-Steam comes from Mekanism, for example from a Boiler, or from Mekanism Diesel Generators.
+Steam comes from the [Boiler](boiler.md), or later from Mekanism and Mekanism Diesel Generators.
 
 ## Recipes
 
-| Input | Output | Time | Power |
-|---|---|---|---|
-| <ItemLink id="ftbmaterials:steel_ingot" /> + 250 mB Steam | <ItemLink id="ftbmaterials:steel_plate" /> | 5 s | 64 FE/t |
-| <ItemLink id="minecraft:iron_ingot" /> + 250 mB Steam | <ItemLink id="ftbmaterials:iron_plate" /> | 4 s | 64 FE/t |
-| <ItemLink id="ftbmaterials:aluminum_ingot" /> + 250 mB Steam | <ItemLink id="ftbmaterials:aluminum_plate" /> | 6 s | 64 FE/t |
-| 2 <ItemLink id="ftbmaterials:steel_plate" /> + 500 mB Steam | <ItemLink id="fabcore:steel_beam" /> | 8 s | 64 FE/t |
+| Input | Output | Time |
+|---|---|---|
+| <ItemLink id="ftbmaterials:steel_ingot" /> + 250 mB Steam | <ItemLink id="ftbmaterials:steel_plate" /> | 5 s |
+| <ItemLink id="minecraft:iron_ingot" /> + 250 mB Steam | <ItemLink id="ftbmaterials:iron_plate" /> | 4 s |
+| <ItemLink id="ftbmaterials:aluminum_ingot" /> + 250 mB Steam | <ItemLink id="ftbmaterials:aluminum_plate" /> | 6 s |
+| 2 <ItemLink id="ftbmaterials:steel_plate" /> + 500 mB Steam | <ItemLink id="fabcore:steel_beam" /> | 8 s |
 
-Before: [Converter](converter.md)
+Before: [Bessemer Converter](bessemer_converter.md). Next: [Boiler](boiler.md)

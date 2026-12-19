@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ME Stocking Input Hatch: screen mockup</title>
+<style>
+body{margin:0;padding:24px;background:#e8e6e1;font-family:system-ui,sans-serif;color:#333}
+h1{font-size:18px;font-weight:500;margin:0 0 4px}
+h2{font-size:14px;font-weight:500;margin:28px 0 6px}
+p{font-size:13px;color:#555;margin:0 0 10px;max-width:820px;line-height:1.45}
+.sc{zoom:2;font-family:Consolas,monospace;font-size:8px;line-height:1;color:#404040;display:flex;align-items:flex-start;gap:2px;justify-content:center;margin-bottom:16px}
+.sc *{box-sizing:border-box}
+.pn{background:#c6c6c6;border:2px solid;border-color:#fff #555 #555 #fff;outline:1px solid #000;width:176px;padding:6px;display:flex;flex-direction:column;gap:4px;position:relative}
+.sl{width:18px;height:18px;background:#8b8b8b;border:1px solid;border-color:#373737 #fff #fff #373737;position:relative;flex:none;display:flex;align-items:center;justify-content:center}
+.sl b{position:absolute;right:0;bottom:-1px;color:#fff;font-weight:400;font-size:7px;text-shadow:1px 1px #3f3f3f}
+.sl b.short{color:#ff8a7a}
+.sl i{width:12px;height:12px;display:block}
+.sl.cfg{background:#9d9db8}
+.sl.cfg i{opacity:.55}
+.sl.sel{outline:1px solid #fff;outline-offset:-1px}
+.sl.fl i{border-radius:0 0 3px 3px}
+.st{display:flex;align-items:center;gap:3px}
+.dot{width:5px;height:5px;border-radius:50%;flex:none}
+.g{color:#6a6a6a}
+.grid{display:grid;grid-template-columns:repeat(9,18px)}
+.lbl{display:flex;justify-content:space-between}
+.inv{display:flex;flex-direction:column;margin-top:2px}
+.pop{position:absolute;left:30px;top:44px;background:#c6c6c6;border:2px solid;border-color:#fff #555 #555 #fff;outline:1px solid #000;padding:4px;z-index:3;display:flex;flex-direction:column;gap:3px;width:116px}
+.pop .in{background:#000;color:#fff;border:1px solid #a0a0a0;padding:2px 3px}
+.btn{background:#8e8e8e;border:1px solid;border-color:#ddd #333 #333 #ddd;color:#fff;padding:2px 0;text-align:center;flex:1;text-shadow:1px 1px #3f3f3f}
+.tip{position:absolute;background:#100010;border:1px solid #2a0a5a;color:#fff;padding:3px 4px;white-space:nowrap;font-size:8px;z-index:3;line-height:1.35}
+.tip .g{color:#aaa}
+.tabs button{font:inherit;font-size:13px;padding:4px 10px;margin-right:4px;border:1px solid #999;background:#f4f3ef;cursor:pointer}
+.tabs button.on{background:#333;color:#fff}
+table{border-collapse:collapse;font-size:13px;margin:6px 0 0;max-width:900px}
+td,th{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#ddd;font-weight:500}
+</style>
+</head>
+<body>
+<h1>ME Stocking Input Hatch: screen</h1>
+<p>An aluminium hatch with 9 config slots (decided): each names an item, fluid or chemical and an amount. The hatch keeps that amount from the ME network in its own storage, over its own grid node (it needs a channel), and the machine takes its inputs from that storage. Input only: no direction buttons and no IO tab. The top row is what to keep (ghost slots, nothing is really in them); the row below is what the hatch holds now.</p>
+
+<h2>1 · The states (click to switch)</h2>
+<div class="tabs" id="tabs"></div>
+<div class="sc" id="one" style="margin-top:12px"></div>
+<p id="note"></p>
+
+<h2>2 · Setting a slot</h2>
+<p>Drag an ingredient from EMI onto a config slot, or click a config slot with a stack (or a filled bucket or tank, for its fluid). The amount starts at the dragged stack's size (64 items, 1,000 mB). Clicking a set config slot with an empty hand opens the amount field; the mouse wheel over it changes the amount by 1 (with Shift by 64, or 1,000 mB). A right-click clears the slot, and what the hatch held for it goes back to the network.</p>
+<div class="sc" id="edit"></div>
+
+<h2>3 · On the machine screen</h2>
+<p>The machine takes from the hatch like from any input hatch. If the network does not have enough, the machine waits for its inputs as it does today; the hatch's own status line says what is short. The Hatches tab lists the hatch as <i>ME Stocking Input · 7 / 9 stocked</i>.</p>
+
+<h2>4 · Open questions</h2>
+<table>
+<tr><th>Question</th><th>Proposal</th></tr>
+<tr><td>How often does the hatch refill?</td><td>Every tick, like the ME Output Hatch; set in <code>hatches.json</code> (<code>me_stocking_interval</code>, default 1).</td></tr>
+<tr><td>Largest amount per slot?</td><td>4,096 items or 64,000 mB per slot; set in <code>hatches.json</code> (<code>me_stocking_max_items</code>, <code>me_stocking_max_fluid</code>).</td></tr>
+<tr><td>While the network is offline?</td><td>The hatch keeps what it holds, and the machine uses it up. Nothing comes in until the network is back.</td></tr>
+<tr><td>A slot is cleared or changed?</td><td>What the hatch held for it goes back to the network at once. Offline, it stays in the hatch (shown as "returning") until the network is back.</td></tr>
+<tr><td>The hatch is broken?</td><td>Online, everything goes back to the network first. Offline, the items drop and fluids are lost, like a tank. The config is lost too (it is no item).</td></tr>
+<tr><td>Chemicals?</td><td>Only with Applied Mekanistics, which gives AE2 chemical keys. Without it, a chemical cannot be set (still open, as for the ME Output Hatch).</td></tr>
+<tr><td>Can pipes or the player put things into it?</td><td>No. Only the network fills it. Its stock is shown, but cannot be taken out by hand.</td></tr>
+<tr><td>Same item in two slots?</td><td>Not allowed: setting a slot to an ingredient another slot already has does nothing.</td></tr>
+</table>
+
+<script>
+var C={iron:'#c9c9c9',coal:'#2b2b2b',lime:'#e9e6d2',water:'#3f76e4',oxygen:'#b8e3f0',redstone:'#c22b2b',sand:'#dbcf9a'};
+var NAMES={iron:'Iron Ingot',coal:'Coal',lime:'Limestone Dust',water:'Water',oxygen:'Oxygen',redstone:'Redstone',sand:'Sand'};
+var FLUID={water:1,oxygen:1};
+function sl(c,n,cls,short){return '<div class="sl '+(cls||'')+(c&&FLUID[c]?' fl':'')+'">'+(c?'<i style="background:'+C[c]+'"></i>':'')+(n!==undefined&&n!==''?'<b class="'+(short?'short':'')+'">'+n+'</b>':'')+'</div>';}
+function inv(){var h='';for(var r=0;r<3;r++){h+='<div style="display:flex">';for(var i=0;i<9;i++)h+=sl();h+='</div>';}h+='<div style="display:flex;margin-top:2px">';for(var j=0;j<9;j++)h+=sl();return h+'</div>';}
+function fmt(n,fl){if(fl)return n>=1000?(n/1000)+'B':n+'';return n>=1000?(n/1000).toFixed(1).replace('.0','')+'k':n+'';}
+// slot: [key, wanted, held]
+var BASE=[['iron',128],['coal',64],['lime',32],['water',8000],['oxygen',2000],null,null,null,null];
+var STATES={
+  stocked:{name:'Stocked',dot:'#4fb34f',text:'Online · 5 / 5 stocked',held:function(s){return s[1];},
+    note:'Normal work: every set slot is full. As the machine takes, the hatch refills from the network.'},
+  short:{name:'Network short',dot:'#d9a23b',text:'Short: Limestone Dust, Oxygen',held:function(s,i){return i===2?6:i===4?0:s[1];},
+    note:'The network does not have enough of two ingredients: their counts turn red. The machine goes on as long as its recipe still finds what it needs.'},
+  offline:{name:'Offline',dot:'#c84b3c',text:'No network · uses what it holds',held:function(s,i){return [40,64,12,3000,2000][i];},
+    note:'No power or no channel: the hatch keeps what it holds and the machine uses it up; nothing comes in.'},
+  empty:{name:'Not set',dot:'#6a6a6a',text:'Drag ingredients from EMI to the top row',held:null,
+    note:'A new hatch: nothing is set, so it holds nothing.'}
+};
+function screen(k,popup){
+  var st=STATES[k],cfg='',held='';
+  for(var i=0;i<9;i++){
+    var s=st.held?BASE[i]:null;
+    if(!s){cfg+=sl(null,'','cfg');held+=sl();continue;}
+    var fl=!!FLUID[s[0]],h=st.held(s,i);
+    cfg+=sl(s[0],fmt(s[1],fl),'cfg'+(popup&&i===0?' sel':''));
+    held+=h>0?sl(s[0],fmt(h,fl),'',h<s[1]):sl(null,'0','',true);
+  }
+  var pop=popup?'<div class="pop"><span>Iron Ingot · amount</span><div class="in">128_</div><span class="g">Wheel ±1, Shift ±64</span><div style="display:flex;gap:2px"><span class="btn">Set</span><span class="btn">Clear</span></div></div>':'';
+  var tip=(!popup&&k==='short')?'<div class="tip" style="left:52px;top:96px">Limestone Dust<br><span class="g">Keeping 32 · holds 6</span><br><span class="g">Network has 6</span></div>':'';
+  return '<div class="pn"><span>ME Stocking Input Hatch</span>'+
+    '<div class="lbl"><span class="g">Keep</span></div><div class="grid">'+cfg+'</div>'+
+    '<div class="lbl"><span class="g">Holds</span></div><div class="grid">'+held+'</div>'+
+    '<div class="st" style="margin-top:2px"><span class="dot" style="background:'+st.dot+'"></span><span>'+st.text+'</span></div>'+
+    '<div class="inv">'+inv()+'</div>'+pop+tip+'</div>';
+}
+var tabs=document.getElementById('tabs');
+Object.keys(STATES).forEach(function(k){
+  var b=document.createElement('button');b.textContent=STATES[k].name;b.dataset.k=k;b.onclick=function(){show(k);};tabs.appendChild(b);
+});
+function show(k){
+  document.getElementById('one').innerHTML=screen(k,false);
+  document.getElementById('note').textContent=STATES[k].note;
+  tabs.querySelectorAll('button').forEach(function(b){b.className=b.dataset.k===k?'on':'';});
+}
+show('stocked');
+document.getElementById('edit').innerHTML=screen('stocked',true);
+</script>
+</body>
+</html>

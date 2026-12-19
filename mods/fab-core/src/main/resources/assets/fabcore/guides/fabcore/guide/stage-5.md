@@ -15,12 +15,14 @@ alumina with electric current.
 The chain: the [Ball Mill](machines/ball_mill.md) grinds bauxite into a slurry, the
 [Leaching Plant](machines/leaching_plant.md) dissolves the alumina out of it, the [Calciner](machines/calciner.md) burns
 the hydrate into alumina, and the [Electrolytic Cell](machines/electrolytic_cell.md), the gate machine of this stage,
-makes aluminium. The [Extrusion Press](machines/extrusion_press.md) shapes aluminium into profiles.
+makes aluminium. The [Extrusion Press](machines/extrusion_press.md) shapes ingots into rods and aluminium into profiles.
 
 The Leaching Plant and the Electrolytic Cell also make magnesium from brine. Stage 6 needs it for titanium.
 
 The machines are built from <ItemLink id="fabcore:steel_casing" />, the Calciner also from
 <ItemLink id="fabcore:refractory_bricks" />.
+
+The [Cable Coater](machines/cable_coater.md) sheathes copper wire in vulcanized rubber: <ItemLink id="fabcore:insulated_copper_wire" />.
 
 What this stage unlocks:
 

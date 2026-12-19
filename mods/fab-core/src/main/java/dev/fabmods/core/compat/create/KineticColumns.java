@@ -7,6 +7,8 @@ import com.lowdragmc.mbd2.common.machine.MBDMultiblockMachine;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineOnRecipeWorkingEvent;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineTickEvent;
 import com.lowdragmc.mbd2.integration.create.machine.MBDKineticMachineBlockEntity;
+import com.simibubi.create.infrastructure.config.AllConfigs;
+import dev.fabmods.core.multiblock.MachineRotation;
 import dev.fabmods.core.multiblock.RepeatedColumns;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -64,6 +66,10 @@ public final class KineticColumns {
                     RepeatedColumns.put(part, MANAGED, 1);
                 }
                 RepeatedColumns.put(mb, RepeatedColumns.RPM, Math.abs(kinetic.getSpeed()));
+                var network = kinetic.hasNetwork() ? kinetic.getOrCreateNetwork() : null;
+                RepeatedColumns.put(mb, MachineRotation.STRESS, network == null ? 0 : network.calculateStress());
+                RepeatedColumns.put(mb, MachineRotation.CAPACITY, network == null ? 0 : network.calculateCapacity());
+                RepeatedColumns.put(mb, MachineRotation.MAX_RPM, AllConfigs.server().kinetics.maxRotationSpeed.get());
                 return;
             }
         }

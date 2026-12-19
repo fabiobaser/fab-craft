@@ -40,14 +40,19 @@ between them. Seen from the front, from bottom to top:
 
 | Layer | Right frame | Each stamp column | Left frame |
 |---|---|---|---|
-| 5 (roof) | <ItemLink id="minecraft:stripped_oak_log" /> (upright) | <ItemLink id="minecraft:stripped_oak_log" /> (lying, along the mill) | <ItemLink id="minecraft:stripped_oak_log" /> (upright) |
-| 4 (cam shaft) | <ItemLink id="minecraft:stripped_oak_log" /> (upright) | <ItemLink id="create:shaft" /> | <ItemLink id="fabcore:stamp_mill_input" /> |
-| 3 (stamp) | <ItemLink id="minecraft:stripped_oak_log" /> (upright) | <ItemLink id="minecraft:oak_fence" /> | <ItemLink id="minecraft:stripped_oak_log" /> (upright) |
-| 2 (stamp head) | <ItemLink id="fabcore:stamp_mill" /> (controller) | <ItemLink id="minecraft:cobblestone_wall" /> | <ItemLink id="minecraft:stripped_oak_log" /> (upright) |
+| 5 (roof) | stripped log (upright) | planks | stripped log (upright) |
+| 4 (cam shaft) | stripped log (upright) | <ItemLink id="create:shaft" /> | <ItemLink id="create:shaft" /> (the rotation input) |
+| 3 (stamp) | stripped log (upright) | <ItemLink id="minecraft:oak_fence" /> | stripped log (upright) |
+| 2 (stamp head) | <ItemLink id="fabcore:stamp_mill" /> (controller) | <ItemLink id="minecraft:cobblestone_wall" /> | stripped log (upright) |
 | 1 (trough) | <ItemLink id="minecraft:stone_bricks" /> | <ItemLink id="minecraft:stone_bricks" /> | <ItemLink id="minecraft:stone_bricks" /> |
 
-The controller is in the right frame column, one block above the ground. The rotation input,
-<ItemLink id="fabcore:stamp_mill_input" />, is at the top of the left frame column, at the height of the cam shaft.
+The frame takes any kind of stripped log, for example <ItemLink id="minecraft:stripped_oak_log" />, and the roof any kind of planks, for example
+<ItemLink id="minecraft:oak_planks" />. Kinds may be mixed.
+
+The controller is in the right frame column, one block above the ground. The rotation input is at the top of the
+left frame column, at the height of the cam shaft: place a plain shaft there, along the mill. When the mill forms, the
+shaft turns into the rotation input,
+<ItemLink id="fabcore:stamp_mill_input" />, and turns back into a shaft when the mill breaks.
 Connect a Create shaft to it from the outside, along the mill.
 
 It forms by itself. Each stamp column you add between the frames is one more stamp.
@@ -69,7 +74,7 @@ working, the shaft turns and the stamps fall one after another.
 - The mill only works while the input turns. Without rotation it stands still.
 - At most 64 RPM. A faster shaft destroys the rotation input.
 - A recipe takes a number of stamp strokes, not a fixed time. Each stamp falls once per turn of the shaft, so at 60 RPM
-  a stamp makes 60 strokes per minute, at 30 RPM half as many.
+  a stamp makes 60 strokes per minute, at 30 RPM half as many. Jade and the recipe viewer show the time at 60 RPM.
 - Each stamp puts 4 su per RPM on the Create network. A mill with 5 stamps at 64 RPM needs 5 × 4 × 64 = 1280 su. The
   stress applies whenever the shaft turns, also when the mill has nothing to do.
 - Each stamp runs one recipe at a time, so the mill runs as many recipes at once as it has stamps. The screen shows the
@@ -85,6 +90,7 @@ working, the shaft turns and the stamps fall one after another.
 
 | Input | Output | Duration |
 |---|---|---|
-| <ItemLink id="minecraft:raw_iron" /> | <ItemLink id="ftbmaterials:iron_chunk" /> | 100 strokes (100 s at 60 RPM) |
+| <ItemLink id="minecraft:raw_iron" /> | <ItemLink id="ftbmaterials:iron_chunk" /> | 8 strokes (8 s at 60 RPM) |
+| <ItemLink id="minecraft:raw_copper" /> | <ItemLink id="ftbmaterials:copper_chunk" /> | 8 strokes (8 s at 60 RPM) |
 
 Next: [Wooden Sluice](wooden_sluice.md), [Clay Kiln](clay_kiln.md)

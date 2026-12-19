@@ -20,6 +20,8 @@ import java.util.stream.Stream;
  * where it belongs, by its kind:
  * <table>
  *     <tr><td>{@code *.bbmodel}</td><td>left out</td></tr>
+ *     <tr><td>{@code *.geo.json}</td><td>{@code geo/<file>}, where GeckoLib loads models</td></tr>
+ *     <tr><td>{@code *.animation.json}</td><td>{@code animations/<file>}, where GeckoLib loads animations</td></tr>
  *     <tr><td>{@code *.json}</td><td>{@code models/block/multiblock/<file>}</td></tr>
  *     <tr><td>{@code *.png}, {@code *.png.mcmeta}</td><td>{@code textures/block/multiblock/<folder>/<file>}</td></tr>
  *     <tr><td>{@code *.rt}, {@code *.mb}, {@code *.sm}</td><td>{@code mbd2/recipe_type}, {@code mbd2/multiblock},
@@ -39,6 +41,12 @@ public final class Mbd2Layout {
         if (file.endsWith(".bbmodel")) {
             return null;
         }
+        if (file.endsWith(".geo.json")) {
+            return "geo/" + file;
+        }
+        if (file.endsWith(".animation.json")) {
+            return "animations/" + file;
+        }
         if (file.endsWith(".json")) {
             return "models/block/multiblock/" + file;
         }
@@ -55,7 +63,7 @@ public final class Mbd2Layout {
             return resource;
         }
         throw new IllegalArgumentException("Unknown kind of file: " + folder + "/" + file
-                + " (expected .bbmodel, .json, .png, .png.mcmeta, .rt, .mb, .sm or .<kind>.nbt)");
+                + " (expected .bbmodel, .geo.json, .animation.json, .json, .png, .png.mcmeta, .rt, .mb, .sm or .<kind>.nbt)");
     }
 
     /** The place of an LDLib2 resource file such as {@code x.predicate.nbt}, or null if the name has no kind. */

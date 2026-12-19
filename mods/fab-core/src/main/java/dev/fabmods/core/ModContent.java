@@ -1,6 +1,8 @@
 package dev.fabmods.core;
 
 import dev.fabmods.core.compat.guideme.GuideBook;
+import dev.fabmods.core.multiblock.ConnectedCasingBlock;
+import dev.fabmods.core.projector.ProjectorItem;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -86,18 +88,29 @@ public final class ModContent {
     public static final DeferredItem<Item> CARBON_FIBRE = ITEMS.registerSimpleItem("carbon_fibre");
     public static final DeferredItem<Item> CARBON_COMPOSITE = ITEMS.registerSimpleItem("carbon_composite");
 
+    // Rubber, from the latex of the Rubber Dandelion of Fab Crops to insulated wire (stages 2 to 7).
+    public static final DeferredItem<Item> LATEX = ITEMS.registerSimpleItem("latex");
+    public static final DeferredItem<Item> RAW_RUBBER = ITEMS.registerSimpleItem("raw_rubber");
+    public static final DeferredItem<Item> RUBBER_COMPOUND = ITEMS.registerSimpleItem("rubber_compound");
+    public static final DeferredItem<Item> VULCANIZED_RUBBER = ITEMS.registerSimpleItem("vulcanized_rubber");
+    public static final DeferredItem<Item> CARBON_BLACK = ITEMS.registerSimpleItem("carbon_black");
+    public static final DeferredItem<Item> INSULATED_COPPER_WIRE = ITEMS.registerSimpleItem("insulated_copper_wire");
+
     // Building blocks of the stage 4 to 7 machines: one casing per stage, refractory bricks for the hot furnaces.
     public static final DeferredBlock<Block> REFRACTORY_BRICKS = BLOCKS.registerSimpleBlock("refractory_bricks",
             BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.TERRACOTTA_WHITE).strength(3.0F, 8.0F));
     public static final DeferredItem<BlockItem> REFRACTORY_BRICKS_ITEM = ITEMS.registerSimpleBlockItem(REFRACTORY_BRICKS);
-    public static final DeferredBlock<Block> RIVETED_IRON_CASING = casing("riveted_iron_casing", MapColor.METAL, 5.0F);
+    public static final DeferredBlock<ConnectedCasingBlock> RIVETED_IRON_CASING = casing("riveted_iron_casing", MapColor.METAL, 5.0F);
     public static final DeferredItem<BlockItem> RIVETED_IRON_CASING_ITEM = ITEMS.registerSimpleBlockItem(RIVETED_IRON_CASING);
-    public static final DeferredBlock<Block> STEEL_CASING = casing("steel_casing", MapColor.COLOR_GRAY, 5.5F);
+    public static final DeferredBlock<ConnectedCasingBlock> STEEL_CASING = casing("steel_casing", MapColor.COLOR_GRAY, 5.5F);
     public static final DeferredItem<BlockItem> STEEL_CASING_ITEM = ITEMS.registerSimpleBlockItem(STEEL_CASING);
-    public static final DeferredBlock<Block> ALUMINIUM_CASING = casing("aluminium_casing", MapColor.SNOW, 5.0F);
+    public static final DeferredBlock<ConnectedCasingBlock> ALUMINIUM_CASING = casing("aluminium_casing", MapColor.SNOW, 5.0F);
     public static final DeferredItem<BlockItem> ALUMINIUM_CASING_ITEM = ITEMS.registerSimpleBlockItem(ALUMINIUM_CASING);
-    public static final DeferredBlock<Block> TITANIUM_CASING = casing("titanium_casing", MapColor.COLOR_LIGHT_BLUE, 6.0F);
+    public static final DeferredBlock<ConnectedCasingBlock> TITANIUM_CASING = casing("titanium_casing", MapColor.COLOR_LIGHT_BLUE, 6.0F);
     public static final DeferredItem<BlockItem> TITANIUM_CASING_ITEM = ITEMS.registerSimpleBlockItem(TITANIUM_CASING);
+
+    // Helps building multiblocks: lists the machines and shows a hologram of one in the world (see projector).
+    public static final DeferredItem<ProjectorItem> MACHINE_PROJECTOR = ITEMS.registerItem("machine_projector", ProjectorItem::new);
 
     /**
      * Fab Core's own tab: the guide book (with GuideME), then every item with the namespace fabcore, also the machine items Multiblocked2 registers for
@@ -120,8 +133,8 @@ public final class ModContent {
     private ModContent() {
     }
 
-    private static DeferredBlock<Block> casing(String name, MapColor color, float hardness) {
-        return BLOCKS.registerSimpleBlock(name, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+    private static DeferredBlock<ConnectedCasingBlock> casing(String name, MapColor color, float hardness) {
+        return BLOCKS.registerBlock(name, ConnectedCasingBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
                 .mapColor(color).strength(hardness, 6.0F));
     }
 

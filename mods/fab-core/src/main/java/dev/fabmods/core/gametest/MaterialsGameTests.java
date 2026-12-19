@@ -22,6 +22,27 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(FabCore.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class MaterialsGameTests {
+    /**
+     * Only Raw Rubber is in c:rubbers: the tag unlocks the Rubber crop of Mystical Agriculture, which so replaces only
+     * the first step of the rubber chain. Six Raw Rubber make two Create belts.
+     */
+    @GameTest(template = "gametest_empty")
+    public static void rawRubberIsTheOnlyCommonRubber(GameTestHelper helper) {
+        var rubbers = net.minecraft.tags.ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "rubbers"));
+        helper.assertTrue(new ItemStack(ModContent.RAW_RUBBER.get()).is(rubbers), "Raw Rubber is not in c:rubbers");
+        for (Item other : List.of(ModContent.LATEX.get(), ModContent.RUBBER_COMPOUND.get(), ModContent.VULCANIZED_RUBBER.get())) {
+            helper.assertFalse(new ItemStack(other).is(rubbers), other + " is in c:rubbers");
+        }
+        if (net.neoforged.fml.ModList.get().isLoaded("create")) {
+            Item r = ModContent.RAW_RUBBER.get();
+            ItemStack belts = craft(helper, grid(3, 2, r, r, r, r, r, r));
+            helper.assertTrue(belts.getCount() == 2
+                    && net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(belts.getItem()).toString().equals("create:belt_connector"),
+                    "Six Raw Rubber gave " + belts);
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "gametest_empty")
     public static void fireClayShapesMoulds(GameTestHelper helper) {
         Item clay = ModContent.FIRE_CLAY.get();

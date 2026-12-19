@@ -70,7 +70,7 @@ class Mbd2ImporterTest {
         Path source = dir.resolve("mbd2");
         Path folder = source.resolve("mine");
         Files.createDirectories(folder);
-        for (String file : List.of("mine.bbmodel", "mine.json", "mine.png", "mine.png.mcmeta", "mine.mb", "x.predicate.nbt")) {
+        for (String file : List.of("mine.bbmodel", "mine.json", "mine.geo.json", "mine.animation.json", "mine.png", "mine.png.mcmeta", "mine.mb", "x.predicate.nbt")) {
             Files.writeString(folder.resolve(file), file);
         }
         Path assets = dir.resolve("out/assets/fabcore");
@@ -78,6 +78,9 @@ class Mbd2ImporterTest {
         Mbd2Layout.assemble(source, assets);
 
         assertTrue(Files.isRegularFile(assets.resolve("models/block/multiblock/mine.json")));
+        assertTrue(Files.isRegularFile(assets.resolve("geo/mine.geo.json")));
+        assertTrue(Files.isRegularFile(assets.resolve("animations/mine.animation.json")));
+        assertFalse(Files.exists(assets.resolve("models/block/multiblock/mine.geo.json")));
         assertTrue(Files.isRegularFile(assets.resolve("textures/block/multiblock/mine/mine.png")));
         assertTrue(Files.isRegularFile(assets.resolve("textures/block/multiblock/mine/mine.png.mcmeta")));
         assertTrue(Files.isRegularFile(assets.resolve("mbd2/multiblock/mine.mb")));

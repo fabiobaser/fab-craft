@@ -2,11 +2,25 @@ package dev.fabmods.core;
 
 import com.mojang.logging.LogUtils;
 import dev.fabmods.core.compat.create.KineticColumns;
+import dev.fabmods.core.compat.create.ShaftInputs;
 import dev.fabmods.core.compat.emi.recipedump.RecipeDump;
+import dev.fabmods.core.compat.mekanism.ChemicalContents;
+import dev.fabmods.core.compat.mekanism.ChemicalOutputs;
 import dev.fabmods.core.compat.mekanism.ModChemicals;
 import dev.fabmods.core.fluid.ModFluids;
+import dev.fabmods.core.multiblock.FormedCasings;
+import dev.fabmods.core.multiblock.HandWorked;
+import dev.fabmods.core.multiblock.HatchAutoIO;
+import dev.fabmods.core.multiblock.Hatches;
+import dev.fabmods.core.multiblock.MachineEnergy;
+import dev.fabmods.core.multiblock.MachineRotation;
+import dev.fabmods.core.multiblock.MachineScreens;
+import dev.fabmods.core.multiblock.MachineSettings;
+import dev.fabmods.core.multiblock.MachinePower;
+import dev.fabmods.core.multiblock.TraitUIs;
 import dev.fabmods.core.multiblock.Mbd2Definitions;
 import dev.fabmods.core.multiblock.RepeatedColumns;
+import dev.fabmods.core.projector.MachineBuilder;
 import dev.fabmods.core.sound.ModSounds;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -26,12 +40,27 @@ public class FabCore {
         ModContent.register(modEventBus);
         ModSounds.register(modEventBus, modContainer);
         Mbd2Definitions.register(modEventBus, modContainer);
+        MachineBuilder.register(modEventBus);
         RepeatedColumns.register();
+        FormedCasings.register();
+        HandWorked.register();
+        Hatches.register();
+        HatchAutoIO.register();
+        TraitUIs.register();
+        MachinePower.register();
+        MachineScreens.register();
+        MachineEnergy.register();
+        MachineSettings.register();
+        MachineRotation.register();
+        dev.fabmods.core.ae2.MeHatches.register();
         if (ModList.get().isLoaded("create")) {
             KineticColumns.register();
+            ShaftInputs.register();
         }
         if (ModList.get().isLoaded("mekanism")) {
             ModChemicals.register(modEventBus);
+            ChemicalContents.register();
+            ChemicalOutputs.register();
         }
         if (FMLEnvironment.dist.isClient() && ModList.get().isLoaded("emi")) {
             RecipeDump.register();

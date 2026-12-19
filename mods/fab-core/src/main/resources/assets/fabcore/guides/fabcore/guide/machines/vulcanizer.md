@@ -1,0 +1,60 @@
+---
+navigation:
+  parent: stage-4.md
+  title: Vulcanizer
+  icon: fabcore:vulcanizer
+  position: 9
+item_ids:
+  - fabcore:vulcanizer
+---
+
+# Vulcanizer
+
+The Vulcanizer cures <ItemLink id="fabcore:rubber_compound" /> with hot steam into
+<ItemLink id="fabcore:vulcanized_rubber" />.
+
+## How it works
+
+Raw rubber goes sticky in the heat and brittle in the cold. In 1839 Charles Goodyear found that rubber heated with
+sulfur becomes firm and elastic and stays so: the sulfur forms bridges between the long rubber molecules. Factories did
+this in vulcanizers, large pressure vessels like a horizontal boiler, into which the goods were rolled on carts and
+cooked under steam for hours.
+
+In the game, the Vulcanizer runs on steam alone, a Mekanism gas from the [Boiler](boiler.md); it needs no electricity.
+While it works, its safety valve puffs now and then.
+
+## Building it
+
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="scenes/vulcanizer_structure.snbt" />
+</GameScene>
+
+The Vulcanizer is 3 × 3 × 3 blocks (width × height × depth), all <ItemLink id="fabcore:riveted_iron_casing" />. The
+inside can be any block.
+
+Place the controller, <ItemLink id="fabcore:vulcanizer" />, in the middle of the front bottom row. It forms by itself.
+
+## Formed
+
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="scenes/vulcanizer_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="3" y="3" z="3" />
+</GameScene>
+
+Formed, the machine keeps its blocks. The Riveted Iron Casing blocks join into one frame: the bevelled edge stays only
+around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
+
+## Inputs and outputs
+
+- 1 input slot
+- 1 gas tank of 16 000 mB for steam (Mekanism gas)
+- 1 output slot
+
+## Recipes
+
+| Input | Output | Time |
+|---|---|---|
+| <ItemLink id="fabcore:rubber_compound" /> + 500 mB Steam | <ItemLink id="fabcore:vulcanized_rubber" /> | 15 s |
+
+Before: [Rubber Mixing Mill](rubber_mixing_mill.md). Next: [Cable Coater](cable_coater.md)

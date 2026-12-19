@@ -1,0 +1,64 @@
+---
+navigation:
+  parent: stage-4.md
+  title: Blowing Engine
+  icon: fabcore:blowing_engine
+  position: 8
+item_ids:
+  - fabcore:blowing_engine
+---
+
+# Blowing Engine
+
+The Blowing Engine turns steam from the [Boiler](boiler.md) into Compressed Air for the
+[Sinter Plant](sinter_plant.md), the [Blast Furnace](blast_furnace.md) and the
+[Bessemer Converter](bessemer_converter.md).
+
+## How it works
+
+A blast furnace or a converter needs a strong, steady stream of air, far more than bellows can give. In the 19th
+century, iron works built blowing engines for it: a steam engine and a large air cylinder on one walking beam. The steam
+cylinder rocks the beam, and at its other end the beam works the piston of the air cylinder, which pushes the air into
+the air main that leads to the furnaces.
+
+In the game, the Blowing Engine needs no electricity: it runs on steam alone, a Mekanism gas from the Boiler. While it
+works, the beam rocks over the two cylinders and the exhaust puffs.
+
+## Building it
+
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="scenes/blowing_engine_structure.snbt" />
+</GameScene>
+
+The Blowing Engine is 3 × 4 × 2 blocks (width × height × depth) of <ItemLink id="fabcore:riveted_iron_casing" />. The
+inside can be any block.
+
+Place the controller, <ItemLink id="fabcore:blowing_engine" />, in the middle of the front bottom row. It forms by
+itself.
+
+## Formed
+
+<GameScene zoom="2.2" interactive={true}>
+  <ImportStructure src="scenes/blowing_engine_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="3" y="4" z="2" />
+</GameScene>
+
+Formed, the machine keeps its blocks. The Riveted Iron Casing blocks join into one frame: the bevelled edge stays only
+around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
+
+## Inputs and outputs
+
+- 1 gas tank of 16 000 mB for steam (Mekanism gas)
+- 1 fluid tank of 8 000 mB for Compressed Air
+
+## Recipes
+
+| Input | Output | Time |
+|---|---|---|
+| 100 mB Steam | 200 mB Compressed Air | 1 s |
+
+One Blowing Engine makes 10 mB of Compressed Air per tick and uses half the steam of one Boiler. That is enough for a
+Bessemer Converter, a Blast Furnace and a Sinter Plant together.
+
+Before: [Boiler](boiler.md)

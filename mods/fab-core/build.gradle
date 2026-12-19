@@ -12,13 +12,16 @@ dependencies {
     // Required: animated multiblocks are drawn with GeckoLib (MBD2's GeckoLib renderer, and Fab Core's own).
     // (Modrinth version ID, because the version number is the same for the Fabric and NeoForge builds.)
     implementation "maven.modrinth:geckolib:${geckolib_modrinth_id}"
+    // Required: Applied Energistics 2 (the ME hatches; the finished modpack always has it). AE2 itself needs GuideME.
+    implementation "maven.modrinth:ae2:${ae2_modrinth_id}"
     // Optional: multiblocks driven by Create rotation (compat/create). Its classes are used only in compat/create.
     // Ponder is inside the Create jar; the compiler needs it for Create's block entity classes.
     compileOnly "maven.modrinth:create:${create_modrinth_id}"
     compileOnly("net.createmod.ponder:ponder-neoforge:${ponder_version}") { transitive = false }
-    // Optional: gases of the later stages are Mekanism chemicals (compat/mekanism); the development runs load Mekanism.
-    compileOnly "mekanism:Mekanism:${mekanism_version}:api"
-    localRuntime "mekanism:Mekanism:${mekanism_version}"
+    // Required: Applied Mekanistics (chemicals in the ME hatches), and with it Mekanism, whose chemicals the later
+    // stages use (compat/mekanism).
+    implementation "mekanism:Mekanism:${mekanism_version}"
+    implementation "maven.modrinth:applied-mekanistics:${appmek_modrinth_id}"
     // Optional: /recipedump exports every recipe EMI knows for the wiki's Recipe Viewer (compat/emi). The full jar,
     // since the export reads EmiReloadManager, which is not in EMI's API package.
     compileOnly "maven.modrinth:emi:${emi_version}"

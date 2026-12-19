@@ -200,20 +200,23 @@ public final class RepeatedColumns {
         event.setRecipe(recipe);
     }
 
-    /** Progress units per turn of the Create input; a tick at r RPM advances r × 10 units (0.3° × r per tick). */
-    public static final int UNITS_PER_TURN = 12000;
-
     /**
-     * The duration MBD2 counts down for a recipe of the given number of strokes, in progress units: one unit is
-     * 1/{@value #UNITS_PER_TURN} of a turn.
+     * Progress units per turn of the Create input: one unit is one tick at {@value #REFERENCE_RPM} RPM, so the
+     * duration MBD2, Jade and the machine screen show in ticks is the time at that speed.
      */
+    public static final int UNITS_PER_TURN = 20;
+    public static final float REFERENCE_RPM = 60f;
+    /** Parts of a unit the machines have turned but not yet added to their progress (server only). */
+    private static final Map<MBDMachine, Float> REMAINDER = new java.util.WeakHashMap<>();
+
+    /** The duration MBD2 counts down for a recipe of the given number of strokes, in progress units. */
     public static int strokeDuration(Settings s, int strokes) {
         return Math.max(1, Math.round(strokes * UNITS_PER_TURN / s.strokesPerTurn()));
     }
 
-    /** Progress units a tick adds at the given speed. */
-    public static int progressPerTick(float rpm) {
-        return Math.round(Math.abs(rpm) * UNITS_PER_TURN / 1200f);
+    /** Progress units a tick adds at the given speed: 1 at {@value #REFERENCE_RPM} RPM. */
+    public static float progressPerTick(float rpm) {
+        return Math.abs(rpm) * UNITS_PER_TURN / 1200f;
     }
 
     /**
@@ -229,7 +232,10 @@ public final class RepeatedColumns {
             return;
         }
         var logic = controller.getRecipeLogic();
-        logic.setProgress(Math.max(0, logic.getProgress() + progressPerTick(rpm(controller)) - 1));
+        float turned = REMAINDER.getOrDefault(controller, 0f) + progressPerTick(rpm(controller));
+        int whole = (int) turned;
+        REMAINDER.put(controller, turned - whole);
+        logic.setProgress(Math.max(0, logic.getProgress() + whole - 1));
     }
 
     /** How many recipes the formed machine runs at once at most; 0 if it is not formed or has no repeated columns. */

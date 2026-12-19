@@ -15,15 +15,17 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** The fire clay chain of stage 1: clay and sand, fire clay, unfired fire brick, fire brick, fire bricks. */
+/** The fire clay chain of stage 1: clay, sand and gravel, fire clay, unfired fire brick, fire brick, fire bricks. */
 @GameTestHolder(FabCore.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class CeramicsGameTests {
     @GameTest(template = "gametest_empty")
-    public static void clayAndSandMakeFireClay(GameTestHelper helper) {
-        var input = CraftingInput.of(2, 1, List.of(new ItemStack(Items.CLAY_BALL), new ItemStack(Items.SAND)));
+    public static void claySandAndGravelMakeFireClay(GameTestHelper helper) {
+        var input = CraftingInput.of(3, 1, List.of(new ItemStack(Items.CLAY_BALL), new ItemStack(Items.SAND),
+                new ItemStack(Items.GRAVEL)));
         ItemStack result = craft(helper, input);
-        helper.assertTrue(result.is(ModContent.FIRE_CLAY.get()), "Clay ball + sand gave " + result);
+        helper.assertTrue(result.is(ModContent.FIRE_CLAY.get()) && result.getCount() == 2,
+                "Clay ball + sand + gravel gave " + result);
         helper.succeed();
     }
 

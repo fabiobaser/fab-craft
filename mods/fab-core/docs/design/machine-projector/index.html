@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Machine Projector: mockup</title>
+<style>
+  :root { --z: 2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #1d1f23; color: #d8dbe0; font: 14px/1.45 "Segoe UI", system-ui, sans-serif; }
+  header.page { max-width: 1180px; margin: 0 auto; padding: 24px 24px 8px; }
+  header.page h1 { margin: 0 0 4px; font-size: 22px; }
+  header.page p { margin: 0; color: #9aa0aa; }
+  .tabs { max-width: 1180px; margin: 12px auto 0; padding: 0 24px; display: flex; gap: 6px; }
+  .tabs button { background: #2a2d33; color: #b9bec7; border: 1px solid #3a3e46; padding: 7px 14px; border-radius: 6px 6px 0 0; cursor: pointer; font: inherit; }
+  .tabs button.on { background: #353941; color: #fff; border-bottom-color: #353941; }
+  main { max-width: 1180px; margin: 0 auto; padding: 0 24px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .stage { background: #353941; padding: 24px; border: 1px solid #3a3e46; border-radius: 0 8px 8px 8px; width: max-content; }
+  .notes { padding-top: 24px; font-size: 13px; flex: 1 1 300px; min-width: 300px; }
+  .notes h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #8c93a0; margin: 0 0 8px; }
+  .notes ol { margin: 0 0 18px; padding-left: 0; list-style: none; }
+  .notes li { margin: 0 0 8px; padding-left: 28px; position: relative; }
+  .notes li b.n, .badge { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: #e0483a; color: #fff; font: 700 11px/1 "Segoe UI", sans-serif; }
+  .notes li b.n { position: absolute; left: 0; top: 1px; }
+  .open { color: #f0c330; }
+  .notes label { display: block; margin-bottom: 14px; color: #b9bec7; }
+  .hidden { display: none !important; }
+  body.nobadges .badge { display: none; }
+
+  /* ---- the GUI, drawn at scale 1 and enlarged with zoom ---- */
+  .gui { zoom: var(--z); position: relative; width: 392px; height: 264px; background: #c6c6c6; padding: 6px;
+    border: 2px solid; border-color: #fff #555 #555 #fff; outline: 1px solid #000; font: 8px/1 "Segoe UI", system-ui, sans-serif; color: #404040; user-select: none; }
+  .gui .badge { position: absolute; z-index: 9; width: 9px; height: 9px; font-size: 6px; box-shadow: 0 0 0 1px #fff; }
+  .title { height: 10px; display: flex; align-items: center; justify-content: space-between; font-size: 8px; }
+  .title .hint { color: #707070; font-size: 6.5px; }
+  .body { display: flex; gap: 4px; height: calc(100% - 14px); }
+  .inset { background: #8b8b8b; border: 1px solid; border-color: #373737 #fff #fff #373737; }
+  .btn { background: #c6c6c6; border: 1px solid; border-color: #fff #555 #555 #fff; outline: 1px solid #000; color: #303030;
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px; cursor: pointer; padding: 0 4px; height: 14px; font-size: 7px; white-space: nowrap; }
+  .btn:hover { background: #dcdcdc; }
+  .btn.on { background: #a9a9a9; border-color: #555 #fff #fff #555; }
+  .btn.primary { background: #6fbf5e; color: #0f2a0a; font-weight: 700; }
+  .btn.primary:hover { background: #86d474; }
+  .btn.primary.on { background: #4f9a40; color: #fff; }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .btn svg { width: 8px; height: 8px; }
+
+  /* list column */
+  .listcol { width: 118px; display: flex; flex-direction: column; gap: 3px; }
+  .search { height: 14px; background: #000; border: 1px solid; border-color: #a0a0a0 #fff #fff #a0a0a0; display: flex; align-items: center; padding: 0 3px; gap: 3px; }
+  .search input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #fff; font: 7px "Segoe UI", sans-serif; }
+  .search input::placeholder { color: #8a8a8a; }
+  .search svg { width: 7px; height: 7px; flex: none; }
+  .list { flex: 1; overflow-y: auto; padding: 1px; scrollbar-width: none; }
+  .row { display: flex; align-items: center; gap: 3px; height: 19px; padding: 0 3px; cursor: pointer; border: 1px solid transparent; color: #fff; }
+  .row:hover { background: #9d9d9d; }
+  .row.sel { background: #a9a9a9; border-color: #fff; }
+  .row .ico { width: 13px; height: 13px; flex: none; image-rendering: pixelated; }
+  .row .nm { flex: 1; min-width: 0; font-size: 7px; line-height: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 1px 1px 0 #3a3a3a; }
+  .row .nm small { display: block; font-size: 5.5px; color: #d6d6d6; margin-top: 1px; }
+  .row .dim { font-size: 5.5px; color: #e4e4e4; text-shadow: 1px 1px 0 #3a3a3a; }
+  .empty { color: #eee; font-size: 7px; padding: 8px 5px; text-shadow: 1px 1px 0 #3a3a3a; }
+  .count { font-size: 6px; color: #666; padding-left: 1px; }
+  .scrollbar { width: 5px; background: #8b8b8b; border: 1px solid; border-color: #373737 #fff #fff #373737; position: relative; flex: none; }
+  .scrollbar i { position: absolute; left: 0; right: 0; top: 0; height: 40%; background: #c6c6c6; border: 1px solid; border-color: #fff #555 #555 #fff; }
+
+  /* detail column */
+  .detail { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .dhead { display: flex; align-items: center; gap: 5px; height: 12px; }
+  .dhead .name { font-size: 9px; font-weight: 700; color: #303030; }
+  .chip { height: 9px; padding: 0 3px; display: inline-flex; align-items: center; font-size: 6px; color: #fff; background: #6a6a6a; border: 1px solid #373737; }
+  .chip.stage { background: #5a6fa8; }
+  .dmain { flex: 1; display: flex; gap: 3px; min-height: 0; }
+  .viewport { flex: 1; position: relative; background: #1b1d22; border: 1px solid; border-color: #373737 #fff #fff #373737; overflow: hidden; min-width: 0; cursor: grab; }
+  .viewport:active { cursor: grabbing; }
+  .viewport canvas { width: 100%; height: 100%; display: block; }
+  .vp-tl, .vp-br { position: absolute; font-size: 6px; color: #aeb4bf; pointer-events: none; text-shadow: 1px 1px 0 #000; }
+  .vp-tl { left: 14px; top: 3px; } .vp-br { right: 4px; bottom: 3px; }
+  .vp-tools { position: absolute; right: 3px; top: 3px; display: flex; flex-direction: column; gap: 2px; }
+  .vp-tools .btn { width: 12px; height: 12px; padding: 0; }
+  .side { width: 78px; display: flex; flex-direction: column; gap: 3px; }
+  .panel { padding: 3px; display: flex; flex-direction: column; gap: 3px; }
+  .panel h4 { margin: 0; font-size: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #404040; }
+  .layers { display: flex; gap: 3px; }
+  .lcol { flex: 1; display: flex; flex-direction: column-reverse; gap: 1px; }
+  .lseg { height: 9px; background: #8b8b8b; border: 1px solid; border-color: #373737 #fff #fff #373737; color: #eee; font-size: 5.5px; display: flex; align-items: center; justify-content: center; cursor: pointer; text-shadow: 1px 1px 0 #333; }
+  .lseg.vis { background: #6fbf5e; color: #0f2a0a; text-shadow: none; border-color: #fff #3d6e31 #3d6e31 #fff; }
+  .lseg.cur { background: #ffd84a; color: #3a2f00; text-shadow: none; border-color: #fff #8a7300 #8a7300 #fff; }
+  .lctl { display: flex; flex-direction: column; gap: 2px; width: 22px; }
+  .lctl .btn { padding: 0; width: 22px; height: 12px; }
+  .lread { font-size: 6.5px; color: #303030; text-align: center; }
+  .modes { display: flex; gap: 0; }
+  .modes .btn { flex: 1; padding: 0; height: 11px; font-size: 6px; outline: 0; }
+  .blocks { flex: 1; min-height: 0; overflow: hidden; }
+  .blk { display: flex; align-items: center; gap: 3px; height: 9px; font-size: 6.5px; color: #303030; }
+  .blk i { width: 6px; height: 6px; border: 1px solid #373737; flex: none; }
+  .blk span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .blk b { font-weight: 400; color: #555; }
+  .toolbar { height: 18px; display: flex; align-items: center; gap: 3px; padding: 0 2px; }
+  .toolbar .btn { height: 14px; }
+  .toolbar .sep { width: 1px; height: 12px; background: #8b8b8b; border-right: 1px solid #fff; margin: 0 1px; }
+  .toolbar .sp { flex: 1; }
+  .proposed { position: relative; }
+  .proposed::after { content: ""; position: absolute; inset: -2px; border: 1px dashed #c9941a; pointer-events: none; }
+
+  /* in-world scene */
+  .world { position: relative; width: 760px; height: 430px; background: #000; border: 2px solid #000; }
+  .world canvas { display: block; width: 100%; height: 100%; }
+  .world .abar { position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); color: #fff; font: 700 15px "Segoe UI", sans-serif; text-shadow: 2px 2px 0 #3b3b3b; white-space: nowrap; }
+  .world .hotbar { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; border: 3px solid #000; background: #8b8b8b; }
+  .world .hotbar div { width: 40px; height: 40px; border: 2px solid; border-color: #373737 #fff #fff #373737; background: #8b8b8b; position: relative; }
+  .world .hotbar div.sel { outline: 3px solid #fff; z-index: 2; }
+  .world .hotbar img, .world .hotbar svg { width: 28px; height: 28px; margin: 4px; }
+  .world .tip { position: absolute; left: 14px; top: 14px; background: rgba(16,0,16,.9); border: 2px solid #2a0a5a; padding: 6px 9px; color: #fff; font: 13px/1.5 "Segoe UI", sans-serif; }
+  .world .tip b { color: #ffd84a; }
+  .world .cross { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; transform: translate(-50%,-50%); }
+  .world .cross::before, .world .cross::after { content: ""; position: absolute; background: #fff; mix-blend-mode: difference; }
+  .world .cross::before { left: 8px; top: 0; width: 2px; height: 18px; } .world .cross::after { top: 8px; left: 0; height: 2px; width: 18px; }
+  .world .badge { position: absolute; z-index: 9; box-shadow: 0 0 0 1px #fff; }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Machine Projector: mockup</h1>
+  <p>Item for building multiblocks. Right-click in the air opens the screen; "Place Hologram" then puts a ghost of the machine into the world. Fab Core, LDLib2 UI.</p>
+</header>
+<div class="tabs">
+  <button class="on" data-tab="screen">1 · Screen</button>
+  <button data-tab="world">2 · In the world</button>
+</div>
+
+<main>
+  <div class="stage">
+    <!-- ================= SCREEN ================= -->
+    <div id="tab-screen" class="gui">
+      <span class="badge" style="left:2px;top:2px">1</span>
+      <div class="title"><span>Machine Projector</span><span class="hint">Mouse wheel: zoom · Drag: rotate</span></div>
+      <div class="body">
+        <div class="listcol">
+          <span class="badge" style="left:3px;top:14px">2</span>
+          <div class="search"><svg viewBox="0 0 8 8"><circle cx="3.2" cy="3.2" r="2.3" fill="none" stroke="#aaa" stroke-width="1"/><path d="M5 5l2.4 2.4" stroke="#aaa" stroke-width="1.2"/></svg><input id="q" placeholder="Search machines..."></div>
+          <div style="display:flex;gap:2px;flex:1;min-height:0">
+            <div class="inset list" id="list" style="flex:1"></div>
+            <div class="scrollbar"><i></i></div>
+          </div>
+          <div class="count" id="count"></div>
+        </div>
+        <div class="detail">
+          <span class="badge" style="left:128px;top:14px">3</span>
+          <div class="dhead">
+            <span class="name" id="dname"></span>
+            <span class="chip" id="dsize"></span>
+            <span class="chip stage" id="dstage"></span>
+            <span style="flex:1"></span>
+            <span class="count" id="dblocks"></span>
+          </div>
+          <div class="dmain">
+            <div class="viewport" id="vp">
+              <span class="badge" style="left:2px;top:2px">4</span>
+              <canvas id="cv"></canvas>
+              <div class="vp-tl" id="vptl"></div>
+              <div class="vp-br">Front: <span style="color:#ff9b3a">&#9632;</span> Controller</div>
+              <div class="vp-tools">
+                <div class="btn" id="rotL" title="Rotate left"><svg viewBox="0 0 8 8"><path d="M6.5 4A2.7 2.7 0 1 1 4 1.3M4 0v3L2 1.5z" fill="none" stroke="#303030" stroke-width="1"/></svg></div>
+                <div class="btn" id="rotR" title="Rotate right"><svg viewBox="0 0 8 8" style="transform:scaleX(-1)"><path d="M6.5 4A2.7 2.7 0 1 1 4 1.3M4 0v3L2 1.5z" fill="none" stroke="#303030" stroke-width="1"/></svg></div>
+              </div>
+            </div>
+            <div class="side">
+              <div class="inset panel" style="background:#c6c6c6;border-color:#373737 #fff #fff #373737;position:relative">
+                <span class="badge" style="right:-2px;top:-2px">5</span>
+                <h4>Layers</h4>
+                <div class="modes">
+                  <div class="btn" data-mode="all">All</div><div class="btn" data-mode="up">Up to</div><div class="btn" data-mode="one">Only</div>
+                </div>
+                <div class="layers">
+                  <div class="lcol" id="lcol"></div>
+                  <div class="lctl">
+                    <div class="btn" id="lUp"><svg viewBox="0 0 8 8"><path d="M1 6l3-4 3 4z" fill="#303030"/></svg></div>
+                    <div class="lread" id="lread"></div>
+                    <div class="btn" id="lDn"><svg viewBox="0 0 8 8"><path d="M1 2l3 4 3-4z" fill="#303030"/></svg></div>
+                  </div>
+                </div>
+              </div>
+              <div class="inset panel blocks" style="background:#c6c6c6;border-color:#373737 #fff #fff #373737;position:relative">
+                <span class="badge" style="right:-2px;top:-2px">6</span>
+                <h4 id="bhead">Blocks</h4>
+                <div id="blist"></div>
+              </div>
+            </div>
+          </div>
+          <div class="toolbar inset" style="background:#b0b0b0;position:relative">
+            <span class="badge" style="left:-2px;top:-6px">7</span>
+            <div class="btn primary" id="place"><svg viewBox="0 0 8 8"><path d="M4 .8L7 2.4v3.2L4 7.2 1 5.6V2.4z" fill="none" stroke="#0f2a0a" stroke-width="1" stroke-dasharray="1.5 1"/></svg>Place Hologram</div>
+            <div class="sep"></div>
+            <div class="btn proposed" id="tClear" title="Open: remove the holograms placed in the world"><svg viewBox="0 0 8 8"><path d="M1.5 1.5l5 5m0-5l-5 5" stroke="#303030" stroke-width="1.2"/></svg>Clear</div>
+            <div class="btn proposed on" id="tMissing" title="Open: show only the blocks that are still missing in the world">Missing only</div>
+            <div class="btn proposed" id="tHatch" title="Open: mark the casing positions where a hatch may go">Hatch spots</div>
+            <span class="sp"></span>
+            <span class="count" id="tstate"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= WORLD ================= -->
+    <div id="tab-world" class="world hidden">
+      <canvas id="wcv" width="1520" height="860"></canvas>
+      <span class="badge" style="left:8px;top:96px">A</span>
+      <span class="badge" style="left:350px;top:70px">B</span>
+      <span class="badge" style="left:600px;top:56px">C</span>
+      <span class="badge" style="left:262px;top:268px">D</span>
+      <div class="tip"><b>Jaw Crusher</b> · hologram<br>Layer 1 of 4 · <b>12</b> blocks missing<br><span style="color:#aaa">Casing: any hatch may take its place</span></div>
+      <div class="cross"></div>
+      <div class="abar">Right-click a block to place the hologram · Shift + right-click: remove · Shift + scroll: move layer</div>
+      <div class="hotbar" id="hotbar"></div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    <label><input type="checkbox" id="chkBadges" checked> Show numbers</label>
+    <div id="notes-screen">
+      <h2>Screen</h2>
+      <ol>
+        <li><b class="n">1</b>Right-click in the air opens it. Same panel look as the machine screens.</li>
+        <li><b class="n">2</b><b>Machine list</b>: every valid Fab Core multiblock (MBD2 definitions of the namespace <code>fabcore</code>), sorted by stage, then name. The search matches name and stage. Row: icon, name, size.</li>
+        <li><b class="n">3</b><b>Detail</b>: name, size (W × H × D), stage and block count.</li>
+        <li><b class="n">4</b><b>3D view</b>: the real blocks, drag to rotate, buttons for 90° steps. The controller's front is marked. The mouse wheel zooms.</li>
+        <li><b class="n">5</b><b>Layers</b>: one segment per layer (bottom up), click to choose. Modes: <i>All</i>, <i>Up to</i> (this layer and below), <i>Only</i> (just this layer). The yellow layer is the current one. The view updates live.</li>
+        <li><b class="n">6</b><b>Blocks</b>: what is shown, with counts. Follows the layer mode, so the player sees what one layer needs.</li>
+        <li><b class="n">7</b><b>Toolbar</b>: <b>Place Hologram</b> closes the screen and starts placing (tab 2). The rest is proposed.</li>
+      </ol>
+    </div>
+    <div id="notes-world" class="hidden">
+      <h2>In the world</h2>
+      <ol>
+        <li><b class="n">A</b>Info (top left): machine, layer, missing blocks.</li>
+        <li><b class="n">B</b>The hologram: a preview of the machine that follows the aimed block while placing. The controller's front faces the player.</li>
+        <li><b class="n">C</b>Action bar: what a click does.</li>
+        <li><b class="n">D</b>Blocks that already stand are solid; missing ones are ghosts (<i>Missing only</i>).</li>
+      </ol>
+    </div>
+    <h2>Open</h2>
+    <ol>
+      <li><b class="n" style="background:#c9941a">?</b>What happens after placing: does the hologram stay until the machine forms, until it is removed, or does it vanish when the player leaves?</li>
+      <li><b class="n" style="background:#c9941a">?</b>Which direction does the controller face: the player's, or set with a button?</li>
+      <li><b class="n" style="background:#c9941a">?</b>Toolbar buttons with a dashed frame (Clear, Missing only, Hatch spots) are my proposal.</li>
+      <li><b class="n" style="background:#c9941a">?</b>Should the projector place blocks from the inventory, or only show them (planned: only show).</li>
+    </ol>
+  </aside>
+</main>
+
+<script>
+// ---------- data ----------
+// legend: C casing, B brick, G glass, P pipe, M controller (front, +z), S steel block
+const BLOCKS = {
+  C: {name: 'Steel Casing',      top: '#9aa0a8', x: '#767c84', z: '#6a7078', hatch: true},
+  B: {name: 'Refractory Bricks', top: '#c86a4a', x: '#a4543a', z: '#8f4a33'},
+  G: {name: 'Glass',             top: '#bfe4f2', x: '#a8d3e4', z: '#9ac8dc', glass: true},
+  P: {name: 'Pipe',              top: '#4b5058', x: '#3a3e44', z: '#32363b'},
+  S: {name: 'Steel Block',       top: '#7f858d', x: '#656b73', z: '#5a6068'},
+  M: {name: 'Controller',        top: '#8a9098', x: '#6c727a', z: '#60666e', ctl: true},
+  A: {name: 'Aluminium Casing',  top: '#c9d0d8', x: '#a6aeb8', z: '#98a0ab', hatch: true},
+};
+function box(w, h, d, o = {}) {
+  const wall = o.wall || 'C', roof = o.roof || wall, win = o.glass, L = [];
+  for (let y = 0; y < h; y++) {
+    const rows = [];
+    for (let z = 0; z < d; z++) {
+      let r = '';
+      for (let x = 0; x < w; x++) {
+        const edge = x === 0 || x === w - 1 || z === 0 || z === d - 1;
+        let c = ' ';
+        if (y === 0) c = wall;
+        else if (y === h - 1) c = (o.chimney && x === (w >> 1) && z === (d >> 1)) ? 'P' : (edge || !o.open ? roof : ' ');
+        else if (edge) c = (win && win.includes(y) && !(x % (w - 1) === 0 && z % (d - 1) === 0)) ? 'G' : wall;
+        r += c;
+      }
+      rows.push(r);
+    }
+    L.push(rows);
+  }
+  if (h > 1 && d > 0) { const r = L[1][d - 1].split(''); r[w >> 1] = 'M'; L[1][d - 1] = r.join(''); }
+  if (o.chimney) for (let y = h - 1; y < h + o.chimney; y++) { if (!L[y]) L[y] = Array.from({length: d}, () => ' '.repeat(w)); const r = L[y][d >> 1].split(''); r[w >> 1] = 'P'; L[y][d >> 1] = r.join(''); }
+  return L;
+}
+const MACHINES = [
+  {id: 'bloomery',            name: 'Bloomery',            stage: 'Stage 2', L: box(3, 3, 3, {wall: 'B', chimney: 2})},
+  {id: 'clay_kiln',           name: 'Clay Kiln',           stage: 'Stage 2', L: box(3, 3, 3, {wall: 'B'})},
+  {id: 'stamp_mill',          name: 'Stamp Mill',          stage: 'Stage 3', L: box(5, 4, 3, {wall: 'S', glass: [2]})},
+  {id: 'coking_oven',         name: 'Coking Oven',         stage: 'Stage 4', L: box(5, 4, 5, {wall: 'B', chimney: 2})},
+  {id: 'jaw_crusher',         name: 'Jaw Crusher',         stage: 'Stage 4', L: box(5, 4, 3, {wall: 'C', glass: [2], open: false})},
+  {id: 'crucible_furnace',    name: 'Crucible Furnace',    stage: 'Stage 4', L: box(3, 5, 3, {wall: 'B', glass: [2], chimney: 2})},
+  {id: 'boiler',              name: 'Boiler',              stage: 'Stage 4', L: box(3, 4, 3, {wall: 'C', glass: [2], chimney: 2})},
+  {id: 'blast_furnace',       name: 'Blast Furnace',       stage: 'Stage 4', L: box(5, 7, 5, {wall: 'B', chimney: 3})},
+  {id: 'leaching_plant',      name: 'Leaching Plant',      stage: 'Stage 5', L: box(7, 4, 5, {wall: 'C', glass: [2, 3]})},
+  {id: 'ball_mill',           name: 'Ball Mill',           stage: 'Stage 5', L: box(5, 3, 3, {wall: 'C'})},
+  {id: 'electrolytic_cell',   name: 'Electrolytic Cell',   stage: 'Stage 6', L: box(5, 3, 5, {wall: 'A', glass: [2]})},
+  {id: 'kroll_reactor',       name: 'Kroll Reactor',       stage: 'Stage 7', L: box(5, 6, 5, {wall: 'A', glass: [3], chimney: 2})},
+  {id: 'polymerization',      name: 'Polymerization Reactor', stage: 'Stage 7', L: box(5, 5, 5, {wall: 'A', glass: [2, 3]})},
+  {id: 'crystal_puller',      name: 'Crystal Puller',      stage: 'Stage 7', L: box(3, 6, 3, {wall: 'A', glass: [2, 3, 4], chimney: 1})},
+];
+MACHINES.forEach(m => {
+  m.h = m.L.length; m.d = m.L[0].length; m.w = m.L[0][0].length;
+  m.count = {}; m.n = 0;
+  m.L.forEach(layer => layer.forEach(r => [...r].forEach(c => { if (c !== ' ') { m.count[c] = (m.count[c] || 0) + 1; m.n++; } })));
+});
+
+// ---------- state ----------
+const S = {sel: MACHINES.find(m => m.id === 'jaw_crusher'), q: '', mode: 'up', layer: 2, yaw: 40, placing: false};
+
+const $ = id => document.getElementById(id);
+function iconFor(m) {
+  const first = Object.keys(m.count).sort((a, b) => m.count[b] - m.count[a])[0], b = BLOCKS[first === 'M' ? 'C' : first];
+  return `<svg class="ico" viewBox="0 0 13 13"><path d="M6.5 1l5 2.6v5.8l-5 2.6-5-2.6V3.6z" fill="${b.x}"/><path d="M6.5 1l5 2.6-5 2.7-5-2.7z" fill="${b.top}"/><path d="M6.5 6.3v6.1l-5-2.6V3.6z" fill="${b.z}"/><path d="M6.5 6.3v6.1l5-2.6V3.6z" fill="${b.x}"/><path d="M6.5 1l5 2.6v5.8l-5 2.6-5-2.6V3.6z" fill="none" stroke="#222" stroke-width=".7"/></svg>`;
+}
+
+// ---------- list ----------
+function renderList() {
+  const q = S.q.trim().toLowerCase();
+  const items = MACHINES.filter(m => !q || (m.name + ' ' + m.stage).toLowerCase().includes(q));
+  $('list').innerHTML = items.length ? items.map(m =>
+    `<div class="row ${m === S.sel ? 'sel' : ''}" data-id="${m.id}">${iconFor(m)}<div class="nm">${m.name}<small>${m.stage}</small></div><span class="dim">${m.w}×${m.h}×${m.d}</span></div>`
+  ).join('') : '<div class="empty">No machine matches<br>"' + S.q.replace(/</g, '&lt;') + '"</div>';
+  $('count').textContent = items.length + ' of ' + MACHINES.length + ' machines';
+  $('list').querySelectorAll('.row').forEach(r => r.onclick = () => { S.sel = MACHINES.find(m => m.id === r.dataset.id); S.layer = Math.min(2, S.sel.h) - 1 + (S.sel.h > 3 ? 1 : 0); S.layer = Math.min(S.layer, S.sel.h - 1); renderAll(); });
+}
+$('q').oninput = e => { S.q = e.target.value; renderList(); };
+
+// ---------- detail ----------
+function visibleRange(m) {
+  if (S.mode === 'all') return [0, m.h - 1];
+  if (S.mode === 'up') return [0, S.layer];
+  return [S.layer, S.layer];
+}
+function renderDetail() {
+  const m = S.sel, [a, b] = visibleRange(m);
+  $('dname').textContent = m.name; $('dsize').textContent = `${m.w} × ${m.h} × ${m.d}`; $('dstage').textContent = m.stage;
+  let shown = 0; const cnt = {};
+  m.L.forEach((layer, y) => { if (y < a || y > b) return; layer.forEach(r => [...r].forEach(c => { if (c !== ' ') { shown++; cnt[c] = (cnt[c] || 0) + 1; } })); });
+  $('dblocks').textContent = (S.mode === 'all' ? m.n : shown + ' of ' + m.n) + ' blocks';
+  $('lcol').innerHTML = m.L.map((_, y) => `<div class="lseg ${y >= a && y <= b ? 'vis' : ''} ${(S.mode !== 'all' && y === S.layer) ? 'cur' : ''}" data-y="${y}">${y + 1}</div>`).join('');
+  $('lcol').querySelectorAll('.lseg').forEach(s => s.onclick = () => { S.layer = +s.dataset.y; if (S.mode === 'all') S.mode = 'up'; renderDetail(); });
+  document.querySelectorAll('[data-mode]').forEach(b2 => b2.classList.toggle('on', b2.dataset.mode === S.mode));
+  $('lread').textContent = S.mode === 'all' ? 'All' : `${S.layer + 1}/${m.h}`;
+  $('bhead').textContent = S.mode === 'all' ? 'Blocks' : S.mode === 'up' ? `Blocks (1–${S.layer + 1})` : `Blocks (layer ${S.layer + 1})`;
+  $('blist').innerHTML = Object.keys(cnt).sort((p, q) => cnt[q] - cnt[p]).map(c => `<div class="blk"><i style="background:${BLOCKS[c].top}"></i><span>${BLOCKS[c].name}</span><b>${cnt[c]}</b></div>`).join('')
+    + (cnt.C && BLOCKS.C.hatch ? '' : '');
+  $('vptl').textContent = S.mode === 'all' ? 'All layers' : S.mode === 'up' ? `Layers 1–${S.layer + 1}` : `Layer ${S.layer + 1} only`;
+  $('tstate').textContent = S.placing ? 'Placing…' : '';
+  drawModel();
+}
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { S.mode = b.dataset.mode; renderDetail(); });
+$('lUp').onclick = () => { S.layer = Math.min(S.sel.h - 1, S.layer + 1); if (S.mode === 'all') S.mode = 'up'; renderDetail(); };
+$('lDn').onclick = () => { S.layer = Math.max(0, S.layer - 1); if (S.mode === 'all') S.mode = 'up'; renderDetail(); };
+$('rotL').onclick = e => { S.yaw -= 90; drawModel(); e.stopPropagation(); };
+$('rotR').onclick = e => { S.yaw += 90; drawModel(); e.stopPropagation(); };
+$('vp').addEventListener('wheel', e => { e.preventDefault(); S.layer = Math.max(0, Math.min(S.sel.h - 1, S.layer + (e.deltaY < 0 ? 1 : -1))); if (S.mode === 'all') S.mode = 'up'; renderDetail(); }, {passive: false});
+let drag = null;
+$('vp').addEventListener('pointerdown', e => { if (e.target.closest('.btn')) return; drag = {x: e.clientX, yaw: S.yaw}; $('vp').setPointerCapture(e.pointerId); });
+$('vp').addEventListener('pointermove', e => { if (!drag) return; S.yaw = drag.yaw + (e.clientX - drag.x) * 0.6; drawModel(); });
+$('vp').addEventListener('pointerup', () => drag = null);
+['tClear', 'tMissing', 'tHatch'].forEach(id => $(id).onclick = () => { if (id !== 'tClear') $(id).classList.toggle('on'); });
+
+// ---------- iso renderer ----------
+const PITCH = 30 * Math.PI / 180;
+function shade(hex, f) { const n = parseInt(hex.slice(1), 16); const c = k => Math.max(0, Math.min(255, Math.round(((n >> k) & 255) * f))); return `rgb(${c(16)},${c(8)},${c(0)})`; }
+function renderModel(ctx, W, H, m, opt) {
+  const yaw = (opt.yaw) * Math.PI / 180, cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const [a, b] = opt.range || [0, m.h - 1];
+  const cx0 = m.w / 2, cz0 = m.d / 2, cyy = m.h / 2;
+  const proj = (x, y, z) => { // block corner -> screen
+    const X = x - cx0, Z = z - cz0, Y = y - cyy;
+    const xr = X * cy - Z * sy, zr = X * sy + Z * cy;
+    return [xr, -Y * Math.cos(PITCH) + zr * Math.sin(PITCH), zr * Math.cos(PITCH) + Y * Math.sin(PITCH)];
+  };
+  // fit
+  let minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
+  for (const x of [0, m.w]) for (const y of [0, m.h]) for (const z of [0, m.d]) { const p = proj(x, y, z); minx = Math.min(minx, p[0]); maxx = Math.max(maxx, p[0]); miny = Math.min(miny, p[1]); maxy = Math.max(maxy, p[1]); }
+  const sc = Math.min((W * (opt.fill || .78)) / (maxx - minx), (H * (opt.fill || .78)) / (maxy - miny));
+  const ox = W / 2 - (minx + maxx) / 2 * sc, oy = H / 2 - (miny + maxy) / 2 * sc + (opt.dy || 0);
+  const P = (x, y, z) => { const p = proj(x, y, z); return [ox + p[0] * sc, oy + p[1] * sc, p[2]]; };
+  const cells = [];
+  m.L.forEach((layer, y) => { if (y < a || y > b) return; layer.forEach((row, z) => [...row].forEach((c, x) => { if (c !== ' ') cells.push({x, y, z, c, d: P(x + .5, y + .5, z + .5)[2]}); })); });
+  cells.sort((p, q) => p.d - q.d);
+  const faces = [ // normal, corners, shade key
+    {n: [0, 1, 0], v: [[0,1,0],[1,1,0],[1,1,1],[0,1,1]], k: 'top', f: 1},
+    {n: [0, 0, 1], v: [[0,0,1],[1,0,1],[1,1,1],[0,1,1]], k: 'z', f: 1.0},
+    {n: [0, 0, -1], v: [[0,0,0],[1,0,0],[1,1,0],[0,1,0]], k: 'z', f: .8},
+    {n: [1, 0, 0], v: [[1,0,0],[1,0,1],[1,1,1],[1,1,0]], k: 'x', f: 1.0},
+    {n: [-1, 0, 0], v: [[0,0,0],[0,0,1],[0,1,1],[0,1,0]], k: 'x', f: .82},
+  ];
+  const cam = [0, Math.sin(PITCH), Math.cos(PITCH)];
+  for (const c of cells) {
+    const B = BLOCKS[c.c];
+    for (const f of faces) {
+      const nx = f.n[0] * cy - f.n[2] * sy, nz = f.n[0] * sy + f.n[2] * cy, ny = f.n[1];
+      if (nx * cam[0] + ny * cam[1] + nz * cam[2] <= 0.001) continue;
+      // hide faces touching another block (cheap culling)
+      const nb = m.L[c.y + f.n[1]]?.[c.z + f.n[2]]?.[c.x + f.n[0]];
+      if (nb && nb !== ' ' && (c.y + f.n[1] >= a && c.y + f.n[1] <= b) && !BLOCKS[nb].glass && !B.glass) continue;
+      ctx.beginPath();
+      f.v.forEach((v, i) => { const p = P(c.x + v[0], c.y + v[1], c.z + v[2]); i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); });
+      ctx.closePath();
+      const base = f.k === 'top' ? B.top : f.k === 'x' ? B.x : B.z;
+      const dim = opt.dimBelow && c.y < opt.dimBelow ? .72 : 1;
+      ctx.globalAlpha = (B.glass ? .55 : 1) * (opt.alpha || 1);
+      ctx.fillStyle = shade(base, f.k === 'top' ? dim : f.f * dim);
+      ctx.fill();
+      ctx.lineWidth = Math.max(1, sc * .045); ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.stroke();
+      if (opt.alpha) { ctx.strokeStyle = opt.edge || 'rgba(120,230,255,.9)'; ctx.lineWidth = Math.max(1.2, sc * .06); ctx.stroke(); }
+      ctx.globalAlpha = 1;
+      if (B.ctl && f.k === 'z' && f.n[2] === 1) { // glowing furnace mouth on the front
+        const q = [[.2,.15,1],[.8,.15,1],[.8,.55,1],[.2,.55,1]].map(v => P(c.x + v[0], c.y + v[1], c.z + v[2]));
+        ctx.beginPath(); q.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath();
+        ctx.globalAlpha = opt.alpha || 1; ctx.fillStyle = '#ff9b3a'; ctx.fill(); ctx.globalAlpha = 1;
+      }
+    }
+    // current layer: yellow outline on its top faces
+    if (opt.hl != null && c.y === opt.hl) {
+      const f = faces[0];
+      ctx.beginPath(); f.v.forEach((v, i) => { const p = P(c.x + v[0], c.y + v[1], c.z + v[2]); i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.closePath();
+      ctx.strokeStyle = '#ffd84a'; ctx.lineWidth = Math.max(1.5, sc * .07); ctx.stroke();
+    }
+  }
+}
+function drawModel() {
+  const cv = $('cv'), r = cv.getBoundingClientRect(), z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 2;
+  const dpr = 2;
+  cv.width = Math.round(cv.parentElement.clientWidth * z * dpr); cv.height = Math.round(cv.parentElement.clientHeight * z * dpr);
+  const ctx = cv.getContext('2d'); ctx.clearRect(0, 0, cv.width, cv.height);
+  // faint floor grid
+  const g = ctx.createLinearGradient(0, 0, 0, cv.height); g.addColorStop(0, '#22252b'); g.addColorStop(1, '#16181c'); ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
+  const m = S.sel; renderModel(ctx, cv.width, cv.height, m, {yaw: S.yaw, range: visibleRange(m), hl: S.mode === 'all' ? null : S.layer, fill: .72});
+}
+
+// ---------- in-world scene ----------
+function drawWorld() {
+  const cv = $('wcv'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  const sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#78a7ff'); sky.addColorStop(.55, '#c9deff'); sky.addColorStop(1, '#bcd6ff'); ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+  // ground: a big flat "world" of grass blocks drawn with the same projector
+  const ground = {w: 15, h: 1, d: 11, L: [Array.from({length: 11}, () => 'G'.repeat(15))]};
+  BLOCKS.g = {top: '#6aa84a', x: '#5b7f3a', z: '#4f6f33'}; ground.L = [ground.L[0].map(r => r.replace(/G/g, 'g'))];
+  renderModel(ctx, W, H, ground, {yaw: 30, fill: 1.35, dy: H * .28});
+  // machine standing on it (hologram + placed bottom layer)
+  const m = MACHINES.find(x => x.id === 'jaw_crusher');
+  const placed = {w: m.w, h: m.h, d: m.d, L: m.L.map((l, y) => y === 0 ? l : l.map(r => ' '.repeat(r.length)))};
+  const holo = {w: m.w, h: m.h, d: m.d, L: m.L.map((l, y) => y === 0 ? l.map(r => ' '.repeat(r.length)) : l)};
+  // the machine sits on top of the ground: shift it by scaling consistently
+  const sub = (mm, o) => renderModel(ctx, W, H, mm, Object.assign({yaw: 30, fill: .62, dy: -H * .02}, o));
+  sub(placed, {});
+  sub(holo, {alpha: .38, hl: 1});
+}
+function drawHotbar() {
+  const items = ['<svg viewBox="0 0 28 28"><rect x="5" y="9" width="18" height="12" fill="#7f858d" stroke="#222"/></svg>', '<svg viewBox="0 0 28 28"><rect x="7" y="4" width="3" height="20" fill="#b07a3a"/><rect x="5" y="4" width="12" height="7" fill="#8a9098" stroke="#222"/></svg>', '<svg viewBox="0 0 28 28"><path d="M14 3l9 5v12l-9 5-9-5V8z" fill="#6fbf5e" stroke="#222"/><path d="M14 3l9 5-9 5-9-5z" fill="#9be08a"/><path d="M14 13v12l-9-5V8z" fill="#4f9a40"/></svg>', '', '', '', '', '', ''];
+  $('hotbar').innerHTML = items.map((s, i) => `<div class="${i === 2 ? 'sel' : ''}">${s}</div>`).join('');
+}
+
+// ---------- tabs, badges ----------
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  const t = b.dataset.tab;
+  $('tab-screen').classList.toggle('hidden', t !== 'screen'); $('tab-world').classList.toggle('hidden', t !== 'world');
+  $('notes-screen').classList.toggle('hidden', t !== 'screen'); $('notes-world').classList.toggle('hidden', t !== 'world');
+  if (t === 'screen') drawModel();
+});
+$('place').onclick = () => { document.querySelector('[data-tab="world"]').click(); };
+$('chkBadges').onchange = e => document.body.classList.toggle('nobadges', !e.target.checked);
+
+function renderAll() { renderList(); renderDetail(); }
+renderAll(); drawWorld(); drawHotbar();
+new ResizeObserver(drawModel).observe($('vp'));
+</script>
+</body>
+</html>
