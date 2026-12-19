@@ -1,0 +1,333 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "stage_3_iron"
+	group: "1DFB26784C8484F1"
+	icon: {
+		id: "fabcore:hammer_mill"
+	}
+	id: "78AA209F9E1F72D1"
+	images: [ ]
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "minecraft:iron_ingot"
+			}
+			id: "5025F622AE9F97E5"
+			rewards: [{
+				count: 16
+				id: "5682A28018ABA02A"
+				item: {
+					count: 1
+					id: "minecraft:charcoal"
+				}
+				type: "item"
+			}]
+			shape: "circle"
+			size: 1.5d
+			tasks: [{
+				id: "6D05D4F35C8139BC"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "728AA9AA9E48008B"
+			rewards: [{
+				count: 16
+				id: "1F53CDCCE356B2EF"
+				item: {
+					count: 1
+					id: "minecraft:stone_bricks"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "6240B5C10FDA066D"
+				item: { count: 1, id: "fabcore:edge_runner_mill" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["728AA9AA9E48008B"]
+			id: "6B75CA5D29C596EA"
+			rewards: [{
+				id: "622A8F776410A703"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 4L
+				id: "10C7E9BB89B54853"
+				item: { count: 1, id: "fabcore:ground_iron_ore" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			id: "66B3FA9721164FC8"
+			rewards: [{
+				count: 16
+				id: "06D8B45590F667B5"
+				item: {
+					count: 1
+					id: "minecraft:charcoal"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "058D502E32C3D3C7"
+				item: { count: 1, id: "fabcore:roasting_kiln" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -4.0d
+		}
+		{
+			id: "11BBF187A439A8A0"
+			rewards: [{
+				id: "20CD06DD1FA2659C"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 4L
+				id: "7D15FB5C095C8ABC"
+				item: { count: 1, id: "fabcore:roasted_iron_ore" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			id: "487A44B3E3656653"
+			rewards: [{
+				id: "2E6AD18B6DEB9F65"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				count: 8L
+				id: "089093E4CCFD33A9"
+				item: { count: 1, id: "minecraft:calcite" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			id: "48C0315D88FF664A"
+			rewards: [{
+				count: 16
+				id: "7944B74E7CB60223"
+				item: {
+					count: 1
+					id: "minecraft:charcoal"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "19462F70D15A27E5"
+				item: { count: 1, id: "fabcore:lime_kiln" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"487A44B3E3656653"
+				"48C0315D88FF664A"
+			]
+			id: "566B36E65160F3C2"
+			rewards: [{
+				id: "2BCC1246CF62936E"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 8L
+				id: "248588B0BCA5F1DC"
+				item: { count: 1, id: "fabcore:quicklime" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["566B36E65160F3C2"]
+			id: "70FB8143E5669453"
+			rewards: [{
+				count: 16
+				id: "26B1235AE98FC4AD"
+				item: {
+					count: 1
+					id: "fabcore:fire_brick"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				count: 8L
+				id: "058E8D08F7C1E2EF"
+				item: { count: 1, id: "fabcore:refractory_bricks" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			id: "641FF26516993965"
+			rewards: [{
+				count: 16
+				id: "2CAED09A51D09F37"
+				item: {
+					count: 1
+					id: "minecraft:charcoal"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "0C93987C841A1B93"
+				item: { count: 1, id: "fabcore:bloomery" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["566B36E65160F3C2"]
+			id: "6E8818BD77FCBCF2"
+			rewards: [{
+				id: "10A8377C23DF000B"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				count: 4L
+				id: "7C6D91AD2D2D74A6"
+				item: { count: 1, id: "fabcore:iron_bloom" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			id: "145107D6A93A8D69"
+			rewards: [{
+				id: "064472CF19FF2AEE"
+				type: "xp"
+				xp: 100
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "2A8D393B94FF2B62"
+				item: { count: 1, id: "fabcore:hammer_mill" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"145107D6A93A8D69"
+				"6E8818BD77FCBCF2"
+			]
+			id: "051F009ADCBC075D"
+			rewards: [{
+				id: "19794E15EC198B18"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				count: 16L
+				id: "0E13A332B7ADF88C"
+				item: { count: 1, id: "minecraft:iron_ingot" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["051F009ADCBC075D"]
+			id: "44FD8F7C2F1CC96C"
+			rewards: [{
+				id: "3F0F2D66BFE69DA0"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				count: 8L
+				id: "36348E68286F9507"
+				item: { count: 1, id: "ftbmaterials:iron_plate" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["051F009ADCBC075D"]
+			id: "73D7A3B0EB215BE5"
+			rewards: [{
+				id: "6275C9AA0528DE85"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				count: 8L
+				id: "142C506669407587"
+				item: { count: 1, id: "ftbmaterials:iron_rod" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["051F009ADCBC075D"]
+			id: "38343816AF126619"
+			optional: true
+			rewards: [{
+				id: "5D37AF584E2BD9DE"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				id: "17A7F06FAB7CCB38"
+				item: { count: 1, id: "fabcore:machine_projector" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"44FD8F7C2F1CC96C"
+				"73D7A3B0EB215BE5"
+			]
+			id: "3DDD1A85F0C24548"
+			rewards: [{
+				count: 8
+				id: "2E131F6E6D738067"
+				item: {
+					count: 1
+					id: "minecraft:iron_ingot"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				count: 16L
+				id: "52FF6B4DAB22FD80"
+				item: { count: 1, id: "fabcore:riveted_iron_casing" }
+				type: "item"
+			}]
+			x: 14.0d
+			y: 0.0d
+		}
+	]
+}

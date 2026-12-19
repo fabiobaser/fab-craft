@@ -1,0 +1,69 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.edge_runner_mill.idle": {
+			"loop": true,
+			"animation_length": 1
+		},
+		"animation.edge_runner_mill.working": {
+			"loop": true,
+			"animation_length": 4,
+			"bones": {
+				"arm": {
+					"rotation": {
+						"0.0": {
+							"vector": [
+								0,
+								0,
+								0
+							]
+						},
+						"4.0": {
+							"vector": [
+								0,
+								360,
+								0
+							]
+						}
+					}
+				},
+				"wheel_west": {
+					"rotation": {
+						"0.0": {
+							"vector": [
+								0,
+								0,
+								0
+							]
+						},
+						"4.0": {
+							"vector": [
+								720,
+								0,
+								0
+							]
+						}
+					}
+				},
+				"wheel_east": {
+					"rotation": {
+						"0.0": {
+							"vector": [
+								0,
+								0,
+								0
+							]
+						},
+						"4.0": {
+							"vector": [
+								-720,
+								0,
+								0
+							]
+						}
+					}
+				}
+			}
+		}
+	}
+}

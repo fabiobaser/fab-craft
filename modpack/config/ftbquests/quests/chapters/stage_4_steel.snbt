@@ -1,0 +1,513 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "stage_4_steel"
+	group: "1DFB26784C8484F1"
+	icon: {
+		id: "fabcore:bessemer_converter"
+	}
+	id: "7ED1AE7EE2DE8765"
+	images: [ ]
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["145107D6A93A8D69"]
+			icon: {
+				id: "ftbmaterials:steel_ingot"
+			}
+			id: "48B4D944D1F55E8F"
+			rewards: [{
+				count: 16
+				id: "2A6E3985BFC67026"
+				item: {
+					count: 1
+					id: "minecraft:coal"
+				}
+				type: "item"
+			}]
+			shape: "circle"
+			size: 1.5d
+			tasks: [{
+				id: "667D5F755631B86D"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "2EA22369E969C6F1"
+			rewards: [{
+				count: 2
+				id: "089A55F4676EB9CF"
+				item: {
+					count: 1
+					id: "minecraft:bucket"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "235608C5F486C8FC"
+				item: { count: 1, id: "fabcore:crude_fluid_input_hatch" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			id: "0B9412E32B046D43"
+			rewards: [{
+				count: 8
+				id: "02BE1CA5C09BD982"
+				item: {
+					count: 1
+					id: "minecraft:glass"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "21198F07619F96F4"
+				item: { count: 1, id: "fabcore:crude_chemical_input_hatch" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"2EA22369E969C6F1"
+				"0B9412E32B046D43"
+			]
+			id: "6DE953FD2BD7824F"
+			rewards: [{
+				count: 32
+				id: "53C0472C3F9AE38F"
+				item: {
+					count: 1
+					id: "minecraft:coal"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "1F435B82A8ECD692"
+				item: { count: 1, id: "fabcore:boiler" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6DE953FD2BD7824F"]
+			id: "408C5FD123CA8F4E"
+			rewards: [{
+				count: 16
+				id: "6B24AFEA30C1010D"
+				item: {
+					count: 1
+					id: "minecraft:raw_iron"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4488E324FEA5A048"
+				item: { count: 1, id: "fabcore:jaw_crusher" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["408C5FD123CA8F4E"]
+			id: "1415C9DC273F558B"
+			rewards: [{
+				id: "751CAF3D3163BB62"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				count: 8L
+				id: "670EFB60525EAB6A"
+				item: { count: 1, id: "fabcore:iron_ore_fines" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["6DE953FD2BD7824F"]
+			id: "1C1ED7EB5E1259EA"
+			rewards: [{
+				id: "347AF293765F781B"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "4B2AC71D85BC310A"
+				item: { count: 1, id: "fabcore:steam_hammer" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["6DE953FD2BD7824F"]
+			id: "41B73FBA9E70BE95"
+			rewards: [{
+				id: "0E50E9BF93AD497F"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "49C73451737D4242"
+				item: { count: 1, id: "fabcore:blowing_engine" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["70FB8143E5669453"]
+			id: "3FB253636C6846CE"
+			rewards: [{
+				count: 32
+				id: "0FC299CB981CCCF0"
+				item: {
+					count: 1
+					id: "minecraft:coal"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "36A04BD117252F8E"
+				item: { count: 1, id: "fabcore:coking_oven" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			id: "70C4E8E48725C594"
+			rewards: [{
+				id: "700DB8769E034DDA"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				count: 8L
+				id: "10860160F75A9CE0"
+				item: { count: 1, id: "ftbmaterials:coal_coke_gem" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			id: "7926D8F1E8417DB3"
+			rewards: [{
+				id: "5E053D58C8FE6711"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				count: 4L
+				id: "0C5F8D42D4CD2405"
+				item: { count: 1, id: "ftbmaterials:coal_coke_dust" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"41B73FBA9E70BE95"
+				"408C5FD123CA8F4E"
+			]
+			id: "03609474FE1525F1"
+			rewards: [{
+				id: "55B331C084F541CB"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "02A7D2D27586EEDE"
+				item: { count: 1, id: "fabcore:sinter_plant" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: -1.0d
+		}
+		{
+			dependencies: [
+				"03609474FE1525F1"
+				"1415C9DC273F558B"
+			]
+			id: "59810F0FF30937AE"
+			rewards: [{
+				count: 8
+				id: "0FCBFC203EA70DA9"
+				item: {
+					count: 1
+					id: "fabcore:quicklime"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				count: 6L
+				id: "426B522A670C42A8"
+				item: { count: 1, id: "fabcore:iron_sinter" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["41B73FBA9E70BE95"]
+			id: "0C815B8A9EF5DB0F"
+			rewards: [{
+				id: "6AB7F0AD8B6A17D0"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "6C40C04CF7E1449F"
+				item: { count: 1, id: "fabcore:blast_furnace" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["59810F0FF30937AE"]
+			id: "1684E3FD9F047175"
+			rewards: [{
+				id: "3303B64EB08CEBDC"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				count: 8L
+				id: "0C1FCE57314C56F9"
+				item: { count: 1, id: "fabcore:pig_iron" }
+				type: "item"
+			}]
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			id: "1FF22DD368C0C581"
+			rewards: [{
+				id: "0AB988680974E0A1"
+				type: "xp"
+				xp: 150
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "2A8045FBB46FF1F8"
+				item: { count: 1, id: "fabcore:bessemer_converter" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"1FF22DD368C0C581"
+				"1684E3FD9F047175"
+			]
+			id: "1EFE62E9AA12B5E5"
+			rewards: [{
+				id: "159096CB90CB26EC"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				count: 16L
+				id: "6C843F236DD912E0"
+				item: { count: 1, id: "ftbmaterials:steel_ingot" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1C1ED7EB5E1259EA"]
+			id: "26050BE256084762"
+			rewards: [{
+				id: "138B3ACF6D66B9B0"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				count: 8L
+				id: "51622E55324C4AFE"
+				item: { count: 1, id: "ftbmaterials:steel_plate" }
+				type: "item"
+			}]
+			x: 18.0d
+			y: -1.0d
+		}
+		{
+			id: "3FFEF6C5F44EBEF8"
+			optional: true
+			rewards: [{
+				id: "747F5C5C9644AC75"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				count: 4L
+				id: "5CEDDB6994823C6A"
+				item: { count: 1, id: "fabcore:steel_beam" }
+				type: "item"
+			}]
+			x: 18.0d
+			y: -3.0d
+		}
+		{
+			id: "780A37B4371E2DE8"
+			rewards: [{
+				id: "1966FD743A29F80D"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				count: 8L
+				id: "513A0D22F3CE0603"
+				item: { count: 1, id: "ftbmaterials:steel_rod" }
+				type: "item"
+			}]
+			x: 18.0d
+			y: 1.0d
+		}
+		{
+			id: "027039815B703583"
+			rewards: [{
+				count: 8
+				id: "6BC8A8DC55C5B1C1"
+				item: {
+					count: 1
+					id: "ftbmaterials:steel_ingot"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				count: 16L
+				id: "54EC3E803F9718AF"
+				item: { count: 1, id: "fabcore:steel_casing" }
+				type: "item"
+			}]
+			x: 20.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["408C5FD123CA8F4E"]
+			id: "41D801F6EDF02311"
+			optional: true
+			rewards: [{
+				id: "31D6BCC593AA4C2B"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 4L
+				id: "5C633C97F9D464A4"
+				item: { count: 1, id: "ftbmaterials:sulfur_dust" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 6.0d
+		}
+		{
+			id: "20E80907659C46F1"
+			optional: true
+			rewards: [{
+				id: "5D8F621421D1BCC4"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 2L
+				id: "5C9282D55A3B6760"
+				item: { count: 1, id: "fabcore:carbon_black" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6DE953FD2BD7824F"]
+			id: "6A44F5FE0AFB7A79"
+			optional: true
+			rewards: [{
+				id: "72FE5051E30D91EB"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "7F9BC5C8D6003070"
+				item: { count: 1, id: "fabcore:rubber_mixing_mill" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"6A44F5FE0AFB7A79"
+				"41D801F6EDF02311"
+				"7E88B2A7B7A34F20"
+			]
+			id: "2046FC3056499995"
+			optional: true
+			rewards: [{
+				id: "0D0D21966769ED7C"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				count: 4L
+				id: "739B83E967C62E74"
+				item: { count: 1, id: "fabcore:rubber_compound" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["6DE953FD2BD7824F"]
+			id: "405BE97EF37EFB48"
+			optional: true
+			rewards: [{
+				id: "1B4CE9ED0BE50F10"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "5B49A71EAC2CE1FA"
+				item: { count: 1, id: "fabcore:vulcanizer" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["2046FC3056499995"]
+			id: "7DC921AA831FCD35"
+			optional: true
+			rewards: [{
+				id: "118277D7BA3EEBEB"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				count: 4L
+				id: "7F4EABB9B707DDBE"
+				item: { count: 1, id: "fabcore:vulcanized_rubber" }
+				type: "item"
+			}]
+			x: 14.0d
+			y: 4.0d
+		}
+	]
+}

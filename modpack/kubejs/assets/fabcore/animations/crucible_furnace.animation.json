@@ -1,0 +1,239 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.crucible_furnace.idle": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"fire": {
+					"scale": {
+						"vector": [
+							0,
+							0,
+							0
+						]
+					}
+				},
+				"melt": {
+					"scale": {
+						"vector": [
+							0,
+							0,
+							0
+						]
+					}
+				}
+			}
+		},
+		"animation.crucible_furnace.working": {
+			"loop": true,
+			"animation_length": 2,
+			"bones": {
+				"fire": {
+					"scale": {
+						"0.0": {
+							"vector": [
+								1,
+								1,
+								1
+							]
+						},
+						"0.8": {
+							"vector": [
+								1.08,
+								1.25,
+								1.08
+							]
+						},
+						"1.4": {
+							"vector": [
+								1,
+								1.05,
+								1
+							]
+						},
+						"2.0": {
+							"vector": [
+								1,
+								1,
+								1
+							]
+						}
+					}
+				},
+				"fire_flame_0": {
+					"scale": {
+						"0.0": {
+							"vector": [
+								1,
+								1,
+								1
+							]
+						},
+						"0.4": {
+							"vector": [
+								1,
+								0.8,
+								1
+							]
+						},
+						"0.8": {
+							"vector": [
+								1,
+								1.15,
+								1
+							]
+						},
+						"1.2": {
+							"vector": [
+								1,
+								0.9,
+								1
+							]
+						},
+						"1.6": {
+							"vector": [
+								1,
+								1.1,
+								1
+							]
+						},
+						"2.0": {
+							"vector": [
+								1,
+								1,
+								1
+							]
+						}
+					}
+				},
+				"fire_flame_1": {
+					"scale": {
+						"0.0": {
+							"vector": [
+								1,
+								1,
+								1
+							]
+						},
+						"0.4": {
+							"vector": [
+								1,
+								1.15,
+								1
+							]
+						},
+						"0.8": {
+							"vector": [
+								1,
+								0.85,
+								1
+							]
+						},
+						"1.2": {
+							"vector": [
+								1,
+								1.1,
+								1
+							]
+						},
+						"1.6": {
+							"vector": [
+								1,
+								0.95,
+								1
+							]
+						},
+						"2.0": {
+							"vector": [
+								1,
+								1,
+								1
+							]
+						}
+					}
+				},
+				"fire_flame_2": {
+					"scale": {
+						"0.0": {
+							"vector": [
+								1,
+								1,
+								1
+							]
+						},
+						"0.4": {
+							"vector": [
+								1,
+								1.2,
+								1
+							]
+						},
+						"0.8": {
+							"vector": [
+								1,
+								0.85,
+								1
+							]
+						},
+						"1.2": {
+							"vector": [
+								1,
+								1.15,
+								1
+							]
+						},
+						"1.6": {
+							"vector": [
+								1,
+								0.9,
+								1
+							]
+						},
+						"2.0": {
+							"vector": [
+								1,
+								1,
+								1
+							]
+						}
+					}
+				},
+				"melt": {
+					"scale": {
+						"0.0": {
+							"post": {
+								"vector": [
+									1,
+									1,
+									1
+								]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"1.0": {
+							"post": {
+								"vector": [
+									1.05,
+									1,
+									1.05
+								]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"2.0": {
+							"post": {
+								"vector": [
+									1,
+									1,
+									1
+								]
+							},
+							"lerp_mode": "catmullrom"
+						}
+					}
+				}
+			}
+		}
+	}
+}

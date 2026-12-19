@@ -1,0 +1,367 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "stage_2_bronze"
+	group: "1DFB26784C8484F1"
+	icon: {
+		id: "fabcore:foundry"
+	}
+	id: "3C2653E810D77DE5"
+	images: [ ]
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["31D8D1F82C135D02"]
+			icon: {
+				id: "ftbmaterials:bronze_ingot"
+			}
+			id: "1E4D7F0882BE5FD9"
+			rewards: [{
+				count: 16
+				id: "7EFB6D4A73CC4F03"
+				item: {
+					count: 1
+					id: "minecraft:charcoal"
+				}
+				type: "item"
+			}]
+			shape: "circle"
+			size: 1.5d
+			tasks: [{
+				id: "6AF2767FE9993416"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1E4D7F0882BE5FD9"]
+			id: "562EEC31D16C0541"
+			rewards: [{
+				count: 32
+				id: "1D407685EF79C65C"
+				item: {
+					count: 1
+					id: "minecraft:gravel"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "2837E6A1D9E52F41"
+				item: { count: 1, id: "fabcore:washing_trommel" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["562EEC31D16C0541"]
+			id: "2FD7125CC51FC653"
+			rewards: [{
+				id: "22E22C7735B10295"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 4L
+				id: "0636AE147447316F"
+				item: { count: 1, id: "ftbmaterials:tin_chunk" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["2FD7125CC51FC653"]
+			id: "1634E83F7401C1C9"
+			rewards: [{
+				id: "0D1A1F8457C83949"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				id: "71B263D719A277B6"
+				item: { count: 1, id: "fabcore:jig_table" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1634E83F7401C1C9"]
+			id: "64C648B7F5C3DEB4"
+			rewards: [{
+				id: "07E4DEB610099ABE"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 4L
+				id: "38ED53688BEDB458"
+				item: { count: 1, id: "ftbmaterials:tin_cluster" }
+				type: "item"
+			}]
+			x: 8.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["64C648B7F5C3DEB4"]
+			id: "1D5997EEFD1F890B"
+			rewards: [{
+				count: 16
+				id: "439176420BF3603D"
+				item: {
+					count: 1
+					id: "minecraft:charcoal"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "1FF59754F82876A3"
+				item: { count: 1, id: "fabcore:smelting_pit" }
+				type: "item"
+			}]
+			x: 11.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1D5997EEFD1F890B"]
+			id: "4F64106CF9027B4C"
+			rewards: [{
+				count: 16
+				id: "2586DA3A80326B89"
+				item: {
+					count: 1
+					id: "minecraft:charcoal"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "0D777A75205EC463"
+				item: { count: 1, id: "fabcore:crucible_furnace" }
+				type: "item"
+			}]
+			x: 14.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1E4D7F0882BE5FD9"]
+			id: "51188A2AADDD90ED"
+			rewards: [{
+				count: 16
+				id: "52EB484DCA6E4D4A"
+				item: {
+					count: 1
+					id: "minecraft:clay_ball"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "05D9FCBD43F813F4"
+				item: { count: 1, id: "fabcore:unfired_ingot_mould" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["51188A2AADDD90ED"]
+			id: "4B2D47E28756394D"
+			rewards: [{
+				id: "5CC3087367077DC6"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "2922611559C04459"
+				item: { count: 1, id: "fabcore:ingot_mould" }
+				type: "item"
+			}]
+			x: 14.5d
+			y: 0.5d
+		}
+		{
+			icon: {
+				id: "fabcore:gear_mould"
+			}
+			id: "30FA724AA4DFD5B8"
+			optional: true
+			rewards: [{
+				id: "2D9568715DD5638F"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [
+				{
+					id: "6181CA88D396A9E4"
+					item: { count: 1, id: "fabcore:plate_mould" }
+					type: "item"
+				}
+				{
+					id: "47BBF428E72D4151"
+					item: { count: 1, id: "fabcore:rod_mould" }
+					type: "item"
+				}
+				{
+					id: "3229958986DFC48D"
+					item: { count: 1, id: "fabcore:gear_mould" }
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"4F64106CF9027B4C"
+				"4B2D47E28756394D"
+			]
+			id: "32F5CF2015250D88"
+			rewards: [{
+				id: "0697698A083FAA73"
+				type: "xp"
+				xp: 75
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "57D72C25F02D9003"
+				item: { count: 1, id: "fabcore:foundry" }
+				type: "item"
+			}]
+			x: 17.25d
+			y: -2.25d
+		}
+		{
+			dependencies: ["32F5CF2015250D88"]
+			id: "2BD08FCA21442FE8"
+			rewards: [{
+				id: "05B235F9C6D7EAF7"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				count: 8L
+				id: "0FDB57D277BD9833"
+				item: { count: 1, id: "ftbmaterials:bronze_ingot" }
+				type: "item"
+			}]
+			x: 19.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2BD08FCA21442FE8"]
+			icon: {
+				id: "ftbmaterials:bronze_gear"
+			}
+			id: "758549B30FE0F31E"
+			optional: true
+			rewards: [{
+				id: "350C8B2712A67BDE"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [
+				{
+					id: "49ECAFA58923841D"
+					item: { count: 1, id: "ftbmaterials:bronze_plate" }
+					type: "item"
+				}
+				{
+					id: "392658896DB91DCA"
+					item: { count: 1, id: "ftbmaterials:bronze_rod" }
+					type: "item"
+				}
+				{
+					id: "44E8453EF73C5CA5"
+					item: { count: 1, id: "ftbmaterials:bronze_gear" }
+					type: "item"
+				}
+			]
+			x: 19.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2BD08FCA21442FE8"]
+			id: "240CC4704608E7F4"
+			rewards: [{
+				count: 32
+				id: "35803B1F2EEDBC69"
+				item: {
+					count: 1
+					id: "minecraft:oak_planks"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				count: 16L
+				id: "466A319572635640"
+				item: { count: 1, id: "fabcore:bronze_bound_planks" }
+				type: "item"
+			}]
+			x: 21.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["1E4D7F0882BE5FD9"]
+			id: "35247F2599A76DD1"
+			optional: true
+			rewards: [{
+				count: 16
+				id: "1CEC11871DF2529C"
+				item: {
+					count: 1
+					id: "fabcrops:crop_sticks"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				count: 4L
+				id: "7C407191A60D71A9"
+				item: { count: 1, id: "fabcore:latex" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 5.5d
+		}
+		{
+			dependencies: ["1E4D7F0882BE5FD9"]
+			id: "1021D4BF6F184D99"
+			optional: true
+			rewards: [{
+				id: "52FC317350A4A9F1"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				id: "5DBB99BFE81615BE"
+				item: { count: 1, id: "fabcore:coagulation_vat" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"35247F2599A76DD1"
+				"1021D4BF6F184D99"
+			]
+			id: "7E88B2A7B7A34F20"
+			optional: true
+			rewards: [{
+				id: "1FA8E1085EA5FE90"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				count: 4L
+				id: "56DA6A166F857050"
+				item: { count: 1, id: "fabcore:raw_rubber" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 5.5d
+		}
+	]
+}

@@ -1,0 +1,74 @@
+#PLC cabinets one ME network can run (the others fault: too many PLCs)
+# Default: 4
+# Range: 1 ~ 64
+maxPlcPerNetwork = 4
+#FE per tick drawn per ampere on the backplane
+# Default: 2
+# Range: 0 ~ 10000
+fePerAmpere = 2
+#FE per tick a variable speed drive draws at full speed
+# Default: 32
+# Range: 0 ~ 100000
+driveFe = 32
+#FE one move of an industrial robot costs (at 100 % speed)
+# Default: 40
+# Range: 0 ~ 100000
+robotMoveFe = 40
+#FE buffer of a cabinet
+# Default: 2000000
+# Range: 1000 ~ 1000000000
+cabinetBuffer = 2000000
+#FE per tick a network adapter hands to the machine it faces (PoE)
+# Default: 4096
+# Range: 0 ~ 10000000
+poeFePerTick = 4096
+#Ticks between cabinet updates to the clients while someone watches it
+# Default: 2
+# Range: 1 ~ 200
+cabinetSyncWatchedTicks = 2
+#Ticks between cabinet updates to the clients when nobody watches it (a change is sent at once)
+# Default: 20
+# Range: 1 ~ 1200
+cabinetSyncIdleTicks = 20
+#Ticks between engineering laptop updates while it is open
+# Default: 4
+# Range: 1 ~ 200
+laptopSyncTicks = 4
+#Ticks between HMI panel updates to the players near it
+# Default: 10
+# Range: 1 ~ 200
+hmiSyncTicks = 10
+#Largest number of editing actions per second one player may send to the cabinet screen / engineering laptop (0 = no limit)
+# Default: 60
+# Range: 0 ~ 10000
+maxActionsPerSecond = 60
+#Scan time budget: statements / loop turns of Structured Text per scan before the program faults
+# Default: 50000
+# Range: 100 ~ 10000000
+stStepLimit = 50000
+#Scan time budget: milliseconds of wall time of Structured Text per scan before the program faults
+# Default: 5
+# Range: 1 ~ 1000
+stTimeLimitMs = 5
+#Largest project (characters) the server accepts from a client
+# Default: 400000
+# Range: 1000 ~ 400000
+maxProjectChars = 400000
+#Minimum ticks between two project uploads / program edits of one player (0 = no limit)
+# Default: 10
+# Range: 0 ~ 1200
+actionCooldownTicks = 10
+#Networks (rungs) of each ladder / FBD block of a PLC created from now on (programs already saved keep their size)
+# Default: 60
+# Range: 30 ~ 255
+ladderNetworks = 60
+#Contacts per row of a ladder network of a PLC created from now on (6 is the original size; more makes the editor wider)
+# Default: 8
+# Range: 6 ~ 10
+ladderColumns = 8
+#Program blocks (OB1, the functions and the Structured Text blocks) of a PLC created from now on
+# Default: 32
+# Range: 11 ~ 64
+maxProgramBlocks = 32
+#New PLCs start locked (only their owner, owner's team and operators can run / stop / edit them)
+lockNewPlcs = false

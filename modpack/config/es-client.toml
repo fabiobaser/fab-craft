@@ -1,0 +1,57 @@
+#Rendering
+[rendering]
+	#Video memory, in MiB, for cached deformed vertices.
+	#
+	#A skinned character whose vertices are cached costs 16 bytes per vertex here — about 2400 small mobs or 200 detailed characters at 64.
+	#A character that does not fit is not dropped: it skins in the vertex shader instead, which looks identical.
+	#
+	#This matters most with a shader pack, where caching is not optional — the pack's own entity program cannot skin, so a character that does not fit is drawn without the pack's shading.
+	#With a shader pack the same amount again holds the characters drawn together (52 bytes per vertex); one that does not fit is drawn on its own, which looks identical and costs a draw call. Beside that, each distinct model among them is kept once (its vertices and triangles, some 20 to 40 bytes per vertex), only as much as is in use.
+	#Raised, it is used the next time more room is needed; lowered, what is held past it is given back as the characters using it leave.
+	# Default: 64
+	# Range: 16 ~ 4096
+	deformPoolBudgetMiB = 64
+	#Whether what each part of a model is drawn with (its material, textures and settings) is
+	#worked out once and kept until something it depends on changes, instead of every frame.
+	#
+	#Off, it is worked out every frame, as it always used to be: the switch to turn if a material
+	#is ever seen not to update. Takes effect at once.
+	materialCache = true
+	#Whether the bounds of a model nothing moves are kept instead of measured every frame.
+	#They are still checked every frame against where each part stands, so moving one is seen.
+	#
+	#Off, every model is measured every frame, as it always used to be: the switch to turn if
+	#something is ever seen culled where it should be drawn. Takes effect at once.
+	staticBoundsCache = true
+	#Under a shader pack with shadows, the longest edge, in blocks, a model's faces are drawn with.
+	#
+	#Most packs bend their shadow map around the player and can only bend a face at its corners,
+	#so a face much larger than this shades itself and takes shadows in the wrong place: dark
+	#patches on a large roof or floor that shift as the player moves. A longer face is cut into
+	#smaller ones, once per model, the first time it is drawn under such a pack. Smaller is more
+	#exact and costs more triangles, and anything under 0.5 is taken as 0.5; 0 draws every face
+	#as it is. Takes effect at once.
+	# Default: 2.0
+	# Range: 0.0 ~ 64.0
+	shaderPackFaceSize = 2.0
+
+#Physics
+[physics]
+	#Whether animation blueprints' Rigid Body nodes simulate: hair, clothes and charms swinging.
+	#
+	#Off, every one passes its animation through and holds no physics — what a slow machine
+	#or a crowded scene may want. Takes effect at once.
+	rigidBodyNodes = true
+	#How many ragdolls of one level may move at once; past it the ones that fell first are held where they lie
+	#until something pushes them, wakes them or stands them up. Resting ones are free and not counted, nor is a
+	#body with only an arm or the hair simulating. 0 is no limit. Each level counts its own, on each side.
+	# Default: 16
+	# Range: 0 ~ 1024
+	maxMovingRagdolls = 16
+
+#Preloading
+[preload]
+	#When a prefab is first spawned, load in the background what it will only use later: the animations its
+	#abilities play, the effects their notifies spawn, the prefabs they spawn, its scripts. Its first use then does
+	#not stall. Off, each is loaded the moment it is first used.
+	preloadOnSpawn = true

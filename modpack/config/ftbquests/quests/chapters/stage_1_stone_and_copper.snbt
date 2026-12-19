@@ -1,0 +1,366 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "stage_1_stone_and_copper"
+	group: "1DFB26784C8484F1"
+	icon: {
+		id: "fabcore:clay_kiln"
+	}
+	id: "16C57D003DE0A094"
+	images: [ ]
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "minecraft:raw_copper"
+			}
+			id: "3A382258B6FCB42B"
+			rewards: [{
+				id: "0276A723D1805878"
+				item: {
+					components: {
+						"guideme:guide_id": "fabcore:guide"
+					}
+					count: 1
+					id: "guideme:guide"
+				}
+				type: "item"
+			}]
+			shape: "circle"
+			size: 1.5d
+			tasks: [{
+				id: "5A26C5BCA7609FC2"
+				type: "checkmark"
+			}]
+			x: -2.25d
+			y: 0.0d
+		}
+		{
+			dependencies: ["126E672099B45051"]
+			id: "0D8D844414E7DCB5"
+			rewards: [{
+				count: 8
+				id: "06D45BBC462358DF"
+				item: {
+					count: 1
+					id: "create:shaft"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "6A3025A43F115DF7"
+				item: { count: 1, id: "fabcore:stamp_mill" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["3A382258B6FCB42B"]
+			id: "126E672099B45051"
+			rewards: [{
+				id: "3DD65E34FD79CFAC"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				count: 8L
+				id: "71890ADDB1247953"
+				item: { count: 1, id: "minecraft:raw_copper" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["3A382258B6FCB42B"]
+			id: "3DDC8F8181C4C3E1"
+			optional: true
+			rewards: [{
+				id: "53ABA9A73ED8720A"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				count: 8L
+				id: "354F6B80B915577D"
+				item: { count: 1, id: "minecraft:raw_iron" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["0D8D844414E7DCB5"]
+			id: "7AE2CE3D7B8AF7A4"
+			rewards: [{
+				id: "274B7975A6BE5AA6"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				count: 4L
+				id: "561E47F58E3980BC"
+				item: { count: 1, id: "ftbmaterials:copper_chunk" }
+				type: "item"
+			}]
+			x: 6.5d
+			y: -2.0d
+		}
+		{
+			id: "7EB8EF8721028A33"
+			optional: true
+			rewards: [{
+				id: "63AF233F373E2236"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				count: 4L
+				id: "3FA52CB5B76D14BB"
+				item: { count: 1, id: "ftbmaterials:iron_chunk" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["3A382258B6FCB42B"]
+			id: "36356415F27EC506"
+			rewards: [
+				{
+					id: "24A09322BBEAB833"
+					item: {
+						count: 1
+						id: "create:hand_crank"
+					}
+					type: "item"
+				}
+				{
+					id: "534706BD4AFA3671"
+					item: {
+						count: 1
+						id: "minecraft:water_bucket"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "668730878AE4FA21"
+				item: { count: 1, id: "fabcore:wooden_sluice" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["36356415F27EC506"]
+			id: "6C999687951EF543"
+			rewards: [{
+				id: "2612A9AB2D2A899E"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 4L
+				id: "673F2AA7D2598F97"
+				item: { count: 1, id: "ftbmaterials:copper_cluster" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: 0.5d
+		}
+		{
+			dependencies: [
+				"36356415F27EC506"
+				"7EB8EF8721028A33"
+			]
+			id: "7BFB6EC16B109371"
+			optional: true
+			rewards: [{
+				id: "0562ED354B81043B"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 4L
+				id: "2255AF2C40B921B7"
+				item: { count: 1, id: "ftbmaterials:iron_cluster" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["3A382258B6FCB42B"]
+			id: "2C525FD955B87DA8"
+			rewards: [{
+				count: 16
+				id: "38F6E744057A7B4A"
+				item: {
+					count: 1
+					id: "minecraft:clay_ball"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				count: 4L
+				id: "2479D9EBD16BE39B"
+				item: { count: 1, id: "fabcore:fire_clay" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["2C525FD955B87DA8"]
+			id: "1996D429C21855D3"
+			rewards: [{
+				id: "52725E4254D72541"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				count: 4L
+				id: "2378A7CA0876C816"
+				item: { count: 1, id: "fabcore:unfired_fire_brick" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["1996D429C21855D3"]
+			id: "2628FB6F6A7DD24A"
+			rewards: [{
+				id: "4CEC19F78A1EDB51"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				count: 4L
+				id: "53D0ADF374A9720D"
+				item: { count: 1, id: "fabcore:fire_brick" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["2628FB6F6A7DD24A"]
+			id: "79E85E2751A3449F"
+			rewards: [{
+				count: 32
+				id: "5253D2E9996B20A7"
+				item: {
+					count: 1
+					id: "minecraft:clay_ball"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				count: 24L
+				id: "7E1EB52B14E1CADC"
+				item: { count: 1, id: "fabcore:fire_bricks" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["3A382258B6FCB42B"]
+			id: "4A34409E7BDC9C0D"
+			rewards: [{
+				count: 16
+				id: "2E36674C51DA0C15"
+				item: {
+					count: 1
+					id: "minecraft:charcoal"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				count: 16L
+				id: "55955CFD00A4BD4B"
+				item: { count: 1, id: "minecraft:charcoal" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"79E85E2751A3449F"
+				"4A34409E7BDC9C0D"
+			]
+			id: "31D8D1F82C135D02"
+			rewards: [
+				{
+					count: 32
+					id: "0100086B8737692C"
+					item: {
+						count: 1
+						id: "minecraft:charcoal"
+					}
+					type: "item"
+				}
+				{
+					id: "31B425E16EC50FDC"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "32C3A97807D961C0"
+				item: { count: 1, id: "fabcore:clay_kiln" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"31D8D1F82C135D02"
+				"6C999687951EF543"
+			]
+			id: "70E219ED7A083598"
+			rewards: [{
+				id: "59CC6F4396377C00"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				count: 8L
+				id: "215F18C8BA8009A3"
+				item: { count: 1, id: "minecraft:copper_ingot" }
+				type: "item"
+			}]
+			x: 15.5d
+			y: 0.5d
+		}
+		{
+			dependencies: ["70E219ED7A083598"]
+			id: "336C49B9DE53C1DF"
+			rewards: [{
+				count: 32
+				id: "7FEC64CD4668A22F"
+				item: {
+					count: 1
+					id: "minecraft:oak_planks"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				count: 16L
+				id: "5A4CAC4318B6F728"
+				item: { count: 1, id: "fabcore:copper_bound_planks" }
+				type: "item"
+			}]
+			x: 19.0d
+			y: 0.5d
+		}
+	]
+}

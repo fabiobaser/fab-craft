@@ -1,0 +1,66 @@
+#Navigation
+[navigation]
+	#Worker threads for building navigation data and finding paths.
+	#-1 picks for this machine: on a dedicated server cores minus two, at most six; in singleplayer, which shares the machine with the game drawing it, half of that, at most three; none with two cores or fewer, in which case the work runs on the server thread within the budget below.
+	#0 always runs it on the server thread.
+	# Default: -1
+	# Range: -1 ~ 64
+	workerThreads = -1
+	#Build navigation data for every loaded chunk, not only around navigation invokers.
+	#Paths are then ready anywhere at once, at the cost of building where nobody needs one.
+	buildEverywhere = false
+	#Build navigation ahead of a body going to a goal on ground not built yet: along the way on from where its path ends, toward the goal (short of the goal's own ground).
+	#Off, ground is built round invokers only, and a far goal is gone toward by a guess across ground nobody has built, put right as the body comes to it.
+	buildAhead = true
+	#Server-thread time per tick, in microseconds, for copying sections to build and, without worker threads, for building them.
+	# Default: 2000
+	# Range: 100 ~ 50000
+	serverThreadBudgetMicros = 2000
+	#Ask the region graph before searching cell by cell: a goal it shows out of reach is answered at once instead of after the whole node budget, a goal sealed off is gone towards as near as can be, and a long search is held to a corridor through the graph.
+	#Off, every search goes cell by cell within its node budget, and long paths come out differently — what to try if a reachable goal is ever said to be unreachable. The graph is still built.
+	useRegionGraph = true
+
+#AI perception
+[perception]
+	#Forget a body once nothing is perceiving it any more and its stimuli have aged past their sense's max age.
+	#Off, a body once perceived stays known until it goes away.
+	forgetStaleActors = false
+	#Line-of-sight checks sight makes per tick at most, all listeners together. The longest unchecked and nearest go first; a pair not checked keeps what it last saw until its turn.
+	# Default: 18
+	# Range: 1 ~ 10000
+	sightTracesPerTick = 18
+	#Server-thread time per tick sight may spend, in microseconds.
+	# Default: 1000
+	# Range: 50 ~ 50000
+	sightBudgetMicros = 1000
+	#Every vanilla game event with a source body — a step, a splash, a block broken, a door opened — is a noise hearing perceives, carrying as far as the event does, by vanilla's vibration rules (sneaking, wool, spectators).
+	#Off, only noises reported on purpose (Report Noise Event, Make Noise) are heard.
+	hearGameEvents = true
+	#Damage a body takes is reported to its own perception's damage sense, its attacker the source.
+	#Off, only damage reported on purpose (Report Damage Event) is perceived.
+	reportDamage = true
+	#Two bodies vanilla calls allied — one scoreboard team, a pet and its owner — are friendly to each other where neither carries a team id of its own.
+	#Off, a body without a team id is neutral to everybody.
+	vanillaAlliesAreFriendly = false
+
+#Physics
+[physics]
+	#How many ragdolls of one level may move at once; past it the ones that fell first are held where they lie
+	#until something pushes them, wakes them or stands them up. Resting ones are free and not counted, nor is a
+	#body with only an arm or the hair simulating. 0 is no limit. Each level counts its own, on each side.
+	# Default: 16
+	# Range: 0 ~ 1024
+	maxMovingRagdolls = 16
+
+#Preloading
+[preload]
+	#When a prefab is first spawned, load in the background what it will only use later: the animations its
+	#abilities play, the effects their notifies spawn, the prefabs they spawn, its scripts. Its first use then does
+	#not stall. Off, each is loaded the moment it is first used.
+	preloadOnSpawn = true
+
+#Players
+[players]
+	#Put EntityStudio's own player model (es:player) on a player the first time they join this world, as the mount 'body' (/es unmount <player> body takes it off).
+	#Once per player: taken off or replaced later, it is not put back. A player already wearing something when they first join is left as they are.
+	wearBuiltInPlayerOnFirstJoin = true

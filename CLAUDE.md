@@ -13,6 +13,15 @@ Apps that are not mods are in `apps/`:
 |---|---|
 | [wiki](apps/wiki) | The official wiki of all mods: Docusaurus (React), English only. Its [README](apps/wiki/README.md) says how to write pages |
 
+## Modpack
+
+The modpack is in [modpack](modpack), described with packwiz: one `.pw.toml` per CurseForge mod, plus `config/`, `defaultconfigs/` and `kubejs/` of the pack. Its [README](modpack/README.md) says how to add mods and how the development instance works.
+
+- The **playground instance** is the Prism Launcher instance "Fab Modpack Dev" (`%APPDATA%\PrismLauncher\instances\fab-modpack-dev`). Before every start it installs the state of `modpack/`. Its `config`, `defaultconfigs` and `kubejs` folders are junctions to `modpack/`, so changes there are changes in the repository.
+- Add, update or remove mods of the pack with packwiz in `modpack/`, not by copying jars into the instance. Then run `packwiz refresh`.
+- Our own mods are not in the pack yet; `deploy` puts them into the instance.
+- Folders that this app creates in `%APPDATA%` are seen only by this app; create new folders of the Prism instance through `run_in_terminal`. Files in folders that already exist (such as `deploy` into `mods/`) are fine.
+
 ## Wiki
 
 Every mod has its pages in `apps/wiki/docs/<mod id>/`. The wiki reads mod names, versions, item names and icons from the mods themselves.
@@ -66,12 +75,14 @@ Run them in the repository root; `<mod>` is the folder name in `mods/`, for exam
 | `npm start --prefix apps/wiki` | Start the wiki on http://localhost:3000 (run `npm install --prefix apps/wiki` once) |
 | `npm run build --prefix apps/wiki` | Build the wiki and check its links |
 | `npm run import-recipes --prefix apps/wiki` | Import the playground's recipe dump (Fab Core's `/recipedump`) for the wiki's Recipe Viewer and item pages |
+| `packwiz curseforge add <link>` (in `modpack/`) | Add a mod from CurseForge to the modpack |
+| `packwiz refresh` (in `modpack/`) | Update `modpack/index.toml` after changes to the pack files |
 | `./gradlew build` | Build all mods |
 
 `deploy` needs the file `local.properties` in the repository root, which is not in version control:
 
 ```properties
-playground_mods_dir=C:/path/to/instance/mods
+playground_mods_dir=C:/Users/<you>/AppData/Roaming/PrismLauncher/instances/fab-modpack-dev/minecraft/mods
 ```
 
 Raise `mod_version` in `mods/<mod>/gradle.properties` for each version that goes to the playground.
