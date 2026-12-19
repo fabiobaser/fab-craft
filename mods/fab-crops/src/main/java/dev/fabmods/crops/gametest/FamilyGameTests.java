@@ -1,8 +1,8 @@
 package dev.fabmods.crops.gametest;
 
 import dev.fabmods.crops.FabCrops;
-import dev.fabmods.crops.Settings;
 import dev.fabmods.crops.breeding.Breeding;
+import dev.fabmods.crops.breeding.CrossbreedingRecipe;
 import dev.fabmods.crops.crop.Crop;
 import dev.fabmods.crops.crop.CropFamily;
 import dev.fabmods.crops.genetics.AllelePair;
@@ -22,43 +22,34 @@ import net.minecraft.tags.TagKey;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** Crop families, with crops made only for these tests so that their tier, weight and genes can be chosen. */
+/** Crop families, with crops made only for these tests so that their tier and genes can be chosen. */
 @GameTestHolder(FabCrops.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class FamilyGameTests {
-    private static final double FAMILY_CHANCE = 0.2;
     private static final Predicate<Crop> ANY_SOIL = crop -> true;
 
     @GameTest(template = "gametest_empty")
-    public static void familyGivesOtherMembersByWeightUpToTheNextTier(GameTestHelper helper) {
-        Holder.Reference<Crop> a = crop(helper, "a", 1, 1);
-        Holder.Reference<Crop> b = crop(helper, "b", 1, 1);
-        Holder.Reference<Crop> c = crop(helper, "c", 2, 1);
-        Holder.Reference<Crop> d = crop(helper, "d", 2, 3);
-        Holder.Reference<Crop> e = crop(helper, "e", 3, 1);
+    public static void familyGivesEveryMemberTheSameChanceWhateverItsTier(GameTestHelper helper) {
+        Holder.Reference<Crop> a = crop(helper, "a", 1);
+        Holder.Reference<Crop> b = crop(helper, "b", 1);
+        Holder.Reference<Crop> c = crop(helper, "c", 2);
+        Holder.Reference<Crop> d = crop(helper, "d", 2);
+        Holder.Reference<Crop> e = crop(helper, "e", 3);
         List<CropFamily> families = List.of(family("metal", a, b, c, d, e));
 
         Chances<Holder.Reference<Crop>> chances = chances(helper, plant(a, 1), plant(b, 1), ANY_SOIL, families);
-        assertChance(helper, chances, c, FAMILY_CHANCE / 4, "weight 1 of 4");
-        assertChance(helper, chances, d, FAMILY_CHANCE * 3 / 4, "weight 3 of 4");
-        assertChance(helper, chances, e, 0, "tier 3 is two steps above the parents");
-        assertChance(helper, chances, a, (1 - FAMILY_CHANCE) / 2, "parent a");
-        assertChance(helper, chances, b, (1 - FAMILY_CHANCE) / 2, "parent b");
-
-        // The highest parent counts: with a tier 2 parent, tier 3 is possible, and so is the other tier 1 crop.
-        chances = chances(helper, plant(a, 1), plant(c, 1), ANY_SOIL, families);
-        assertChance(helper, chances, b, FAMILY_CHANCE / 5, "tier 1 with weight 1 of 5");
-        assertChance(helper, chances, d, FAMILY_CHANCE * 3 / 5, "tier 2 with weight 3 of 5");
-        assertChance(helper, chances, e, FAMILY_CHANCE / 5, "tier 3 with weight 1 of 5");
+        for (Holder.Reference<Crop> crop : List.of(a, b, c, d, e)) {
+            assertChance(helper, chances, crop, 1.0 / 5, crop.key().location().getPath());
+        }
         helper.succeed();
     }
 
     @GameTest(template = "gametest_empty")
     public static void parentsMustShareTheFamily(GameTestHelper helper) {
-        Holder.Reference<Crop> a = crop(helper, "a", 1, 1);
-        Holder.Reference<Crop> b = crop(helper, "b", 1, 1);
-        Holder.Reference<Crop> c = crop(helper, "c", 1, 1);
-        Holder.Reference<Crop> d = crop(helper, "d", 1, 1);
+        Holder.Reference<Crop> a = crop(helper, "a", 1);
+        Holder.Reference<Crop> b = crop(helper, "b", 1);
+        Holder.Reference<Crop> c = crop(helper, "c", 1);
+        Holder.Reference<Crop> d = crop(helper, "d", 1);
         List<CropFamily> families = List.of(family("one", a, c), family("two", b, d));
 
         Chances<Holder.Reference<Crop>> chances = chances(helper, plant(a, 1), plant(b, 1), ANY_SOIL, families);
@@ -67,29 +58,30 @@ public class FamilyGameTests {
 
         // Two parents of the same crop can give another crop of their family.
         chances = chances(helper, plant(a, 1), plant(a, 1), ANY_SOIL, families);
-        assertChance(helper, chances, c, FAMILY_CHANCE, "the other member");
-        assertChance(helper, chances, a, 1 - FAMILY_CHANCE, "the parents' crop");
+        assertChance(helper, chances, c, 0.5, "the other member");
+        assertChance(helper, chances, a, 0.5, "the parents' crop");
         helper.succeed();
     }
 
     @GameTest(template = "gametest_empty")
     public static void sharedFamiliesGiveEachCropOnce(GameTestHelper helper) {
-        Holder.Reference<Crop> a = crop(helper, "a", 1, 1);
-        Holder.Reference<Crop> b = crop(helper, "b", 1, 1);
-        Holder.Reference<Crop> c = crop(helper, "c", 1, 1);
-        Holder.Reference<Crop> d = crop(helper, "d", 1, 1);
+        Holder.Reference<Crop> a = crop(helper, "a", 1);
+        Holder.Reference<Crop> b = crop(helper, "b", 1);
+        Holder.Reference<Crop> c = crop(helper, "c", 1);
+        Holder.Reference<Crop> d = crop(helper, "d", 1);
         List<CropFamily> families = List.of(family("small", a, b, c), family("large", a, b, c, d));
 
         Chances<Holder.Reference<Crop>> chances = chances(helper, plant(a, 1), plant(b, 1), ANY_SOIL, families);
-        assertChance(helper, chances, c, FAMILY_CHANCE / 2, "c is in both families, but counts once");
-        assertChance(helper, chances, d, FAMILY_CHANCE / 2, "d");
+        assertChance(helper, chances, c, 1.0 / 4, "c is in both families, but counts once");
+        assertChance(helper, chances, d, 1.0 / 4, "d");
+        assertChance(helper, chances, a, 1.0 / 4, "parent a");
         helper.succeed();
     }
 
     @GameTest(template = "gametest_empty")
     public static void familyCropNeedsGenesInBothParentsAndTheSoil(GameTestHelper helper) {
-        Holder.Reference<Crop> a = crop(helper, "a", 1, 1);
-        Holder.Reference<Crop> b = crop(helper, "b", 1, 1);
+        Holder.Reference<Crop> a = crop(helper, "a", 1);
+        Holder.Reference<Crop> b = crop(helper, "b", 1);
         GeneRequirements resilience6 = new GeneRequirements(
                 MinMaxBounds.Ints.ANY,
                 MinMaxBounds.Ints.ANY,
@@ -97,28 +89,48 @@ public class FamilyGameTests {
                 MinMaxBounds.Ints.atLeast(6),
                 Optional.empty(),
                 Optional.empty());
-        Holder.Reference<Crop> tough = crop(helper, "tough", 1, 1, resilience6);
-        Holder.Reference<Crop> other = crop(helper, "other", 1, 1);
+        Holder.Reference<Crop> tough = crop(helper, "tough", 1, resilience6);
+        Holder.Reference<Crop> other = crop(helper, "other", 1);
         List<CropFamily> families = List.of(family("tough", a, b, tough, other));
 
         Chances<Holder.Reference<Crop>> chances = chances(helper, plant(a, 6), plant(b, 5), ANY_SOIL, families);
         assertChance(helper, chances, tough, 0, "one parent lacks the Resilience");
-        assertChance(helper, chances, other, FAMILY_CHANCE, "the only possible crop");
+        assertChance(helper, chances, other, 1.0 / 3, "other");
+        assertChance(helper, chances, a, 1.0 / 3, "parent a");
 
         chances = chances(helper, plant(a, 6), plant(b, 6), ANY_SOIL, families);
-        assertChance(helper, chances, tough, FAMILY_CHANCE / 2, "both parents have the Resilience");
+        assertChance(helper, chances, tough, 1.0 / 4, "both parents have the Resilience");
+
+        // A parent crop is always possible, even if the parents lack the genes for it.
+        chances = chances(helper, plant(tough, 1), plant(a, 1), ANY_SOIL, families);
+        assertChance(helper, chances, tough, 1.0 / 4, "the parent tough");
 
         Predicate<Crop> notOther = crop -> crop != other.value();
         chances = chances(helper, plant(a, 1), plant(b, 1), notOther, families);
         assertChance(helper, chances, other, 0, "it cannot grow on the soil");
-        assertChance(helper, chances, a, 0.5, "no family crop is possible, so the parents keep the chance");
+        assertChance(helper, chances, a, 0.5, "the crops on the soil share the chance");
         helper.succeed();
     }
 
     @GameTest(template = "gametest_empty")
-    public static void familyChanceComesFromTheSettings(GameTestHelper helper) {
-        Settings settings = Settings.get(helper.getLevel().registryAccess());
-        helper.assertValueEqual(settings.breeding().familyChance(), (float) FAMILY_CHANCE, "family_chance");
+    public static void recipesComeBeforeTheFamily(GameTestHelper helper) {
+        Holder.Reference<Crop> a = crop(helper, "a", 1);
+        Holder.Reference<Crop> b = crop(helper, "b", 1);
+        Holder.Reference<Crop> c = crop(helper, "c", 1);
+        List<CropFamily> families = List.of(family("abc", a, b, c));
+        ResourceKey<Crop> carrot = ResourceKey.create(Crop.REGISTRY, FabCrops.id("carrot"));
+        CrossbreedingRecipe recipe = new CrossbreedingRecipe(
+                List.of(a.key(), b.key()), carrot, 0.4F, GeneRequirements.NONE);
+
+        Chances<Holder.Reference<Crop>> chances = Breeding.cropsOfChild(
+                helper.getLevel().registryAccess(), plant(a, 1), plant(b, 1), ANY_SOIL, families, List.of(recipe));
+        double carrotChance = chances.mostLikelyFirst().stream()
+                .filter(entry -> entry.getKey().is(carrot))
+                .mapToDouble(java.util.Map.Entry::getValue)
+                .sum();
+        helper.assertTrue(Math.abs(carrotChance - 0.4) < 1e-6, "carrot from the recipe: " + carrotChance);
+        assertChance(helper, chances, c, 0.6 / 3, "the family shares the rest");
+        assertChance(helper, chances, a, 0.6 / 3, "parent a");
         helper.succeed();
     }
 
@@ -154,13 +166,13 @@ public class FamilyGameTests {
                 new Genome(low, low, low, AllelePair.purebred(resilience), base.climate(), base.trait()));
     }
 
-    private static Holder.Reference<Crop> crop(GameTestHelper helper, String name, int tier, float weight) {
-        return crop(helper, name, tier, weight, GeneRequirements.NONE);
+    private static Holder.Reference<Crop> crop(GameTestHelper helper, String name, int tier) {
+        return crop(helper, name, tier, GeneRequirements.NONE);
     }
 
     /** A crop like the potato that is not in the registry. */
     private static Holder.Reference<Crop> crop(
-            GameTestHelper helper, String name, int tier, float weight, GeneRequirements requires) {
+            GameTestHelper helper, String name, int tier, GeneRequirements requires) {
         var crops = helper.getLevel().registryAccess().lookupOrThrow(Crop.REGISTRY);
         Crop potato = crops.getOrThrow(ResourceKey.create(Crop.REGISTRY, FabCrops.id("potato"))).value();
         Crop crop = new Crop(
@@ -172,7 +184,6 @@ public class FamilyGameTests {
                 potato.harvest(),
                 potato.genome(),
                 tier,
-                weight,
                 requires);
         Holder.Reference<Crop> holder =
                 Holder.Reference.createStandAlone(crops, ResourceKey.create(Crop.REGISTRY, FabCrops.id("test/" + name)));

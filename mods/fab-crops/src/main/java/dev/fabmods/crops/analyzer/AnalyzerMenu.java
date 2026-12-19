@@ -14,6 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Two slots for the seeds of the parents. The seeds are not used up, and go back to the player at the end. Plants that are
@@ -83,6 +84,18 @@ public class AnalyzerMenu extends AbstractContainerMenu {
                 .mapToObj(this::selectedOne)
                 .flatMap(Optional::stream)
                 .anyMatch(SelectedPlant::infested);
+    }
+
+    /**
+     * The soil the child would grow on: that below crossed sticks between the two parents. Only known if both are selected
+     * plants, since a seed has no place in the world.
+     */
+    public Optional<BlockState> soil() {
+        List<SelectedPlant> selection = SelectedPlant.heldBy(player);
+        if (!parents.isEmpty() || selection.size() != PARENTS) {
+            return Optional.empty();
+        }
+        return SelectedPlant.soilBetween(player.level(), selection.get(0), selection.get(1));
     }
 
     /** The selected plant that fills the slot, if it has no seed. */

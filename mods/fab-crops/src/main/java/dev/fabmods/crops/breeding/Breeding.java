@@ -8,12 +8,15 @@ import dev.fabmods.crops.genetics.Chances;
 import dev.fabmods.crops.genetics.Genome;
 import dev.fabmods.crops.genetics.Inheritance;
 import dev.fabmods.crops.genetics.NumericGene;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -121,7 +124,8 @@ public final class Breeding {
 
     /**
      * The crop of a child of two parents, with the given families and recipes. First come the crossbreeding recipes, each with its
-     * own chance; then, if both parents share a family, another crop of it; the rest is one of the parent crops.
+     * own chance. The rest is split evenly over the crops of the families both parents share that grow on the soil, the
+     * parent crops included; if they share none, over the parent crops.
      *
      * @param growsOnSoil whether a crop can grow on the soil of the child
      */
@@ -138,7 +142,7 @@ public final class Breeding {
         Chances<Holder.Reference<Crop>> result = new Chances<>();
         // Each recipe has its own chance, as long as they are not more than 1 together.
         double chanceLeft = 1;
-        double chanceOfParents = 0;
+        double chanceOfRest = 0;
         for (CrossbreedingRecipe recipe : recipes) {
             double chance = Math.min(chanceLeft, recipe.chance());
             chanceLeft -= chance;
@@ -147,49 +151,34 @@ public final class Breeding {
             if (crop.isPresent()) {
                 result.add(crop.get(), chance);
             } else {
-                chanceOfParents += chance;
+                chanceOfRest += chance;
             }
         }
 
-        List<Holder.Reference<Crop>> fromFamilies = familyCrops(a, b, growsOnSoil, families);
-        if (!fromFamilies.isEmpty()) {
-            double familyChance = Math.min(chanceLeft, Settings.get(registries).breeding().familyChance());
-            chanceLeft -= familyChance;
-            double weights = fromFamilies.stream().mapToDouble(crop -> crop.value().weight()).sum();
-            for (Holder.Reference<Crop> crop : fromFamilies) {
-                result.add(crop, weights > 0 ? familyChance * crop.value().weight() / weights : 0);
-            }
-            if (weights <= 0) {
-                chanceOfParents += familyChance;
-            }
-        }
-
-        chanceOfParents += chanceLeft;
-        List<Plant> possible = Stream.of(a, b)
-                .filter(plant -> growsOnSoil.test(plant.crop.value()))
-                .toList();
-        for (Plant parent : possible) {
-            result.add(parent.crop, chanceOfParents / possible.size());
+        chanceOfRest += chanceLeft;
+        List<Holder.Reference<Crop>> possible = restCrops(a, b, growsOnSoil, families);
+        for (Holder.Reference<Crop> crop : possible) {
+            result.add(crop, chanceOfRest / possible.size());
         }
         return result;
     }
 
     /**
-     * The crops that the families of both parents can give: the other members of all families they share, up to the
-     * highest tier of the parents plus 1, whose genes the parents have and which grow on the soil. Each crop once.
+     * The crops that share the chance left after the recipes, each once. If both parents share families: all their members
+     * that grow on the soil and whose genes both parents have; the parent crops need only the soil. Otherwise the parent
+     * crops that grow on the soil.
      */
-    private static List<Holder.Reference<Crop>> familyCrops(
+    private static List<Holder.Reference<Crop>> restCrops(
             Plant a, Plant b, Predicate<Crop> growsOnSoil, List<CropFamily> families) {
-        int maxTier = Math.max(a.crop.value().tier(), b.crop.value().tier()) + 1;
-        return families.stream()
+        Stream<Holder.Reference<Crop>> fromFamilies = families.stream()
                 .filter(family -> family.contains(a.crop) && family.contains(b.crop))
                 .flatMap(family -> family.members().stream())
-                .filter(crop -> !crop.is(a.crop.key()) && !crop.is(b.crop.key()))
-                .filter(crop -> crop.value().tier() <= maxTier)
                 .filter(crop -> crop.value().requires().areMetBy(a.genome)
-                        && crop.value().requires().areMetBy(b.genome))
+                        && crop.value().requires().areMetBy(b.genome));
+        Map<ResourceKey<Crop>, Holder.Reference<Crop>> crops = new LinkedHashMap<>();
+        Stream.concat(Stream.of(a.crop, b.crop), fromFamilies)
                 .filter(crop -> growsOnSoil.test(crop.value()))
-                .distinct()
-                .toList();
+                .forEach(crop -> crops.putIfAbsent(crop.key(), crop));
+        return List.copyOf(crops.values());
     }
 }

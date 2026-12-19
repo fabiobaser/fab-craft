@@ -25,8 +25,8 @@ The view of a [crop family](../../DESIGN.md#crop-families). **Version A was chos
 (`compat/emi/FamilyEmiRecipe`). The family "Metal" and the crops Copper Wheat and Gold Wheat are examples; their seed
 bags are drawn only for the mockup.
 
-- **A: tier rows** (`Family-A.dc.html`, chosen): name, chance and tier rule at the top, then one row of seeds per tier. In the game: up to 9 seeds per row, and a family with more than 3 rows is split into pages of whole tiers ("Metal (1 of 2)").
-  The tooltip of a seed shows its tier, weight and the genes both parents need.
+- **A: tier rows** (`Family-A.dc.html`, chosen): name, chance and tier rule at the top (since 0.25.0 the rule of even chances and the soil rule instead), then one row of seeds per tier. In the game: up to 9 seeds per row, and a family with more than 3 rows is split into pages of whole tiers ("Metal (1 of 2)").
+  The tooltip of a seed shows its tier and the genes both parents need (the weight was removed in 0.25.0).
 - **B: compact** (`Family-B.dc.html`, dropped): all seeds in one row, sorted by tier, with the tier as a number in the
   slot. In EMI that number looks like a stack count.
 - **E: Crop with families** (`Crop-E.dc.html`): the Crop view with the line "Families: ..." below the time to ripe.

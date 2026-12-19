@@ -33,6 +33,31 @@ The game differs from the mockup in a few points:
 | Inventory slot, shadow, light edge | `#A4553A`, `#54271A`, `#E69A78` |
 | Button, light edge, dark edge, border | `#A82A22`, `#DD5A4C`, `#74150F`, `#3A0F0B` |
 
+## Child list and soil
+
+Two crops can give many children, for example 11 with the families of Mystical Agriculture, and then the percentages
+below the icons run into each other. The forecast also expects every crop to grow on the soil, which is wrong for
+crops that need a special farmland. Two proposals were made, and **A was chosen and is built since 0.25.0**:
+
+- **A: tabs.** The screen has two tabs, Genes and Crops. The Crops tab lists every child with its seed, name, a bar and
+  its chance. Boards: `Main` (soil known), `A-unknown` (soil not known, with the soil each child needs and a scroll bar)
+  and `A-genes` (the Genes tab with the table as today).
+- **B: top 4 and a tooltip.** The icon row keeps the 4 most likely children, and a box "+1" shows all of them in a
+  tooltip. Board: `B-tooltip`.
+
+Both take the soil from crossed sticks between the selected plants. Crops that cannot grow there are named but have no
+chance. Without known soil, each child shows the soil it needs.
+
+The game differs from A in a few points: the names have no "Seeds"; the "Needs" column shortens long soils to their first
+word, for example "Prudentium"; the crops that need another soil are lines of the list and scroll with it.
+
+| Soil known | Soil unknown | Genes tab |
+| --- | --- | --- |
+| ![Soil known](child-list/game-crops-known.png) | ![Soil unknown](child-list/game-crops-unknown.png) | ![Genes tab](child-list/game-genes.png) |
+
+`child-list/` is the source of the design canvas on claude.ai: https://claude.ai/artifact/5dQ2GqDCi3natsdVwyB3c3
+(private). The pictures are screenshots of the game.
+
 ## Earlier proposals
 
 | A: Vanilla table | B: Device | C: Punnett square |

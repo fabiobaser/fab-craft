@@ -4,6 +4,8 @@ import dev.fabmods.crops.genetics.Chances;
 import dev.fabmods.crops.FabCrops;
 import dev.fabmods.crops.ModContent;
 import dev.fabmods.crops.analyzer.AnalyzerMenu;
+import dev.fabmods.crops.analyzer.SelectedPlant;
+import dev.fabmods.crops.block.CropSticksBlock;
 import dev.fabmods.crops.block.CropSticksBlockEntity;
 import dev.fabmods.crops.breeding.Breeding;
 import dev.fabmods.crops.breeding.Forecast;
@@ -15,8 +17,10 @@ import dev.fabmods.crops.genetics.NumericGene;
 import dev.fabmods.crops.genetics.Trait;
 import dev.fabmods.crops.soil.SoilAdditive;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.gametest.framework.GameTest;
@@ -27,6 +31,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
@@ -169,6 +174,43 @@ public class AnalyzerGameTests {
         helper.assertFalse(menu.fertilized(), "A seed has no nutrients");
         menu.removed(player);
         helper.succeed();
+    }
+
+    @GameTest(template = "gametest_empty")
+    public static void soilComesFromCrossedSticksBetweenThePlants(GameTestHelper helper) {
+        BlockPos a = new BlockPos(1, 2, 1);
+        BlockPos b = new BlockPos(3, 2, 1);
+        BlockPos between = new BlockPos(2, 2, 1);
+        SelectedPlant first = selected(helper, sticks(helper, a, plant(helper, "wheat")));
+        SelectedPlant second = selected(helper, sticks(helper, b, plant(helper, "potato")));
+        helper.setBlock(between.below(), Blocks.FARMLAND);
+        helper.setBlock(between, ModContent.CROP_STICKS.get());
+        helper.assertTrue(
+                SelectedPlant.soilBetween(helper.getLevel(), first, second).isEmpty(), "Simple sticks have no child");
+
+        helper.setBlock(
+                between, ModContent.CROP_STICKS.get().defaultBlockState().setValue(CropSticksBlock.CROSSED, true));
+        helper.assertValueEqual(
+                SelectedPlant.soilBetween(helper.getLevel(), first, second).map(BlockState::getBlock),
+                Optional.of(Blocks.FARMLAND),
+                "soil below the crossed sticks");
+
+        // Plants at a corner of the crossed sticks have two places between them, of which one has crossed sticks.
+        BlockPos corner = new BlockPos(2, 2, 2);
+        SelectedPlant third = selected(helper, sticks(helper, corner, plant(helper, "carrot")));
+        helper.assertTrue(
+                SelectedPlant.soilBetween(helper.getLevel(), first, third).isPresent(), "crossed sticks at the corner");
+        helper.succeed();
+    }
+
+    private static SelectedPlant selected(GameTestHelper helper, CropSticksBlockEntity sticks) {
+        Breeding.Plant plant = sticks.asPlant().orElseThrow();
+        return new SelectedPlant(
+                GlobalPos.of(helper.getLevel().dimension(), sticks.getBlockPos()),
+                plant.crop().key(),
+                plant.genome(),
+                false,
+                false);
     }
 
     private static CropSticksBlockEntity sticks(GameTestHelper helper, BlockPos pos, Breeding.Plant plant) {

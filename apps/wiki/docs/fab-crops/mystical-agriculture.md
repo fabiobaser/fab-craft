@@ -17,7 +17,7 @@ Mekanism) are left out, as Mystical Agriculture leaves them out too.
 3. Plant Wheat and Potatoes on Inferium Farmland and cross them. Both are in the Farm family, and so is Inferium, so
    some children are Inferium.
 
-From there, climb the families tier by tier.
+From there, climb the families tier by tier: each tier needs its own farmland below the crossed crop sticks.
 
 ## Farmland
 
@@ -37,7 +37,7 @@ other crops of farmland grow on it too.
 
 ## Families
 
-Two parents in the same family can give another crop of it, up to one tier above the higher parent. See
+Two parents in the same family can give any crop of it that grows on the farmland below the crossed crop sticks. See
 [New Crops](new-crops.md#crop-families) for how families work.
 
 | Family | Tier 1 | Tier 2 | Tier 3 | Tier 4 | Tier 5 |

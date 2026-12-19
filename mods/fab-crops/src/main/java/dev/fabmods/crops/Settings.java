@@ -113,19 +113,14 @@ public record Settings(
      * @param chancePerFertility   chance per growth tick of a new plant in crossed sticks, for each point of Fertility
      * @param fertilizerCost       nutrients that each of two parents pays for a child with more good mutations
      * @param fertilizerMultiplier multiplies the chances of higher numbers and new traits if both parents can pay
-     * @param familyChance         chance that a child of two parents in the same family is another crop of it
      */
-    public record Breeding(
-            float chancePerFertility, float fertilizerCost, float fertilizerMultiplier, float familyChance) {
+    public record Breeding(float chancePerFertility, float fertilizerCost, float fertilizerMultiplier) {
         static final Codec<Breeding> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                         Codec.floatRange(0, 1).fieldOf("chance_per_fertility").forGetter(Breeding::chancePerFertility),
                         Codec.floatRange(0, 100).fieldOf("fertilizer_cost").forGetter(Breeding::fertilizerCost),
                         Codec.floatRange(1, 100)
                                 .fieldOf("fertilizer_mutation_multiplier")
-                                .forGetter(Breeding::fertilizerMultiplier),
-                        Codec.floatRange(0, 1)
-                                .optionalFieldOf("family_chance", 0.2F)
-                                .forGetter(Breeding::familyChance))
+                                .forGetter(Breeding::fertilizerMultiplier))
                 .apply(instance, Breeding::new));
     }
 

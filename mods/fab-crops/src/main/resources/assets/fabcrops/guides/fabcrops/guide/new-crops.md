@@ -23,17 +23,17 @@ add more with data packs.
 
 ## Crop families
 
-Crops belong to families. If both parents are in the same family, each child has a 20% chance to be another crop of
-that family instead of one of the parent crops. The chances of [crossbreeding recipes](#crossbreeding-recipes) from both parents come first.
+Crops belong to families. If both parents are in the same family, the child can be any crop of that family, the
+parent crops included, and each has the same chance. The chances of [crossbreeding recipes](#crossbreeding-recipes) from
+both parents come first; the family shares the rest.
 
-- Each crop has a tier. A family gives only crops up to one tier above the highest parent, so you climb a family step by
-  step.
-- Some crops come more often than others, and some need certain genes in both parents.
+- Only crops that can grow on the soil below the crossed crop sticks count. With 5 crops in a family of which 4 grow on
+  the soil, each of the 4 has a chance of 25%.
+- Some crops need certain genes in both parents. Without them, the crop does not count.
 - Two parents of the same crop can also give another crop of their family.
-- As always, the child must be able to grow on the soil below the crossed crop sticks.
+- If the parents share several families, the crops of all of them count, each once.
 
 If EMI is installed, look up a seed there. The Crop Family view lists all crops of a family by tier. The tooltip of each
-seed shows its tier, its weight (how often it comes against the others) and the genes both parents need. The Crop view
-lists the families of a crop.
+seed shows its tier and the genes both parents need. The Crop view lists the families of a crop.
 
 With [Mystical Agriculture](mystical-agriculture.md) installed, Fab Crops has families for its crops. Modpacks can add more.

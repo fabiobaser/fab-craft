@@ -153,7 +153,6 @@ public class GrowthGameTests {
                 potato.harvest(),
                 potato.genome(),
                 potato.tier(),
-                potato.weight(),
                 potato.requires());
         ResourceKey<Crop> key = ResourceKey.create(Crop.REGISTRY, FabCrops.id("iron_wheat"));
         ItemStack seed = bredOnly.seedWith(key, bredOnly.genome());

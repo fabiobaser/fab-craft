@@ -21,13 +21,30 @@ the place of selected plants, so you can also compare a plant with a seed.
 
 ## Results
 
-The screen shows:
+At the top, the screen shows how long the crossed sticks need on average, and the **soil** of the child. Below are two
+tabs, **Genes** and **Crops**.
 
-- **Crops:** which crop the child can be. If the parents are good enough for a [new crop](./new-crops.md), it is in the list.
-- **Time:** how long the crossed sticks need on average.
-- **Genes:** a table with one line for each gene.
+### Soil
 
-The columns of the table:
+<Since version="0.25.0" />
+
+The soil below the crossed sticks decides which crops the child can be. The analyzer knows it if you selected two plants
+on both sides of the same crossed sticks. Otherwise, and with seeds, the soil is unknown.
+
+### Crops
+
+The **Crops** tab lists every crop the child can be, with its chance. If the parents are good enough for a
+[new crop](./new-crops.md), it is in the list. Green bars are crops that neither parent is.
+
+- **Soil known:** the chances are exact for that soil. Crops the parents could give, but that need another soil, are
+  listed below with the soil they need.
+- **Soil unknown:** the chances expect that every crop grows there, and each crop shows the soil it needs.
+
+Scroll the list with the mouse wheel. Hover over a crop to see its soil.
+
+### Genes
+
+The **Genes** tab has a table with one line for each gene. Its columns:
 
 - **The parents:** their two [alleles](./genetics.md). The bright one takes effect. Climate and Trait are shown with their
   first letter.

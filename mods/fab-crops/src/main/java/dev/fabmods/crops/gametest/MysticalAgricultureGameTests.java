@@ -2,6 +2,7 @@ package dev.fabmods.crops.gametest;
 
 import dev.fabmods.crops.FabCrops;
 import dev.fabmods.crops.breeding.Breeding;
+import dev.fabmods.crops.breeding.Forecast;
 import dev.fabmods.crops.compat.mysticalagriculture.MysticalAgricultureCrops;
 import dev.fabmods.crops.compat.mysticalagriculture.MysticalAgriculturePack;
 import dev.fabmods.crops.crop.Crop;
@@ -101,6 +102,46 @@ public class MysticalAgricultureGameTests {
                 Breeding.cropsOfChild(registries, wheat, potato, crop -> crop.growsOn(farmland));
         helper.assertValueEqual(onFarmland.of(inferium), 0.0, "Inferium on normal farmland");
         helper.succeed();
+    }
+
+    @GameTest(template = "gametest_empty")
+    public static void forecastKnowsTheSoil(GameTestHelper helper) {
+        if (!ModList.get().isLoaded(MA)) {
+            helper.succeed();
+            return;
+        }
+        HolderLookup.Provider registries = helper.getLevel().registryAccess();
+        // Resilience 10 meets the genes that the crops of tier 2 need, so only their farmland keeps them out.
+        Genome tough = new Genome(
+                AllelePair.purebred(2),
+                AllelePair.purebred(2),
+                AllelePair.purebred(2),
+                AllelePair.purebred(10),
+                AllelePair.purebred(Climate.TEMPERATE),
+                AllelePair.purebred(Trait.NONE));
+        List<Breeding.Plant> parents = List.of(
+                new Breeding.Plant(cropOf(registries, FabCrops.id("wheat")), tough),
+                new Breeding.Plant(cropOf(registries, FabCrops.id("potato")), tough));
+        Holder.Reference<Crop> inferium = crop(registries, "inferium");
+        Holder.Reference<Crop> air = crop(registries, "air");
+
+        Forecast anySoil = Forecast.of(registries, parents, false, false);
+        helper.assertTrue(anySoil.crops().of(air) > 0, "Without a soil, Air is expected to grow");
+        helper.assertTrue(anySoil.otherSoil().isEmpty(), "Without a soil, no crop needs another one");
+
+        Forecast onInferium = Forecast.of(registries, parents, false, false, Optional.of(farmland("inferium")));
+        helper.assertValueEqual(onInferium.crops().of(air), 0.0, "Air on Inferium Farmland");
+        helper.assertTrue(onInferium.otherSoil().contains(air), "Air needs another soil");
+        helper.assertTrue(!onInferium.otherSoil().contains(inferium), "Inferium grows on its farmland");
+        // Wheat, Potato, Carrot, Beetroot and Inferium grow on Inferium Farmland and share the chance evenly.
+        helper.assertTrue(
+                Math.abs(onInferium.crops().of(inferium) - 1.0 / 5) < 1e-6,
+                "Inferium: " + onInferium.crops().of(inferium));
+        helper.succeed();
+    }
+
+    private static Holder.Reference<Crop> cropOf(HolderLookup.Provider registries, ResourceLocation id) {
+        return registries.lookupOrThrow(Crop.REGISTRY).getOrThrow(ResourceKey.create(Crop.REGISTRY, id));
     }
 
     @GameTest(template = "gametest_empty")

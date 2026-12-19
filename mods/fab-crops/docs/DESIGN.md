@@ -188,8 +188,7 @@ The numbers that apply to all crops are in `data/fabcrops/fabcrops/settings/defa
   "breeding": {
     "chance_per_fertility": 0.03,
     "fertilizer_cost": 15,
-    "fertilizer_mutation_multiplier": 2,
-    "family_chance": 0.2
+    "fertilizer_mutation_multiplier": 2
   },
   "mutation": { "chance": 0.1, "trait_chance": 0.01, "increase_chance": 0.5 }
 }
@@ -228,7 +227,8 @@ The numbers that apply to all crops are in `data/fabcrops/fabcrops/settings/defa
 - `growth_seconds`: the time from planting to ripe at Growth 1.
 - `harvest`: the items a ripe plant gives, without seeds. `count` is the average amount at Yield 1 and can be a fraction.
 - `genome`: the genes of a seed that was not bred. `climate` and `trait` are optional.
-- `tier` (optional, default 1), `weight` (optional, default 1) and `requires` (optional, in the format of the [crossbreeding recipes](#new-crops-through-crossbreeding)): how the crop comes from its [families](#crop-families).
+- `tier` (optional, default 1): the step of the crop in its [families](#crop-families). It orders the EMI view of a family and, for the crops of Mystical Agriculture, names the farmland they grow on; it does not limit which crops a family gives.
+- `requires` (optional, in the format of the [crossbreeding recipes](#new-crops-through-crossbreeding)): the genes both parents need for this crop to come from a family.
 
 The starting crops are potato, carrot, wheat, beetroot and dandelion. They have low, dominant values. High values come from mutation.
 
@@ -263,7 +263,7 @@ Limits:
 - **Farmland gate:** an MA crop grows only on the essence farmland of its MA tier or a higher one, for example an Iron crop of tier Tertium on Tertium, Imperium or Supremium Farmland. So the farmland of MA stays a step of the climb. Its `soil` is a tag per tier, for example `#fabcrops:soil/tertium_farmland`, which holds that farmland and the higher ones. The essence farmlands must also be in `#fabcrops:soil/farmland` or `crop_sticks_placeable_on`, so that crop sticks stand on them.
 - **All crops, generated:** every MA crop comes in, also those for resources of other mods (MA has over 130). Their crop files are made by a generator, not written by hand. Each file has conditions, so that it is skipped when MA or the items it names are missing.
 - **Tiers:** the MA tier is the `tier` of the crop: Inferium 1, Prudentium 2, Tertium 3, Imperium 4, Supremium 5. The vanilla crops stay at tier 1. The Elemental crops of MA (Air, Earth, Fire, Water) are tier 2 and grow on Prudentium Farmland.
-- **Families:** each family has members on every step, so that it can be climbed with the rule "highest parent tier + 1". A crop can be in several, which links them: Coal from *Stone* also leads on in *Metal*.
+- **Families:** each family has members on every step, so that it can be climbed farmland by farmland: the soil below the crossed sticks decides which members a child can become (see [Crop families](#crop-families)). A crop can be in several, which links them: Coal from *Stone* also leads on in *Metal*.
 
   | Family | Tier 1 | Tier 2 | Tier 3 | Tier 4 | Tier 5 |
   |---|---|---|---|---|---|
@@ -311,7 +311,7 @@ Limits:
   | 4 | Imperium | 840 | 6 | 6+ |
   | 5 | Supremium | 960 | 7 | 7+ |
 
-  The rest of the genome is Growth 2, Yield 1 and Fertility 2 on every tier. All MA crops have weight 1.
+  The rest of the genome is Growth 2, Yield 1 and Fertility 2 on every tier.
 - A harvest gives 1 essence at Yield 1. MA's recipes from essence to resources (8 Iron Essence → 6 iron ingots) are unchanged.
 - The crop files have no `seed`: the seed item shows the essence as its `icon`. MA's seed items are not used.
 - Essence farmland has the nutrients of normal farmland (no entry in `natural_nutrients`).
@@ -333,7 +333,7 @@ Limits:
 - **One parent:** the new plant is an exact copy of it, without mutation. This is the only way to multiply a bred plant.
 - **Two or more parents:** two random ones are crossed. The child inherits from both, see [Inheritance](#inheritance).
 - **Chance:** there is one attempt per growth tick (5 seconds). It succeeds with a chance of 3 % per point of expressed Fertility; with two parents, their average counts. At Fertility 3 this takes just under a minute on average.
-- **Crop of the child:** if a [crossbreeding recipe](#new-crops-through-crossbreeding) fits the parents, the child is the new crop with the chance of that recipe. Then, if both parents share a family, it can be another crop of that family, see [Crop families](#crop-families). Otherwise it is one of the two parent crops, 50/50.
+- **Crop of the child:** if a [crossbreeding recipe](#new-crops-through-crossbreeding) fits the parents, the child is the new crop with the chance of that recipe. Then, if both parents share a family, the rest is split evenly over all crops of that family that can grow on the soil, the parent crops included, see [Crop families](#crop-families). Otherwise it is one of the two parent crops, 50/50.
 - The child must be able to grow on the soil below the sticks. If only one parent crop can, the child is that crop.
 - The child starts at 0 % in simple sticks. The second crop sticks item is used up. The parents stay as they are.
 
@@ -402,19 +402,20 @@ Fab Crops has one recipe, the Rubber Dandelion, which needs Fab Core (see [Fab C
 
 - **Families** are tags of the crop registry in `data/<namespace>/tags/fabcrops/crop/<family>.json`, so data packs and KubeJS can change them. A crop can be in several families.
 - **Recipes stay.** The [crossbreeding recipes](#new-crops-through-crossbreeding) are for special crosses, also across families. They are checked first, each with its own chance.
-- **Family chance:** if both parents are in the same family, the child is another crop of that family with the chance `family_chance` (in the `breeding` section of the settings; 20 %; it was 5 % at first, which made climbing a family too slow). Otherwise, and in the rest of the cases, it is one of the two parent crops, 50/50. If no crop of the family is possible, the parents keep this chance.
+- **Even chances** (0.25.0, like the mutation pools of CropsNH): if both parents are in the same family, every crop of that family that can grow on the soil below the sticks has the same chance, the parent crops included. With 5 crops of which 4 grow on the soil, each has 25 %. The chance of the recipes comes first; the family shares the rest. Before 0.25.0 there was a fixed `family_chance` (20 %) for another crop, split by `weight`, and 80 % for the parents; the user chose even chances instead, as in CropsNH.
+- If the parents share no family, the child is one of the two parent crops, 50/50.
 - **Same crop:** two parents of the same crop can also give another crop of their family.
-- **Several shared families:** the candidates of all families that both parents share are put together. Each crop counts once.
-- **Tier:** each crop gets a `tier` in its crop file (default 1). Only crops with a tier of at most the highest tier of the parents plus 1 can come from a family.
-- **Weight:** an optional `weight` in the crop file (default 1) sets how often a candidate is chosen against the others. The family chance is split by weight.
-- **Genes:** an optional `requires` in the crop file, in the format of the recipes: the expressed values that both parents need, for every way to this crop. A candidate whose `requires` the parents do not meet is left out.
-- As with recipes, the child must be able to grow on the soil below the sticks.
+- **Several shared families:** the crops of all families that both parents share are put together. Each crop counts once.
+- **Tier:** each crop has a `tier` in its crop file (default 1). It orders the EMI view and the farmland of MA crops, but it no longer limits the child: since 0.25.0 only the soil counts. For the crops of Mystical Agriculture the farmland still makes the family a climb, because each tier needs its own farmland.
+- **Genes:** an optional `requires` in the crop file, in the format of the recipes: the expressed values that both parents need, for every way to this crop. A crop whose `requires` the parents do not meet is left out. The parent crops are never left out for this: **Open** (an assumption, not decided by the user).
+- **No weight:** the `weight` of the crop files was removed in 0.25.0; a file that still has it loads, the field is ignored.
+- As with recipes, the child must be able to grow on the soil below the sticks. A crop that cannot is left out before the chances are split, so no attempt is lost to it.
 - The Crop Analyzer shows the family crops with their exact chances, because breeding and the forecast use the same chances (class `Chances`).
 
 **EMI:** a view **Crop Family** per family, with the crop sticks as workstation. Showing every pair of parents as its own Crossbreeding view would give too many entries (55 pairs for 10 crops). The user chose version A of the mockups ("tier rows") in [design/emi-views](design/emi-views/README.md).
 
-- At the top the name of the family, its chance ("Two parents in it: 20% another member") and the tier rule ("Child tier: highest parent tier + 1 at most").
-- Below one row of seeds per tier, with "Tier 1", "Tier 2" ... in front, up to 9 seeds per row. The tooltip of each seed shows its tier, weight and the genes both parents need.
+- At the top the name of the family and its rule ("Two parents in it: any member, all equally likely" and "Only members that grow on the soil below"). Until 0.25.0 these lines showed the family chance and the tier rule.
+- Below one row of seeds per tier, with "Tier 1", "Tier 2" ... in front, up to 9 seeds per row. The tooltip of each seed shows its tier and the genes both parents need.
 - A family that needs more than 3 rows is split into pages of whole tiers, for example "Metal (1 of 2)", so that the view fits on small screens. This came up with the MA families and was built without a mockup.
 - All members are inputs and outputs, so EMI shows a family under "Uses" and "Recipes" of each member seed.
 - The Crop view also lists the families of the crop, for example "Families: Metal, Root". The line is beside the empty subsoil slot, so that the view is not higher on small screens; if it does not fit there, it is the last line.
@@ -477,7 +478,9 @@ The section `weeds` of the settings file, with the defaults:
 - **Screen:** a right-click into the air opens it, also on blocks that do nothing with the click. Sneaking while doing so clears the selection instead.
 - **Seeds:** two slots, each for one seed of a parent. The seeds are not used up and go back to the player when the screen closes. Selected plants fill the slots without a seed and look pale there.
 - **With Fertilizer:** a button that switches to the chances for two parents with enough Nutrients. It only changes the forecast. If both parents are selected plants, it is set by their Nutrients (stored on the item as `fertilized`). The player can still switch it. A seed as a parent counts as not fertilized.
-- **Crops:** every crop that the child can be, with its chance. It expects that all of them can grow on the soil.
+- **Tabs** (0.25.0): the screen has two tabs, **Genes** (the table below) and **Crops**. The user chose proposal A of [design/crop-analyzer](design/crop-analyzer/README.md#child-list-and-soil), because two parents can have many children (11 with the families of Mystical Agriculture), whose percentages ran into each other in one row of icons.
+- **Soil** (0.25.0): the soil below crossed sticks that are beside both selected plants (also at a corner). It is shown at the top, and only known if both parents are selected plants; a seed has no place in the world. The code is `SelectedPlant.soilBetween`.
+- **Crops:** every crop that the child can be, as a list with seed, name, a bar and its chance, sorted by chance; green bars for crops that neither parent is. With known soil, the chances are exact, and crops that need another soil are listed below, grouped by the soil they need. With unknown soil, it expects that all of them grow, and a column "Needs" shows the soil of each crop (the name of the first block of its `soil`). More than 6 lines scroll with the mouse wheel.
 - **Average time** until the child is there, from the Fertility of both parents.
 - **Look:** like the item, a copper case with a dark green screen. It was designed together with the user on a design canvas (version D). All mockups with their colors are in [design/crop-analyzer](design/crop-analyzer/README.md).
 - **Genes:** a table with one line per gene.
@@ -530,6 +533,6 @@ The section `weeds` of the settings file, with the defaults:
 4. **Done:** breeding with one parent (multiplying) and two parents, inheritance, mutation, the EMI view and Ferrowheat.
 5. **Done:** soil values in the crop sticks (moisture and nutrients), fertilized breeding, the Spade, and the trait Frugal.
 6. **Done:** the Crop Analyzer.
-7. **Done:** weeds, infested plants, Plant Fiber and Mulch; the EMI views Crop and Crossbreeding; crop families with tiers and their EMI view (0.21.0); the crops of Mystical Agriculture (0.22.0); the Dandelion and the Rubber Dandelion for Fab Core (0.23.0). **Next:** the Seed Analyzer and the "Infested" button in the Crop Analyzer.
+7. **Done:** weeds, infested plants, Plant Fiber and Mulch; the EMI views Crop and Crossbreeding; crop families with tiers and their EMI view (0.21.0), with even chances from 0.25.0; the crops of Mystical Agriculture (0.22.0); the Dandelion and the Rubber Dandelion for Fab Core (0.23.0). **Next:** the Seed Analyzer and the "Infested" button in the Crop Analyzer.
 8. About 15 crops in several tiers, with their own seed textures.
 9. Climate and traits; more vanilla crops; later trees and machines.

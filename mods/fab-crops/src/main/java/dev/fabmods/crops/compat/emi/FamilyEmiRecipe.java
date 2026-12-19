@@ -1,7 +1,6 @@
 package dev.fabmods.crops.compat.emi;
 
 import static dev.fabmods.crops.compat.emi.CropWidgets.DIM;
-import static dev.fabmods.crops.compat.emi.CropWidgets.GOOD;
 import static dev.fabmods.crops.compat.emi.CropWidgets.LINE_HEIGHT;
 import static dev.fabmods.crops.compat.emi.CropWidgets.SLOT;
 import static dev.fabmods.crops.compat.emi.CropWidgets.TEXT;
@@ -14,7 +13,6 @@ import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
 import dev.fabmods.crops.FabCrops;
 import dev.fabmods.crops.ModContent;
-import dev.fabmods.crops.Settings;
 import dev.fabmods.crops.crop.Crop;
 import dev.fabmods.crops.crop.CropFamily;
 import dev.fabmods.crops.genetics.GenomeText;
@@ -29,8 +27,8 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
 
 /**
- * A crop family: its name, its chance and the tier rule at the top, then one row of seeds per tier. The tooltip of a
- * seed shows its tier, weight and the genes both parents need. All members are inputs and outputs, so the family shows
+ * A crop family: its name and its rule at the top, then one row of seeds per tier. The tooltip of a seed shows its
+ * tier and the genes both parents need. All members are inputs and outputs, so the family shows
  * under "Uses" and "Recipes" of each of them.
  *
  * <p>A large family is split into pages of whole tiers, so that the view fits on small screens: see {@link #of}.
@@ -52,7 +50,7 @@ class FamilyEmiRecipe extends BasicEmiRecipe {
     private final Map<Integer, List<Holder.Reference<Crop>>> tiers = new TreeMap<>();
 
     /** The pages of a family: one, or more if its tiers need more than {@link #ROWS_PER_PAGE} rows. */
-    static List<FamilyEmiRecipe> of(CropFamily family, Settings settings) {
+    static List<FamilyEmiRecipe> of(CropFamily family) {
         Map<Integer, List<Holder.Reference<Crop>>> all = new TreeMap<>();
         family.members().forEach(crop ->
                 all.computeIfAbsent(crop.value().tier(), tier -> new ArrayList<>()).add(crop));
@@ -74,7 +72,7 @@ class FamilyEmiRecipe extends BasicEmiRecipe {
         }
         List<FamilyEmiRecipe> recipes = new ArrayList<>();
         for (int i = 0; i < pages.size(); i++) {
-            recipes.add(new FamilyEmiRecipe(family, settings, pages.get(i), i + 1, pages.size()));
+            recipes.add(new FamilyEmiRecipe(family, pages.get(i), i + 1, pages.size()));
         }
         return recipes;
     }
@@ -85,7 +83,6 @@ class FamilyEmiRecipe extends BasicEmiRecipe {
 
     private FamilyEmiRecipe(
             CropFamily family,
-            Settings settings,
             Map<Integer, List<Holder.Reference<Crop>>> tiers,
             int page,
             int pages) {
@@ -102,12 +99,8 @@ class FamilyEmiRecipe extends BasicEmiRecipe {
                 : Component.translatable("emi.fabcrops.family.page", family.displayName(), page, pages);
         List<Component> lines = List.of(
                 name,
-                Component.translatable(
-                                "emi.fabcrops.family.chance",
-                                Component.literal(CropWidgets.percent(settings.breeding().familyChance()) + "%")
-                                        .withColor(GOOD))
-                        .withColor(DIM),
-                Component.translatable("emi.fabcrops.family.tier_rule").withColor(DIM));
+                Component.translatable("emi.fabcrops.family.chance").withColor(DIM),
+                Component.translatable("emi.fabcrops.family.soil_rule").withColor(DIM));
         labelWidth = tiers.keySet().stream()
                         .mapToInt(tier -> font().width(tierLabel(tier)))
                         .max()
@@ -158,12 +151,10 @@ class FamilyEmiRecipe extends BasicEmiRecipe {
         }
     }
 
-    /** Tier, weight and the genes both parents need. */
+    /** Tier and the genes both parents need. */
     private static List<Component> tooltip(Crop crop) {
         List<Component> lines = new ArrayList<>();
         lines.add(tierLabel(crop.tier()).withStyle(ChatFormatting.GRAY));
-        lines.add(Component.translatable("emi.fabcrops.family.weight", CropWidgets.amount(crop.weight()))
-                .withStyle(ChatFormatting.GRAY));
         List<Component> requirements = GenomeText.lines(crop.requires());
         if (!requirements.isEmpty()) {
             lines.add(Component.translatable("emi.fabcrops.crossbreeding.requires").withStyle(ChatFormatting.GRAY));
