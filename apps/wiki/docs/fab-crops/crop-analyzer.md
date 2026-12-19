@@ -24,6 +24,8 @@ the place of selected plants, so you can also compare a plant with a seed.
 At the top, the screen shows how long the crossed sticks need on average, and the **soil** of the child. Below are two
 tabs, **Genes** and **Crops**.
 
+![The Crops tab of the Crop Analyzer, with the soil known](./images/crop-analyzer-crops.png)
+
 ### Soil
 
 <Since version="0.25.0" />
@@ -32,6 +34,8 @@ The soil below the crossed sticks decides which crops the child can be. The anal
 on both sides of the same crossed sticks. Otherwise, and with seeds, the soil is unknown.
 
 ### Crops
+
+<Since version="0.25.0" />
 
 The **Crops** tab lists every crop the child can be, with its chance. If the parents are good enough for a
 [new crop](./new-crops.md), it is in the list. Green bars are crops that neither parent is.
@@ -43,6 +47,8 @@ The **Crops** tab lists every crop the child can be, with its chance. If the par
 Scroll the list with the mouse wheel. Hover over a crop to see its soil.
 
 ### Genes
+
+<Since version="0.25.0" />
 
 The **Genes** tab has a table with one line for each gene. Its columns:
 

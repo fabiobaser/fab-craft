@@ -31,6 +31,8 @@ the place of selected plants, so you can also compare a plant with a seed.
 At the top, the screen shows how long the crossed sticks need on average, and the **soil** of the child. Below are two
 tabs, **Genes** and **Crops**.
 
+![The Crops tab of the Crop Analyzer, with the soil known](images/crop-analyzer-crops.png)
+
 ### Soil
 
 The soil below the crossed sticks decides which crops the child can be. The analyzer knows it if you selected two plants
