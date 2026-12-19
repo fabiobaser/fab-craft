@@ -23,6 +23,12 @@ In the game, the Bessemer Converter works the way Bessemer's did: it blows Compr
 [Blowing Engine](./blowing-engine.md) through the melt and needs no fuel and no electricity. While it works, the vessel rocks on its trunnions, flames
 flare from the mouth and the melt glows.
 
+## Crafting
+
+<Since version="0.18.0" />
+
+<RecipeFor id="fabcore:bessemer_converter" />
+
 ## Building it
 
 <GameScene zoom="2.2" interactive={true}>

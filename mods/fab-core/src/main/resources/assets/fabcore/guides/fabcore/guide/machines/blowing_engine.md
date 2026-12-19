@@ -24,6 +24,12 @@ the air main that leads to the furnaces.
 In the game, the Blowing Engine needs no electricity: it runs on steam alone, a Mekanism gas from the Boiler. While it
 works, the beam rocks over the two cylinders and the exhaust puffs.
 
+## Crafting
+
+<RecipeFor id="blowing_engine" />
+
+Its seals are <ItemLink id="fabcore:raw_rubber" /> from the [Coagulation Vat](coagulation_vat.md).
+
 ## Building it
 
 <GameScene zoom="2.2" interactive={true}>

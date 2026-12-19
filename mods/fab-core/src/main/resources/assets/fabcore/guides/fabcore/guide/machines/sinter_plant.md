@@ -27,6 +27,10 @@ In the game, the Sinter Plant needs no electricity: Compressed Air from the [Blo
 the fire through the bed. While it works, the pallets run along the strand, the drive sprocket turns and the ignition
 hood glows.
 
+## Crafting
+
+<RecipeFor id="sinter_plant" />
+
 ## Building it
 
 <GameScene zoom="1.8" interactive={true}>

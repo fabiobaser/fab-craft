@@ -191,6 +191,7 @@ These work in every page without an import:
 |---|---|
 | `<Item id="fabcore:pig_iron" />` | Icon and name of an item, as a link to its page |
 | `<Item id="fabcore:pig_iron" iconOnly />` | Only the icon, for tables |
+| `<RecipeFor id="fabcore:clay_kiln" />` | The crafting recipes of an item, like GuideME's `<RecipeFor>` |
 | `<Since version="1.1.0" />` | Version badge for a section |
 | `<DocCardList />` | Cards of the pages in a category, in its `index.md` |
 | `<GameScene>` | 3D scene of blocks, see [3D scenes](#3d-scenes) |

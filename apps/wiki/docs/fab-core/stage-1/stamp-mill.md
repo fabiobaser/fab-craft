@@ -23,6 +23,12 @@ the load on the shaft even.
 In the game, the cam shaft is driven by Create rotation. Each stamp works on its own recipe, so 5 stamps crush 5 ores at
 once. While it works, you see the shaft turn and the stamps rise and fall in turn, as fast as the shaft turns.
 
+## Crafting
+
+<Since version="0.18.0" />
+
+<RecipeFor id="fabcore:stamp_mill" />
+
 ## Building it
 
 <GameScene zoom="1.8" interactive={true}>

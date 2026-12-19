@@ -26,6 +26,10 @@ which takes the oxygen out of the copper ore.
 In the game, the kiln burns <ItemLink id="minecraft:charcoal" />. While it works, flames flicker in the fire mouth, the
 spy holes and the chimney throat glow, and smoke rises from the chimney.
 
+## Crafting
+
+<RecipeFor id="clay_kiln" />
+
 ## Building it
 
 <GameScene zoom="3.0" interactive={true}>

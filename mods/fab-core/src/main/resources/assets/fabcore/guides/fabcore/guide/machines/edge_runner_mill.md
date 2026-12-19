@@ -26,6 +26,10 @@ Ground ore has a much larger surface than lumps. This matters for the next step:
 In the game, the shaft is driven by Create rotation from above. While it works, the arm turns and the two stones roll
 round the pan.
 
+## Crafting
+
+<RecipeFor id="edge_runner_mill" />
+
 ## Building it
 
 <GameScene zoom="3.0" interactive={true}>

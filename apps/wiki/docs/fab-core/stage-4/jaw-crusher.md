@@ -24,6 +24,12 @@ In the game, the crusher runs on steam, a Mekanism gas from the [Boiler](./boile
 flywheels. It needs no electricity. While it works, the eccentric shaft and the flywheels turn, the swing jaw rocks and
 crushed ore pours down the chute.
 
+## Crafting
+
+<Since version="0.18.0" />
+
+<RecipeFor id="fabcore:jaw_crusher" />
+
 ## Building it
 
 <GameScene zoom="3.0" interactive={true}>

@@ -24,6 +24,10 @@ arches at the bottom.
 In the game, the kiln burns <ItemLink id="minecraft:charcoal" />. While it works, the two fires in the front arches
 flicker and the heap of ore glows.
 
+## Crafting
+
+<RecipeFor id="roasting_kiln" />
+
 ## Building it
 
 <GameScene zoom="3.0" interactive={true}>

@@ -18,6 +18,7 @@ Fab Core holds what more than one mod of the modpack could use.
 | Rubber chain | **Built** (items, 0.15.0); machines **Planned** | Items and recipes in Fab Core; the five machines generated in the playground, not tested in game. See [Rubber](#rubber) |
 | Recipe dump for the wiki | **Built** | See [Recipe dump](#recipe-dump) |
 | Machine Projector (hologram item for building multiblocks) | **Built** | Seen in the development client with the machines of the playground; see [Machine Projector](#machine-projector) |
+| Controller recipes and quest book | **Built** (stages 1–4, 0.18.0) | Crafting recipes for the 24 controllers of stages 1–4; the FTB Quests chapters of stages 1–4 are in the playground. See [Quest book and controller recipes](#quest-book-and-controller-recipes) |
 | Shared items | **Open** | Which further items, and which mods use them |
 
 ## Primitive stages
@@ -188,12 +189,51 @@ The modpack has no source of rubber yet (Mekanism, MDG, Create and FTB Materials
   | 6 | Polymerization Reactor, 3 × 4 × 3 | 500 mB ethene (Mekanism) + 256 FE/t → 2 Raw Rubber, 10 s: synthetic rubber, which adds to the crop late, so the crop stays needed for a long time; it still goes through the Mixing Mill and the Vulcanizer |
 
 - **Decided:** Carbon Black comes from the by-products of the Coking Oven (coal tar or coke oven gas), so the tar has a second use besides pitch. **Planned (interim):** until the by-products are built, the Coking Oven gives Carbon Black as a 25 % by-product of coke.
-- **Decided:** what needs rubber: Raw Rubber gives the first seals and belts; in stage 4 the steam machines need seals (recipes of Boiler and Blowing Engine, for example); in stage 5 insulated wire is required for the machines and generators; rubber also makes Create belts (**Built:** 6 Raw Rubber → 2 belt connectors, only with Create). **Open:** the seals of the steam machines and the insulated wire in the stage 5 recipes are not built, because the controller recipes of the machines do not exist yet.
+- **Decided:** what needs rubber: Raw Rubber gives the first seals and belts; in stage 4 the steam machines need seals (recipes of Boiler and Blowing Engine, for example); in stage 5 insulated wire is required for the machines and generators; rubber also makes Create belts (**Built:** 6 Raw Rubber → 2 belt connectors, only with Create). **Built (0.18.0):** the seals of the steam machines: the controller recipes of the Boiler and the Blowing Engine take Raw Rubber. **Open:** the insulated wire in the stage 5 recipes, which have no controller recipes yet.
 - **Decided:** sulfur comes from the sulfur ore of FTB Materials (enabled in the instance's config, also in the Nether): by hand before the steam stage, then in the Jaw Crusher (**Planned:** sulfur gem → 2 sulfur dust; the Mixing Mill takes any `#c:dusts/sulfur`). Later MDG gives sulfur too, as a by-product of desulfurizing diesel. **Open:** whether FTB Materials generates the ore in the world; the user leaves it open until the world generation of the modpack is checked as a whole.
 - **Decided:** all rubber items are in Fab Core, Latex included: `fabcore:latex`, `fabcore:raw_rubber`, `fabcore:rubber_compound`, `fabcore:vulcanized_rubber`, `fabcore:carbon_black`, `fabcore:insulated_copper_wire`. Fab Core does not depend on Fab Crops; the crop file of the Rubber Dandelion is in Fab Crops.
 - **Built** (0.15.0): the six items with placeholder textures (`rubber_materials.py`), the tags `c:rubbers` (Raw Rubber) and `c:dusts/carbon_black`, and the Create belt recipe below; game test `MaterialsGameTests.rawRubberIsTheOnlyCommonRubber`.
 - **Decided:** only Raw Rubber is in the tag `c:rubbers`. That tag unlocks the Rubber crop of Mystical Agriculture (3 essence → 8 rubber), which so replaces only the first step; the Mixing Mill and the Vulcanizer stay needed. In Fab Crops the MA Rubber crop is in a higher tier of the Nature family.
 - **Open:** the values of the machines; they are proposed when the machines are generated.
+
+### Quest book and controller recipes
+
+- **Decided (user, 2026-12-19):** the modpack has an FTB Quests book with one chapter per tech stage, in the chapter group "Tech Stages". It belongs to the modpack: its files are only in the playground instance (`config/ftbquests/quests`), not in this repository.
+- **Decided (user):** the quests are very detailed: one quest per multiblock (task: the controller item), and one per intermediate product of the chain (chunks, clusters, Fire Clay, moulds, ground and roasted ore, bloom, sinter, pig iron …) and per building block (Copper-Bound Planks, Riveted Iron Casing, hatches …). The rubber of stage 2 (Latex, Coagulation Vat, Raw Rubber) is required, since the Boiler and the Blowing Engine need it; the rubber machines of stage 4 are optional.
+- **Decided (user):** a stage's chapter opens with the gate machine of the stage before: its first quest depends on the gate quest (Clay Kiln → stage 2, Foundry → stage 3, Hammer Mill → stage 4). Progression mode is linear.
+- **Decided (user):** rewards are helper items (charcoal, coal, clay, shafts, a hand crank, the guide book …) and some XP, never a controller.
+- **Decided (user):** the multiblock controllers get crafting recipes, each only from materials of its own stage or an earlier one; gate machines cost a bit more, and nothing before the Hammer Mill needs iron. The Boiler and the Blowing Engine take Raw Rubber as their seals.
+- **Built (0.18.0; game tests `everyControllerOfStagesOneToFourHasARecipe`, `fireBricksAndCopperMakeTheCrucibleFurnace`; not yet seen in game):** shaped recipes in `data/fabcore/recipe/controller/<machine>.json`. Each has the condition `neoforge:item_exists` for its controller, since most MBD2 definitions are only in the playground instance, and those with a Create shaft or belt also `mod_loaded` `create`. Legend: L stripped log (`c:stripped_logs`), P planks, W cobblestone wall, T stone bricks, S Create shaft, F Fire Bricks, c copper ingot, C Copper-Bound Planks, b bronze ingot, p bronze plate, g bronze gear, Z Bronze-Bound Planks, i iron plate, r iron rod, R Riveted Iron Casing, Q Refractory Bricks, s Raw Rubber.
+
+  | Stage | Machine | Pattern | Other keys |
+  |---|---|---|---|
+  | 1 | Stamp Mill | `LSL / LWL / TTT` | |
+  | 1 | Wooden Sluice | `H H / PGP / PPP` | H wooden slab, G gravel |
+  | 1 | Clay Kiln (gate) | `FFF / FOF / FFF` | O furnace |
+  | 2 | Washing Trommel | `cSc / CBC / CCC` | B barrel |
+  | 2 | Jig Table | `ccc / CSC` | |
+  | 2 | Smelting Pit | `FcF / F F / FFF` | |
+  | 2 | Crucible Furnace | `FcF / c c / FFF` | |
+  | 2 | Foundry (gate) | `cMc / CFC / CFC` | M Ingot Mould |
+  | 2 | Coagulation Vat | `C C / CcC` | |
+  | 3 | Edge Runner Mill | `TgT / GSG / TTT` | G grindstone |
+  | 3 | Roasting Kiln | `TpT / T T / FFF` | |
+  | 3 | Lime Kiln | `TbT / T T / TFT` | |
+  | 3 | Bloomery | `FgF / F F / FpF` | |
+  | 3 | Hammer Mill (gate) | `ZgZ / pSp / ZBZ` | B bronze block |
+  | 4 | Boiler | `RiR / sOs / RQR` | O furnace |
+  | 4 | Blowing Engine | `RiR / sKs / RiR` | K piston |
+  | 4 | Jaw Crusher | `RiR / KGK / RRR` | K piston, G grindstone |
+  | 4 | Steam Hammer | `RKR / iAi / RRR` | K piston, A anvil |
+  | 4 | Coking Oven | `QiQ / QOQ / QQQ` | O furnace |
+  | 4 | Sinter Plant | `RiR / QBQ / RiR` | B Create belt connector |
+  | 4 | Blast Furnace | `QiQ / QXQ / RRR` | X vanilla blast furnace |
+  | 4 | Bessemer Converter (gate) | `RiR / QKQ / RQR` | K cauldron |
+  | 4 | Rubber Mixing Mill | `RiR / rsr / RRR` | |
+  | 4 | Vulcanizer | `RRR / iKi / RsR` | K cauldron |
+- **Open:** the controller recipes of stages 5–7.
+- **Open (found while designing the recipes):** a plain furnace still smelts raw iron, and Create, Mekanism and FTB Materials have their own ways to iron ingots, which skip the Bloomery chain of stage 3. This is for the modpack to decide.
+- **Built (in the playground, not yet seen in game):** the chapters of stages 1–4, 78 quests.
 
 ## Multiblocks
 
@@ -382,7 +422,7 @@ The first multiblocks are made with Multiblocked2 (MBD2): structure, logic and t
 - **Decided:** Fab Core has a GuideME guide book (`fabcore:guide`) that explains every multiblock machine: one page per machine with what it does and how the real process works, the structure to build in 3D, the formed machine in 3D, its inputs and outputs and its default recipes; an overview page per stage and a start page.
 - **Built:** GuideME is optional (`compat/guideme/GuideBook`, `compileOnly` plus `localRuntime`). The book is crafted from a book and a Fire Brick (`data/fabcore/recipe/guide.json`, only with GuideME) and is in the creative tab. Its pages are in `assets/fabcore/guides/fabcore/guide/`: `index.md`, `stage-<n>.md`, `machines/<name>.md`.
 - **Built:** The 3D scenes are generated from the machine definitions by the skill's `scripts/examples/guide_scenes.py` into `machines/scenes/`: `<name>_structure.snbt` (the blocks to build, from the `.mb` pattern, the first block state each predicate allows) and `<name>_formed.snbt` (the formed machine in the state `working`, `managed: {isFormed: 1b, machineState: "working"}`). From stage 4 on, where there is no formed model, it is the whole structure with the casings in their state `formed=true`, so they connect as in the game, and the formed texts on the pages say so. For the primitive machines it is the controller alone, so that MBD2 draws the formed model with its working animation; GuideME frames a scene around its visible blocks and entities, so such a scene gets two invisible `minecraft:marker` entities in opposite corners of the structure. **Open:** in the playground instance the primitive machines have no formed renderer set up yet, so their formed scenes show only the controller. The script also puts the scenes into the pages where they have the lines `<!-- structure scene -->` and `<!-- formed scene -->`. Run it again after a structure changes.
-- **Open (found while writing the guide):** gaps in the chain with the current default recipes. Nothing grinds coal coke into `ftbmaterials:coal_coke_dust` for the Sinter Plant. Nothing makes argon (Mekanism has none; the Air Separator is not built) or Compressed Air (the Bellows Bank is not built). 
+- **Open (found while writing the guide):** gaps in the chain with the current default recipes. Nothing grinds coal coke into `ftbmaterials:coal_coke_dust` for the Sinter Plant. Nothing makes `ftbmaterials:steel_rod` before the Extrusion Press of stage 5, but the Steel Casing, which stage 5 machines are built from, needs steel rods (found while writing the quests). Nothing makes argon (Mekanism has none; the Air Separator is not built) or Compressed Air (the Bellows Bank is not built). 
 - Deferred: the pages list the default recipes as text, so a modpack that changes recipes has to change the pages too; GuideME cannot show MBD2 recipes itself (see [LATER.md](LATER.md)).
 
 ## Effects

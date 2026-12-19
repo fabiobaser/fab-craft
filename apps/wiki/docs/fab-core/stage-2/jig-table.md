@@ -17,6 +17,12 @@ skimmed off. Jigs were worked by hand with a lever, later by a water wheel throu
 
 In the game, the eccentric is driven by Create rotation. While it works, the rocker arm jerks the sieve up and down.
 
+## Crafting
+
+<Since version="0.18.0" />
+
+<RecipeFor id="fabcore:jig_table" />
+
 ## Building it
 
 <GameScene zoom="4.0" interactive={true}>

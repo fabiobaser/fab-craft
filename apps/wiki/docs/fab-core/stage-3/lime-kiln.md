@@ -21,6 +21,12 @@ easily and runs off, instead of clogging the furnace.
 In the game, the kiln burns <Item id="minecraft:charcoal" />. While it works, the fire in the front arch flickers,
 the inside glows and smoke rises from the top.
 
+## Crafting
+
+<Since version="0.18.0" />
+
+<RecipeFor id="fabcore:lime_kiln" />
+
 ## Building it
 
 <GameScene zoom="3.0" interactive={true}>

@@ -25,6 +25,10 @@ Tin was mostly won this way: from stream gravels, where cassiterite collects bec
 In the game, the drum is turned by Create rotation. While it works, the copper-clad drum turns and water sprays from the
 pipe.
 
+## Crafting
+
+<RecipeFor id="washing_trommel" />
+
 ## Building it
 
 <GameScene zoom="3.0" interactive={true}>

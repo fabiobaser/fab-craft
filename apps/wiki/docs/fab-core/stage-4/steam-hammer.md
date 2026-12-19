@@ -18,6 +18,12 @@ possible to forge pieces far larger than any water-driven hammer could.
 In the game, the Steam Hammer runs on steam alone, a Mekanism gas from the [Boiler](./boiler.md); it needs no
 electricity. While it works, the tup rises slowly, falls hard on the anvil, and the exhaust puffs.
 
+## Crafting
+
+<Since version="0.18.0" />
+
+<RecipeFor id="fabcore:steam_hammer" />
+
 ## Building it
 
 <GameScene zoom="2.2" interactive={true}>

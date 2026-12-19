@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:edge_runner_mill"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TgT",
+    "GSG",
+    "TTT"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:grindstone"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "T": {
+      "item": "minecraft:stone_bricks"
+    },
+    "g": {
+      "tag": "c:gears/bronze"
+    }
+  },
+  "result": {
+    "id": "fabcore:edge_runner_mill",
+    "count": 1
+  }
+}

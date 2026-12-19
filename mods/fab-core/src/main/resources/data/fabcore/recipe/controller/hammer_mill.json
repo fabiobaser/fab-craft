@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:hammer_mill"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ZgZ",
+    "pSp",
+    "ZBZ"
+  ],
+  "key": {
+    "B": {
+      "tag": "c:storage_blocks/bronze"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "Z": {
+      "item": "fabcore:bronze_bound_planks"
+    },
+    "g": {
+      "tag": "c:gears/bronze"
+    },
+    "p": {
+      "tag": "c:plates/bronze"
+    }
+  },
+  "result": {
+    "id": "fabcore:hammer_mill",
+    "count": 1
+  }
+}

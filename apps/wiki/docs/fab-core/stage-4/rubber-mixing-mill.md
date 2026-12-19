@@ -20,6 +20,12 @@ steam engine, have mixed rubber since the 1830s.
 In the game, the Rubber Mixing Mill runs on steam alone, a Mekanism gas from the [Boiler](./boiler.md); it needs no
 electricity. While it works, its rolls turn.
 
+## Crafting
+
+<Since version="0.18.0" />
+
+<RecipeFor id="fabcore:rubber_mixing_mill" />
+
 ## Building it
 
 <GameScene zoom="2.6" interactive={true}>

@@ -22,6 +22,12 @@ In the game, the Bloomery burns <Item id="minecraft:charcoal" />, and <Item id="
 waste rock melt into slag. Compressed Air makes it work faster, but it also works without. While it works, the fire in
 the tap arch flickers and the glowing bloom sits in the arch.
 
+## Crafting
+
+<Since version="0.18.0" />
+
+<RecipeFor id="fabcore:bloomery" />
+
 ## Building it
 
 <GameScene zoom="3.0" interactive={true}>

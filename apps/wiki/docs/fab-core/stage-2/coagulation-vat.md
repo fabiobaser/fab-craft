@@ -17,6 +17,12 @@ them to dry. Acid or smoke makes it faster, but time alone is enough.
 In the game, the Coagulation Vat needs no fuel and no power, only time. While it works, the latex firms up and a fresh
 sheet appears on the drying rail.
 
+## Crafting
+
+<Since version="0.18.0" />
+
+<RecipeFor id="fabcore:coagulation_vat" />
+
 ## Building it
 
 <GameScene zoom="3.0" interactive={true}>

@@ -24,6 +24,10 @@ off.
 In the game, the pit burns <ItemLink id="minecraft:charcoal" />. Compressed Air makes it work faster, but it also works
 without. While it works, the fire in the front mouth flickers and the melt in the pot glows.
 
+## Crafting
+
+<RecipeFor id="smelting_pit" />
+
 ## Building it
 
 <GameScene zoom="3.0" interactive={true}>

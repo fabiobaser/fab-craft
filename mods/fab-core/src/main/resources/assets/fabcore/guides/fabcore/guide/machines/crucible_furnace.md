@@ -25,6 +25,10 @@ three parts copper with one part tin.
 In the game, the furnace burns <ItemLink id="minecraft:charcoal" />. Compressed Air makes it work faster, but it also
 works without. While it works, the fire in the firebox flickers and the melt in the crucible glows.
 
+## Crafting
+
+<RecipeFor id="crucible_furnace" />
+
 ## Building it
 
 <GameScene zoom="3.0" interactive={true}>

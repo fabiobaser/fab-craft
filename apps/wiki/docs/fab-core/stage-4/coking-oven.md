@@ -20,6 +20,12 @@ furnaces could grow far larger than with charcoal.
 In the game, the oven needs no energy: as in a real coke oven, the coal heats itself. While it works, the seams of the
 oven door glow and the peep holes flicker, and smoke rises.
 
+## Crafting
+
+<Since version="0.18.0" />
+
+<RecipeFor id="fabcore:coking_oven" />
+
 ## Building it
 
 <GameScene zoom="2.2" interactive={true}>

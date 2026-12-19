@@ -23,6 +23,10 @@ cooked under steam for hours.
 In the game, the Vulcanizer runs on steam alone, a Mekanism gas from the [Boiler](boiler.md); it needs no electricity.
 While it works, its safety valve puffs now and then.
 
+## Crafting
+
+<RecipeFor id="vulcanizer" />
+
 ## Building it
 
 <GameScene zoom="2.2" interactive={true}>

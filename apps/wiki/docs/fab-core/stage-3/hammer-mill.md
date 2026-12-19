@@ -21,6 +21,12 @@ iron. The same hammer beats ingots flat into plates.
 In the game, the cam shaft is driven by Create rotation. While it works, the cam shaft turns and the hammer rises and
 falls on the anvil.
 
+## Crafting
+
+<Since version="0.18.0" />
+
+<RecipeFor id="fabcore:hammer_mill" />
+
 ## Building it
 
 <GameScene zoom="3.0" interactive={true}>

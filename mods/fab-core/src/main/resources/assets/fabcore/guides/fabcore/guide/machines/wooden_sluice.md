@@ -26,6 +26,10 @@ In the game, the sluice takes ore chunks and water and gives ore clusters. It is
 <ItemLink id="create:hand_crank" /> that you turn by hand, later any Create rotation. While it works, water runs down the
 chute, the chute shakes, and you hear water and washed gravel. Right-click it to open its screen.
 
+## Crafting
+
+<RecipeFor id="wooden_sluice" />
+
 ## Building it
 
 <GameScene zoom="4.0" interactive={true}>

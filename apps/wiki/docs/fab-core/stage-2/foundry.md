@@ -19,6 +19,12 @@ In the game, the mould lies in its own slot and is not used up. The mould decide
 <Item id="fabcore:plate_mould" />, <Item id="fabcore:rod_mould" /> and <Item id="fabcore:gear_mould" />.
 While it works, the ladle on the crane tilts over the mould, pours, and the cast fills the mould.
 
+## Crafting
+
+<Since version="0.18.0" />
+
+<RecipeFor id="fabcore:foundry" />
+
 ## Building it
 
 <GameScene zoom="3.0" interactive={true}>

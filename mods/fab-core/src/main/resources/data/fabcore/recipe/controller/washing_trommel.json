@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:washing_trommel"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "cSc",
+    "CBC",
+    "CCC"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:barrel"
+    },
+    "C": {
+      "item": "fabcore:copper_bound_planks"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "c": {
+      "tag": "c:ingots/copper"
+    }
+  },
+  "result": {
+    "id": "fabcore:washing_trommel",
+    "count": 1
+  }
+}

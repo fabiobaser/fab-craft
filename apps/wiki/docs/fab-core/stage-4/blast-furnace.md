@@ -26,6 +26,12 @@ In the game, the Blast Furnace needs no electricity: its blast is Compressed Air
 [Blowing Engine](./blowing-engine.md). While it works, the tuyere eyes glow, iron runs from the tap hole and the skip car
 runs up the tower to charge the furnace.
 
+## Crafting
+
+<Since version="0.18.0" />
+
+<RecipeFor id="fabcore:blast_furnace" />
+
 ## Building it
 
 <GameScene zoom="1.3" interactive={true}>

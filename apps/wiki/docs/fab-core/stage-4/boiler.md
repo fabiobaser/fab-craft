@@ -17,6 +17,14 @@ pressure gets too high. Small boilers like this drove the pumps, cranes and hamm
 In the game, the Boiler needs no electricity: it works only while fuel burns. While it works, it gives off light and
 smoke rises from its top.
 
+## Crafting
+
+<Since version="0.18.0" />
+
+<RecipeFor id="fabcore:boiler" />
+
+Its seals are <Item id="fabcore:raw_rubber" /> from the [Coagulation Vat](../stage-2/coagulation-vat.md).
+
 ## Building it
 
 <GameScene zoom="2.2" interactive={true}>
