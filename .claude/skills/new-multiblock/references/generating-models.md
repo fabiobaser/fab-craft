@@ -24,7 +24,7 @@ Once the user has edited the file in Blockbench, it is theirs: change it by hand
 
 ## Looking at a model without Blockbench
 
-[scripts/preview/index.html](../scripts/preview/index.html) renders a `.bbmodel` with three.js (from unpkg): one box per cube with its face UVs, groups as pivots, cube and group rotations, keyframes of position, rotation and scale played back with Blockbench's signs (`catmullrom` is drawn as linear). The camera aims at the centre of all cubes. The browser pane cannot drive a `file://` page, so serve it:
+[scripts/preview/index.html](../scripts/preview/index.html) renders a `.bbmodel` with three.js (from unpkg): one box per cube with its face UVs, groups as pivots, cube and group rotations, keyframes of position, rotation and scale played back with Blockbench's signs (`catmullrom` is drawn as linear). It reads both project layouts (bone fields in `outliner` or, from Blockbench 5, in `groups`). The camera aims at the centre of all cubes. The browser pane cannot drive a `file://` page, so serve it:
 
 1. Copy `index.html` and the model (as `model.bbmodel`) into an empty folder in the scratchpad.
 2. Start `python -I -m http.server 8765 --bind 127.0.0.1 --directory <folder>` in the background.

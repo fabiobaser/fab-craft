@@ -24,7 +24,8 @@ The sluice does not change the ore chemically. It only sorts by weight, so what 
 
 In the game, the sluice takes ore chunks and water and gives ore clusters. It is driven by Create rotation: early on, a
 <ItemLink id="create:hand_crank" /> that you turn by hand, later any Create rotation. While it works, water runs down the
-chute, the chute shakes, and you hear water and washed gravel. Right-click it to open its screen.
+chute, and a crank on the shaft rocks the chute from side to side, so the heavy grains settle behind the
+riffles. You hear water and washed gravel. Right-click it to open its screen.
 
 ## Crafting
 

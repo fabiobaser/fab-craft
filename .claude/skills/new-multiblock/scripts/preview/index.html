@@ -52,8 +52,11 @@ function addCube(e, parent, pivot) {
   mesh.position.set(...[0, 1, 2].map(i => (e.from[i] + e.to[i]) / 2 - pivot[i]));
   parent.add(mesh);
 }
+// Blockbench 5 keeps the bone fields (name, origin, rotation) in a separate list `groups`
+const groupFields = Object.fromEntries((m.groups || []).map(g => [g.uuid, g]));
 function build(node, parent, parentPivot) {
-  if (typeof node === 'string') { addCube(els[node], parent, parentPivot); return; }
+  if (typeof node === 'string') { if (els[node]) addCube(els[node], parent, parentPivot); return; }
+  node = { ...groupFields[node.uuid], ...node };
   const o = new THREE.Object3D();
   o.position.set(...node.origin.map((v, i) => v - parentPivot[i]));
   o.rotation.set(...(node.rotation || [0, 0, 0]).map(r => r * Math.PI / 180), 'ZYX');
@@ -95,7 +98,7 @@ function animate() {
     const fixed = params.get('t');
     const t = fixed !== null ? +fixed : ((performance.now() - t0) / 1000) % current.length;
     for (const [id, an] of Object.entries(current.animators)) {
-      const o = groups[id]; if (!o) continue;
+      const o = groups[id]; if (!o || !an.keyframes) continue;
       const pos = an.keyframes.filter(k => k.channel === 'position'), sc = an.keyframes.filter(k => k.channel === 'scale');
       const rot = an.keyframes.filter(k => k.channel === 'rotation');
       // Blockbench's animator: position x and rotation x, y are negated
