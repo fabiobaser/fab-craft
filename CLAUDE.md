@@ -19,7 +19,7 @@ The modpack is in [modpack](modpack): a CurseForge profile. `manifest.json` list
 
 - The **playground instance** is the CurseForge instance that `playground_mods_dir` points to. Its `config`, `defaultconfigs` and `kubejs` folders are junctions to `modpack/overrides/`, so changes there are changes in the repository.
 - Mods of the pack are added, updated and removed in the CurseForge app, in the playground instance. Then `./gradlew syncModpack` writes `modpack/manifest.json` and `modpack/modlist.md`; commit both.
-- `./gradlew exportModpack` builds our mods and the profile zip with them in `overrides/mods/`. A tag `modpack-v<version>` (matching `modpack_version` in `modpack/gradle.properties`) makes the GitHub Action `.github/workflows/modpack.yml` build it and attach it to a GitHub Release.
+- `./gradlew exportModpack` builds our mods and the profile zip with them in `overrides/mods/`. A tag `modpack-v<version>` (matching `modpack_version` in `modpack/gradle.properties`) makes the GitHub Action `.github/workflows/modpack.yml` build it and attach it to a GitHub Release. The skill `publish-modpack` (`.claude/skills/publish-modpack`) does the whole release: sync, raise the version, commit, push, tag, watch the Action.
 
 ## Wiki
 

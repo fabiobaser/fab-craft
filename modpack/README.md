@@ -23,6 +23,8 @@ Its `config`, `defaultconfigs` and `kubejs` folders are junctions to `overrides/
 
 ## A version for the players
 
+In Claude Code, `/publish-modpack` (optionally `patch`, `minor`, `major` or a version) does all of this.
+
 1. Raise `modpack_version` in `gradle.properties`, commit and push.
 2. Tag the commit `modpack-v<version>` and push the tag:
    ```powershell
