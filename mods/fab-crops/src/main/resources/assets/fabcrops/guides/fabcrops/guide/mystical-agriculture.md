@@ -62,3 +62,24 @@ Two parents in the same family can give any crop of it that grows on the farmlan
 
 A ripe crop gives one essence of its kind, more with a higher Yield. The recipes that turn essences into items are
 unchanged.
+
+## Growth Accelerators
+
+A Growth Accelerator of Mystical Agriculture below the soil makes the plant above grow faster. Every accelerator
+counts whose range reaches the soil, also with gaps in between. Of each tier, only the 9 nearest to the soil count.
+
+| Growth Accelerator | Range | Each one adds | 9 of it and of each tier below |
+| --- | --- | --- | --- |
+| Inferium | 9 blocks | 11.65% | 2 times as fast |
+| Prudentium | 18 blocks | 23.86% | 4.2 times as fast |
+| Tertium | 27 blocks | 48.87% | 8.6 times as fast |
+| Imperium | 36 blocks | 100.09% | 17.6 times as fast |
+| Supremium | 45 blocks | 205.01% | 36 times as fast |
+| Awakened Supremium | 54 blocks | 419.93% | 73.8 times as fast |
+
+So the best column is 9 Inferium Accelerators right below the soil, then 9 Prudentium, and so on down to 9 Awakened
+Supremium: 54 blocks. On it, a crop of tier 1 with Growth 10 is ripe after 2 seconds. Jade shows the extra speed, for
+example "Acceleration: +7285%".
+
+An accelerated plant uses up moisture and nutrients just as much faster, so each harvest needs as much water and
+fertilizer as without accelerators.

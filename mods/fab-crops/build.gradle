@@ -9,17 +9,24 @@ dependencies {
     compileOnly "maven.modrinth:emi:${emi_version}"
     // Optional for players: shows the guide book.
     compileOnly "maven.modrinth:guideme:${guideme_version}"
-    // Optional for players: an experimental Crossbreeding view built with LDLib2's UI.
-    compileOnly "com.lowdragmc.ldlib2:ldlib2-neoforge-${minecraft_version}:${ldlib2_version}:all"
+    // Required: the Managed Greenhouse is a Multiblocked2 machine built of Fab Core's blocks, with Fab Core's hatches
+    // and machine screen. LDLib2 also draws the experimental Crossbreeding view (compat/ldlib2).
+    implementation project(':fab-core')
+    implementation("com.lowdragmc.multiblocked2:Multiblocked2-1.21-${minecraft_version}:${mbd2_version}:all") { transitive = false }
+    implementation "com.lowdragmc.ldlib2:ldlib2-neoforge-${minecraft_version}:${ldlib2_version}:all"
+    runtimeOnly("com.lowdragmc.kilagraph:kilagraph-neoforge-${minecraft_version}:${kilagraph_version}") { transitive = false }
     // Optional for players: its crops come to the crop sticks (see the built-in data pack below).
     compileOnly "maven.modrinth:mystical-agriculture:${mystical_agriculture_version}"
 
-    // "-Pwithout_optional_mods" tests that the mod also runs alone.
+    // AE2, which Fab Core requires, needs GuideME; so GuideME is always there, also without the optional mods.
+    localRuntime "maven.modrinth:guideme:${guideme_version}"
+    // Create: the Managed Greenhouse is built with its Metal Girders (structure test).
+    localRuntime "maven.modrinth:create:${create_modrinth_id}"
+
+    // "-Pwithout_optional_mods" tests that the mod also runs without its optional mods.
     if (!project.hasProperty('without_optional_mods')) {
         localRuntime "maven.modrinth:jade:${jade_version}"
         localRuntime "maven.modrinth:emi:${emi_version}"
-        localRuntime "maven.modrinth:guideme:${guideme_version}"
-        localRuntime "com.lowdragmc.ldlib2:ldlib2-neoforge-${minecraft_version}:${ldlib2_version}:all"
         // Only to test its crops.
         localRuntime "maven.modrinth:farmers-delight:${farmers_delight_version}"
         localRuntime "maven.modrinth:mystical-agriculture:${mystical_agriculture_version}"

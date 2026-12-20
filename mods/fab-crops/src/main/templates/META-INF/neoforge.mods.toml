@@ -38,12 +38,27 @@ Breed, cross and improve crops with genetics.
     ordering="NONE"
     side="CLIENT"
 
+# Required for the Managed Greenhouse, a Multiblocked2 machine built of Fab Core's blocks and hatches.
+[[dependencies.${mod_id}]]
+    modId="fabcore"
+    type="required"
+    versionRange="[0.19,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="mbd2"
+    type="required"
+    versionRange="[21.1.1.a,)"
+    ordering="AFTER"
+    side="BOTH"
+
 [[dependencies.${mod_id}]]
     modId="ldlib2"
-    type="optional"
+    type="required"
     versionRange="[2.2,)"
-    ordering="NONE"
-    side="CLIENT"
+    ordering="AFTER"
+    side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="guideme"

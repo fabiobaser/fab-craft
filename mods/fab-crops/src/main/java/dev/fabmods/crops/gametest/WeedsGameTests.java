@@ -2,6 +2,7 @@ package dev.fabmods.crops.gametest;
 
 import dev.fabmods.crops.FabCrops;
 import dev.fabmods.crops.ModContent;
+import dev.fabmods.crops.Settings;
 import dev.fabmods.crops.block.CropSticksBlock;
 import dev.fabmods.crops.block.CropSticksBlockEntity;
 import dev.fabmods.crops.breeding.Breeding;
@@ -45,13 +46,13 @@ public class WeedsGameTests {
     @GameTest(template = "gametest_empty")
     public static void weedsAppearOnlyInEmptySticks(GameTestHelper helper) {
         RandomSource random = helper.getLevel().random;
-        // 1 % per growth tick: after 2000 ticks there are weeds for sure.
+        // 0.5 % per 5 seconds: after 5000 growth ticks there are weeds for sure.
         CropSticksBlockEntity empty = sticks(helper, STICKS, false);
         CropSticksBlockEntity crossed = sticks(helper, STICKS.east(2), true);
         CropSticksBlockEntity planted = plant(helper, STICKS.west(), genome(1, 1));
         CropSticksBlockEntity mulched = sticks(helper, STICKS.north(), false);
         mulched.mulch();
-        for (int i = 0; i < 2000; i++) {
+        for (int i = 0; i < 5000; i++) {
             Stream.of(empty, crossed, planted, mulched).forEach(sticks -> sticks.spawnWeeds(random));
         }
         helper.assertTrue(empty.hasWeeds(), "Empty sticks must get weeds");
@@ -75,6 +76,8 @@ public class WeedsGameTests {
     private static void assertSpawnChance(
             GameTestHelper helper, boolean underfedNeighbor, float nutrients, double expected) {
         double share = spawnShare(helper, underfedNeighbor, nutrients);
+        // The expected chance is per 5 seconds; the sticks try once per growth tick.
+        expected = Settings.get(helper.getLevel().registryAccess()).growth().chancePerTick(expected);
         helper.assertTrue(
                 Math.abs(share - expected) < expected * 0.2,
                 "Chance with " + nutrients + " Nutrients and underfed neighbor " + underfedNeighbor + ": " + share

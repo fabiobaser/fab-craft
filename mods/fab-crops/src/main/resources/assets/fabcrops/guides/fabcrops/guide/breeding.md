@@ -38,14 +38,14 @@ good gene from one crop into another. Some pairs can also give a [new crop](new-
 
 ## Time
 
-The sticks try to breed every 5 seconds. The chance is 3% for each point of Fertility. With two parents, their average
+Every 5 seconds, the chance of a child is 3% for each point of Fertility. With two parents, their average
 counts.
 
 | Fertility | Average time |
 | --- | --- |
 | 3 | just under a minute |
-| 5 | 33 seconds |
-| 10 | 17 seconds |
+| 5 | 32 seconds |
+| 10 | 15 seconds |
 
 Crossed sticks with [weeds](weeds.md) do not breed. The child starts as a young plant in simple sticks. The second sticks are used up. The parents do not change.
 

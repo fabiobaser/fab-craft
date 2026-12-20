@@ -101,7 +101,7 @@ Plants never die from bad supply. They only grow slower. Only growing plants use
 - The ground covers a nutrient demand of 6 for free. This is enough for all crops with their default genome, so beginners need no fertilizer. New crop files must keep to this: a game test checks it.
 - Each point of demand above that uses 0.15 per minute. Growth 10 with Yield 10 needs about 5 per harvest of a crop with 480 seconds.
 - At 0, a plant with a demand above 6 is *Underfed* and grows at half speed.
-- More Nutrients do not make a plant grow faster than normal. Speed comes only from Growth. The user considered a growth bonus for well-fed plants and decided against it, so that Growth stays worth breeding.
+- More Nutrients do not make a plant grow faster than normal. Speed comes only from Growth and [growth accelerators](#growth-accelerators). The user considered a growth bonus for well-fed plants and decided against it, so that Growth stays worth breeding.
 - Frugal lowers the demand by 4.
 
 **Items.** Bone meal gives 25 Nutrients and does not make the plant grow at once. A water bucket gives 100 Moisture, a water bottle 35. Full sticks do not use up the item.
@@ -157,7 +157,8 @@ Planned: own textures for the crops of this mod.
 **Built.**
 
 - A plant needs the `growth_seconds` of its crop to ripen at Growth 1. Each further point of expressed Growth adds 25 % speed (Growth 10: 3.25 times as fast).
-- Progress is added in growth ticks, every 100 game ticks (5 seconds). Plants grow only in loaded chunks. Nothing about growth is random, so the remaining time is exact.
+- Progress is added in growth ticks, every 40 game ticks (2 seconds, setting `tick_interval`), so nothing ripens faster than one growth tick. Plants grow only in loaded chunks. Nothing about growth is random, so the remaining time is exact.
+- **Chances are per 5 seconds:** breeding, weed spawn and weed spread are set as chances per 5 seconds. Each growth tick rolls the share of that chance that fits its length (1 − (1 − chance)^(interval / 100)), so a different `tick_interval` does not make them more or less frequent. The user chose the shorter interval so that growth accelerators can make plants ripe in 2 seconds.
 - Right-click harvests a ripe plant. The plant stays, keeps its genome and starts again at 0 %.
 - The harvest gives the `harvest` items of the crop. Each point of expressed Yield above 1 adds 25 %. Fractions are the chance of one more item.
 - A harvest never gives an extra seed. Plants are multiplied only with crossed crop sticks, see [Breeding](#breeding). For crops whose product is also their seed, such as the potato, the product still plants the crop with its default genome.
@@ -169,12 +170,38 @@ Planned: own textures for the crops of this mod.
 
 **Open:** whether plants need light.
 
+### Growth accelerators
+
+**Built** (0.29.0). Blocks below the soil make a plant grow faster. They are the endgame of growth speed: a tier 1 crop with Growth 10 over a full column of all six MA accelerators ripens in 2 seconds, a tier 5 crop in 4.
+
+- **Which blocks:** the data map `data/fabcrops/data_maps/block/growth_accelerators.json` gives each block its `bonus` (0.5 is +50 % speed), its `range` in blocks and its `max_count` (default 9), so modpacks and KubeJS can add their own. Fab Crops fills it with the six Growth Accelerators of MA, each with the condition that MA is loaded. Fab Crops brings no accelerator of its own; without MA there are none unless a modpack adds some.
+- **Which count:** every accelerator in the column below the soil counts if the soil is within its range above it (the block right below the soil is 1 away). Gaps in the column do not matter. Of each kind, only the `max_count` nearest to the soil count, so at most 9 of each tier.
+- **Effect:** the bonuses of all counting accelerators are added up and multiply the speed from Growth: speed = Growth factor × (1 + sum of bonuses).
+- **Every tier is worth the same step:** a full column up to a tier (9 of it and of every tier below) makes a plant about 2.05 times as fast as a full column up to the tier below. An additive bonus that is equal for all tiers was rejected, because the higher tiers then saved only a few seconds.
+
+  | MA accelerator | Range | Bonus per block | Full column up to this tier |
+  |---|---|---|---|
+  | Inferium | 9 | +11.65 % | 2.05 × |
+  | Prudentium | 18 | +23.86 % | 4.2 × |
+  | Tertium | 27 | +48.87 % | 8.6 × |
+  | Imperium | 36 | +100.09 % | 17.6 × |
+  | Supremium | 45 | +205.01 % | 36 × |
+  | Awakened Supremium | 54 | +419.93 % | 73.8 × |
+
+  The ranges are those of MA, so a full column is 9 of each tier, the lower tiers nearest to the soil. The calculation is in the Claude Sheet "Fab Crops growth accelerators vs Mystical Agriculture".
+- **Rounding:** progress from 0.9999 counts as ripe, so a target of exactly one growth tick does not need a second one through a rounding error.
+- **Supply:** an accelerated plant uses Moisture and Nutrients faster by the same factor, so it needs as much water and fertilizer per harvest as without accelerators.
+- **Jade** shows the bonus as a percentage, for example `Acceleration: +7285%`, if there is one.
+- Mechanics of other mods that give extra random ticks (MA's accelerator itself, the Lilypad of Fertility of Reliquary) do nothing to crop sticks, which have no random tick. Only the data map counts.
+
+**Open:** whether the Crop Analyzer shows the acceleration.
+
 The numbers that apply to all crops are in `data/fabcrops/fabcrops/settings/default.json`:
 
 ```json
 {
   "crop_sticks": { "axe_break_seconds": 1, "other_break_seconds": 3 },
-  "growth": { "tick_interval": 100, "speed_per_point": 0.25 },
+  "growth": { "tick_interval": 40, "speed_per_point": 0.25 },
   "harvest": { "yield_per_point": 0.25 },
   "soil": {
     "moisture_use_per_minute": 5,
@@ -332,7 +359,7 @@ Limits:
 
 - **One parent:** the new plant is an exact copy of it, without mutation. This is the only way to multiply a bred plant.
 - **Two or more parents:** two random ones are crossed. The child inherits from both, see [Inheritance](#inheritance).
-- **Chance:** there is one attempt per growth tick (5 seconds). It succeeds with a chance of 3 % per point of expressed Fertility; with two parents, their average counts. At Fertility 3 this takes just under a minute on average.
+- **Chance:** there is one attempt per growth tick. The chance of a child is 3 % per 5 seconds for each point of expressed Fertility; with two parents, their average counts. At Fertility 3 this takes just under a minute on average.
 - **Crop of the child:** if a [crossbreeding recipe](#new-crops-through-crossbreeding) fits the parents, the child is the new crop with the chance of that recipe. Then, if both parents share a family, the rest is split evenly over all crops of that family that can grow on the soil, the parent crops included, see [Crop families](#crop-families). Otherwise it is one of the two parent crops, 50/50.
 - The child must be able to grow on the soil below the sticks. If only one parent crop can, the child is that crop.
 - The child starts at 0 % in simple sticks. The second crop sticks item is used up. The parents stay as they are.
@@ -432,9 +459,9 @@ Fab Crops has one recipe, the Rubber Dandelion, which needs Fab Core (see [Fab C
 
 **Built**, except for the button in the Crop Analyzer, which is **Planned**.
 
-- **Spawn:** weeds grow in empty crop sticks, simple and crossed, with a chance of 0.5 % per growth tick (about every 17 minutes). Nutrients in the empty sticks raise it: the chance is multiplied by `1 + 2 × Nutrients / 100`, so full sticks have 3 times the chance (setting `nutrient_spawn_bonus`). If one of the plants on the four sides is Underfed, the chance is 3 times as high again. Both stack: full sticks next to an Underfed plant have 4.5 %. Weeds in crossed sticks block breeding there.
+- **Spawn:** weeds grow in empty crop sticks, simple and crossed, with a chance of 0.5 % per 5 seconds (about every 17 minutes). Nutrients in the empty sticks raise it: the chance is multiplied by `1 + 2 × Nutrients / 100`, so full sticks have 3 times the chance (setting `nutrient_spawn_bonus`). If one of the plants on the four sides is Underfed, the chance is 3 times as high again. Both stack: full sticks next to an Underfed plant have 4.5 %. Weeds in crossed sticks block breeding there.
 - **Growing:** weeds grow in 3 stages and are fully grown after about 2 minutes. Only fully grown weeds spread, so the player has time to react.
-- **Spread:** a fully grown weed spreads with a chance of 5 % per growth tick to a random one of the four sides. Empty sticks there get a young weed, plants become *infested*. Only weeds spread; infested plants do not.
+- **Spread:** a fully grown weed spreads with a chance of 5 % per 5 seconds to a random one of the four sides. Empty sticks there get a young weed, plants become *infested*. Only weeds spread; infested plants do not.
 - **Resilience** resists: the chance to infest a plant is `spread_chance × (1 − resilience × 0.1)`, using the expressed value. Resilience 10 is immune.
 - **Infested plants** grow at half speed and give 75 % of their yield, but are never lost. They stay infested until a hoe cleans them. An infested parent doubles all mutation chances, see [Mutation of alleles](#mutation-of-alleles), so players can allow weeds on purpose.
 - **Soil values:** weeds take Nutrients out of the sticks they are in, 2 per minute in every stage (setting `nutrient_use_per_minute`). They take no Moisture. Sticks that had weeds therefore have fewer Nutrients for the next plant. The vines of an infested plant also take 2 per minute from its sticks, on top of what the plant uses. Such a plant becomes Underfed sooner, which also attracts more weeds next to it.
@@ -472,14 +499,15 @@ The section `weeds` of the settings file, with the defaults:
 
 **Built.** An item that calculates the results of crossbreeding. The parents are plants in the world, seeds, or one of each.
 
-- **Plants:** a right-click on a plant in crop sticks selects it, ripe or not, and never harvests it. After the second plant the screen opens. A click on a selected plant deselects it, and a third plant starts a new selection. They do not have to be neighbours.
-- **Highlight:** selected plants have a green box in the world as long as the player holds the analyzer in one of their hands.
-- The selection is stored on the item (component `fabcrops:selected_plants`) with crop and genome, so it also works far away. A plant that is gone is removed from it.
+- **Plants:** a right-click on a plant in crop sticks selects it as a parent, ripe or not, and never harvests it. A click on a selected plant deselects it, and a third plant starts a new selection. They do not have to be neighbours.
+- **Crossed sticks** (0.27.0): the last of the selection is the crossed crop sticks where the child would grow. They can only be selected after both parents, and then the screen opens. They do not have to be in a line between the parents, or beside them at all. A click on them deselects them, and other crossed sticks replace them. Every change of the parents forgets them, so they always stay the last selection.
+- **Highlight:** as long as the player holds the analyzer in one of their hands, the selected parents have a blue box in the world and the selected crossed sticks a green one.
+- The selection is stored on the item (components `fabcrops:selected_plants` with crop and genome, and `fabcrops:breeding_sticks`), so it also works far away. A plant that is gone, or sticks that are no longer crossed, are removed from it.
 - **Screen:** a right-click into the air opens it, also on blocks that do nothing with the click. Sneaking while doing so clears the selection instead.
 - **Seeds:** two slots, each for one seed of a parent. The seeds are not used up and go back to the player when the screen closes. Selected plants fill the slots without a seed and look pale there.
 - **With Fertilizer:** a button that switches to the chances for two parents with enough Nutrients. It only changes the forecast. If both parents are selected plants, it is set by their Nutrients (stored on the item as `fertilized`). The player can still switch it. A seed as a parent counts as not fertilized.
 - **Tabs** (0.25.0): the screen has two tabs, **Genes** (the table below) and **Crops**. The user chose proposal A of [design/crop-analyzer](design/crop-analyzer/README.md#child-list-and-soil), because two parents can have many children (11 with the families of Mystical Agriculture), whose percentages ran into each other in one row of icons.
-- **Soil** (0.25.0): the soil below crossed sticks that are beside both selected plants (also at a corner). It is shown at the top, and only known if both parents are selected plants; a seed has no place in the world. The code is `SelectedPlant.soilBetween`.
+- **Soil** (0.25.0): the soil below the selected crossed sticks (until 0.26.0: below crossed sticks beside both parents). It is shown at the top, and only known if both parents are selected plants and the crossed sticks are selected; a seed has no place in the world. The code is `BreedingSticks.soil`.
 - **Crops:** every crop that the child can be, as a list with seed, name, a bar and its chance, sorted by chance; green bars for crops that neither parent is. With known soil, the chances are exact, and crops that need another soil are listed below, grouped by the soil they need. With unknown soil, it expects that all of them grow, and a column "Needs" shows the soil of each crop (the name of the first block of its `soil`). More than 6 lines scroll with the mouse wheel.
 - **Average time** until the child is there, from the Fertility of both parents.
 - **Look:** like the item, a copper case with a dark green screen. It was designed together with the user on a design canvas (version D). All mockups with their colors are in [design/crop-analyzer](design/crop-analyzer/README.md).
@@ -511,6 +539,7 @@ The section `weeds` of the settings file, with the defaults:
 - **Decided:** a broken cabinet keeps its seeds in its item, like a shulker box.
 - **Decided:** hoppers and pipes can put seeds in, but not take them out; only players take seeds out through the screen.
 
+- **Decided, Built (0.27.0):** in creative mode the screen has a **Cheat** button next to the search field. With it, players pick any crop (also one that is not stored), set its genes as they like and get such seeds in their inventory (not into the cabinet). Each gene has two alleles with - and +; a switch "Both alleles", on by default, sets both at once. The layout is the board "Cheat" in [design/seed-cabinet](design/seed-cabinet/README.md). Only players in creative mode can use it; the server checks that (`SeedCabinetMenu.cheat`, at most 2,304 seeds at once). Climate and Trait step forward with a click and back with a right-click.
 - **Built, not decided:** the stored item types are the item tag `fabcrops:seed_cabinet` (only `fabcrops:seed`), so a pack can change it.
 
 **Open:**
@@ -518,6 +547,69 @@ The section `weeds` of the settings file, with the defaults:
 - The crafting recipe. For now: planks in the corners, paper on the sides, a wooden chest in the middle (`data/fabcrops/recipe/seed_cabinet.json`).
 - Whether the screen shows both alleles while the [Seed Analyzer](#seed-analyzer) does not exist, and hides them later. For now the row tooltip shows both.
 - Which families a crop without a family shows under. For now "All seeds" lists every stored crop.
+
+## Managed Greenhouse
+
+**Built** (0.30.0; game tests `GreenhouseGameTests`; **not yet formed in game**). A multiblock that supplies the crop sticks inside it automatically: it keeps their Moisture and Nutrients up and removes weeds, from water, fertilizer and energy that pipes bring in. Code in `greenhouse`: `ManagedGreenhouse` (MBD2 glue: tick, crop sticks on the floor, the hatches as supply through MBD2's recipe handlers, status, custom data `fabcrops.greenhouse`), `GreenhouseService` (the supply logic, without MBD2), `GreenhouseScreen` (the middle part of Fab Core's machine screen). The definition is in `src/main/mbd2/managed_greenhouse/`, imported from the playground instance with `:fab-crops:importMultiblocks`.
+
+- **Decided (user, 2026-12-20):** it is an MBD2 multiblock with the ID `fabcrops:managed_greenhouse`: it belongs to Fab Crops, not to Fab Core. It uses Fab Core's blocks and machine screen (see [Multiblocks](../../fab-core/docs/DESIGN.md#multiblocks) there). The work on the crop sticks needs code that knows Fab Crops.
+- **Decided (user, 2026-12-20):** for it, MBD2 (with LDLib2) and Fab Core become **required** dependencies of Fab Crops. Fab Crops then no longer runs without Fab Core. **Built (0.30.0):** `implementation` in the build and `required` in `neoforge.mods.toml` (Fab Core 0.19 or later, MBD2, LDLib2). GuideME stays in the development runs also with `-Pwithout_optional_mods`, because AE2, which Fab Core requires, needs it. The `mod_loaded fabcore` conditions of the Rubber Dandelion stay; they are always true now. `compat/ldlib2` keeps its name.
+- **Decided (user):** it serves every crop sticks on its planted floor, simple and crossed. **Decided (user, 2026-12-20):** any block may stand there besides crop sticks (water, lamps, paths); the greenhouse forms anyway and serves only the crop sticks.
+- **Decided (user, 2026-12-20):** it is no closed room: a base frame, four corner posts and a glass roof; the sides between the posts stay open.
+- **Decided (user, 2026-12-20):** size: the planted floor is 7 crop sticks wide (9 blocks wide outside with the frame). Its length is a repeated aisle of the MBD2 pattern, repeated 3 to 10 times (changed by the user from 1 to 10), so 7 × 3 to 7 × 10 crop sticks. The room is 3 blocks high inside, from the layer of the crop sticks up to the roof.
+- **Decided (user, 2026-12-20):** the soil under the crop sticks is not part of the pattern; any block may be there, and the crop sticks themselves decide whether they stand on it. The frame around it is.
+- **Decided (user, 2026-12-20):** the pattern, as the user drew it in the editor of the playground instance (`ldlib2/assets/mbd2/multiblock/managed_greenhouse.mb`), with the front facing north. Front wall, the repeated aisle, back wall; seen from the front, bottom layer last:
+
+  ```
+         front (z0)   repeated (z1)  back (z2)
+  roof   SSSSSSSSS    SLLLLLLLS      SSSSSSSSS
+         G.......G    .........      G.......G
+         G.......G    .........      G.......G
+         G.......G    .........      G.......G
+  base   CCCCKCCCC    S.......S      CCCCCCCCC
+  ```
+
+  `C` Aluminium Casing (`fabcore:aluminium_casing`), `S` Stone Bricks, `G` Create Metal Girder, `L` Glass, `K` the controller (bottom middle of the front), `.` any block (the soil, the crop sticks, the open sides). So it is 5 blocks high outside and at most 9 × 12 with front and back wall.
+- **Decided (user, 2026-12-20):** Fab Core's hatches may replace any Aluminium Casing of the base (front and back wall), as Fab Core's rule for stage 4+ casings says; water, fertilizer, FE and the Plant Fiber output go through them. The instance's `.mb` has them (`hatches.predicate.nbt`, `me_hatches.predicate.nbt` on the casing, patched with `nbtio.py` on 2026-12-20), and the floor positions take any block; not yet seen in game.
+- **Decided (user):** it keeps Moisture and Nutrients of these sticks up from the water and fertilizer it is given.
+- **Decided (user, 2026-12-20):** fertilizer is every item of the data map `soil_additives` with `nutrients` (bone meal, Plant Fiber, ...); it gives as many Nutrients as on crop sticks. An item is used up only when its whole value fits into the sticks.
+- **Decided (user, 2026-12-20):** water: 10 mB per point of Moisture.
+- **Decided (user, 2026-12-20):** at every growth tick it fills each crop sticks whose Moisture or Nutrients are below 50 up to 100. These numbers (mB per point, threshold, target) are settings.
+- **Decided (user):** weeds inside it are removed as soon as they appear, and infested plants are cleaned. The Plant Fiber they give goes into the greenhouse's output.
+- **Decided (user, 2026-12-20):** a switch lets the player allow weeds and infestation in the greenhouse on purpose, for the higher mutation chances of infested parents; while it is set, the greenhouse removes no weeds.
+- **Decided (user):** it needs FE; without energy it does nothing.
+- **Decided (user, 2026-12-20):** it uses 20 FE/t plus 2 FE/t per crop sticks it serves (a full greenhouse with 70 sticks: 160 FE/t). Both numbers are settings.
+- **Built:** the settings are the section `greenhouse` of `data/fabcrops/fabcrops/settings/default.json` (optional; these are its defaults):
+
+  ```json
+  "greenhouse": {
+    "water_per_moisture": 10,
+    "refill_below": 50,
+    "fill_to": 100,
+    "energy_per_tick": 20,
+    "energy_per_crop_sticks": 2
+  }
+  ```
+- **Built (Claude's choices, to be confirmed):** the energy of a whole growth tick (FE/t × ticks) is taken at once at its start, all or nothing; without it the machine shows *Waiting: Not enough energy* and does nothing. With no crop sticks on the floor it shows *Waiting: No crop sticks on the floor*, otherwise *Working*. Weeds stay when their Plant Fiber does not fit into the output. The strongest fertilizer is used first. The planted floor is found as the bounding box of the formed structure, one block in from every side, one block above its lowest layer. Crop sticks count as managed for two growth ticks after they were served (Jade's line).
+
+- **Decided (user, 2026-12-20), built (0.30.0):** Fab Crops ships its own MBD2 definitions: `importMultiblocks` and `mbd2Assets` are set up by the shared plugin `fabmods.neoforge-mod` for every mod, which imports the definitions with its own ID namespace into `mods/<mod>/src/main/mbd2/` and puts them into its jar; Fab Core's `Mbd2Definitions.register(bus, container, anchor class)` registers them.
+- **Decided (user, 2026-12-20):** the weeds switch is a button on the machine screen, saved with the machine. A new greenhouse removes weeds. While weeds are allowed, it neither removes weeds nor cleans infested plants.
+- **Decided (user, 2026-12-20):** a second switch on the machine screen lets the greenhouse harvest ripe plants by itself. The harvest goes into the output hatches; when they are full, it harvests no more. The plants stay and start again, as with a harvest by hand. **Built (0.30.0):** a harvest happens only when all its items fit into the output; after the first one that does not fit, it harvests nothing more in that growth tick. Infested plants give their lower yield as usual.
+- **Decided (user, 2026-12-20):** a new greenhouse harvests (switch on). **Built.**
+- **Open (Claude's choices when building):** harvesting costs no extra energy; it harvests before it removes weeds, so the harvest has room first.
+ of a machine with recipes, Fab Core's `MachineScreens.setCenter`) shows *Crop Sticks: n*, the energy use in FE/t and the switch *Weeds: removed* / *Weeds: allowed*. Not yet seen in game.
+- **Decided (user, 2026-12-20):** Jade shows a green line "Managed by Greenhouse" on crop sticks that a greenhouse serves, besides Moisture and Nutrients as before.
+- **Decided (user, 2026-12-20):** Fab Core's machine screen (`MachineScreens`) and hatch handling (`Hatches`, auto IO, hatches first) apply only to `fabcore:` machines today. They will apply to every machine whose ID namespace is in a list that other mods add to; Fab Crops adds `fabcrops`. **Built (Fab Core 0.19.0).**
+- **Decided (user, 2026-12-20):** the list is the data file `data/<namespace>/fabcore/machine_namespaces.json` with `{"namespaces": ["fabcrops"]}`; the entries of all data packs are merged, so KubeJS can add to it too.
+
+**Open:**
+
+- The crafting recipe of the controller. For now it has none (creative tab only).
+- The pattern uses Create's Metal Girder, so the greenhouse needs Create (always in the modpack, but not in Fab Crops' development runs, where it cannot be formed).
+- **Built (2026-12-20, after "not formed" in game):** the girder predicate takes every `create:metal_girder` (`blocks_create_metal_girder`), because Create changes the girder's block state with its neighbours; the casing uses `visible_fabcore_aluminium_casing`, which also takes the `formed=true` state Fab Core sets. The stone bricks use `visible_minecraft_stone_bricks`: the shared `states_minecraft_stone_bricks` of Fab Core's GeckoLib machines hides the bricks while formed (proxy with an empty renderer), which the greenhouse must not. Not yet confirmed in game.
+- **Built (2026-12-20):** the open cells (`.`) take `any` **or** `air`. MBD2 21.1.3 checks a structure on a snapshot of the blocks, which holds only the cells that a repeated aisle at its *maximum* length (10) gives a predicate other than plain `any`; the back wall of a shorter greenhouse then lies on untracked cells and never matches. With `any` + `air` every cell is tracked. The game test `theSmallestGreenhouseForms` builds 3 rows and waits for MBD2 to form it (Create is in Fab Crops' development runs for it).
+- The predicates are copies from the import (`hatches.predicate.nbt`, ...) in Fab Crops' folder; when Fab Core's hatches change, import again.
+- The status lamp and the screen of a machine without recipes (Fab Core shows MBD2's state) are not yet seen in game.
 
 ## Guide book
 
@@ -535,7 +627,7 @@ The section `weeds` of the settings file, with the defaults:
 - **Decided:** Yield gives more latex, so breeding pays off for Fab Core.
 - **Decided:** the vanilla dandelion becomes a crop of its own (`fabcrops:dandelion`, seed `minecraft:dandelion`). The crossbreeding recipe has two dandelions as parents and `requires` Yield 6 or more, as *kok-saghyz* was selected from dandelions. It needs no other mod and rewards breeding.
 - **Decided:** no gene for latex content; Yield covers it, and a new gene would change the genome of every crop for one crop.
-- **Decided:** the Latex item is `fabcore:latex` in Fab Core. The crop file of the Rubber Dandelion is in Fab Crops at `data/fabcore/fabcrops/crop/rubber_dandelion.json`, in the namespace of Fab Core like the crops of other mods, and only counts when Fab Core is loaded. Both mods still run alone.
+- **Decided:** the Latex item is `fabcore:latex` in Fab Core. The crop file of the Rubber Dandelion is in Fab Crops at `data/fabcore/fabcrops/crop/rubber_dandelion.json`, in the namespace of Fab Core like the crops of other mods, and only counts when Fab Core is loaded. Fab Core still runs alone; since 0.30.0 Fab Crops requires Fab Core for the [Managed Greenhouse](#managed-greenhouse).
 - **Built** (0.23.0): the crop `fabcrops:dandelion` (seed `minecraft:dandelion`, harvest 1 dandelion, 400 s at Growth 1), the crop `fabcore:rubber_dandelion` (bred only, seed bag with the Latex icon, harvest 2 `fabcore:latex`, 640 s) and the crossbreeding recipe `data/fabcore/fabcrops/crossbreeding/rubber_dandelion.json` (two dandelions, Yield 6 or more, chance 20 %), both with the condition `mod_loaded fabcore`. Game tests in `RubberDandelionGameTests`.
 - **Built:** both crops draw their plant from model-only blocks of Fab Crops (`fabcrops:dandelion`, `fabcrops:rubber_dandelion`, class `PlantModelBlock`, four stages by `age`), like the weeds: the vanilla dandelion has only one stage, and every crop must change its look while it grows. The textures are placeholders drawn in code (the Rubber Dandelion ripe with a milky white head).
 - **Open:** the values of both crops (growth time, harvest, default genome, the 20 % chance) are Claude's first proposals. Not yet seen in game: the plant looks, and the Rubber Dandelion with Fab Core installed (the development runs of Fab Crops do not load Fab Core, so the tests check the recipe file with carrots in place of the result).
@@ -555,6 +647,7 @@ The section `weeds` of the settings file, with the defaults:
 4. **Done:** breeding with one parent (multiplying) and two parents, inheritance, mutation, the EMI view and Ferrowheat.
 5. **Done:** soil values in the crop sticks (moisture and nutrients), fertilized breeding, the Spade, and the trait Frugal.
 6. **Done:** the Crop Analyzer.
-7. **Done:** weeds, infested plants, Plant Fiber and Mulch; the EMI views Crop and Crossbreeding; crop families with tiers and their EMI view (0.21.0), with even chances from 0.25.0; the crops of Mystical Agriculture (0.22.0); the Dandelion and the Rubber Dandelion for Fab Core (0.23.0). The Seed Cabinet (0.26.0). **Next:** the Seed Analyzer and the "Infested" button in the Crop Analyzer.
-8. About 15 crops in several tiers, with their own seed textures.
-9. Climate and traits; more vanilla crops; later trees and machines.
+7. **Done:** weeds, infested plants, Plant Fiber and Mulch; the EMI views Crop and Crossbreeding; crop families with tiers and their EMI view (0.21.0), with even chances from 0.25.0; the crops of Mystical Agriculture (0.22.0); the Dandelion and the Rubber Dandelion for Fab Core (0.23.0). The Seed Cabinet (0.26.0). The Crop Analyzer selects the crossed sticks of the child (0.27.0). **Next:** the Seed Analyzer and the "Infested" button in the Crop Analyzer.
+8. **Done:** growth accelerators (0.29.0).
+9. About 15 crops in several tiers, with their own seed textures.
+10. Climate and traits; more vanilla crops; later trees and more machines. The [Managed Greenhouse](#managed-greenhouse) is built (0.30.0).

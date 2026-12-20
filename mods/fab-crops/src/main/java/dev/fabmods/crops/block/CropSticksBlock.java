@@ -176,10 +176,19 @@ public class CropSticksBlock extends BaseEntityBlock {
     private static void dropWeeds(
             Level level, BlockPos pos, CropSticksBlockEntity sticks, @Nullable Entity breaker, ItemStack tool) {
         if (level instanceof ServerLevel serverLevel && (sticks.hasWeeds() || sticks.isInfested())) {
-            int age = sticks.hasWeeds() ? sticks.weedStage() : WeedsBlock.MAX_AGE;
-            BlockState weeds = ModContent.WEEDS.get().withAge(age);
-            drop(level, pos, Block.getDrops(weeds, serverLevel, pos, null, breaker, tool));
+            drop(level, pos, weedDrops(serverLevel, pos, sticks, breaker, tool));
         }
+    }
+
+    /** The items of {@link #dropWeeds}, without dropping them; empty without weeds or infestation. */
+    public static List<ItemStack> weedDrops(
+            ServerLevel level, BlockPos pos, CropSticksBlockEntity sticks, @Nullable Entity breaker, ItemStack tool) {
+        if (!sticks.hasWeeds() && !sticks.isInfested()) {
+            return List.of();
+        }
+        int age = sticks.hasWeeds() ? sticks.weedStage() : WeedsBlock.MAX_AGE;
+        BlockState weeds = ModContent.WEEDS.get().withAge(age);
+        return Block.getDrops(weeds, level, pos, null, breaker, tool);
     }
 
     /** Takes one item and gives back what is left of it, for example the empty bucket. */

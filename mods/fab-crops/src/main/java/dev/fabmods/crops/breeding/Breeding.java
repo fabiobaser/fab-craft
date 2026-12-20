@@ -73,10 +73,13 @@ public final class Breeding {
                 .map(crop -> new Plant(crop, inheritance.child(a.genome(), b.genome(), random)));
     }
 
-    /** The chance that one attempt of these parents gives a child. With one parent, both are the same. */
+    /**
+     * The chance that one attempt, in one growth tick, of these parents gives a child. With one parent, both are the
+     * same. The setting is per 5 seconds, so it does not depend on the tick interval.
+     */
     static double chancePerAttempt(Settings settings, Plant a, Plant b) {
         double fertility = (fertility(a) + fertility(b)) / 2.0;
-        return Math.min(1, fertility * settings.breeding().chancePerFertility());
+        return settings.growth().chancePerTick(fertility * settings.breeding().chancePerFertility());
     }
 
     private static int fertility(Plant plant) {

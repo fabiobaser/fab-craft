@@ -5,6 +5,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
+import org.jetbrains.annotations.Nullable;
 
 /** A button of the Seed Cabinet: red on the case like the one of the Crop Analyzer, or dark green like its screen. */
 class CabinetButton extends AbstractButton {
@@ -22,6 +23,8 @@ class CabinetButton extends AbstractButton {
 
     private final Look look;
     private final Runnable onPress;
+    private @Nullable Runnable onBack;
+    private boolean pressed;
 
     CabinetButton(int left, int top, int width, int height, Component message, Look look, Runnable onPress) {
         super(left, top, width, height, message);
@@ -32,6 +35,27 @@ class CabinetButton extends AbstractButton {
     @Override
     public void onPress() {
         onPress.run();
+    }
+
+    /** What a right click does, for buttons that step through values. */
+    CabinetButton onBack(Runnable onBack) {
+        this.onBack = onBack;
+        return this;
+    }
+
+    /** A red button that stays pushed in, such as a switch that is on. */
+    void setPressed(boolean pressed) {
+        this.pressed = pressed;
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button == 1 && onBack != null && active && visible && isMouseOver(mouseX, mouseY)) {
+            playDownSound(Minecraft.getInstance().getSoundManager());
+            onBack.run();
+            return true;
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
     }
 
     @Override
@@ -45,8 +69,8 @@ class CabinetButton extends AbstractButton {
         if (look == Look.CASE) {
             graphics.fill(left, top, right, bottom, highlighted ? FOCUSED_BORDER : RED_BORDER);
             if (active) {
-                graphics.fill(left + 1, top + 1, right - 1, bottom - 1, RED_DARK);
-                graphics.fill(left + 1, top + 1, right - 2, bottom - 2, RED_LIGHT);
+                graphics.fill(left + 1, top + 1, right - 1, bottom - 1, pressed ? RED_LIGHT : RED_DARK);
+                graphics.fill(left + 1, top + 1, right - 2, bottom - 2, pressed ? RED_DARK : RED_LIGHT);
                 graphics.fill(left + 2, top + 2, right - 2, bottom - 2, RED_FILL);
                 text = 0xFFFFFFFF;
             } else {

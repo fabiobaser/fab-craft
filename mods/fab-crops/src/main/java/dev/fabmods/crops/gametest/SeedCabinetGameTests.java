@@ -22,6 +22,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
@@ -156,6 +157,28 @@ public class SeedCabinetGameTests {
             helper.assertValueEqual(((HopperBlockEntity) helper.getBlockEntity(hopper.east())).getItem(0).getCount(),
                     2, "vanilla seeds stay in the hopper");
         });
+    }
+
+    @GameTest(template = "gametest_empty")
+    public static void creativePlayersCheatSeeds(GameTestHelper helper) {
+        SeedCabinetBlockEntity cabinet = place(helper);
+        ServerPlayer player = player(helper);
+        ResourceKey<Crop> wheat = ResourceKey.create(Crop.REGISTRY, FabCrops.id("wheat"));
+        Genome genome = seed(helper, "wheat", 10).get(ModContent.GENOME);
+        SeedCabinetMenu menu = new SeedCabinetMenu(1, player.getInventory(), cabinet);
+
+        player.setGameMode(GameType.SURVIVAL);
+        helper.assertValueEqual(menu.cheat(wheat, genome, 10), 0, "given in survival mode");
+        player.setGameMode(GameType.CREATIVE);
+        helper.assertValueEqual(menu.cheat(ResourceKey.create(Crop.REGISTRY, FabCrops.id("no_such_crop")), genome, 5),
+                0, "given of a crop that does not exist");
+        helper.assertValueEqual(menu.cheat(wheat, genome, 100), 100, "given in creative mode");
+        ItemStack first = player.getInventory().getItem(0);
+        helper.assertValueEqual(first.getCount(), 64, "in stacks");
+        helper.assertValueEqual(first.get(ModContent.GENOME), genome, "genome of the cheated seeds");
+        helper.assertValueEqual(cabinet.storage().total(), 0L, "the cabinet stays empty");
+        player.setGameMode(GameType.SURVIVAL);
+        helper.succeed();
     }
 
     private static SeedCabinetBlockEntity place(GameTestHelper helper) {

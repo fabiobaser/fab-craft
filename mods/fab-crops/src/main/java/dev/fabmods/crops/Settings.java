@@ -21,7 +21,8 @@ public record Settings(
         Soil soil,
         Breeding breeding,
         Inheritance mutation,
-        Weeds weeds) {
+        Weeds weeds,
+        Greenhouse greenhouse) {
     public static final ResourceKey<Registry<Settings>> REGISTRY =
             ResourceKey.createRegistryKey(FabCrops.id("settings"));
     private static final ResourceKey<Settings> DEFAULT = ResourceKey.create(REGISTRY, FabCrops.id("default"));
@@ -49,8 +50,23 @@ public record Settings(
                         Codec.floatRange(0, 100).fieldOf("speed_per_point").forGetter(Growth::speedPerPoint))
                 .apply(instance, Growth::new));
 
+        /** The game ticks that the chances in the settings refer to: 5 seconds, whatever the tick interval is. */
+        public static final int CHANCE_TICKS = 100;
+
         public float speed(int expressedGrowth) {
             return 1 + (expressedGrowth - 1) * speedPerPoint;
+        }
+
+        /**
+         * The chance per growth tick of something that has the given chance per 5 seconds. So a shorter tick
+         * interval does not make breeding or weeds more frequent.
+         */
+        public double chancePerTick(double chancePerFiveSeconds) {
+            double chance = Math.clamp(chancePerFiveSeconds, 0, 1);
+            if (tickInterval == CHANCE_TICKS || chance == 0 || chance == 1) {
+                return chance;
+            }
+            return 1 - Math.pow(1 - chance, (double) tickInterval / CHANCE_TICKS);
         }
     }
 
@@ -110,7 +126,7 @@ public record Settings(
     }
 
     /**
-     * @param chancePerFertility   chance per growth tick of a new plant in crossed sticks, for each point of Fertility
+     * @param chancePerFertility   chance per 5 seconds of a new plant in crossed sticks, for each point of Fertility
      * @param fertilizerCost       nutrients that each of two parents pays for a child with more good mutations
      * @param fertilizerMultiplier multiplies the chances of higher numbers and new traits if both parents can pay
      */
@@ -126,10 +142,10 @@ public record Settings(
 
     /**
      * @param enabled                  without weeds, nothing spawns or spreads
-     * @param spawnChance              chance per growth tick that weeds appear in empty crop sticks
+     * @param spawnChance              chance per 5 seconds that weeds appear in empty crop sticks
      * @param underfedSpawnMultiplier  multiplies that chance if a plant on one of the four sides is Underfed
      * @param growthSeconds            how long weeds need until they are fully grown and spread
-     * @param spreadChance             chance per growth tick that fully grown weeds spread to one of the four sides
+     * @param spreadChance             chance per 5 seconds that fully grown weeds spread to one of the four sides
      * @param infestedGrowthMultiplier growth speed of an infested plant
      * @param infestedYieldMultiplier  harvest of an infested plant
      * @param infestedMutationMultiplier multiplies all mutation chances if at least one parent is infested
@@ -188,6 +204,38 @@ public record Settings(
         }
     }
 
+    /**
+     * The Managed Greenhouse.
+     *
+     * @param waterPerMoisture   mB of water for one point of Moisture
+     * @param refillBelow        it fills crop sticks whose Moisture or Nutrients are below this
+     * @param fillTo             up to this
+     * @param energyPerTick      FE per tick that it always uses while it works
+     * @param energyPerCropSticks FE per tick for each crop sticks it serves
+     */
+    public record Greenhouse(float waterPerMoisture, float refillBelow, float fillTo, int energyPerTick,
+                             int energyPerCropSticks) {
+        public static final Greenhouse DEFAULT = new Greenhouse(10, 50, 100, 20, 2);
+        private static final Codec<Float> SOIL_VALUE = Codec.floatRange(0, 100);
+
+        static final Codec<Greenhouse> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                        Codec.floatRange(0, 100_000).optionalFieldOf("water_per_moisture", DEFAULT.waterPerMoisture)
+                                .forGetter(Greenhouse::waterPerMoisture),
+                        SOIL_VALUE.optionalFieldOf("refill_below", DEFAULT.refillBelow).forGetter(Greenhouse::refillBelow),
+                        SOIL_VALUE.optionalFieldOf("fill_to", DEFAULT.fillTo).forGetter(Greenhouse::fillTo),
+                        Codec.intRange(0, 1_000_000).optionalFieldOf("energy_per_tick", DEFAULT.energyPerTick)
+                                .forGetter(Greenhouse::energyPerTick),
+                        Codec.intRange(0, 1_000_000)
+                                .optionalFieldOf("energy_per_crop_sticks", DEFAULT.energyPerCropSticks)
+                                .forGetter(Greenhouse::energyPerCropSticks))
+                .apply(instance, Greenhouse::new));
+
+        /** FE per tick for this many crop sticks. */
+        public int energyUse(int cropSticks) {
+            return energyPerTick + energyPerCropSticks * cropSticks;
+        }
+    }
+
     private static final Codec<Inheritance> MUTATION_CODEC = RecordCodecBuilder.create(instance -> instance.group(
                     Codec.floatRange(0, 1).fieldOf("chance").forGetter(Inheritance::chance),
                     Codec.floatRange(0, 1).fieldOf("trait_chance").forGetter(Inheritance::traitChance),
@@ -201,7 +249,8 @@ public record Settings(
                     Soil.CODEC.fieldOf("soil").forGetter(Settings::soil),
                     Breeding.CODEC.fieldOf("breeding").forGetter(Settings::breeding),
                     MUTATION_CODEC.fieldOf("mutation").forGetter(Settings::mutation),
-                    Weeds.CODEC.fieldOf("weeds").forGetter(Settings::weeds))
+                    Weeds.CODEC.fieldOf("weeds").forGetter(Settings::weeds),
+                    Greenhouse.CODEC.optionalFieldOf("greenhouse", Greenhouse.DEFAULT).forGetter(Settings::greenhouse))
             .apply(instance, Settings::new));
 
     public static Settings get(HolderLookup.Provider registries) {

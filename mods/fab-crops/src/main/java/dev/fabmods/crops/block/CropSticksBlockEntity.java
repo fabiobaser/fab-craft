@@ -10,6 +10,7 @@ import dev.fabmods.crops.crop.Crop;
 import dev.fabmods.crops.crop.Product;
 import dev.fabmods.crops.genetics.Genome;
 import dev.fabmods.crops.genetics.NumericGene;
+import dev.fabmods.crops.soil.GrowthAccelerator;
 import dev.fabmods.crops.soil.SoilAdditive;
 import dev.fabmods.crops.soil.SoilValues;
 import java.util.ArrayList;
@@ -41,10 +42,14 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Holds the one plant in the crop sticks, with its crop, genome and progress, and the soil values of the sticks. */
 public class CropSticksBlockEntity extends BlockEntity {
+    /** Progress from which a plant counts as ripe, so that rounding errors do not cost a growth tick. */
+    private static final float RIPE_ENOUGH = 0.9999F;
+
     private static final String PLANT_TAG = "plant";
     private static final String SOIL_TAG = "soil";
     private static final String WEEDS_TAG = "weeds";
     private static final String MULCH_TAG = "mulch";
+    private static final String MANAGED_TAG = "managed_until";
 
     /**
      * @param progress from 0 (just planted) to 1 (ripe)
@@ -76,6 +81,8 @@ public class CropSticksBlockEntity extends BlockEntity {
 
     /** Game ticks until the mulch on the sticks is used up. */
     private int mulchTicks;
+    /** Game time until which a Managed Greenhouse serves the sticks. */
+    private long managedUntil;
 
     private SoilValues soil = SoilValues.EMPTY;
 
@@ -180,6 +187,19 @@ public class CropSticksBlockEntity extends BlockEntity {
         return mulchTicks;
     }
 
+    /** Marks the sticks as served by a Managed Greenhouse until the given game time. */
+    public void markManaged(long until) {
+        if (managedUntil != until) {
+            managedUntil = until;
+            setChanged();
+        }
+    }
+
+    /** Whether a Managed Greenhouse serves the sticks. Server only. */
+    public boolean isManaged() {
+        return level != null && level.getGameTime() < managedUntil;
+    }
+
     /**
      * Empty sticks can get weeds by chance. Nutrients in them make it more likely, and so do plants without enough
      * nutrients next to them.
@@ -194,7 +214,7 @@ public class CropSticksBlockEntity extends BlockEntity {
         if (neighbors().stream().anyMatch(CropSticksBlockEntity::isUnderfed)) {
             chance *= settings.underfedSpawnMultiplier();
         }
-        if (random.nextFloat() < chance) {
+        if (random.nextDouble() < settings().growth().chancePerTick(chance)) {
             setWeeds(0F);
         }
     }
@@ -221,7 +241,9 @@ public class CropSticksBlockEntity extends BlockEntity {
     /** Fully grown weeds can move to one of the four sides. */
     public void spreadWeeds(RandomSource random) {
         Settings.Weeds settings = settings().weeds();
-        if (!settings.enabled() || !areWeedsGrown() || random.nextFloat() >= settings.spreadChance()) {
+        if (!settings.enabled()
+                || !areWeedsGrown()
+                || random.nextDouble() >= settings().growth().chancePerTick(settings.spreadChance())) {
             return;
         }
         BlockPos pos = worldPosition.relative(Direction.Plane.HORIZONTAL.getRandomDirection(random));
@@ -407,8 +429,12 @@ public class CropSticksBlockEntity extends BlockEntity {
         }
         crop().ifPresent(crop -> {
             float before = plant.progress;
-            plant = plant.withProgress(Math.min(1, before + ticks * progressPerTick(crop)));
-            float minutes = (float) ticks / SharedConstants.TICKS_PER_MINUTE;
+            float acceleration = acceleration();
+            float progress = before + ticks * progressPerTick(crop, acceleration);
+            // A plant that should be ripe after exactly one growth tick must not need a second one through rounding.
+            plant = plant.withProgress(progress >= RIPE_ENOUGH ? 1 : progress);
+            // Accelerated plants use up water and nutrients faster, so a harvest needs as much as without.
+            float minutes = acceleration * ticks / SharedConstants.TICKS_PER_MINUTE;
             Settings.Soil settings = settings().soil();
             useUp(settings.moistureUse() * minutes, unmetDemand() * settings.nutrientUsePerDemand() * minutes);
             // The client only needs to know when the plant looks different or can be harvested.
@@ -427,14 +453,23 @@ public class CropSticksBlockEntity extends BlockEntity {
         if (isRipe()) {
             return OptionalInt.of(0);
         }
-        int remaining = Mth.ceil((1 - plant.progress) / progressPerTick(crop.get()));
+        int remaining = Mth.ceil((RIPE_ENOUGH - plant.progress) / progressPerTick(crop.get(), acceleration()));
         return OptionalInt.of(Math.max(1, remaining - ticksSinceGrowth()));
     }
 
-    private float progressPerTick(Crop crop) {
+    private float progressPerTick(Crop crop, float acceleration) {
         int growth = NumericGene.express(plant.genome.growth());
-        float speed = settings().growth().speed(growth) * waterMultiplier() * nutrientMultiplier() * weedMultiplier();
+        float speed = settings().growth().speed(growth)
+                * acceleration
+                * waterMultiplier()
+                * nutrientMultiplier()
+                * weedMultiplier();
         return speed / (crop.growthSeconds() * SharedConstants.TICKS_PER_SECOND);
+    }
+
+    /** How many times as fast the growth accelerators below the soil make the plant grow; 1 without any. */
+    public float acceleration() {
+        return GrowthAccelerator.factor(level, worldPosition.below());
     }
 
     /** Whether the plant grows slower because it has no water. Server only. */
@@ -480,6 +515,21 @@ public class CropSticksBlockEntity extends BlockEntity {
             setPlant(plant.withProgress(0));
         }
         return drops;
+    }
+
+    /**
+     * Harvests a ripe plant only if {@code output} takes its items (for example the output hatches of a greenhouse).
+     * Returns false if the plant is not ripe or the output did not take them; the plant then stays ripe.
+     */
+    public boolean harvestInto(java.util.function.Predicate<List<ItemStack>> output) {
+        if (!isRipe()) {
+            return false;
+        }
+        if (!output.test(ripeDrops())) {
+            return false;
+        }
+        setPlant(plant.withProgress(0));
+        return true;
     }
 
     /** Takes the whole plant out: its seed and, if ripe, everything a harvest gives. */
@@ -538,6 +588,9 @@ public class CropSticksBlockEntity extends BlockEntity {
         if (mulchTicks > 0) {
             tag.putInt(MULCH_TAG, mulchTicks);
         }
+        if (managedUntil > 0) {
+            tag.putLong(MANAGED_TAG, managedUntil);
+        }
     }
 
     @Override
@@ -556,6 +609,7 @@ public class CropSticksBlockEntity extends BlockEntity {
                 .orElse(SoilValues.EMPTY);
         weeds = tag.contains(WEEDS_TAG) ? Mth.clamp(tag.getFloat(WEEDS_TAG), 0, 1) : null;
         mulchTicks = tag.getInt(MULCH_TAG);
+        managedUntil = tag.getLong(MANAGED_TAG);
     }
 
     @Override

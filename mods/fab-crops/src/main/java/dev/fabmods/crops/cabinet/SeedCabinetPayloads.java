@@ -1,11 +1,14 @@
 package dev.fabmods.crops.cabinet;
 
 import dev.fabmods.crops.FabCrops;
+import dev.fabmods.crops.crop.Crop;
+import dev.fabmods.crops.genetics.Genome;
 import java.util.List;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
@@ -44,10 +47,28 @@ public final class SeedCabinetPayloads {
         }
     }
 
+    /** A player in creative mode wants {@code amount} seeds of this crop with this genome. */
+    public record Cheat(int containerId, ResourceKey<Crop> crop, Genome genome, int amount)
+            implements CustomPacketPayload {
+        public static final Type<Cheat> TYPE = new Type<>(FabCrops.id("seed_cabinet_cheat"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Cheat> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Cheat::containerId,
+                ResourceKey.streamCodec(Crop.REGISTRY), Cheat::crop,
+                ByteBufCodecs.fromCodec(Genome.CODEC), Cheat::genome,
+                ByteBufCodecs.VAR_INT, Cheat::amount,
+                Cheat::new);
+
+        @Override
+        public Type<Cheat> type() {
+            return TYPE;
+        }
+    }
+
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToClient(Contents.TYPE, Contents.STREAM_CODEC, SeedCabinetPayloads::onContents);
         registrar.playToServer(Extract.TYPE, Extract.STREAM_CODEC, SeedCabinetPayloads::onExtract);
+        registrar.playToServer(Cheat.TYPE, Cheat.STREAM_CODEC, SeedCabinetPayloads::onCheat);
     }
 
     private static void onContents(Contents contents, IPayloadContext context) {
@@ -63,6 +84,15 @@ public final class SeedCabinetPayloads {
                 && menu.stillValid(context.player())
                 && extract.amount() > 0) {
             menu.extract(extract.seed(), extract.amount());
+        }
+    }
+
+    private static void onCheat(Cheat cheat, IPayloadContext context) {
+        // cheat() itself checks that the player is in creative mode.
+        if (context.player().containerMenu instanceof SeedCabinetMenu menu
+                && menu.containerId == cheat.containerId()
+                && menu.stillValid(context.player())) {
+            menu.cheat(cheat.crop(), cheat.genome(), cheat.amount());
         }
     }
 }

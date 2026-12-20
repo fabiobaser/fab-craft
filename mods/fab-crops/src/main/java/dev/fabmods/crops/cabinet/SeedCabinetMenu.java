@@ -1,9 +1,12 @@
 package dev.fabmods.crops.cabinet;
 
 import dev.fabmods.crops.ModContent;
+import dev.fabmods.crops.crop.Crop;
+import dev.fabmods.crops.genetics.Genome;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -27,6 +30,9 @@ public class SeedCabinetMenu extends AbstractContainerMenu {
     public static final int INVENTORY_LEFT = 82;
     public static final int INVENTORY_TOP = 152;
     public static final int HOTBAR_TOP = 210;
+
+    /** The most seeds one press of Cheat gives. */
+    public static final int CHEAT_MAX = 64 * 36;
 
     /** The button of {@link #clickMenuButton} that puts all seeds of the inventory in. */
     public static final int DEPOSIT_ALL = 0;
@@ -115,6 +121,37 @@ public class SeedCabinetMenu extends AbstractContainerMenu {
         }
         cabinet.storage().remove(seed, moved);
         return moved;
+    }
+
+    /**
+     * Gives a player in creative mode up to {@code amount} seeds of any crop with the given genome, as many as fit into
+     * the inventory. They do not come from the cabinet.
+     *
+     * @return how many were given
+     */
+    public int cheat(ResourceKey<Crop> key, Genome genome, int amount) {
+        if (!player.isCreative() || amount <= 0) {
+            return 0;
+        }
+        var crop = player.level().registryAccess().lookupOrThrow(Crop.REGISTRY).get(key);
+        if (crop.isEmpty()) {
+            return 0;
+        }
+        ItemStack seed = crop.get().value().seedWith(key, genome);
+        int left = Math.min(amount, CHEAT_MAX);
+        int given = 0;
+        while (left > 0) {
+            int chunk = Math.min(left, seed.getMaxStackSize());
+            ItemStack stack = seed.copyWithCount(chunk);
+            player.getInventory().add(stack);
+            int added = chunk - stack.getCount();
+            given += added;
+            left -= added;
+            if (!stack.isEmpty()) {
+                break;
+            }
+        }
+        return given;
     }
 
     /** Puts all seeds of the player inventory into the cabinet. */

@@ -41,6 +41,8 @@ public enum PlantProvider implements IBlockComponentProvider, IServerDataProvide
     private static final String INFESTED = "infested";
     private static final String WEEDS = "weeds";
     private static final String MULCH = "mulch";
+    private static final String ACCELERATION = "acceleration";
+    private static final String MANAGED = "managed";
 
     /** The client does not know the exact progress, so Jade asks the server for it while a player looks at the plant. */
     @Override
@@ -55,6 +57,10 @@ public enum PlantProvider implements IBlockComponentProvider, IServerDataProvide
                 data.putFloat(WEEDS, sticks.weedProgress());
             }
             data.putInt(MULCH, sticks.mulchTicks());
+            data.putBoolean(MANAGED, sticks.isManaged());
+            if (sticks.hasPlant()) {
+                data.putFloat(ACCELERATION, sticks.acceleration());
+            }
             sticks.ticksUntilRipe().ifPresent(ticks -> {
                 data.putFloat(PROGRESS, sticks.progress());
                 data.putInt(TICKS_UNTIL_RIPE, ticks);
@@ -89,12 +95,16 @@ public enum PlantProvider implements IBlockComponentProvider, IServerDataProvide
         CompoundTag data = accessor.getServerData();
         addWeeds(tooltip, data);
         addProgress(tooltip, data);
+        addAcceleration(tooltip, data);
         if (data.getBoolean(INFESTED)) {
             tooltip.add(Component.translatable("jade.fabcrops.infested").withStyle(ChatFormatting.RED));
         }
         addMulch(tooltip, data);
         addSoilValue(tooltip, data, MOISTURE, DRY);
         addSoilValue(tooltip, data, NUTRIENTS, UNDERFED);
+        if (data.getBoolean(MANAGED)) {
+            tooltip.add(Component.translatable("jade.fabcrops.managed").withStyle(ChatFormatting.GREEN));
+        }
         sticks.genome().ifPresent(genome -> GenomeText.lines(genome, true).forEach(tooltip::add));
     }
 
@@ -121,6 +131,14 @@ public enum PlantProvider implements IBlockComponentProvider, IServerDataProvide
         tooltip.add(growth >= 1
                 ? Component.translatable("jade.fabcrops.weeds.grown").withStyle(ChatFormatting.RED)
                 : Component.translatable("jade.fabcrops.weeds", (int) (growth * 100)));
+    }
+
+    /** The extra speed from growth accelerators, for example "Acceleration: +7285%". */
+    private static void addAcceleration(ITooltip tooltip, CompoundTag data) {
+        int percent = Math.round((data.getFloat(ACCELERATION) - 1) * 100);
+        if (percent > 0) {
+            tooltip.add(Component.translatable("jade.fabcrops.acceleration", percent));
+        }
     }
 
     /** The minutes left, rounded up. */

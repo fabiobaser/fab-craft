@@ -19,8 +19,10 @@ import dev.fabmods.crops.compat.guideme.GuideBook;
 import dev.fabmods.crops.crop.Crop;
 import dev.fabmods.crops.crop.SeedItem;
 import dev.fabmods.crops.genetics.Genome;
+import dev.fabmods.crops.soil.GrowthAccelerator;
 import dev.fabmods.crops.soil.SoilAdditive;
 import java.util.List;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -170,6 +172,11 @@ public final class ModContent {
                     FabCrops.id("natural_nutrients"), Registries.BLOCK, Codec.intRange(0, 100))
             .build();
 
+    /** The blocks below the soil that make plants grow faster. */
+    public static final DataMapType<Block, GrowthAccelerator> GROWTH_ACCELERATORS = DataMapType.builder(
+                    FabCrops.id("growth_accelerators"), Registries.BLOCK, GrowthAccelerator.CODEC)
+            .build();
+
     /** The crop of a {@link SeedItem}. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ResourceKey<Crop>>> CROP =
             DATA_COMPONENTS.registerComponentType("crop", builder -> builder
@@ -187,6 +194,12 @@ public final class ModContent {
             DATA_COMPONENTS.registerComponentType("selected_plants", builder -> builder
                     .persistent(SelectedPlant.LIST_CODEC)
                     .networkSynchronized(ByteBufCodecs.fromCodec(SelectedPlant.LIST_CODEC)));
+
+    /** The crossed crop sticks that are selected on a Crop Analyzer as the place of the child. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> BREEDING_STICKS =
+            DATA_COMPONENTS.registerComponentType("breeding_sticks", builder -> builder
+                    .persistent(GlobalPos.CODEC)
+                    .networkSynchronized(GlobalPos.STREAM_CODEC));
 
     /** The seeds in a broken Seed Cabinet. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<SeedStorage.Entry>>>
@@ -227,6 +240,7 @@ public final class ModContent {
         modEventBus.addListener(RegisterDataMapTypesEvent.class, event -> {
             event.register(SOIL_ADDITIVES);
             event.register(NATURAL_NUTRIENTS);
+            event.register(GROWTH_ACCELERATORS);
         });
         // The client needs the crops to draw plants, the crossbreeding recipes to show them in EMI, and everything
         // together for the Crop Analyzer.

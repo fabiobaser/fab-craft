@@ -26,6 +26,16 @@ bags with an ingot only for the mockup.
 `front-reference.webp` is the photo the user gave for the look of the block's front: a wooden cabinet with many drawers,
 each with a seed packet label and a handle.
 
+## Cheat (creative mode only)
+
+**Chosen and built** (0.27.0; board "Cheat (creative only)" on the canvas), without the button "Into cabinet": seeds go only into the inventory. [game-cheat.png](game-cheat.png) is a screenshot of the game. Unlike the board, the Deposit slot stays, and the cheat controls take the place of Extract.
+
+- **Top:** a red **Cheat** button left of the search field, only in creative mode. Pressed, it swaps the two panels and the bottom left; pressed again, it goes back.
+- **Left:** every crop of the game, also those not stored, filtered by the search field.
+- **Right:** the genome of the seed to cheat. Growth, Yield, Fertility and Resilience have two alleles, each with - and +; Climate and Trait cycle with arrows. "Is" shows the expressed value. **Both alleles** (on by default) makes - and + set both at once, so the seed is purebred. **Reset** gives the crop's own genome.
+- **Bottom left:** the seed, the amount (-, +, 1, 16, 64), and **Give**, which puts the seeds into the inventory.
+- The server gives seeds only to players in creative mode.
+
 ## Files
 
 - One pixel of the game is 3 pixels in the mockups. A screen should not be larger than 248 × 230 pixels of the game.

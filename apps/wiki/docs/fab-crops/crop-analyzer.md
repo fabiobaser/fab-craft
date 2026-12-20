@@ -9,10 +9,12 @@ The <Item id="fabcrops:crop_analyzer" /> calculates what two plants give when yo
 
 ## Choose the Parents
 
-**Plants:** right-click two plants in <Item id="fabcrops:crop_sticks" />. After the second one, the screen opens. The selected
-plants are marked in the world while you hold the analyzer.
+**Plants:** right-click two plants in <Item id="fabcrops:crop_sticks" />, and then the crossed sticks where the child would grow. The
+screen opens after the crossed sticks. They can be anywhere, not only between the two plants. While you hold the analyzer,
+the parents are marked blue in the world and the crossed sticks green.
 
-- Right-click a selected plant to deselect it.
+- Right-click a selected plant or the selected crossed sticks to deselect them. When the parents change, select the
+  crossed sticks again.
 - Right-click a third plant to start a new selection.
 - Right-click into the air to open the screen again. Sneak and right-click into the air to clear the selection.
 
@@ -31,7 +33,7 @@ tabs, **Genes** and **Crops**.
 <Since version="0.25.0" />
 
 The soil below the crossed sticks decides which crops the child can be. The analyzer knows it if you selected two plants
-on both sides of the same crossed sticks. Otherwise, and with seeds, the soil is unknown.
+and the crossed sticks. Otherwise, and with seeds, the soil is unknown.
 
 ### Crops
 

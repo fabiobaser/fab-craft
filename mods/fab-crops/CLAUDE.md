@@ -23,7 +23,7 @@ per screen with a README. Read it before you change a screen or design a new one
 - Make every mechanic configurable through JSON from the start. The mod must work well with KubeJS in a modpack.
 - Code, configuration, in-game text and documentation are in English. Use the terms from the design document (Growth, Yield, Allele, ...) in German conversation too.
 - Do not copy code or textures from CropsNH.
-- Jade, EMI, GuideME, LDLib2 and Mystical Agriculture are optional. Use their classes only in `compat/jade`, `compat/emi`, `compat/guideme`, `compat/ldlib2` and `compat/mysticalagriculture`.
+- Fab Core, Multiblocked2 and LDLib2 are required (for the Managed Greenhouse, in `greenhouse`). Jade, EMI, GuideME and Mystical Agriculture are optional. Use their classes only in `compat/jade`, `compat/emi`, `compat/guideme` and `compat/mysticalagriculture`.
 - When you build or change a mechanic, update the guide book pages in `assets/fabcrops/guides/fabcrops/guide` and the wiki pages in `apps/wiki/docs/fab-crops` in the same change. Both must always say the same (see the root `CLAUDE.md`).
 
 ## Commands
@@ -34,8 +34,8 @@ The build is shared with the other mods of this repository; see [../CLAUDE.md](.
 |---|---|
 | `./gradlew :fab-crops:deploy` | Build the mod and replace the old version in the playground instance. Close Minecraft first. |
 | `./gradlew :fab-crops:runGameTestServer` | Run the game tests without a window |
-| `./gradlew :fab-crops:runGameTestServer -Pwithout_optional_mods` | The same without Jade, EMI, GuideME, LDLib2, Farmer's Delight and Mystical Agriculture, to test that the mod runs alone |
-| `./gradlew :fab-crops:runClient` | Start a development client with Jade, EMI, GuideME, LDLib2, Farmer's Delight and Mystical Agriculture |
+| `./gradlew :fab-crops:runGameTestServer -Pwithout_optional_mods` | The same without Jade, EMI, Farmer's Delight and Mystical Agriculture, to test that the mod runs without its optional mods (GuideME stays: AE2, which Fab Core requires, needs it) |
+| `./gradlew :fab-crops:runClient` | Start a development client with Fab Core, Jade, EMI, GuideME, Farmer's Delight and Mystical Agriculture |
 
 Raise `mod_version` in `mods/fab-crops/gradle.properties` for each version that goes to the playground.
 
@@ -51,6 +51,7 @@ All code is in `src/main/java/dev/fabmods/crops`:
 - `soil`: the soil values, and what items add to them
 - `Settings`: the JSON settings that apply to all crops
 - `block`: the crop sticks; the block entity stores the planted crop, its genome and progress and the soil values, and handles growth, breeding attempts and drops
+- `greenhouse`: the Managed Greenhouse, a Multiblocked2 machine (`src/main/mbd2/managed_greenhouse`) that supplies the crop sticks in it; its screen part, and the supply logic without MBD2 (`GreenhouseService`)
 - `client`: draws the plant with the model of the crop's `plant` block, and gives the seed item its look per crop
 - `compat/jade`: the plant tooltip
 - `compat/emi`: how EMI compares seeds, the Crop view (recipe of the harvest items) and the Crossbreeding view, which shows the 3D scene of `client/CrossbreedingScene` if LDLib2 provides one

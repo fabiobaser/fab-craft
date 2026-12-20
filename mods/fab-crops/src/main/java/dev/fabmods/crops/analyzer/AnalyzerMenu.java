@@ -87,15 +87,14 @@ public class AnalyzerMenu extends AbstractContainerMenu {
     }
 
     /**
-     * The soil the child would grow on: that below crossed sticks between the two parents. Only known if both are selected
+     * The soil the child would grow on: that below the selected crossed sticks. Only known if both parents are selected
      * plants, since a seed has no place in the world.
      */
     public Optional<BlockState> soil() {
-        List<SelectedPlant> selection = SelectedPlant.heldBy(player);
-        if (!parents.isEmpty() || selection.size() != PARENTS) {
+        if (!parents.isEmpty() || SelectedPlant.heldBy(player).size() != PARENTS) {
             return Optional.empty();
         }
-        return SelectedPlant.soilBetween(player.level(), selection.get(0), selection.get(1));
+        return BreedingSticks.heldBy(player).flatMap(sticks -> BreedingSticks.soil(player.level(), sticks));
     }
 
     /** The selected plant that fills the slot, if it has no seed. */

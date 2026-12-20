@@ -38,6 +38,21 @@ it again to turn the order around. Hover over a line to see the whole genome wit
 
 Shift-click a line to take one stack at once.
 
+## Cheating Seeds
+
+<Since version="0.27.0" />
+
+In creative mode, the screen has a **Cheat** button next to the search field. It swaps the table for an editor of a
+genome, and Extract for Give. Press it again to go back.
+
+1. Pick a crop on the left. The list has every crop of the game, also those not stored; the search field filters it.
+2. Set the two alleles of each gene with **-** and **+**. Climate and Trait step forward with a click and back with a
+   right-click. **Is** shows the value that takes effect. **Reset** brings back the crop's own genome.
+3. While **Both alleles** is on, a change sets both alleles at once, so the seed is purebred.
+4. Set the amount and press **Give**. The seeds go into your inventory, not into the cabinet.
+
+A seed with the crop's own genome is its plain seed, for example vanilla Wheat Seeds.
+
 ## Breaking It
 
 A broken cabinet keeps its seeds, like a shulker box. Its item shows how many it holds, and placing it again brings

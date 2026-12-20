@@ -4,6 +4,7 @@ import dev.fabmods.crops.compat.mysticalagriculture.MysticalAgricultureCrops;
 import dev.fabmods.crops.compat.mysticalagriculture.MysticalAgriculturePack;
 import dev.fabmods.crops.FabCrops;
 import dev.fabmods.crops.ModContent;
+import dev.fabmods.crops.Settings;
 import dev.fabmods.crops.block.CropSticksBlockEntity;
 import dev.fabmods.crops.crop.Crop;
 import dev.fabmods.crops.crop.SeedItem;
@@ -44,6 +45,26 @@ public class GrowthGameTests {
     }
 
     @GameTest(template = "gametest_empty")
+    public static void chancesPerFiveSecondsDoNotDependOnTheTickInterval(GameTestHelper helper) {
+        Settings.Growth growth = Settings.get(helper.getLevel().registryAccess()).growth();
+        helper.assertValueEqual(growth.tickInterval(), 40, "default tick interval");
+        for (int interval : List.of(20, 40, 100, 200)) {
+            Settings.Growth other = new Settings.Growth(interval, growth.speedPerPoint());
+            for (double chance : List.of(0.005, 0.3, 0.9)) {
+                // The chance that nothing happens in 5 seconds must be the same with every interval.
+                double ticksInFiveSeconds = Settings.Growth.CHANCE_TICKS / (double) interval;
+                double nothing = Math.pow(1 - other.chancePerTick(chance), ticksInFiveSeconds);
+                helper.assertTrue(
+                        Math.abs(nothing - (1 - chance)) < 1e-9,
+                        "Interval " + interval + ", chance " + chance + ": nothing happens with " + nothing);
+            }
+            helper.assertValueEqual(other.chancePerTick(0), 0.0, "chance 0 at interval " + interval);
+            helper.assertValueEqual(other.chancePerTick(1), 1.0, "chance 1 at interval " + interval);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "gametest_empty")
     public static void growthGeneSetsTheTimeUntilRipe(GameTestHelper helper) {
         // 480 seconds at Growth 1, and 25 % more speed per point.
         assertSecondsUntilRipe(helper, 1, 480);
@@ -55,7 +76,7 @@ public class GrowthGameTests {
     private static void assertSecondsUntilRipe(GameTestHelper helper, int growth, double expected) {
         CropSticksBlockEntity sticks = plant(helper, bred(genome(growth, 1, 1)));
         double seconds = sticks.ticksUntilRipe().orElseThrow() / 20.0;
-        // Up to one growth tick (5 seconds) has already passed when a plant is put in.
+        // Up to one growth tick has already passed when a plant is put in.
         helper.assertTrue(
                 seconds <= expected + 0.1 && seconds >= expected - 5.1,
                 "Growth " + growth + " needs " + seconds + " s instead of " + expected);

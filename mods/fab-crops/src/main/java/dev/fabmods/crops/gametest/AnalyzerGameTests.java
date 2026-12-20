@@ -3,8 +3,9 @@ package dev.fabmods.crops.gametest;
 import dev.fabmods.crops.genetics.Chances;
 import dev.fabmods.crops.FabCrops;
 import dev.fabmods.crops.ModContent;
+import dev.fabmods.crops.Settings;
 import dev.fabmods.crops.analyzer.AnalyzerMenu;
-import dev.fabmods.crops.analyzer.SelectedPlant;
+import dev.fabmods.crops.analyzer.BreedingSticks;
 import dev.fabmods.crops.block.CropSticksBlock;
 import dev.fabmods.crops.block.CropSticksBlockEntity;
 import dev.fabmods.crops.breeding.Breeding;
@@ -20,7 +21,6 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.GlobalPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.gametest.framework.GameTest;
@@ -66,7 +66,9 @@ public class AnalyzerGameTests {
                 Forecast.of(registries, parents, true, false).growth().of(AllelePair.purebred(9)), 0.425 * 0.425);
         // Fertility is [10 | 10], and cannot go higher. Two alleles of 9 give 9, and so do 9 and 10.
         assertNear(helper, "Fertility 10", forecast.fertility().map(NumericGene::express).of(10), 0.95 * 0.95);
-        assertNear(helper, "seconds", forecast.averageSeconds(), 5 / 0.3);
+        // 30 % per 5 seconds, tried at each growth tick.
+        int interval = Settings.get(registries).growth().tickInterval();
+        assertNear(helper, "seconds", forecast.averageSeconds(), interval / 20.0 / (1 - Math.pow(0.7, interval / 100.0)));
         double sum = forecast.trait().mostLikelyFirst().stream().mapToDouble(entry -> entry.getValue()).sum();
         assertNear(helper, "sum of all traits", sum, 1);
         helper.succeed();
@@ -177,40 +179,50 @@ public class AnalyzerGameTests {
     }
 
     @GameTest(template = "gametest_empty")
-    public static void soilComesFromCrossedSticksBetweenThePlants(GameTestHelper helper) {
-        BlockPos a = new BlockPos(1, 2, 1);
-        BlockPos b = new BlockPos(3, 2, 1);
-        BlockPos between = new BlockPos(2, 2, 1);
-        SelectedPlant first = selected(helper, sticks(helper, a, plant(helper, "wheat")));
-        SelectedPlant second = selected(helper, sticks(helper, b, plant(helper, "potato")));
-        helper.setBlock(between.below(), Blocks.FARMLAND);
-        helper.setBlock(between, ModContent.CROP_STICKS.get());
-        helper.assertTrue(
-                SelectedPlant.soilBetween(helper.getLevel(), first, second).isEmpty(), "Simple sticks have no child");
+    public static void soilComesFromTheSelectedCrossedSticks(GameTestHelper helper) {
+        // The crossed sticks need not be in a line between the parents.
+        BlockPos a = new BlockPos(0, 2, 0);
+        BlockPos b = new BlockPos(3, 2, 0);
+        BlockPos child = new BlockPos(1, 2, 2);
+        BlockPos other = new BlockPos(3, 2, 3);
+        sticks(helper, a, plant(helper, "wheat"));
+        sticks(helper, b, plant(helper, "potato"));
+        BlockState crossed = ModContent.CROP_STICKS.get().defaultBlockState().setValue(CropSticksBlock.CROSSED, true);
+        helper.setBlock(child.below(), Blocks.FARMLAND);
+        helper.setBlock(child, crossed);
+        helper.setBlock(other.below(), Blocks.MYCELIUM);
+        helper.setBlock(other, crossed);
+        ServerPlayer player = FakePlayerFactory.getMinecraft(helper.getLevel());
+        player.getInventory().clearContent();
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModContent.CROP_ANALYZER.get()));
+        AnalyzerMenu menu = new AnalyzerMenu(1, player.getInventory());
 
-        helper.setBlock(
-                between, ModContent.CROP_STICKS.get().defaultBlockState().setValue(CropSticksBlock.CROSSED, true));
+        click(helper, player, a);
+        click(helper, player, child);
+        helper.assertTrue(BreedingSticks.heldBy(player).isEmpty(), "Crossed sticks come after both parents");
+        click(helper, player, b);
+        helper.assertTrue(menu.soil().isEmpty(), "Without crossed sticks the soil is unknown");
+
+        click(helper, player, child);
         helper.assertValueEqual(
-                SelectedPlant.soilBetween(helper.getLevel(), first, second).map(BlockState::getBlock),
-                Optional.of(Blocks.FARMLAND),
-                "soil below the crossed sticks");
+                menu.soil().map(BlockState::getBlock), Optional.of(Blocks.FARMLAND), "soil of the selected sticks");
+        click(helper, player, other);
+        helper.assertValueEqual(
+                menu.soil().map(BlockState::getBlock), Optional.of(Blocks.MYCELIUM), "soil of other selected sticks");
+        click(helper, player, other);
+        helper.assertTrue(menu.soil().isEmpty(), "Deselected sticks have no soil");
 
-        // Plants at a corner of the crossed sticks have two places between them, of which one has crossed sticks.
-        BlockPos corner = new BlockPos(2, 2, 2);
-        SelectedPlant third = selected(helper, sticks(helper, corner, plant(helper, "carrot")));
-        helper.assertTrue(
-                SelectedPlant.soilBetween(helper.getLevel(), first, third).isPresent(), "crossed sticks at the corner");
+        click(helper, player, child);
+        click(helper, player, a);
+        helper.assertTrue(BreedingSticks.heldBy(player).isEmpty(), "A change of the parents forgets the sticks");
+
+        click(helper, player, a);
+        click(helper, player, child);
+        helper.setBlock(child, ModContent.CROP_STICKS.get());
+        player.getMainHandItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        helper.assertTrue(BreedingSticks.heldBy(player).isEmpty(), "Sticks that are no longer crossed are forgotten");
+        menu.removed(player);
         helper.succeed();
-    }
-
-    private static SelectedPlant selected(GameTestHelper helper, CropSticksBlockEntity sticks) {
-        Breeding.Plant plant = sticks.asPlant().orElseThrow();
-        return new SelectedPlant(
-                GlobalPos.of(helper.getLevel().dimension(), sticks.getBlockPos()),
-                plant.crop().key(),
-                plant.genome(),
-                false,
-                false);
     }
 
     private static CropSticksBlockEntity sticks(GameTestHelper helper, BlockPos pos, Breeding.Plant plant) {
