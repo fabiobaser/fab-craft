@@ -9,6 +9,9 @@ const UNIFIED_TABS = [
   'create:base',
   'createdeco:props_tab',
   'ae2:main',
+  'forgeweave:general',
+  'forgeweave:world',
+  'forgeweave:smeltery',
 ]
 
 function unifiedItems() {

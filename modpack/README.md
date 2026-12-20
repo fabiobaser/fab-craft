@@ -44,6 +44,26 @@ lead, uranium, fluorite; Create: zinc, brass and sheets; AE2: silicon). FTB Mate
   recipes and no crafting of other forms (tiny dust, cluster). It also removes the furnace and blast furnace recipes of
   other mods whose input is a unified material, such as Mekanism's raw tin to tin ingot. Vanilla recipes stay.
 
+## Forgeweave
+
+Forgeweave (modular tools with smeltery, casting and alloying) is only for tools. Its tool materials are the vanilla
+materials, the FTB Materials metals (through their `c:` tags) and its own metals (cobalt, ardite, manyullyn, the
+"Track B" ores and alloys, ...). Its own ores generate and its smeltery may process them.
+
+- **Pack metals come from machines.** The smeltery melts only ingots, nuggets, blocks and finished items of pack
+  metals, never ores, raw ores, raw blocks, dusts, clumps, shards, crystals or crushed ores. It does not alloy bronze,
+  brass, electrum, constantan, invar or steel. Casting gives the FTB Materials item instead of Mekanism's or Create's.
+  These recipes are in Forgeweave's own data folders, which KubeJS recipe events cannot change, so
+  `forgeweave/generate_overrides.py` reads the Forgeweave jar of the playground instance and the unifier DB and writes
+  datapack overrides to `kubejs/data/forgeweave/`. Forgeweave loads these folders as datapack registries, so changes
+  apply when a world is loaded, not on `/reload`. Run the script again after updating Forgeweave or rebuilding the DB:
+  ```
+  python modpack/forgeweave/generate_overrides.py
+  ```
+- **No ore doubling:** `oreToIngotRatio = 1.0` in `config/forgeweave/general-server.toml`.
+- **Steel:** Forgeweave's steel is a duplicate that FTB Materials unifies; its tabs are in `UNIFIED_TABS`.
+  `kubejs/server_scripts/forgeweave.js` removes its hand crafting of steel plates, gears, rods, wires and dusts.
+
 ## A version for the players
 
 In Claude Code, `/publish-modpack` (optionally `patch`, `minor`, `major` or a version) does all of this.
