@@ -30,7 +30,7 @@ public final class TraitUIs {
 
     private static void onUI(MachineUIEvent event) {
         MBDMachine machine = event.getMachine();
-        if (event.getUi() == null || !machine.getDefinition().id().getNamespace().equals(FabCore.MOD_ID)
+        if (event.getUi() == null || !MachineNamespaces.covers(machine)
                 || Hatches.get(machine.getDefinition().id()) != null) {
             return;
         }

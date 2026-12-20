@@ -18,14 +18,15 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 
 /**
- * Registers the Multiblocked2 recipe types and machines that Fab Core ships.
+ * Registers the Multiblocked2 recipe types and machines that a mod ships: Fab Core, and every mod that calls
+ * {@link #register(IEventBus, ModContainer, Class)} (Fab Crops).
  *
- * <p>Multiblocked2 itself only reads definitions from {@code <game dir>/ldlib2/assets/mbd2}. Fab Core's definitions
- * are in its jar under {@code assets/fabcore/mbd2/<folder>/}, one file per recipe type or machine, and are
+ * <p>Multiblocked2 itself only reads definitions from {@code <game dir>/ldlib2/assets/mbd2}. A mod's definitions
+ * are in its jar under {@code assets/<mod id>/mbd2/<folder>/}, one file per recipe type or machine, and are
  * registered here, in the same folders as Multiblocked2 uses.
  *
  * <p>Multiblocked2 reads its own folder first. A definition with the same ID there wins over the one in the jar, so
- * it can be changed in the editor of a test instance while Fab Core still ships the older version.
+ * it can be changed in the editor of a test instance while the mod still ships the older version.
  */
 public final class Mbd2Definitions {
     /** Machine definition types: name in Multiblocked2, folder and file suffix. */
@@ -43,32 +44,41 @@ public final class Mbd2Definitions {
     }
 
     public static void register(IEventBus modEventBus, ModContainer container) {
-        modEventBus.addListener(MBDRegistryEvent.MBDRecipeType.class, event -> registerRecipeTypes(event, container));
-        modEventBus.addListener(MBDRegistryEvent.Machine.class, event -> registerMachines(event, container));
+        register(modEventBus, container, FabCore.class);
     }
 
-    private static void registerRecipeTypes(MBDRegistryEvent.MBDRecipeType event, ModContainer container) {
+    /**
+     * Registers the definitions in the jar of {@code container}.
+     *
+     * @param anchor a class of that mod: its jar is where the definition files are read from
+     */
+    public static void register(IEventBus modEventBus, ModContainer container, Class<?> anchor) {
+        modEventBus.addListener(MBDRegistryEvent.MBDRecipeType.class, event -> registerRecipeTypes(event, container, anchor));
+        modEventBus.addListener(MBDRegistryEvent.Machine.class, event -> registerMachines(event, container, anchor));
+    }
+
+    private static void registerRecipeTypes(MBDRegistryEvent.MBDRecipeType event, ModContainer container, Class<?> anchor) {
         for (String path : list(container, RECIPE_TYPE_FOLDER, RECIPE_TYPE_SUFFIX)) {
-            ResourceLocation id = readId(path, tag -> tag.getCompound("data").getCompound("recipe_type")
+            ResourceLocation id = readId(anchor, path, tag -> tag.getCompound("data").getCompound("recipe_type")
                     .getString("registryName"));
             if (takenFromInstance(id, MBDRegistries.RECIPE_TYPES.containKey(id), path)) {
                 continue;
             }
             FabCore.LOGGER.info("Registering recipe type {} from {}", id, path);
-            event.registerFromResource(FabCore.class, path);
+            event.registerFromResource(anchor, path);
         }
     }
 
-    private static void registerMachines(MBDRegistryEvent.Machine event, ModContainer container) {
+    private static void registerMachines(MBDRegistryEvent.Machine event, ModContainer container, Class<?> anchor) {
         for (MachineType type : MACHINE_TYPES) {
             for (String path : list(container, type.folder(), type.suffix())) {
-                ResourceLocation id = readId(path, tag -> tag.getCompound("data").getCompound("definition")
+                ResourceLocation id = readId(anchor, path, tag -> tag.getCompound("data").getCompound("definition")
                         .getString("id"));
                 if (takenFromInstance(id, MBDRegistries.MACHINE_DEFINITIONS.containKey(id), path)) {
                     continue;
                 }
                 FabCore.LOGGER.info("Registering machine {} from {}", id, path);
-                event.registerFromResource(FabCore.class, type.name(), path);
+                event.registerFromResource(anchor, type.name(), path);
             }
         }
     }
@@ -82,8 +92,8 @@ public final class Mbd2Definitions {
     }
 
     /** The ID in the definition file, or null if the file cannot be read. */
-    private static ResourceLocation readId(String path, Function<CompoundTag, String> idOf) {
-        try (InputStream in = FabCore.class.getResourceAsStream("/assets/" + path)) {
+    private static ResourceLocation readId(Class<?> anchor, String path, Function<CompoundTag, String> idOf) {
+        try (InputStream in = anchor.getResourceAsStream("/assets/" + path)) {
             if (in == null) {
                 return null;
             }
@@ -94,9 +104,9 @@ public final class Mbd2Definitions {
         }
     }
 
-    /** Paths below {@code assets/} of the definition files in {@code assets/fabcore/mbd2/<folder>}. */
+    /** Paths below {@code assets/} of the definition files in {@code assets/<mod id>/mbd2/<folder>}. */
     private static List<String> list(ModContainer container, String folder, String suffix) {
-        String dir = FabCore.MOD_ID + "/mbd2/" + folder;
+        String dir = container.getNamespace() + "/mbd2/" + folder;
         Path path = container.getModInfo().getOwningFile().getFile().findResource(("assets/" + dir).split("/"));
         if (!Files.isDirectory(path)) {
             return List.of();

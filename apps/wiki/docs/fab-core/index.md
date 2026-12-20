@@ -168,4 +168,13 @@ the hatch belongs to are locked: they never move anything. The AE2 hatches have 
 - Liquids such as molten metals are normal fluids. Gases such as oxygen, chlorine, steam or argon are Mekanism
   chemicals: fill them with Mekanism pressurized tubes.
 
+## Machine Sounds
+
+<Since version="0.19.4" />
+
+Machines that have a working sound play it while they work. Wear ear protection on your head to hear them quieter:
+the Ear Defenders of Mekanism Diesel Generators make machine sounds 0.2 as loud (about 14 dB quieter), as they do for
+that mod's own machines. A playing sound changes at once when you put them on or take them off. A modpack can add more
+items as ear protection.
+
 The numbers in this wiki (times, amounts, power) are the defaults of the mod. A modpack can change them.

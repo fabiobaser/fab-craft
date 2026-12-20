@@ -113,7 +113,7 @@ public final class MachineEnergy {
     private static void onTick(MachineTickEvent event) {
         MBDMachine machine = event.getMachine();
         if (machine.getLevel() == null || machine.getLevel().isClientSide()
-                || !machine.getDefinition().id().getNamespace().equals(FabCore.MOD_ID) || !takesEnergy(machine)) {
+                || !MachineNamespaces.covers(machine) || !takesEnergy(machine)) {
             return;
         }
         HISTORIES.computeIfAbsent(machine, m -> new History()).tick(use(machine));

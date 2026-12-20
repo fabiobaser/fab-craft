@@ -40,7 +40,7 @@ public final class MachinePower {
     private static void onTick(MachineTickEvent event) {
         if (!(event.getMachine() instanceof MBDMultiblockMachine controller) || !controller.isFormed()
                 || controller.getLevel() == null || controller.getLevel().isClientSide()
-                || !controller.getDefinition().id().getNamespace().equals(FabCore.MOD_ID)) {
+                || !MachineNamespaces.covers(controller)) {
             return;
         }
         takeHatchEnergy(controller);
@@ -99,6 +99,9 @@ public final class MachinePower {
         boolean ours = logic.getStatus() == RecipeLogic.Status.WAITING && logic.getLastRecipe() == null;
         if (logic.getStatus() != RecipeLogic.Status.IDLE && !ours) {
             return;
+        }
+        if (controller.getLevel().getRecipeManager().getAllRecipesFor((RecipeType) controller.getRecipeType()).isEmpty()) {
+            return; // a machine without recipes (such as the Managed Greenhouse) sets its status itself
         }
         Component reason = null;
         boolean meFull = meOutputFull(controller);

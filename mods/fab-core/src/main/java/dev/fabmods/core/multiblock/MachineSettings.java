@@ -202,7 +202,7 @@ public final class MachineSettings {
     private static boolean ours(MBDMachine machine) {
         return machine instanceof MBDMultiblockMachine controller && controller.isFormed()
                 && machine.getLevel() != null && !machine.getLevel().isClientSide()
-                && machine.getDefinition().id().getNamespace().equals(FabCore.MOD_ID);
+                && MachineNamespaces.covers(machine);
     }
 
     static boolean signal(MBDMachine machine) {
@@ -296,7 +296,7 @@ public final class MachineSettings {
         MBDMachine machine = event.getMachine();
         MBDRecipe recipe = event.getRecipe();
         if (recipe == null || machine.getLevel() == null || machine.getLevel().isClientSide()
-                || !machine.getDefinition().id().getNamespace().equals(FabCore.MOD_ID)) {
+                || !MachineNamespaces.covers(machine)) {
             return;
         }
         List<RecipeCapability<?>> drop = new ArrayList<>();

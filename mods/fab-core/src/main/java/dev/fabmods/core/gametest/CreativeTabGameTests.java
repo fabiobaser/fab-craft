@@ -37,4 +37,27 @@ public class CreativeTabGameTests {
         }
         helper.succeed();
     }
+
+    /**
+     * Items in {@code fabcore:hidden} (the rotation inputs Fab Core swaps in for a shaft) are in no tab, and the tag is
+     * part of {@code c:hidden_from_recipe_viewers}. The inputs are MBD2 definitions of the playground instance, so the
+     * development run checks those it has.
+     */
+    @GameTest(template = "gametest_empty")
+    public static void hiddenItemsAreInNoTab(GameTestHelper helper) {
+        var hidden = BuiltInRegistries.ITEM.getTag(dev.fabmods.core.HiddenItems.HIDDEN);
+        helper.assertTrue(hidden.isPresent(), "The tag fabcore:hidden is not loaded");
+        var viewers = BuiltInRegistries.ITEM.getTag(net.neoforged.neoforge.common.Tags.Items.HIDDEN_FROM_RECIPE_VIEWERS);
+        helper.assertTrue(viewers.isPresent(), "The tag c:hidden_from_recipe_viewers is not loaded");
+        hidden.get().forEach(item -> helper.assertTrue(viewers.get().contains(item),
+                item.getRegisteredName() + " is hidden but not from recipe viewers"));
+        CreativeModeTab tab = ModContent.TAB.get();
+        var level = helper.getLevel();
+        tab.buildContents(new CreativeModeTab.ItemDisplayParameters(level.enabledFeatures(), false, level.registryAccess()));
+        helper.assertTrue(tab.getDisplayItems().stream().noneMatch(stack -> stack.is(dev.fabmods.core.HiddenItems.HIDDEN)),
+                "The Fab Core tab holds a hidden item");
+        helper.assertTrue(tab.getSearchTabDisplayItems().stream().noneMatch(stack -> stack.is(dev.fabmods.core.HiddenItems.HIDDEN)),
+                "The search tab holds a hidden item");
+        helper.succeed();
+    }
 }

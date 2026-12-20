@@ -333,7 +333,7 @@ public final class Hatches {
     private static void onTick(MachineTickEvent event) {
         if (!(event.getMachine() instanceof MBDMultiblockMachine controller) || !controller.isFormed()
                 || (controller.getLevel().getGameTime() + controller.getPos().asLong()) % 20 != 0
-                || !controller.getDefinition().id().getNamespace().equals(FabCore.MOD_ID)) {
+                || !MachineNamespaces.covers(controller)) {
             return;
         }
         List<ITrait> ae2 = new java.util.ArrayList<>();
@@ -441,7 +441,7 @@ public final class Hatches {
         List<MBDMachine> machines = new java.util.ArrayList<>();
         machines.add(controller);
         for (IMultiPart part : controller.getParts()) {
-            if (part instanceof MBDMachine m && m.getDefinition().id().getNamespace().equals(FabCore.MOD_ID)) {
+            if (part instanceof MBDMachine m && MachineNamespaces.covers(m)) {
                 machines.add(m);
             }
         }

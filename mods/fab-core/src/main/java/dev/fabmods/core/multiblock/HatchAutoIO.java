@@ -19,8 +19,6 @@ import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineUIEvent;
 import com.lowdragmc.mbd2.common.trait.IAutoIOTrait;
 import com.lowdragmc.mbd2.common.trait.IProxyAutoIOTrait;
 import com.lowdragmc.mbd2.common.trait.ITrait;
-import com.lowdragmc.mbd2.common.trait.fluid.FluidTankCapabilityTrait;
-import com.lowdragmc.mbd2.common.trait.item.ItemSlotCapabilityTrait;
 import dev.fabmods.core.FabCore;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -215,16 +213,12 @@ public final class HatchAutoIO {
             if (!(trait instanceof IProxyAutoIOTrait autoIO)) {
                 continue;
             }
-            boolean neighbourAtPort = trait instanceof ItemSlotCapabilityTrait || trait instanceof FluidTankCapabilityTrait;
+            // Since MBD2 21.1.3 every trait takes the hatch's own position and side and finds the neighbour itself.
             for (Direction side : Direction.values()) {
                 if (locked.contains(side) || !isOn(machine, side)) {
                     continue;
                 }
-                if (neighbourAtPort) {
-                    autoIO.handleAutoIO(pos, side, io);
-                } else {
-                    autoIO.handleAutoIO(pos.relative(side), side.getOpposite(), io);
-                }
+                autoIO.handleAutoIO(pos, side, io);
             }
         }
     }

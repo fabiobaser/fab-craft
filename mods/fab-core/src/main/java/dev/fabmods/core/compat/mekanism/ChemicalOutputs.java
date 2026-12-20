@@ -30,13 +30,7 @@ public final class ChemicalOutputs {
                 }
             }
             for (IChemicalTank tank : tanks.storages) {
-                long before = tank.getStored();
                 move(tank, targets);
-                if (before > 0) {
-                    // Temporary diagnosis (0.16.1): chemicals stay in a controller although a hatch has room.
-                    dev.fabmods.core.FabCore.LOGGER.info("ChemicalOutputs: controller tank {} -> {}, {} hatch tanks ({} free)", before,
-                            tank.getStored(), targets.size(), targets.stream().mapToLong(t -> t.getNeeded()).sum());
-                }
             }
         });
     }

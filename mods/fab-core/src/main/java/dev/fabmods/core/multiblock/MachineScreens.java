@@ -24,6 +24,9 @@ import dev.fabmods.core.FabCore;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 import java.util.Set;
 import java.util.function.Supplier;
 import net.minecraft.network.chat.Component;
@@ -84,10 +87,23 @@ public final class MachineScreens {
         }
     }
 
+    /** Middle parts of the screen in place of the progress, by machine; see {@link #setCenter}. */
+    private static final Map<ResourceLocation, Function<MBDMachine, UIElement>> CENTERS = new ConcurrentHashMap<>();
+
+    /**
+     * Gives a machine without recipes this screen with its own middle part in place of the progress (for example the
+     * Managed Greenhouse of Fab Crops, which shows what it serves and its switches). Its MBD2 UI then needs no progress
+     * bar. The function runs on both sides, like the rest of the screen, so it must build the same elements there.
+     */
+    public static void setCenter(ResourceLocation machine, Function<MBDMachine, UIElement> center) {
+        CENTERS.put(machine, center);
+    }
+
     public static boolean applies(MBDMachine machine, UI template) {
-        return machine.getDefinition().id().getNamespace().equals(FabCore.MOD_ID)
+        return MachineNamespaces.covers(machine)
                 && Hatches.get(machine.getDefinition().id()) == null
-                && template.selectId(PROGRESS_BAR).findAny().isPresent()
+                && (template.selectId(PROGRESS_BAR).findAny().isPresent()
+                        || CENTERS.containsKey(machine.getDefinition().id()))
                 && template.selectId(KEEP_UI).findAny().isEmpty();
     }
 
@@ -162,7 +178,8 @@ public final class MachineScreens {
         if (!resources.getChildren().isEmpty()) {
             body.addChild(resources);
         }
-        body.addChildren(inputs, progress(machine, settings), outputs);
+        Function<MBDMachine, UIElement> center = CENTERS.get(machine.getDefinition().id());
+        body.addChildren(inputs, center != null ? center.apply(machine) : progress(machine, settings), outputs);
         root.addChild(body);
         root.addChild(info(machine));
 

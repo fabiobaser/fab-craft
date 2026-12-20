@@ -44,7 +44,7 @@ public final class MachineRotation {
     private static void onTick(MachineTickEvent event) {
         MBDMachine machine = event.getMachine();
         if (machine.getLevel() == null || machine.getLevel().isClientSide()
-                || !machine.getDefinition().id().getNamespace().equals(FabCore.MOD_ID) || !takesRotation(machine)) {
+                || !MachineNamespaces.covers(machine) || !takesRotation(machine)) {
             return;
         }
         HISTORIES.computeIfAbsent(machine, m -> new MachineEnergy.History()).tick(Math.round(RepeatedColumns.rpm(machine)));
