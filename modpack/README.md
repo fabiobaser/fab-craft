@@ -22,6 +22,24 @@ Its `config`, `defaultconfigs` and `kubejs` folders are junctions to `overrides/
    `manifest.json` and `modlist.md`.
 3. Commit both files.
 
+## Duplicate materials
+
+Several mods add the same metals and ores (Mekanism and Mekanism Diesel Generators: tin, aluminum, platinum, osmium,
+lead, uranium, fluorite; Create: zinc, brass and sheets; AE2: silicon). FTB Materials replaces them with its own items:
+
+- **World generation, drops and recipes:** its unifier (switches in `config/ftbmaterials-startup.snbt`) places the
+  FTB Materials ore where another mod generates its ore, and swaps the items in loot and recipe outputs. It has no
+  ore generation of its own, so the other mods' ore generation stays switched on.
+- **The unifier DB** `config/ftbmaterials/unifier-db.json` says which item becomes which. FTB Materials does not build
+  it on its own: without the file nothing is unified. After adding, updating or removing a mod with metals or ores,
+  rebuild it in the playground instance (in a world with cheats) and commit it:
+  ```
+  /ftbmaterials dev build-unifier-db
+  ```
+- **Hiding the duplicates:** `kubejs/client_scripts/unification.js` hides every item of the DB from EMI, and
+  `kubejs/startup_scripts/unification.js` removes them from the creative tabs listed in `UNIFIED_TABS`. Restart the
+  game after rebuilding the DB.
+
 ## A version for the players
 
 In Claude Code, `/publish-modpack` (optionally `patch`, `minor`, `major` or a version) does all of this.
