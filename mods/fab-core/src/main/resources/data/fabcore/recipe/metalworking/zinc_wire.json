@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ftbmaterials:zinc_wire"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:rods/zinc"
+      }
+    }
+  ],
+  "type": "fabcore:metalworking",
+  "ingredient": {
+    "tag": "c:rods/zinc"
+  },
+  "count": 1,
+  "tool": {
+    "tag": "fabcore:tools/draw_plate"
+  },
+  "result": {
+    "id": "ftbmaterials:zinc_wire"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ftbmaterials:stainless_steel_rod"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/stainless_steel"
+      }
+    }
+  ],
+  "type": "fabcore:metalworking",
+  "ingredient": {
+    "tag": "c:ingots/stainless_steel"
+  },
+  "count": 1,
+  "tool": {
+    "tag": "fabcore:tools/file"
+  },
+  "result": {
+    "id": "ftbmaterials:stainless_steel_rod"
+  }
+}

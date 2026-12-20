@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ftbmaterials:graphite_plate"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/graphite"
+      }
+    }
+  ],
+  "type": "fabcore:metalworking",
+  "ingredient": {
+    "tag": "c:ingots/graphite"
+  },
+  "count": 2,
+  "tool": {
+    "tag": "fabcore:tools/hammer"
+  },
+  "result": {
+    "id": "ftbmaterials:graphite_plate"
+  }
+}

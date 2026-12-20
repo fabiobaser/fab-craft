@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ftbmaterials:graphite_wire"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:rods/graphite"
+      }
+    }
+  ],
+  "type": "fabcore:metalworking",
+  "ingredient": {
+    "tag": "c:rods/graphite"
+  },
+  "count": 1,
+  "tool": {
+    "tag": "fabcore:tools/draw_plate"
+  },
+  "result": {
+    "id": "ftbmaterials:graphite_wire"
+  }
+}

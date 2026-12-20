@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ftbmaterials:silicon_wire"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:rods/silicon"
+      }
+    }
+  ],
+  "type": "fabcore:metalworking",
+  "ingredient": {
+    "tag": "c:rods/silicon"
+  },
+  "count": 1,
+  "tool": {
+    "tag": "fabcore:tools/draw_plate"
+  },
+  "result": {
+    "id": "ftbmaterials:silicon_wire"
+  }
+}

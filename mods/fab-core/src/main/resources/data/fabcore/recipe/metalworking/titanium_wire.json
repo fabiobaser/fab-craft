@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ftbmaterials:titanium_wire"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:rods/titanium"
+      }
+    }
+  ],
+  "type": "fabcore:metalworking",
+  "ingredient": {
+    "tag": "c:rods/titanium"
+  },
+  "count": 1,
+  "tool": {
+    "tag": "fabcore:tools/draw_plate"
+  },
+  "result": {
+    "id": "ftbmaterials:titanium_wire"
+  }
+}

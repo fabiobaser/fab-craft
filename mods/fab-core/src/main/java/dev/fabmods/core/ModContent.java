@@ -1,6 +1,15 @@
 package dev.fabmods.core;
 
 import dev.fabmods.core.compat.guideme.GuideBook;
+import dev.fabmods.core.metalworking.MetalworkingBenchBlock;
+import dev.fabmods.core.metalworking.MetalworkingMenu;
+import dev.fabmods.core.metalworking.MetalworkingRecipe;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.SoundType;
 import dev.fabmods.core.multiblock.ConnectedCasingBlock;
 import dev.fabmods.core.projector.ProjectorItem;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -27,6 +36,11 @@ public final class ModContent {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(FabCore.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, FabCore.MOD_ID);
+
+    public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, FabCore.MOD_ID);
+    public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
+            DeferredRegister.create(Registries.RECIPE_SERIALIZER, FabCore.MOD_ID);
+    public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, FabCore.MOD_ID);
 
     // Ceramics of the primitive stages. The recipes are data (data/fabcore/recipe), so a modpack can change them.
     public static final DeferredItem<Item> FIRE_CLAY = ITEMS.registerSimpleItem("fire_clay");
@@ -112,6 +126,22 @@ public final class ModContent {
     // Helps building multiblocks: lists the machines and shows a hologram of one in the world (see projector).
     public static final DeferredItem<ProjectorItem> MACHINE_PROJECTOR = ITEMS.registerItem("machine_projector", ProjectorItem::new);
 
+    // Metal parts by hand (see metalworking): the bench, its copper tools and its recipe type. Not automatable.
+    public static final DeferredBlock<MetalworkingBenchBlock> METALWORKING_BENCH = BLOCKS.registerBlock("metalworking_bench",
+            MetalworkingBenchBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE).strength(2.5F).sound(SoundType.WOOD));
+    public static final DeferredItem<BlockItem> METALWORKING_BENCH_ITEM = ITEMS.registerSimpleBlockItem(METALWORKING_BENCH);
+    public static final DeferredItem<Item> HAMMER = ITEMS.registerSimpleItem("hammer", new Item.Properties().durability(128));
+    public static final DeferredItem<Item> FILE = ITEMS.registerSimpleItem("file", new Item.Properties().durability(128));
+    public static final DeferredItem<Item> DRAW_PLATE = ITEMS.registerSimpleItem("draw_plate", new Item.Properties().durability(128));
+    /** Every tool the bench's tool slot takes: the tags fabcore:tools/hammer, fabcore:tools/file and fabcore:tools/draw_plate. */
+    public static final TagKey<Item> METALWORKING_TOOLS = TagKey.create(Registries.ITEM, FabCore.id("metalworking_tools"));
+    public static final DeferredHolder<RecipeType<?>, RecipeType<MetalworkingRecipe>> METALWORKING = RECIPE_TYPES.register("metalworking",
+            () -> RecipeType.simple(FabCore.id("metalworking")));
+    public static final DeferredHolder<RecipeSerializer<?>, MetalworkingRecipe.Serializer> METALWORKING_SERIALIZER =
+            RECIPE_SERIALIZERS.register("metalworking", MetalworkingRecipe.Serializer::new);
+    public static final DeferredHolder<MenuType<?>, MenuType<MetalworkingMenu>> METALWORKING_MENU = MENUS.register("metalworking_bench",
+            () -> new MenuType<>(MetalworkingMenu::new, FeatureFlags.DEFAULT_FLAGS));
+
     /**
      * Fab Core's own tab: the guide book (with GuideME), then every item with the namespace fabcore, also the machine items Multiblocked2 registers for
      * Fab Core's definitions, in the order they were registered.
@@ -141,6 +171,9 @@ public final class ModContent {
     static void register(IEventBus modEventBus) {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
+        RECIPE_TYPES.register(modEventBus);
+        RECIPE_SERIALIZERS.register(modEventBus);
+        MENUS.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
     }
 }

@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ftbmaterials:zinc_rod"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/zinc"
+      }
+    }
+  ],
+  "type": "fabcore:metalworking",
+  "ingredient": {
+    "tag": "c:ingots/zinc"
+  },
+  "count": 1,
+  "tool": {
+    "tag": "fabcore:tools/file"
+  },
+  "result": {
+    "id": "ftbmaterials:zinc_rod"
+  }
+}

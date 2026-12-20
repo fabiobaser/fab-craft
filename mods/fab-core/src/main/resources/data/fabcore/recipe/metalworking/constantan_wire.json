@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ftbmaterials:constantan_wire"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:rods/constantan"
+      }
+    }
+  ],
+  "type": "fabcore:metalworking",
+  "ingredient": {
+    "tag": "c:rods/constantan"
+  },
+  "count": 1,
+  "tool": {
+    "tag": "fabcore:tools/draw_plate"
+  },
+  "result": {
+    "id": "ftbmaterials:constantan_wire"
+  }
+}

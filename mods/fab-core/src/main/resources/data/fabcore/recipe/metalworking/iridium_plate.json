@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ftbmaterials:iridium_plate"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/iridium"
+      }
+    }
+  ],
+  "type": "fabcore:metalworking",
+  "ingredient": {
+    "tag": "c:ingots/iridium"
+  },
+  "count": 2,
+  "tool": {
+    "tag": "fabcore:tools/hammer"
+  },
+  "result": {
+    "id": "ftbmaterials:iridium_plate"
+  }
+}

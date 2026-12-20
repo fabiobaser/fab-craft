@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ftbmaterials:nickel_gear"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/nickel"
+      }
+    }
+  ],
+  "type": "fabcore:metalworking",
+  "ingredient": {
+    "tag": "c:ingots/nickel"
+  },
+  "count": 4,
+  "tool": {
+    "tag": "fabcore:tools/hammer"
+  },
+  "result": {
+    "id": "ftbmaterials:nickel_gear"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ftbmaterials:iron_plate"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/iron"
+      }
+    }
+  ],
+  "type": "fabcore:metalworking",
+  "ingredient": {
+    "tag": "c:ingots/iron"
+  },
+  "count": 2,
+  "tool": {
+    "tag": "fabcore:tools/hammer"
+  },
+  "result": {
+    "id": "ftbmaterials:iron_plate"
+  }
+}

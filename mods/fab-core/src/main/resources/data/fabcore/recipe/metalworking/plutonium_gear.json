@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ftbmaterials:plutonium_gear"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/plutonium"
+      }
+    }
+  ],
+  "type": "fabcore:metalworking",
+  "ingredient": {
+    "tag": "c:ingots/plutonium"
+  },
+  "count": 4,
+  "tool": {
+    "tag": "fabcore:tools/hammer"
+  },
+  "result": {
+    "id": "ftbmaterials:plutonium_gear"
+  }
+}

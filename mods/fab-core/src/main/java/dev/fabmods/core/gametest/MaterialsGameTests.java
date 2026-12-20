@@ -144,7 +144,7 @@ public class MaterialsGameTests {
         helper.succeed();
     }
 
-    private static CraftingInput grid(int w, int h, Item... items) {
+    static CraftingInput grid(int w, int h, Item... items) {
         List<ItemStack> stacks = new ArrayList<>();
         for (Item item : items) {
             stacks.add(item == null ? ItemStack.EMPTY : new ItemStack(item));
@@ -166,7 +166,7 @@ public class MaterialsGameTests {
         helper.assertTrue(result.is(expected), "Smelting " + input + " gave " + result);
     }
 
-    private static ItemStack craft(GameTestHelper helper, CraftingInput input) {
+    static ItemStack craft(GameTestHelper helper, CraftingInput input) {
         return helper.getLevel().getRecipeManager()
                 .getRecipeFor(RecipeType.CRAFTING, input, helper.getLevel())
                 .map(recipe -> recipe.value().assemble(input, helper.getLevel().registryAccess()))

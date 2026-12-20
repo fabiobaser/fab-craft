@@ -4,6 +4,14 @@ plugins {
 
 // Fab Core depends on no other mod of this repository: the other mods depend on it.
 
+// Mods only in the development client (see EMI below).
+configurations {
+    clientRuntime
+}
+neoForge.runs.named('client') {
+    additionalRuntimeClasspathConfiguration.extendsFrom configurations.clientRuntime
+}
+
 dependencies {
     // Required: Fab Core's multiblocks are Multiblocked2 machines. Mods that use Fab Core get these too.
     implementation("com.lowdragmc.multiblocked2:Multiblocked2-1.21-${minecraft_version}:${mbd2_version}:all") { transitive = false }
@@ -24,11 +32,19 @@ dependencies {
     implementation "maven.modrinth:applied-mekanistics:${appmek_modrinth_id}"
     // Optional: /recipedump exports every recipe EMI knows for the wiki's Recipe Viewer (compat/emi). The full jar,
     // since the export reads EmiReloadManager, which is not in EMI's API package.
+    // EMI is only in the client run: with EMI in the game test server, the test machines Multiblocked2 21.1.3 registers
+    // there build an ME Interface slot that loads EMI's client classes, and the server does not start.
     compileOnly "maven.modrinth:emi:${emi_version}"
-    localRuntime "maven.modrinth:emi:${emi_version}"
+    clientRuntime "maven.modrinth:emi:${emi_version}"
     // Optional: the guide book of the machines (compat/guideme).
     compileOnly "maven.modrinth:guideme:${guideme_version}"
     localRuntime "maven.modrinth:guideme:${guideme_version}"
+
+    // Optional: FTB Materials, whose plates, rods, gears, wires and blades the Metalworking Bench makes. Only in the
+    // development runs (the recipes are data with conditions), so the game tests can make real parts.
+    localRuntime "curse.maven:ftb-materials-1124942:${ftbmaterials_curse_file}"
+    localRuntime "curse.maven:ftb-library-forge-404465:${ftblibrary_curse_file}"
+    localRuntime "curse.maven:architectury-api-419699:${architectury_curse_file}"
 
     // Unit tests of the recipe dump's writer (plain JUnit, no game)
     testImplementation 'com.google.code.gson:gson:2.10.1'

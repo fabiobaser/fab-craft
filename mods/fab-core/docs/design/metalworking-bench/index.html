@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metalworking Bench: mockup</title>
+<style>
+  body { background:#2b2b2b; color:#ddd; font:14px system-ui, sans-serif; margin:0; padding:24px; display:flex; gap:32px; flex-wrap:wrap; }
+  h1 { font-size:18px; margin:0 0 12px; color:#fff; }
+  .gui { --u:3px; width:calc(176*var(--u)); background:#c6c6c6; border:var(--u) solid; border-color:#fff #555 #555 #fff;
+         box-shadow:0 0 0 var(--u) #000; padding:calc(6*var(--u)); position:relative; color:#404040;
+         font:calc(8*var(--u))/1 "Minecraft", monospace; image-rendering:pixelated; }
+  .title { font-size:calc(7*var(--u)); margin-bottom:calc(5*var(--u)); }
+  .slot { width:calc(18*var(--u)); height:calc(18*var(--u)); background:#8b8b8b; border:var(--u) solid;
+          border-color:#373737 #fff #fff #373737; box-sizing:border-box; display:flex; align-items:center; justify-content:center;
+          font-size:calc(5*var(--u)); color:#fff; position:relative; }
+  .slot .n { position:absolute; right:2px; bottom:1px; text-shadow:1px 1px #3f3f3f; }
+  .slot .ghost { opacity:.35; }
+  .row { display:flex; align-items:center; gap:calc(4*var(--u)); }
+  .top { display:grid; grid-template-columns:calc(26*var(--u)) 1fr calc(30*var(--u)); gap:calc(4*var(--u)); align-items:center; }
+  .inputs { display:flex; flex-direction:column; gap:calc(4*var(--u)); align-items:center; }
+  .label { font-size:calc(4.5*var(--u)); color:#555; text-align:center; }
+  .forms { background:#8b8b8b; border:var(--u) solid; border-color:#373737 #fff #fff #373737; padding:calc(2*var(--u));
+           display:grid; grid-template-columns:repeat(5, calc(16*var(--u))); gap:0; height:calc(36*var(--u)); align-content:start; }
+  .form { width:calc(16*var(--u)); height:calc(18*var(--u)); background:#c6c6c6; border:var(--u) solid; border-color:#fff #555 #555 #fff;
+          box-sizing:border-box; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:calc(9*var(--u)); }
+  .form:hover { background:#d8d8ff; }
+  .form.sel { background:#7f7fff; border-color:#555 #fff #fff #555; }
+  .form.off { opacity:.4; cursor:not-allowed; background:#a0a0a0; }
+  .info { font-size:calc(4.5*var(--u)); margin-top:calc(3*var(--u)); min-height:calc(14*var(--u)); color:#404040; line-height:1.3; }
+  .info .red { color:#a00; }
+  .result { width:calc(26*var(--u)); height:calc(26*var(--u)); }
+  .inv { margin-top:calc(8*var(--u)); display:grid; grid-template-columns:repeat(9, calc(18*var(--u))); gap:0; }
+  .hotbar { margin-top:calc(4*var(--u)); }
+  .bar { height:calc(2*var(--u)); background:#000; position:absolute; left:2px; right:2px; bottom:2px; }
+  .bar i { display:block; height:100%; background:#3c3; }
+  .side { max-width:420px; line-height:1.5; }
+  .side code { background:#3a3a3a; padding:1px 4px; border-radius:3px; }
+  .ctl { margin:12px 0; display:flex; gap:8px; flex-wrap:wrap; }
+  .ctl button { background:#444; color:#eee; border:1px solid #666; padding:4px 10px; border-radius:4px; cursor:pointer; }
+  .ctl button.on { background:#5865f2; border-color:#5865f2; }
+  table { border-collapse:collapse; margin-top:8px; }
+  td, th { border:1px solid #555; padding:3px 8px; text-align:left; }
+  .callout { position:absolute; background:#ffd84a; color:#000; font:bold 12px system-ui; border-radius:50%; width:18px; height:18px;
+             display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px #000; }
+</style>
+</head>
+<body>
+<div>
+  <h1>Metalworking Bench: screen</h1>
+  <div class="gui" id="gui">
+    <div class="title">Metalworking Bench</div>
+    <div class="top">
+      <div class="inputs">
+        <div class="slot" id="mat" title="Material"></div>
+        <div class="label">Material</div>
+        <div class="slot" id="tool" title="Tool"></div>
+        <div class="label">Tool</div>
+      </div>
+      <div>
+        <div class="forms" id="forms"></div>
+        <div class="info" id="info"></div>
+      </div>
+      <div class="inputs">
+        <div class="slot result" id="out" title="Result"></div>
+        <div class="label">Result</div>
+      </div>
+    </div>
+    <div class="inv" id="inv"></div>
+    <div class="inv hotbar" id="hot"></div>
+    <div class="callout" style="left:-26px;top:58px">1</div>
+    <div class="callout" style="left:-26px;top:126px">2</div>
+    <div class="callout" style="left:160px;top:-12px">3</div>
+    <div class="callout" style="left:84px;top:196px">4</div>
+    <div class="callout" style="right:-26px;top:80px">5</div>
+    <div class="callout" style="left:-26px;top:290px">6</div>
+  </div>
+</div>
+<div class="side">
+  <h1>Try it</h1>
+  <div>Material:</div>
+  <div class="ctl" id="mats"></div>
+  <div>Tool:</div>
+  <div class="ctl" id="tools"></div>
+  <p>Click a form in the list. Forms the material cannot become are not shown; forms whose tool is missing are greyed out.</p>
+  <ol>
+    <li><b>Material slot</b>: ingots, or rods for wire.</li>
+    <li><b>Tool slot</b>: Hammer, File or Draw Plate; the green bar is its durability.</li>
+    <li><b>Form list</b>: like the Stonecutter, only the forms this material can become.</li>
+    <li><b>Info line</b>: cost of the chosen form, tool needed and durability used.</li>
+    <li><b>Result</b>: one part per click; it takes the material and wears the tool.</li>
+    <li>Player inventory.</li>
+  </ol>
+  <table>
+    <tr><th>Form</th><th>Material</th><th>Tool</th></tr>
+    <tr><td>Plate</td><td>2 ingots</td><td>Hammer</td></tr>
+    <tr><td>Rod</td><td>1 ingot</td><td>File</td></tr>
+    <tr><td>Gear</td><td>4 ingots</td><td>Hammer</td></tr>
+    <tr><td>Blade</td><td>2 ingots</td><td>File</td></tr>
+    <tr><td>Wire</td><td>1 rod</td><td>Draw Plate</td></tr>
+  </table>
+</div>
+<script>
+const metals = { Copper:'#d9824b', Tin:'#c8d0d8', Bronze:'#c9923e', Iron:'#d8d8d8' };
+const forms = [
+  { id:'plate', name:'Plate', icon:'▬', from:'ingot', cost:2, tool:'Hammer' },
+  { id:'rod',   name:'Rod',   icon:'╱', from:'ingot', cost:1, tool:'File' },
+  { id:'gear',  name:'Gear',  icon:'⚙', from:'ingot', cost:4, tool:'Hammer' },
+  { id:'blade', name:'Blade', icon:'🗡', from:'ingot', cost:2, tool:'File' },
+  { id:'wire',  name:'Wire',  icon:'∿', from:'rod',   cost:1, tool:'Draw Plate' },
+];
+const tools = { Hammer:'🔨', File:'🪚', 'Draw Plate':'◎', None:'' };
+let st = { metal:'Copper', from:'ingot', count:16, tool:'Hammer', dur:0.8, sel:'plate' };
+
+function btns(el, opts, key, extra) {
+  el.innerHTML='';
+  opts.forEach(o => { const b=document.createElement('button'); b.textContent=o.label; b.className=o.on()?'on':'';
+    b.onclick=()=>{ o.set(); render(); }; el.appendChild(b); });
+}
+function render() {
+  const c = metals[st.metal];
+  btns(document.getElementById('mats'), [
+    ...Object.keys(metals).map(m=>({label:m+' Ingot', on:()=>st.metal===m&&st.from==='ingot', set:()=>{st.metal=m;st.from='ingot';}})),
+    { label:'Copper Rod', on:()=>st.from==='rod', set:()=>{st.metal='Copper';st.from='rod';st.sel='wire';} },
+    { label:'Empty', on:()=>st.from===null, set:()=>{st.from=null;} },
+  ]);
+  btns(document.getElementById('tools'), Object.keys(tools).map(t=>({label:t, on:()=>st.tool===t, set:()=>{st.tool=t;}})));
+  const mat=document.getElementById('mat');
+  mat.innerHTML = st.from ? `<span style="color:${c};font-size:2em">${st.from==='rod'?'╱':'▰'}</span><span class="n">${st.count}</span>` : '';
+  const tool=document.getElementById('tool');
+  tool.innerHTML = st.tool!=='None' ? `<span style="font-size:2em">${tools[st.tool]}</span><div class="bar"><i style="width:${st.dur*100}%"></i></div>` : '<span class="ghost" style="font-size:2em">🔨</span>';
+  const list=document.getElementById('forms'); list.innerHTML='';
+  const avail = forms.filter(f=>f.from===st.from);
+  if (!avail.find(f=>f.id===st.sel)) st.sel = avail[0]?.id;
+  avail.forEach(f=>{ const d=document.createElement('div'); const ok = st.tool===f.tool && st.count>=f.cost;
+    d.className='form'+(f.id===st.sel?' sel':'')+(ok?'':' off'); d.innerHTML=`<span style="color:${c}">${f.icon}</span>`; d.title=f.name;
+    d.onclick=()=>{ st.sel=f.id; render(); }; list.appendChild(d); });
+  const f = forms.find(x=>x.id===st.sel);
+  const info=document.getElementById('info'), out=document.getElementById('out');
+  if (!st.from) { info.textContent='Put in an ingot or a rod.'; out.innerHTML=''; return; }
+  const ok = st.tool===f.tool && st.count>=f.cost;
+  const name = `${st.metal} ${f.name}`;
+  info.innerHTML = `${name}: ${f.cost} ${st.from}${f.cost>1?'s':''}, ` +
+    (st.tool===f.tool ? `${f.tool} −1 durability` : `<span class="red">needs ${f.tool}</span>`);
+  out.innerHTML = ok ? `<span style="color:${c};font-size:2em">${f.icon}</span>` : `<span class="ghost" style="color:${c};font-size:2em">${f.icon}</span>`;
+  out.onclick = () => { if(!ok) return; st.count-=f.cost; st.dur=Math.max(0,st.dur-0.05); if(st.dur===0) st.tool='None', st.dur=0.8; render(); };
+}
+const inv=document.getElementById('inv'), hot=document.getElementById('hot');
+for (let i=0;i<27;i++) inv.appendChild(Object.assign(document.createElement('div'),{className:'slot'}));
+for (let i=0;i<9;i++) hot.appendChild(Object.assign(document.createElement('div'),{className:'slot'}));
+render();
+</script>
+</body>
+</html>

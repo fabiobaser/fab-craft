@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ftbmaterials:osmium_rod"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/osmium"
+      }
+    }
+  ],
+  "type": "fabcore:metalworking",
+  "ingredient": {
+    "tag": "c:ingots/osmium"
+  },
+  "count": 1,
+  "tool": {
+    "tag": "fabcore:tools/file"
+  },
+  "result": {
+    "id": "ftbmaterials:osmium_rod"
+  }
+}

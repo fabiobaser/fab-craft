@@ -74,6 +74,18 @@ repositories {
             includeGroup 'net.createmod.ponder'
         }
     }
+    // Mods only on CurseForge, such as Mekanism Diesel Generators
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Curse Maven'
+                url = 'https://cursemaven.com'
+            }
+        }
+        filter {
+            includeGroup 'curse.maven'
+        }
+    }
     exclusiveContent {
         forRepository {
             maven {

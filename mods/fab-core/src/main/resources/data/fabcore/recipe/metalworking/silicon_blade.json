@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ftbmaterials:silicon_blade"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/silicon"
+      }
+    }
+  ],
+  "type": "fabcore:metalworking",
+  "ingredient": {
+    "tag": "c:ingots/silicon"
+  },
+  "count": 2,
+  "tool": {
+    "tag": "fabcore:tools/file"
+  },
+  "result": {
+    "id": "ftbmaterials:silicon_blade"
+  }
+}

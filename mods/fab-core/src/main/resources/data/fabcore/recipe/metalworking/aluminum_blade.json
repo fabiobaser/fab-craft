@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ftbmaterials:aluminum_blade"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/aluminum"
+      }
+    }
+  ],
+  "type": "fabcore:metalworking",
+  "ingredient": {
+    "tag": "c:ingots/aluminum"
+  },
+  "count": 2,
+  "tool": {
+    "tag": "fabcore:tools/file"
+  },
+  "result": {
+    "id": "ftbmaterials:aluminum_blade"
+  }
+}
