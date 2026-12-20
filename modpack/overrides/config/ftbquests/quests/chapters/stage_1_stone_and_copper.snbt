@@ -7,8 +7,20 @@
 		id: "fabcore:clay_kiln"
 	}
 	id: "16C57D003DE0A094"
-	images: [ ]
+	images: [{
+		click_action: "none:quest_enhance:text_v3:1.0:17:minecraft:defaultMoin"
+		height: 0.3055555555555556d
+		id: "51E97CBDC0313952"
+		image: ""
+		quest_enhance_exclude_from_box_selection: 0b
+		rotation: 0.0d
+		width: 0.6111111111111112d
+		x: -4.5d
+		y: 2.0d
+	}]
 	order_index: 0
+	quest_enhance_decorative_lines: [ ]
+	quest_enhance_hidden_dependency_lines: [ ]
 	quest_links: [ ]
 	quests: [
 		{
@@ -16,6 +28,7 @@
 				id: "minecraft:raw_copper"
 			}
 			id: "3A382258B6FCB42B"
+			quest_enhance_disable_scroll_paging: false
 			rewards: [{
 				id: "0276A723D1805878"
 				item: {
@@ -39,6 +52,7 @@
 		{
 			dependencies: ["126E672099B45051"]
 			id: "0D8D844414E7DCB5"
+			quest_enhance_disable_scroll_paging: false
 			rewards: [{
 				count: 8
 				id: "06D45BBC462358DF"
@@ -53,12 +67,13 @@
 				item: { count: 1, id: "fabcore:stamp_mill" }
 				type: "item"
 			}]
-			x: 4.5d
-			y: -2.0d
+			x: 3.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["3A382258B6FCB42B"]
 			id: "126E672099B45051"
+			quest_enhance_disable_scroll_paging: false
 			rewards: [{
 				id: "3DD65E34FD79CFAC"
 				type: "xp"
@@ -70,30 +85,13 @@
 				item: { count: 1, id: "minecraft:raw_copper" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: -2.0d
-		}
-		{
-			dependencies: ["3A382258B6FCB42B"]
-			id: "3DDC8F8181C4C3E1"
-			optional: true
-			rewards: [{
-				id: "53ABA9A73ED8720A"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				count: 8L
-				id: "354F6B80B915577D"
-				item: { count: 1, id: "minecraft:raw_iron" }
-				type: "item"
-			}]
-			x: 2.0d
-			y: 2.5d
+			x: 1.5d
+			y: 0.5d
 		}
 		{
 			dependencies: ["0D8D844414E7DCB5"]
 			id: "7AE2CE3D7B8AF7A4"
+			quest_enhance_disable_scroll_paging: false
 			rewards: [{
 				id: "274B7975A6BE5AA6"
 				type: "xp"
@@ -105,29 +103,13 @@
 				item: { count: 1, id: "ftbmaterials:copper_chunk" }
 				type: "item"
 			}]
-			x: 6.5d
-			y: -2.0d
+			x: 4.5d
+			y: 0.5d
 		}
 		{
-			id: "7EB8EF8721028A33"
-			optional: true
-			rewards: [{
-				id: "63AF233F373E2236"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				count: 4L
-				id: "3FA52CB5B76D14BB"
-				item: { count: 1, id: "ftbmaterials:iron_chunk" }
-				type: "item"
-			}]
-			x: 8.0d
-			y: 2.5d
-		}
-		{
-			dependencies: ["3A382258B6FCB42B"]
+			dependencies: ["7AE2CE3D7B8AF7A4"]
 			id: "36356415F27EC506"
+			quest_enhance_disable_scroll_paging: false
 			rewards: [
 				{
 					id: "24A09322BBEAB833"
@@ -151,12 +133,13 @@
 				item: { count: 1, id: "fabcore:wooden_sluice" }
 				type: "item"
 			}]
-			x: 4.0d
+			x: 6.0d
 			y: 0.5d
 		}
 		{
 			dependencies: ["36356415F27EC506"]
 			id: "6C999687951EF543"
+			quest_enhance_disable_scroll_paging: false
 			rewards: [{
 				id: "2612A9AB2D2A899E"
 				type: "xp"
@@ -168,33 +151,13 @@
 				item: { count: 1, id: "ftbmaterials:copper_cluster" }
 				type: "item"
 			}]
-			x: 12.5d
+			x: 8.0d
 			y: 0.5d
-		}
-		{
-			dependencies: [
-				"36356415F27EC506"
-				"7EB8EF8721028A33"
-			]
-			id: "7BFB6EC16B109371"
-			optional: true
-			rewards: [{
-				id: "0562ED354B81043B"
-				type: "xp"
-				xp: 15
-			}]
-			tasks: [{
-				count: 4L
-				id: "2255AF2C40B921B7"
-				item: { count: 1, id: "ftbmaterials:iron_cluster" }
-				type: "item"
-			}]
-			x: 6.0d
-			y: 2.5d
 		}
 		{
 			dependencies: ["3A382258B6FCB42B"]
 			id: "2C525FD955B87DA8"
+			quest_enhance_disable_scroll_paging: false
 			rewards: [{
 				count: 16
 				id: "38F6E744057A7B4A"
@@ -216,6 +179,7 @@
 		{
 			dependencies: ["2C525FD955B87DA8"]
 			id: "1996D429C21855D3"
+			quest_enhance_disable_scroll_paging: false
 			rewards: [{
 				id: "52725E4254D72541"
 				type: "xp"
@@ -233,6 +197,7 @@
 		{
 			dependencies: ["1996D429C21855D3"]
 			id: "2628FB6F6A7DD24A"
+			quest_enhance_disable_scroll_paging: false
 			rewards: [{
 				id: "4CEC19F78A1EDB51"
 				type: "xp"
@@ -250,6 +215,7 @@
 		{
 			dependencies: ["2628FB6F6A7DD24A"]
 			id: "79E85E2751A3449F"
+			quest_enhance_disable_scroll_paging: false
 			rewards: [{
 				count: 32
 				id: "5253D2E9996B20A7"
@@ -271,6 +237,7 @@
 		{
 			dependencies: ["3A382258B6FCB42B"]
 			id: "4A34409E7BDC9C0D"
+			quest_enhance_disable_scroll_paging: false
 			rewards: [{
 				count: 16
 				id: "2E36674C51DA0C15"
@@ -286,15 +253,17 @@
 				item: { count: 1, id: "minecraft:charcoal" }
 				type: "item"
 			}]
-			x: 8.0d
+			x: 5.5d
 			y: -1.5d
 		}
 		{
 			dependencies: [
 				"79E85E2751A3449F"
 				"4A34409E7BDC9C0D"
+				"6C999687951EF543"
 			]
 			id: "31D8D1F82C135D02"
+			quest_enhance_disable_scroll_paging: false
 			rewards: [
 				{
 					count: 32
@@ -318,15 +287,13 @@
 				item: { count: 1, id: "fabcore:clay_kiln" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: -2.5d
+			x: 10.5d
+			y: -1.5d
 		}
 		{
-			dependencies: [
-				"31D8D1F82C135D02"
-				"6C999687951EF543"
-			]
+			dependencies: ["31D8D1F82C135D02"]
 			id: "70E219ED7A083598"
+			quest_enhance_disable_scroll_paging: false
 			rewards: [{
 				id: "59CC6F4396377C00"
 				type: "xp"
@@ -338,12 +305,13 @@
 				item: { count: 1, id: "minecraft:copper_ingot" }
 				type: "item"
 			}]
-			x: 15.5d
-			y: 0.5d
+			x: 13.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["70E219ED7A083598"]
 			id: "336C49B9DE53C1DF"
+			quest_enhance_disable_scroll_paging: false
 			rewards: [{
 				count: 32
 				id: "7FEC64CD4668A22F"
@@ -359,8 +327,62 @@
 				item: { count: 1, id: "fabcore:copper_bound_planks" }
 				type: "item"
 			}]
-			x: 19.0d
-			y: 0.5d
+			x: 16.0d
+			y: -1.5d
+		}
+		{
+			id: "5CE3099FCC42380F"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					command: "/ftbeconomyadmin player-account balance add @p 10"
+					disable_reward_screen_blur: true
+					icon: {
+						components: {
+							"ftbquests:icon": "ftbeconomy:icons/ftbcoin"
+						}
+						id: "ftbquests:custom_icon"
+					}
+					id: "1C3BD2C5D61738AF"
+					silent: true
+					type: "command"
+				}
+				{
+					auto: "enabled"
+					description: "moin"
+					id: "0B7CCC091F90906C"
+					type: "toast"
+				}
+			]
+			tasks: [{
+				id: "7BBE868C63C87C18"
+				type: "checkmark"
+			}]
+			x: 0.5d
+			y: 3.5d
+		}
+		{
+			id: "1E5D87B8614F25FD"
+			quest_enhance_disable_scroll_paging: false
+			tasks: [{
+				entity: "minecraft:bee"
+				id: "6D5B394D9A230A04"
+				type: "kill"
+				value: 100L
+			}]
+			x: -1.5d
+			y: -2.5d
+		}
+		{
+			id: "619060323E4974A0"
+			quest_enhance_disable_scroll_paging: false
+			tasks: [{
+				id: "124D8381EC832242"
+				item: { count: 1, id: "minecraft:stripped_oak_log" }
+				type: "item"
+			}]
+			x: -2.5d
+			y: 4.5d
 		}
 	]
 }

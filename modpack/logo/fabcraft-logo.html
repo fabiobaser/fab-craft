@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>FabCraft logo</title>
+<!-- Source of the FabCraft modpack icon. Render: open in a browser at 1024x1024, or headless:
+     msedge --headless --force-device-scale-factor=1 --window-size=1024,1024 --screenshot=fabcraft.png fabcraft-logo.html -->
+<style>html,body{margin:0;padding:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1024" height="1024"></canvas>
+<script>
+const W = 1024, c = document.getElementById('c'), ctx = c.getContext('2d');
+ctx.imageSmoothingEnabled = false;
+
+// Seeded random, so the textures look the same on every render
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const pick = a => a[Math.floor(rnd() * a.length)];
+
+function tex(fn) {
+  const t = document.createElement('canvas'); t.width = t.height = 16;
+  const x = t.getContext('2d');
+  for (let v = 0; v < 16; v++) for (let u = 0; u < 16; u++) { x.fillStyle = fn(u, v); x.fillRect(u, v, 1, 1); }
+  return t;
+}
+const GRASS = ['#5a9e32', '#6bb33d', '#4d8a2b', '#7cc443', '#64aa38'];
+const DIRT = ['#866043', '#6f4e35', '#9a7050', '#5d402b', '#7a573c'];
+const topTex = tex(() => pick(GRASS));
+const edge = Array.from({ length: 16 }, () => 3 + Math.floor(rnd() * 3));
+const side = tex((u, v) => v < edge[u] ? pick(GRASS) : pick(DIRT));
+
+// Background: night-teal gradient
+let g = ctx.createRadialGradient(512, 430, 60, 512, 512, 760);
+g.addColorStop(0, '#2f6f73'); g.addColorStop(0.55, '#173847'); g.addColorStop(1, '#0a1520');
+ctx.fillStyle = g; ctx.fillRect(0, 0, W, W);
+
+// Pixel sparkles
+for (let i = 0; i < 60; i++) {
+  const s = pick([6, 6, 8, 10]);
+  ctx.fillStyle = `rgba(255,240,180,${0.15 + rnd() * 0.35})`;
+  ctx.fillRect(Math.floor(rnd() * 128) * 8, Math.floor(rnd() * 96) * 8, s, s);
+}
+
+// Pixel gear behind the block (drawn small, scaled up without smoothing)
+const gc = document.createElement('canvas'); gc.width = gc.height = 72;
+const gx = gc.getContext('2d');
+gx.translate(36, 36); gx.beginPath();
+const teeth = 10;
+for (let i = 0; i < teeth * 2; i++) {
+  const a0 = (i / (teeth * 2)) * Math.PI * 2, a1 = ((i + 1) / (teeth * 2)) * Math.PI * 2;
+  const r = i % 2 ? 27 : 34;
+  gx.arc(0, 0, r, a0 + 0.04, a1 - 0.04);
+}
+gx.closePath(); gx.moveTo(15, 0); gx.arc(0, 0, 15, 0, Math.PI * 2, true);
+gx.fillStyle = 'rgba(160,220,230,0.13)'; gx.fill('evenodd');
+ctx.drawImage(gc, 512 - 396, 450 - 396, 792, 792);
+
+// Warm glow behind the plant
+g = ctx.createRadialGradient(512, 300, 10, 512, 300, 300);
+g.addColorStop(0, 'rgba(255,215,110,0.38)'); g.addColorStop(1, 'rgba(255,215,110,0)');
+ctx.fillStyle = g; ctx.fillRect(0, 0, W, W);
+
+// Isometric grass block
+const S = 232, T = { x: 512, y: 262 };
+const ex = { x: 0.866 * S, y: 0.5 * S }, ez = { x: -0.866 * S, y: 0.5 * S };
+function face(img, a, b, c2, d, e, f, shade) {
+  ctx.save(); ctx.setTransform(a / 16, b / 16, c2 / 16, d / 16, e, f);
+  ctx.drawImage(img, 0, 0);
+  if (shade) { ctx.fillStyle = `rgba(0,0,0,${shade})`; ctx.fillRect(0, 0, 16, 16); }
+  ctx.restore();
+}
+// Shadow under the block
+ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath();
+ctx.ellipse(512, T.y + 2 * S - 40, S * 1.0, S * 0.3, 0, 0, Math.PI * 2); ctx.fill();
+face(side, ex.x, ex.y, 0, S, T.x + ez.x, T.y + ez.y, 0.22);              // left
+face(side, -ez.x, -ez.y, 0, S, T.x + ex.x + ez.x, T.y + ex.y + ez.y, 0.42); // right
+face(topTex, ex.x, ex.y, ez.x, ez.y, T.x, T.y, 0);                          // top
+// Edge highlight
+ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 3; ctx.beginPath();
+ctx.moveTo(T.x + ez.x, T.y + ez.y); ctx.lineTo(T.x + ex.x + ez.x, T.y + ex.y + ez.y);
+ctx.lineTo(T.x + ex.x, T.y + ex.y); ctx.stroke();
+
+// Crop growing from the block
+const P = { g: '#2f6b1f', G: '#4fa82f', L: '#8fdc4a', y: '#e8b923', Y: '#ffe066', o: '#b07d12', w: '#fff6c2' };
+const plant = [
+  '.....w......',
+  '....YyY..w..',
+  '..w.yYy.YyY.',
+  '..YyoyYyYy..',
+  '...yYyyyo...',
+  '....oyYy....',
+  '.....gG.....',
+  '..LL.gG.....',
+  '.LGGLgG..LL.',
+  '..gGGgG.LGGL',
+  '....ggGGGg..',
+  '.....gG.....',
+  '...L.gG.....',
+  '..LGGgG.....',
+  '...gggG.....',
+  '.....gG.....',
+];
+const ps = 15, baseY = T.y + 0.5 * S + 6, px0 = 512 - 6 * ps + ps / 2;
+const py0 = baseY - plant.length * ps;
+// Dark outline first, then the pixels
+for (const [ox, oy] of [[-4, 0], [4, 0], [0, -4], [0, 4]])
+  plant.forEach((row, r) => [...row].forEach((ch, k) => {
+    if (ch === '.') return;
+    ctx.fillStyle = 'rgba(10,25,10,0.85)'; ctx.fillRect(px0 + k * ps + ox, py0 + r * ps + oy, ps, ps);
+  }));
+plant.forEach((row, r) => [...row].forEach((ch, k) => {
+  if (ch === '.') return;
+  ctx.fillStyle = P[ch]; ctx.fillRect(px0 + k * ps, py0 + r * ps, ps, ps);
+}));
+
+// Wordmark in a blocky pixel font
+const F = {
+  F: ['11111', '10000', '10000', '11110', '10000', '10000', '10000'],
+  A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
+  B: ['11110', '10001', '10001', '11110', '10001', '10001', '11110'],
+  C: ['01111', '10000', '10000', '10000', '10000', '10000', '01111'],
+  R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
+  T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
+};
+const word = 'FABCRAFT', q = 19, gap = 1;
+const width = word.length * 5 * q + (word.length - 1) * gap * q;
+const x0 = Math.round((W - width) / 2), y0 = 792;
+const cells = [];
+[...word].forEach((ch, i) => F[ch].forEach((row, r) => [...row].forEach((b, k) => {
+  if (b === '1') cells.push({ x: x0 + (i * 6 + k) * q, y: y0 + r * q, i });
+})));
+const depth = 8;
+// Outline
+ctx.fillStyle = '#05090d';
+for (const p of cells) ctx.fillRect(p.x - 6, p.y - 6, q + 12, q + 12 + depth);
+// Extrusion
+for (const p of cells) { ctx.fillStyle = p.i < 3 ? '#1f5414' : '#7a4a0c'; ctx.fillRect(p.x, p.y + depth, q, q); }
+for (const p of cells) { ctx.fillStyle = p.i < 3 ? '#2b6e1c' : '#9a6012'; ctx.fillRect(p.x, p.y + 4, q, q + depth - 4); }
+// Front with a vertical gradient: green for FAB, wheat gold for CRAFT
+const gGreen = ctx.createLinearGradient(0, y0, 0, y0 + 7 * q);
+gGreen.addColorStop(0, '#b8f070'); gGreen.addColorStop(0.5, '#6cc23a'); gGreen.addColorStop(1, '#3f8f24');
+const gGold = ctx.createLinearGradient(0, y0, 0, y0 + 7 * q);
+gGold.addColorStop(0, '#fff09a'); gGold.addColorStop(0.5, '#f2c032'); gGold.addColorStop(1, '#d48a16');
+for (const p of cells) { ctx.fillStyle = p.i < 3 ? gGreen : gGold; ctx.fillRect(p.x, p.y, q, q); }
+// Top-left highlight per pixel for a blocky look
+ctx.fillStyle = 'rgba(255,255,255,0.22)';
+for (const p of cells) { ctx.fillRect(p.x, p.y, q, 3); }
+</script>
+</body>
+</html>

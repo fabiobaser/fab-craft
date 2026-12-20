@@ -1,0 +1,35 @@
+# Server-specific configuration for FTB Economy
+# Modpack defaults should be defined in <instance>/config/ftbeconomy-server.snbt
+#   (may be overwritten on modpack update)
+# Server admins may locally override this by copying into <instance>/world/serverconfig/ftbeconomy-server.snbt
+#   (will NOT be overwritten on modpack update)
+
+{
+	shop: {
+		# Default maximum storage level for any particular trade resource
+		# 0 indicates that the resource may not be stored at all
+		# Default: 9223372036854775807
+		# Range: 1 ~ 9223372036854775807
+		max_storable_resources: 9223372036854775807L
+		
+		# Maximum number of trades a players can add to their own shop
+		# A value of 0 prevents any player trades from being added (if you do this, it's also
+		# recommended to remove the recipe for Shop blocks so players can't create useless shops)
+		# Default: 20
+		# Range: -∞ ~ +∞
+		max_trade_offers_player: 20
+		
+		# Maximum number of trades that can be added to a server shop
+		# 0 indicates no limit
+		# Default: 0
+		# Range: -∞ ~ +∞
+		max_trade_offers_server: 0
+		
+		# Inactivity timeout in seconds before a player's shopping basket is reset.
+		# Since adding resources to the basket pulls them from the shop's general stock,
+		# you should avoid allowing players to hold orders in their basket for too long
+		# Default: 60
+		# Range: -∞ ~ +∞
+		shopping_basket_timeout: 60
+	}
+}

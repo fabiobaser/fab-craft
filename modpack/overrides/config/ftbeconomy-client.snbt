@@ -1,0 +1,24 @@
+# Client-specific configuration for FTB Economy
+# Modpack defaults should be defined in <instance>/config/ftbeconomy-client.snbt
+#   (may be overwritten on modpack update)
+# Players may locally override this by copying into <instance>/local/ftbeconomy-client.snbt
+#   (will NOT be overwritten on modpack update)
+
+{
+	general: {
+		# If true, add mod names to widget tooltips where appropriate.
+		# If the 'modnametooltip' mod is loaded, this setting is always treated as false
+		# for widgets displaying items.
+		# Default: false
+		add_mod_name_tooltips: false
+		
+		# Default: ff806000
+		currency_panel_bg: "ff806000"
+		
+		# Default: ffb08000
+		currency_panel_border: "ffb08000"
+		
+		# Default: ffffffff
+		currency_panel_text: "ffffffff"
+	}
+}
