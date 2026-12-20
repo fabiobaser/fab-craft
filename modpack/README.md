@@ -43,6 +43,16 @@ lead, uranium, fluorite; Create: zinc, brass and sheets; AE2: silicon). FTB Mate
   recipe of FTB Materials except the storage recipes (nugget, ingot and block; raw ore and raw block), so no furnace
   recipes and no crafting of other forms (tiny dust, cluster). It also removes the furnace and blast furnace recipes of
   other mods whose input is a unified material, such as Mekanism's raw tin to tin ingot. Vanilla recipes stay.
+  Create's crushed ores of the unified metals (`create:crushed_raw_osmium`, `_zinc`, ...) are gone from every recipe:
+  no crushing or milling into them, no smelting, blasting or washing out of them; crushed iron, copper and gold stay.
+  Mystical Agriculture's metal essences craft into the raw ore (aluminium essence: bauxite ore) instead of ingots,
+  with Mystical Agriculture's amounts, so the ore processing keeps its purpose. Alloy essences (bronze, brass, steel,
+  constantan, electrum, invar) give the raw materials of their metals: the ring of 8 the main metal, a plus of 5 the
+  second one.
+- **Bauxite ore:** FTB Materials has a bauxite ore but generates none. `kubejs/data/fabcraft/` adds it to every
+  Overworld biome (`neoforge/biome_modifier/ore_bauxite.json`, with the vein size, count and height of Mekanism Diesel
+  Generators' aluminium ore). That aluminium ore is switched off (`generate_aluminum = false` in
+  `config/mekanismdieselgenerators-server.toml`): aluminium comes from bauxite. Both apply only to new chunks.
 
 ## Forgeweave
 
