@@ -19,6 +19,12 @@ What comes out is light, stiff and very strong: the material of racing cars, air
 In the game, the Autoclave runs on FE. When a cycle starts, the locking ring of the door turns, and the vessel glows
 softly while it cures.
 
+## Crafting
+
+<Since version="0.22.0" />
+
+<RecipeFor id="fabcore:autoclave" />
+
 ## Building it
 
 <GameScene zoom="1.8" interactive={true}>

@@ -24,6 +24,12 @@ anode.
 In the game, a <Item id="ftbmaterials:graphite_ingot" /> is the carbon anode that is used up. The cell needs a lot
 of FE. While it works, the anodes move, the bath glows along the edges of the crust and the status lamp blinks.
 
+## Crafting
+
+<Since version="0.22.0" />
+
+<RecipeFor id="fabcore:electrolytic_cell" />
+
 ## Building it
 
 <GameScene zoom="1.8" interactive={true}>

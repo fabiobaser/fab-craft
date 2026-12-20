@@ -24,6 +24,10 @@ hot.
 In the game, the press runs on FE. While it works, the ram pushes slowly into the container, the profile grows out of
 the die, and the ram returns.
 
+## Crafting
+
+<RecipeFor id="extrusion_press" />
+
 ## Building it
 
 <GameScene zoom="1.8" interactive={true}>

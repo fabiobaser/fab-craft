@@ -6,8 +6,6 @@
 	chapter.78AA209F9E1F72D1.title: "Stage 3: Iron"
 	chapter.7ED1AE7EE2DE8765.chapter_subtitle: ["The steam era"]
 	chapter.7ED1AE7EE2DE8765.title: "Stage 4: Steel"
-	chapter.DF704F9806C1D29F.chapter_subtitle: ["Copper and tin make bronze"]
-	chapter.DF704F9806C1D29F.title: "Stage 2: Bronze"
 	chapter_group.1DFB26784C8484F1.title: "Tech Stages"
 	file.0000000000000001.title: "FabCraft"
 	quest.03609474FE1525F1.quest_desc: ["The &eSinter Plant&r bakes fine ore into lumps that let the air of the Blast Furnace through. It runs on Compressed Air."]
@@ -55,7 +53,11 @@
 	]
 	quest.1E4D7F0882BE5FD9.quest_subtitle: "The second tech stage"
 	quest.1E4D7F0882BE5FD9.title: "Bronze"
-	quest.1FF22DD368C0C581.quest_desc: ["The &6Bessemer Converter&r blows air through molten pig iron and burns its carbon out. Four Pig Iron and 2,000 mB of Compressed Air give four steel ingots and slag in 20 seconds."]
+	quest.1FF22DD368C0C581.quest_desc: [
+		"The &6Bessemer Converter&r blows air through molten pig iron and burns its carbon out. Four Pig Iron and 2,000 mB of Compressed Air give four steel ingots and slag in 20 seconds."
+		""
+		"Building it opens &6Stage 5: Aluminium&r."
+	]
 	quest.1FF22DD368C0C581.quest_subtitle: "Gate machine of stage 4"
 	quest.2046FC3056499995.quest_desc: ["Two Raw Rubber, a Sulfur Dust, a Carbon Black and 250 mB of steam give two &eRubber Compound&r in 10 seconds."]
 	quest.2628FB6F6A7DD24A.quest_desc: ["Fire the bricks. Your first ones go into a plain furnace (20 seconds each); once the Clay Kiln stands, it fires them faster."]
@@ -74,12 +76,6 @@
 		"Building it opens &6Stage 2: Bronze&r."
 	]
 	quest.31D8D1F82C135D02.quest_subtitle: "Gate machine of stage 1"
-	quest.35247F2599A76DD1.quest_desc: [
-		"Rubber grows on a crop: the &eRubber Dandelion&r. Cross two dandelions on crossed crop sticks; when both have a Yield of 6 or more, the new crop can be a Rubber Dandelion. Its harvest is &eLatex&r."
-		""
-		"The Fab Crops guide book explains breeding."
-	]
-	quest.35247F2599A76DD1.quest_subtitle: "From Fab Crops"
 	quest.36356415F27EC506.quest_desc: [
 		"The Wooden Sluice washes chunks with running water into &eclusters&r, which the furnaces smelt."
 		""
@@ -127,27 +123,6 @@
 	quest.562EEC31D16C0541.quest_subtitle: "Gravel → tin chunks"
 	quest.566B36E65160F3C2.quest_desc: ["One calcite burns into two &eQuicklime&r in 10 seconds. Quicklime is the flux of the Bloomery and the Blast Furnace, and it goes into Refractory Bricks."]
 	quest.59810F0FF30937AE.quest_desc: ["Four Iron Ore Fines, a Quicklime, a Coal Coke Dust and 200 mB of Compressed Air give three &eIron Sinter&r in 10 seconds."]
-	quest.619060323E4974A0.quest_desc: [
-		"{\"translate\":\"item.minecraft.iron_ingot\",\"hoverEvent\":{\"contents\":{\"id\":\"minecraft:iron_ingot\",\"count\":1},\"action\":\"show_item\"},\"clickEvent\":{\"action\":\"open_url\",\"value\":\"recipe:id=minecraft:iron_ingot&type=item\"},\"color\":\"#FFFFFF\"}"
-		""
-		""
-		"{\"text\":\"Open Ponder\",\"clickEvent\":{\"action\":\"change_page\",\"value\":\"quest_enhance:ponder/minecraft:crafting_table\"},\"underlined\":true,\"color\":\"aqua\"}"
-		""
-		""
-		"{\"translate\":\"key.mekanism.key_boost\",\"fallback\":\"key.mekanism.key_boost\",\"extra\":[\": \",{\"keybind\":\"key.mekanism.key_boost\"}]}"
-		""
-		""
-		"{\"text\":\"Obfuscated Text\",\"obfuscated\":true}"
-		""
-		""
-		"{\"text\":\"Custom Font Text\",\"font\":\"ldlib2:jetbrains_mono_bold\"}"
-		"{\"text\":\"Custom Font Text\",\"font\":\"betteradvancedtooltips:icons\"}"
-		""
-		""
-		"{\"text\":\"Hover to View\",\"hoverEvent\":{\"contents\":\"Tooltip\",\"action\":\"show_text\"}}"
-		"{quest_enhance_item:e2NvbXBvbmVudHM6eyJmYWJjcm9wczpjcm9wIjoiZmFiY3JvcHM6cG90YXRvIn0sY291bnQ6MSxpZDoiZmFiY3JvcHM6c2VlZCJ9 width:18 height:18 align:left text:Potato%20Seeds} "
-		"{\"text\":\"Potato Seeds\",\"hoverEvent\":{\"contents\":{\"id\":\"fabcrops:seed\",\"count\":1,\"components\":{\"fabcrops:crop\":\"fabcrops:potato\"}},\"action\":\"show_item\"}}"
-	]
 	quest.64C648B7F5C3DEB4.quest_desc: ["A tin chunk and 100 mB of water give a &eTin Cluster&r in 4 seconds, and a 20 % chance of gravel back."]
 	quest.6A44F5FE0AFB7A79.quest_desc: ["The &eRubber Mixing Mill&r runs on steam and works sulfur and carbon black into raw rubber."]
 	quest.6C999687951EF543.quest_desc: ["Wash copper chunks in the Wooden Sluice: one chunk and 100 mB of water give a &eCopper Cluster&r in 5 seconds."]
@@ -240,8 +215,306 @@
 		"See the guide book for the layer plan."
 	]
 	quest.FF45788CA289ABF3.quest_subtitle: "Raw ore → chunks"
-	reward.0B7CCC091F90906C.title: "Hi"
-	reward.1C3BD2C5D61738AF.title: "10 Coins"
-	task.6D5B394D9A230A04.title: "Zombie"
-	task.7BBE868C63C87C18.title: "asd"
+	chapter_group.79022B624E8D35AB.title: "Side Chapters"
+	chapter.52A86FE712F90352.title: "Fab Crops"
+	chapter.52A86FE712F90352.chapter_subtitle: ["Grow, breed and cross crops"]
+	quest.02BB087250D731E4.title: "Fab Crops"
+	quest.02BB087250D731E4.quest_subtitle: "Every crop has a genome"
+	quest.02BB087250D731E4.quest_desc: [
+		"In this pack every crop has a &egenome&r: genes such as Growth, Yield and Fertility. Plant crops in crop sticks and breed them, and they get better. Cross different crops, and some pairs give &enew crops&r that exist only through breeding."
+		""
+		"You can start right away; this chapter runs next to the tech stages. The tech needs it: the rubber of &6Stage 2: Bronze&r grows on a bred crop."
+		""
+		"The &eFab Crops guide book&r explains every step in detail."
+	]
+	quest.191765DA7AC6439B.quest_subtitle: "Plants with a genome"
+	quest.191765DA7AC6439B.quest_desc: [
+		"Four sticks make four &eCrop Sticks&r. Place them on farmland and right-click them with a seed, for example a potato or wheat seeds."
+		""
+		"Harvest a ripe plant with a right-click: it stays and grows again. A harvest gives no extra seeds. New seeds come only from breeding."
+	]
+	quest.0894716A49321DAE.title: "Your First Bred Seed"
+	quest.0894716A49321DAE.quest_subtitle: "Copy and cross"
+	quest.0894716A49321DAE.quest_desc: [
+		"Use a second Crop Sticks on empty sticks to make &ecrossed sticks&r. Only the four sides count, not the corners."
+		""
+		"Next to &eone&r ripe plant, an exact copy of it grows in them. Between &etwo&r ripe plants, they breed: for each gene the child gets one allele from each parent, and each allele can mutate. Different crops can be crossed too, to bring a good gene from one into the other."
+		""
+		"A plant whose genes differ from its crop gives a bred &eSeeds&r item that keeps its genome. Breed one. To get the seed of a plant, break its sticks."
+	]
+	quest.4E2D0C5106F97023.title: "Nutrients"
+	quest.4E2D0C5106F97023.quest_subtitle: "Better plants need more"
+	quest.4E2D0C5106F97023.quest_desc: [
+		"The demand of a plant is its Growth plus its Yield. Farmland covers a demand of 6 for free; everything above needs Nutrients in the sticks. Without them a plant is Underfed and grows at half speed."
+		""
+		"Use &eBone Meal&r on crop sticks to add 25% Nutrients. Fertilized parents also have better children: good mutations are twice as likely."
+		""
+		"Water: wet farmland and rain fill the sticks by themselves."
+	]
+	quest.111373E64E210E3C.title: "Weeds"
+	quest.111373E64E210E3C.quest_subtitle: "Keep a hoe at hand"
+	quest.111373E64E210E3C.quest_desc: [
+		"&eWeeds&r grow in empty crop sticks after about 17 minutes. They eat Nutrients, stop crossed sticks from breeding and spread to your plants. An infested plant grows at half speed."
+		""
+		"Take weeds out with any hoe. You get &ePlant Fiber&r, which adds 5% Nutrients."
+	]
+	quest.01355D2073DB5DEB.quest_subtitle: "No weeds for an hour"
+	quest.01355D2073DB5DEB.quest_desc: ["Four Plant Fiber make &eMulch&r. Use it on crop sticks: for 60 minutes no weeds grow there and the plant cannot become infested."]
+	quest.63776A420E834FD0.quest_subtitle: "Take bad children out"
+	quest.63776A420E834FD0.quest_desc: ["The &eSpade&r takes a plant out and gives you its seed. The sticks stay and keep their Moisture and Nutrients. Use it on bad children, so that the crossed sticks can breed again."]
+	quest.2D4A35EB3E741781.quest_subtitle: "Store your bred seeds"
+	quest.2D4A35EB3E741781.quest_desc: ["Bred seeds pile up fast. The &eSeed Cabinet&r stores any number of them, sorted by crop and family, and shows the genes of each genome. It is 3 × 2 blocks."]
+	quest.281B2F6E65B4519F.quest_subtitle: "See a cross before you make it"
+	quest.281B2F6E65B4519F.quest_desc: [
+		"The &eCrop Analyzer&r calculates what two plants give: the chance of every gene value of the child, which crops it can be, and how long the crossed sticks need."
+		""
+		"Right-click two plants and then the crossed sticks. Or right-click into the air and put two seeds into it."
+	]
+	quest.641974C149112860.title: "Dominant and Recessive"
+	quest.641974C149112860.quest_subtitle: "How to get above 7"
+	quest.641974C149112860.quest_desc: [
+		"Each gene has two alleles, one from each parent. Alleles from 1 to 7 are &edominant&r, alleles from 8 to 10 are &erecessive&r. A plant shows a value above 7 only if both its alleles are recessive."
+		""
+		"A recessive allele next to a dominant one is hidden, but it is still passed on: two plants with Growth 5 can have a child with Growth 9. The Crop Analyzer shows both alleles."
+		""
+		"The way up: breed two good plants until a child is better than both. Copy it, and use the child and its copy as the next parents."
+	]
+	quest.35247F2599A76DD1.title: "Rubber Dandelion"
+	quest.35247F2599A76DD1.quest_subtitle: "Rubber for the tech"
+	quest.35247F2599A76DD1.quest_desc: [
+		"Rubber grows on a crop: the &eRubber Dandelion&r. Plant dandelions in crop sticks and breed them until two have a Yield of 6 or more."
+		""
+		"Crossed sticks between two such dandelions give a Rubber Dandelion with a chance of 20%. The Crop Analyzer shows it in its Crops tab. Its harvest is &eLatex&r."
+		""
+		"The Coagulation Vat of &6Stage 2: Bronze&r sets latex into rubber."
+	]
+	quest.26F71C184A5975C7.quest_subtitle: "Mystical Agriculture"
+	quest.26F71C184A5975C7.quest_desc: [
+		"The crops of Mystical Agriculture grow in crop sticks, and their seeds come only from breeding."
+		""
+		"Mine Inferium Ore for Inferium Essence and craft &eInferium Farmland&r. Plant wheat and potatoes on it and cross them: some children are &eInferium&r."
+	]
+	quest.0E87701076EC5498.quest_subtitle: "Climb the tiers"
+	quest.0E87701076EC5498.quest_desc: [
+		"Each tier of Mystical Agriculture needs its own farmland below the crossed sticks, and both parents need enough Resilience: 4 for tier 2, one more for each tier after it."
+		""
+		"Craft &ePrudentium Farmland&r and breed the crops of tier 2."
+	]
+	chapter.4FB587DBCDDE4BDD.title: "Stage 5: Aluminium"
+	chapter.4FB587DBCDDE4BDD.chapter_subtitle: ["Electricity"]
+	quest.6A24A4BA70C4CBB4.title: "Aluminium"
+	quest.6A24A4BA70C4CBB4.quest_subtitle: "The fifth tech stage"
+	quest.6A24A4BA70C4CBB4.quest_desc: [
+		"Aluminium is common in the ground, but it holds on to its oxygen so tightly that no fire can free it. It takes electric current."
+		""
+		"From this stage on, every machine runs on &eelectricity&r (FE). Fab Core makes none: it comes from &eMekanism Generators&r and &eMekanism Diesel Generators&r, through Mekanism cables."
+		""
+		"The chain: the &eBall Mill&r grinds bauxite into a slurry, the &eLeaching Plant&r dissolves alumina hydrate out of it, the &eCalciner&r burns it into alumina, and the &6Electrolytic Cell&r, the gate machine of this stage, splits it into aluminium."
+		""
+		"The machines are built from &eSteel Casing&r, and their controllers need &eInsulated Copper Wire&r: build the &eCable Coater&r first. Its rubber comes from the Vulcanizer of stage 4. The Fab Core guide book shows each machine in 3D."
+	]
+	quest.7525F1534D96006F.quest_subtitle: "Power in"
+	quest.7525F1534D96006F.quest_desc: ["Electricity goes into a machine through an &eEnergy Input Hatch&r: a Steel Casing and a Mekanism Basic Universal Cable. A hatch may replace any casing of a machine."]
+	quest.067575C61B68D531.quest_subtitle: "Pipes instead of buckets"
+	quest.067575C61B68D531.quest_desc: ["The &eFluid Input Hatch&r, a Steel Casing and a Mekanism Basic Mechanical Pipe, takes water and other fluids from Mekanism pipes. Its screen, or a wrench, turns it into an output."]
+	quest.6E1C47364E22EC31.quest_subtitle: "Gases in"
+	quest.6E1C47364E22EC31.quest_desc: ["The &eChemical Input Hatch&r, a Steel Casing and a Mekanism Basic Pressurized Tube, takes gases from Mekanism tubes: sodium, brine, chlorine and hydrogen chloride in this stage."]
+	quest.7C6361FB198F7DD3.quest_desc: ["&eBauxite&r is the ore of aluminium. EMI shows where its dust comes from."]
+	quest.741E092F0B9F4D3C.quest_subtitle: "Bauxite → slurry"
+	quest.741E092F0B9F4D3C.quest_desc: [
+		"The &eBall Mill&r is a turning steel drum full of steel balls. Two Bauxite Dust and 1,000 mB of water give 1,000 mB of &eBauxite Slurry&r in 10 seconds, at 96 FE/t."
+		""
+		"It is 5 × 3 × 3 blocks of Steel Casing; the three middle blocks of the middle layer may be anything."
+	]
+	quest.4B44925F1D388AAE.quest_subtitle: "Slurry → alumina hydrate"
+	quest.4B44925F1D388AAE.quest_desc: [
+		"The &eLeaching Plant&r dissolves the alumina out of the slurry: 1,000 mB of Bauxite Slurry and 200 mB of sodium give two Alumina Hydrate and Red Mud in 10 seconds."
+		""
+		"Sodium comes from Mekanism: an Electrolytic Separator splits brine into sodium and chlorine."
+		""
+		"It is 3 × 4 × 3 blocks of Steel Casing; the centre blocks of the second and third layer may be anything."
+	]
+	quest.239CBE233955FC16.quest_desc: ["Get some &eAlumina Hydrate&r from the Leaching Plant. The Red Mud is what is left over."]
+	quest.61C6BF638DC8741E.quest_subtitle: "Hydrate → alumina"
+	quest.61C6BF638DC8741E.quest_desc: [
+		"The &eCalciner&r burns the water out of the hydrate: one Alumina Hydrate gives one Alumina in 8 seconds, at 128 FE/t."
+		""
+		"It is 3 × 5 × 3 blocks: the bottom two layers Refractory Bricks, the top three Steel Casing. The centre blocks of the second, third and fourth layer may be anything."
+	]
+	quest.7955D9465AAA64D7.quest_desc: ["&eAlumina&r is pure aluminium oxide, ready for the Electrolytic Cell."]
+	quest.2BCC5FACD05A84BA.quest_desc: ["The Electrolytic Cell needs a &eGraphite Ingot&r as the anode for each batch of aluminium. EMI shows where graphite comes from."]
+	quest.6F8CB8ABA60E7B84.quest_subtitle: "Gate machine of stage 5"
+	quest.6F8CB8ABA60E7B84.quest_desc: [
+		"The &6Electrolytic Cell&r splits alumina with electric current, as in the Hall-Héroult process: two Alumina and a Graphite Ingot give two &eAluminium Ingots&r in 10 seconds, at 512 FE/t."
+		""
+		"It also splits Magnesium Chloride into a Magnesium Ingot and 500 mB of chlorine. Stage 6 needs both."
+		""
+		"It is 5 × 3 × 3 blocks of Steel Casing; the three middle blocks of the middle layer may be anything."
+		""
+		"Building it opens &6Stage 6: Titanium Alloys&r."
+	]
+	quest.64547C00D10D9D9F.quest_desc: ["Make &eAluminium Ingots&r in the Electrolytic Cell."]
+	quest.3E5D75AE97A7FE8E.quest_subtitle: "Ingots → rods"
+	quest.3E5D75AE97A7FE8E.quest_desc: [
+		"The &eExtrusion Press&r pushes metal through a die: one ingot gives two rods, twice as many as by hand. Iron, steel, aluminium and titanium, at 128 FE/t. An aluminium block gives 18 Aluminium Profiles."
+		""
+		"It is 5 × 3 × 2 blocks of Steel Casing."
+	]
+	quest.78769490B9CA86AD.quest_desc: ["Press aluminium ingots into &eAluminium Rods&r."]
+	quest.587F7ABA3C55C105.quest_desc: ["The Steam Hammer of stage 4 forges aluminium ingots into &eAluminium Plates&r, with 250 mB of steam each."]
+	quest.6331A6E1BAC71E46.quest_subtitle: "Building block of stage 6"
+	quest.6331A6E1BAC71E46.quest_desc: ["Four aluminium plates and four aluminium rods make four &eAluminium Casings&r, the casing of every machine of stage 6."]
+	quest.58E926E727D9901E.quest_subtitle: "For titanium"
+	quest.58E926E727D9901E.quest_desc: [
+		"The Leaching Plant also makes &eMagnesium Chloride&r: 1,000 mB of brine, 200 mB of hydrogen chloride and a Quicklime, in 8 seconds."
+		""
+		"Brine comes from Mekanism's Thermal Evaporation Plant; hydrogen chloride from its Chemical Infuser, out of hydrogen and chlorine."
+	]
+	quest.73AB8B88D5642622.quest_desc: ["The Electrolytic Cell splits Magnesium Chloride into a &eMagnesium Ingot&r and 500 mB of chlorine, at 384 FE/t. The Kroll Reactor of stage 6 needs the magnesium, the Chlorinator the chlorine."]
+	quest.41220B942ED113EF.quest_desc: ["Draw copper rods into &eCopper Wire&r on the Metalworking Bench, with the Draw Plate."]
+	quest.461E4E2EBBA88B10.quest_subtitle: "Rubber on wire"
+	quest.461E4E2EBBA88B10.quest_desc: [
+		"The &eCable Coater&r sheathes copper wire in rubber: four Copper Wire and one Vulcanized Rubber from stage 4 give four Insulated Copper Wire in 5 seconds, at 64 FE/t."
+		""
+		"Build it first: the controller of every other electric machine needs two &eInsulated Copper Wire&r."
+		""
+		"It is 5 × 2 × 2 blocks of Steel Casing."
+	]
+	quest.1A6E9F94FD9551BF.quest_desc: ["Make &eInsulated Copper Wire&r in the Cable Coater."]
+	chapter.69BE8F873E93095E.title: "Stage 6: Titanium Alloys"
+	chapter.69BE8F873E93095E.chapter_subtitle: ["The Kroll process"]
+	quest.77DCA9D591B009F1.title: "Titanium Alloys"
+	quest.77DCA9D591B009F1.quest_subtitle: "The sixth tech stage"
+	quest.77DCA9D591B009F1.quest_desc: [
+		"Titanium is strong, light and does not rust, but hot titanium reacts with air, so it cannot be smelted with carbon like iron. It is made by the &eKroll process&r."
+		""
+		"The chain: the &eMagnet Separator&r pulls ilmenite out of sand, the &eSlag Furnace&r smelts the iron out of it, the &eChlorinator&r makes titanium tetrachloride, the &eKroll Reactor&r reduces it with magnesium to titanium sponge, and the &6Vacuum Remelter&r, the gate machine of this stage, melts the sponge into ingots."
+		""
+		"The magnesium goes round in a loop: the Kroll Reactor gives back Magnesium Chloride, and the Electrolytic Cell of stage 5 splits it into magnesium and chlorine again."
+		""
+		"The machines are built from &eAluminium Casing&r."
+	]
+	quest.630432DA932775B1.quest_subtitle: "Sand → ilmenite"
+	quest.630432DA932775B1.quest_desc: [
+		"The &eMagnet Separator&r pulls the magnetic ilmenite out of sand: one sand gives Ilmenite Sand with a chance of 25%, in 4 seconds, at 64 FE/t."
+		""
+		"It is 3 × 3 × 3 blocks of Aluminium Casing; the centre block may be anything."
+	]
+	quest.7A01B46E3EBB248B.quest_desc: ["&eIlmenite Sand&r holds iron and titanium."]
+	quest.13412149A194D559.quest_subtitle: "Ilmenite → titanium slag"
+	quest.13412149A194D559.quest_desc: [
+		"The &eSlag Furnace&r smelts the iron out of ilmenite: two Ilmenite Sand and a Coal Coke give Titanium Slag and, with a chance of 50%, Pig Iron, in 12 seconds, at 384 FE/t. Raw titanium ore and a Coal Coke give two Titanium Slag."
+		""
+		"It is 3 × 4 × 3 blocks: the bottom two layers Refractory Bricks, the top two Aluminium Casing. The centre blocks of the second and third layer may be anything."
+		""
+		"The Pig Iron can go into the Bessemer Converter."
+	]
+	quest.61F5F38798AE1787.quest_desc: ["&eTitanium Slag&r is mostly titanium oxide."]
+	quest.440CC64BDAABC691.quest_subtitle: "Slag → titanium tetrachloride"
+	quest.440CC64BDAABC691.quest_desc: [
+		"The &eChlorinator&r burns titanium slag in chlorine: a Titanium Slag, a Coal Coke and 500 mB of chlorine give 500 mB of liquid Titanium Tetrachloride in 10 seconds, at 192 FE/t."
+		""
+		"Chlorine comes from the Electrolytic Cell, or from a Mekanism Electrolytic Separator."
+		""
+		"It is 3 × 4 × 3 blocks of Aluminium Casing; the centre blocks of the second and third layer may be anything."
+	]
+	quest.0723231024B49F5C.quest_subtitle: "Tetrachloride → sponge"
+	quest.0723231024B49F5C.quest_desc: [
+		"The &eKroll Reactor&r reduces titanium tetrachloride with magnesium under argon: 500 mB of Titanium Tetrachloride, two Magnesium Ingots and 100 mB of argon give a Titanium Sponge and two Magnesium Chloride in 20 seconds, at 256 FE/t."
+		""
+		"Put the Magnesium Chloride back into the Electrolytic Cell to get magnesium and chlorine again."
+		""
+		"It is 3 × 4 × 3 blocks of Aluminium Casing; the centre blocks of the second and third layer may be anything."
+	]
+	quest.2FACB98BF932EE01.quest_desc: ["&eTitanium Sponge&r is porous titanium metal, not yet an ingot."]
+	quest.7825AF143651A06A.quest_subtitle: "Gate machine of stage 6"
+	quest.7825AF143651A06A.quest_desc: [
+		"The &6Vacuum Remelter&r melts titanium sponge without air: two Titanium Sponge give a &eTitanium Ingot&r in 15 seconds, at 512 FE/t."
+		""
+		"It is 3 × 5 × 3 blocks of Aluminium Casing; the centre blocks of the second, third and fourth layer may be anything."
+		""
+		"Building it opens &6Stage 7: Composites \\& Chips&r."
+	]
+	quest.27329DC5F6EF9DFA.quest_desc: ["Make &eTitanium Ingots&r in the Vacuum Remelter."]
+	quest.606DD91148709E44.quest_subtitle: "Ingots → plates, rods → wire"
+	quest.606DD91148709E44.quest_desc: [
+		"The &eRolling Mill&r rolls steel, aluminium and titanium ingots into plates, and their rods into two wires each, at 96 to 128 FE/t. The Steam Hammer cannot forge titanium."
+		""
+		"It is 5 × 3 × 2 blocks of Aluminium Casing."
+	]
+	quest.50013B88389CCF30.quest_desc: ["Roll titanium ingots into &eTitanium Plates&r."]
+	quest.1D28141F65A7B90D.quest_desc: ["The Extrusion Press of stage 5 makes two &eTitanium Rods&r from an ingot."]
+	quest.1A0DF0CB69A9832D.quest_subtitle: "Building block of stage 7"
+	quest.1A0DF0CB69A9832D.quest_desc: ["Four titanium plates and four titanium rods make four &eTitanium Casings&r, the casing of every machine of stage 7."]
+	quest.2EA7B3038F2177F4.quest_subtitle: "Synthetic rubber"
+	quest.2EA7B3038F2177F4.quest_desc: [
+		"The &ePolymerization Reactor&r makes rubber without the Rubber Dandelion: 500 mB of ethene give two Raw Rubber in 10 seconds, at 256 FE/t. It still goes through the Rubber Mixing Mill and the Vulcanizer."
+		""
+		"Ethene comes from a Mekanism Pressurized Reaction Chamber."
+		""
+		"It is 3 × 4 × 3 blocks of Aluminium Casing."
+	]
+	chapter.4CF1FC5AA714F66B.title: "Stage 7: Composites \\& Chips"
+	chapter.4CF1FC5AA714F66B.chapter_subtitle: ["Silicon and carbon fibre"]
+	quest.0516CA6A44FF7943.title: "Composites \\& Chips"
+	quest.0516CA6A44FF7943.quest_subtitle: "The seventh tech stage"
+	quest.0516CA6A44FF7943.quest_desc: [
+		"The last stage has two chains of modern materials."
+		""
+		"&eSilicon&r for chips: the Arc Furnace reduces quartz to metallurgical silicon, the Siemens Reactor purifies it into polysilicon, and the Crystal Puller grows a single crystal from the melt."
+		""
+		"&eCarbon composites&r: the Resin Reactor makes epoxy resin and precursor fibre, the Carbon Oven bakes the fibre into carbon fibre, and the Autoclave cures fibre and resin into a composite."
+		""
+		"The machines are built from &eTitanium Casing&r. Many of them need gases from Mekanism (hydrogen, hydrogen chloride, oxygen, ethene) and argon."
+	]
+	quest.439BD8AF62B0347A.quest_subtitle: "For the Arc Furnace"
+	quest.439BD8AF62B0347A.quest_desc: ["The Arc Furnace needs an &eExhaust Port&r in the middle of its top layer, for its fumes: a Riveted Iron Casing below iron bars."]
+	quest.02FE8EFF042283D3.quest_subtitle: "Quartz → silicon"
+	quest.02FE8EFF042283D3.quest_desc: [
+		"The &eArc Furnace&r reduces quartz with coke in an electric arc: two quartz and a Coal Coke give Metallurgical Silicon in 10 seconds, at 1,024 FE/t."
+		""
+		"It is 3 × 4 × 3 blocks: the bottom two layers Refractory Bricks, the top two Titanium Casing, with the Exhaust Port in the middle of the top. The centre blocks of the second and third layer may be anything."
+	]
+	quest.14CF58A607CDB0CD.quest_desc: ["&eMetallurgical Silicon&r is about 99% pure: not pure enough for chips."]
+	quest.2ED2A8E23771AFCD.quest_subtitle: "Silicon → polysilicon"
+	quest.2ED2A8E23771AFCD.quest_desc: [
+		"The &eSiemens Reactor&r purifies silicon: a Metallurgical Silicon, 300 mB of hydrogen chloride and 200 mB of hydrogen give Polysilicon in 15 seconds, at 512 FE/t."
+		""
+		"Hydrogen comes from a Mekanism Electrolytic Separator, hydrogen chloride from a Chemical Infuser."
+		""
+		"It is 3 × 5 × 3 blocks of Titanium Casing; the centre blocks of the second, third and fourth layer may be anything."
+	]
+	quest.043A66CA06DA5385.quest_desc: ["Make four &ePolysilicon&r, enough for one crystal."]
+	quest.58DCD09BEFAB84DC.quest_subtitle: "Polysilicon → boule"
+	quest.58DCD09BEFAB84DC.quest_desc: [
+		"The &eCrystal Puller&r grows a single crystal from molten silicon under argon: four Polysilicon and 100 mB of argon give a Silicon Boule in 30 seconds, at 512 FE/t."
+		""
+		"It is 3 × 5 × 3 blocks of Titanium Casing; the centre blocks of the second, third and fourth layer may be anything."
+	]
+	quest.0C11AC0C35E23587.quest_subtitle: "Goal: silicon"
+	quest.0C11AC0C35E23587.quest_desc: ["A &eSilicon Boule&r: one flawless crystal of silicon, the stuff of chips."]
+	quest.305FF5D97CC73B04.quest_subtitle: "Ethene → resin and fibre"
+	quest.305FF5D97CC73B04.quest_desc: [
+		"The &eResin Reactor&r makes two things from ethene: with 100 mB of oxygen, 200 mB of ethene give 250 mB of Epoxy Resin; with a string, two Precursor Fibre."
+		""
+		"Ethene comes from a Mekanism Pressurized Reaction Chamber, oxygen from an Electrolytic Separator."
+		""
+		"It is 3 × 4 × 3 blocks of Titanium Casing; the centre blocks of the second and third layer may be anything."
+	]
+	quest.4BDFF7FA9CE9A3E9.quest_desc: ["&ePrecursor Fibre&r is the plastic fibre that becomes carbon fibre."]
+	quest.2CA1A23A34E9513E.quest_subtitle: "Fibre → carbon fibre"
+	quest.2CA1A23A34E9513E.quest_desc: [
+		"The &eCarbon Oven&r bakes the fibre under argon until only carbon is left: a Precursor Fibre and 50 mB of argon give Carbon Fibre in 10 seconds, at 256 FE/t."
+		""
+		"It is 5 × 3 × 3 blocks of Titanium Casing; the three middle blocks of the middle layer may be anything."
+	]
+	quest.5659EEB4BFFC6074.quest_desc: ["Make four &eCarbon Fibre&r for one composite."]
+	quest.11E707ACE6221A4C.quest_subtitle: "Fibre + resin → composite"
+	quest.11E707ACE6221A4C.quest_desc: [
+		"The &eAutoclave&r cures fibre and resin under heat and pressure: four Carbon Fibre and 250 mB of Epoxy Resin give a Carbon Composite in 20 seconds, at 256 FE/t."
+		""
+		"It is 5 × 3 × 3 blocks of Titanium Casing; the three middle blocks of the middle layer may be anything."
+	]
+	quest.7190FF2419C37214.quest_subtitle: "Goal: composites"
+	quest.7190FF2419C37214.quest_desc: ["A &eCarbon Composite&r: lighter than aluminium and stronger than steel."]
 }

@@ -20,6 +20,12 @@ the sand is split into two bins, one with the ilmenite concentrate and one with 
 
 In the game, most sand holds no ilmenite. While it works, the drum turns and the magnet light pulses.
 
+## Crafting
+
+<Since version="0.22.0" />
+
+<RecipeFor id="fabcore:magnet_separator" />
+
 ## Building it
 
 <GameScene zoom="3.0" interactive={true}>

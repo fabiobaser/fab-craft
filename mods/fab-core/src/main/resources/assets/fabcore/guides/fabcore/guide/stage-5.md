@@ -22,7 +22,7 @@ The Leaching Plant and the Electrolytic Cell also make magnesium from brine. Sta
 The machines are built from <ItemLink id="fabcore:steel_casing" />, the Calciner also from
 <ItemLink id="fabcore:refractory_bricks" />.
 
-The [Cable Coater](machines/cable_coater.md) sheathes copper wire in vulcanized rubber: <ItemLink id="fabcore:insulated_copper_wire" />.
+The [Cable Coater](machines/cable_coater.md) sheathes copper wire in vulcanized rubber: <ItemLink id="fabcore:insulated_copper_wire" />. Build it first: the controllers of the other machines of stages 5 to 7 need this wire. Its rubber comes from the [Vulcanizer](machines/vulcanizer.md) of stage 4.
 
 What this stage unlocks:
 

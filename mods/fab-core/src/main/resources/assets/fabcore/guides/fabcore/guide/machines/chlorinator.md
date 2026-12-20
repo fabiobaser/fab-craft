@@ -27,6 +27,10 @@ strongly in moist air.
 In the game, the Chlorinator takes chlorine as a Mekanism gas and runs on FE. While it works, the sight glass on the
 column flickers with the glow of the bed and the status light pulses.
 
+## Crafting
+
+<RecipeFor id="chlorinator" />
+
 ## Building it
 
 <GameScene zoom="2.2" interactive={true}>

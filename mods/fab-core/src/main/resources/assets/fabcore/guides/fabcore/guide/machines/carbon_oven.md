@@ -24,6 +24,10 @@ a hair and stronger than steel for its weight. It is wound onto a spool at the o
 In the game, the oven takes argon and FE. While it works, the white fibre unwinds from one spool and the black fibre
 winds onto the other, and the windows of the three heating zones glow one after another.
 
+## Crafting
+
+<RecipeFor id="carbon_oven" />
+
 ## Building it
 
 <GameScene zoom="1.8" interactive={true}>

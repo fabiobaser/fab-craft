@@ -1,0 +1,283 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "fab_crops"
+	group: "79022B624E8D35AB"
+	icon: {
+		id: "fabcrops:crop_sticks"
+	}
+	id: "52A86FE712F90352"
+	images: [ ]
+	order_index: 0
+	quest_enhance_decorative_lines: [ ]
+	quest_enhance_hidden_dependency_lines: [ ]
+	quest_links: [ ]
+	quests: [
+		{
+			id: "02BB087250D731E4"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "68E34EC6766A71C8"
+				item: {
+					components: {
+						"guideme:guide_id": "fabcrops:guide"
+					}
+					count: 1
+					id: "guideme:guide"
+				}
+				type: "item"
+			}]
+			shape: "circle"
+			size: 1.5d
+			tasks: [{
+				id: "73EF4CD776BA7D8E"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["02BB087250D731E4"]
+			id: "191765DA7AC6439B"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 8
+				id: "790B3A6F5BFD258C"
+				item: {
+					count: 1
+					id: "minecraft:bone_meal"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				count: 8L
+				id: "54BD3FED53C910E9"
+				item: { count: 1, id: "fabcrops:crop_sticks" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["191765DA7AC6439B"]
+			id: "0894716A49321DAE"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 16
+				id: "376962FB29D92800"
+				item: {
+					count: 1
+					id: "minecraft:bone_meal"
+				}
+				type: "item"
+			}]
+			size: 1.25d
+			tasks: [{
+				id: "08090C2434E06EF3"
+				item: { count: 1, id: "fabcrops:seed" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["191765DA7AC6439B"]
+			id: "4E2D0C5106F97023"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "30460E7D29C94A09"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				count: 16L
+				id: "7652672706D94D67"
+				item: { count: 1, id: "minecraft:bone_meal" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["191765DA7AC6439B"]
+			id: "111373E64E210E3C"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "24906BAA576C3F3D"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				count: 4L
+				id: "541F4D3050014785"
+				item: { count: 1, id: "fabcrops:plant_fiber" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["111373E64E210E3C"]
+			id: "01355D2073DB5DEB"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "2CCC6B7F105D4DFF"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 2L
+				id: "47873168352D7D59"
+				item: { count: 1, id: "fabcrops:mulch" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0894716A49321DAE"]
+			id: "63776A420E834FD0"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "251D30A77539721E"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				id: "25BE277D55725C06"
+				item: { count: 1, id: "fabcrops:spade" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0894716A49321DAE"]
+			id: "2D4A35EB3E741781"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "226628DD4143189C"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "3C350D9D07B0617B"
+				item: { count: 1, id: "fabcrops:seed_cabinet" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0894716A49321DAE"]
+			id: "281B2F6E65B4519F"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					count: 16
+					id: "3CBA08EC2F2B5535"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+				}
+				{
+					id: "4A7C19E25B3D0F86"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [{
+				id: "63A4560B4C4E04E1"
+				item: { count: 1, id: "fabcrops:crop_analyzer" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["281B2F6E65B4519F"]
+			id: "641974C149112860"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "69EB095E7F85144D"
+				type: "xp"
+				xp: 10
+			}]
+			shape: "gear"
+			tasks: [{
+				id: "4CCE706A53A04ED5"
+				type: "checkmark"
+			}]
+			x: 7.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["281B2F6E65B4519F"]
+			icon: {
+				id: "minecraft:dandelion"
+			}
+			id: "35247F2599A76DD1"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 16
+				id: "1CEC11871DF2529C"
+				item: {
+					count: 1
+					id: "fabcrops:crop_sticks"
+				}
+				type: "item"
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				count: 4L
+				id: "7C407191A60D71A9"
+				item: { count: 1, id: "fabcore:latex" }
+				type: "item"
+			}]
+			x: 10.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0894716A49321DAE"]
+			id: "26F71C184A5975C7"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "17E83568135B1723"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				id: "026925854B9849F0"
+				item: { count: 1, id: "mysticalagriculture:inferium_farmland" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["26F71C184A5975C7"]
+			id: "0E87701076EC5498"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "5B2D324A539B7302"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "36F65BA719CE6069"
+				item: { count: 1, id: "mysticalagriculture:prudentium_farmland" }
+				type: "item"
+			}]
+			x: 10.5d
+			y: 3.0d
+		}
+	]
+}

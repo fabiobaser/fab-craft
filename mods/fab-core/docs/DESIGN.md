@@ -19,7 +19,7 @@ Fab Core holds what more than one mod of the modpack could use.
 | Metalworking Bench (metal parts by hand) | **Built** (0.21.0) | Seen in the development client; not yet in the playground. See [Metalworking Bench](#metalworking-bench) |
 | Recipe dump for the wiki | **Built** | See [Recipe dump](#recipe-dump) |
 | Machine Projector (hologram item for building multiblocks) | **Built** | Seen in the development client with the machines of the playground; see [Machine Projector](#machine-projector) |
-| Controller recipes and quest book | **Built** (stages 1–4, 0.18.0) | Crafting recipes for the 24 controllers of stages 1–4; the FTB Quests chapters of stages 1–4 are in the playground. See [Quest book and controller recipes](#quest-book-and-controller-recipes) |
+| Controller recipes and quest book | **Built** (recipes of stages 1–4 in 0.18.0, of stages 5–7 in 0.22.0; chapters of stages 1–7) | Crafting recipes for the 43 controllers of stages 1–7 (stages 5–7 in 0.22.0); the FTB Quests chapters of stages 1–7 are in the modpack. See [Quest book and controller recipes](#quest-book-and-controller-recipes) |
 | Shared items | **Open** | Which further items, and which mods use them |
 
 ## Primitive stages
@@ -168,7 +168,7 @@ The modpack's technology follows a plan by material, in stages, each opened by a
   - **Puddling Furnace:** pig iron → wrought iron, the way to tough iron before Bessemer. Wrought iron is a new material of Fab Core; **Open** what needs it (for example the Riveted Iron Casing or chains).
   - **Rod Mill:** a steam-driven rolling stand rolls iron into rods with a better yield than the hand recipe. **Open:** whether the hand recipe stays, and how it differs from the Extrusion Press of stage 5 (one form per machine).
   - **Coal coke dust:** a recipe in the Jaw Crusher, coal coke → coal coke dust, for the Sinter Plant.
-  - **Machine Shop:** lathes and milling machines on a steam-driven line shaft make steel into gears, shafts and bolts, and a new item **Machine Parts** (`fabcore:machine_parts`): 2 steel plates → 1 steel gear (the gear form of FTB Materials); steel gear + 2 steel rods + 2 bolts → Machine Parts. The controller recipes of all stage 5 machines need Machine Parts; the Steel Casing stays at plates and rods. **Open:** whether bolts become an item of their own or the recipe goes without them.
+  - **Machine Shop:** lathes and milling machines on a steam-driven line shaft make steel into gears, shafts and bolts, and a new item **Machine Parts** (`fabcore:machine_parts`): 2 steel plates → 1 steel gear (the gear form of FTB Materials); steel gear + 2 steel rods + 2 bolts → Machine Parts. The controller recipes of all stage 5 machines need Machine Parts; the Steel Casing stays at plates and rods. Until the Machine Shop exists, steel gears stand in for them. **Open:** whether bolts become an item of their own or the recipe goes without them.
   - **By-products of the Coking Oven:** besides coke it gives coke oven gas and coal tar. The gas is fuel for the Boiler and the Hot Blast Stove, so the Boiler gets a port for fuel gas. **Decided:** coke oven gas and blast furnace gas are Mekanism chemicals (liquids are fluids, gases are chemicals). The coal tar becomes pitch; pitch + coal coke dust make a **carbon anode**, which the Electrolytic Cell of stage 5 takes instead of the graphite ingot for aluminium (as in the Hall-Héroult process), so the tar leads into stage 5.
   - **Hoffmann Kiln** (ring kiln): burns Fire Bricks and Refractory Bricks in bulk, with solid fuel; not a steam machine, but of the same era. Inputs: unfired fire bricks → fire bricks, and fire bricks + quicklime → refractory bricks, in batches of 8. The hand recipes stay, so the kiln is not needed to start; it gives about twice as much (5 fire bricks + 4 quicklime → 8 refractory bricks instead of 4).
 - **Decided:** No Surface Condenser and no exhaust steam loop: the steam machines use their steam up. Also left out: a steam stamp battery (it would take the higher ore yield away from the later ore processing), a steam pump, a steam saw mill and a steam turbine for electricity.
@@ -190,7 +190,7 @@ The modpack has no source of rubber yet (Mekanism, MDG, Create and FTB Materials
   | 6 | Polymerization Reactor, 3 × 4 × 3 | 500 mB ethene (Mekanism) + 256 FE/t → 2 Raw Rubber, 10 s: synthetic rubber, which adds to the crop late, so the crop stays needed for a long time; it still goes through the Mixing Mill and the Vulcanizer |
 
 - **Decided:** Carbon Black comes from the by-products of the Coking Oven (coal tar or coke oven gas), so the tar has a second use besides pitch. **Planned (interim):** until the by-products are built, the Coking Oven gives Carbon Black as a 25 % by-product of coke.
-- **Decided:** what needs rubber: Raw Rubber gives the first seals and belts; in stage 4 the steam machines need seals (recipes of Boiler and Blowing Engine, for example); in stage 5 insulated wire is required for the machines and generators; rubber also makes Create belts (**Built:** 6 Raw Rubber → 2 belt connectors, only with Create). **Built (0.18.0):** the seals of the steam machines: the controller recipes of the Boiler and the Blowing Engine take Raw Rubber. **Open:** the insulated wire in the stage 5 recipes, which have no controller recipes yet.
+- **Decided:** what needs rubber: Raw Rubber gives the first seals and belts; in stage 4 the steam machines need seals (recipes of Boiler and Blowing Engine, for example); in stage 5 insulated wire is required for the machines and generators; rubber also makes Create belts (**Built:** 6 Raw Rubber → 2 belt connectors, only with Create). **Built (0.18.0):** the seals of the steam machines: the controller recipes of the Boiler and the Blowing Engine take Raw Rubber. **Built (0.22.0):** the insulated wire in the controller recipes of stages 5–7, two in each, except the Cable Coater, which makes it.
 - **Decided:** sulfur comes from the sulfur ore of FTB Materials (enabled in the instance's config, also in the Nether): by hand before the steam stage, then in the Jaw Crusher (**Planned:** sulfur gem → 2 sulfur dust; the Mixing Mill takes any `#c:dusts/sulfur`). Later MDG gives sulfur too, as a by-product of desulfurizing diesel. **Open:** whether FTB Materials generates the ore in the world; the user leaves it open until the world generation of the modpack is checked as a whole.
 - **Decided:** all rubber items are in Fab Core, Latex included: `fabcore:latex`, `fabcore:raw_rubber`, `fabcore:rubber_compound`, `fabcore:vulcanized_rubber`, `fabcore:carbon_black`, `fabcore:insulated_copper_wire`. Fab Core does not depend on Fab Crops; the crop file of the Rubber Dandelion is in Fab Crops.
 - **Built** (0.15.0): the six items with placeholder textures (`rubber_materials.py`), the tags `c:rubbers` (Raw Rubber) and `c:dusts/carbon_black`, and the Create belt recipe below; game test `MaterialsGameTests.rawRubberIsTheOnlyCommonRubber`.
@@ -199,12 +199,12 @@ The modpack has no source of rubber yet (Mekanism, MDG, Create and FTB Materials
 
 ### Quest book and controller recipes
 
-- **Decided (user, 2026-12-19):** the modpack has an FTB Quests book with one chapter per tech stage, in the chapter group "Tech Stages". It belongs to the modpack: its files are only in the playground instance (`config/ftbquests/quests`), not in this repository.
+- **Decided (user, 2026-12-19):** the modpack has an FTB Quests book with one chapter per tech stage, in the chapter group "Tech Stages". It belongs to the modpack: its files are in `modpack/overrides/config/ftbquests/quests`, which the playground instance's `config` folder links to.
 - **Decided (user):** the quests are very detailed: one quest per multiblock (task: the controller item), and one per intermediate product of the chain (chunks, clusters, Fire Clay, moulds, ground and roasted ore, bloom, sinter, pig iron …) and per building block (Copper-Bound Planks, Riveted Iron Casing, hatches …). The rubber of stage 2 (Latex, Coagulation Vat, Raw Rubber) is required, since the Boiler and the Blowing Engine need it; the rubber machines of stage 4 are optional.
 - **Decided (user):** a stage's chapter opens with the gate machine of the stage before: its first quest depends on the gate quest (Clay Kiln → stage 2, Foundry → stage 3, Hammer Mill → stage 4). Progression mode is linear.
 - **Decided (user):** rewards are helper items (charcoal, coal, clay, shafts, a hand crank, the guide book …) and some XP, never a controller.
 - **Decided (user):** the multiblock controllers get crafting recipes, each only from materials of its own stage or an earlier one; gate machines cost a bit more, and nothing before the Hammer Mill needs iron. The Boiler and the Blowing Engine take Raw Rubber as their seals.
-- **Built (0.18.0; game tests `everyControllerOfStagesOneToFourHasARecipe`, `fireBricksAndCopperMakeTheCrucibleFurnace`; not yet seen in game):** shaped recipes in `data/fabcore/recipe/controller/<machine>.json`. Each has the condition `neoforge:item_exists` for its controller, since most MBD2 definitions are only in the playground instance, and those with a Create shaft or belt also `mod_loaded` `create`. Legend: L stripped log (`c:stripped_logs`), P planks, W cobblestone wall, T stone bricks, S Create shaft, F Fire Bricks, c copper ingot, C Copper-Bound Planks, b bronze ingot, p bronze plate, g bronze gear, Z Bronze-Bound Planks, i iron plate, r iron rod, R Riveted Iron Casing, Q Refractory Bricks, s Raw Rubber.
+- **Built (0.18.0; game tests `everyControllerHasARecipe`, `fireBricksAndCopperMakeTheCrucibleFurnace`; not yet seen in game):** shaped recipes in `data/fabcore/recipe/controller/<machine>.json`. Each has the condition `neoforge:item_exists` for its controller, since most MBD2 definitions are only in the playground instance, and those with a Create shaft or belt also `mod_loaded` `create`. Legend: L stripped log (`c:stripped_logs`), P planks, W cobblestone wall, T stone bricks, S Create shaft, F Fire Bricks, c copper ingot, C Copper-Bound Planks, b bronze ingot, p bronze plate, g bronze gear, Z Bronze-Bound Planks, i iron plate, r iron rod, R Riveted Iron Casing, Q Refractory Bricks, s Raw Rubber.
 
   | Stage | Machine | Pattern | Other keys |
   |---|---|---|---|
@@ -232,9 +232,36 @@ The modpack has no source of rubber yet (Mekanism, MDG, Create and FTB Materials
   | 4 | Bessemer Converter (gate) | `RiR / QKQ / RQR` | K cauldron |
   | 4 | Rubber Mixing Mill | `RiR / rsr / RRR` | |
   | 4 | Vulcanizer | `RRR / iKi / RsR` | K cauldron |
-- **Open:** the controller recipes of stages 5–7.
+- **Built (0.22.0, agreed 2026-12-20; game tests `everyControllerHasARecipe`, `insulatedWireAndSteelMakeTheLeachingPlant`; not yet seen in game):** the controller recipes of stages 5–7, in `data/fabcore/recipe/controller/<machine>.json` like those of stages 1–4, in the style of stages 1–4: the stage's casing, a plate of the stage's metal and one part that shows what the machine does. Every electric machine takes two Insulated Copper Wire (W), as decided under "Rubber"; the Cable Coater, which makes the wire, takes copper wire and Vulcanized Rubber instead, so it is built first. Steel gears (g) stand in for the Machine Parts of the Machine Shop until it exists. Gate machines cost a bit more (steel beams, a metal block). Legend besides the one above: E Steel Casing, p steel plate, g steel gear, B Steel Beam, w copper wire, v Vulcanized Rubber, W Insulated Copper Wire, L Aluminium Casing, a aluminium plate, f Aluminium Profile, T Titanium Casing, t titanium plate, y graphite ingot, c copper block, I iron block, s steel block, G glass, K cauldron, O blast furnace, F furnace, P piston, A anvil, X grindstone.
+
+  | Stage | Machine | Pattern |
+  |---|---|---|
+  | 5 | Cable Coater | `EpE / wvw / EgE` |
+  | 5 | Ball Mill | `EgE / WXW / EEE` |
+  | 5 | Leaching Plant | `EGE / WKW / EpE` |
+  | 5 | Calciner | `EpE / WOW / QQQ` |
+  | 5 | Extrusion Press | `EPE / WgW / EAE` |
+  | 5 | Electrolytic Cell (gate) | `BcB / WKW / EyE` |
+  | 6 | Magnet Separator | `LaL / WIW / LLL` |
+  | 6 | Slag Furnace | `LaL / WOW / QQQ` |
+  | 6 | Chlorinator | `LGL / WKW / LaL` |
+  | 6 | Kroll Reactor | `LfL / WKW / LgL` |
+  | 6 | Rolling Mill | `LgL / sWs / LLL` |
+  | 6 | Polymerization Reactor | `LGL / WKW / LLL` |
+  | 6 | Vacuum Remelter (gate) | `fLf / WOW / BsB` |
+  | 7 | Arc Furnace | `TyT / WOW / QQQ` |
+  | 7 | Siemens Reactor | `TGT / WyW / TtT` |
+  | 7 | Crystal Puller | `TtT / WGW / TfT` |
+  | 7 | Resin Reactor | `TGT / WKW / TtT` |
+  | 7 | Carbon Oven | `TtT / WFW / TTT` |
+  | 7 | Autoclave | `TtT / WKW / TTT` |
+
+  - **Decided (user, 2026-12-20):** every electric controller takes Insulated Copper Wire, so the Rubber Mixing Mill and the Vulcanizer of stage 4 are needed for stage 5; their quests are no longer optional, and the electric machines of stage 5 depend on the Insulated Copper Wire quest.
+  - **Decided (user, 2026-12-20):** steel gears stand in for Machine Parts until the Machine Shop exists; then the recipes of stage 5 change to Machine Parts.
 - **Open (found while designing the recipes):** a plain furnace still smelts raw iron, and Create, Mekanism and FTB Materials have their own ways to iron ingots, which skip the Bloomery chain of stage 3. This is for the modpack to decide.
-- **Built (in the playground, not yet seen in game):** the chapters of stages 1–4, 78 quests.
+- **Built (in the playground, not yet seen in game):** the chapters of stages 1–4, 73 quests.
+- **Built (2026-12-20, not yet seen in game; texts and rewards by Claude, Open until the user has checked them):** the chapters of stages 5–7, 51 quests, in the same style: one quest per machine, intermediate product, casing and hatch. Stage 5 opens with the Bessemer Converter and adds the Energy, Fluid and Chemical Input Hatches (electricity from Mekanism Generators and Mekanism Diesel Generators); stage 6 opens with the Electrolytic Cell, stage 7 with the Vacuum Remelter. Stage 7 has no gate machine; its chapter ends in two goals, the Silicon Boule and the Carbon Composite. The Cable Coater, the Insulated Copper Wire and the Polymerization Reactor are optional.
+- **Open (found while writing the chapters of stages 5–7):** argon (Kroll Reactor, Carbon Oven, Crystal Puller) has no source in the modpack while the Air Separator is left out, and the quests do not say where Bauxite Dust and Graphite Ingots come from; they point to EMI.
 
 ## Multiblocks
 

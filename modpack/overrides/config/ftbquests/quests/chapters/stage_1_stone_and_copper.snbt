@@ -7,26 +7,13 @@
 		id: "fabcore:clay_kiln"
 	}
 	id: "16C57D003DE0A094"
-	images: [{
-		click_action: "none:quest_enhance:text_v3:1.0:17:minecraft:defaultMoin"
-		height: 0.3055555555555556d
-		id: "51E97CBDC0313952"
-		image: ""
-		quest_enhance_exclude_from_box_selection: 0b
-		rotation: 0.0d
-		width: 0.6111111111111112d
-		x: -4.5d
-		y: 2.0d
-	}]
+	images: [ ]
 	order_index: 0
 	quest_enhance_decorative_lines: [ ]
 	quest_enhance_hidden_dependency_lines: [ ]
 	quest_links: [ ]
 	quests: [
 		{
-			icon: {
-				id: "minecraft:raw_copper"
-			}
 			id: "3A382258B6FCB42B"
 			quest_enhance_disable_scroll_paging: false
 			rewards: [{
@@ -46,8 +33,8 @@
 				id: "5A26C5BCA7609FC2"
 				type: "checkmark"
 			}]
-			x: -2.25d
-			y: 0.0d
+			x: -1.5d
+			y: -1.5d
 		}
 		{
 			dependencies: ["126E672099B45051"]
@@ -329,60 +316,6 @@
 			}]
 			x: 16.0d
 			y: -1.5d
-		}
-		{
-			id: "5CE3099FCC42380F"
-			quest_enhance_disable_scroll_paging: false
-			rewards: [
-				{
-					command: "/ftbeconomyadmin player-account balance add @p 10"
-					disable_reward_screen_blur: true
-					icon: {
-						components: {
-							"ftbquests:icon": "ftbeconomy:icons/ftbcoin"
-						}
-						id: "ftbquests:custom_icon"
-					}
-					id: "1C3BD2C5D61738AF"
-					silent: true
-					type: "command"
-				}
-				{
-					auto: "enabled"
-					description: "moin"
-					id: "0B7CCC091F90906C"
-					type: "toast"
-				}
-			]
-			tasks: [{
-				id: "7BBE868C63C87C18"
-				type: "checkmark"
-			}]
-			x: 0.5d
-			y: 3.5d
-		}
-		{
-			id: "1E5D87B8614F25FD"
-			quest_enhance_disable_scroll_paging: false
-			tasks: [{
-				entity: "minecraft:bee"
-				id: "6D5B394D9A230A04"
-				type: "kill"
-				value: 100L
-			}]
-			x: -1.5d
-			y: -2.5d
-		}
-		{
-			id: "619060323E4974A0"
-			quest_enhance_disable_scroll_paging: false
-			tasks: [{
-				id: "124D8381EC832242"
-				item: { count: 1, id: "minecraft:stripped_oak_log" }
-				type: "item"
-			}]
-			x: -2.5d
-			y: 4.5d
 		}
 	]
 }

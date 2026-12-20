@@ -19,6 +19,12 @@ grows out of the melt, up to two metres long. It is later sawn into thin wafers,
 In the game, the Crystal Puller needs argon. While it works, the boule rises slowly in the window of the pull chamber
 and turns, and the melt glows in the viewport.
 
+## Crafting
+
+<Since version="0.22.0" />
+
+<RecipeFor id="fabcore:crystal_puller" />
+
 ## Building it
 
 <GameScene zoom="1.8" interactive={true}>

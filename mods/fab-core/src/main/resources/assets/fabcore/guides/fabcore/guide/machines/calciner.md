@@ -26,6 +26,10 @@ at the end of the line pulls the gas through the whole plant.
 In the game, the Calciner runs on FE. While it works, the refractory lining glows behind the inspection window, the fan
 turns and the status lamp blinks.
 
+## Crafting
+
+<RecipeFor id="calciner" />
+
 ## Building it
 
 <GameScene zoom="1.8" interactive={true}>

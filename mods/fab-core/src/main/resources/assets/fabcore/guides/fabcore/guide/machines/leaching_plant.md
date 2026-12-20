@@ -27,6 +27,10 @@ hydrochloric acid dissolves that into magnesium chloride. This is the old Dow pr
 In the game, sodium (a Mekanism gas) stands for the caustic soda. While it works, the stirrer in the digester turns, the
 rake in the settling tank goes round and the status lamp blinks.
 
+## Crafting
+
+<RecipeFor id="leaching_plant" />
+
 ## Building it
 
 <GameScene zoom="2.2" interactive={true}>

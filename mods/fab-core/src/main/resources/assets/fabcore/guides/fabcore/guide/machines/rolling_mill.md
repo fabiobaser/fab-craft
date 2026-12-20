@@ -25,6 +25,10 @@ Rods are rolled into wire the same way, through rolls with grooves of shrinking 
 In the game, the Rolling Mill runs on FE. While it works, the work and backup rolls and the roller tables turn, and the
 status light pulses.
 
+## Crafting
+
+<RecipeFor id="rolling_mill" />
+
 ## Building it
 
 <GameScene zoom="1.8" interactive={true}>

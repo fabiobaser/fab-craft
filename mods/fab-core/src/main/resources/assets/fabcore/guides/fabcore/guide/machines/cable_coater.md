@@ -22,6 +22,12 @@ insulated with rubber in just this way.
 
 In the game, the Cable Coater runs on electricity (FE). While it works, its two reels turn.
 
+## Crafting
+
+<RecipeFor id="cable_coater" />
+
+Build it first: the controller of every other electric machine needs two <ItemLink id="fabcore:insulated_copper_wire" />.
+
 ## Building it
 
 <GameScene zoom="1.8" interactive={true}>

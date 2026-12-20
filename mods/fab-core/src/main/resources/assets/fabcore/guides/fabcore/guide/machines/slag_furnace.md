@@ -24,6 +24,10 @@ stays in a molten slag that floats on top. The slag is tapped and set: it holds 
 In the game, the furnace runs on FE. Titanium ore needs no separation and gives more slag. While it works, the arcs
 flicker under the electrodes, the electrodes twitch, the sight window glows and slag pours from the tap.
 
+## Crafting
+
+<RecipeFor id="slag_furnace" />
+
 ## Building it
 
 <GameScene zoom="2.2" interactive={true}>

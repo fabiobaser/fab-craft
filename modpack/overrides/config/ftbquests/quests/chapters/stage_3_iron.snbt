@@ -14,6 +14,7 @@
 	quest_links: [ ]
 	quests: [
 		{
+			dependencies: ["32F5CF2015250D88"]
 			icon: {
 				id: "minecraft:iron_ingot"
 			}
@@ -34,10 +35,11 @@
 				id: "6D05D4F35C8139BC"
 				type: "checkmark"
 			}]
-			x: 0.0d
+			x: -3.0d
 			y: 0.0d
 		}
 		{
+			dependencies: ["5025F622AE9F97E5"]
 			id: "728AA9AA9E48008B"
 			quest_enhance_disable_scroll_paging: false
 			rewards: [{
@@ -54,8 +56,8 @@
 				item: { count: 1, id: "fabcore:edge_runner_mill" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: -2.0d
+			x: 0.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["728AA9AA9E48008B"]
@@ -72,10 +74,11 @@
 				item: { count: 1, id: "fabcore:ground_iron_ore" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: -2.0d
+			x: 2.0d
+			y: -1.5d
 		}
 		{
+			dependencies: ["6B75CA5D29C596EA"]
 			id: "66B3FA9721164FC8"
 			quest_enhance_disable_scroll_paging: false
 			rewards: [{
@@ -93,9 +96,10 @@
 				type: "item"
 			}]
 			x: 4.0d
-			y: -4.0d
+			y: -1.5d
 		}
 		{
+			dependencies: ["66B3FA9721164FC8"]
 			id: "11BBF187A439A8A0"
 			quest_enhance_disable_scroll_paging: false
 			rewards: [{
@@ -110,7 +114,7 @@
 				type: "item"
 			}]
 			x: 6.0d
-			y: -2.0d
+			y: -1.5d
 		}
 		{
 			id: "487A44B3E3656653"
@@ -126,10 +130,11 @@
 				item: { count: 1, id: "minecraft:calcite" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: 2.0d
+			x: 4.0d
+			y: 0.0d
 		}
 		{
+			dependencies: ["5025F622AE9F97E5"]
 			id: "48C0315D88FF664A"
 			quest_enhance_disable_scroll_paging: false
 			rewards: [{
@@ -146,8 +151,8 @@
 				item: { count: 1, id: "fabcore:lime_kiln" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: 4.0d
+			x: 0.0d
+			y: 1.5d
 		}
 		{
 			dependencies: [
@@ -168,7 +173,7 @@
 				type: "item"
 			}]
 			x: 4.0d
-			y: 2.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["566B36E65160F3C2"]
@@ -189,10 +194,14 @@
 				item: { count: 1, id: "fabcore:refractory_bricks" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: 4.0d
+			x: 4.0d
+			y: 3.0d
 		}
 		{
+			dependencies: [
+				"11BBF187A439A8A0"
+				"566B36E65160F3C2"
+			]
 			id: "641FF26516993965"
 			quest_enhance_disable_scroll_paging: false
 			rewards: [{
@@ -210,10 +219,10 @@
 				type: "item"
 			}]
 			x: 6.0d
-			y: 0.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["566B36E65160F3C2"]
+			dependencies: ["641FF26516993965"]
 			id: "6E8818BD77FCBCF2"
 			quest_enhance_disable_scroll_paging: false
 			rewards: [{
@@ -228,9 +237,10 @@
 				type: "item"
 			}]
 			x: 8.0d
-			y: 0.0d
+			y: 1.5d
 		}
 		{
+			dependencies: ["6E8818BD77FCBCF2"]
 			id: "145107D6A93A8D69"
 			quest_enhance_disable_scroll_paging: false
 			rewards: [{
@@ -245,14 +255,11 @@
 				item: { count: 1, id: "fabcore:hammer_mill" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: -2.0d
+			x: 10.5d
+			y: 1.5d
 		}
 		{
-			dependencies: [
-				"145107D6A93A8D69"
-				"6E8818BD77FCBCF2"
-			]
+			dependencies: ["145107D6A93A8D69"]
 			id: "051F009ADCBC075D"
 			quest_enhance_disable_scroll_paging: false
 			rewards: [{
@@ -266,8 +273,8 @@
 				item: { count: 1, id: "minecraft:iron_ingot" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: 0.0d
+			x: 13.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["051F009ADCBC075D"]
@@ -284,8 +291,8 @@
 				item: { count: 1, id: "ftbmaterials:iron_plate" }
 				type: "item"
 			}]
-			x: 12.0d
-			y: -1.0d
+			x: 15.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["051F009ADCBC075D"]
@@ -302,8 +309,8 @@
 				item: { count: 1, id: "ftbmaterials:iron_rod" }
 				type: "item"
 			}]
-			x: 12.0d
-			y: 1.0d
+			x: 15.0d
+			y: 2.5d
 		}
 		{
 			dependencies: ["051F009ADCBC075D"]
@@ -320,7 +327,7 @@
 				item: { count: 1, id: "fabcore:machine_projector" }
 				type: "item"
 			}]
-			x: 12.0d
+			x: 13.0d
 			y: 3.0d
 		}
 		{
@@ -345,8 +352,8 @@
 				item: { count: 1, id: "fabcore:riveted_iron_casing" }
 				type: "item"
 			}]
-			x: 14.0d
-			y: 0.0d
+			x: 17.0d
+			y: 1.5d
 		}
 	]
 }

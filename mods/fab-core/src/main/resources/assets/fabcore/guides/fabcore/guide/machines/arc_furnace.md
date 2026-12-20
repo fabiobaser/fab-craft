@@ -28,6 +28,10 @@ far too impure for chips. The [Siemens Reactor](siemens_reactor.md) purifies it.
 In the game, the Arc Furnace needs more power than any other machine. While it works, the arcs flicker, the electrodes
 twitch, the tap glows and the status light pulses.
 
+## Crafting
+
+<RecipeFor id="arc_furnace" />
+
 ## Building it
 
 <GameScene zoom="2.2" interactive={true}>

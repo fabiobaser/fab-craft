@@ -19,6 +19,12 @@ In the game, the Polymerization Reactor runs on electricity (FE). Its rubber is 
 [Coagulation Vat](../stage-2/coagulation-vat.md) and still has to go through the [Rubber Mixing Mill](../stage-4/rubber-mixing-mill.md) and
 the [Vulcanizer](../stage-4/vulcanizer.md). While it works, the stirrer motor turns.
 
+## Crafting
+
+<Since version="0.22.0" />
+
+<RecipeFor id="fabcore:polymerization_reactor" />
+
 ## Building it
 
 <GameScene zoom="2.2" interactive={true}>

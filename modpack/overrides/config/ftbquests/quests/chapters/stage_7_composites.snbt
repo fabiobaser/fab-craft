@@ -1,0 +1,273 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "stage_7_composites"
+	group: "1DFB26784C8484F1"
+	icon: {
+		id: "fabcore:crystal_puller"
+	}
+	id: "4CF1FC5AA714F66B"
+	images: [ ]
+	order_index: 6
+	quest_enhance_decorative_lines: [ ]
+	quest_enhance_hidden_dependency_lines: [ ]
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["7825AF143651A06A"]
+			icon: {
+				id: "fabcore:carbon_composite"
+			}
+			id: "0516CA6A44FF7943"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "67A5FB3E5506C46C"
+				type: "xp"
+				xp: 100
+			}]
+			shape: "circle"
+			size: 1.5d
+			tasks: [{
+				id: "0EC97A2BD7D0B150"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0516CA6A44FF7943"]
+			id: "439BD8AF62B0347A"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "4DE1129FE8483E2A"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "5A2895719826DD4F"
+				item: { count: 1, id: "fabcore:exhaust_port" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"0516CA6A44FF7943"
+				"439BD8AF62B0347A"
+			]
+			id: "02FE8EFF042283D3"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "375AB3FF2B46362A"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "3366995B9FE6FF23"
+				item: { count: 1, id: "fabcore:arc_furnace" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["02FE8EFF042283D3"]
+			id: "14CF58A607CDB0CD"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "639B30C679B7B6A8"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				count: 4L
+				id: "6E6052B4D987833C"
+				item: { count: 1, id: "fabcore:metallurgical_silicon" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["14CF58A607CDB0CD"]
+			id: "2ED2A8E23771AFCD"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "0794A637D68FF2C6"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "5A501B5D2A19F5C8"
+				item: { count: 1, id: "fabcore:siemens_reactor" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["2ED2A8E23771AFCD"]
+			id: "043A66CA06DA5385"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "20DBED27DAF4FB5F"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				count: 4L
+				id: "2C088AE54B75DF86"
+				item: { count: 1, id: "fabcore:polysilicon" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["043A66CA06DA5385"]
+			id: "58DCD09BEFAB84DC"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "41F30FCD24B27738"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "3A90E1D45089A67D"
+				item: { count: 1, id: "fabcore:crystal_puller" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["58DCD09BEFAB84DC"]
+			id: "0C11AC0C35E23587"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "05F12C449A176064"
+				type: "xp"
+				xp: 300
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "6DDB59260CE84284"
+				item: { count: 1, id: "fabcore:silicon_boule" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["0516CA6A44FF7943"]
+			id: "305FF5D97CC73B04"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "298A33D6C499BF57"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "6DB24D9FC4B04AF7"
+				item: { count: 1, id: "fabcore:resin_reactor" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["305FF5D97CC73B04"]
+			id: "4BDFF7FA9CE9A3E9"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "19910E09DABE6A10"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				count: 8L
+				id: "4C478AEB72202F49"
+				item: { count: 1, id: "fabcore:precursor_fibre" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["4BDFF7FA9CE9A3E9"]
+			id: "2CA1A23A34E9513E"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "7BDDA73A534DC468"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "057CE044B2EF5CE8"
+				item: { count: 1, id: "fabcore:carbon_oven" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["2CA1A23A34E9513E"]
+			id: "5659EEB4BFFC6074"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "41D2DC57CB4C12B8"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				count: 4L
+				id: "27D21B6F71F13134"
+				item: { count: 1, id: "fabcore:carbon_fibre" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"5659EEB4BFFC6074"
+				"305FF5D97CC73B04"
+			]
+			id: "11E707ACE6221A4C"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "7FE470E73E679729"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "1F2E1B12EAA24BB2"
+				item: { count: 1, id: "fabcore:autoclave" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["11E707ACE6221A4C"]
+			id: "7190FF2419C37214"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "66899812C0077453"
+				type: "xp"
+				xp: 300
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "33E3998EE3D42560"
+				item: { count: 1, id: "fabcore:carbon_composite" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 1.5d
+		}
+	]
+}

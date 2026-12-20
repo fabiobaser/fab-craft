@@ -27,6 +27,10 @@ grown as thick as an arm. They are broken into chunks of polysilicon.
 In the game, both steps happen in one machine, with hydrogen chloride and hydrogen as Mekanism gases. While it works,
 the silicon rods glow and pulse behind the viewing port.
 
+## Crafting
+
+<RecipeFor id="siemens_reactor" />
+
 ## Building it
 
 <GameScene zoom="1.8" interactive={true}>

@@ -1,0 +1,452 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "stage_5_aluminium"
+	group: "1DFB26784C8484F1"
+	icon: {
+		id: "fabcore:electrolytic_cell"
+	}
+	id: "4FB587DBCDDE4BDD"
+	images: [ ]
+	order_index: 4
+	quest_enhance_decorative_lines: [ ]
+	quest_enhance_hidden_dependency_lines: [ ]
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["1FF22DD368C0C581"]
+			icon: {
+				id: "ftbmaterials:aluminum_ingot"
+			}
+			id: "6A24A4BA70C4CBB4"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 16
+				id: "3CAAA3ADDAAFFFA8"
+				item: {
+					count: 1
+					id: "ftbmaterials:coal_coke_gem"
+				}
+				type: "item"
+			}]
+			shape: "circle"
+			size: 1.5d
+			tasks: [{
+				id: "782B69CF3A1F7619"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6A24A4BA70C4CBB4"]
+			id: "7525F1534D96006F"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 8
+				id: "481CAE43EF76A0F3"
+				item: {
+					count: 1
+					id: "mekanism:basic_universal_cable"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "6D1C0AD4B5C10B3D"
+				item: { count: 1, id: "fabcore:energy_input_hatch" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["6A24A4BA70C4CBB4"]
+			id: "067575C61B68D531"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 8
+				id: "4F9C11A7251F1943"
+				item: {
+					count: 1
+					id: "mekanism:basic_mechanical_pipe"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "1CF38D6E66E15A9F"
+				item: { count: 1, id: "fabcore:fluid_input_hatch" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6A24A4BA70C4CBB4"]
+			id: "6E1C47364E22EC31"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 8
+				id: "395AE5CF510FDAFB"
+				item: {
+					count: 1
+					id: "mekanism:basic_pressurized_tube"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "562F9700D045C8AE"
+				item: { count: 1, id: "fabcore:chemical_input_hatch" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6A24A4BA70C4CBB4"]
+			id: "7C6361FB198F7DD3"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "71977892F238B856"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				count: 8L
+				id: "5F0ED5F35CFDF40C"
+				item: { count: 1, id: "ftbmaterials:bauxite_dust" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"7525F1534D96006F"
+				"067575C61B68D531"
+				"1A6E9F94FD9551BF"
+			]
+			id: "741E092F0B9F4D3C"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "2176FAD4D303E6AD"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "396B2724D96A44F0"
+				item: { count: 1, id: "fabcore:ball_mill" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"741E092F0B9F4D3C"
+				"6E1C47364E22EC31"
+				"7C6361FB198F7DD3"
+			]
+			id: "4B44925F1D388AAE"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "0DCEDDDB9EE191C2"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "0640847979581741"
+				item: { count: 1, id: "fabcore:leaching_plant" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4B44925F1D388AAE"]
+			id: "239CBE233955FC16"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "778EBB9FA8B1CB59"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				count: 4L
+				id: "655D07729449C3BB"
+				item: { count: 1, id: "fabcore:alumina_hydrate" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["239CBE233955FC16"]
+			id: "61C6BF638DC8741E"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "0E29383775832B7A"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "5B5F50C1B43F0754"
+				item: { count: 1, id: "fabcore:calciner" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61C6BF638DC8741E"]
+			id: "7955D9465AAA64D7"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "6B0DF9D2A5076959"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				count: 4L
+				id: "42AF94193EB7DC30"
+				item: { count: 1, id: "fabcore:alumina" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6A24A4BA70C4CBB4"]
+			id: "2BCC5FACD05A84BA"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "5038D6C635408ED2"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				count: 2L
+				id: "2B9A0810CE5A1C0C"
+				item: { count: 1, id: "ftbmaterials:graphite_ingot" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"7955D9465AAA64D7"
+				"2BCC5FACD05A84BA"
+			]
+			id: "6F8CB8ABA60E7B84"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "2A2CEEEB63F60560"
+				type: "xp"
+				xp: 200
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "27823927C46D7595"
+				item: { count: 1, id: "fabcore:electrolytic_cell" }
+				type: "item"
+			}]
+			x: 17.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6F8CB8ABA60E7B84"]
+			id: "64547C00D10D9D9F"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "50639BBDDF209AC2"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				count: 8L
+				id: "78AC5480067F88D8"
+				item: { count: 1, id: "ftbmaterials:aluminum_ingot" }
+				type: "item"
+			}]
+			x: 20.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"7525F1534D96006F"
+				"1A6E9F94FD9551BF"
+			]
+			id: "3E5D75AE97A7FE8E"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "5657B4204AF4B644"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "0BA9769448E30E40"
+				item: { count: 1, id: "fabcore:extrusion_press" }
+				type: "item"
+			}]
+			x: 17.5d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"64547C00D10D9D9F"
+				"3E5D75AE97A7FE8E"
+			]
+			id: "78769490B9CA86AD"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1439105CBEF63540"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				count: 4L
+				id: "1C255265493B90CB"
+				item: { count: 1, id: "ftbmaterials:aluminum_rod" }
+				type: "item"
+			}]
+			x: 20.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["64547C00D10D9D9F"]
+			id: "587F7ABA3C55C105"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "19AF77A53B5D3666"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				count: 4L
+				id: "3B8E1C4E343F64EF"
+				item: { count: 1, id: "ftbmaterials:aluminum_plate" }
+				type: "item"
+			}]
+			x: 20.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"78769490B9CA86AD"
+				"587F7ABA3C55C105"
+			]
+			id: "6331A6E1BAC71E46"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "3282AB07ED8CD49C"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				count: 16L
+				id: "2B9272C2516ECF7B"
+				item: { count: 1, id: "fabcore:aluminium_casing" }
+				type: "item"
+			}]
+			x: 22.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4B44925F1D388AAE"]
+			id: "58E926E727D9901E"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "2C7585CC6D7DC6BD"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				count: 2L
+				id: "2D6014D83164DF41"
+				item: { count: 1, id: "fabcore:magnesium_chloride" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"58E926E727D9901E"
+				"6F8CB8ABA60E7B84"
+			]
+			id: "73AB8B88D5642622"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "4CB0362AE2C6C03C"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				count: 2L
+				id: "163F62E7100466E2"
+				item: { count: 1, id: "fabcore:magnesium_ingot" }
+				type: "item"
+			}]
+			x: 17.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["6A24A4BA70C4CBB4"]
+			id: "41220B942ED113EF"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "62A247D2159E2B80"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 4L
+				id: "0664DC288E8272C9"
+				item: { count: 1, id: "ftbmaterials:copper_wire" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 5.0d
+		}
+		{
+			dependencies: ["7525F1534D96006F"]
+			id: "461E4E2EBBA88B10"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "4429010D7ADC2FA9"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "1B1F842DBE2C8BCB"
+				item: { count: 1, id: "fabcore:cable_coater" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"461E4E2EBBA88B10"
+				"41220B942ED113EF"
+				"7DC921AA831FCD35"
+			]
+			id: "1A6E9F94FD9551BF"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "4CFE9226971B23F6"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				count: 4L
+				id: "2D4F6D30560EFF35"
+				item: { count: 1, id: "fabcore:insulated_copper_wire" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: 5.0d
+		}
+	]
+}

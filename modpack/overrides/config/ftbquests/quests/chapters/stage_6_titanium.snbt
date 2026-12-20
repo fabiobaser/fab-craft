@@ -1,0 +1,299 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "stage_6_titanium"
+	group: "1DFB26784C8484F1"
+	icon: {
+		id: "fabcore:vacuum_remelter"
+	}
+	id: "69BE8F873E93095E"
+	images: [ ]
+	order_index: 5
+	quest_enhance_decorative_lines: [ ]
+	quest_enhance_hidden_dependency_lines: [ ]
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6F8CB8ABA60E7B84"]
+			icon: {
+				id: "ftbmaterials:titanium_ingot"
+			}
+			id: "77DCA9D591B009F1"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 32
+				id: "4E737854AD03E99D"
+				item: {
+					count: 1
+					id: "ftbmaterials:coal_coke_gem"
+				}
+				type: "item"
+			}]
+			shape: "circle"
+			size: 1.5d
+			tasks: [{
+				id: "7D36222526EF1207"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["77DCA9D591B009F1"]
+			id: "630432DA932775B1"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1F7DF40B9A9EEE6E"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [{
+				id: "4D6EE8A8A6A5E1E2"
+				item: { count: 1, id: "fabcore:magnet_separator" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["630432DA932775B1"]
+			id: "7A01B46E3EBB248B"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "0BAB98EB0EEF2BE4"
+				type: "xp"
+				xp: 35
+			}]
+			tasks: [{
+				count: 8L
+				id: "16473E6B46F1D85A"
+				item: { count: 1, id: "fabcore:ilmenite_sand" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7A01B46E3EBB248B"]
+			id: "13412149A194D559"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "3A21C6C7870B50A4"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [{
+				id: "37EB3AF7EE7315FA"
+				item: { count: 1, id: "fabcore:slag_furnace" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["13412149A194D559"]
+			id: "61F5F38798AE1787"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1FD91B5B8FBD4A46"
+				type: "xp"
+				xp: 35
+			}]
+			tasks: [{
+				count: 4L
+				id: "57E01745D91339A6"
+				item: { count: 1, id: "fabcore:titanium_slag" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61F5F38798AE1787"]
+			id: "440CC64BDAABC691"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "61D25CDBE18E79B3"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [{
+				id: "0B573DC7A42B5F71"
+				item: { count: 1, id: "fabcore:chlorinator" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"440CC64BDAABC691"
+				"73AB8B88D5642622"
+			]
+			id: "0723231024B49F5C"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1B620A277B442DE4"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [{
+				id: "7464EF1AFDB9C5E9"
+				item: { count: 1, id: "fabcore:kroll_reactor" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0723231024B49F5C"]
+			id: "2FACB98BF932EE01"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "19B9A82FDED6593B"
+				type: "xp"
+				xp: 35
+			}]
+			tasks: [{
+				count: 4L
+				id: "03634A69AA86E67F"
+				item: { count: 1, id: "fabcore:titanium_sponge" }
+				type: "item"
+			}]
+			x: 17.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2FACB98BF932EE01"]
+			id: "7825AF143651A06A"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1F293353988D219A"
+				type: "xp"
+				xp: 300
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "7B25F33F40BFC768"
+				item: { count: 1, id: "fabcore:vacuum_remelter" }
+				type: "item"
+			}]
+			x: 20.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7825AF143651A06A"]
+			id: "27329DC5F6EF9DFA"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "2CEBD7C06D0E16BF"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [{
+				count: 8L
+				id: "3759CED45E8F7C2B"
+				item: { count: 1, id: "ftbmaterials:titanium_ingot" }
+				type: "item"
+			}]
+			x: 22.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["77DCA9D591B009F1"]
+			id: "606DD91148709E44"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "5794194943389AD1"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [{
+				id: "2029169F377765F2"
+				item: { count: 1, id: "fabcore:rolling_mill" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"27329DC5F6EF9DFA"
+				"606DD91148709E44"
+			]
+			id: "50013B88389CCF30"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "24747A1759245E83"
+				type: "xp"
+				xp: 35
+			}]
+			tasks: [{
+				count: 4L
+				id: "50EDE7CA0A5F2196"
+				item: { count: 1, id: "ftbmaterials:titanium_plate" }
+				type: "item"
+			}]
+			x: 22.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["27329DC5F6EF9DFA"]
+			id: "1D28141F65A7B90D"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "0BC96191DA9BB6CC"
+				type: "xp"
+				xp: 35
+			}]
+			tasks: [{
+				count: 4L
+				id: "5F7781D29021E7AD"
+				item: { count: 1, id: "ftbmaterials:titanium_rod" }
+				type: "item"
+			}]
+			x: 22.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"50013B88389CCF30"
+				"1D28141F65A7B90D"
+			]
+			id: "1A0DF0CB69A9832D"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "52D0803F41838508"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [{
+				count: 16L
+				id: "096EFC08570AE6FD"
+				item: { count: 1, id: "fabcore:titanium_casing" }
+				type: "item"
+			}]
+			x: 25.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["77DCA9D591B009F1"]
+			id: "2EA7B3038F2177F4"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "23E970BE239FB931"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [{
+				id: "58ECE46E98A66627"
+				item: { count: 1, id: "fabcore:polymerization_reactor" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 2.5d
+		}
+	]
+}

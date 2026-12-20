@@ -28,6 +28,10 @@ ethene with string gives precursor fibre.
 In the game, ethene and oxygen are Mekanism gases. While it works, the agitator coupling and the motor fan turn, and the
 status light pulses.
 
+## Crafting
+
+<RecipeFor id="resin_reactor" />
+
 ## Building it
 
 <GameScene zoom="2.2" interactive={true}>

@@ -27,6 +27,12 @@ magnesium and chlorine go round in a loop.
 In the game, the Kroll Reactor runs on FE. While it works, the heater bands around the retort glow one after another and
 the status light pulses.
 
+## Crafting
+
+<Since version="0.22.0" />
+
+<RecipeFor id="fabcore:kroll_reactor" />
+
 ## Building it
 
 <GameScene zoom="2.2" interactive={true}>

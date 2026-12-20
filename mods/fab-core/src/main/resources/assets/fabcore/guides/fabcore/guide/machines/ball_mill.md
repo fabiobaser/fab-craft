@@ -25,6 +25,10 @@ slurry, runs out at the other end. A fine grind gives the liquor a large surface
 
 In the game, the Ball Mill runs on FE. While it works, the drum and the pinion turn and the status lamp blinks.
 
+## Crafting
+
+<RecipeFor id="ball_mill" />
+
 ## Building it
 
 <GameScene zoom="1.8" interactive={true}>

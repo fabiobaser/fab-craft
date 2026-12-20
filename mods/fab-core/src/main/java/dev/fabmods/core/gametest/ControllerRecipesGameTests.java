@@ -19,7 +19,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Every multiblock controller of stages 1 to 4 has a crafting recipe (`data/fabcore/recipe/controller`). A recipe loads
+ * Every multiblock controller of stages 1 to 7 has a crafting recipe (`data/fabcore/recipe/controller`). A recipe loads
  * only when its controller exists: most MBD2 definitions are in the playground instance, so the development run checks
  * those it has.
  */
@@ -31,14 +31,18 @@ public class ControllerRecipesGameTests {
             "washing_trommel", "jig_table", "smelting_pit", "crucible_furnace", "foundry", "coagulation_vat",
             "edge_runner_mill", "roasting_kiln", "lime_kiln", "bloomery", "hammer_mill",
             "boiler", "blowing_engine", "jaw_crusher", "steam_hammer", "coking_oven", "sinter_plant",
-            "blast_furnace", "bessemer_converter", "rubber_mixing_mill", "vulcanizer");
+            "blast_furnace", "bessemer_converter", "rubber_mixing_mill", "vulcanizer",
+            "cable_coater", "ball_mill", "leaching_plant", "calciner", "extrusion_press", "electrolytic_cell",
+            "magnet_separator", "slag_furnace", "chlorinator", "kroll_reactor", "rolling_mill", "polymerization_reactor",
+            "vacuum_remelter",
+            "arc_furnace", "siemens_reactor", "crystal_puller", "resin_reactor", "carbon_oven", "autoclave");
 
     /** Their recipes need a Create shaft or belt, so they load only with Create. */
     private static final Set<String> NEED_CREATE = Set.of(
             "stamp_mill", "washing_trommel", "jig_table", "edge_runner_mill", "hammer_mill", "sinter_plant");
 
     @GameTest(template = "gametest_empty")
-    public static void everyControllerOfStagesOneToFourHasARecipe(GameTestHelper helper) {
+    public static void everyControllerHasARecipe(GameTestHelper helper) {
         boolean create = ModList.get().isLoaded("create");
         var level = helper.getLevel();
         var made = new ArrayList<ResourceLocation>();
@@ -80,5 +84,35 @@ public class ControllerRecipesGameTests {
                 .orElse(ItemStack.EMPTY);
         helper.assertTrue(result.is(BuiltInRegistries.ITEM.get(id)), "Fire Bricks and copper gave " + result);
         helper.succeed();
+    }
+
+    /** A machine of stage 5: Steel Casing, glass, a cauldron and the Insulated Copper Wire every electric controller needs. */
+    @GameTest(template = "gametest_empty")
+    public static void insulatedWireAndSteelMakeTheLeachingPlant(GameTestHelper helper) {
+        var id = ResourceLocation.fromNamespaceAndPath(FabCore.MOD_ID, "leaching_plant");
+        if (!BuiltInRegistries.ITEM.containsKey(id)) {
+            helper.fail("The Leaching Plant is not loaded in this run");
+            return;
+        }
+        var parts = java.util.Map.of(
+                'E', item("fabcore:steel_casing"), 'G', item("minecraft:glass"), 'K', item("minecraft:cauldron"),
+                'W', item("fabcore:insulated_copper_wire"), 'p', item("ftbmaterials:steel_plate"));
+        var stacks = new ArrayList<ItemStack>();
+        for (String row : List.of("EGE", "WKW", "EpE")) {
+            for (char ch : row.toCharArray()) {
+                stacks.add(parts.get(ch).copy());
+            }
+        }
+        var input = CraftingInput.of(3, 3, stacks);
+        ItemStack result = helper.getLevel().getRecipeManager()
+                .getRecipeFor(RecipeType.CRAFTING, input, helper.getLevel())
+                .map(recipe -> recipe.value().assemble(input, helper.getLevel().registryAccess()))
+                .orElse(ItemStack.EMPTY);
+        helper.assertTrue(result.is(BuiltInRegistries.ITEM.get(id)), "Steel, glass and insulated wire gave " + result);
+        helper.succeed();
+    }
+
+    private static ItemStack item(String id) {
+        return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)));
     }
 }

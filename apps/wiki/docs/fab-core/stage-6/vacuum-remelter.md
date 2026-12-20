@@ -19,6 +19,12 @@ remains of magnesium and gases. For aircraft parts the ingot is often melted a s
 In the game, the Vacuum Remelter runs on FE. While it works, the electrode ram sinks slowly, the arc flickers behind the
 sight window and the status light pulses.
 
+## Crafting
+
+<Since version="0.22.0" />
+
+<RecipeFor id="fabcore:vacuum_remelter" />
+
 ## Building it
 
 <GameScene zoom="1.8" interactive={true}>
