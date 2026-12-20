@@ -1,6 +1,6 @@
 # fab-mods
 
-Monorepo for the mods of Fabio's modpack: Minecraft 1.21.1, NeoForge 21.1 and Java 21. One folder per mod in `mods/`; each has its own `CLAUDE.md`. Read it before you work on that mod.
+Monorepo for the mods of the modpack FabCraft: Minecraft 1.21.1, NeoForge 21.1 and Java 21. One folder per mod in `mods/`; each has its own `CLAUDE.md`. Read it before you work on that mod.
 
 | Folder | Mod |
 |---|---|

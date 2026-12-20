@@ -1,6 +1,6 @@
 ---
 name: publish-modpack
-description: Publish a new version of the Fab Modpack for the players. Syncs the mod list from the playground instance, raises modpack_version, commits, pushes, tags modpack-v<version> and watches the GitHub Action that builds the CurseForge profile zip and attaches it to a GitHub Release. Use it whenever the user wants to publish, release or ship the modpack, give friends a new version, or says "Modpack veröffentlichen", "neue Modpack-Version", "Update für meine Freunde" or "/publish-modpack". Optional argument - patch, minor, major or an exact version such as 0.3.0.
+description: Publish a new version of the FabCraft modpack for the players. Syncs the mod list from the playground instance, raises modpack_version, commits, pushes, tags modpack-v<version> and watches the GitHub Action that builds the CurseForge profile zip and attaches it to a GitHub Release. Use it whenever the user wants to publish, release or ship the modpack, give friends a new version, or says "Modpack veröffentlichen", "neue Modpack-Version", "Update für meine Freunde" or "/publish-modpack". Optional argument - patch, minor, major or an exact version such as 0.3.0.
 ---
 
 # Publish the modpack
