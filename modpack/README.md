@@ -75,6 +75,12 @@ materials, the FTB Materials metals (through their `c:` tags) and its own metals
   (`PACK_METALS`) into the item tag `forgeweave:smeltery/no_form_melting`, which switches that off. Add new pack
   metals to `PACK_METALS`.
 - **No ore doubling:** `oreToIngotRatio = 1.0` in `config/forgeweave/general-server.toml`.
+- **Gear only from Forgeweave.** Tools, weapons and armor of vanilla, AE2, Create (cardboard armor), Mystical
+  Agriculture (all gear, soulium daggers) and Mekanism (Atomic Disassembler, Meka-Tool, Electric Bow) cannot be
+  crafted and are hidden in EMI. The list is `kubejs/startup_scripts/forgeweave_gear.js`, which also names what stays
+  on purpose (Farmer's Delight knives, diving gear, MekaSuit, shears, ...). `kubejs/server_scripts/forgeweave.js`
+  removes the recipes, plus Mystical Agriculture's augments and souls. Recipes that use removed vanilla gear as an
+  ingredient (dispenser, cooking pot, Mekanism modules, MekaSuit, ...) get one item of its material instead.
 - **Steel:** Forgeweave's steel is a duplicate that FTB Materials unifies; its tabs are in `UNIFIED_TABS`.
   `kubejs/server_scripts/forgeweave.js` removes its hand crafting of steel plates, gears, rods, wires and dusts.
 

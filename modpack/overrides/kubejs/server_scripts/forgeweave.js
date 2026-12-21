@@ -51,4 +51,39 @@ ServerEvents.tags('item', event => {
 ServerEvents.recipes(event => {
   FORGEWEAVE_STEEL_PARTS.forEach(id => event.remove({ id: `forgeweave:${id}` }))
   console.info(`Removed ${FORGEWEAVE_STEEL_PARTS.length} Forgeweave steel crafting recipes`)
+
+  // Tools, weapons and armor of other mods: every recipe that makes them. The list is in
+  // startup_scripts/forgeweave_gear.js. The trident from the Nucleosynthesizer goes too.
+  const gear = global.FORGEWEAVE_REPLACED_GEAR.filter(id => Item.exists(id))
+  gear.forEach(id => event.remove({ output: id }))
+  event.remove({ id: 'mekanism:nucleosynthesizing/trident' })
+  console.info(`Removed the recipes of ${gear.length} items that Forgeweave replaces`)
+
+  // Recipes that only exist for the removed gear: Mystical Agriculture's augments and souls (Fab Crops makes the
+  // mob drops), its Multishot from a bow, Farmer's Delight's leather armor salvaging and Create's netherite diving
+  // gear from netherite armor (the normal smithing recipe from copper diving gear stays).
+  event.remove({ id: /^mysticalagriculture:augment\// })
+  ;['mysticalagriculture:enchanter/multishot', 'mysticalagriculture:soul_extractor', 'mysticalagriculture:soul_jar',
+    'mysticalagriculture:soul_jar_empty', 'farmersdelight:salvaging/leather_armor',
+    'create:crafting/appliances/netherite_diving_helmet_from_netherite',
+    'create:crafting/appliances/netherite_diving_boots_from_netherite',
+    'create:crafting/appliances/netherite_backtank_from_netherite',
+  ].forEach(id => event.remove({ id: id }))
+
+  // Recipes that keep using removed gear as an ingredient (dispenser, cooking pot, Mekanism modules, MekaSuit, ...)
+  // get one item of its material instead: one crafting slot holds one item. Smelting and blasting are left out:
+  // there the gear is recycled into nuggets, and an ingot must not turn into nuggets.
+  const materialOf = id => {
+    const name = id.split(':')[1]
+    if (name === 'bow' || name === 'crossbow') return '#c:strings'
+    if (name === 'shield') return '#minecraft:planks'
+    const material = name.split('_')[0]
+    return {
+      wooden: '#minecraft:planks', stone: '#minecraft:stone_tool_materials', iron: '#c:ingots/iron',
+      golden: '#c:ingots/gold', diamond: '#c:gems/diamond', netherite: '#c:ingots/netherite', leather: '#c:leathers',
+      chainmail: '#c:ingots/iron',
+    }[material]
+  }
+  const notRecycling = { not: [{ type: 'minecraft:smelting' }, { type: 'minecraft:blasting' }] }
+  gear.filter(id => id.startsWith('minecraft:')).forEach(id => event.replaceInput(notRecycling, id, materialOf(id)))
 })
