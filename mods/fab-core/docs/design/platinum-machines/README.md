@@ -1,6 +1,6 @@
 # Platinum route: the four new machines
 
-Mockups of the four new stage 6 machines of the platinum route (see "Ore routes of the unified metals" in [DESIGN.md](../../DESIGN.md)). Sizes and looks are proposals and **Open** until the user has agreed them.
+Mockups of the four new stage 6 machines of the platinum route (see [ore-routes.md](../../decisions/ore-routes.md#platinum)). Agreed with the user (2026-12-21). As built, the Peirce-Smith Converter is 8 and the Pressure Leach Vessel 7 blocks high; the wiki pages have the final structures.
 
 Open [index.html](index.html) in a browser (it loads three.js from unpkg). A tab per machine and one with all four at the same scale; drag to turn. Casings and hatches use Fab Core's textures (embedded); the glowing, froth, graphite, copper and motor blocks are drawn for the mockup only.
 

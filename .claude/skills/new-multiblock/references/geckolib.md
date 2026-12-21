@@ -1,6 +1,6 @@
 # GeckoLib multiblocks
 
-Animated multiblocks use GeckoLib through MBD2's GeckoLib renderer (see DESIGN.md). What we found out while building the Crude Blast Furnace:
+Animated multiblocks use GeckoLib through MBD2's GeckoLib renderer. What we found out while building the Crude Blast Furnace:
 
 ## Mods
 
@@ -60,7 +60,7 @@ The MBD2 renderer takes full resource locations including the folder and extensi
 
 ## Multiblocks with a repeated column
 
-For a machine whose middle column repeats (MBD2 `layer_axis` and `aisle_repetitions`, see SKILL.md), use Fab Core's renderer **fabcore_repeating_geckolib_model** instead of *Geckolib Model* (see mods/fab-core/docs/DESIGN.md):
+For a machine whose middle column repeats (MBD2 `layer_axis` and `aisle_repetitions`, see SKILL.md), use Fab Core's renderer **fabcore_repeating_geckolib_model** instead of *Geckolib Model* (its Javadoc: `multiblock/client/RepeatingGeckolibRenderer`):
 
 - Model the smallest machine with one column. Give the column its own bone (*Repeated bone*), the part next to the controller one bone (*Anchor bone*) and the far end one bone (*Tail bone*). The step between copies is the distance between the pivots of the anchor bone and the repeated bone, so put both pivots on the column centres.
 - Add `data/<namespace>/repeated_columns/<name>.json` with the machine ID and the number of fixed columns, or the renderer always draws one column.

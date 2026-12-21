@@ -9,11 +9,12 @@ Fab Core multiblocks sit next to **Mekanism Diesel Generators** (MDG, mod id `me
 
 Before you start, read:
 
-- `mods/fab-core/docs/DESIGN.md`, section *Multiblocks*: how MBD2 content is stored, built and imported. It is the source of truth; if this skill and the document disagree, the document wins, and tell the user.
+- `mods/fab-core/docs/decisions/multiblocks.md` and `stages.md` next to it: what the user decided about multiblocks and their stages (`mods/fab-core/docs/DESIGN.md` is the index of all topics). If this skill and a decision disagree, the decision wins, and tell the user.
 - [references/style.md](references/style.md): the visual style (palette, port colours, texel density, model rules).
 
 Read when needed:
 
+- [references/mbd2-internals.md](references/mbd2-internals.md): how MBD2 loads and stores content, where the build puts files, parts, recipes, Create rotation and AE2 traits. Read it before you decompile MBD2.
 - [references/geckolib.md](references/geckolib.md): everything about animated (GeckoLib) multiblocks: mods, the Blockbench plugin and its format ID, coordinates, bones and animations, file places, MBD2 setup.
 - [references/generating-models.md](references/generating-models.md): generating a `.bbmodel` with [scripts/bbmodel.py](scripts/bbmodel.py), previewing a model in the browser pane with [scripts/preview/index.html](scripts/preview/index.html), and looking at other mods' assets.
 
@@ -39,7 +40,7 @@ Agree on the machine with the user before anything is modelled. Settle:
 3. **Controller and ports.** Which block is the controller, and where the ports are (energy, fluid, gas, item, hot/cold water). Ports belong where pipes can reach them: on the sides or the back, low down.
 4. **Mechanics** worth configuring through JSON (rates, buffer sizes, recipes): every mechanic must be configurable, see the repository `CLAUDE.md`.
 
-Record what the user agreed in `mods/fab-core/docs/DESIGN.md` (*Multiblocks*): the machine as **Planned**, open points as **Open**. Do this in the same turn as the decision.
+Record what the user agreed in the topic file in `mods/fab-core/docs/decisions/` (usually `stages.md`): the machine as **Planned**, open points as **Open**. Do this in the same turn as the decision.
 
 ## Step 2: Model in Blockbench
 
@@ -56,7 +57,7 @@ After the export, check the JSON yourself: all texture references use the `fabco
 
 ## Step 3: Put it into the instance
 
-Models and textures must be real resources; MBD2 does not find them in `<instance>/ldlib2/assets/mbd2/` (see DESIGN.md). In the instance they go into the KubeJS assets, which KubeJS loads like a resource pack:
+Models and textures must be real resources; MBD2 does not find them in `<instance>/ldlib2/assets/mbd2/`. In the instance they go into the KubeJS assets, which KubeJS loads like a resource pack:
 
 | File | Place |
 |---|---|
@@ -112,11 +113,11 @@ Ask the user to build the structure, form it, look at it from all four sides and
 2. Move the `.bbmodel`, the model JSON and the textures into the same folder. `Mbd2Layout` puts each file in its place in the jar. Then delete the copies in `<instance>/kubejs/assets/fabcore/`, so they do not hide the jar's version.
 3. Add translations to `mods/fab-core/src/main/resources/assets/fabcore/lang/en_us.json`, recipes to `data/fabcore/recipe`.
 4. Add game tests in `mods/fab-core/src/main/java/dev/fabmods/core/gametest/MultiblockGameTests.java` like the vending machine's (block and item registered, shape uses the shipped predicate) and run `./gradlew :fab-core:runGameTestServer`.
-5. Update `mods/fab-core/docs/DESIGN.md` (machine **Built**), raise `mod_version` in `mods/fab-core/gradle.properties`, and `./gradlew :fab-core:deploy` (Minecraft closed).
+5. Shorten the entry in `mods/fab-core/docs/decisions/`: remove **Planned** and everything the wiki page or the code now says, keep the decisions with their reasons and the open points. Raise `mod_version` in `mods/fab-core/gradle.properties`, and `./gradlew :fab-core:deploy` (Minecraft closed).
 
 The instance copies of the definitions in `<instance>/ldlib2/assets/mbd2/` still win over Fab Core's. Tell the user, and let them decide whether to keep them for further editing.
 
-When something is found out in game (orientation of GeckoLib models, where files must go, what the editor needs), write it into this skill or its references in the same turn, and into DESIGN.md if it is a decision.
+When something is found out in game (orientation of GeckoLib models, where files must go, what the editor needs), write it into this skill or its references in the same turn, and into `mods/fab-core/docs/decisions/` if it is a decision.
 
 ## Rules
 

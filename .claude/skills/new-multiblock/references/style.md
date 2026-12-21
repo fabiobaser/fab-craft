@@ -58,4 +58,4 @@ MDG controllers have an animated screen (a 16 × 96 strip, 6 frames, with `.png.
 
 A Java block model allows coordinates from −16 to 32, so one model reaches at most one block beyond the controller in each direction: 3 × 3 × 3 with the controller in the middle. The vending machine (2 × 3 × 1) fits.
 
-MDG builds larger machines from one model per block (`<machine>_<x>_<y>_<z>.json`, each cut to its cell, chosen per block through the blockstate). A GeckoLib model has no such limit (animated machines use GeckoLib, see DESIGN.md). For a static machine larger than 3 × 3 × 3 the way is still open: ask the user before modelling it.
+MDG builds larger machines from one model per block (`<machine>_<x>_<y>_<z>.json`, each cut to its cell, chosen per block through the blockstate). A GeckoLib model has no such limit (animated machines use GeckoLib). For a static machine larger than 3 × 3 × 3 the way is still open: ask the user before modelling it.

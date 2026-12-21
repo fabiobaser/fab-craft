@@ -1,6 +1,6 @@
 # Seed Cabinet: screen mockups
 
-**Version A is chosen and built** (0.26.0); [game-screen.png](game-screen.png) is a screenshot of the game. What the block does is described in [DESIGN.md](../../DESIGN.md#seed-cabinet).
+**Version A is chosen and built** (0.26.0); [game-screen.png](game-screen.png) is a screenshot of the game. What the block does is described in the wiki (`apps/wiki/docs/fab-crops/seed-cabinet.md`), the decisions are in [DESIGN.md](../../DESIGN.md#seed-cabinet).
 
 ## Version A: families and table
 

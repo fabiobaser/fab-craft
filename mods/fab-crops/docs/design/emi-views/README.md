@@ -1,6 +1,6 @@
 # EMI views: mockups
 
-**All views are built.** What they show is described in [DESIGN.md](../../DESIGN.md#new-crops-through-crossbreeding).
+**All views are built.** The decisions about them are in [DESIGN.md](../../DESIGN.md#new-crops-through-crossbreeding).
 The code is in `compat/emi`: `CropEmiRecipe`, `CrossbreedingEmiRecipe` and `CropWidgets`.
 
 | Crop | Crossbreeding |

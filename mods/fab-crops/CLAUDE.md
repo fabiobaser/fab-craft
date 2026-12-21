@@ -2,16 +2,16 @@
 
 Crop breeding mod for Minecraft 1.21.1, NeoForge 21.1 and Java 21.
 
-## Design document: the memory of the mod logic
+## Design decisions
 
-[docs/DESIGN.md](docs/DESIGN.md) is the single source of truth for how the mod works. It holds all decisions about genomes, crop sticks, breeding and weeds, and marks what is built, planned and open.
+[docs/DESIGN.md](docs/DESIGN.md) holds the decisions about genomes, crop sticks, breeding and weeds, with what is planned and open. How a mechanic works now is in the code, the settings JSON and the wiki.
 
-- Read it before you discuss, change or add a mechanic.
-- When the user makes or changes a decision about the mod logic, update it in the same turn, even if no code changes yet. Do not wait for a reminder.
-- When you build something, update its state (**Built**, **Planned**, **Open**) and the roadmap in the same change.
-- Replace outdated statements instead of adding a second version next to them.
-- Record only what the user agreed to. Mark your own assumptions and unanswered questions as **Open**.
-- If the code and the document disagree, tell the user and ask which one is right.
+- Read the topic you work on before you discuss, change or add something.
+- When the user makes or changes a decision, write it down in the same turn, even if no code changes yet. Replace the old statement; do not add a second version next to it.
+- Record only what the user agreed to. Mark your own assumptions and unanswered questions as **Open**, and what is agreed but not built as **Planned**.
+- Write down only what cannot be looked up: decisions with their reason, plans, open questions. No recipes, sizes, numbers, class descriptions, test names, versions or build reports; they are in the code, the data files, the wiki and git.
+- When you build something, delete its plan and keep only the decisions that are still needed to understand it.
+- If the code and a decision disagree, tell the user and ask which one is right.
 
 ## Screen mockups
 
@@ -28,7 +28,7 @@ per screen with a README. Read it before you change a screen or design a new one
 
 ## Commands
 
-The build is shared with the other mods of this repository; see [../CLAUDE.md](../CLAUDE.md). Run these in the repository root:
+The build is shared with the other mods of this repository; see [the root CLAUDE.md](../../CLAUDE.md). Run these in the repository root:
 
 | Command | Purpose |
 |---|---|
@@ -41,28 +41,23 @@ Raise `mod_version` in `mods/fab-crops/gradle.properties` for each version that 
 
 ## Code
 
-All code is in `src/main/java/dev/fabmods/crops`:
+All code is in `src/main/java/dev/fabmods/crops`; the Javadoc of each class says what it does and why. `ModContent` has all registrations, `Settings` the JSON settings for all crops.
 
-- `ModContent`: all registrations
-- `genetics`: genes, alleles and how values are expressed; no Minecraft world access
-- `crop`: the crop JSON format and registry, and the seed item
-- `breeding`: what grows in crossed crop sticks, the forecast of it for the Crop Analyzer, and the crossbreeding recipe JSON format
-- `analyzer`: the Crop Analyzer item and its menu; the screen is in `client` (`AnalyzerScreen`, with `GeneRow` for the table)
-- `soil`: the soil values, and what items add to them
-- `Settings`: the JSON settings that apply to all crops
-- `block`: the crop sticks; the block entity stores the planted crop, its genome and progress and the soil values, and handles growth, breeding attempts and drops
-- `greenhouse`: the Managed Greenhouse, a Multiblocked2 machine (`src/main/mbd2/managed_greenhouse`) that supplies the crop sticks in it; its screen part, and the supply logic without MBD2 (`GreenhouseService`)
-- `client`: draws the plant with the model of the crop's `plant` block, and gives the seed item its look per crop
-- `compat/jade`: the plant tooltip
-- `compat/emi`: how EMI compares seeds, the Crop view (recipe of the harvest items) and the Crossbreeding view, which shows the 3D scene of `client/CrossbreedingScene` if LDLib2 provides one
-- `compat/guideme`: the guide book item
-- `compat/ldlib2`: `SetupScene`, the 3D scene of the crossbreeding setup for EMI; and an experiment, the Crossbreeding view built with the UI of LDLib2 (client command `/fabcropsui crossbreeding <recipe>`). The layout is `assets/fabcrops/ui/crossbreeding.xml`, which the LDLib2 editor can open; a copy in `<game dir>/ldlib2/assets/fabcrops/ui/` takes precedence, so editor changes show without a rebuild. The editor shows hierarchy and inspector only for UI templates, not for XML; a template `<game dir>/ldlib2/assets/ldlib2/resources/global/fabcrops_crossbreeding.ui.nbt` takes precedence over both XML files. It is made from the XML with `UITemplate.of(root, mc.lss)` plus the `<style>` text as built-in styles. LDLib2 2.2.51 reads translations as `<lang key="..."/>`, not `<translate>` as its docs say
-- `compat/mysticalagriculture`: adds the built-in data pack with the crops of Mystical Agriculture when it is installed, and lists MA's crops for the game tests
-- `gametest`: game tests, left out of the released jar
+| Package | Content |
+|---|---|
+| `genetics` | genes, alleles, expressed values; no Minecraft world access |
+| `crop` | crop JSON format and registry, families, the seed item |
+| `breeding` | what grows in crossed sticks, the forecast for the Crop Analyzer, crossbreeding recipes |
+| `block` | the crop sticks: plant, soil values, growth, breeding attempts, drops |
+| `soil` | soil values and what items add to them |
+| `analyzer`, `cabinet`, `greenhouse` | Crop Analyzer, Seed Cabinet, Managed Greenhouse (MBD2, `src/main/mbd2/managed_greenhouse`) |
+| `client` | plant models, seed looks, screens |
+| `compat/<mod>` | classes of optional mods are used only here |
+| `gametest` | game tests, left out of the released jar |
 
-Data files are in `src/main/resources/data/fabcrops`. Crop files for other mods are in the namespace of that mod, for example `data/farmersdelight`.
-
-The crops of Mystical Agriculture are not written by hand. The table `src/generator/mystical_agriculture.json` names the tier and families of each; the build task `generateMysticalAgriculture` (code in build-logic, `MysticalAgricultureGenerator`) makes the built-in data pack from it into `build/generated/mysticalAgriculture`. Change the table, not the generated files.
+- Data files are in `src/main/resources/data/fabcrops`; crop files for other mods are in the namespace of that mod.
+- The crops of Mystical Agriculture are generated by the task `generateMysticalAgriculture` from `src/generator/mystical_agriculture.json`. Change the table, not the generated files.
+- `compat/ldlib2` also has an experiment: the Crossbreeding view as LDLib2 UI (`/fabcropsui crossbreeding <recipe>`, layout `assets/fabcrops/ui/crossbreeding.xml`). A copy in `<game dir>/ldlib2/assets/fabcrops/ui/` wins, and a template `<game dir>/ldlib2/assets/ldlib2/resources/global/fabcrops_crossbreeding.ui.nbt` wins over both. LDLib2 2.2.51 reads translations as `<lang key="..."/>`, not `<translate>` as its docs say.
 
 ## Checking a change
 
