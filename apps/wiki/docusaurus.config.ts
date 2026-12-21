@@ -5,6 +5,7 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import mods from './mods.config';
 import modDataPlugin from './plugins/mod-data';
+import questsPlugin from './plugins/quests';
 import remarkGameScene from './plugins/remark-game-scene';
 import {writeItemPages} from './plugins/item-pages';
 
@@ -50,6 +51,7 @@ const config: Config = {
 
   plugins: [
     [modDataPlugin, {repoRoot, mods, generatedStaticDir}],
+    [questsPlugin, {repoRoot}],
     // One docs instance per mod: its own folder, URL path and sidebar.
     ...mods.map((mod) => [
       '@docusaurus/plugin-content-docs',
@@ -73,6 +75,7 @@ const config: Config = {
       items: [
         {type: 'custom-modSwitcher', position: 'left'},
         {to: '/recipes', label: 'Recipes', position: 'left'},
+        {to: '/quests', label: 'Quests', position: 'left'},
         {type: 'search', position: 'right'},
         {type: 'custom-modVersion', position: 'right'},
       ],

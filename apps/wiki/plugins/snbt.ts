@@ -1,6 +1,7 @@
 /**
  * A reader for SNBT, the text form of Minecraft's NBT, as GuideME's structure files use it. Numbers lose their type
- * suffix (1b, 1.0f) and become JavaScript numbers; typed arrays ([I; 1, 2]) become arrays.
+ * suffix (1b, 1.0f) and become JavaScript numbers; typed arrays ([I; 1, 2]) become arrays. Entries may also be separated by
+ * line breaks alone, as in the files of FTB Quests.
  */
 export function parseSnbt(text: string): any {
   let i = 0;
@@ -49,7 +50,7 @@ export function parseSnbt(text: string): any {
         i++;
         return result;
       }
-      fail('expected , or }');
+      if (i >= text.length) fail('expected , or }');
     }
   }
 
@@ -79,7 +80,7 @@ export function parseSnbt(text: string): any {
         i++;
         return result;
       }
-      fail('expected , or ]');
+      if (i >= text.length) fail('expected , or ]');
     }
   }
 

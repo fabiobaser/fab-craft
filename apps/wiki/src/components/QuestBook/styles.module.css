@@ -1,0 +1,529 @@
+/* The Quest Book: fills the window below the navbar, like the Recipe Viewer */
+
+.viewer {
+  display: flex;
+  height: calc(100dvh - var(--ifm-navbar-height));
+  color: var(--wiki-fg);
+}
+
+.empty {
+  padding: 2rem;
+}
+
+.muted {
+  color: var(--wiki-muted);
+}
+
+.small {
+  font-size: 0.75rem;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  padding: 0.3rem 0.55rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--wiki-fg);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--wiki-hover);
+}
+
+/* Chapters */
+
+.chapters {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: 16rem;
+  border-right: 1px solid var(--wiki-border);
+}
+
+.search {
+  margin: 0.75rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--wiki-border);
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--wiki-fg);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 0.5rem 0.75rem;
+}
+
+.group {
+  margin: 0.75rem 0.5rem 0.25rem;
+  color: var(--wiki-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--wiki-fg);
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.entry:hover {
+  background: var(--wiki-hover);
+}
+
+.entryActive {
+  background: var(--wiki-active);
+  font-weight: 600;
+}
+
+.entryText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.icon {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  image-rendering: pixelated;
+  object-fit: contain;
+  user-select: none;
+}
+
+.iconBlank {
+  display: inline-block;
+  border-radius: 0.25rem;
+  background: var(--wiki-hover);
+}
+
+/* Chapter map */
+
+.map {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.mapBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 3rem;
+  padding: 0 0.75rem 0 1rem;
+  border-bottom: 1px solid var(--wiki-border);
+}
+
+.mapTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.zoom {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+.scroller {
+  flex: 1;
+  overflow: auto;
+  cursor: grab;
+  touch-action: none;
+  background-color: var(--wiki-pre-bg);
+}
+
+.scroller:active {
+  cursor: grabbing;
+}
+
+.canvas {
+  position: relative;
+  margin: auto;
+  background-image: radial-gradient(circle, var(--wiki-border) 1px, transparent 1.5px);
+  background-size: calc(var(--unit) / 2) calc(var(--unit) / 2);
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lines line {
+  stroke: var(--zinc-500);
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.lines line.lineRequires {
+  stroke: #f59e0b;
+  opacity: 1;
+}
+
+.lines line.lineUnlocks {
+  stroke: #22c55e;
+  opacity: 1;
+}
+
+.label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: var(--wiki-fg);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Quests */
+
+.node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.nodeShape {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--zinc-500);
+  background: var(--wiki-bg);
+  transition: border-color 0.1s, box-shadow 0.1s;
+}
+
+.node:hover .nodeShape {
+  border-color: var(--wiki-fg);
+}
+
+.nodeSelected .nodeShape {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px color-mix(in srgb, #f59e0b 35%, transparent);
+}
+
+.nodeOptional .nodeShape {
+  border-style: dashed;
+}
+
+.nodeLink .nodeShape {
+  border-style: dotted;
+  opacity: 0.8;
+}
+
+.nodeIcon {
+  position: relative;
+  width: 62%;
+  height: 62%;
+}
+
+.nodeCheck {
+  position: relative;
+  font-size: calc(var(--unit) * 0.3);
+  font-weight: 700;
+}
+
+.linkMark {
+  position: absolute;
+  top: -0.2em;
+  right: -0.2em;
+  font-size: max(0.7rem, calc(var(--unit) * 0.18));
+  color: var(--wiki-muted);
+}
+
+.shape_circle .nodeShape {
+  border-radius: 50%;
+}
+
+.shape_square .nodeShape {
+  border-radius: 12%;
+}
+
+.shape_rsquare .nodeShape {
+  border-radius: 28%;
+}
+
+.shape_diamond .nodeShape {
+  border-radius: 12%;
+  transform: scale(0.75) rotate(45deg);
+}
+
+/* Shapes cut with clip-path have no border; an inset shadow in the shape's colour stands for it */
+.shape_hexagon .nodeShape,
+.shape_octagon .nodeShape,
+.shape_pentagon .nodeShape,
+.shape_heart .nodeShape,
+.shape_gear .nodeShape {
+  border: 0;
+  background: var(--zinc-500);
+}
+
+.shape_hexagon .nodeShape::after,
+.shape_octagon .nodeShape::after,
+.shape_pentagon .nodeShape::after,
+.shape_heart .nodeShape::after,
+.shape_gear .nodeShape::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: var(--wiki-bg);
+  clip-path: inherit;
+}
+
+.node:hover.shape_hexagon .nodeShape,
+.node:hover.shape_octagon .nodeShape,
+.node:hover.shape_pentagon .nodeShape,
+.node:hover.shape_gear .nodeShape {
+  background: var(--wiki-fg);
+}
+
+.nodeSelected.shape_hexagon .nodeShape,
+.nodeSelected.shape_octagon .nodeShape,
+.nodeSelected.shape_pentagon .nodeShape,
+.nodeSelected.shape_gear .nodeShape {
+  background: #f59e0b;
+  box-shadow: none;
+}
+
+.shape_hexagon .nodeShape {
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+}
+
+.shape_octagon .nodeShape {
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+}
+
+.shape_pentagon .nodeShape {
+  clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%);
+}
+
+.shape_gear .nodeShape {
+  clip-path: polygon(
+    40% 0, 60% 0, 63% 12%, 75% 6%, 88% 20%, 84% 32%, 100% 40%, 100% 60%, 88% 64%, 94% 76%, 80% 90%, 68% 84%, 60% 100%,
+    40% 100%, 36% 88%, 24% 94%, 10% 80%, 16% 68%, 0 60%, 0 40%, 12% 36%, 6% 24%, 20% 10%, 32% 16%
+  );
+}
+
+.shape_none .nodeShape {
+  display: none;
+}
+
+/* Quest details */
+
+.details {
+  flex: none;
+  width: 24rem;
+  overflow-y: auto;
+  padding: 1rem 1.25rem 1.5rem;
+  border-left: 1px solid var(--wiki-border);
+  font-size: 0.9rem;
+}
+
+.detailsHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.detailsIcon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.detailsTitle {
+  flex: 1;
+  min-width: 0;
+}
+
+.detailsTitle h2 {
+  margin: 0.1rem 0 0.15rem;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.details h3 {
+  margin: 1.25rem 0 0.4rem;
+  color: var(--wiki-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.05rem 0.5rem;
+  border: 1px dashed var(--wiki-muted);
+  border-radius: 1rem;
+  color: var(--wiki-muted);
+  font-size: 0.75rem;
+}
+
+.description {
+  margin-top: 1rem;
+  line-height: 1.6;
+}
+
+.description p {
+  margin-bottom: 0.75rem;
+}
+
+.stacks,
+.refs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stacks li {
+  padding: 0.15rem 0;
+}
+
+.stack {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+.questRef {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.25rem 0.4rem;
+  margin: 0 -0.4rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--wiki-fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.questRef:hover {
+  background: var(--wiki-hover);
+}
+
+.questRef .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.meta {
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--wiki-border);
+}
+
+@media (max-width: 996px) {
+  .chapters {
+    width: 12rem;
+  }
+
+  .details {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    max-height: 60%;
+    width: 100%;
+    background: var(--wiki-bg);
+    border-top: 1px solid var(--wiki-border);
+    border-left: 0;
+  }
+
+  .viewer {
+    position: relative;
+  }
+}
+
+/* Minecraft's formatting codes; dark colours lighter in the dark theme, light colours darker in the light theme */
+
+.mc_bold { font-weight: 700; }
+.mc_italic { font-style: italic; }
+.mc_underline { text-decoration: underline; }
+.mc_strike { text-decoration: line-through; }
+
+.mc_black { color: #000; }
+.mc_dark_blue { color: #0000aa; }
+.mc_dark_green { color: #00aa00; }
+.mc_dark_aqua { color: #00aaaa; }
+.mc_dark_red { color: #aa0000; }
+.mc_dark_purple { color: #aa00aa; }
+.mc_gold { color: #c28000; }
+.mc_gray { color: #777; }
+.mc_dark_gray { color: #555; }
+.mc_blue { color: #4b4bff; }
+.mc_green { color: #1f9d1f; }
+.mc_aqua { color: #0f9d9d; }
+.mc_red { color: #d93b3b; }
+.mc_light_purple { color: #c040c0; }
+.mc_yellow { color: #a68a00; }
+.mc_white { color: var(--wiki-fg); }
+
+[data-theme='dark'] .mc_black { color: #888; }
+[data-theme='dark'] .mc_dark_blue { color: #6b6bff; }
+[data-theme='dark'] .mc_dark_purple { color: #d05ad0; }
+[data-theme='dark'] .mc_dark_gray { color: #999; }
+[data-theme='dark'] .mc_gray { color: #aaa; }
+[data-theme='dark'] .mc_gold { color: #ffaa00; }
+[data-theme='dark'] .mc_green { color: #55ff55; }
+[data-theme='dark'] .mc_aqua { color: #55ffff; }
+[data-theme='dark'] .mc_red { color: #ff5555; }
+[data-theme='dark'] .mc_light_purple { color: #ff55ff; }
+[data-theme='dark'] .mc_yellow { color: #ffff55; }
+[data-theme='dark'] .mc_blue { color: #5555ff; }

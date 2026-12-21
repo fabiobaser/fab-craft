@@ -27,6 +27,7 @@ Set `WIKI_BASE_URL` (for example `/fab-mods/`) when the site is not served from 
 | `plugins/dump-recipes.ts` | Turns the imported recipe dump into recipes for the item pages |
 | `scripts/import-recipes.mjs` | Copies a recipe dump of Fab Core's `/recipedump` into `static/recipes/` (not in version control) |
 | `src/pages/recipes.tsx`, `src/components/RecipeViewer/`, `src/lib/recipe-viewer/` | The Recipe Viewer |
+| `plugins/quests.ts`, `src/pages/quests.tsx`, `src/components/QuestBook/` | The Quest Book (`/quests`): the FTB Quests book of the modpack (`modpack/overrides/config/ftbquests/quests`) with chapters, dependency lines, descriptions, tasks and rewards. The development server reloads it when a file of the book changes |
 | `plugins/vanilla.ts` | Extracts Minecraft's own models and textures from the client jar |
 | `plugins/scenes.ts`, `plugins/remark-game-scene.ts` | Compile each `<GameScene>` of a page to `scenes/<hash>.json` and point the page to it |
 | `src/lib/render3d.ts` | Renders models in the browser (three.js) as inventory icons |

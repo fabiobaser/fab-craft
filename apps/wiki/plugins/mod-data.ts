@@ -13,6 +13,7 @@ import {compileScenes} from './scenes';
 import {vanillaAssets} from './vanilla';
 import {readDataRecipes, readItemTags, readMachineRecipes, STATION_IDS} from './recipes';
 import {readDumpRecipes} from './dump-recipes';
+import {questItemIds, questsDir, readQuestBook} from './quests';
 
 export type Options = {
   /** Root of the fab-mods repository */
@@ -46,7 +47,7 @@ export default function modDataPlugin(context: LoadContext, rawOptions: unknown)
         path.join(assetsDir(mod), '*/models/**/*.json'),
         path.join(modDir(mod), 'src/main/mbd2/*/*.{json,bbmodel,png}'),
         path.join(modDir(mod), 'src/main/resources/data/*/fabcrops/crop/*.json'),
-      ]).concat(path.join(context.siteDir, 'docs/**/*.{md,mdx,snbt}'), path.join(context.siteDir, 'static/recipes/dump.json'));
+      ]).concat(path.join(context.siteDir, 'docs/**/*.{md,mdx,snbt}'), path.join(context.siteDir, 'static/recipes/dump.json'), path.join(questsDir(repoRoot), '**/*.snbt'));
     },
 
     async loadContent() {
@@ -72,6 +73,7 @@ export default function modDataPlugin(context: LoadContext, rawOptions: unknown)
         ...sceneIds,
         ...recipeIds,
         ...STATION_IDS,
+        ...questItemIds(readQuestBook(questsDir(repoRoot))),
       ]);
       // Names of Minecraft's items only for those the wiki shows, to keep the site data small
       for (const id of ids) if (!items[id] && vanillaNames[id]) items[id] = {...vanillaNames[id]};
@@ -150,6 +152,7 @@ export default function modDataPlugin(context: LoadContext, rawOptions: unknown)
       // Names and icons from the dump only for the items the pages show, to keep the site data small
       const shown = new Set(recipes.flatMap((r) => [...r.inputs, ...r.outputs, ...(r.grid?.flat() ?? [])].flatMap((s) => (s?.id ? [s.id] : []))));
       for (const id of Object.keys(items)) shown.add(id);
+      for (const id of questItemIds(readQuestBook(questsDir(repoRoot)))) shown.add(id);
       for (const [id, {name, icon}] of Object.entries(dump?.items ?? {})) {
         if (!shown.has(id)) continue;
         const item = (items[id] ??= {name});
