@@ -7,11 +7,52 @@
 		id: "fabcore:vacuum_remelter"
 	}
 	id: "69BE8F873E93095E"
-	images: [ ]
+	images: [{
+		click_action: "none:quest_enhance:text_v3:1.0:17:minecraft:defaultPlatinum Line"
+		height: 0.6111111111111112d
+		id: "79BB079B1CA11DC5"
+		image: ""
+		quest_enhance_exclude_from_box_selection: 0b
+		rotation: 0.0d
+		width: 3.611111111111111d
+		x: 0.5d
+		y: 7.0d
+	}]
 	order_index: 5
 	quest_enhance_decorative_lines: [ ]
 	quest_enhance_hidden_dependency_lines: [ ]
-	quest_links: [ ]
+	quest_links: [
+		{
+			id: "70DC60B52DAE8F1E"
+			linked_quest: "6F8CB8ABA60E7B84"
+			x: -3.12d
+			y: 0.0d
+		}
+		{
+			id: "444F3DCC15FD7C0E"
+			linked_quest: "4B44925F1D388AAE"
+			x: 2.5d
+			y: -10.0d
+		}
+		{
+			id: "2FD7C61E539C014F"
+			linked_quest: "713F65E6D5C138AA"
+			x: 7.5d
+			y: -12.5d
+		}
+		{
+			id: "044607DE6FABA3E8"
+			linked_quest: "73AB8B88D5642622"
+			x: 13.5d
+			y: -2.0d
+		}
+		{
+			id: "02A4E6293FF69658"
+			linked_quest: "7955D9465AAA64D7"
+			x: 13.5d
+			y: -5.5d
+		}
+	]
 	quests: [
 		{
 			dependencies: ["6F8CB8ABA60E7B84"]
@@ -349,6 +390,358 @@
 			}]
 			x: 7.5d
 			y: -5.0d
+		}
+		{
+			id: "4FAC4A67576A803D"
+			quest_enhance_disable_scroll_paging: false
+			tasks: [{
+				id: "7C7BAFBACED7C007"
+				item: { count: 1, id: "ftbmaterials:platinum_dirty_dust" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["4FAC4A67576A803D"]
+			id: "06CCDC9E0A46A449"
+			quest_enhance_disable_scroll_paging: false
+			tasks: [
+				{
+					id: "19BDA07C860F37D9"
+					item: { count: 1, id: "fabcore:flotation_cell" }
+					type: "item"
+				}
+				{
+					id: "1EA6FD7F2DEB41A5"
+					item: { count: 1, id: "fabcore:pgm_concentrate" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["06CCDC9E0A46A449"]
+			id: "0BA163F477D6EF67"
+			quest_enhance_disable_scroll_paging: false
+			tasks: [
+				{
+					id: "646E99238442978D"
+					item: { count: 1, id: "fabcore:matte_smelter" }
+					type: "item"
+				}
+				{
+					id: "15A65154126DD134"
+					item: { count: 1, id: "fabcore:furnace_matte" }
+					type: "item"
+				}
+			]
+			x: 8.5d
+			y: 7.0d
+		}
+		{
+			dependencies: ["0BA163F477D6EF67"]
+			id: "553E82822C624163"
+			quest_enhance_disable_scroll_paging: false
+			tasks: [
+				{
+					id: "0C82E07875D0CAA6"
+					item: { count: 1, id: "fabcore:peirce_smith_converter" }
+					type: "item"
+				}
+				{
+					id: "6D02AF404CD134F0"
+					item: { count: 1, id: "fabcore:converter_matte" }
+					type: "item"
+				}
+			]
+			x: 11.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["553E82822C624163"]
+			id: "08DAB10A4FB1BF7C"
+			quest_enhance_disable_scroll_paging: false
+			tasks: [
+				{
+					id: "600E5986BBB9D8DE"
+					item: { count: 1, id: "fabcore:pressure_leach_vessel" }
+					type: "item"
+				}
+				{
+					id: "25D0B4FE6504DC15"
+					item: { count: 1, id: "fabcore:pgm_residue" }
+					type: "item"
+				}
+			]
+			x: 13.5d
+			y: 7.0d
+		}
+		{
+			dependencies: ["08DAB10A4FB1BF7C"]
+			id: "175F83D5E46BE08C"
+			quest_enhance_disable_scroll_paging: false
+			tasks: [{
+				fluid: {
+					amount: 250
+					id: "fabcore:chloroplatinic_acid"
+				}
+				id: "4CE3B44535B46548"
+				type: "fluid"
+			}]
+			x: 16.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["175F83D5E46BE08C"]
+			id: "53D94985B7D02A75"
+			quest_enhance_disable_scroll_paging: false
+			tasks: [{
+				id: "698885D96885B273"
+				item: { count: 1, id: "fabcore:platinum_salt" }
+				type: "item"
+			}]
+			x: 18.5d
+			y: 7.0d
+		}
+		{
+			dependencies: ["53D94985B7D02A75"]
+			id: "504C68663D019209"
+			quest_enhance_disable_scroll_paging: false
+			tasks: [{
+				id: "58C66EB4C43006A7"
+				item: { count: 1, id: "fabcore:platinum_sponge" }
+				type: "item"
+			}]
+			x: 21.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["504C68663D019209"]
+			id: "42A1CDE00EAADA2F"
+			quest_enhance_disable_scroll_paging: false
+			tasks: [{
+				id: "5341951DDE5C771C"
+				item: { count: 1, id: "ftbmaterials:platinum_ingot" }
+				type: "item"
+			}]
+			x: 23.5d
+			y: 7.0d
+		}
+		{
+			dependencies: ["02FE8EFF042283D3"]
+			id: "412209D552E939DF"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "295E7728B15004DF"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				count: 2L
+				id: "0EBA2FF0A080DD74"
+				item: { count: 1, id: "fabcore:phosphorus" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: -7.5d
+		}
+		{
+			dependencies: ["4B44925F1D388AAE"]
+			id: "1461979BA4B44316"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "6579CA12D7B4E65F"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				count: 2L
+				id: "5C2D28367B9C4F31"
+				item: { count: 1, id: "fabcore:boric_acid" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: -10.0d
+		}
+		{
+			dependencies: [
+				"1461979BA4B44316"
+				"02FE8EFF042283D3"
+			]
+			id: "5D43EE5D7E01C34D"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "3ABA3669F85C41A2"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "584BF5757A6F9DBC"
+				item: { count: 1, id: "fabcore:boron" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: -10.0d
+		}
+		{
+			dependencies: [
+				"14CF58A607CDB0CD"
+				"412209D552E939DF"
+			]
+			id: "2F2A4D0A5C914250"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "6356BE84A9F39A65"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				count: 2L
+				id: "6B66C96BACF26EFB"
+				item: { count: 1, id: "fabcore:n_doped_plate" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: -7.5d
+		}
+		{
+			dependencies: [
+				"14CF58A607CDB0CD"
+				"5D43EE5D7E01C34D"
+			]
+			id: "249A2B1B576F7BC4"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "3D228B3561E18781"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "77A3D76DDEB5D32A"
+				item: { count: 1, id: "fabcore:p_doped_plate" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: -10.0d
+		}
+		{
+			dependencies: ["713F65E6D5C138AA"]
+			id: "62AB05EDC06A2136"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "0528A916EE7DA024"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				count: 8L
+				id: "0FFFF321DAEF90BF"
+				item: { count: 1, id: "fabcore:conductor" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: -12.5d
+		}
+		{
+			dependencies: ["62AB05EDC06A2136"]
+			id: "6D476792E1383473"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "29BB9A1926D48B28"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				count: 2L
+				id: "30BFF719708B3CF6"
+				item: { count: 1, id: "fabcore:resistor" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: -12.5d
+		}
+		{
+			dependencies: ["62AB05EDC06A2136"]
+			id: "3752904E65A1D601"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "03C5275F2FCC0021"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				count: 2L
+				id: "3BE837D68230BAE7"
+				item: { count: 1, id: "fabcore:capacitor" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: -12.5d
+		}
+		{
+			dependencies: [
+				"2F2A4D0A5C914250"
+				"249A2B1B576F7BC4"
+				"62AB05EDC06A2136"
+			]
+			id: "10669588C0C2692C"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "5A7A320EC3627AC0"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				count: 4L
+				id: "6C15AFFF603B0A48"
+				item: { count: 1, id: "fabcore:transistor" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: -10.0d
+		}
+		{
+			dependencies: ["7955D9465AAA64D7"]
+			id: "7902320C6D37C332"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1FB4800DD29B75B6"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "7B2919D71F4853B9"
+				item: { count: 1, id: "fabcore:ceramic_board" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: -7.5d
+		}
+		{
+			dependencies: [
+				"10669588C0C2692C"
+				"6D476792E1383473"
+				"3752904E65A1D601"
+				"7902320C6D37C332"
+			]
+			id: "2EB59DBB52D79A64"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "010102B3CB167AF7"
+				type: "xp"
+				xp: 300
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "669CFB30F8A76BA1"
+				item: { count: 1, id: "fabcore:electronic_circuit" }
+				type: "item"
+			}]
+			x: 17.5d
+			y: -10.0d
 		}
 	]
 }

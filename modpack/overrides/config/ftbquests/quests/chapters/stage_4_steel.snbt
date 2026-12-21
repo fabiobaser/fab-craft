@@ -11,7 +11,32 @@
 	order_index: 3
 	quest_enhance_decorative_lines: [ ]
 	quest_enhance_hidden_dependency_lines: [ ]
-	quest_links: [ ]
+	quest_links: [
+		{
+			id: "51552BA6CA2D9184"
+			linked_quest: "145107D6A93A8D69"
+			x: -6.12d
+			y: -0.75d
+		}
+		{
+			id: "7B6CCA4ED360094A"
+			linked_quest: "70FB8143E5669453"
+			x: 1.5d
+			y: 4.0d
+		}
+		{
+			id: "234C59AE618C99D3"
+			linked_quest: "566B36E65160F3C2"
+			x: 8.0d
+			y: -6.0d
+		}
+		{
+			id: "6E717CB864E9175F"
+			linked_quest: "7E88B2A7B7A34F20"
+			x: 4.0d
+			y: 1.0d
+		}
+	]
 	quests: [
 		{
 			dependencies: ["145107D6A93A8D69"]
@@ -220,6 +245,8 @@
 			dependencies: [
 				"41B73FBA9E70BE95"
 				"408C5FD123CA8F4E"
+				"16F0777C3103E99B"
+				"566B36E65160F3C2"
 			]
 			id: "03609474FE1525F1"
 			quest_enhance_disable_scroll_paging: false
@@ -262,7 +289,11 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["41B73FBA9E70BE95"]
+			dependencies: [
+				"41B73FBA9E70BE95"
+				"70C4E8E48725C594"
+				"566B36E65160F3C2"
+			]
 			id: "0C815B8A9EF5DB0F"
 			quest_enhance_disable_scroll_paging: false
 			rewards: [{
@@ -279,7 +310,10 @@
 			y: -3.5d
 		}
 		{
-			dependencies: ["59810F0FF30937AE"]
+			dependencies: [
+				"59810F0FF30937AE"
+				"0C815B8A9EF5DB0F"
+			]
 			id: "1684E3FD9F047175"
 			quest_enhance_disable_scroll_paging: false
 			rewards: [{
@@ -352,6 +386,7 @@
 			y: -5.0d
 		}
 		{
+			dependencies: ["26050BE256084762"]
 			id: "3FFEF6C5F44EBEF8"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
@@ -370,6 +405,7 @@
 			y: -4.5d
 		}
 		{
+			dependencies: ["1EFE62E9AA12B5E5"]
 			id: "780A37B4371E2DE8"
 			quest_enhance_disable_scroll_paging: false
 			rewards: [{
@@ -526,6 +562,24 @@
 			}]
 			x: 8.0d
 			y: 2.5d
+		}
+		{
+			dependencies: ["70C4E8E48725C594"]
+			id: "16F0777C3103E99B"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "3755052C5E2B5194"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				count: 4L
+				id: "44B5C6991CB4C0F0"
+				item: { count: 1, id: "ftbmaterials:coal_coke_dust" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 5.5d
 		}
 	]
 }

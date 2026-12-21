@@ -11,7 +11,20 @@
 	order_index: 4
 	quest_enhance_decorative_lines: [ ]
 	quest_enhance_hidden_dependency_lines: [ ]
-	quest_links: [ ]
+	quest_links: [
+		{
+			id: "5B58F2415B6D635B"
+			linked_quest: "1FF22DD368C0C581"
+			x: -3.12d
+			y: 0.0d
+		}
+		{
+			id: "262490E42C44419F"
+			linked_quest: "7DC921AA831FCD35"
+			x: 11.0d
+			y: 7.0d
+		}
+	]
 	quests: [
 		{
 			dependencies: ["1FF22DD368C0C581"]
@@ -446,6 +459,23 @@
 				type: "item"
 			}]
 			x: 12.5d
+			y: 5.0d
+		}
+		{
+			dependencies: ["1A6E9F94FD9551BF"]
+			id: "713F65E6D5C138AA"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "6455F063B57441D7"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "6B3E7ABF2D6A490E"
+				item: { count: 1, id: "fabcore:assembler" }
+				type: "item"
+			}]
+			x: 15.0d
 			y: 5.0d
 		}
 	]

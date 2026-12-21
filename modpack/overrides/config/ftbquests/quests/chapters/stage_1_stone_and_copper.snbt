@@ -317,5 +317,68 @@
 			x: 16.0d
 			y: -1.5d
 		}
+		{
+			dependencies: ["3A382258B6FCB42B"]
+			id: "5AD584468EB7DF16"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "10885F4C95D05A15"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				count: 8L
+				id: "15DF1FDE043BAE90"
+				item: { count: 1, id: "minecraft:raw_iron" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5AD584468EB7DF16"
+				"0D8D844414E7DCB5"
+			]
+			id: "1857E2D922ED088F"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "4A1F99FF4C1F6D26"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				count: 4L
+				id: "128D783758D7AA4C"
+				item: { count: 1, id: "ftbmaterials:iron_chunk" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"1857E2D922ED088F"
+				"36356415F27EC506"
+			]
+			id: "5B190802A6DB14DE"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "341314A7EE272DC2"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 4L
+				id: "38BC23A9DCA55E1A"
+				item: { count: 1, id: "ftbmaterials:iron_cluster" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 2.5d
+		}
 	]
 }

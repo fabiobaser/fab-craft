@@ -11,7 +11,20 @@
 	order_index: 2
 	quest_enhance_decorative_lines: [ ]
 	quest_enhance_hidden_dependency_lines: [ ]
-	quest_links: [ ]
+	quest_links: [
+		{
+			id: "4E7FA96D3F020D48"
+			linked_quest: "32F5CF2015250D88"
+			x: -6.12d
+			y: 0.0d
+		}
+		{
+			id: "141C6C9826DC4D24"
+			linked_quest: "5B190802A6DB14DE"
+			x: 0.5d
+			y: -3.5d
+		}
+	]
 	quests: [
 		{
 			dependencies: ["32F5CF2015250D88"]
@@ -60,7 +73,10 @@
 			y: -1.5d
 		}
 		{
-			dependencies: ["728AA9AA9E48008B"]
+			dependencies: [
+				"728AA9AA9E48008B"
+				"5B190802A6DB14DE"
+			]
 			id: "6B75CA5D29C596EA"
 			quest_enhance_disable_scroll_paging: false
 			rewards: [{
