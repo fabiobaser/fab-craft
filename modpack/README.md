@@ -70,6 +70,10 @@ materials, the FTB Materials metals (through their `c:` tags) and its own metals
   ```
   python modpack/forgeweave/generate_overrides.py
   ```
+  Without a recipe the smeltery derives one from the item's tags (raw iron melts like an iron ingot because of
+  `c:raw_materials/iron`). `kubejs/server_scripts/forgeweave.js` puts the pre-ingot forms of pack metals
+  (`PACK_METALS`) into the item tag `forgeweave:smeltery/no_form_melting`, which switches that off. Add new pack
+  metals to `PACK_METALS`.
 - **No ore doubling:** `oreToIngotRatio = 1.0` in `config/forgeweave/general-server.toml`.
 - **Steel:** Forgeweave's steel is a duplicate that FTB Materials unifies; its tabs are in `UNIFIED_TABS`.
   `kubejs/server_scripts/forgeweave.js` removes its hand crafting of steel plates, gears, rods, wires and dusts.
