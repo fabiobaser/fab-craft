@@ -6,6 +6,10 @@ import dev.fabmods.core.component.WaferItem;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import com.lowdragmc.mbd2.api.recipe.MBDRecipe;
+import com.lowdragmc.mbd2.api.recipe.MBDRecipeSerializer;
+import com.lowdragmc.mbd2.api.recipe.content.Content;
+import com.lowdragmc.mbd2.common.capability.recipe.ItemRecipeCapability;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
@@ -145,22 +149,29 @@ public class ComponentsGameTests {
     }
 
     /**
-     * The chip machines' recipes (Multiblocked2) name a wafer of one type as NeoForge's components ingredient, in the
-     * NBT form the generator writes: it matches only wafers of that type, and as an output it makes a wafer of it.
+     * The chip machines' recipes (Multiblocked2) name a wafer of one type as the ingredient fabcore:wafer, in the NBT
+     * form the generator writes. Multiblocked2 decodes the recipes of its recipe types without registry access, so the
+     * test does too (NeoForge's neoforge:components failed there and the outputs were lost): the recipe keeps its input
+     * and output, the input matches only wafers of that type, and the output is a wafer of it.
      */
     @GameTest(template = "gametest_empty")
     public static void typedWaferIngredientMatchesItsType(GameTestHelper helper) throws Exception {
-        CompoundTag nbt = TagParser.parseTag("{type:\"neoforge:components\",items:\"fabcore:exposed_wafer\",strict:0b,"
-                + "components:{\"fabcore:wafer_type\":\"memory\"},count:4}");
-        SizedIngredient ingredient = SizedIngredient.FLAT_CODEC.parse(
-                helper.getLevel().registryAccess().createSerializationContext(NbtOps.INSTANCE), nbt).getOrThrow();
-        var wafer = ModContent.EXPOSED_WAFER.get();
-        helper.assertTrue(ingredient.count() == 4, "count " + ingredient.count());
-        helper.assertTrue(ingredient.ingredient().test(wafer.withType("memory")), "a Memory wafer matches");
-        helper.assertFalse(ingredient.ingredient().test(wafer.withType("logic")), "a Logic wafer does not match");
-        helper.assertFalse(ingredient.ingredient().test(new ItemStack(wafer)), "a wafer without type does not match");
-        ItemStack made = ingredient.getItems()[0];
-        helper.assertTrue("memory".equals(made.get(ModContent.WAFER_TYPE.get())), "the output is a Memory wafer: " + made);
+        CompoundTag nbt = TagParser.parseTag("{duration:200,priority:0,type:\"fabcore:wet_bench\","
+                + "inputs:{item:[{content:{type:\"fabcore:wafer\",item:\"fabcore:exposed_wafer\",wafer_type:\"memory\",count:4}}]},"
+                + "outputs:{item:[{content:{type:\"fabcore:wafer\",item:\"fabcore:etched_wafer\",wafer_type:\"memory\",count:4}}]}}");
+        MBDRecipe recipe = MBDRecipeSerializer.SERIALIZER.codec().codec().parse(NbtOps.INSTANCE, nbt).getOrThrow();
+        List<Content> inputs = recipe.inputs.getOrDefault(ItemRecipeCapability.CAP, List.of());
+        List<Content> outputs = recipe.outputs.getOrDefault(ItemRecipeCapability.CAP, List.of());
+        helper.assertTrue(inputs.size() == 1 && outputs.size() == 1, "input and output decoded: " + inputs + " " + outputs);
+        SizedIngredient in = (SizedIngredient) inputs.get(0).content;
+        var exposed = ModContent.EXPOSED_WAFER.get();
+        helper.assertTrue(in.count() == 4, "count " + in.count());
+        helper.assertTrue(in.ingredient().test(exposed.withType("memory")), "a Memory wafer matches");
+        helper.assertFalse(in.ingredient().test(exposed.withType("logic")), "a Logic wafer does not match");
+        helper.assertFalse(in.ingredient().test(new ItemStack(exposed)), "a wafer without type does not match");
+        ItemStack[] made = ((SizedIngredient) outputs.get(0).content).getItems();
+        helper.assertTrue(made.length == 1 && made[0].is(ModContent.ETCHED_WAFER.get()) && made[0].getCount() == 4
+                && "memory".equals(made[0].get(ModContent.WAFER_TYPE.get())), "the output is 4 Memory Etched Wafers: " + List.of(made));
         helper.succeed();
     }
 }

@@ -471,10 +471,13 @@ class Generator:
         if kind == 'chemical':
             c = C({'content': C({'amount': Tag(4, amount), 'chemical': S(ident)})})
         elif kind == 'item' and len(entry) > 4 and entry[4]:
-            # an item with data components, e.g. a wafer of one type: NeoForge's components ingredient, which matches
-            # them as an input and puts them on the stack as an output (MBD2 makes outputs from getItems())
-            c = C({'content': C({'type': S('neoforge:components'), 'items': S(ident), 'strict': B(False),
-                                 'components': C({k: S(v) for k, v in entry[4].items()}), 'count': I(amount)})})
+            # a wafer of one type: Fab Core's ingredient fabcore:wafer, which matches only that type as an input and
+            # gives it as an output (MBD2 makes outputs from getItems()). Not neoforge:components: MBD2 decodes the
+            # recipes of a .rt without registry access, which that ingredient's item list needs, and drops it unseen.
+            if set(entry[4]) != {'fabcore:wafer_type'}:
+                raise ValueError(f'only fabcore:wafer_type is supported as a component: {entry}')
+            c = C({'content': C({'type': S('fabcore:wafer'), 'item': S(ident),
+                                 'wafer_type': S(entry[4]['fabcore:wafer_type']), 'count': I(amount)})})
         elif kind == 'item':  # '#c:dusts/sulfur' is an item tag (NeoForge SizedIngredient, flat form; not yet seen in game)
             c = C({'content': C({'tag' if ident.startswith('#') else 'item': S(ident.lstrip('#')), 'count': I(amount)})})
         elif kind == 'fluid':

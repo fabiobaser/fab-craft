@@ -36,6 +36,9 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.common.crafting.IngredientType;
+import dev.fabmods.core.component.WaferIngredient;
 
 /** All registrations of Fab Core. */
 public final class ModContent {
@@ -54,6 +57,11 @@ public final class ModContent {
     /** The type of a wafer of the chip production, from the Lithography Stepper on: "logic", "memory", "processor", "quantum" (see WaferItem). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> WAFER_TYPE = DATA_COMPONENTS.registerComponentType(
             "wafer_type", builder -> builder.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
+    public static final DeferredRegister<IngredientType<?>> INGREDIENT_TYPES =
+            DeferredRegister.create(NeoForgeRegistries.Keys.INGREDIENT_TYPES, FabCore.MOD_ID);
+    /** The ingredient fabcore:wafer: an item with one wafer type (see WaferIngredient). */
+    public static final DeferredHolder<IngredientType<?>, IngredientType<WaferIngredient>> WAFER_INGREDIENT =
+            INGREDIENT_TYPES.register("wafer", () -> WaferIngredient.TYPE);
 
     // Ceramics of the primitive stages. The recipes are data (data/fabcore/recipe), so a modpack can change them.
     public static final DeferredItem<Item> FIRE_CLAY = ITEMS.registerSimpleItem("fire_clay");
@@ -284,6 +292,7 @@ public final class ModContent {
         RECIPE_SERIALIZERS.register(modEventBus);
         MENUS.register(modEventBus);
         DATA_COMPONENTS.register(modEventBus);
+        INGREDIENT_TYPES.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
     }
 }
