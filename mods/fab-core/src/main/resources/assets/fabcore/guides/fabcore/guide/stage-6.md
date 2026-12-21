@@ -40,4 +40,6 @@ What this stage unlocks:
 - <ItemLink id="ftbmaterials:titanium_ingot" /> and titanium plates for the <ItemLink id="fabcore:titanium_casing" /> of
   stage 7.
 
+Step by step, with every input and by-product: [Titanium](lines/titanium.md) and [Platinum](lines/platinum.md) lines.
+
 <SubPages />

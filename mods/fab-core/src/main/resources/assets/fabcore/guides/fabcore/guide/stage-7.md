@@ -32,4 +32,6 @@ ethene) and argon.
 
 This stage has no gate machine yet.
 
+Step by step, with every input and by-product: [Silicon and Chips](lines/chips.md) and [Carbon Composites](lines/carbon_composites.md) lines.
+
 <SubPages />

@@ -27,4 +27,6 @@ What this stage unlocks:
 - <Item id="ftbmaterials:aluminum_ingot" /> for the <Item id="fabcore:aluminium_casing" /> of stage 6.
 - <Item id="fabcore:magnesium_ingot" /> and chlorine for the titanium chain.
 
+Step by step, with every input and by-product: [Aluminium](../production-lines/aluminium.md) line.
+
 <DocCardList />

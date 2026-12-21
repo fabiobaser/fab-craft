@@ -41,4 +41,6 @@ What this stage unlocks:
 - <ItemLink id="ftbmaterials:steel_ingot" /> and steel plates for the <ItemLink id="fabcore:steel_casing" /> of
   stage 5.
 
+Step by step, with every input and by-product: [Steel](lines/steel.md) and [Rubber](lines/rubber.md) lines.
+
 <SubPages />

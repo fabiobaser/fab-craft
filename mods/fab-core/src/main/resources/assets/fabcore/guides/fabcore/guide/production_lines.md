@@ -1,0 +1,29 @@
+---
+navigation:
+  parent: index.md
+  title: Production Lines
+  icon: fabcore:pig_iron
+  position: 8
+---
+
+# Production Lines
+
+Most materials of Fab Core pass through several machines, often of more than one stage. Each page here follows one
+line from the raw material to the product, step by step: which machine does what, what else it needs, and where the
+by-products go. The machine pages have the details of each machine.
+
+| Line | Stages | Product |
+|---|---|---|
+| [Bronze](lines/bronze.md) | 1, 2 | <ItemLink id="ftbmaterials:bronze_ingot" /> |
+| [Iron](lines/iron.md) | 1, 3 | <ItemLink id="minecraft:iron_ingot" /> |
+| [Steel](lines/steel.md) | 3, 4 | <ItemLink id="ftbmaterials:steel_ingot" /> |
+| [Rubber](lines/rubber.md) | 2, 4, 5, 6 | <ItemLink id="fabcore:insulated_copper_wire" /> |
+| [Aluminium](lines/aluminium.md) | 5 | <ItemLink id="ftbmaterials:aluminum_ingot" /> |
+| [Titanium](lines/titanium.md) | 3, 5, 6 | <ItemLink id="ftbmaterials:titanium_ingot" /> |
+| [Platinum](lines/platinum.md) | 4, 5, 6 | Platinum Ingot, for the Quantum Wafers |
+| [Silicon and Chips](lines/chips.md) | 5, 6, 7 | <ItemLink id="fabcore:logic_gates" />, <ItemLink id="fabcore:memory_chip" />, <ItemLink id="fabcore:processing_unit" />, <ItemLink id="fabcore:quantum_chip" /> |
+| [Carbon Composites](lines/carbon_composites.md) | 7 | <ItemLink id="fabcore:carbon_composite" />, <ItemLink id="fabcore:epoxy_board" /> |
+
+The amounts are those of one recipe. Where a step gives a chance, the line counts the average.
+
+<SubPages />

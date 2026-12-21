@@ -25,4 +25,6 @@ What this stage unlocks:
   stage 3 Hammer Mill.
 - Plates, rods and gears of copper, tin and bronze.
 
+Step by step, with every input and by-product: [Bronze](lines/bronze.md) line.
+
 <SubPages />

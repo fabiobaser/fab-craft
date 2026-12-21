@@ -24,4 +24,6 @@ What this stage unlocks:
 - <ItemLink id="fabcore:quicklime" /> for <ItemLink id="fabcore:refractory_bricks" /> (Fire Bricks and Quicklime), the
   lining of the hot furnaces of stage 4 and later.
 
+Step by step, with every input and by-product: [Iron](lines/iron.md) line.
+
 <SubPages />
