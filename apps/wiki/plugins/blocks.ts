@@ -98,24 +98,34 @@ export class BlockWorld {
     return json ? this.model(json) : undefined;
   }
 
-  /** The model of an item: its item model, or for a multiblock controller the controller model. */
-  itemModel(id: string): BlockModel | undefined {
+  /**
+   * The model file of an item: its item model, or for a hatch the block model it is drawn with. The hatches are
+   * Multiblocked2 machines without item models in the sources; their renderer uses `<ns>:block/hatch/<name>`.
+   */
+  private itemModelJson(id: string): any {
     const [ns, p] = splitId(id);
-    const json = this.readModel(`${ns}:item/${p}`);
+    return this.readModel(`${ns}:item/${p}`) ?? this.readModel(`${ns}:block/hatch/${p}`);
+  }
+
+  /** The model of an item: its item model (or hatch model), or for a multiblock controller the controller model. */
+  itemModel(id: string): BlockModel | undefined {
+    const json = this.itemModelJson(id);
     if (json) return this.model(json);
     const controller = this.controllerFile(id);
     return controller ? this.model(JSON.parse(fs.readFileSync(controller, 'utf8'))) : undefined;
   }
 
-  /** All items with a model in the mods' assets and all multiblock controllers. */
+  /** All items with a model in the mods' assets (item models and hatch models) and all multiblock controllers. */
   modItemIds(modAssets: string[]): string[] {
     const ids: string[] = [];
     for (const assets of modAssets) {
       if (!fs.existsSync(assets)) continue;
       for (const ns of fs.readdirSync(assets)) {
-        const dir = path.join(assets, ns, 'models/item');
-        if (!fs.existsSync(dir)) continue;
-        for (const file of fs.readdirSync(dir)) if (file.endsWith('.json')) ids.push(`${ns}:${file.slice(0, -5)}`);
+        for (const sub of ['models/item', 'models/block/hatch']) {
+          const dir = path.join(assets, ns, sub);
+          if (!fs.existsSync(dir)) continue;
+          for (const file of fs.readdirSync(dir)) if (file.endsWith('.json')) ids.push(`${ns}:${file.slice(0, -5)}`);
+        }
       }
     }
     for (const {dir, modId} of this.mbd2Dirs) {
@@ -129,8 +139,7 @@ export class BlockWorld {
 
   /** The flat texture of an item (layer0) or a side of its block, for icons without a 3D model. */
   flatTexture(id: string): string | undefined {
-    const [ns, p] = splitId(id);
-    let model = this.readModel(`${ns}:item/${p}`);
+    let model = this.itemModelJson(id);
     const textures: Record<string, string> = {};
     for (let depth = 0; model && depth < 10; depth++) {
       for (const [key, value] of Object.entries<string>(model.textures ?? {})) textures[key] ??= value;
