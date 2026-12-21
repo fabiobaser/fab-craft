@@ -34,7 +34,9 @@ Place the controller, <ItemLink id="fabcore:lithography_stepper" />, in the midd
 
 ## Formed
 
-<!-- formed scene -->
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="scenes/lithography_stepper_formed.snbt" />
+</GameScene>
 
 Formed, the machine keeps its blocks. The Titanium Casing blocks join into one frame: the bevelled edge stays only around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 

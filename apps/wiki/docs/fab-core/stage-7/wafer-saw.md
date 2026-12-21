@@ -30,7 +30,9 @@ Place the controller, <Item id="fabcore:wafer_saw" />, in the middle of the fron
 
 ## Formed
 
-<!-- formed scene -->
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/wafer_saw_formed.snbt" />
+</GameScene>
 
 Formed, the machine keeps its blocks. The Titanium Casing blocks join into one frame: the bevelled edge stays only around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 

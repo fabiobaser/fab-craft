@@ -30,7 +30,9 @@ Place the controller, <Item id="fabcore:assembler" />, in the middle of the fron
 
 ## Formed
 
-<!-- formed scene -->
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/assembler_formed.snbt" />
+</GameScene>
 
 Formed, the machine keeps its blocks. The Steel Casing blocks join into one frame: the bevelled edge stays only around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 

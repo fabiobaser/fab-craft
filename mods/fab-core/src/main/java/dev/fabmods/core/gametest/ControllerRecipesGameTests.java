@@ -89,19 +89,23 @@ public class ControllerRecipesGameTests {
         helper.succeed();
     }
 
-    /** A machine of stage 5: Steel Casing, glass, a cauldron and the Insulated Copper Wire every electric controller needs. */
+    /**
+     * A machine of stage 5: Steel Casing, glass, a cauldron, the Insulated Copper Wire every electric controller needs,
+     * and the components of its stage: a Motor for the agitator and two Pressure Valves.
+     */
     @GameTest(template = "gametest_empty")
-    public static void insulatedWireAndSteelMakeTheLeachingPlant(GameTestHelper helper) {
+    public static void componentsAndSteelMakeTheLeachingPlant(GameTestHelper helper) {
         var id = ResourceLocation.fromNamespaceAndPath(FabCore.MOD_ID, "leaching_plant");
         if (!BuiltInRegistries.ITEM.containsKey(id)) {
             helper.fail("The Leaching Plant is not loaded in this run");
             return;
         }
         var parts = java.util.Map.of(
-                'E', item("fabcore:steel_casing"), 'G', item("minecraft:glass"), 'K', item("minecraft:cauldron"),
-                'W', item("fabcore:insulated_copper_wire"), 'p', item("ftbmaterials:steel_plate"));
+                'E', item("fabcore:steel_casing"), 'g', item("minecraft:glass"), 'K', item("minecraft:cauldron"),
+                'W', item("fabcore:insulated_copper_wire"), 'M', item("fabcore:motor"),
+                'V', item("fabcore:pressure_valve"));
         var stacks = new ArrayList<ItemStack>();
-        for (String row : List.of("EGE", "WKW", "EpE")) {
+        for (String row : List.of("EgE", "WKW", "VMV")) {
             for (char ch : row.toCharArray()) {
                 stacks.add(parts.get(ch).copy());
             }
@@ -111,7 +115,44 @@ public class ControllerRecipesGameTests {
                 .getRecipeFor(RecipeType.CRAFTING, input, helper.getLevel())
                 .map(recipe -> recipe.value().assemble(input, helper.getLevel().registryAccess()))
                 .orElse(ItemStack.EMPTY);
-        helper.assertTrue(result.is(BuiltInRegistries.ITEM.get(id)), "Steel, glass and insulated wire gave " + result);
+        helper.assertTrue(result.is(BuiltInRegistries.ITEM.get(id)), "Steel, a Motor and Pressure Valves gave " + result);
+        helper.succeed();
+    }
+
+    /** The controllers of stages 4 to 6 are built from the components of their stage, not from plain metal alone. */
+    private static final List<String> STAGES_4_TO_6 = List.of(
+            "boiler", "blowing_engine", "jaw_crusher", "steam_hammer", "coking_oven", "sinter_plant",
+            "blast_furnace", "bessemer_converter", "rubber_mixing_mill", "vulcanizer",
+            "cable_coater", "ball_mill", "leaching_plant", "calciner", "extrusion_press", "electrolytic_cell",
+            "assembler",
+            "magnet_separator", "slag_furnace", "chlorinator", "kroll_reactor", "rolling_mill", "polymerization_reactor",
+            "vacuum_remelter", "arc_furnace",
+            "flotation_cell", "matte_smelter", "peirce_smith_converter", "pressure_leach_vessel");
+
+    private static final Set<String> COMPONENTS = Set.of(
+            "iron_bolts", "spring", "pressure_gauge", "redstone_control_module", "gearbox", "pressure_valve",
+            "small_piston", "small_heat_exchanger", "motor", "pump", "conveyor_module", "analog_circuit",
+            "vacuum_tube", "copper_coil", "electronic_circuit", "sensor", "advanced_motor");
+
+    @GameTest(template = "gametest_empty")
+    public static void controllersOfStages4To6NeedComponents(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var without = new ArrayList<String>();
+        for (var holder : level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
+            var result = BuiltInRegistries.ITEM.getKey(holder.value().getResultItem(level.registryAccess()).getItem());
+            if (!result.getNamespace().equals(FabCore.MOD_ID) || !STAGES_4_TO_6.contains(result.getPath())) {
+                continue;
+            }
+            boolean hasComponent = holder.value().getIngredients().stream().anyMatch(ingredient ->
+                    java.util.Arrays.stream(ingredient.getItems()).anyMatch(stack -> {
+                        var key = BuiltInRegistries.ITEM.getKey(stack.getItem());
+                        return key.getNamespace().equals(FabCore.MOD_ID) && COMPONENTS.contains(key.getPath());
+                    }));
+            if (!hasComponent) {
+                without.add(result.getPath());
+            }
+        }
+        helper.assertTrue(without.isEmpty(), "Controllers of stages 4 to 6 without a component: " + without);
         helper.succeed();
     }
 

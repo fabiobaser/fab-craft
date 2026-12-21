@@ -82,6 +82,28 @@ twice as many from the same parts. The chips of stage 7 have no hand recipe; the
 Some components are made only in machines; the tables name the machine. The photomasks of the Lithography Stepper are
 crafted once and not used up.
 
+## In the machines
+
+From stage 4 on, the controllers of the machines need the components of their stage, so each stage builds on the
+parts of the one before. Only parts that exist before a machine is needed go into it: the steam machines that come
+before the first steel take Iron Bolts, Springs, Pressure Gauges and Redstone Control Modules, the parts of steel
+(Gearbox, Pressure Valve, Small Piston, Small Heat Exchanger) go into the machines of stage 5.
+
+| Stage | Machines | Components in their controllers |
+|---|---|---|
+| 4 | Boiler, Blowing Engine, Jaw Crusher, Steam Hammer, Coking Oven, Sinter Plant, Rubber Mixing Mill, Vulcanizer | Iron Bolts, Spring, Pressure Gauge |
+| 4 | Blast Furnace, Bessemer Converter | Redstone Control Module, Pressure Gauge |
+| 5 | Cable Coater, Ball Mill, Leaching Plant, Calciner, Extrusion Press | Gearbox, Pressure Valve, Small Piston, Small Heat Exchanger, Redstone Control Module, Motor |
+| 5 | Electrolytic Cell | Vacuum Tubes as rectifiers |
+| 5 | Assembler | Analog Circuit, Motors, Conveyor Module |
+| 6 | Magnet Separator, Slag Furnace, Chlorinator, Kroll Reactor, Rolling Mill, Polymerization Reactor, Arc Furnace, Flotation Cell | Analog Circuit, with Motors, Pumps, Pressure Valves, Small Heat Exchangers, Copper Coils or a Conveyor Module |
+| 6 | Vacuum Remelter | Analog Circuit, 2 Pumps |
+| 6 | Matte Smelter, Peirce-Smith Converter | Electronic Circuit |
+| 6 | Pressure Leach Vessel | Advanced Motor, 2 Sensors |
+| 7 | the machines of the chip production | Electronic Circuits, Robot Arms, Large and Advanced Motors and Pumps, Medium Heat Exchangers, UV Emitter |
+
+Each machine's page shows its recipe.
+
 ## Stage 3: Iron
 
 | | Item | Made from |

@@ -19,6 +19,9 @@ The machines are built from <Item id="fabcore:steel_casing" />, the Calciner als
 
 The [Cable Coater](./cable-coater.md) sheathes copper wire in vulcanized rubber: <Item id="fabcore:insulated_copper_wire" />. Build it first: the controllers of the other machines of stages 5 to 7 need this wire. Its rubber comes from the [Vulcanizer](../stage-4/vulcanizer.md) of stage 4.
 
+This is the first stage that runs on electricity. It comes from an Inline-6 diesel genset of Mekanism Diesel
+Generators, which burns the diesel of your own oil pumpjacks and refinery: see [Power](../power.md).
+
 The [Assembler](./assembler.md) puts [components](../components.md) together: it makes twice as many as their hand
 recipes.
 

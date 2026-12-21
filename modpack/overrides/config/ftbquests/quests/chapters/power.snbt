@@ -1,0 +1,630 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "power"
+	group: "1DFB26784C8484F1"
+	icon: {
+		id: "mekanismdieselgenerators:cylinder_block"
+	}
+	id: "035BB32852452D75"
+	images: [ ]
+	order_index: 7
+	quest_enhance_decorative_lines: [ ]
+	quest_enhance_hidden_dependency_lines: [ ]
+	quest_links: [
+		{
+			id: "6B4E58A56BDED29D"
+			linked_quest: "6A24A4BA70C4CBB4"
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			id: "53BF78A674478628"
+			linked_quest: "77DCA9D591B009F1"
+			x: 7.5d
+			y: 5.0d
+		}
+		{
+			id: "088639716590EC53"
+			linked_quest: "2EB59DBB52D79A64"
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			id: "6DF24DBE9EF921D6"
+			linked_quest: "0516CA6A44FF7943"
+			x: 17.5d
+			y: 15.0d
+		}
+	]
+	quests: [
+		{
+			dependencies: ["6A24A4BA70C4CBB4"]
+			id: "698779655E3C48B5"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1ABCE8F775F9CF25"
+				item: {
+					count: 1
+					id: "mekanism:basic_energy_cube"
+				}
+				type: "item"
+			}]
+			shape: "circle"
+			tasks: [{
+				id: "440CE6039D5285AF"
+				item: { count: 1, id: "mekanismgenerators:heat_generator" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["698779655E3C48B5"]
+			id: "0AA2CCFDB1FFEE50"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "56A8DE056F07F673"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "677AF5DCFBE42CBF"
+				item: { count: 1, id: "mekanismdieselgenerators:oil_pumpjack" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0AA2CCFDB1FFEE50"]
+			id: "295D2F73BFBA5A4E"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 2
+				id: "1289A92C96BB2F7B"
+				item: {
+					count: 1
+					id: "mekanism:upgrade_energy"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "65889BB9EA5629AF"
+				item: { count: 1, id: "mekanismdieselgenerators:refinery" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["295D2F73BFBA5A4E"]
+			icon: {
+				id: "mekanismdieselgenerators:cylinder_block"
+			}
+			id: "56CD9F7B6BC609F0"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 4
+				id: "151AD9C3F54B7C3E"
+				item: {
+					count: 1
+					id: "mekanismdieselgenerators:engine_oil"
+				}
+				type: "item"
+			}]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [{
+				id: "50F90415BAAB4176"
+				type: "checkmark"
+			}]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["56CD9F7B6BC609F0"]
+			id: "705D1148EC3A474A"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "4AA32A66BAE3E1F9"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "027339CEBBA2E78C"
+				item: { count: 1, id: "mekanismdieselgenerators:engine_oil" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["56CD9F7B6BC609F0"]
+			id: "3FA9B2168CFAE39D"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "70D4CA85C9016F92"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "2D315C589DAAA2AD"
+				item: { count: 1, id: "mekanismdieselgenerators:ear_defenders" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"56CD9F7B6BC609F0"
+				"77DCA9D591B009F1"
+			]
+			icon: {
+				id: "mekanismdieselgenerators:generator_winding"
+			}
+			id: "6D90BAF48B7C3518"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "2BF57327876D03CE"
+				type: "xp"
+				xp: 100
+			}]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [{
+				id: "5B5BDF599E0C7DF1"
+				type: "checkmark"
+			}]
+			x: 10.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["6D90BAF48B7C3518"]
+			icon: {
+				id: "mekanismdieselgenerators:turbo_casing"
+			}
+			id: "399B5E306BB8CCED"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "7AC95D3F00E181F1"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "1FD63271C46F2181"
+				type: "checkmark"
+			}]
+			x: 12.5d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"6D90BAF48B7C3518"
+				"2EB59DBB52D79A64"
+			]
+			id: "1C03578334A0D291"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "516C2151982750B9"
+				type: "xp"
+				xp: 100
+			}]
+			shape: "square"
+			tasks: [{
+				id: "0C4080A915BED627"
+				item: { count: 1, id: "mekanismdieselgenerators:controller_process" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["1C03578334A0D291"]
+			icon: {
+				id: "mekanismdieselgenerators:controller_process"
+			}
+			id: "1FCD18C83824AC86"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "35348138372E35CF"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "1B717D9ECD40DA6F"
+				type: "checkmark"
+			}]
+			x: 12.5d
+			y: 7.5d
+		}
+		{
+			dependencies: ["1FCD18C83824AC86"]
+			icon: {
+				id: "mekanismdieselgenerators:controller_process"
+			}
+			id: "4C4F4A32F2C3DC7A"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "3136D4632B33138E"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "616CCE4E9B698998"
+				type: "checkmark"
+			}]
+			x: 15.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["4C4F4A32F2C3DC7A"]
+			icon: {
+				id: "mekanismdieselgenerators:controller_process"
+			}
+			id: "2B522738FB0B3D04"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "449A00CCC6F50533"
+				type: "xp"
+				xp: 250
+			}]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [{
+				id: "11D70629F463EBA1"
+				type: "checkmark"
+			}]
+			x: 17.5d
+			y: 7.5d
+		}
+		{
+			dependencies: ["2B522738FB0B3D04"]
+			icon: {
+				id: "mekanismdieselgenerators:controller_process"
+			}
+			id: "448E93330ECF2D5B"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "055418B02F6D2ED0"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "52A8B197352CB821"
+				type: "checkmark"
+			}]
+			x: 20.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["448E93330ECF2D5B"]
+			icon: {
+				id: "mekanismdieselgenerators:controller_utilities"
+			}
+			id: "250FF14F011ED830"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "20228978BE2527BA"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "1D756BA43C09144A"
+				type: "checkmark"
+			}]
+			x: 20.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["448E93330ECF2D5B"]
+			id: "31DAB7D51D9CC3F3"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "73A36CA7E22301CA"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "55C45F3163329027"
+				item: { count: 1, id: "mekanismdieselgenerators:petroleum_coke" }
+				type: "item"
+			}]
+			x: 22.5d
+			y: 7.5d
+		}
+		{
+			dependencies: ["448E93330ECF2D5B"]
+			icon: {
+				id: "mekanismdieselgenerators:controller_process"
+			}
+			id: "4E693A8498515F52"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "638DDA88C8507AC2"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "0142D22628E6DD67"
+				type: "checkmark"
+			}]
+			x: 22.5d
+			y: 5.0d
+		}
+		{
+			dependencies: ["2B522738FB0B3D04"]
+			icon: {
+				id: "mekanismdieselgenerators:controller_process"
+			}
+			id: "7468818B3DCADE56"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "69D41E5F7BB822DB"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "14DB11B64A5BBA0E"
+				type: "checkmark"
+			}]
+			x: 17.5d
+			y: 10.0d
+		}
+		{
+			dependencies: ["7468818B3DCADE56"]
+			icon: {
+				id: "mekanismdieselgenerators:controller_process"
+			}
+			id: "3C52A19639167CCC"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "3670FFF7EA342D74"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "2AAC43E4DCDA171D"
+				type: "checkmark"
+			}]
+			x: 15.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["7468818B3DCADE56"]
+			icon: {
+				id: "mekanismdieselgenerators:controller_utilities"
+			}
+			id: "234D18FD47613E7D"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "34EEAFBEBCFA359D"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "1FAE413AD73936A4"
+				type: "checkmark"
+			}]
+			x: 17.5d
+			y: 12.5d
+		}
+		{
+			dependencies: ["234D18FD47613E7D"]
+			icon: {
+				id: "mekanismdieselgenerators:controller_process"
+			}
+			id: "3328C1847D2DCE96"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "2FDEFC5F3825040D"
+				type: "xp"
+				xp: 250
+			}]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [{
+				id: "249FA6510DF70DFF"
+				type: "checkmark"
+			}]
+			x: 20.0d
+			y: 12.5d
+		}
+		{
+			dependencies: ["3328C1847D2DCE96"]
+			id: "1B0B843BEB7C8F75"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "149B3A63B75F2396"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "1D92927CA2B1ECF9"
+				item: { count: 1, id: "mekanismdieselgenerators:sulfur" }
+				type: "item"
+			}]
+			x: 22.5d
+			y: 12.5d
+		}
+		{
+			dependencies: ["2B522738FB0B3D04"]
+			icon: {
+				id: "mekanismdieselgenerators:controller_utilities"
+			}
+			id: "0D68500404A98254"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "7A4499679D6E0AC1"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "1E4E95FD6D0C4CD8"
+				type: "checkmark"
+			}]
+			x: 17.5d
+			y: 5.0d
+		}
+		{
+			dependencies: ["4C4F4A32F2C3DC7A"]
+			icon: {
+				id: "mekanismdieselgenerators:controller_utilities"
+			}
+			id: "7C4761A5808B4120"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "668E39A2DEE37C08"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "066833E8A677D01F"
+				type: "checkmark"
+			}]
+			x: 15.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["1C03578334A0D291"]
+			icon: {
+				id: "mekanismdieselgenerators:controller_storage"
+			}
+			id: "1EBC71322E51F726"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "3CCFD285216F0DEB"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "0D89424D8404052B"
+				type: "checkmark"
+			}]
+			x: 10.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"3328C1847D2DCE96"
+				"0516CA6A44FF7943"
+			]
+			icon: {
+				id: "mekanismdieselgenerators:turbo_casing"
+			}
+			id: "27B82A24162B4FC4"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "72F6EB7953FB864E"
+				type: "xp"
+				xp: 100
+			}]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [{
+				id: "03A6E940AD0CBA16"
+				type: "checkmark"
+			}]
+			x: 20.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["27B82A24162B4FC4"]
+			id: "46D60510813792C6"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "4D00EF42B2B4A997"
+				type: "xp"
+				xp: 100
+			}]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [{
+				id: "22EC3886B75DF192"
+				item: { count: 1, id: "mekanismdieselgenerators:air_compressor" }
+				type: "item"
+			}]
+			x: 22.5d
+			y: 15.0d
+		}
+		{
+			dependencies: ["46D60510813792C6"]
+			icon: {
+				id: "mekanismdieselgenerators:port_cold"
+			}
+			id: "1D6DCD605A3947CD"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "2399F7075AF1BC60"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "1BB6D045B1B04C33"
+				type: "checkmark"
+			}]
+			x: 22.5d
+			y: 17.5d
+		}
+		{
+			dependencies: ["46D60510813792C6"]
+			id: "0B681F8A20ABAEA3"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1B879C70069F59FB"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "41690B021BAC278C"
+				item: { count: 1, id: "mekanismgenerators:fission_reactor_casing" }
+				type: "item"
+			}]
+			x: 25.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["0B681F8A20ABAEA3"]
+			id: "6057933FB7434ED2"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "7AD7C4C4B1FB0DCE"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "64877DEEC1A24B3B"
+				item: { count: 1, id: "mekanismgenerators:turbine_rotor" }
+				type: "item"
+			}]
+			x: 27.5d
+			y: 15.0d
+		}
+		{
+			dependencies: ["6057933FB7434ED2"]
+			id: "0A72EE84B057829B"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "654D2CF9191AA9C0"
+				type: "xp"
+				xp: 100
+			}]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [{
+				id: "1F463BE1A71D6D0A"
+				item: { count: 1, id: "mekanismgenerators:fusion_reactor_controller" }
+				type: "item"
+			}]
+			x: 30.0d
+			y: 15.0d
+		}
+	]
+}

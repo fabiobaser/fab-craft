@@ -155,8 +155,9 @@ the hatch belongs to are locked: they never move anything. The AE2 hatches have 
 
 - Stages 1 to 3 need no electricity. Their furnaces burn <ItemLink id="minecraft:charcoal" />, and their mills turn
   with Create rotation through a rotation input block.
-- From stage 4 on, every machine runs on Forge Energy (FE). Fab Core makes no power itself. Use generators of other
-  mods, for example the generators of Mekanism or Mekanism Diesel Generators, and connect them with cables.
+- Stage 4 runs on steam, Compressed Air and the machines' own heat. From stage 5 on, every machine runs on Forge
+  Energy (FE). Fab Core makes no power itself: it comes from the diesel engines of Mekanism Diesel Generators and, in
+  the endgame, from the reactors of Mekanism Generators. Mekanism cables carry it. See [Power](power.md).
 - Liquids such as molten metals are normal fluids. Gases such as oxygen, chlorine, steam or argon are Mekanism
   chemicals: fill them with Mekanism pressurized tubes.
 
