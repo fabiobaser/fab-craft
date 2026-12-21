@@ -48,6 +48,10 @@ dependencies {
     localRuntime "curse.maven:ftb-materials-1124942:${ftbmaterials_curse_file}"
     localRuntime "curse.maven:ftb-library-forge-404465:${ftblibrary_curse_file}"
     localRuntime "curse.maven:architectury-api-419699:${architectury_curse_file}"
+    // Optional: EMI's recipe keys over items in the screens of FTB Library, such as the FTB Quests book
+    // (compat/ftblibrary, used by compat/emi). Its classes are used only in compat/ftblibrary.
+    compileOnly "curse.maven:ftb-library-forge-404465:${ftblibrary_curse_file}"
+    compileOnly "curse.maven:architectury-api-419699:${architectury_curse_file}"
 
     // Unit tests of the recipe dump's writer (plain JUnit, no game)
     testImplementation 'com.google.code.gson:gson:2.10.1'
