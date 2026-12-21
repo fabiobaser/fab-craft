@@ -30,6 +30,9 @@ dependencies {
     // stages use (compat/mekanism).
     implementation "mekanism:Mekanism:${mekanism_version}"
     implementation "maven.modrinth:applied-mekanistics:${appmek_modrinth_id}"
+    // Optional: Mekanism Diesel Generators, whose exhaust pipes and stacks take the fumes of burning machines
+    // (compat/mdg). Only for compiling: at runtime it needs Create, Create Deco and Copycats+.
+    compileOnly "curse.maven:mekanism-diesel-generator-1721405:${mdg_curse_file}"
     // Optional: /recipedump exports every recipe EMI knows for the wiki's Recipe Viewer (compat/emi). The full jar,
     // since the export reads EmiReloadManager, which is not in EMI's API package.
     // EMI is only in the client run: with EMI in the game test server, the test machines Multiblocked2 21.1.3 registers

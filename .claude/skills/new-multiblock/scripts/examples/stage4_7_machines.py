@@ -28,6 +28,7 @@ SMOKE = 'fabcore:clay_kiln_smoke'
 CASING = {4: 'fabcore:riveted_iron_casing', 5: 'fabcore:steel_casing', 6: 'fabcore:aluminium_casing',
           7: 'fabcore:titanium_casing'}
 REFRACTORY = 'fabcore:refractory_bricks'
+EXHAUST_PORT = 'fabcore:exhaust_port'
 
 
 def box(w, h, d, refractory_below=0):
@@ -96,12 +97,19 @@ def traits_for(recipes):
 
 
 def machine(name, title, stage, size, recipes, refractory_below=0, light=0, smoke=False, hatches_in_refractory=False,
-            fuel=None):
+            fuel=None, exhaust=False):
     """`hatches_in_refractory`: the Refractory Bricks take hatches too, for machines built of them alone. `fuel`: a
-    fuel recipe type made in main() and the items it burns, see mbd2gen (`fuel`)."""
+    fuel recipe type made in main() and the items it burns, see mbd2gen (`fuel`). `exhaust`: the machine makes fumes, so
+    the middle of its top layer is an Exhaust Port (DESIGN.md: Exhaust); its smoke then comes from Fab Core (at the
+    stacks, or around the machine), not from an effect of the machine."""
     w, h, d = size
-    m = dict(name=name, title=title, stage=stage, layers=box(w, h, d, refractory_below),
-             key={'X': CASING[stage], 'F': REFRACTORY, 'C': 'C', '.': 'any'}, recipes=recipes,
+    layers = box(w, h, d, refractory_below)
+    if exhaust:
+        row = layers[h - 1][d // 2]
+        layers[h - 1][d // 2] = row[:w // 2] + 'E' + row[w // 2 + 1:]
+        smoke = False
+    m = dict(name=name, title=title, stage=stage, layers=layers,
+             key={'X': CASING[stage], 'F': REFRACTORY, 'C': 'C', '.': 'any', 'E': EXHAUST_PORT}, recipes=recipes,
              traits=traits_for(recipes), sound='metal', light=light,
              visible=True, connected=(CASING[stage],),
              hatches={'stage': CASING[stage].split(':')[1].removesuffix('_casing'), 'casing': CASING[stage],
@@ -141,21 +149,21 @@ MACHINES = [
     machine('sinter_plant', 'Sinter Plant', 4, (5, 2, 3), [
         r('iron_ore_fines', 200, [i('fabcore:iron_ore_fines', 4), i('fabcore:quicklime'), i(f'{FTB}:coal_coke_dust'),
                                   AIR(200)], [i('fabcore:iron_sinter', 3)]),
-    ], light=10, smoke=True),
+    ], light=10, exhaust=True),
     machine('coking_oven', 'Coking Oven', 4, (3, 4, 3), [
         # Carbon Black stands in for the by-products (coal tar, coke oven gas) until they are built (DESIGN.md: Rubber)
         r('coal', 300, [i('minecraft:coal')], [i(COKE), i('fabcore:carbon_black', 1, 0.25)]),
-    ], refractory_below=4, light=12, smoke=True, hatches_in_refractory=True),
+    ], refractory_below=4, light=12, exhaust=True, hatches_in_refractory=True),
     machine('blast_furnace', 'Blast Furnace', 4, (5, 7, 5), [
         r('iron_sinter', 300, [i('fabcore:iron_sinter', 2), i(COKE), i('fabcore:quicklime'), AIR(500)],
           [i('fabcore:pig_iron', 2), i('fabcore:slag')]),
         r('iron_chunk', 400, [i(f'{FTB}:iron_chunk', 2), i(COKE), i('fabcore:quicklime'), AIR(500)],
           [i('fabcore:pig_iron', 2), i('fabcore:slag')]),
-    ], refractory_below=6, light=15, smoke=True),
+    ], refractory_below=6, light=15, exhaust=True),
     # the gate of stage 4: steel the Bessemer way, air blown through pig iron (DESIGN.md: The steam stage)
     machine('bessemer_converter', 'Bessemer Converter', 4, (3, 4, 3), [
         r('pig_iron', 400, [i('fabcore:pig_iron', 4), AIR(2000)], [i(f'{FTB}:steel_ingot', 4), i('fabcore:slag')]),
-    ], light=15, smoke=True),
+    ], light=15, exhaust=True),
     machine('steam_hammer', 'Steam Hammer', 4, (3, 4, 2), [
         r('steel_plate', 100, [i(f'{FTB}:steel_ingot'), g('mekanism:steam', 250)], [i(f'{FTB}:steel_plate')]),
         r('iron_plate', 80, [i('minecraft:iron_ingot'), g('mekanism:steam', 250)], [i(f'{FTB}:iron_plate')]),
@@ -170,7 +178,7 @@ MACHINES = [
     # burns solid fuel: the steam of the whole stage (DESIGN.md: Boiler)
     machine('boiler', 'Boiler', 4, (3, 4, 3), [
         r('water', 1, [f('minecraft:water', 10)], [g('mekanism:steam', 10)]),  # 1 tick: steam comes out live, not in batches
-    ], refractory_below=1, light=12, smoke=True,
+    ], refractory_below=1, light=12, exhaust=True,
         fuel={'type': 'boiler_fuel', 'items': [i for i, _ in BOILER_FUEL]}),
     # the rubber of the steam stage: steam, no electricity (DESIGN.md: Rubber)
     machine('rubber_mixing_mill', 'Rubber Mixing Mill', 4, (3, 2, 2), [
@@ -249,7 +257,7 @@ MACHINES = [
     # ------------------------------------------------------------ stage 7: composites and chips
     machine('arc_furnace', 'Arc Furnace', 7, (3, 4, 3), [
         r('quartz', 200, [i('minecraft:quartz', 2), i(COKE), fe(1024)], [i('fabcore:metallurgical_silicon')]),
-    ], refractory_below=2, light=15, smoke=True),
+    ], refractory_below=2, light=15, exhaust=True),
     machine('carbon_oven', 'Carbon Oven', 7, (5, 3, 3), [
         r('precursor_fibre', 200, [i('fabcore:precursor_fibre'), g('fabcore:argon', 50), fe(256)],
           [i('fabcore:carbon_fibre')]),

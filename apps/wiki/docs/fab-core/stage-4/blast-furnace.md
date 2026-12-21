@@ -44,6 +44,8 @@ The Blast Furnace is 5 × 7 × 5 blocks (width × height × depth):
   3 × 3 blocks may be anything, also air: that is the shaft.
 - The top layer is <Item id="fabcore:riveted_iron_casing" />.
 
+The middle block of the top layer is an <Item id="fabcore:exhaust_port" />.
+
 Place the controller, <Item id="fabcore:blast_furnace" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
@@ -54,6 +56,14 @@ Place the controller, <Item id="fabcore:blast_furnace" />, in the middle of the 
 
 Formed, the machine keeps its blocks. The Riveted Iron Casing blocks join into one frame: the bevelled edge stays only
 around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
+
+## Exhaust
+
+<Since version="0.20.0" />
+
+The Blast Furnace's fumes leave through the Exhaust Port. Lead them away with an Exhaust Stack of Mekanism Diesel Generators
+in the open air, on the port or at the end of Exhaust Pipes, as for the [Boiler](../stage-4/boiler.md#exhaust). Otherwise they collect where they
+escape: everyone within 8 blocks gets Nausea, Weakness and Poison while the machine works.
 
 ## Inputs and outputs
 

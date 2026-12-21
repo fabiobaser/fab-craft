@@ -8,6 +8,8 @@ import dev.fabmods.core.compat.mekanism.ChemicalContents;
 import dev.fabmods.core.compat.mekanism.ChemicalOutputs;
 import dev.fabmods.core.compat.mekanism.ModChemicals;
 import dev.fabmods.core.fluid.ModFluids;
+import dev.fabmods.core.compat.mdg.MdgExhaust;
+import dev.fabmods.core.multiblock.Exhaust;
 import dev.fabmods.core.multiblock.FormedCasings;
 import dev.fabmods.core.multiblock.HandWorked;
 import dev.fabmods.core.multiblock.HatchAutoIO;
@@ -49,6 +51,10 @@ public class FabCore {
         RepeatedColumns.register();
         FormedCasings.register();
         HandWorked.register();
+        Exhaust.register();
+        if (ModList.get().isLoaded(MdgExhaust.MOD_ID)) {
+            MdgExhaust.register();
+        }
         Hatches.register();
         HatchAutoIO.register();
         TraitUIs.register();

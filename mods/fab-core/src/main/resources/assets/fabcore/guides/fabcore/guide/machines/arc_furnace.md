@@ -44,6 +44,8 @@ The Arc Furnace is 3 × 4 × 3 blocks (width × height × depth):
 - The top two layers are <ItemLink id="fabcore:titanium_casing" />.
 - The centre blocks of the second and third layer may be anything, also air.
 
+The middle block of the top layer is an <ItemLink id="fabcore:exhaust_port" />.
+
 Place the controller, <ItemLink id="fabcore:arc_furnace" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
@@ -54,6 +56,12 @@ Place the controller, <ItemLink id="fabcore:arc_furnace" />, in the middle of th
 
 Formed, the machine keeps its blocks. The Titanium Casing blocks join into one frame: the bevelled edge stays only
 around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
+
+## Exhaust
+
+The Arc Furnace's fumes leave through the Exhaust Port. Lead them away with an Exhaust Stack of Mekanism Diesel Generators
+in the open air, on the port or at the end of Exhaust Pipes, as for the [Boiler](boiler.md#exhaust). Otherwise they collect where they
+escape: everyone within 5 blocks gets Nausea and Weakness while the machine works.
 
 ## Inputs and outputs
 

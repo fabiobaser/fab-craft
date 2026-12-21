@@ -6,6 +6,7 @@ navigation:
   position: 7
 item_ids:
   - fabcore:boiler
+  - fabcore:exhaust_port
 ---
 
 # Boiler
@@ -20,7 +21,7 @@ shell and leave by the chimney, and the steam collects in the dome on top. The s
 pressure gets too high. Small boilers like this drove the pumps, cranes and hammers of 19th-century works.
 
 In the game, the Boiler needs no electricity: it works only while fuel burns. While it works, it gives off light and
-smoke rises from its top.
+fumes, which leave through the Exhaust Port on its top (see [Exhaust](#exhaust)).
 
 ## Crafting
 
@@ -35,7 +36,8 @@ Its seals are <ItemLink id="fabcore:raw_rubber" /> from the [Coagulation Vat](co
 </GameScene>
 
 The Boiler is 3 × 4 × 3 blocks (width × height × depth): the bottom layer is <ItemLink id="fabcore:refractory_bricks" />,
-the rest <ItemLink id="fabcore:riveted_iron_casing" />. The inside can be any block.
+the rest <ItemLink id="fabcore:riveted_iron_casing" />, with an <ItemLink id="fabcore:exhaust_port" /> in the middle of the
+top layer. The inside can be any block.
 
 Place the controller, <ItemLink id="fabcore:boiler" />, in the middle of the front bottom row. It forms by itself.
 
@@ -49,6 +51,17 @@ Place the controller, <ItemLink id="fabcore:boiler" />, in the middle of the fro
 
 Formed, the machine keeps its blocks. The Riveted Iron Casing blocks join into one frame: the bevelled edge stays only
 around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
+
+## Exhaust
+
+The fumes of the fire leave through the Exhaust Port. Lead them away with the exhaust system of Mekanism Diesel
+Generators: put an Exhaust Stack on the port, or Exhaust Pipes (with Silencers and Wall Bulkheads, if you like) up to a
+stack in the open air. The stack then smokes while the Boiler works.
+
+Without a stack, with a stack under a roof or with an open pipe, the fumes collect where they escape: everyone within 5
+blocks gets Nausea and Weakness while the Boiler works. The machine itself keeps working.
+
+<RecipeFor id="exhaust_port" />
 
 ## Inputs and outputs
 

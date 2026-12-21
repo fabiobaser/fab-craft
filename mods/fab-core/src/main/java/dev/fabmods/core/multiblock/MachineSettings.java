@@ -256,6 +256,9 @@ public final class MachineSettings {
             }
         }
         apply(machine);
+        if (voidsAny(machine)) {
+            voidWaitingOutputs(machine);
+        }
         if (voidsAny(machine) && machine.getRecipeLogic().isIdle() && allowed(machine)
                 && machine.getOffsetTimer() % SEARCH_INTERVAL == 0) {
             searchVoiding(machine);
@@ -299,6 +302,17 @@ public final class MachineSettings {
                 || !MachineNamespaces.covers(machine)) {
             return;
         }
+        MBDRecipe voided = withoutFullVoided(machine, recipe);
+        if (voided != recipe) {
+            event.setRecipe(voided);
+        }
+    }
+
+    /**
+     * The recipe without its outputs of a voided kind that do not fit; the recipe itself if all fit. A copy, so the
+     * registered recipe keeps its outputs.
+     */
+    public static MBDRecipe withoutFullVoided(MBDMachine machine, MBDRecipe recipe) {
         List<RecipeCapability<?>> drop = new ArrayList<>();
         for (Map.Entry<RecipeCapability<?>, List<Content>> entry : recipe.outputs.entrySet()) {
             for (Void type : Void.values()) {
@@ -309,12 +323,29 @@ public final class MachineSettings {
             }
         }
         if (drop.isEmpty()) {
-            return;
+            return recipe;
         }
-        // A copy, so the registered recipe keeps its outputs.
         MBDRecipe copy = recipe.copy();
         drop.forEach(copy.outputs::remove);
-        event.setRecipe(copy);
+        return copy;
+    }
+
+    /**
+     * MBD2 checks whether the outputs fit only when a recipe ends; if they do not, the recipe waits there for room. So
+     * a recipe whose outputs fitted when it started, but not at its end (a machine that runs on and fills its tank,
+     * such as the Boiler with its steam), would wait for ever with a void mode on: its outputs of a voided kind that do
+     * not fit are taken out of it, so it ends.
+     */
+    public static void voidWaitingOutputs(MBDMachine machine) {
+        RecipeLogic logic = machine.getRecipeLogic();
+        MBDRecipe recipe = logic.getLastRecipe();
+        if (recipe == null || !logic.isWaiting() || logic.getProgress() < logic.getDuration()) {
+            return;
+        }
+        MBDRecipe voided = withoutFullVoided(machine, recipe);
+        if (voided != recipe) {
+            logic.setLastRecipe(voided);
+        }
     }
 
     /** Ticks between two searches of {@link #searchVoiding}, like MBD2's own search while the machine is idle. */

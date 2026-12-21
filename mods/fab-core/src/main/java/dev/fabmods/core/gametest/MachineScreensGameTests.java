@@ -213,4 +213,38 @@ public class MachineScreensGameTests {
                 "The voided recipe does not match");
         helper.succeed();
     }
+
+    /**
+     * A recipe whose outputs stopped fitting while it ran waits at its end (MBD2 checks the room only then). With the
+     * void mode on, its outputs that do not fit are taken out, so it ends: the Boiler's steam with a full tank.
+     */
+    @GameTest(template = "gametest_empty")
+    public static void voidEndsARecipeThatWaitsForRoom(GameTestHelper helper) {
+        MBDMachine machine = place(helper, "jaw_crusher");
+        com.lowdragmc.mbd2.api.recipe.MBDRecipe recipe = machine.getRecipeType()
+                .recipeBuilder(FabCore.id("void_waiting_test")).outputItems(new ItemStack(Items.COBBLESTONE, 1)).duration(10).buildRawRecipe();
+        for (var trait : machine.getAdditionalTraits()) {
+            if (trait instanceof com.lowdragmc.mbd2.common.trait.item.ItemSlotCapabilityTrait slots) {
+                for (int i = 0; i < slots.storage.getSlots(); i++) {
+                    slots.storage.setStackInSlot(i, new ItemStack(Items.BEDROCK, 64));
+                }
+            }
+        }
+        var logic = machine.getRecipeLogic();
+        logic.setLastRecipe(recipe);
+        logic.setDuration(10);
+        logic.setProgress(10);
+        logic.setWaiting(null);
+        MachineSettings.voidWaitingOutputs(machine);
+        helper.assertTrue(logic.getLastRecipe() == recipe, "Without the void mode the waiting recipe should keep its outputs");
+        MachineSettings.toggleVoid(machine, MachineSettings.Void.ITEMS);
+        logic.setLastRecipe(recipe);
+        logic.setDuration(10);
+        logic.setProgress(10);
+        logic.setWaiting(null);
+        MachineSettings.voidWaitingOutputs(machine);
+        helper.assertTrue(logic.getLastRecipe().outputs.keySet().stream().noneMatch(c -> c.getClass().getSimpleName().contains("Item")),
+                "With the item void on, the waiting recipe should lose the outputs that do not fit");
+        helper.succeed();
+    }
 }

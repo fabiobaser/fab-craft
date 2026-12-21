@@ -25,6 +25,8 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
+import dev.fabmods.core.compat.mdg.MdgExhaust;
+import dev.fabmods.core.multiblock.ExhaustPortBlock;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -122,6 +124,13 @@ public final class ModContent {
     public static final DeferredItem<BlockItem> ALUMINIUM_CASING_ITEM = ITEMS.registerSimpleBlockItem(ALUMINIUM_CASING);
     public static final DeferredBlock<ConnectedCasingBlock> TITANIUM_CASING = casing("titanium_casing", MapColor.COLOR_LIGHT_BLUE, 6.0F);
     public static final DeferredItem<BlockItem> TITANIUM_CASING_ITEM = ITEMS.registerSimpleBlockItem(TITANIUM_CASING);
+
+    // Where the fumes of a burning machine leave it, in the top layer of its pattern (see multiblock/Exhaust). With
+    // Mekanism Diesel Generators the block is its subclass that MDG's exhaust pipes and stacks join.
+    public static final DeferredBlock<ExhaustPortBlock> EXHAUST_PORT = BLOCKS.registerBlock("exhaust_port",
+            properties -> ModList.get().isLoaded(MdgExhaust.MOD_ID) ? MdgExhaust.portBlock(properties) : new ExhaustPortBlock(properties),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.METAL).strength(5.0F, 6.0F));
+    public static final DeferredItem<BlockItem> EXHAUST_PORT_ITEM = ITEMS.registerSimpleBlockItem(EXHAUST_PORT);
 
     // Helps building multiblocks: lists the machines and shows a hologram of one in the world (see projector).
     public static final DeferredItem<ProjectorItem> MACHINE_PROJECTOR = ITEMS.registerItem("machine_projector", ProjectorItem::new);

@@ -35,6 +35,8 @@ from nbtio import B, I, S, Tag, deep
 
 TPL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'templates')
 ANY = 'built-in(built-in:any)'
+# Recipe entry kind -> name of MBD2's recipe capability (key in a recipe's inputs/outputs, part of the slot IDs)
+RECIPE_CAPABILITIES = {'item': 'item', 'fluid': 'fluid', 'chemical': 'mek_chemical', 'energy': 'forge_energy'}
 
 
 def F(v):
@@ -482,7 +484,7 @@ class Generator:
             for e in entries:
                 if e == 'rotation':
                     continue
-                key = {'energy': 'forge_energy', 'chemical': 'mek_chemical'}.get(e[0], e[0])
+                key = RECIPE_CAPABILITIES.get(e[0], e[0])
                 groups.setdefault(key, []).append(self.content(e))
             out = C({k: L(10, v) for k, v in groups.items()})
             if rotation:
@@ -499,24 +501,27 @@ class Generator:
         tag['type'] = S(type_id)
         return rid, tag
 
+    def recipe_slot(self, kind, prefix, i):
+        """A slot of the recipe page that MBD2 fills with entry i of the recipe: its ID is @<capability>_<io>_<i>.
+        A chemical tank is the fluid tank with LDLib2's chemical slot element; without it EMI shows no chemical."""
+        if kind == 'item':
+            n = deep(ui_find(self.templates['rt'], '@item_import_0'))
+        else:
+            n = deep(ui_find(self.templates['rt_fluid'], '@fluid_import_0'))
+            if kind == 'chemical':
+                n['type'] = S('chemical-slot')
+        n['data']['id'] = S(f'@{RECIPE_CAPABILITIES[kind]}_{prefix}_{i}')
+        return n
+
     def recipe_ui(self, rt, recipes):
-        """Recipe page: as many item and fluid slots as the largest recipe needs."""
+        """Recipe page: as many item slots, fluid and chemical tanks as the largest recipe needs."""
         def count(kind, side):
             return max([sum(1 for e in r.get(side, []) if e != 'rotation' and e[0] == kind) for r in recipes] + [0])
 
-        item_slot = ui_find(self.templates['rt'], '@item_import_0')
-        fluid_slot = ui_find(self.templates['rt_fluid'], '@fluid_import_0')
         for tree in (rt['data']['recipe_type']['uiTemplate'], rt['data']['ui']):
             for side, prefix, holder in (('in', 'import', 'recipe_input'), ('out', 'export', 'recipe_output')):
-                kids = []
-                for i in range(count('item', side)):
-                    n = deep(item_slot)
-                    n['data']['id'] = S(f'@item_{prefix}_{i}')
-                    kids.append(n)
-                for i in range(count('fluid', side)):
-                    n = deep(fluid_slot)
-                    n['data']['id'] = S(f'@fluid_{prefix}_{i}')
-                    kids.append(n)
+                kids = [self.recipe_slot(kind, prefix, i) for kind in ('item', 'fluid', 'chemical')
+                        for i in range(count(kind, side))]
                 set_children(ui_find(tree, holder), kids)
 
     def recipe_type(self, name, recipes, fuel):

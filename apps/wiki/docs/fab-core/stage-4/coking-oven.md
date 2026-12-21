@@ -18,7 +18,7 @@ open bed through which the hot gas can rise, even under the weight of the whole 
 furnaces could grow far larger than with charcoal.
 
 In the game, the oven needs no energy: as in a real coke oven, the coal heats itself. While it works, the seams of the
-oven door glow and the peep holes flicker, and smoke rises.
+oven door glow and the peep holes flicker, and its fumes leave through the Exhaust Port (see [Exhaust](#exhaust)).
 
 ## Crafting
 
@@ -38,6 +38,8 @@ blocks of the second and third layer may be anything, also air.
 The oven has no casing, so its hatches take the place of Refractory Bricks: any of them may be a hatch
 (for example a <Item id="fabcore:crude_fluid_input_hatch" />), as many as you like, of every kind.
 
+The middle block of the top layer is an <Item id="fabcore:exhaust_port" />.
+
 Place the controller, <Item id="fabcore:coking_oven" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
@@ -47,6 +49,14 @@ Place the controller, <Item id="fabcore:coking_oven" />, in the middle of the fr
 </GameScene>
 
 Formed, the machine keeps its blocks. The controller in front shows which machine it is.
+
+## Exhaust
+
+<Since version="0.20.0" />
+
+The Coking Oven's fumes leave through the Exhaust Port. Lead them away with an Exhaust Stack of Mekanism Diesel Generators
+in the open air, on the port or at the end of Exhaust Pipes, as for the [Boiler](../stage-4/boiler.md#exhaust). Otherwise they collect where they
+escape: everyone within 6 blocks gets Nausea, Weakness and Poison while the machine works.
 
 ## Inputs and outputs
 
