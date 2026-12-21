@@ -1,0 +1,140 @@
+[visuals]
+	#Draw your own harness arms in first person.
+	firstPersonArms = true
+	#How solid your own arms look in first person, from 0 (invisible) to 1.0 (fully solid,
+	#with no fading near the camera).
+	# Default: 0.4
+	# Range: 0.0 ~ 1.0
+	firstPersonOpacity = 0.4
+	#Hide the harness itself (the frame on the back and chest) on every wearer. The arms are still drawn.
+	hideHarnessModel = false
+	#Make the harness entirely invisible on every wearer: the frame, the arms and the guns on them,
+	#and the guns' flashes. The grapple's hooks and cables still show, and everything still works.
+	invisibleHarness = false
+	#Draw the Netherite Warrior's Harness's arms as the Netherite Harness's: pistons, two up each side
+	#and two up the middle (unless a tank on the back needs the middle clear).
+	warriorArmsLookNetherite = false
+	#Draw the six-armed Netherite Harness's arms as the Netherite Warrior's Harness's: stacked slim links,
+	#three down each side of the back.
+	netheriteArmsLookWarrior = false
+	#The blue energy lines that light up on the Warrior's set (Marksman's Helmet, Warrior's Harness,
+	#Mechanized Leggings and Kinetic Absorbers) when all four pieces are worn.
+	warriorSetEnergy = true
+	#A more vanilla look for the Warrior's set: the Marksman's Helmet and Warrior's Harness as they looked
+	#before the set (the closed Netherite Helmet with goggles, and the Netherite Chestplate with its core),
+	#and the Mechanized Leggings and Kinetic Absorbers as plain netherite leggings and boots. No energy lines or armoured arms.
+	vanillaArmorLook = false
+	#While you are in Overdrive, every sound is muffled and echoes, as if heard through slowed time.
+	overdriveSoundFilter = true
+	#While the whole Warrior's set is worn, the harness's arms take a heavier, armoured design in the set's colors.
+	fullSetArms = true
+	#Combat Mode: an arm striking a foe holds the weapon in the harness's Weapon slot while it strikes.
+	meleeWeaponInArms = true
+	#Your screen shakes each time Overdrive drains your health.
+	overdriveDrainShake = false
+	#Overdrive's afterimages glow brighter where one shows in front of another, most of all when
+	#someone runs straight at you or away from you. Off, they look nearly the same and cost far less:
+	#on, each afterimage is drawn on its own, which can cost a lot of frames a second.
+	brighterOverlappingAfterimages = false
+	#Draw Mining's job boxes and Building's shapes and preview in the world.
+	worldMarks = true
+	#The beating diamond around the crosshair while Mining or Building is on.
+	crosshairReticle = true
+	#The leg arcs around the crosshair in Climbing Mode.
+	legArcs = true
+	#The icon over a mob or player that a press of the Grapple key would grab.
+	grabIcon = true
+	#The icon over a lever, button, crank or control that a press of the Grapple key would work.
+	controlIcon = true
+	#Dust where Climbing Mode's legs strike their holds.
+	stepDust = true
+	#No walking animation (legs and arms swinging) while Climbing Mode's legs carry you.
+	noWalkAnimationClimbing = false
+	#The small fuel gauge beside the hotbar while a harness is worn.
+	fuelGauge = true
+
+#The Marksman's Helmet and Goggles display.
+[hud]
+	#Draw the HUD while the Marksman's Helmet or Goggles are worn.
+	enabled = true
+	#How strong the HUD's lines are (1.0 is full strength).
+	# Default: 0.8
+	# Range: 0.1 ~ 1.0
+	opacity = 0.8
+	#How far the HUD's edges lag behind as you move and turn (0 keeps them still).
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	sway = 1.0
+	#The HUD's color: a name (cyan, blue, green, lime, yellow, orange, red, pink, purple or white) or a hex color
+	#code like #46E6FF (the default cyan), as color pickers show them. It colors the Marksman's Helmet and Goggles
+	#display, and the HUD look of the Radial Menu, Harness Inventory and Guide. The amber lock-on and the red
+	#warnings keep their colors.
+	color = "cyan"
+
+#Volumes of the harness's sounds, as a multiple of normal (0 is silent).
+[sounds]
+	#Every harness sound.
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	master = 1.0
+	#Arm motors moving.
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	servos = 1.0
+	#Climbing Mode's legs stepping.
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	steps = 1.0
+	#The drill while Mining.
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	drill = 1.0
+	#Heads clamping onto blocks and foes.
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	clamps = 1.0
+	#Grapple launches, the cable winch, creak and reel.
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	cable = 1.0
+	#The slingshot's tightening and release.
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	slingshot = 1.0
+	#The harness powering down when out of fuel.
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	powerDown = 1.0
+	#TaCZ guns on the arms firing (and the Minigun's barrels spinning).
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	gunShots = 1.0
+	#TaCZ guns on the arms reloading and working their bolts.
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	gunReloads = 1.0
+	#At most this many copies of the same sound play at once (a mob hurt by every bullet from several guns, say),
+	#so the game never runs out of room for sounds and cuts out the gunfire. Gun and harness sounds are never held
+	#back. 0 turns it off.
+	# Default: 6
+	# Range: 0 ~ 64
+	sameSoundLimit = 6
+
+[controls]
+	#A press of the radial menu key opens the Harness menu and another closes it (picking what is pointed
+	#at), instead of holding the key. A click picks and closes it too.
+	radialMenuToggle = false
+	#How long you hold the Grapple key before it swings instead of zipping. 20 is one second; the default 5 is a
+	#quarter of a second.
+	# Default: 5
+	# Range: 2 ~ 40
+	grappleHoldTicks = 5
+	#How long you hold Attack in Mining Mode before it starts selecting a box instead of digging one block. 20 is
+	#one second; the default 5 is a quarter of a second.
+	# Default: 5
+	# Range: 2 ~ 40
+	miningHoldTicks = 5
+	#Manual Fire: how much holding Use widens the view (0.15 is 15% wider; a negative number zooms in instead).
+	# Default: -0.5
+	# Range: -0.5 ~ 0.5
+	manualFireViewChange = -0.5

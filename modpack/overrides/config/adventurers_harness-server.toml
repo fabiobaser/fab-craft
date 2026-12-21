@@ -1,0 +1,737 @@
+#Per-harness settings: arms, the largest Mining/Building selection per side, the reach for digging and building, which functions the harness has, and what each costs in fuel.
+[tiers]
+
+	[tiers.iron]
+		#Mechanical arms on the harness.
+		# Default: 4
+		# Range: 1 ~ 6
+		arms = 4
+		#Largest box Mining selects and largest shape Building makes, per side, in blocks.
+		# Default: 7
+		# Range: 1 ~ 64
+		selection = 7
+		#How far the arms reach to dig and build, in blocks from the eyes.
+		# Default: 5
+		# Range: 1 ~ 32
+		armReach = 5
+		#Climbing Mode walking speed for this tier, as a multiple of the Speed setting on the Climbing tab.
+		# Default: 1.0
+		# Range: 0.1 ~ 5.0
+		climbSpeedFactor = 1.0
+		#Combat Mode can be turned on: the arms strike foes in reach.
+		combatMode = false
+		#The harness has Weapon and Ammo slots for bows, crossbows and guns, and Ranged Mode can be turned on.
+		rangedMode = false
+		#Ranged Weapon slots (never more than the arms; each weapon takes an arm, the top arms first).
+		# Default: 2
+		# Range: 1 ~ 6
+		weaponSlots = 2
+		#Columns of Ammo slots beside the Weapon slots: this many Ammo slots for each Weapon slot. Any weapon takes ammo from any of them.
+		# Default: 2
+		# Range: 1 ~ 4
+		ammoColumns = 2
+		#An arm turns Create's own Hand Crank this many times faster than a hand does (so it gives that much more power too). Never faster than Create's top speed. Other mods' cranks (Create: Cranked Up's) turn at their own speed.
+		# Default: 2.0
+		# Range: 1.0 ~ 16.0
+		crankSpeed = 2.0
+
+		#Which functions this harness has.
+		[tiers.iron.functions]
+			#Mining Mode and Tool Mode can be turned on.
+			mining = true
+			#Building Mode can be turned on.
+			building = true
+			#Climbing Mode can be turned on.
+			climbing = true
+			#Holding the Grapple key shoots a hook to swing on.
+			grappleSwing = true
+			#Tapping the Grapple key shoots a hook that pulls the wearer to it.
+			quickPull = true
+			#Sneaking on the ground while hooked draws the slingshot.
+			slingshot = true
+			#The Grapple key grabs the mob or player under the crosshair.
+			grabbing = true
+			#The Grapple key works levers, buttons, cranks and vehicle controls with the arms.
+			workingBlocks = true
+
+		#Fuel costs for this harness, counted like furnace fuel: a piece of coal is worth 1600, so a cost of 20 lets one coal pay for 80 actions.
+		[tiers.iron.fuelCosts]
+			#Per block dug.
+			# Default: 20
+			# Range: 0 ~ 100000
+			mining = 20
+			#Per block placed.
+			# Default: 20
+			# Range: 0 ~ 100000
+			building = 20
+			#While Climbing Mode is on, this much fuel 20 times a second. 1 makes a piece of coal last 80 seconds.
+			# Default: 1
+			# Range: 0 ~ 100000
+			climbing = 1
+			#Per grapple launch.
+			# Default: 40
+			# Range: 0 ~ 100000
+			grapple = 40
+			#Per second slingshot hook (the first hook pays the grapple cost).
+			# Default: 0
+			# Range: 0 ~ 100000
+			secondHook = 0
+			#Per slingshot launch.
+			# Default: 100
+			# Range: 0 ~ 100000
+			slingshot = 100
+			#Per mob or player grabbed with the Grapple key.
+			# Default: 40
+			# Range: 0 ~ 100000
+			grab = 40
+			#Per lever flipped or button pressed by an arm.
+			# Default: 5
+			# Range: 0 ~ 100000
+			press = 5
+			#While an arm turns a Create Hand Crank or Valve Handle, this much fuel 20 times a second. 1 makes a piece of
+			#coal last 80 seconds.
+			# Default: 1
+			# Range: 0 ~ 100000
+			cranking = 1
+			#While the arms hold a vehicle control (a throttle lever, a steering wheel or a console), this much fuel 20
+			#times a second. 1 makes a piece of coal last 80 seconds.
+			# Default: 1
+			# Range: 0 ~ 100000
+			controls = 1
+			#Per hit by the arms in Combat Mode.
+			# Default: 20
+			# Range: 0 ~ 100000
+			fighting = 20
+			#Per shot fired by the arms in Ranged Mode or Manual Fire.
+			# Default: 10
+			# Range: 0 ~ 100000
+			shot = 10
+
+	[tiers.diamond]
+		#Mechanical arms on the harness.
+		# Default: 5
+		# Range: 1 ~ 6
+		arms = 5
+		#Largest box Mining selects and largest shape Building makes, per side, in blocks.
+		# Default: 9
+		# Range: 1 ~ 64
+		selection = 9
+		#How far the arms reach to dig and build, in blocks from the eyes.
+		# Default: 6
+		# Range: 1 ~ 32
+		armReach = 6
+		#Climbing Mode walking speed for this tier, as a multiple of the Speed setting on the Climbing tab.
+		# Default: 1.25
+		# Range: 0.1 ~ 5.0
+		climbSpeedFactor = 1.25
+		#Combat Mode can be turned on: the arms strike foes in reach.
+		combatMode = false
+		#The harness has Weapon and Ammo slots for bows, crossbows and guns, and Ranged Mode can be turned on.
+		rangedMode = false
+		#Ranged Weapon slots (never more than the arms; each weapon takes an arm, the top arms first).
+		# Default: 3
+		# Range: 1 ~ 6
+		weaponSlots = 3
+		#Columns of Ammo slots beside the Weapon slots: this many Ammo slots for each Weapon slot. Any weapon takes ammo from any of them.
+		# Default: 2
+		# Range: 1 ~ 4
+		ammoColumns = 2
+		#An arm turns Create's own Hand Crank this many times faster than a hand does (so it gives that much more power too). Never faster than Create's top speed. Other mods' cranks (Create: Cranked Up's) turn at their own speed.
+		# Default: 3.0
+		# Range: 1.0 ~ 16.0
+		crankSpeed = 3.0
+
+		#Which functions this harness has.
+		[tiers.diamond.functions]
+			#Mining Mode and Tool Mode can be turned on.
+			mining = true
+			#Building Mode can be turned on.
+			building = true
+			#Climbing Mode can be turned on.
+			climbing = true
+			#Holding the Grapple key shoots a hook to swing on.
+			grappleSwing = true
+			#Tapping the Grapple key shoots a hook that pulls the wearer to it.
+			quickPull = true
+			#Sneaking on the ground while hooked draws the slingshot.
+			slingshot = true
+			#The Grapple key grabs the mob or player under the crosshair.
+			grabbing = true
+			#The Grapple key works levers, buttons, cranks and vehicle controls with the arms.
+			workingBlocks = true
+
+		#Fuel costs for this harness, counted like furnace fuel: a piece of coal is worth 1600, so a cost of 20 lets one coal pay for 80 actions.
+		[tiers.diamond.fuelCosts]
+			#Per block dug.
+			# Default: 20
+			# Range: 0 ~ 100000
+			mining = 20
+			#Per block placed.
+			# Default: 20
+			# Range: 0 ~ 100000
+			building = 20
+			#While Climbing Mode is on, this much fuel 20 times a second. 1 makes a piece of coal last 80 seconds.
+			# Default: 1
+			# Range: 0 ~ 100000
+			climbing = 1
+			#Per grapple launch.
+			# Default: 40
+			# Range: 0 ~ 100000
+			grapple = 40
+			#Per second slingshot hook (the first hook pays the grapple cost).
+			# Default: 0
+			# Range: 0 ~ 100000
+			secondHook = 0
+			#Per slingshot launch.
+			# Default: 100
+			# Range: 0 ~ 100000
+			slingshot = 100
+			#Per mob or player grabbed with the Grapple key.
+			# Default: 40
+			# Range: 0 ~ 100000
+			grab = 40
+			#Per lever flipped or button pressed by an arm.
+			# Default: 5
+			# Range: 0 ~ 100000
+			press = 5
+			#While an arm turns a Create Hand Crank or Valve Handle, this much fuel 20 times a second. 1 makes a piece of
+			#coal last 80 seconds.
+			# Default: 1
+			# Range: 0 ~ 100000
+			cranking = 1
+			#While the arms hold a vehicle control (a throttle lever, a steering wheel or a console), this much fuel 20
+			#times a second. 1 makes a piece of coal last 80 seconds.
+			# Default: 1
+			# Range: 0 ~ 100000
+			controls = 1
+			#Per hit by the arms in Combat Mode.
+			# Default: 20
+			# Range: 0 ~ 100000
+			fighting = 20
+			#Per shot fired by the arms in Ranged Mode or Manual Fire.
+			# Default: 10
+			# Range: 0 ~ 100000
+			shot = 10
+
+	[tiers.netherite]
+		#Mechanical arms on the harness.
+		# Default: 6
+		# Range: 1 ~ 6
+		arms = 6
+		#Largest box Mining selects and largest shape Building makes, per side, in blocks.
+		# Default: 12
+		# Range: 1 ~ 64
+		selection = 12
+		#How far the arms reach to dig and build, in blocks from the eyes.
+		# Default: 7
+		# Range: 1 ~ 32
+		armReach = 7
+		#Climbing Mode walking speed for this tier, as a multiple of the Speed setting on the Climbing tab.
+		# Default: 1.5
+		# Range: 0.1 ~ 5.0
+		climbSpeedFactor = 1.5
+		#Combat Mode can be turned on: the arms strike foes in reach.
+		combatMode = false
+		#The harness has Weapon and Ammo slots for bows, crossbows and guns, and Ranged Mode can be turned on.
+		rangedMode = false
+		#Ranged Weapon slots (never more than the arms; each weapon takes an arm, the top arms first).
+		# Default: 4
+		# Range: 1 ~ 6
+		weaponSlots = 4
+		#Columns of Ammo slots beside the Weapon slots: this many Ammo slots for each Weapon slot. Any weapon takes ammo from any of them.
+		# Default: 2
+		# Range: 1 ~ 4
+		ammoColumns = 2
+		#An arm turns Create's own Hand Crank this many times faster than a hand does (so it gives that much more power too). Never faster than Create's top speed. Other mods' cranks (Create: Cranked Up's) turn at their own speed.
+		# Default: 4.0
+		# Range: 1.0 ~ 16.0
+		crankSpeed = 4.0
+
+		#Which functions this harness has.
+		[tiers.netherite.functions]
+			#Mining Mode and Tool Mode can be turned on.
+			mining = true
+			#Building Mode can be turned on.
+			building = true
+			#Climbing Mode can be turned on.
+			climbing = true
+			#Holding the Grapple key shoots a hook to swing on.
+			grappleSwing = true
+			#Tapping the Grapple key shoots a hook that pulls the wearer to it.
+			quickPull = true
+			#Sneaking on the ground while hooked draws the slingshot.
+			slingshot = true
+			#The Grapple key grabs the mob or player under the crosshair.
+			grabbing = true
+			#The Grapple key works levers, buttons, cranks and vehicle controls with the arms.
+			workingBlocks = true
+
+		#Fuel costs for this harness, counted like furnace fuel: a piece of coal is worth 1600, so a cost of 20 lets one coal pay for 80 actions.
+		[tiers.netherite.fuelCosts]
+			#Per block dug.
+			# Default: 20
+			# Range: 0 ~ 100000
+			mining = 20
+			#Per block placed.
+			# Default: 20
+			# Range: 0 ~ 100000
+			building = 20
+			#While Climbing Mode is on, this much fuel 20 times a second. 1 makes a piece of coal last 80 seconds.
+			# Default: 1
+			# Range: 0 ~ 100000
+			climbing = 1
+			#Per grapple launch.
+			# Default: 40
+			# Range: 0 ~ 100000
+			grapple = 40
+			#Per second slingshot hook (the first hook pays the grapple cost).
+			# Default: 0
+			# Range: 0 ~ 100000
+			secondHook = 0
+			#Per slingshot launch.
+			# Default: 100
+			# Range: 0 ~ 100000
+			slingshot = 100
+			#Per mob or player grabbed with the Grapple key.
+			# Default: 40
+			# Range: 0 ~ 100000
+			grab = 40
+			#Per lever flipped or button pressed by an arm.
+			# Default: 5
+			# Range: 0 ~ 100000
+			press = 5
+			#While an arm turns a Create Hand Crank or Valve Handle, this much fuel 20 times a second. 1 makes a piece of
+			#coal last 80 seconds.
+			# Default: 1
+			# Range: 0 ~ 100000
+			cranking = 1
+			#While the arms hold a vehicle control (a throttle lever, a steering wheel or a console), this much fuel 20
+			#times a second. 1 makes a piece of coal last 80 seconds.
+			# Default: 1
+			# Range: 0 ~ 100000
+			controls = 1
+			#Per hit by the arms in Combat Mode.
+			# Default: 20
+			# Range: 0 ~ 100000
+			fighting = 20
+			#Per shot fired by the arms in Ranged Mode or Manual Fire.
+			# Default: 10
+			# Range: 0 ~ 100000
+			shot = 10
+
+	#The Netherite Warrior's Harness.
+	[tiers.warrior]
+		#Mechanical arms on the harness.
+		# Default: 6
+		# Range: 1 ~ 6
+		arms = 6
+		#Largest box Mining selects and largest shape Building makes, per side, in blocks.
+		# Default: 12
+		# Range: 1 ~ 64
+		selection = 12
+		#How far the arms reach to dig and build, in blocks from the eyes.
+		# Default: 7
+		# Range: 1 ~ 32
+		armReach = 7
+		#Climbing Mode walking speed, as a multiple of the Speed setting on the Climbing tab.
+		# Default: 1.5
+		# Range: 0.1 ~ 5.0
+		climbSpeedFactor = 1.5
+		#Combat Mode can be turned on: the arms strike foes in reach.
+		combatMode = true
+		#The harness has Weapon and Ammo slots for bows, crossbows and guns, and Ranged Mode can be turned on.
+		rangedMode = true
+		#Ranged Weapon slots (never more than the arms; each weapon takes an arm, the top arms first).
+		# Default: 4
+		# Range: 1 ~ 6
+		weaponSlots = 4
+		#Columns of Ammo slots beside the Weapon slots: this many Ammo slots for each Weapon slot. Any weapon takes ammo from any of them.
+		# Default: 2
+		# Range: 1 ~ 4
+		ammoColumns = 2
+		#An arm turns Create's own Hand Crank this many times faster than a hand does (so it gives that much more power too). Never faster than Create's top speed. Other mods' cranks (Create: Cranked Up's) turn at their own speed.
+		# Default: 6.0
+		# Range: 1.0 ~ 16.0
+		crankSpeed = 6.0
+		#The Nether Star powers the Warrior's Harness: it never needs fuel.
+		netherStarPower = false
+
+		#Which functions this harness has.
+		[tiers.warrior.functions]
+			#Mining Mode and Tool Mode can be turned on.
+			mining = true
+			#Building Mode can be turned on.
+			building = true
+			#Climbing Mode can be turned on.
+			climbing = true
+			#Holding the Grapple key shoots a hook to swing on.
+			grappleSwing = true
+			#Tapping the Grapple key shoots a hook that pulls the wearer to it.
+			quickPull = true
+			#Sneaking on the ground while hooked draws the slingshot.
+			slingshot = true
+			#The Grapple key grabs the mob or player under the crosshair.
+			grabbing = true
+			#The Grapple key works levers, buttons, cranks and vehicle controls with the arms.
+			workingBlocks = true
+
+		#Fuel costs for this harness, counted like furnace fuel: a piece of coal is worth 1600, so a cost of 20 lets one coal pay for 80 actions.
+		[tiers.warrior.fuelCosts]
+			#Per block dug.
+			# Default: 20
+			# Range: 0 ~ 100000
+			mining = 20
+			#Per block placed.
+			# Default: 20
+			# Range: 0 ~ 100000
+			building = 20
+			#While Climbing Mode is on, this much fuel 20 times a second. 1 makes a piece of coal last 80 seconds.
+			# Default: 1
+			# Range: 0 ~ 100000
+			climbing = 1
+			#Per grapple launch.
+			# Default: 40
+			# Range: 0 ~ 100000
+			grapple = 40
+			#Per second slingshot hook (the first hook pays the grapple cost).
+			# Default: 0
+			# Range: 0 ~ 100000
+			secondHook = 0
+			#Per slingshot launch.
+			# Default: 100
+			# Range: 0 ~ 100000
+			slingshot = 100
+			#Per mob or player grabbed with the Grapple key.
+			# Default: 40
+			# Range: 0 ~ 100000
+			grab = 40
+			#Per lever flipped or button pressed by an arm.
+			# Default: 5
+			# Range: 0 ~ 100000
+			press = 5
+			#While an arm turns a Create Hand Crank or Valve Handle, this much fuel 20 times a second. 1 makes a piece of
+			#coal last 80 seconds.
+			# Default: 1
+			# Range: 0 ~ 100000
+			cranking = 1
+			#While the arms hold a vehicle control (a throttle lever, a steering wheel or a console), this much fuel 20
+			#times a second. 1 makes a piece of coal last 80 seconds.
+			# Default: 1
+			# Range: 0 ~ 100000
+			controls = 1
+			#Per hit by the arms in Combat Mode.
+			# Default: 20
+			# Range: 0 ~ 100000
+			fighting = 20
+			#Per shot fired by the arms in Ranged Mode or Manual Fire.
+			# Default: 10
+			# Range: 0 ~ 100000
+			shot = 10
+
+#Fuel. What each action costs is set per harness, in the tiers section.
+[fuel]
+	#When off, the harness never needs fuel: every ability is free and the arms are always powered.
+	required = true
+	#Players in Creative mode use no fuel.
+	creativeFree = true
+	#The harness powers down (its arms fold, as when out of fuel) after a while without doing anything that uses fuel, and powers up again with the next such action.
+	idlePowerDown = true
+	#Seconds without doing anything that uses fuel before the harness powers down.
+	# Default: 10.0
+	# Range: 1.0 ~ 3600.0
+	idleSeconds = 10.0
+
+[mining]
+	#Multiplies how fast the arms dig (2.0 digs twice as fast).
+	# Default: 1.0
+	# Range: 0.1 ~ 10.0
+	digSpeed = 1.0
+	#No block takes an arm longer than this to dig, in seconds.
+	# Default: 30.0
+	# Range: 0.5 ~ 300.0
+	maxDigSeconds = 30.0
+	#With the Tool slot empty, the arms still dig like the harness tier's own pickaxe, axe, shovel and hoe.
+	builtInTools = true
+	#The tool in the Tool slot loses durability as the arms dig.
+	toolWear = true
+	#Dug blocks' drops go straight into the wearer's inventory. When off, they drop at the block.
+	dropsToInventory = true
+	#A job is given up when every remaining block stays out of reach this long, in seconds.
+	# Default: 5.0
+	# Range: 0.5 ~ 600.0
+	giveUpSeconds = 5.0
+	#Building keeps retrying blocks it can't place or reach yet; it stops when this long passes without placing one, in seconds.
+	# Default: 5.0
+	# Range: 0.5 ~ 600.0
+	buildGraceSeconds = 5.0
+
+[building]
+	#How long an arm takes to set each block in place. 20 is one second; the default 3 is about a sixth of a
+	#second.
+	# Default: 3
+	# Range: 1 ~ 100
+	placeTicks = 3
+	#Rows of block slots in the Harness Inventory for Building Mode, six slots a row. Blocks in rows taken away go back
+	#to the player the next time the Harness Inventory is opened.
+	# Default: 2
+	# Range: 1 ~ 6
+	inventoryRows = 2
+
+[climbing]
+	#Holding Sprint on the legs multiplies their speed by this.
+	# Default: 1.45
+	# Range: 1.0 ~ 4.0
+	sprintFactor = 1.45
+	#How far a leg can plant, in blocks, for every tier.
+	# Default: 7
+	# Range: 2 ~ 16
+	legReach = 7
+	#How many arms walk as legs when Climbing Mode is on at the same time as Mining or Building. The other arms
+	#keep working.
+	# Default: 2
+	# Range: 1 ~ 6
+	legsWhileWorking = 2
+	#How fast the legs walk you along the ground, walls and ceilings. 0.2 is 4 blocks a second, about normal
+	#walking pace.
+	# Default: 0.2
+	# Range: 0.05 ~ 1.0
+	speed = 0.2
+	#Underwater, with nothing in reach to hold on to, the arms swim you along at this speed. 0.15 is 3 blocks a
+	#second; normal swimming is about 2 and sprint-swimming about 4. Each harness's climbing speed and Sprint count
+	#too.
+	# Default: 0.15
+	# Range: 0.02 ~ 1.0
+	swimSpeed = 0.15
+	#When the fuel runs out while climbing, the legs let go one at a time over this many seconds.
+	# Default: 2.0
+	# Range: 0.0 ~ 30.0
+	powerDownSeconds = 2.0
+	#Climbing Mode stays on when the grapple is used (swing, quick pull or slingshot): the legs let go
+	#while hooked and take hold again after. Off: using the grapple turns Climbing Mode off.
+	keepOnGrapple = false
+
+[grapple]
+	#How fast Jump pulls you up the cable and Sneak lets you down. 0.3 is 6 blocks a second.
+	# Default: 0.3
+	# Range: 0.05 ~ 2.0
+	reelSpeed = 0.3
+	#The fastest you can go while swinging. 2.0 is 40 blocks a second.
+	# Default: 2.0
+	# Range: 0.5 ~ 10.0
+	maxSwingSpeed = 2.0
+	#After you let go of a swing in mid-air, until you land or hook on again: how quickly you lose speed sideways.
+	#0 keeps all of it; the default 0.03 loses about half of it each second; higher stops you sooner.
+	# Default: 0.03
+	# Range: 0.0 ~ 0.09
+	releaseAirDragHorizontal = 0.03
+	#The same for going up and down. Higher keeps you lower and makes falls gentler.
+	# Default: 0.02
+	# Range: 0.0 ~ 0.2
+	releaseAirDragVertical = 0.02
+	#How hard a quick pull (a tap of the Grapple key) yanks you, compared with a fully drawn one-hook slingshot.
+	#0.5 is half as hard.
+	# Default: 0.5
+	# Range: 0.05 ~ 2.0
+	zipSpeedFactor = 0.5
+	#After a quick pull, until you land or hook on again: how quickly you lose speed sideways. 0 keeps all of it;
+	#the default 0.03 loses about half of it each second; higher stops you sooner.
+	# Default: 0.03
+	# Range: 0.0 ~ 0.09
+	zipAirDragHorizontal = 0.03
+	#The same for going up and down. Higher keeps you lower and makes falls gentler.
+	# Default: 0.02
+	# Range: 0.0 ~ 0.2
+	zipAirDragVertical = 0.02
+	#How far the grapple head can be shot, in blocks.
+	# Default: 32
+	# Range: 4 ~ 128
+	range = 32
+	#Time to build full slingshot tension, in seconds.
+	# Default: 2.0
+	# Range: 0.1 ~ 30.0
+	tensionSeconds = 2.0
+	#How fast a fully drawn slingshot launches you with two hooks. 6.0 is 120 blocks a second.
+	# Default: 6.0
+	# Range: 0.1 ~ 10.0
+	launchSpeed = 6.0
+	#How fast a one-hook slingshot launches you, compared with two hooks. 0.7 is 70% as fast.
+	# Default: 0.7
+	# Range: 0.0 ~ 1.0
+	oneHookFactor = 0.7
+	#After a slingshot launch, until you land or hook on again: how quickly you lose speed sideways. 0 keeps all of
+	#it; the default 0.03 loses about half of it each second; higher stops you sooner.
+	# Default: 0.03
+	# Range: 0.0 ~ 0.09
+	launchAirDragHorizontal = 0.03
+	#The same for going up and down. Higher keeps launches lower and makes falls gentler.
+	# Default: 0.02
+	# Range: 0.0 ~ 0.2
+	launchAirDragVertical = 0.02
+
+#Grabbing mobs: the Grapple key, looking at a mob within the climbing leg reach, has an arm take hold of it.
+[grab]
+	#How far in front of the wearer's eyes a grabbed mob is held, in blocks.
+	# Default: 5.0
+	# Range: 1.5 ~ 16.0
+	holdDistance = 5.0
+	#The biggest mob the arms can grab, by how much room its body takes up. For scale: a Cow is 1.1, a Spider 1.8,
+	#a Warden 2.4 and an Iron Golem 5.3, so the default 2.0 grabs anything up to a Spider.
+	# Default: 2.0
+	# Range: 0.0 ~ 100.0
+	largestMob = 2.0
+	#About how long the arm takes to bring a held mob back in front of the wearer after they turn, in seconds. It speeds up and slows down on the way.
+	# Default: 0.8
+	# Range: 0.1 ~ 5.0
+	easeSeconds = 0.8
+	#A mob you let go of while it is moving flies off this many times as fast as it was going. 0 just drops it.
+	# Default: 3.0
+	# Range: 0.0 ~ 10.0
+	flingMultiplier = 3.0
+	#The fastest a thrown mob can fly. 5.0 is 100 blocks a second.
+	# Default: 5.0
+	# Range: 0.0 ~ 10.0
+	fastestFling = 5.0
+	#Sneak and the scroll wheel move a held mob nearer or farther: the farthest it can be held, in blocks.
+	# Default: 10.0
+	# Range: 1.5 ~ 32.0
+	farthestHold = 10.0
+	#Players can be grabbed too, where PvP is on and their team allows hurting them.
+	players = true
+	#Sable contraptions (Create Aeronautics ships and the like) can be grabbed too: Sneak and the Grapple key, looking at one within the climbing leg reach. Two arms take hold of it and it is held where the wearer looks, like the Creative Physics Staff (no locking).
+	ships = true
+	#Sneak and the scroll wheel move a held contraption nearer or farther: the farthest it can be held, in blocks from the eyes to where it was grabbed.
+	# Default: 16.0
+	# Range: 2.0 ~ 64.0
+	shipFarthestHold = 16.0
+	#How firmly the arms hold a grabbed contraption where you look and turn it with you. 1.0 holds it as firmly as
+	#the Creative Physics Staff; higher is stiffer, lower lets it sway and lag behind.
+	# Default: 1.0
+	# Range: 0.05 ~ 20.0
+	shipHoldStrength = 1.0
+	#Whether a contraption can be held while standing on it. Off (the default), the arms let go of one you
+	#step onto and won't grab the one under your feet: held where you look, it lifts you with it, and looking up
+	#sends it climbing away. On, it can be held from on board as before.
+	shipWhileStandingOn = false
+	#A grabbed player breaks free by tapping Sneak this many times, each within a second of the last.
+	# Default: 6
+	# Range: 1 ~ 50
+	escapeTaps = 6
+	#After breaking free, a player can't be grabbed again for this long, in seconds.
+	# Default: 3.0
+	# Range: 0.0 ~ 60.0
+	escapeGrace = 3.0
+
+#Working blocks with the arms: the Grapple key, looking at a lever, a button, a Create Hand Crank or Valve Handle, or a vehicle control (Create: Simulated, Create: Aeronautics, Aeroworks), within the climbing leg reach.
+[controls]
+	#The arms turn Create Hand Cranks and Valve Handles (the Hand Crank faster on better harnesses; see each harness on the Harness Tiers tab).
+	cranks = true
+	#The arms hold throttle levers, steering wheels and consoles while the Grapple key is held.
+	vehicleControls = true
+
+#Combat Mode, on every harness that allows it (turn it on or off for each harness on the Harness Tiers tab).
+[fighting]
+	#The weapon in the Weapon slot loses durability with each hit.
+	weaponWear = true
+	#How far the arms reach to strike, in blocks.
+	# Default: 4.5
+	# Range: 1.0 ~ 16.0
+	range = 4.5
+	#Damage per hit with the Weapon slot empty (2 hearts is 4).
+	# Default: 4.0
+	# Range: 0.0 ~ 100.0
+	unarmedDamage = 4.0
+	#Cooldown of each arm between its strikes, in seconds.
+	# Default: 0.625
+	# Range: 0.05 ~ 10.0
+	armCooldown = 0.625
+	#How many foes the arms may strike at the same time, one arm each.
+	# Default: 3
+	# Range: 1 ~ 6
+	simultaneousArms = 3
+	#With a single foe the arms take turns on it: seconds between one arm's strike and the next.
+	# Default: 0.3125
+	# Range: 0.05 ~ 10.0
+	singleFoeInterval = 0.3125
+	#Combat Mode can be set to Manual: the arms strike whatever the wearer aims at while Attack is held.
+	manualMode = true
+	#The farthest Manual strikes can be set to reach (Sneak and the scroll wheel), in blocks.
+	# Default: 8.0
+	# Range: 1.0 ~ 16.0
+	manualMaxReach = 8.0
+	#How far from the middle of the screen Manual strikes may land, at random, so the arms don't all
+	#strike the same spot. In degrees: 0 strikes dead centre every time, 4 is a hand's width at arm's length.
+	# Default: 4.0
+	# Range: 0.0 ~ 15.0
+	manualStrikeSpread = 4.0
+	#Aim assist for Manual strikes: a creature this close to the crosshair (in degrees) is struck
+	#even if the crosshair isn't quite on it. 0 turns it off.
+	# Default: 6.0
+	# Range: 0.0 ~ 20.0
+	manualAimAssist = 6.0
+
+#Ranged weapons (bows, crossbows and, when installed, TaCZ and Point Blank guns) carried by the arms.
+[ranged]
+	#How far the arms look for foes to shoot, in blocks.
+	# Default: 32.0
+	# Range: 4.0 ~ 128.0
+	range = 32.0
+	#Multiplies the damage of every shot fired by the arms.
+	# Default: 1.0
+	# Range: 0.0 ~ 10.0
+	damageMultiplier = 1.0
+	#Extra damage while the Netherite Marksman's Helmet is worn (0.25 is +25%).
+	# Default: 0.25
+	# Range: 0.0 ~ 10.0
+	helmetDamageBonus = 0.25
+	#Extra damage while the Mechanical Marksman's Goggles are worn in the helmet slot or the Curios head slot (0.1 is +10%). The helmet's bonus wins when both are worn.
+	# Default: 0.1
+	# Range: 0.0 ~ 10.0
+	visorDamageBonus = 0.1
+	#Bows and crossbows on the arms lose durability with each shot.
+	weaponWear = true
+
+#The Warrior's set's Powers, on the radial menu while the whole set is worn (the Marksman's Helmet, the Warrior's Harness, the Mechanized Leggings and the Kinetic Absorbers).
+[powers]
+	#The Powers plate is offered at all.
+	enabled = true
+	#How long Inject Stimulants lasts (Strength III, Regeneration II, Resistance II, Speed II, Haste II), in seconds.
+	# Default: 60
+	# Range: 1 ~ 3600
+	stimulantSeconds = 60
+	#Seconds before Inject Stimulants can be used again, counted from the injection.
+	# Default: 90
+	# Range: 0 ~ 36000
+	stimulantCooldown = 90
+	#Last Stand: a blow that would kill you while you wear the whole set leaves you on one heart instead, makes you
+	#invincible for a few seconds and injects the stimulants too if they're ready. After that it has to cool down
+	#before it can save you again. It never saves you from the void or from /kill.
+	lastStand = true
+	#How long Last Stand keeps the wearer invincible, in seconds.
+	# Default: 3
+	# Range: 0 ~ 60
+	lastStandSeconds = 3
+	#Seconds before Last Stand can save the wearer again, counted from the end of its invincibility.
+	# Default: 30
+	# Range: 0 ~ 36000
+	lastStandCooldown = 30
+	#Overdrive can be used: the world around the wearer slows down while the wearer moves at full speed.
+	overdrive = true
+	#How many times slower everything else runs in Overdrive (10 is 10% speed).
+	# Default: 10
+	# Range: 2 ~ 40
+	overdriveSlowdown = 10
+	#How far from the wearer things are slowed, in blocks.
+	# Default: 48.0
+	# Range: 4.0 ~ 256.0
+	overdriveRadius = 48.0
+	#Health Overdrive drains each second (2 is one heart).
+	# Default: 1.0
+	# Range: 0.0 ~ 40.0
+	overdriveDrain = 1.0
+	#Other players inside an Overdrive wearer's bubble who aren't wearing the full Warrior's set get Slowness VI and
+	#Mining Fatigue IX while they stay in it (only where PvP is on; never in creative or spectator).
+	overdriveSlowsPlayers = true
+	#Guns fire slower inside an Overdrive wearer's bubble, by the same slowdown: everyone's, the wearer's own too (their
+	#rounds still land at once). Bows and crossbows draw and load slower there too, except for players wearing the full
+	#Warrior's set (mobs' already slow down with the mobs).
+	overdriveSlowsGuns = true
