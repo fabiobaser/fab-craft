@@ -7,7 +7,7 @@ possible (about 25 s), prompt influence about 0.6. Save the file as `assets/fabc
 Machines driven by Create rotation change speed with the shaft, so their prompts ask for a steady, medium pace instead
 of an exact beat. The rhythm in a prompt follows the machine's `working` animation.
 
-Done: all machines of stages 1 to 7.
+Done: all machines of stages 1 to 7, the Assembler, the chip production and the platinum route.
 
 ## Stage 1
 
@@ -187,6 +187,12 @@ Large hydraulic extrusion press, deep hum of hydraulic pumps, the heavy ram slow
 Chemical leaching plant, large stirred steel tanks with slow agitators sloshing thick hot liquor, steady churning and gurgling, low hum of electric motors and pumps, liquid flowing through pipes, soft steam hiss, slow grinding of a rake turning in a settling tank. Industrial refinery. No music, no voices, seamless loop.
 ```
 
+### Assembler (`assembler`)
+
+```
+Automated assembly cell in a factory, two electric robot arms whirring and servo motors whining as they move, pneumatic grippers clicking and hissing, small metal parts placed with light clicks and taps, a conveyor belt rolling steadily, quiet electric hum. Busy but calm, medium pace. No music, no voices, seamless loop.
+```
+
 ## Stage 6
 
 ### Chlorinator (`chlorinator`)
@@ -267,4 +273,88 @@ Jacketed steel chemical reactor, steady hum and fan whir of an electric motor on
 
 ```
 Siemens reactor bell, deep steady electrical hum and buzz of high current heating silicon rods, soft rushing of gas flowing through a steel bell, faint pulsing electrical drone, cooling water through pipes. Quiet, modern polysilicon plant. No music, no voices, seamless loop.
+```
+
+## Chip production (stage 7)
+
+The machines of the chip chain are clean, quiet and electric: hums, fans, servos and soft hisses, no roaring fire or heavy impacts.
+
+### Wafer Saw (`wafer_saw`)
+
+```
+Precision wafer saw in a semiconductor fab, high whine of a fast spinning thin diamond blade, steady thin hiss of cooling water spraying on the blade, slow smooth motor of the feed carriage, soft clean cutting through silicon, quiet electric hum. No music, no voices, seamless loop.
+```
+
+### Lapping Machine (`lapping_machine`)
+
+```
+Lapping and polishing machine, a heavy round steel platen turning steadily with a low smooth rumble, gritty wet swish of abrasive slurry under the wafer carriers, soft dripping of slurry from a dispense arm, motor hum. Steady medium pace. No music, no voices, seamless loop.
+```
+
+### Oxidation Furnace (`oxidation_furnace`)
+
+```
+Horizontal diffusion furnace in a clean semiconductor fab, steady deep electrical hum of heater coils, soft roaring of hot air inside a long quartz tube, gentle hiss of oxygen gas flowing through lines, quiet cooling fans, faint ticking of hot metal. Calm and constant. No music, no voices, seamless loop.
+```
+
+### Spin Coater (`spin_coater`)
+
+```
+Spin coater in a semiconductor fab, an electric motor spinning a small chuck up to a high smooth whine and holding it, soft whoosh of air and liquid flung off in a bowl, a short drip from a dispense nozzle, quiet exhaust fan. Clean, precise, quiet. No music, no voices, seamless loop.
+```
+
+### Lithography Stepper (`lithography_stepper`)
+
+```
+Large photolithography stepper machine, constant low hum of a powerful clean room machine, quiet fans and air flow, a precise motor stage moving in short quick steps with soft servo whirs and tiny stops, a faint electrical zap of a light flash at each step, regular rhythm about twice a second. No music, no voices, seamless loop.
+```
+
+### Wet Bench (`wet_bench`)
+
+```
+Wet bench in a semiconductor fab, an overhead robot moving along a rail with a smooth electric whir, a wafer cassette lowered into a bath with a soft liquid plunge, bubbling and gentle sloshing of chemical baths, steady fume exhaust fan, quiet dripping. Calm, slow. No music, no voices, seamless loop.
+```
+
+### Ion Implanter (`ion_implanter`)
+
+```
+Ion implanter in a semiconductor fab, deep steady electrical hum and high voltage buzz, faint crackle of a plasma ion source, whirring vacuum pumps, a spinning wafer disk with a smooth whoosh, soft pulsing drone. Powerful but clean, modern high tech. No music, no voices, seamless loop.
+```
+
+### Sputter Chamber (`sputter_chamber`)
+
+```
+Sputter deposition cluster tool, low steady hum of vacuum and cryo pumps, soft electrical buzz of a plasma discharge, a robot arm turning inside a transfer chamber with a smooth servo whir, quiet gas valve clicks and hiss of argon. Modern clean room. No music, no voices, seamless loop.
+```
+
+### Packaging Line (`packaging_line`)
+
+```
+Automated chip packaging line, even and steady: fast tiny servo moves of bonding heads with light clicks and whirs, a small pneumatic press hissing softly about once a second, small parts rolling on a conveyor, constant quiet machine hum. All sounds at the same moderate level, no sudden loud hits. No music, no voices, seamless loop.
+```
+
+## Stage 6: platinum route
+
+### Flotation Cell (`flotation_cell`)
+
+```
+Mineral flotation cells in an ore processing plant, three agitator motors humming steadily, impellers churning thick slurry, constant bubbling and fizzing of air blown through water, froth overflowing a lip and trickling into a metal launder with soft splashes. Industrial, steady. No music, no voices, seamless loop.
+```
+
+### Matte Smelter (`matte_smelter`)
+
+```
+Large electric smelting furnace, deep powerful electrical hum and crackling buzz of three graphite electrode arcs, low rumbling roar of molten slag bubbling, occasional heavy hiss, steady transformer drone. Hot, heavy industry. No music, no voices, seamless loop.
+```
+
+### Peirce-Smith Converter (`peirce_smith_converter`)
+
+```
+Copper smelter converter, strong roaring blast of air blown through molten metal, deep violent bubbling and churning of the melt inside a big steel drum, loud whooshing draft of a fume hood, occasional spatter and crackle, low rumble. No music, no voices, seamless loop.
+```
+
+### Pressure Leach Vessel (`pressure_leach_vessel`)
+
+```
+Large pressure leaching autoclave in a chemical plant, steady deep hum of three agitator drives, heavy slurry churning inside a thick steel vessel, muffled sloshing, steam hissing through valves, an occasional soft pressure release puff, pumps throbbing. No music, no voices, seamless loop.
 ```

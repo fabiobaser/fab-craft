@@ -24,6 +24,9 @@ The machines are built from <ItemLink id="fabcore:steel_casing" />, the Calciner
 
 The [Cable Coater](machines/cable_coater.md) sheathes copper wire in vulcanized rubber: <ItemLink id="fabcore:insulated_copper_wire" />. Build it first: the controllers of the other machines of stages 5 to 7 need this wire. Its rubber comes from the [Vulcanizer](machines/vulcanizer.md) of stage 4.
 
+The [Assembler](machines/assembler.md) puts [components](components.md) together: it makes twice as many as their hand
+recipes.
+
 What this stage unlocks:
 
 - <ItemLink id="ftbmaterials:aluminum_ingot" /> for the <ItemLink id="fabcore:aluminium_casing" /> of stage 6.

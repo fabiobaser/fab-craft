@@ -1,0 +1,52 @@
+---
+title: Lithography Stepper
+sidebar_position: 24
+since: "0.24.0"
+items:
+  - fabcore:lithography_stepper
+---
+
+The Lithography Stepper projects the pattern of a chip onto the coated wafers. Its Photomask decides the type of the wafer: Logic, Memory, Processor or Quantum.
+
+## How it works
+
+The pattern of a chip is drawn on a photomask, a glass plate with a layer of chrome. The stepper shines ultraviolet light through the mask and a lens that makes the image smaller, onto one spot of the wafer. Then the stage moves the wafer one step and exposes the next spot, until the whole wafer is covered: step and repeat. The best of these machines are among the most precise things people have built.
+
+In the game, the Lithography Stepper runs on FE. Put a Photomask in with the wafers: it is not used up. From here on, every wafer carries its type, and the machines after it keep it; the tooltip shows type and step.
+
+## Crafting
+
+<RecipeFor id="fabcore:lithography_stepper" />
+
+## Building it
+
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="./scenes/lithography_stepper_structure.snbt" />
+</GameScene>
+
+The Lithography Stepper is 5 × 5 × 5 blocks (width × height × depth) of <Item id="fabcore:titanium_casing" />. The 27 blocks inside may be anything, also air.
+
+Place the controller, <Item id="fabcore:lithography_stepper" />, in the middle of the front bottom row. It forms by itself.
+
+## Formed
+
+<!-- formed scene -->
+
+Formed, the machine keeps its blocks. The Titanium Casing blocks join into one frame: the bevelled edge stays only around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
+
+## Inputs and outputs
+
+- 2 input slots
+- 1 output slot
+- FE storage of 204 800 FE
+
+## Recipes
+
+| Input | Output | Time | Power |
+|---|---|---|---|
+| 4 <Item id="fabcore:coated_wafer" /> + <Item id="fabcore:logic_photomask" /> (not used up) | 4 <Item id="fabcore:exposed_wafer" /> (Logic) | 20 s | 1024 FE/t |
+| 4 <Item id="fabcore:coated_wafer" /> + <Item id="fabcore:memory_photomask" /> (not used up) | 4 <Item id="fabcore:exposed_wafer" /> (Memory) | 20 s | 1024 FE/t |
+| 4 <Item id="fabcore:coated_wafer" /> + <Item id="fabcore:processor_photomask" /> (not used up) | 4 <Item id="fabcore:exposed_wafer" /> (Processor) | 20 s | 1024 FE/t |
+| 4 <Item id="fabcore:coated_wafer" /> + <Item id="fabcore:quantum_photomask" /> (not used up) | 4 <Item id="fabcore:exposed_wafer" /> (Quantum) | 20 s | 1024 FE/t |
+
+Before: [Spin Coater](./spin-coater.md) · After: [Wet Bench](./wet-bench.md)

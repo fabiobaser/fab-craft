@@ -59,4 +59,4 @@ around the outside, and each block keeps its own pattern. The controller in fron
 | 2 <Item id="fabcore:titanium_sponge" /> | <Item id="ftbmaterials:titanium_ingot" /> | 15 s | 512 FE/t |
 
 Before: [Kroll Reactor](./kroll-reactor.md). Next: [Rolling Mill](./rolling-mill.md), and stage 7:
-[Arc Furnace](../stage-7/arc-furnace.md)
+[Arc Furnace](./arc-furnace.md)

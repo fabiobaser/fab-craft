@@ -64,4 +64,4 @@ Hydrogen comes from a Mekanism Electrolytic Separator, hydrogen chloride from a 
 |---|---|---|---|
 | <Item id="fabcore:metallurgical_silicon" /> + 300 mB Hydrogen Chloride + 200 mB Hydrogen | <Item id="fabcore:polysilicon" /> | 15 s | 512 FE/t |
 
-Before: [Arc Furnace](./arc-furnace.md). Next: [Crystal Puller](./crystal-puller.md)
+Before: [Arc Furnace](../stage-6/arc-furnace.md). Next: [Crystal Puller](./crystal-puller.md)

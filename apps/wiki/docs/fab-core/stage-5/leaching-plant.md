@@ -66,5 +66,9 @@ and a Chemical Infuser makes hydrogen chloride from hydrogen and chlorine.
 |---|---|---|---|
 | 1000 mB Bauxite Slurry + 200 mB Sodium | 2 <Item id="fabcore:alumina_hydrate" />, <Item id="fabcore:red_mud" /> | 10 s | 128 FE/t |
 | 1000 mB Brine + 200 mB Hydrogen Chloride + <Item id="fabcore:quicklime" /> | <Item id="fabcore:magnesium_chloride" /> | 8 s | 96 FE/t |
+| 1000 mB Brine + 200 mB Hydrogen Chloride | <Item id="fabcore:boric_acid" /> | 8 s | 96 FE/t |
+
+With Quicklime the brine gives Magnesium Chloride, without it Boric Acid, which the [Arc Furnace](../stage-6/arc-furnace.md) turns into
+Boron.
 
 Before: [Ball Mill](./ball-mill.md). Next: [Calciner](./calciner.md), [Electrolytic Cell](./electrolytic-cell.md)

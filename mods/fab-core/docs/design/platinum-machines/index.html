@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Platinum route: machine mockups</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #16181c; color: #e6e6e6; font: 14px/1.45 system-ui, sans-serif; }
+  #app { display: flex; height: 100%; }
+  #view { flex: 1; position: relative; min-width: 0; }
+  #view canvas { display: block; }
+  #side { width: 340px; padding: 18px 20px; box-sizing: border-box; background: #1e2127; border-left: 1px solid #2c3038; overflow: auto; }
+  h1 { font-size: 17px; margin: 0 0 4px; }
+  .sub { color: #9aa1ad; margin-bottom: 14px; font-size: 13px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .tabs button { background: #2a2e36; color: #dfe3ea; border: 1px solid #383d47; border-radius: 6px; padding: 6px 10px; cursor: pointer; font: inherit; font-size: 13px; }
+  .tabs button.on { background: #3d5a80; border-color: #5b7fae; color: #fff; }
+  h2 { font-size: 15px; margin: 6px 0 2px; }
+  .meta { color: #9aa1ad; font-size: 12.5px; margin-bottom: 10px; }
+  ul { padding-left: 18px; margin: 6px 0 12px; }
+  li { margin: 3px 0; }
+  .legend { display: grid; grid-template-columns: 14px 1fr; gap: 5px 8px; align-items: center; font-size: 12.5px; color: #c4c9d2; }
+  .sw { width: 14px; height: 14px; border-radius: 3px; }
+  .hint { position: absolute; left: 12px; bottom: 10px; color: #8a909b; font-size: 12px; pointer-events: none; }
+  .label { position: absolute; transform: translate(-50%, -100%); background: rgba(20,22,26,.82); border: 1px solid #3a3f49; border-radius: 4px; padding: 2px 6px; font-size: 12px; white-space: nowrap; pointer-events: none; }
+  .note { font-size: 12px; color: #8a909b; margin-top: 14px; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="app">
+  <div id="view"><div class="hint">Drag to turn · scroll to zoom · right-drag to pan</div></div>
+  <div id="side">
+    <h1>Platinum route: the four new machines</h1>
+    <div class="sub">Mockups, stage 6 (Aluminium Casing). Front faces you; the controller is in the middle of the front bottom row.</div>
+    <div class="tabs" id="tabs"></div>
+    <div id="info"></div>
+    <h2 style="margin-top:16px">Blocks</h2>
+    <div class="legend" id="legend"></div>
+    <div class="note">Casings and hatches use the textures of Fab Core. Glowing, froth, graphite, copper and motor blocks are drawn for this mockup only. Sizes and looks are proposals (Open in DESIGN.md).</div>
+  </div>
+</div>
+<script>window.TEX = {"aluminium_casing": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAuklEQVR42qVSOw6CQBTk5BZUxoaKK1jY2FtQAAkWxsJTWFh4gzVjMmZ2eGsCFMP77rwPr9rV+7QFFT7P13sVMoKun9J0e6Txev/qkKozRt/xdM4JEDg0bZaMRIJ+5BQJANWBSzdkNkiQMyNgVUgfQUlozwi8ku9CO4AMR/DKtF0vEmiCL1B96CLcgc6rO4EPYDz8CwxoRSXzMYoj6MNosST8e0h+edoFc0ICVORZeydKGB4SHEvxI9iCD3NpJZ32DuQtAAAAAElFTkSuQmCC", "titanium_casing": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAhElEQVR42mPQM3P4TwlmABFdM5aRhVEMiEorwolDE3IwxHzCErAbQMgwmDxWA0B0YHQa3HnYNCPLYxgAcipMEuZsdBomj9MLyJqxGQBzGYYBpEYfhgEpRfUkYZxewOZsbGy8BhCD6ZMO0J1NMB0gxzOuMMCZDkACMEEYGxtGlocbQAkGAOuqF90ib+JsAAAAAElFTkSuQmCC", "steel_casing": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAlElEQVR42mPwC4r4TwlmABGbtu0hC6MYAKK7+qbAcXNbD5yGYZgcSG1pRS2qAf2TZxKF27sngmkMA5BNx4dhrsIwoKWjD4xB/MraJqwYWR1eF9Q1dWDFyOpwhgGI39zeg4Jr6lvBNLI6kgyAYbwG0NQLJLsAX+rD6QLkVIiOkVMhTgNANCyOCWGsSRkkQCqGG0AJBgChGHsh2MmAJAAAAABJRU5ErkJggg==", "refractory_bricks": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAyElEQVR42qWTOw4CMQxEc3TOQMkZOAC0W2wLFEjbse2WnMBoLL1osNKlmN34E8szdtqxr/E9XsHfcTmf4vO+Z6xCfsXbY73G9rwl9m0J2YLOSvCYgC1kAR38Uk3worVYFtBnBg2+4iUH/Ea8R5o02hPg7L5KyW3R6CK6aPAmkTOaoFUWmNYALujgGihBfuya08dIW6MxjvYDOwv4Zd8FNHG/C9sLTGvgc2UP4KoYcTi7nXtAOz5GH21tuWrx95hctHrZNXHftAY/znIqmll/Hf4AAAAASUVORK5CYII=", "exhaust_port_side": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAlUlEQVR42mPQ0jH4TwlmABHOLm5kYbgB0bEJ/61s7EnChsamCANy84v/u3l4w2kYhvGdXNzBGCYGYlvb2iMMqKpp+O8XEALGID6MjY0PEwMZgtUAEPby8cfQhC6O1wCYYmQN6GysBmAzCN1QmBqcLkD2My6vEAwDQhinF0jBtHEBjIb5HZvBJAUiSQkJllxJwXADKMEATF3T3VbFwCYAAAAASUVORK5CYII=", "exhaust_port_top": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAlUlEQVR42mPQ0jH4TwlmABFVNQ1kYRQD/AJCMDAucRB2cnHHNABGW1jaYMUwNV4+/tgNgGlOzcjFimGGgPRgNQBZs5S0DAq2c3AGY5gheA2AaeIXEABjZENAarB6AYSRDYBpRjaEJBfgMwCknvpeQDYApJCsQIQZAlOMjmGacbqA2ISE1wUgPqHkjDUhgQRIxXADKMEAmJ3IPFusYdkAAAAASUVORK5CYII=", "aluminium_item_input_hatch": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAyUlEQVR42mOoa+r4TwlmABEv3nwgC6MYsO/Q8f/Hz1z6f+TEuf8nev5jxSA5EAapXbZqPaoBIImu/qlgGmQQNs0gcZAanAaAMDIb3WaYISA1GAYg29I7YQpWDHM+SC1WA2CGgBQjO39V+Q24ATAxnAaAMMwAMQlJMO5J2oRhKO0M2LXvMFgxyNkgjTAMEoP5H6cBIAUgjCsQQXKwcMAZjSAMcgWuaITFFN6EhC01gjSBXABTg9UAkM3oAYotKWNNSCABUjHcAEowAHv3DSfSwIA8AAAAAElFTkSuQmCC", "aluminium_item_output_hatch": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAy0lEQVR42mOoa+r4TwlmABEv3nwgC6MYsO/Q8f/Hz1z6f+TEOTAbRJ/o+Q/GIDZMDia/bNV6VANAEl39U+GKYZrRDQGpwWkACIPY6JrRDQGpwTAA5kSQwt4JU7BikBzI9l37DmMaABKE2QRTDMOrym+giIEswjAAWQNMsZiEJBj3JG3CMJT6BiCHPEgxyNkgjTCMbADWWACFAUiCUCDiTQcwjC8aYVGJNyFhMwSkCWQzTA1WA0DegCVrZENA4shJGWtCAgmQiuEGUIIBBGQM91fiwUUAAAAASUVORK5CYII=", "aluminium_fluid_input_hatch": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAyUlEQVR42mOoa+r4TwlmABEv3nwgC6MYsO/Q8f/Hz1z6f+TEuf95r19jxSA5EAapXbZqPaoBIImu/qlgGmQQNs0gcZAanAaAMDIb3WaYISA1GAYg29I7YQpWDHM+SC1WA2CGgBQjOz/2+HG4ATAxnAaAMMwAMQlJMPZdsgTDUNoZsGvfYbBikLNBGmEYJAbzP04DQApAGFcgguRg4YAzGkEY5Apc0QiLKbwJCVtqBGkCuQCmBqsBIJvRAxRbUsaakEACpGK4AZRgAG2iCbnLz4i2AAAAAElFTkSuQmCC", "aluminium_fluid_output_hatch": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAzElEQVR42mOoa+r4TwlmABEv3nwgC6MYsO/Q8f/Hz1z6f+TEOTAbROe9fg3GIDZMDia/bNV6VANAEl39U+GKYZrRDQGpwWkACIPY6JrRDQGpwTAA5kSQwt4JU7BikBzI9l37DmMaABKE2QRTDMOxx4+jiIEswjAAWQNMsZiEJBj7LlmCYSj1DUAOeZBikLNBGmEY2QCssQAKA5AEoUDEmw5gGF80wqISb0LCZghIE8hmmBqsBoC8AUvWyIaAxJGTMtaEBBIgFcMNoAQDAPYACYkR2eH+AAAAAElFTkSuQmCC", "aluminium_chemical_input_hatch": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAyUlEQVR42mOoa+r4TwlmABEv3nwgC6MYsO/Q8f/Hz1z6f+TEuf//n0VhxSA5EAapXbZqPaoBIImu/qlgGmQQNs0gcZAanAaAMDIb3WaYISA1GAYg29I7YQpWDHM+SC1WA2CGgBQjO//GYR+4ATAxnAaAMMwAMQlJMN600A7DUNoZsGvfYbBikLNBGmEYJAbzP04DQApAGFcgguRg4YAzGkEY5Apc0QiLKbwJCVtqBGkCuQCmBqsBIJvRAxRbUsaakEACpGK4AZRgAFqACJR/ItjqAAAAAElFTkSuQmCC", "aluminium_chemical_output_hatch": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAzElEQVR42mOoa+r4TwlmABEv3nwgC6MYsO/Q8f/Hz1z6f+TEOTAbRP9/FgXGIDZMDia/bNV6VANAEl39U+GKYZrRDQGpwWkACIPY6JrRDQGpwTAA5kSQwt4JU7BikBzI9l37DmMaABKE2QRTDMM3DvugiIEswjAAWQNMsZiEJBhvWmiHYSj1DUAOeZBikLNBGmEY2QCssQAKA5AEoUDEmw5gGF80wqISb0LCZghIE8hmmBqsBoC8AUvWyIaAxJGTMtaEBBIgFcMNoAQDAOLeCGTSRhuRAAAAAElFTkSuQmCC", "aluminium_energy_input_hatch": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAyUlEQVR42mOoa+r4TwlmABEv3nwgC6MYsO/Q8f/Hz1z6f+TEuf9Rd/KwYpAcCIPULlu1HtUAkERX/1QwDTIIm2aQOEgNTgNAGJmNbjPMEJAaDAOQbemdMAUrhjkfpBarATBDQIqRne+zOxZuAEwMpwEgDDNATEISjO1m+WIYSjsDdu07DFYMcjZIIwyDxGD+x2kASAEI4wpEkBwsHHBGIwiDXIErGmExhTchYUuNIE0gF8DUYDUAZDN6gGJLylgTEkiAVAw3gBIMAFXM5UwKRahhAAAAAElFTkSuQmCC", "aluminium_energy_output_hatch": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAy0lEQVR42mOoa+r4TwlmABEv3nwgC6MYsO/Q8f/Hz1z6f+TEOTAbREfdyQNjEBsmB5Nftmo9qgEgia7+qXDFMM3ohoDU4DQAhEFsdM3ohoDUYBgAcyJIYe+EKVgxSA5k+659hzENAAnCbIIphmGf3bEoYiCLMAxA1gBTLCYhCcZ2s3wxDKW+AcghD1IMcjZIIwwjG4A1FkBhAJIgFIh40wEM44tGWFTiTUjYDAFpAtkMU4PVAJA3YMka2RCQOHJSxpqQQAKkYrgBlGAA3irlHB3S2O8AAAAASUVORK5CYII="};</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const view = document.getElementById('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x16181c);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 500);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x3a3530, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 2.0); sun.position.set(8, 14, 10); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.6); fill.position.set(-10, 6, -6); scene.add(fill);
+
+// ---------- textures ----------
+const loader = new THREE.TextureLoader();
+function pix(t) { t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace; return t; }
+function img(name) { return pix(loader.load(window.TEX[name])); }
+function canvasTex(draw) {
+  const c = document.createElement('canvas'); c.width = c.height = 16;
+  const g = c.getContext('2d'); draw(g);
+  return pix(new THREE.CanvasTexture(c));
+}
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function noise(g, base, vary) {
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+    const v = (rnd() - .5) * vary;
+    g.fillStyle = `rgb(${base[0]+v|0},${base[1]+v|0},${base[2]+v|0})`; g.fillRect(x, y, 1, 1);
+  }
+}
+const T = {
+  alu: img('aluminium_casing'), ti: img('titanium_casing'), steel: img('steel_casing'), refr: img('refractory_bricks'),
+  exhaust: img('exhaust_port_side'), exhaustTop: img('exhaust_port_top'),
+  itemIn: img('aluminium_item_input_hatch'), itemOut: img('aluminium_item_output_hatch'),
+  fluidIn: img('aluminium_fluid_input_hatch'), fluidOut: img('aluminium_fluid_output_hatch'),
+  chemIn: img('aluminium_chemical_input_hatch'), chemOut: img('aluminium_chemical_output_hatch'),
+  energy: img('aluminium_energy_input_hatch'),
+  glow: canvasTex(g => { noise(g, [255, 150, 40], 70); g.fillStyle = 'rgba(255,240,170,.6)'; for (let i = 0; i < 14; i++) g.fillRect(rnd()*16|0, rnd()*16|0, 2, 1); }),
+  slagGlow: canvasTex(g => { noise(g, [220, 70, 30], 60); g.fillStyle = 'rgba(255,180,80,.5)'; for (let i = 0; i < 10; i++) g.fillRect(rnd()*16|0, rnd()*16|0, 2, 1); }),
+  froth: canvasTex(g => { noise(g, [214, 206, 180], 30); for (let i = 0; i < 22; i++) { const x = rnd()*15|0, y = rnd()*15|0; g.fillStyle = '#f4f1e6'; g.fillRect(x, y, 2, 2); g.fillStyle = '#8f8a78'; g.fillRect(x+1, y+1, 1, 1); } }),
+  slurry: canvasTex(g => noise(g, [78, 70, 62], 24)),
+  graphite: canvasTex(g => { noise(g, [52, 54, 58], 16); g.fillStyle = 'rgba(120,125,135,.5)'; for (let x = 2; x < 16; x += 4) g.fillRect(x, 0, 1, 16); }),
+  copper: canvasTex(g => { noise(g, [190, 104, 62], 34); g.fillStyle = 'rgba(255,190,140,.5)'; g.fillRect(0, 0, 16, 1); g.fillRect(0, 0, 1, 16); }),
+  motor: canvasTex(g => { noise(g, [62, 66, 72], 12); g.fillStyle = '#d68a1e'; g.fillRect(0, 6, 16, 2); g.fillStyle = '#2a2d31'; for (let y = 1; y < 16; y += 3) g.fillRect(2, y, 12, 1); }),
+  controller: canvasTex(g => {
+    noise(g, [150, 154, 160], 14); g.fillStyle = '#6d7178'; g.fillRect(0, 0, 16, 1); g.fillRect(0, 15, 16, 1); g.fillRect(0, 0, 1, 16); g.fillRect(15, 0, 1, 16);
+    g.fillStyle = '#111619'; g.fillRect(3, 3, 10, 7); g.fillStyle = '#41d17a'; g.fillRect(4, 5, 6, 1); g.fillRect(4, 7, 4, 1); g.fillStyle = '#7ef0ff'; g.fillRect(11, 4, 1, 5);
+    g.fillStyle = '#d33'; g.fillRect(4, 12, 2, 2); g.fillStyle = '#3c3'; g.fillRect(7, 12, 2, 2); g.fillStyle = '#fc3'; g.fillRect(10, 12, 2, 2);
+  }),
+};
+const glowMat = new THREE.MeshStandardMaterial({ map: T.glow, emissive: 0xff7a1a, emissiveMap: T.glow, emissiveIntensity: 1.4 });
+const M = {
+  alu: { map: T.alu }, ti: { map: T.ti }, steel: { map: T.steel }, refr: { map: T.refr },
+  froth: { map: T.froth }, slurry: { map: T.slurry }, graphite: { map: T.graphite }, copper: { map: T.copper, metalness: .5, roughness: .45 },
+  motor: { map: T.motor }, ctrl: { faces: { front: T.controller, other: T.alu } },
+  glow: { mat: glowMat },
+  slag: { mat: new THREE.MeshStandardMaterial({ map: T.slagGlow, emissive: 0xd0401a, emissiveMap: T.slagGlow, emissiveIntensity: 1.3 }) },
+  exhaust: { faces: { top: T.exhaustTop, other: T.exhaust } },
+  itemIn: { faces: { front: T.itemIn, other: T.alu } }, itemOut: { faces: { front: T.itemOut, other: T.alu } },
+  fluidIn: { faces: { front: T.fluidIn, other: T.alu } }, fluidOut: { faces: { front: T.fluidOut, other: T.alu } },
+  chemIn: { faces: { front: T.chemIn, other: T.alu } }, chemOut: { faces: { front: T.chemOut, other: T.alu } },
+  energy: { faces: { front: T.energy, other: T.alu } },
+};
+const matCache = {};
+function mats(type, face) {
+  const d = M[type]; const key = type + ':' + face;
+  if (matCache[key]) return matCache[key];
+  let m;
+  if (d.mat) m = d.mat;
+  else if (d.faces) {
+    // BoxGeometry face order: +x, -x, +y, -y, +z, -z
+    const f = d.faces; const pick = n => (f[n] || f.other);
+    const sides = { px: 'east', nx: 'west', py: 'top', ny: 'bottom', pz: 'south', nz: 'north' };
+    m = ['px','nx','py','ny','pz','nz'].map(k => {
+      const isFront = sides[k] === face;
+      const t = isFront && f.front ? f.front : (k === 'py' && f.top ? f.top : f.other);
+      return new THREE.MeshStandardMaterial({ map: t, roughness: .85 });
+    });
+  } else m = new THREE.MeshStandardMaterial({ map: d.map, roughness: d.roughness ?? .85, metalness: d.metalness ?? 0 });
+  return matCache[key] = m;
+}
+
+// ---------- building ----------
+const unit = new THREE.BoxGeometry(1, 1, 1);
+function Machine() { this.group = new THREE.Group(); this.labels = []; this.cells = new Map(); }
+Machine.prototype.box = function (x, y, z, sx, sy, sz, type, face = 'south') {
+  const mesh = new THREE.Mesh(sx === 1 && sy === 1 && sz === 1 ? unit : new THREE.BoxGeometry(sx, sy, sz), mats(type, face));
+  mesh.position.set(x + sx / 2, y + sy / 2, z + sz / 2); this.group.add(mesh); return mesh;
+};
+Machine.prototype.set = function (x, y, z, type, face) { this.cells.set(`${x},${y},${z}`, [type, face]); };
+Machine.prototype.del = function (x, y, z) { this.cells.delete(`${x},${y},${z}`); };
+Machine.prototype.fill = function (x0, y0, z0, x1, y1, z1, type) { for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) this.set(x, y, z, type); };
+Machine.prototype.pipe = function (a, b, color, r = .14) {
+  const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b), len = va.distanceTo(vb);
+  const geo = new THREE.CylinderGeometry(r, r, len, 12);
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, metalness: .4, roughness: .45 }));
+  m.position.copy(va).add(vb).multiplyScalar(.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), vb.clone().sub(va).normalize());
+  this.group.add(m);
+};
+Machine.prototype.ring = function (cx, cy, cz, r, color, w = .35) {
+  const m = new THREE.Mesh(new THREE.TorusGeometry(r, w / 2, 8, 40), new THREE.MeshStandardMaterial({ color, metalness: .5, roughness: .5 }));
+  m.position.set(cx, cy, cz); m.rotation.y = Math.PI / 2; this.group.add(m);
+};
+Machine.prototype.label = function (text, x, y, z) { this.labels.push({ text, pos: new THREE.Vector3(x, y, z) }); };
+Machine.prototype.build = function () {
+  for (const [k, [type, face]] of this.cells) { const [x, y, z] = k.split(',').map(Number); this.box(x, y, z, 1, 1, 1, type, face); }
+  return this;
+};
+// circle cross-section of 5 x 5 around (cy, cz): rows .XXX. / XXXXX x3 / .XXX.
+function disc5(dy, dz) { return !(Math.abs(dy) === 2 && Math.abs(dz) === 2); }
+
+// 1 Flotation Cell: 7 x 4 x 5 (W x H x D)
+function flotation() {
+  const m = new Machine();
+  m.fill(0, 0, 0, 6, 0, 4, 'alu');
+  m.fill(0, 1, 0, 6, 2, 3, 'alu');
+  for (const x of [1, 3, 5]) { m.set(x, 1, 1, 'slurry'); m.set(x, 1, 2, 'slurry'); m.set(x, 2, 1, 'froth'); m.set(x, 2, 2, 'froth'); m.set(x, 2, 3, 'froth'); }
+  m.set(3, 0, 4, 'ctrl', 'south');
+  m.set(0, 1, 2, 'itemIn', 'west'); m.set(0, 1, 1, 'fluidIn', 'west');
+  m.set(6, 1, 1, 'itemOut', 'east'); m.set(6, 2, 1, 'energy', 'east'); m.set(6, 1, 2, 'fluidIn', 'east');
+  m.set(1, 0, 4, 'itemOut', 'south');
+  m.build();
+  // launder (froth trough) along the front: a row of copper slabs
+  for (let x = 0; x <= 6; x++) m.box(x, 1, 4, 1, .5, 1, 'copper');
+  // agitators with motors
+  for (const x of [1.5, 3.5, 5.5]) { m.box(x - .4, 3, 1.6, .8, .8, .8, 'motor'); m.pipe([x, 2.5, 2], [x, 3.05, 2], 0x777b80, .08); }
+  m.label('Froth launder (copper slabs)', 3.5, 1.8, 4.6); m.label('Agitator motors', 5.5, 4.1, 2);
+  return { m, name: 'Flotation Cell', step: 'Step 3', size: '7 × 4 × 5',
+    lines: ['Three open cells side by side; agitators beat Compressed Air into the slurry.', 'The froth with the PGM Concentrate rises and runs over the front lip into a launder of copper slabs.', 'Inputs: platinum dirty dust, water, Frother, Compressed Air. Outputs: PGM Concentrate, sand (tailings).'] };
+}
+
+// 2 Matte Smelter: 9 x 6 x 5
+function matte() {
+  const m = new Machine();
+  m.fill(0, 0, 0, 8, 1, 4, 'refr');
+  m.fill(0, 2, 0, 8, 2, 4, 'alu');
+  m.set(4, 0, 4, 'ctrl', 'south');
+  m.set(0, 1, 2, 'itemIn', 'west'); m.set(0, 1, 1, 'itemIn', 'west');
+  m.set(7, 0, 4, 'itemOut', 'south'); m.set(8, 0, 1, 'itemOut', 'east');
+  m.set(0, 2, 3, 'energy', 'west'); m.set(8, 2, 3, 'energy', 'east');
+  m.build();
+  for (const x of [2, 4, 6]) m.box(x + .15, 3, 2.15, .7, 3, .7, 'graphite');
+  m.label('Graphite electrodes', 4.5, 6.4, 2.5);
+  return { m, name: 'Matte Smelter', step: 'Step 4', size: '9 × 6 × 5 (with electrodes)',
+    lines: ['A long, low electric furnace: two layers of Refractory Bricks under an Aluminium Casing roof.', 'Three graphite electrodes stand in a row through the roof.', 'Inputs: PGM Concentrate, quicklime, FE. Outputs: Furnace Matte, slag.'] };
+}
+
+// 3 Peirce-Smith Converter: 7 x 10 x 5
+function converter() {
+  const m = new Machine();
+  m.fill(0, 0, 0, 6, 0, 4, 'alu');
+  for (const x of [1, 5]) { m.set(x, 1, 0, 'alu'); m.set(x, 1, 4, 'alu'); }
+  for (let x = 0; x <= 6; x++) for (let dy = -2; dy <= 2; dy++) for (let dz = -2; dz <= 2; dz++)
+    if (disc5(dy, dz)) m.set(x, 3 + dy, 2 + dz, 'steel');
+  for (let x = 1; x <= 5; x++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) m.del(x, 3 + dy, 2 + dz);
+  m.set(3, 5, 2, 'glow'); // mouth
+  m.set(3, 0, 4, 'ctrl', 'south');
+  m.set(0, 0, 2, 'energy', 'west'); m.set(6, 0, 2, 'fluidIn', 'east'); m.set(0, 0, 1, 'itemIn', 'west'); m.set(6, 0, 1, 'itemOut', 'east');
+  m.set(3, 0, 0, 'chemOut', 'north');
+  m.build();
+  // hood and stack with exhaust port
+  m.box(2, 7, 1, 3, .6, 3, 'alu'); m.box(2.5, 6.2, 1.5, 2, .8, 2, 'steel');
+  m.box(3, 7.6, 2, 1, 1, 1, 'exhaust'); m.box(3.2, 8.6, 2.2, .6, 1.2, .6, 'steel');
+  m.label('Mouth (tilts to pour)', 3.5, 5.6, 4.5); m.label('Hood → Exhaust Port (sulfur dioxide)', 3.5, 10, 2.5);
+  return { m, name: 'Peirce-Smith Converter', step: 'Step 5', size: '7 × 10 × 5 (with stack)',
+    lines: ['A lying steel cylinder on two supports; its flat ends are the east and west walls, so two converters can share a wall.', 'The mouth on top glows.', 'The hood above the mouth leads the sulfur dioxide into an Exhaust Port, like the other burning machines.', 'Inputs: Furnace Matte, Compressed Air, FE. Outputs: Converter Matte, sulfur dioxide (chemical).'] };
+}
+
+// 4 Pressure Leach Vessel: 9 x 8 x 5
+function leach() {
+  const m = new Machine();
+  m.fill(0, 0, 0, 8, 0, 4, 'alu');
+  for (const x of [1, 4, 7]) { m.set(x, 1, 0, 'alu'); m.set(x, 1, 4, 'alu'); }
+  for (let x = 0; x <= 8; x++) for (let dy = -2; dy <= 2; dy++) for (let dz = -2; dz <= 2; dz++) {
+    const end = x === 0 || x === 8;
+    if (end ? (Math.abs(dy) <= 1 && Math.abs(dz) <= 1) : disc5(dy, dz))
+      m.set(x, 3 + dy, 2 + dz, 'ti');
+  }
+  m.set(4, 0, 4, 'ctrl', 'south');
+  m.set(0, 0, 1, 'itemIn', 'west'); m.set(0, 0, 2, 'fluidIn', 'west'); m.set(0, 0, 3, 'chemIn', 'west');
+  m.set(8, 0, 1, 'itemOut', 'east'); m.set(8, 0, 2, 'fluidOut', 'east'); m.set(8, 0, 3, 'energy', 'east');
+  m.set(2, 0, 4, 'fluidIn', 'south');
+  m.build();
+  for (const x of [2, 4, 6]) {
+    m.box(x - .2, 6, 1.8, 1.4, .3, 1.4, 'steel');
+    m.box(x - .05, 6.3, 1.95, 1.1, 1.1, 1.1, 'motor');
+  }
+  m.label('Titanium-clad pressure vessel', 4.5, 1.4, 5); m.label('Agitators (3 compartments)', 4.5, 7.9, 2.5);
+  return { m, name: 'Pressure Leach Vessel', step: 'Step 6', size: '9 × 8 × 5',
+    lines: ['A thick lying pressure vessel with domed ends, clad in Titanium Casing against the hot acid; 9 wide, so neighbours can share a wall.', 'Three agitators on top stir its compartments.', 'It rests on saddles of Aluminium Casing.', 'Inputs: Converter Matte, sulfuric acid, oxygen, steam, FE. Outputs: PGM Residue, Copper Sulfate.'] };
+}
+
+const machines = [flotation(), matte(), converter(), leach()];
+// lay out side by side for "All"
+let ox = 0; const all = new THREE.Group();
+for (const mc of machines) {
+  const b = new THREE.Box3().setFromObject(mc.m.group); mc.box = b;
+  scene.add(mc.m.group);
+}
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x24282e, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -0.001; scene.add(ground);
+const grid = new THREE.GridHelper(200, 200, 0x30353d, 0x2a2f36); grid.position.y = 0.002; scene.add(grid);
+
+// positions for "All"
+const gap = 4; const allPos = []; ox = 0;
+for (const mc of machines) { const w = mc.box.max.x - mc.box.min.x; allPos.push(ox - mc.box.min.x); ox += w + gap; }
+const totalW = ox - gap;
+
+const labelEls = [];
+function clearLabels() { labelEls.forEach(e => e.el.remove()); labelEls.length = 0; }
+function frame(box, dist = 1.0, wide = false) {
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+  const r = Math.max(s.x, s.y * 1.3, s.z) * 1.15 * dist;
+  controls.target.copy(c); if (wide) { const hf = Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect); const d = (s.x / 2) / Math.tan(hf) * .9 + s.z; camera.position.set(c.x, c.y + d * .42, c.z + d); } else camera.position.set(c.x + r * .75, c.y + r * .6, c.z + r * 1.25); controls.update();
+}
+const tabs = document.getElementById('tabs'), info = document.getElementById('info');
+function show(i) {
+  [...tabs.children].forEach((b, j) => b.classList.toggle('on', j === i));
+  clearLabels();
+  if (i === machines.length) {
+    machines.forEach((mc, j) => { mc.m.group.visible = true; mc.m.group.position.set(allPos[j] - totalW / 2, 0, 0); addLabel(mc.name + ' (' + mc.step.toLowerCase() + ')', mc.m.group, new THREE.Vector3((mc.box.min.x + mc.box.max.x) / 2, mc.box.max.y + .6, 2.5)); });
+    const b = new THREE.Box3(); machines.forEach(mc => b.expandByObject(mc.m.group)); frame(b, .75, true);
+    info.innerHTML = '<h2>All four</h2><div class="meta">Steps 3 to 6 of the platinum route, at the same scale</div><ul>' + machines.map(mc => `<li><b>${mc.name}</b>: ${mc.step}, ${mc.size}</li>`).join('') + '</ul>';
+    return;
+  }
+  machines.forEach((mc, j) => { mc.m.group.visible = j === i; mc.m.group.position.set(0, 0, 0); });
+  const mc = machines[i];
+  mc.m.labels.forEach(l => addLabel(l.text, mc.m.group, l.pos));
+  frame(new THREE.Box3().setFromObject(mc.m.group));
+  info.innerHTML = `<h2>${mc.name}</h2><div class="meta">${mc.step} · stage 6 · ${mc.size} (W × H × D)</div><ul>${mc.lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+}
+function addLabel(text, group, pos) { const el = document.createElement('div'); el.className = 'label'; el.textContent = text; view.appendChild(el); labelEls.push({ el, group, pos }); }
+machines.forEach((mc, i) => { const b = document.createElement('button'); b.textContent = mc.name; b.onclick = () => show(i); tabs.appendChild(b); });
+{ const b = document.createElement('button'); b.textContent = 'All four'; b.onclick = () => show(machines.length); tabs.appendChild(b); }
+
+const legend = [['Aluminium Casing', 'alu'], ['Titanium Casing', 'ti'], ['Steel Casing', 'steel'], ['Refractory Bricks', 'refr'], ['Controller', 'controller'], ['Hatches (item purple, fluid cyan, chemical yellow, energy green)', 'itemIn'], ['Exhaust Port', 'exhaust'], ['Molten matte (converter mouth)', 'glow'], ['Froth', 'froth'], ['Graphite electrode', 'graphite'], ['Copper slabs (launder)', 'copper'], ['Motor', 'motor']];
+const lg = document.getElementById('legend');
+for (const [name, key] of legend) {
+  const sw = document.createElement('div'); sw.className = 'sw'; const t = T[key];
+  const setBg = () => { const src = t.image; if (!src) return; const c = document.createElement('canvas'); c.width = c.height = 16; c.getContext('2d').drawImage(src, 0, 0); sw.style.background = `url(${c.toDataURL()}) center/14px 14px`; sw.style.imageRendering = 'pixelated'; };
+  if (t.image && (t.image.complete ?? true)) setBg(); else if (t.image) t.image.addEventListener('load', setBg); else setTimeout(setBg, 300);
+  const tx = document.createElement('div'); tx.textContent = name; lg.append(sw, tx);
+}
+
+function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+window.addEventListener('resize', resize); resize();
+const v = new THREE.Vector3();
+function loop() {
+  requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera);
+  const w = view.clientWidth, h = view.clientHeight;
+  for (const l of labelEls) { v.copy(l.pos).applyMatrix4(l.group.matrixWorld).project(camera); l.el.style.display = v.z < 1 ? '' : 'none'; l.el.style.left = (v.x * .5 + .5) * w + 'px'; l.el.style.top = (-v.y * .5 + .5) * h + 'px'; }
+}
+const start = new URLSearchParams(location.search).get('m');
+show(start === null ? machines.length : +start); loop();
+window.showMachine = show;
+</script>
+</body>
+</html>

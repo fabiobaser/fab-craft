@@ -63,13 +63,15 @@ escape: everyone within 6 blocks gets Nausea, Weakness and Poison while the mach
 
 - 1 input slot
 - 2 output slots
+- 1 output tank of 8000 mB for coal tar
 
 ## Recipes
 
 | Input | Output | Time |
 |---|---|---|
-| <ItemLink id="minecraft:coal" /> | <ItemLink id="ftbmaterials:coal_coke_gem" />, 25 % <ItemLink id="fabcore:carbon_black" /> | 15 s |
+| <ItemLink id="minecraft:coal" /> | <ItemLink id="ftbmaterials:coal_coke_gem" />, 25 % <ItemLink id="fabcore:carbon_black" />, 100 mB Coal Tar | 15 s |
 
-Carbon black is for the [Rubber Mixing Mill](rubber_mixing_mill.md).
+Carbon black is for the [Rubber Mixing Mill](rubber_mixing_mill.md), coal tar for the Phenolic Board in the
+[Vulcanizer](vulcanizer.md).
 
 Next: [Sinter Plant](sinter_plant.md), [Blast Furnace](blast_furnace.md)

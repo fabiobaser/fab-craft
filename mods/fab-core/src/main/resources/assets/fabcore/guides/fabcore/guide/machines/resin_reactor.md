@@ -56,6 +56,7 @@ around the outside, and each block keeps its own pattern. The controller in fron
 ## Inputs and outputs
 
 - 1 input slot
+- 1 input tank of 8000 mB for epoxy resin
 - 2 gas tanks of 16 000 mB each
 - 1 output slot
 - 1 output tank of 8000 mB for epoxy resin
@@ -69,5 +70,9 @@ Ethene comes from a Mekanism Pressurized Reaction Chamber, oxygen from a Mekanis
 |---|---|---|---|
 | 200 mB Ethene + 100 mB Oxygen | 250 mB Epoxy Resin | 8 s | 128 FE/t |
 | 200 mB Ethene + <ItemLink id="minecraft:string" /> | 2 <ItemLink id="fabcore:precursor_fibre" /> | 6 s | 96 FE/t |
+| 100 mB Epoxy Resin + <ItemLink id="minecraft:glowstone_dust" /> | 100 mB Photoresist | 5 s | 128 FE/t |
+
+Photoresist coats the wafers in the [Spin Coater](spin_coater.md). Like the real SU-8 it is an epoxy resin that
+hardens where light falls on it; the glowstone makes it sensitive to light.
 
 Next: [Carbon Oven](carbon_oven.md), [Autoclave](autoclave.md)

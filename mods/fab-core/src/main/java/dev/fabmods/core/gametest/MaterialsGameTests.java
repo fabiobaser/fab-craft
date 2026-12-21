@@ -88,7 +88,7 @@ public class MaterialsGameTests {
     /** Each fluid has a source, a flowing form, a block and a bucket that holds it, so pipes and tanks can use it. */
     @GameTest(template = "gametest_empty")
     public static void fluidsHaveBucketsAndBlocks(GameTestHelper helper) {
-        helper.assertTrue(ModFluids.ALL.size() == 7, "Expected 7 fluids, got " + ModFluids.ALL.size());
+        helper.assertTrue(ModFluids.ALL.size() == 12, "Expected 12 fluids, got " + ModFluids.ALL.size());
         for (ModFluids.FabFluid fluid : ModFluids.ALL) {
             helper.assertTrue(fluid.source().get().getFluidType() == fluid.type().get(), fluid.name() + " type");
             helper.assertTrue(fluid.flowing().get().getSource() == fluid.source().get(), fluid.name() + " flowing");

@@ -51,6 +51,17 @@ public final class ModFluids {
     public static final FabFluid BAUXITE_SLURRY = liquid("bauxite_slurry", 0xFFB0603A, 1400, 2500);
     public static final FabFluid TITANIUM_TETRACHLORIDE = liquid("titanium_tetrachloride", 0xC0E8E8D0, 1700, 800);
     public static final FabFluid EPOXY_RESIN = liquid("epoxy_resin", 0xE0E0B050, 1200, 8000);
+    // the light-sensitive coating of the chip production (Spin Coater)
+    public static final FabFluid PHOTORESIST = liquid("photoresist", 0xD0C0408A, 1100, 1500);
+
+    // a by-product of the Coking Oven: Phenolic Board (Vulcanizer)
+    public static final FabFluid COAL_TAR = liquid("coal_tar", 0xF0201810, 1200, 6000);
+
+    // The platinum route: the Frother of the Flotation Cell (from coal tar), the Copper Sulfate of the Pressure Leach
+    // Vessel and the Chloroplatinic Acid of the Chlorinator
+    public static final FabFluid FROTHER = liquid("frother", 0xE0B07838, 1000, 1500);
+    public static final FabFluid COPPER_SULFATE = liquid("copper_sulfate", 0xE02A7FD0, 1100, 1000);
+    public static final FabFluid CHLOROPLATINIC_ACID = liquid("chloroplatinic_acid", 0xE0E0A020, 1300, 1000);
 
     private ModFluids() {
     }

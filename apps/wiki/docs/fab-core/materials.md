@@ -40,6 +40,13 @@ items:
   - fabcore:ilmenite_sand
   - fabcore:titanium_slag
   - fabcore:titanium_sponge
+  - fabcore:pgm_concentrate
+  - fabcore:furnace_matte
+  - fabcore:converter_matte
+  - fabcore:pgm_residue
+  - fabcore:ammonium_chloride
+  - fabcore:platinum_salt
+  - fabcore:platinum_sponge
   - fabcore:metallurgical_silicon
   - fabcore:polysilicon
   - fabcore:silicon_boule
@@ -127,6 +134,22 @@ Fire Clay is shaped by crafting and fired in a furnace or, twice as fast, in the
 | <Item id="fabcore:titanium_slag" iconOnly /> | Titanium Slag | Slag Furnace |
 | <Item id="fabcore:titanium_sponge" iconOnly /> | Titanium Sponge | Kroll Reactor |
 
+## Platinum
+
+<Since version="0.25.0" />
+
+Platinum has a long route of its own, for the Quantum Wafer of the chip production: the ore is ground, floated, smelted to matte, converted, leached and refined. Only its first steps are built yet; the machines marked as planned do not have these recipes yet.
+
+| | Item | Made by or used for |
+|---|---|---|
+| <Item id="fabcore:pgm_concentrate" iconOnly /> | PGM Concentrate | Flotation Cell; Matte Smelter |
+| <Item id="fabcore:furnace_matte" iconOnly /> | Furnace Matte | Matte Smelter; Peirce-Smith Converter |
+| <Item id="fabcore:converter_matte" iconOnly /> | Converter Matte | Peirce-Smith Converter; Pressure Leach Vessel |
+| <Item id="fabcore:pgm_residue" iconOnly /> | PGM Residue | Pressure Leach Vessel; Chlorinator (planned) |
+| <Item id="fabcore:ammonium_chloride" iconOnly /> | Ammonium Chloride | Chlorinator (planned); Leaching Plant (planned) |
+| <Item id="fabcore:platinum_salt" iconOnly /> | Platinum Salt | Leaching Plant (planned); Calciner (planned) |
+| <Item id="fabcore:platinum_sponge" iconOnly /> | Platinum Sponge | Calciner (planned); Vacuum Remelter (planned) |
+
 ## Silicon and composites
 
 <Since version="0.10.0" />
@@ -157,4 +180,4 @@ Rubber comes from the latex of the Rubber Dandelion, a crop of Fab Crops, and la
 
 ## Fluids and gases
 
-Molten Copper, Molten Tin and Molten Bronze come from the Crucible Furnace and the Smelting Pit and are cast in the Foundry. Compressed Air feeds the air boost of the primitive furnaces. Bauxite Slurry comes from the Ball Mill, Titanium Tetrachloride from the Chlorinator, Epoxy Resin from the Resin Reactor. Argon is a Mekanism gas that Fab Core adds when Mekanism is installed.
+Molten Copper, Molten Tin and Molten Bronze come from the Crucible Furnace and the Smelting Pit and are cast in the Foundry. Compressed Air feeds the air boost of the primitive furnaces. Bauxite Slurry comes from the Ball Mill, Titanium Tetrachloride from the Chlorinator, Epoxy Resin and Photoresist from the Resin Reactor; Photoresist coats the wafers in the Spin Coater. Coal Tar, a by-product of the Coking Oven, goes into the Phenolic Board. Argon is a Mekanism gas that Fab Core adds when Mekanism is installed. Frother (for the Flotation Cell), Copper Sulfate (from the Pressure Leach Vessel) and Chloroplatinic Acid belong to the platinum route.

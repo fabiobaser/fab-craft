@@ -1,9 +1,9 @@
 ---
 navigation:
-  parent: stage-7.md
+  parent: stage-6.md
   title: Arc Furnace
   icon: fabcore:arc_furnace
-  position: 1
+  position: 8
 item_ids:
   - fabcore:arc_furnace
 ---
@@ -41,7 +41,7 @@ twitch, the tap glows and the status light pulses.
 The Arc Furnace is 3 × 4 × 3 blocks (width × height × depth):
 
 - The bottom two layers are <ItemLink id="fabcore:refractory_bricks" />.
-- The top two layers are <ItemLink id="fabcore:titanium_casing" />.
+- The top two layers are <ItemLink id="fabcore:aluminium_casing" />.
 - The centre blocks of the second and third layer may be anything, also air.
 
 The middle block of the top layer is an <ItemLink id="fabcore:exhaust_port" />.
@@ -54,7 +54,7 @@ Place the controller, <ItemLink id="fabcore:arc_furnace" />, in the middle of th
   <ImportStructure src="scenes/arc_furnace_formed.snbt" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Titanium Casing blocks join into one frame: the bevelled edge stays only
+Formed, the machine keeps its blocks. The Aluminium Casing blocks join into one frame: the bevelled edge stays only
 around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Exhaust
@@ -65,7 +65,7 @@ escape: everyone within 5 blocks gets Nausea and Weakness while the machine work
 
 ## Inputs and outputs
 
-- 2 input slots
+- 3 input slots
 - 1 output slot
 - FE storage of 204 800 FE, filled with up to 20 480 FE per tick
 
@@ -74,5 +74,11 @@ escape: everyone within 5 blocks gets Nausea and Weakness while the machine work
 | Input | Output | Time | Power |
 |---|---|---|---|
 | 2 <ItemLink id="minecraft:quartz" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="fabcore:metallurgical_silicon" /> | 10 s | 1024 FE/t |
+| 4 <ItemLink id="minecraft:bone_meal" /> + <ItemLink id="minecraft:quartz" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | 2 <ItemLink id="fabcore:phosphorus" /> | 10 s | 1024 FE/t |
+| 2 <ItemLink id="fabcore:boric_acid" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="fabcore:boron" /> | 10 s | 1024 FE/t |
+
+With bone meal in it the furnace makes Phosphorus, not silicon. Boric Acid comes from the
+[Leaching Plant](leaching_plant.md); Phosphorus and Boron dope silicon in the [Calciner](calciner.md) and the
+[Ion Implanter](ion_implanter.md).
 
 Before: [Vacuum Remelter](vacuum_remelter.md). Next: [Siemens Reactor](siemens_reactor.md)

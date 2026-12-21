@@ -168,9 +168,13 @@ def build(gen, instance, repo, machines, models):
                              'en_us.json')
     with open(lang_path, encoding='utf-8') as f:
         lang = json.load(f)
+    with open(os.path.join(os.path.dirname(lang_path), '..', 'sounds.json'), encoding='utf-8') as f:
+        sounds = json.load(f)
     tmp = os.path.join(instance, 'ldlib2', 'export_tmp')
     for m in machines:
         name = m['name']
+        if f'machine.{name}' in sounds and 'machine_sound' not in m:  # its ElevenLabs sound (sound-prompts.md)
+            m = dict(m, machine_sound=f'fabcore:machine.{name}')
         gen.machine(m)
         lang[f'block.fabcore.{name}'] = m['title']
         lang[f'recipe_type.fabcore.{name}'] = m['title']

@@ -17,10 +17,18 @@ The magnesium goes round in a loop: the Kroll Reactor gives back magnesium chlor
 [Electrolytic Cell](../stage-5/electrolytic-cell.md) of stage 5 splits it into magnesium for the Kroll Reactor and chlorine
 for the Chlorinator.
 
-The machines are built from <Item id="fabcore:aluminium_casing" />, the Slag Furnace also from
+Silicon starts here: the [Arc Furnace](./arc-furnace.md) reduces quartz with coke to metallurgical silicon in an electric arc.
+It also makes Phosphorus and Boron, which dope silicon into the plates of the Transistor and the Electronic Circuit.
+
+The machines are built from <Item id="fabcore:aluminium_casing" />, the Slag Furnace and the Arc Furnace also from
 <Item id="fabcore:refractory_bricks" />.
 
 The [Polymerization Reactor](./polymerization-reactor.md) makes synthetic <Item id="fabcore:raw_rubber" /> from ethene, so that rubber no longer depends on the Rubber Dandelion alone.
+
+The platinum route starts here, for the Quantum Wafer of stage 7: the [Flotation Cell](./flotation-cell.md) floats the platinum minerals out of
+ground ore, the [Matte Smelter](./matte-smelter.md) melts the concentrate to matte, the [Peirce-Smith Converter](./peirce-smith-converter.md) blows air through it and gives off sulfur dioxide, and
+the [Pressure Leach Vessel](./pressure-leach-vessel.md) leaches the copper out and leaves the platinum metals behind. The rest of the route, in the Chlorinator,
+Leaching Plant, Calciner and Vacuum Remelter, is not built yet.
 
 What this stage unlocks:
 

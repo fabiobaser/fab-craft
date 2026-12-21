@@ -151,8 +151,9 @@ MACHINES = [
                                   AIR(200)], [i('fabcore:iron_sinter', 3)]),
     ], light=10, exhaust=True),
     machine('coking_oven', 'Coking Oven', 4, (3, 4, 3), [
-        # Carbon Black stands in for the by-products (coal tar, coke oven gas) until they are built (DESIGN.md: Rubber)
-        r('coal', 300, [i('minecraft:coal')], [i(COKE), i('fabcore:carbon_black', 1, 0.25)]),
+        # Carbon Black stands in for the coke oven gas until it is built (DESIGN.md: Rubber); the coal tar goes into the
+        # Phenolic Board (Vulcanizer)
+        r('coal', 300, [i('minecraft:coal')], [i(COKE), i('fabcore:carbon_black', 1, 0.25), f('fabcore:coal_tar', 100)]),
     ], refractory_below=4, light=12, exhaust=True, hatches_in_refractory=True),
     machine('blast_furnace', 'Blast Furnace', 4, (5, 7, 5), [
         r('iron_sinter', 300, [i('fabcore:iron_sinter', 2), i(COKE), i('fabcore:quicklime'), AIR(500)],
@@ -188,6 +189,8 @@ MACHINES = [
     machine('vulcanizer', 'Vulcanizer', 4, (3, 3, 3), [
         r('rubber_compound', 300, [i('fabcore:rubber_compound'), g('mekanism:steam', 500)],
           [i('fabcore:vulcanized_rubber')]),
+        r('phenolic_board', 300, [i('minecraft:paper', 2), f('fabcore:coal_tar', 250), g('mekanism:steam', 500)],
+          [i('fabcore:phenolic_board', 2)]),
     ]),
     # ------------------------------------------------------------ stage 5: aluminium
     machine('ball_mill', 'Ball Mill', 5, (5, 3, 3), [
@@ -199,9 +202,18 @@ MACHINES = [
           [i('fabcore:alumina_hydrate', 2), i('fabcore:red_mud')]),
         r('brine', 160, [g('mekanism:brine', 1000), g('mekanism:hydrogen_chloride', 200), i('fabcore:quicklime'),
                          fe(96)], [i('fabcore:magnesium_chloride')]),
+        # the same brine without Quicklime: tried after the Magnesium Chloride (MBD2 tries lower priorities first)
+        r('boric_acid', 160, [g('mekanism:brine', 1000), g('mekanism:hydrogen_chloride', 200), fe(96)],
+          [i('fabcore:boric_acid')], priority=1),
     ]),
     machine('calciner', 'Calciner', 5, (3, 5, 3), [
         r('alumina_hydrate', 160, [i('fabcore:alumina_hydrate'), fe(128)], [i('fabcore:alumina')]),
+        r('n_doped_plate', 200, [i('fabcore:metallurgical_silicon'), i('fabcore:phosphorus'), fe(192)],
+          [i('fabcore:n_doped_plate', 2)]),
+        r('p_doped_plate', 200, [i('fabcore:metallurgical_silicon'), i('fabcore:boron'), fe(192)],
+          [i('fabcore:p_doped_plate', 2)]),
+        r('ceramic_board', 200, [i('fabcore:alumina', 2), i('#c:plates/copper'), fe(192)],
+          [i('fabcore:ceramic_board', 2)]),
     ], refractory_below=2, light=12),
     machine('electrolytic_cell', 'Electrolytic Cell', 5, (5, 3, 3), [
         r('alumina', 200, [i('fabcore:alumina', 2), i(f'{FTB}:graphite_ingot'), fe(512)],
@@ -254,10 +266,15 @@ MACHINES = [
     machine('polymerization_reactor', 'Polymerization Reactor', 6, (3, 4, 3), [
         r('ethene', 200, [g('mekanism:ethene', 500), fe(256)], [i('fabcore:raw_rubber', 2)]),
     ]),
-    # ------------------------------------------------------------ stage 7: composites and chips
-    machine('arc_furnace', 'Arc Furnace', 7, (3, 4, 3), [
+    # silicon starts in stage 6 (DESIGN.md: Technical components)
+    machine('arc_furnace', 'Arc Furnace', 6, (3, 4, 3), [
         r('quartz', 200, [i('minecraft:quartz', 2), i(COKE), fe(1024)], [i('fabcore:metallurgical_silicon')]),
+        # bone meal first: the silicon recipe would take its quartz and coke too
+        r('phosphorus', 200, [i('minecraft:bone_meal', 4), i('minecraft:quartz'), i(COKE), fe(1024)],
+          [i('fabcore:phosphorus', 2)], priority=-1),
+        r('boric_acid', 200, [i('fabcore:boric_acid', 2), i(COKE), fe(1024)], [i('fabcore:boron')]),
     ], refractory_below=2, light=15, exhaust=True),
+    # ------------------------------------------------------------ stage 7: composites and chips
     machine('carbon_oven', 'Carbon Oven', 7, (5, 3, 3), [
         r('precursor_fibre', 200, [i('fabcore:precursor_fibre'), g('fabcore:argon', 50), fe(256)],
           [i('fabcore:carbon_fibre')]),
@@ -267,6 +284,9 @@ MACHINES = [
           [f('fabcore:epoxy_resin', 250)]),
         r('precursor_fibre', 120, [g('mekanism:ethene', 200), i('minecraft:string'), fe(96)],
           [i('fabcore:precursor_fibre', 2)]),
+        # SU-8, the epoxy photoresist; glowstone stands in for the light-sensitive compound
+        r('photoresist', 100, [f('fabcore:epoxy_resin', 100), i('minecraft:glowstone_dust'), fe(128)],
+          [f('fabcore:photoresist', 100)]),
     ]),
     machine('siemens_reactor', 'Siemens Reactor', 7, (3, 5, 3), [
         r('metallurgical_silicon', 300, [i('fabcore:metallurgical_silicon'), g('mekanism:hydrogen_chloride', 300),
@@ -277,8 +297,11 @@ MACHINES = [
           [i('fabcore:silicon_boule')]),
     ], light=10),
     machine('autoclave', 'Autoclave', 7, (5, 3, 3), [
+        # the copper foil decides: with it the board, without it the composite (MBD2 tries lower priorities first)
+        r('epoxy_board', 200, [i('fabcore:carbon_fibre', 2), i('#c:plates/copper'), f('fabcore:epoxy_resin', 100),
+                               fe(256)], [i('fabcore:epoxy_board', 2)]),
         r('carbon_composite', 400, [i('fabcore:carbon_fibre', 4), f('fabcore:epoxy_resin', 250), fe(256)],
-          [i('fabcore:carbon_composite')]),
+          [i('fabcore:carbon_composite')], priority=1),
     ]),
 ]
 

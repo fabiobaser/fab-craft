@@ -1107,7 +1107,7 @@ def arc_furnace():
     """Three graphite electrodes in copper clamps reach down into the furnace; blue-white arcs burn between their
     tips and the glowing melt."""
     c = Controller('arc_furnace', 131)
-    industrial(c, 7)
+    industrial(c, 6)  # a stage 6 machine since silicon starts there
     c.stripes('graphite', 4, 16, ['#7a7a80', '#606066', '#525258', '#45454a'], vertical=True)
     c.noise('copper', 4, 2, ['#c56b3f', '#cf7446', '#e2895a'])
     c.grad('arc', 4, 4, ('#ffffff', '#f0e8ff', '#c8b0ff', '#9a7aff'))
@@ -1340,6 +1340,233 @@ def polymerization_reactor():
     return c
 
 
+# ================================================================ technical components (DESIGN.md: Technical components)
+
+def assembler():
+    """A small robot arm bent over a conveyor belt, setting a part down on it."""
+    c = Controller('assembler', 140)
+    industrial(c, 5)
+    c.stripes('belt', 14, 2, ['#55595f', '#6a6e75'], vertical=True, width=2)
+    chrome(c, 'roller', 2, 2)
+    c.noise('arm', 8, 8, ['#e0a830', '#d49a24'], 0.05, ['#a8741a'])
+    c.noise('joint', 4, 4, ['#3a3d42', '#4a4e54'])
+    c.noise('part', 3, 2, ['#3fa34d', '#2f8a3c'])
+    c.f('belt', 1, 2, 15, 4, 1.2, 'belt')
+    c.disc('roller_l', 2, 3, 1, 1.6, 'roller', n=3)
+    c.disc('roller_r', 14, 3, 1, 1.6, 'roller', n=3)
+    c.f('base', 10, 4, 14, 6, 1.4, 'joint')
+    c.f('upper_arm', 11, 6, 12.5, 12, 1.6, 'arm')
+    c.disc('shoulder', 11.75, 12, 1.3, 1.8, 'joint', n=3)
+    c.f('forearm', 6, 11.25, 11.5, 12.75, 1.6, 'arm')
+    c.f('wrist', 5.5, 8.5, 7, 12, 1.6, 'arm')
+    c.f('gripper_l', 4.5, 7, 5.3, 8.5, 1.6, 'joint')
+    c.f('gripper_r', 7.2, 7, 8, 8.5, 1.6, 'joint')
+    c.f('part', 5, 4, 7.5, 5.5, 1.6, 'part')
+    return c
+
+
+def wafer_saw():
+    """A round diamond saw blade cutting a silicon boule into thin wafers, with a coolant nozzle above."""
+    c = Controller('wafer_saw', 141)
+    industrial(c, 7)
+
+    def blade(dx, dy, dist):
+        if dist > 5.2:
+            return hexc('#e8ecf2') if int((math.degrees(math.atan2(dy, dx)) + 360) // 20) % 2 else hexc('#9aa3ad')
+        if dist < 1.3:
+            return hexc('#313842')
+        return hexc('#d2d8de') if dx < 0 and dy > 0 else hexc('#b4bbc4')
+    c.round_image('blade', 12, blade)
+    c.paint('boule', 6, 8, lambda x, y: hexc(('#e8ecf2', '#b8c0cc', '#8f9aa8', '#6a7686', '#8f9aa8', '#b8c0cc')[y % 6]))
+    c.noise('wafer', 2, 6, ['#6d7a8c', '#a8b8cc'])
+    c.flat('water', 2, 3, '#78c4ff')
+    c.noise('nozzle', 4, 2, ['#4b5563', '#606c7b'])
+    c.disc('blade', 10, 9, 5.8, 1.0, 'casing', image='blade')
+    c.f('boule', 1.5, 2, 5.5, 8, 1.6, 'boule')
+    c.f('wafer_1', 5.6, 2, 6.2, 8, 1.4, 'wafer')
+    c.f('wafer_2', 6.6, 2, 7.2, 8, 1.4, 'wafer')
+    c.f('nozzle', 3, 13.5, 7, 15, 1.6, 'nozzle')
+    c.f('water', 4.5, 11, 5.5, 13.5, 1.2, 'water', glow=6)
+    return c
+
+
+def lapping_machine():
+    """A round lapping platen seen from slightly above, with three wafer carriers on it."""
+    c = Controller('lapping_machine', 142)
+    industrial(c, 7)
+
+    def platen(dx, dy, dist):
+        if dist > 6.4:
+            return hexc('#4b5563')
+        if int(dist) % 2:
+            return hexc('#8592a2')
+        return hexc('#a3afbd') if dx < 0 and dy > 0 else hexc('#7f8c9c')
+    c.round_image('platen', 14, platen)
+
+    def carrier(dx, dy, dist):
+        return hexc('#a8b8cc') if dist < 1.2 else hexc('#c4a85a') if dist < 1.9 else hexc('#7a6a3a')
+    c.round_image('carrier', 6, carrier)
+    c.noise('arm', 6, 2, ['#3a3d42', '#4a4e54'])
+    c.noise('slurry', 2, 2, ['#e8e4d8', '#d8d4c8'])
+    c.disc('platen', 8, 7, 6.6, 0.8, 'casing', image='platen')
+    for i, (u, v) in enumerate(((5.2, 9.2), (11, 8.6), (7.6, 3.8))):
+        c.disc(f'carrier_{i}', u, v, 2.2, 1.6, 'casing', n=3, image='carrier')
+    c.f('arm', 9, 13.5, 15, 15, 1.8, 'arm')
+    c.f('drip', 9, 12, 10, 13.5, 1.6, 'slurry')
+    return c
+
+
+def oxidation_furnace():
+    """The open end of a quartz furnace tube, glowing orange inside, with a boat of upright wafers in it."""
+    c = Controller('oxidation_furnace', 143)
+    industrial(c, 7)
+
+    def tube(dx, dy, dist):
+        if dist > 5.3:
+            return hexc('#e8e8e4')
+        if dist > 4.5:
+            return hexc('#d0d0cc')
+        t = dist / 4.5
+        cols = ('#fffbe0', '#fff0b0', '#ffd060', '#ffb030', '#ff8a1a')
+        return hexc(cols[min(4, int(t * 5))])
+    c.round_image('tube', 12, tube)
+    c.noise('wafer', 2, 6, ['#6a5cb0', '#7e70c4'])
+    c.noise('boat', 10, 2, ['#e8e8e4', '#d8d8d4'])
+    panel(c, 'heater', '#a3afbd', '#7f8c9c', '#4b5563', '#313842', w=16, h=4)
+    c.f('heater', 1, 13.5, 15, 15, 1.4, 'heater')
+    c.disc('tube', 8, 7, 5.8, 1.0, 'casing', image='tube', glow=12)
+    for i, u in enumerate((5, 7, 9, 11)):
+        c.f(f'wafer_{i}', u - 0.4, 4.5, u + 0.4, 9.5, 1.4, 'wafer')
+    c.f('boat', 3.5, 3.5, 12.5, 4.5, 1.6, 'boat')
+    return c
+
+
+def spin_coater():
+    """A coating bowl seen from the front, a wafer spinning on its chuck and the resist nozzle dispensing above."""
+    c = Controller('spin_coater', 144)
+    industrial(c, 7)
+    c.noise('bowl', 14, 6, ['#d2d8de', '#c3cad2'], 0.04, ['#8f9aa8'])
+    c.noise('inside', 10, 2, ['#141516', '#18191b'])
+    c.paint('wafer', 10, 2, lambda x, y: hexc(('#c0507e', '#d8709a')[x % 2]))
+    c.noise('chuck', 2, 3, ['#4b5563', '#606c7b'])
+    c.noise('arm', 8, 2, ['#3a3d42', '#4a4e54'])
+    c.flat('resist', 2, 4, '#e080b0')
+    c.f('bowl', 1.5, 1.5, 14.5, 7, 1.4, 'bowl')
+    c.f('bowl_inside', 3, 6, 13, 7.5, 0.6, 'inside')
+    c.f('chuck', 7, 7, 9, 9, 1.0, 'chuck')
+    c.f('wafer', 3, 9, 13, 9.8, 1.2, 'wafer')
+    c.f('arm', 4, 13.5, 11, 15, 1.6, 'arm')
+    c.f('nozzle', 7.5, 12, 8.5, 13.5, 1.6, 'chuck')
+    c.f('resist', 7.75, 10, 8.25, 12, 1.4, 'resist', glow=4)
+    return c
+
+
+def lithography_stepper():
+    """A lens column shining purple light down onto a wafer laid out in a grid of chips."""
+    c = Controller('lithography_stepper', 145)
+    industrial(c, 7)
+    c.noise('column', 6, 8, ['#4b5563', '#566070'])
+    c.grad('lens', 8, 2, ('#e0f4ff', '#a8dcff', '#6ab4ff'))
+    c.grad('beam', 6, 4, ('#e8d8ff', '#b48cff', '#9a5af0'))
+
+    def wafer(x, y):
+        if x % 3 == 2 or y % 3 == 2:
+            return hexc('#b48cff')
+        return hexc('#c0507e') if (x // 3 + y // 3) % 2 else hexc('#a8407a')
+    c.paint('wafer', 12, 3, wafer)
+    c.noise('stage', 14, 2, ['#313842', '#3a4250'])
+    c.f('column', 5, 10, 11, 15, 1.6, 'column')
+    c.f('lens', 4, 9, 12, 10, 1.8, 'lens')
+    c.f('beam', 5, 5, 11, 9, 0.6, 'beam', glow=12)
+    c.f('wafer', 2, 3, 14, 5, 1.4, 'wafer')
+    c.f('stage', 1, 1.5, 15, 3, 1.6, 'stage')
+    return c
+
+
+def wet_bench():
+    """Three baths side by side, the middle one with yellow-green acid, and a wafer cassette dipping into it."""
+    c = Controller('wet_bench', 146)
+    industrial(c, 7)
+    c.noise('tank', 16, 4, ['#d2d8de', '#c3cad2'], 0.03, ['#8f9aa8'])
+    c.noise('water', 4, 2, ['#78c4ff', '#8fd0e4'])
+    c.noise('acid', 4, 2, ['#c8e86a', '#b0d850'])
+    c.noise('cassette', 4, 5, ['#e8e4d8', '#d8d4c8'])
+    c.noise('wafers', 4, 3, ['#5e66b8', '#6a72c4'])
+    chrome(c, 'hoist', 2, 8)
+    c.f('tanks', 1, 1.5, 15, 5.5, 1.4, 'tank')
+    for i, (u, tex) in enumerate(((1.5, 'water'), (6, 'acid'), (10.5, 'water'))):
+        c.f(f'bath_{i}', u, 4, u + 4, 5.5, 1.6, tex, glow=4 if tex == 'acid' else 0)
+    c.f('cassette', 6, 5.5, 10, 10, 1.6, 'cassette')
+    c.f('wafers', 6.5, 6.5, 9.5, 9, 1.8, 'wafers')
+    c.f('hoist', 7.5, 10, 8.5, 15, 1.4, 'hoist')
+    c.f('rail', 1, 14, 15, 15, 1.2, 'casing')
+    return c
+
+
+def ion_implanter():
+    """The ion source on the left, its beam bent through a red analyzer magnet into the end station."""
+    c = Controller('ion_implanter', 147)
+    industrial(c, 7)
+    c.noise('source', 4, 6, ['#d2d8de', '#c3cad2'])
+    c.paint('insulator', 4, 2, lambda x, y: hexc('#f0ead8' if x % 2 == 0 else '#c8bfa8'))
+    chrome(c, 'pipe', 12, 2)
+    c.noise('magnet', 6, 6, ['#cf443f', '#e8644d'], 0.05, ['#a8352f'])
+    c.grad('beam', 6, 2, ('#e0f4ff', '#a8dcff', '#78c4ff'))
+    c.noise('station', 4, 6, ['#4b5563', '#566070'])
+    c.f('source', 1, 3, 4.5, 9, 1.6, 'source')
+    c.f('insulator', 1, 9, 4.5, 10.5, 1.4, 'insulator')
+    c.f('pipe_in', 4.5, 5.25, 7, 6.75, 1.2, 'pipe')
+    c.f('beam_in', 4.5, 5.75, 7, 6.25, 1.4, 'beam', glow=10)
+    c.f('magnet', 6.5, 4, 11.5, 9, 1.8, 'magnet')
+    c.f('pipe_out', 11.5, 7.25, 12.5, 8.75, 1.2, 'pipe')
+    c.f('station', 12, 5, 15, 11, 1.6, 'station')
+    return c
+
+
+def sputter_chamber():
+    """A round view port in a heavy flange, the purple glow of the argon plasma over the target inside."""
+    c = Controller('sputter_chamber', 148)
+    industrial(c, 7)
+
+    def port(dx, dy, dist):
+        if dist > 5.3:
+            return hexc('#606c7b')
+        if dist > 4.6:
+            return hexc('#a3afbd') if dx < 0 and dy > 0 else hexc('#4b5563')
+        if dy < -2.5:
+            return hexc('#c8ccd2')
+        t = (dist / 4.6 + (dy + 4.6) / 9.2) / 2
+        cols = ('#ffffff', '#e8d8ff', '#c8b0ff', '#b48cff', '#9a5af0', '#6a3ac0')
+        return hexc(cols[min(5, int(t * 6))])
+    c.round_image('port', 12, port)
+    c.noise('bolt', 2, 2, ['#c3cad2', '#d2d8de'])
+    c.disc('port', 8, 8, 5.8, 1.2, 'casing', image='port', glow=12)
+    for i in range(8):
+        a = math.radians(45 * i + 22.5)
+        u, v = 8 + 6.4 * math.cos(a), 8 + 6.4 * math.sin(a)
+        c.f(f'bolt_{i}', u - 0.6, v - 0.6, u + 0.6, v + 0.6, 1.5, 'bolt')
+    return c
+
+
+def packaging_line():
+    """A black chip with gold legs on the line, the moulding press coming down on it from above."""
+    c = Controller('packaging_line', 149)
+    industrial(c, 7)
+    c.noise('chip', 8, 4, ['#4a4a52', '#52525a'], 0.04, ['#6a6a72'])
+    c.paint('legs', 10, 2, lambda x, y: hexc('#e0b040' if x % 2 == 0 else '#2e3035'))
+    c.noise('press', 10, 4, ['#7f8c9c', '#8592a2'])
+    chrome(c, 'ram', 4, 6)
+    c.stripes('belt', 14, 2, ['#55595f', '#6a6e75'], vertical=True, width=2)
+    c.flat('dot', 2, 2, '#e8e8e4')
+    c.f('belt', 1, 1.5, 15, 3, 1.2, 'belt')
+    c.f('legs', 3, 3, 13, 3.8, 1.4, 'legs')
+    c.f('chip', 4, 3.8, 12, 7, 1.6, 'chip')
+    c.f('dot', 5, 5.6, 6, 6.6, 1.8, 'dot')
+    c.f('ram', 6, 11, 10, 15, 1.4, 'ram')
+    c.f('press', 3, 8.5, 13, 11, 1.8, 'press')
+    return c
+
+
 MACHINES = {f.__name__: f for f in (
     wooden_sluice, stamp_mill, clay_kiln, washing_trommel, jig_table, smelting_pit, crucible_furnace, foundry,
     edge_runner_mill, roasting_kiln, lime_kiln, bloomery, hammer_mill,
@@ -1347,7 +1574,9 @@ MACHINES = {f.__name__: f for f in (
     ball_mill, leaching_plant, calciner, electrolytic_cell, extrusion_press,
     magnet_separator, slag_furnace, chlorinator, kroll_reactor, vacuum_remelter, rolling_mill,
     arc_furnace, carbon_oven, resin_reactor, siemens_reactor, crystal_puller, autoclave,
-    coagulation_vat, rubber_mixing_mill, vulcanizer, cable_coater, polymerization_reactor)}
+    coagulation_vat, rubber_mixing_mill, vulcanizer, cable_coater, polymerization_reactor,
+    assembler, wafer_saw, lapping_machine, oxidation_furnace, spin_coater, lithography_stepper, wet_bench,
+    ion_implanter, sputter_chamber, packaging_line)}
 
 if __name__ == '__main__':
     args = sys.argv[1:]

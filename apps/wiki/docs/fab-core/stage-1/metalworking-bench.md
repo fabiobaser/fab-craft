@@ -30,6 +30,8 @@ Every metal works, as long as the part exists for it: copper, tin, bronze and ir
 titanium. The machines give more parts for the same metal: the Hammer Mill and the Steam Hammer one plate per ingot, the
 Extrusion Press two rods, the Rolling Mill two wires per rod.
 
+The bench also makes two [components](../components.md) of stage 3: <Item id="fabcore:iron_bolts" /> (1 iron rod gives 4, with the File) and the <Item id="fabcore:spring" /> (2 iron wires, with the Draw Plate).
+
 The bench keeps nothing: material and tool go back to you when you close it. It cannot be automated: hoppers, pipes and
 AE2 cannot reach it, and an autocrafter cannot use its recipes.
 

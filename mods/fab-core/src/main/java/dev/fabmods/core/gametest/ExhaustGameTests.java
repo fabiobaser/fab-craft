@@ -37,7 +37,8 @@ public class ExhaustGameTests {
 
     @GameTest(template = "gametest_empty")
     public static void everyBurningMachineOfStageFourOnHasFumes(GameTestHelper helper) {
-        for (String machine : List.of("boiler", "sinter_plant", "coking_oven", "blast_furnace", "bessemer_converter", "arc_furnace")) {
+        for (String machine : List.of("boiler", "sinter_plant", "coking_oven", "blast_furnace", "bessemer_converter", "arc_furnace",
+                "peirce_smith_converter")) {
             Exhaust.Settings s = Exhaust.get(FabCore.id(machine));
             helper.assertTrue(s != null && !s.effects().isEmpty() && s.smoke() > 0,
                     "data/fabcore/exhaust/" + machine + ".json should give smoke and effects");

@@ -55,7 +55,7 @@ the outside, and each block keeps its own pattern. The controller in front shows
 
 ## Inputs and outputs
 
-- 1 input slot
+- 2 input slots
 - 1 output slot
 - FE storage of 50 000 FE
 
@@ -64,5 +64,11 @@ the outside, and each block keeps its own pattern. The controller in front shows
 | Input | Output | Time | Power |
 |---|---|---|---|
 | <ItemLink id="fabcore:alumina_hydrate" /> | <ItemLink id="fabcore:alumina" /> | 8 s | 128 FE/t |
+| <ItemLink id="fabcore:metallurgical_silicon" /> + <ItemLink id="fabcore:phosphorus" /> | 2 <ItemLink id="fabcore:n_doped_plate" /> | 10 s | 192 FE/t |
+| <ItemLink id="fabcore:metallurgical_silicon" /> + <ItemLink id="fabcore:boron" /> | 2 <ItemLink id="fabcore:p_doped_plate" /> | 10 s | 192 FE/t |
+| 2 <ItemLink id="fabcore:alumina" /> + copper plate | 2 <ItemLink id="fabcore:ceramic_board" /> | 10 s | 192 FE/t |
+
+The doped plates and the Ceramic Board are the parts of the Transistor and the Electronic Circuit. Phosphorus and Boron
+come from the [Arc Furnace](arc_furnace.md).
 
 Before: [Leaching Plant](leaching_plant.md). Next: [Electrolytic Cell](electrolytic_cell.md)

@@ -34,8 +34,11 @@ public class ControllerRecipesGameTests {
             "blast_furnace", "bessemer_converter", "rubber_mixing_mill", "vulcanizer",
             "cable_coater", "ball_mill", "leaching_plant", "calciner", "extrusion_press", "electrolytic_cell",
             "magnet_separator", "slag_furnace", "chlorinator", "kroll_reactor", "rolling_mill", "polymerization_reactor",
-            "vacuum_remelter",
-            "arc_furnace", "siemens_reactor", "crystal_puller", "resin_reactor", "carbon_oven", "autoclave");
+            "vacuum_remelter", "arc_furnace",
+            "flotation_cell", "matte_smelter", "peirce_smith_converter", "pressure_leach_vessel",
+            "siemens_reactor", "crystal_puller", "resin_reactor", "carbon_oven", "autoclave",
+            "assembler", "wafer_saw", "lapping_machine", "oxidation_furnace", "spin_coater", "lithography_stepper",
+            "wet_bench", "ion_implanter", "sputter_chamber", "packaging_line");
 
     /** Their recipes need a Create shaft or belt, so they load only with Create. */
     private static final Set<String> NEED_CREATE = Set.of(

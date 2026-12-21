@@ -1,6 +1,11 @@
 package dev.fabmods.core;
 
+import com.mojang.serialization.Codec;
 import dev.fabmods.core.compat.guideme.GuideBook;
+import dev.fabmods.core.component.WaferItem;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.world.item.Rarity;
 import dev.fabmods.core.metalworking.MetalworkingBenchBlock;
 import dev.fabmods.core.metalworking.MetalworkingMenu;
 import dev.fabmods.core.metalworking.MetalworkingRecipe;
@@ -43,6 +48,12 @@ public final class ModContent {
     public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, FabCore.MOD_ID);
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, FabCore.MOD_ID);
+    public static final DeferredRegister.DataComponents DATA_COMPONENTS =
+            DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, FabCore.MOD_ID);
+
+    /** The type of a wafer of the chip production, from the Lithography Stepper on: "logic", "memory", "processor", "quantum" (see WaferItem). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> WAFER_TYPE = DATA_COMPONENTS.registerComponentType(
+            "wafer_type", builder -> builder.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
 
     // Ceramics of the primitive stages. The recipes are data (data/fabcore/recipe), so a modpack can change them.
     public static final DeferredItem<Item> FIRE_CLAY = ITEMS.registerSimpleItem("fire_clay");
@@ -112,6 +123,85 @@ public final class ModContent {
     public static final DeferredItem<Item> CARBON_BLACK = ITEMS.registerSimpleItem("carbon_black");
     public static final DeferredItem<Item> INSULATED_COPPER_WIRE = ITEMS.registerSimpleItem("insulated_copper_wire");
 
+    // Technical components (DESIGN.md: Technical components): parts for the recipes of the later machines, stage by stage.
+    // Stage 3: from the Metalworking Bench.
+    public static final DeferredItem<Item> IRON_BOLTS = ITEMS.registerSimpleItem("iron_bolts");
+    public static final DeferredItem<Item> SPRING = ITEMS.registerSimpleItem("spring");
+    // Stage 4: steam-age parts.
+    public static final DeferredItem<Item> GEARBOX = ITEMS.registerSimpleItem("gearbox");
+    public static final DeferredItem<Item> GASKET = ITEMS.registerSimpleItem("gasket");
+    public static final DeferredItem<Item> PRESSURE_VALVE = ITEMS.registerSimpleItem("pressure_valve");
+    public static final DeferredItem<Item> PRESSURE_GAUGE = ITEMS.registerSimpleItem("pressure_gauge");
+    public static final DeferredItem<Item> SMALL_PISTON = ITEMS.registerSimpleItem("small_piston");
+    public static final DeferredItem<Item> SMALL_HEAT_EXCHANGER = ITEMS.registerSimpleItem("small_heat_exchanger");
+    public static final DeferredItem<Item> REDSTONE_CONTROL_MODULE = ITEMS.registerSimpleItem("redstone_control_module");
+    // Stage 5: the first electrical parts, the Analog Circuit, Motor and Pump.
+    public static final DeferredItem<Item> CONDUCTOR = ITEMS.registerSimpleItem("conductor");
+    public static final DeferredItem<Item> RESISTOR = ITEMS.registerSimpleItem("resistor");
+    public static final DeferredItem<Item> CAPACITOR = ITEMS.registerSimpleItem("capacitor");
+    public static final DeferredItem<Item> VACUUM_TUBE = ITEMS.registerSimpleItem("vacuum_tube");
+    public static final DeferredItem<Item> PHENOLIC_BOARD = ITEMS.registerSimpleItem("phenolic_board");
+    public static final DeferredItem<Item> ANALOG_CIRCUIT = ITEMS.registerSimpleItem("analog_circuit");
+    public static final DeferredItem<Item> COPPER_COIL = ITEMS.registerSimpleItem("copper_coil");
+    public static final DeferredItem<Item> MAGNETIC_STEEL_ROD = ITEMS.registerSimpleItem("magnetic_steel_rod");
+    public static final DeferredItem<Item> MOTOR = ITEMS.registerSimpleItem("motor");
+    public static final DeferredItem<Item> PUMP = ITEMS.registerSimpleItem("pump");
+    public static final DeferredItem<Item> CONVEYOR_MODULE = ITEMS.registerSimpleItem("conveyor_module");
+    public static final DeferredItem<Item> BORIC_ACID = ITEMS.registerSimpleItem("boric_acid");
+    // Stage 6: doped silicon, transistors and the Electronic Circuit; titanium motors and pumps.
+    public static final DeferredItem<Item> PHOSPHORUS = ITEMS.registerSimpleItem("phosphorus");
+    public static final DeferredItem<Item> BORON = ITEMS.registerSimpleItem("boron");
+    // Stage 6: the platinum route (DESIGN.md: Ore routes of the unified metals)
+    public static final DeferredItem<Item> PGM_CONCENTRATE = ITEMS.registerSimpleItem("pgm_concentrate");
+    public static final DeferredItem<Item> FURNACE_MATTE = ITEMS.registerSimpleItem("furnace_matte");
+    public static final DeferredItem<Item> CONVERTER_MATTE = ITEMS.registerSimpleItem("converter_matte");
+    public static final DeferredItem<Item> PGM_RESIDUE = ITEMS.registerSimpleItem("pgm_residue");
+    public static final DeferredItem<Item> AMMONIUM_CHLORIDE = ITEMS.registerSimpleItem("ammonium_chloride");
+    public static final DeferredItem<Item> PLATINUM_SALT = ITEMS.registerSimpleItem("platinum_salt");
+    public static final DeferredItem<Item> PLATINUM_SPONGE = ITEMS.registerSimpleItem("platinum_sponge");
+    public static final DeferredItem<Item> N_DOPED_PLATE = ITEMS.registerSimpleItem("n_doped_plate");
+    public static final DeferredItem<Item> P_DOPED_PLATE = ITEMS.registerSimpleItem("p_doped_plate");
+    public static final DeferredItem<Item> TRANSISTOR = ITEMS.registerSimpleItem("transistor");
+    public static final DeferredItem<Item> CERAMIC_BOARD = ITEMS.registerSimpleItem("ceramic_board");
+    public static final DeferredItem<Item> ELECTRONIC_CIRCUIT = ITEMS.registerSimpleItem("electronic_circuit");
+    public static final DeferredItem<Item> SENSOR = ITEMS.registerSimpleItem("sensor");
+    public static final DeferredItem<Item> TURBINE_BLADE = ITEMS.registerSimpleItem("turbine_blade");
+    public static final DeferredItem<Item> LARGE_MOTOR = ITEMS.registerSimpleItem("large_motor");
+    public static final DeferredItem<Item> LARGE_PUMP = ITEMS.registerSimpleItem("large_pump");
+    public static final DeferredItem<Item> ADVANCED_MOTOR = ITEMS.registerSimpleItem("advanced_motor");
+    public static final DeferredItem<Item> ADVANCED_PUMP = ITEMS.registerSimpleItem("advanced_pump");
+    public static final DeferredItem<Item> ROBOT_ARM = ITEMS.registerSimpleItem("robot_arm");
+    public static final DeferredItem<Item> MEDIUM_HEAT_EXCHANGER = ITEMS.registerSimpleItem("medium_heat_exchanger");
+    // Stage 7: composite parts, and the chip production from the Silicon Boule to the Quantum Circuit.
+    public static final DeferredItem<Item> LIGHTWEIGHT_FRAME = ITEMS.registerSimpleItem("lightweight_frame");
+    public static final DeferredItem<Item> ROTOR_BLADE = ITEMS.registerSimpleItem("rotor_blade");
+    public static final DeferredItem<Item> UV_EMITTER = ITEMS.registerSimpleItem("uv_emitter");
+    public static final DeferredItem<Item> LARGE_HEAT_EXCHANGER = ITEMS.registerSimpleItem("large_heat_exchanger");
+    public static final DeferredItem<Item> LARGE_ADVANCED_MOTOR = ITEMS.registerSimpleItem("large_advanced_motor");
+    public static final DeferredItem<Item> LARGE_ADVANCED_PUMP = ITEMS.registerSimpleItem("large_advanced_pump");
+    public static final DeferredItem<Item> EPOXY_BOARD = ITEMS.registerSimpleItem("epoxy_board");
+    public static final DeferredItem<Item> LEAD_FRAME = ITEMS.registerSimpleItem("lead_frame");
+    public static final DeferredItem<Item> LOGIC_PHOTOMASK = ITEMS.registerSimpleItem("logic_photomask");
+    public static final DeferredItem<Item> MEMORY_PHOTOMASK = ITEMS.registerSimpleItem("memory_photomask");
+    public static final DeferredItem<Item> PROCESSOR_PHOTOMASK = ITEMS.registerSimpleItem("processor_photomask");
+    public static final DeferredItem<Item> QUANTUM_PHOTOMASK = ITEMS.registerSimpleItem("quantum_photomask");
+    public static final DeferredItem<WaferItem> SILICON_WAFER = wafer("silicon_wafer", 1, false);
+    public static final DeferredItem<WaferItem> POLISHED_WAFER = wafer("polished_wafer", 2, false);
+    public static final DeferredItem<WaferItem> OXIDIZED_WAFER = wafer("oxidized_wafer", 3, false);
+    public static final DeferredItem<WaferItem> COATED_WAFER = wafer("coated_wafer", 4, false);
+    public static final DeferredItem<WaferItem> EXPOSED_WAFER = wafer("exposed_wafer", 5, true);
+    public static final DeferredItem<WaferItem> ETCHED_WAFER = wafer("etched_wafer", 6, true);
+    public static final DeferredItem<WaferItem> DOPED_WAFER = wafer("doped_wafer", 7, true);
+    public static final DeferredItem<WaferItem> METALLIZED_WAFER = wafer("metallized_wafer", 8, true);
+    public static final DeferredItem<WaferItem> DIE = wafer("die", 9, true);
+    public static final DeferredItem<Item> LOGIC_GATES = ITEMS.registerSimpleItem("logic_gates");
+    public static final DeferredItem<Item> MEMORY_CHIP = ITEMS.registerSimpleItem("memory_chip");
+    public static final DeferredItem<Item> PROCESSING_UNIT = ITEMS.registerSimpleItem("processing_unit");
+    public static final DeferredItem<Item> QUANTUM_CHIP = ITEMS.registerSimpleItem("quantum_chip");
+    public static final DeferredItem<Item> DIGITAL_CIRCUIT = ITEMS.registerSimpleItem("digital_circuit");
+    public static final DeferredItem<Item> ADVANCED_DIGITAL_CIRCUIT = ITEMS.registerSimpleItem("advanced_digital_circuit");
+    public static final DeferredItem<Item> QUANTUM_CIRCUIT = ITEMS.registerSimpleItem("quantum_circuit", new Item.Properties().rarity(Rarity.EPIC));
+
     // Building blocks of the stage 4 to 7 machines: one casing per stage, refractory bricks for the hot furnaces.
     public static final DeferredBlock<Block> REFRACTORY_BRICKS = BLOCKS.registerSimpleBlock("refractory_bricks",
             BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.TERRACOTTA_WHITE).strength(3.0F, 8.0F));
@@ -165,11 +255,21 @@ public final class ModContent {
                         }
                         BuiltInRegistries.ITEM.stream()
                                 .filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(FabCore.MOD_ID))
-                                .forEach(output::accept);
+                                .forEach(item -> {
+                                    if (item instanceof WaferItem wafer && wafer.typed()) {
+                                        WaferItem.TYPES.forEach(type -> output.accept(wafer.withType(type)));
+                                    } else {
+                                        output.accept(item);
+                                    }
+                                });
                     })
                     .build());
 
     private ModContent() {
+    }
+
+    private static DeferredItem<WaferItem> wafer(String name, int step, boolean typed) {
+        return ITEMS.registerItem(name, properties -> new WaferItem(properties, step, typed));
     }
 
     private static DeferredBlock<ConnectedCasingBlock> casing(String name, MapColor color, float hardness) {
@@ -183,6 +283,7 @@ public final class ModContent {
         RECIPE_TYPES.register(modEventBus);
         RECIPE_SERIALIZERS.register(modEventBus);
         MENUS.register(modEventBus);
+        DATA_COMPONENTS.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
     }
 }

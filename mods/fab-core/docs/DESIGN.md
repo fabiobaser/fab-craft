@@ -10,7 +10,7 @@ Fab Core holds what more than one mod of the modpack could use.
 | Sounds | **Built** | See [Sounds](#sounds) |
 | Machine effects (Photon) | **Planned** | See [Effects](#effects) |
 | Multiblocks with Multiblocked2 | **Built** | See [Multiblocks](#multiblocks) |
-| Exhaust of burning multiblocks (MDG exhaust system) | **Built** (0.20.0) | Exhaust Port and fumes for the six burning machines of stages 4–7; not yet seen in game; none in stages 1–3 (decided). See [Exhaust](#exhaust) |
+| Exhaust of burning multiblocks (MDG exhaust system) | **Built** (0.20.0) | Exhaust Port and fumes for the six burning machines of stages 4–7 and the Peirce-Smith Converter; not yet seen in game; none in stages 1–3 (decided). See [Exhaust](#exhaust) |
 | Hatch rework (one block per type; ME Output, ME Stocking Input and Debug Hatch) | **Built** in part (0.17.0) | One block per type (0.17.0), the ME Output and the ME Stocking Input Hatch (0.17.1) are **Built**; the Debug Hatch is **Planned**; the auto IO is **Built** (0.16.3). See [Hatch rework](#hatch-rework) |
 | Creative tab | **Built** | Tab "Fab Core" (`fabcore:fabcore`, icon Fire Bricks) with the guide book (with GuideME) and every item of the namespace `fabcore`, also the machine items of the Multiblocked2 definitions |
 | Guide book (GuideME) | **Built** | See [Guide book](#guide-book) |
@@ -21,7 +21,8 @@ Fab Core holds what more than one mod of the modpack could use.
 | Recipe dump for the wiki | **Built** | See [Recipe dump](#recipe-dump) |
 | Machine Projector (hologram item for building multiblocks) | **Built** | Seen in the development client with the machines of the playground; see [Machine Projector](#machine-projector) |
 | Controller recipes and quest book | **Built** (recipes of stages 1–4 in 0.18.0, of stages 5–7 in 0.22.0; chapters of stages 1–7) | Crafting recipes for the 43 controllers of stages 1–7 (stages 5–7 in 0.22.0); the FTB Quests chapters of stages 1–7 are in the modpack. See [Quest book and controller recipes](#quest-book-and-controller-recipes) |
-| Ore routes of the unified metals | **Planned** | Reverberatory Furnace (osmium, lead), Zinc Retort, recipes for raw tin, bauxite and uranium, bauxite ore generation, Mystical Agriculture essences → raw ores, Create crushed-ore route closed; platinum and the metals without ore Open. See [Ore routes of the unified metals](#ore-routes-of-the-unified-metals) |
+| Ore routes of the unified metals | **Planned** | Reverberatory Furnace (osmium, lead), Zinc Retort, recipes for raw tin, bauxite and uranium, bauxite ore generation, Mystical Agriculture essences → raw ores, Create crushed-ore route closed; platinum gets a ten-step route with four new stage 6 machines (decided, amounts Open); the metals without ore Open. See [Ore routes of the unified metals](#ore-routes-of-the-unified-metals) |
+| Technical components (motors, pumps, circuits …) | **Built** (items 0.23.0, machines and feeder recipes for 0.24.0) | The items and their hand recipes, the Assembler, the 9 chip machines, the Photoresist and Coal Tar fluids and the recipes of existing machines that feed the chain are **Built**; sizes and values **Open**. See [Technical components](#technical-components) |
 | Shared items | **Open** | Which further items, and which mods use them |
 
 ## Primitive stages
@@ -81,9 +82,9 @@ The modpack's technology follows a plan by material, in stages, each opened by a
 - **Decided:** The moulds do not wear out. Mekanism chemicals and electricity are not needed in stages 2–3, so none were added.
 - **Decided:** The multiblocks of stages 4–7 are made next, all 23 at once, without the support machines (Boiler House, Dynamo Hall, Air Separator) and without the Cleanroom, which comes later on its own because it is more complex:
   - Stage 4 Steel: Jaw Crusher, Sinter Plant, Coking Oven, Blast Furnace, Bessemer Converter (gate), Steam Hammer, Boiler, Blowing Engine; later also the Steam Engine of the steam stage (below).
-  - Stage 5 Aluminium: Ball Mill, Leaching Plant, Calciner, Electrolytic Cell (gate), Extrusion Press.
-  - Stage 6 Titanium alloys: Magnet Separator, Slag Furnace, Chlorinator, Kroll Reactor, Vacuum Remelter (gate), Rolling Mill.
-  - Stage 7 Composites & Chips: Arc Furnace, Carbon Oven, Resin Reactor, Siemens Reactor, Crystal Puller, Autoclave.
+  - Stage 5 Aluminium: Ball Mill, Leaching Plant, Calciner, Electrolytic Cell (gate), Extrusion Press, Assembler.
+  - Stage 6 Titanium alloys: Magnet Separator, Slag Furnace, Chlorinator, Kroll Reactor, Vacuum Remelter (gate), Rolling Mill, Arc Furnace (moved from stage 7 in 0.24.0).
+  - Stage 7 Composites & Chips: Carbon Oven, Resin Reactor, Siemens Reactor, Crystal Puller, Autoclave; the chip production: Wafer Saw, Lapping Machine, Oxidation Furnace, Spin Coater, Lithography Stepper, Wet Bench, Ion Implanter, Sputter Chamber, Packaging Line.
 - **Decided:** The look changes gradually: stage 4 is heavy riveted iron of the steam era; stages 5–7 are industrial in the style of Mekanism Diesel Generators (casings, coloured ports). All GeckoLib with `idle` and `working`.
 - **Decided (changed):** Stage 4 is the steam stage: none of its machines needs electricity. They run on steam (`mekanism:steam`), Compressed Air or their own heat; see "The steam stage" below. Every machine from stage 5 on runs on electricity (an FE energy port, which Mekanism cables fill). Fab Core makes no electricity: power comes only from other mods, above all Mekanism Diesel Generators. So the Dynamo Hall is not made.
 - **Decided:** Each stage gets its own casing block in Fab Core: Riveted Iron Casing (4), Steel Casing (5), Aluminium Casing (6), Titanium Casing (7), plus refractory bricks for the hot furnaces. The casings are grey and differ by their surface, not by colour: Riveted Iron has rivets, Steel is brushed with a recessed panel, Aluminium is a plain, slightly mottled plate with a screw near each corner (in the manner of MDG's Industrial Casing, drawn by us), Titanium is plain blue-grey with a seam and hex bolts (drawn by `stage4_7_materials.py`, `casings()` writes only them).
@@ -109,7 +110,7 @@ The modpack's technology follows a plan by material, in stages, each opened by a
   |---|---|---|---|
   | Jaw Crusher | 4 | 3 × 3 × 3 | raw iron + 50 mB steam → iron chunk + iron ore fines, 100 ticks; sulfur gem + 50 mB steam → 2 sulfur dust, 80 ticks |
   | Sinter Plant | 4 | 5 × 2 × 3 | 4 fines + quicklime + coal coke dust + 200 mB Compressed Air → 3 iron sinter, 200 ticks |
-  | Coking Oven | 4 | 3 × 4 × 3, refractory | coal → coal coke + 25 % carbon black, 300 ticks, no energy |
+  | Coking Oven | 4 | 3 × 4 × 3, refractory | coal → coal coke + 25 % carbon black + 100 mB coal tar (0.24.0), 300 ticks, no energy |
   | Blast Furnace | 4 | 5 × 7 × 5, refractory below the top layer | 2 sinter (or 2 iron chunks, 400 ticks) + coke + quicklime + 500 mB Compressed Air → 2 pig iron + slag, 300 ticks |
   | Bessemer Converter (gate 4) | 4 | 3 × 4 × 3 | 4 pig iron + 2000 mB Compressed Air → 4 steel ingots + slag, 400 ticks |
   | Steam Hammer | 4 | 3 × 4 × 2 | steel, iron or aluminium ingot + 250 mB steam → plate; 2 steel plates + 500 mB steam → steel beam; no FE |
@@ -125,7 +126,7 @@ The modpack's technology follows a plan by material, in stages, each opened by a
   | Kroll Reactor | 6 | 3 × 4 × 3 | 500 mB TiCl4 + 2 magnesium + 100 mB argon → titanium sponge + 2 magnesium chloride, 400 ticks, 256 FE |
   | Vacuum Remelter (gate 6) | 6 | 3 × 5 × 3 | 2 titanium sponge → titanium ingot, 300 ticks, 512 FE |
   | Rolling Mill | 6 | 5 × 3 × 2 | steel, aluminium or titanium ingot → plate; rod → 2 wire; 128 / 96 FE |
-  | Arc Furnace | 7 | 3 × 4 × 3 | 2 quartz + coke → metallurgical silicon, 200 ticks, 1024 FE |
+  | Arc Furnace | 6 (until 0.24.0: 7) | 3 × 4 × 3 | 2 quartz + coke → metallurgical silicon, 200 ticks, 1024 FE |
   | Carbon Oven | 7 | 5 × 3 × 3 | precursor fibre + 50 mB argon → carbon fibre, 200 ticks, 256 FE |
   | Resin Reactor | 7 | 3 × 4 × 3 | 200 mB ethene + 100 mB oxygen → 250 mB epoxy resin, 128 FE; 200 mB ethene + string → 2 precursor fibre, 96 FE |
   | Siemens Reactor | 7 | 3 × 5 × 3 | metallurgical silicon + 300 mB hydrogen chloride + 200 mB hydrogen → polysilicon, 300 ticks, 512 FE |
@@ -171,7 +172,7 @@ The modpack's technology follows a plan by material, in stages, each opened by a
   - **Puddling Furnace:** pig iron → wrought iron, the way to tough iron before Bessemer. Wrought iron is a new material of Fab Core; **Open** what needs it (for example the Riveted Iron Casing or chains).
   - **Rod Mill:** a steam-driven rolling stand rolls iron into rods with a better yield than the hand recipe. **Open:** whether the hand recipe stays, and how it differs from the Extrusion Press of stage 5 (one form per machine).
   - **Coal coke dust:** a recipe in the Jaw Crusher, coal coke → coal coke dust, for the Sinter Plant.
-  - **Machine Shop:** lathes and milling machines on a steam-driven line shaft make steel into gears, shafts and bolts, and a new item **Machine Parts** (`fabcore:machine_parts`): 2 steel plates → 1 steel gear (the gear form of FTB Materials); steel gear + 2 steel rods + 2 bolts → Machine Parts. The controller recipes of all stage 5 machines need Machine Parts; the Steel Casing stays at plates and rods. Until the Machine Shop exists, steel gears stand in for them. **Open:** whether bolts become an item of their own or the recipe goes without them.
+  - **Machine Shop:** lathes and milling machines on a steam-driven line shaft make steel into gears, shafts and bolts, and a new item **Gearbox** (`fabcore:gearbox`; called Machine Parts until 2026-12-21, renamed by the user): 2 steel plates → 1 steel gear (the gear form of FTB Materials); steel gear + 2 steel rods + 2 Iron Bolts → Gearbox. The controller recipes of all stage 5 machines need a Gearbox; the Steel Casing stays at plates and rods. Until the Machine Shop exists, steel gears stand in for it.
   - **By-products of the Coking Oven:** besides coke it gives coke oven gas and coal tar. The gas is fuel for the Boiler and the Hot Blast Stove, so the Boiler gets a port for fuel gas. **Decided:** coke oven gas and blast furnace gas are Mekanism chemicals (liquids are fluids, gases are chemicals). The coal tar becomes pitch; pitch + coal coke dust make a **carbon anode**, which the Electrolytic Cell of stage 5 takes instead of the graphite ingot for aluminium (as in the Hall-Héroult process), so the tar leads into stage 5.
   - **Hoffmann Kiln** (ring kiln): burns Fire Bricks and Refractory Bricks in bulk, with solid fuel; not a steam machine, but of the same era. Inputs: unfired fire bricks → fire bricks, and fire bricks + quicklime → refractory bricks, in batches of 8. The hand recipes stay, so the kiln is not needed to start; it gives about twice as much (5 fire bricks + 4 quicklime → 8 refractory bricks instead of 4).
 - **Decided:** No Surface Condenser and no exhaust steam loop: the steam machines use their steam up. Also left out: a steam stamp battery (it would take the higher ore yield away from the later ore processing), a steam pump, a steam saw mill and a steam turbine for electricity.
@@ -192,7 +193,7 @@ The modpack has no source of rubber yet (Mekanism, MDG, Create and FTB Materials
   | 5 (electricity) | Cable Coater (extruder), 5 × 2 × 2 | 4 copper wire + Vulcanized Rubber + 64 FE/t → 4 Insulated Copper Wire, 5 s |
   | 6 | Polymerization Reactor, 3 × 4 × 3 | 500 mB ethene (Mekanism) + 256 FE/t → 2 Raw Rubber, 10 s: synthetic rubber, which adds to the crop late, so the crop stays needed for a long time; it still goes through the Mixing Mill and the Vulcanizer |
 
-- **Decided:** Carbon Black comes from the by-products of the Coking Oven (coal tar or coke oven gas), so the tar has a second use besides pitch. **Planned (interim):** until the by-products are built, the Coking Oven gives Carbon Black as a 25 % by-product of coke.
+- **Decided:** Carbon Black comes from the by-products of the Coking Oven (coal tar or coke oven gas), so the tar has a second use besides pitch. **Planned (interim):** until the by-products are built, the Coking Oven gives Carbon Black as a 25 % by-product of coke. **Built (0.24.0):** the coal tar, as the fluid `fabcore:coal_tar` (100 mB per coal, a proposal, **Open**); it goes into the Phenolic Board. Coke oven gas, pitch and the carbon anode are not built yet.
 - **Decided:** what needs rubber: Raw Rubber gives the first seals and belts; in stage 4 the steam machines need seals (recipes of Boiler and Blowing Engine, for example); in stage 5 insulated wire is required for the machines and generators; rubber also makes Create belts (**Built:** 6 Raw Rubber → 2 belt connectors, only with Create). **Built (0.18.0):** the seals of the steam machines: the controller recipes of the Boiler and the Blowing Engine take Raw Rubber. **Built (0.22.0):** the insulated wire in the controller recipes of stages 5–7, two in each, except the Cable Coater, which makes it.
 - **Decided:** sulfur comes from the sulfur ore of FTB Materials (enabled in the instance's config, also in the Nether): by hand before the steam stage, then in the Jaw Crusher (**Planned:** sulfur gem → 2 sulfur dust; the Mixing Mill takes any `#c:dusts/sulfur`). Later MDG gives sulfur too, as a by-product of desulfurizing diesel. **Open:** whether FTB Materials generates the ore in the world; the user leaves it open until the world generation of the modpack is checked as a whole.
 - **Decided:** all rubber items are in Fab Core, Latex included: `fabcore:latex`, `fabcore:raw_rubber`, `fabcore:rubber_compound`, `fabcore:vulcanized_rubber`, `fabcore:carbon_black`, `fabcore:insulated_copper_wire`. Fab Core does not depend on Fab Crops; the crop file of the Rubber Dandelion is in Fab Crops.
@@ -235,7 +236,7 @@ The modpack has no source of rubber yet (Mekanism, MDG, Create and FTB Materials
   | 4 | Bessemer Converter (gate) | `RiR / QKQ / RQR` | K cauldron |
   | 4 | Rubber Mixing Mill | `RiR / rsr / RRR` | |
   | 4 | Vulcanizer | `RRR / iKi / RsR` | K cauldron |
-- **Built (0.22.0, agreed 2026-12-20; game tests `everyControllerHasARecipe`, `insulatedWireAndSteelMakeTheLeachingPlant`; not yet seen in game):** the controller recipes of stages 5–7, in `data/fabcore/recipe/controller/<machine>.json` like those of stages 1–4, in the style of stages 1–4: the stage's casing, a plate of the stage's metal and one part that shows what the machine does. Every electric machine takes two Insulated Copper Wire (W), as decided under "Rubber"; the Cable Coater, which makes the wire, takes copper wire and Vulcanized Rubber instead, so it is built first. Steel gears (g) stand in for the Machine Parts of the Machine Shop until it exists. Gate machines cost a bit more (steel beams, a metal block). Legend besides the one above: E Steel Casing, p steel plate, g steel gear, B Steel Beam, w copper wire, v Vulcanized Rubber, W Insulated Copper Wire, L Aluminium Casing, a aluminium plate, f Aluminium Profile, T Titanium Casing, t titanium plate, y graphite ingot, c copper block, I iron block, s steel block, G glass, K cauldron, O blast furnace, F furnace, P piston, A anvil, X grindstone.
+- **Built (0.22.0, agreed 2026-12-20; game tests `everyControllerHasARecipe`, `insulatedWireAndSteelMakeTheLeachingPlant`; not yet seen in game):** the controller recipes of stages 5–7, in `data/fabcore/recipe/controller/<machine>.json` like those of stages 1–4, in the style of stages 1–4: the stage's casing, a plate of the stage's metal and one part that shows what the machine does. Every electric machine takes two Insulated Copper Wire (W), as decided under "Rubber"; the Cable Coater, which makes the wire, takes copper wire and Vulcanized Rubber instead, so it is built first. Steel gears (g) stand in for the Gearbox of the Machine Shop until it exists. Gate machines cost a bit more (steel beams, a metal block). Legend besides the one above: E Steel Casing, p steel plate, g steel gear, B Steel Beam, w copper wire, v Vulcanized Rubber, W Insulated Copper Wire, L Aluminium Casing, a aluminium plate, f Aluminium Profile, T Titanium Casing, t titanium plate, y graphite ingot, c copper block, I iron block, s steel block, G glass, K cauldron, O blast furnace, F furnace, P piston, A anvil, X grindstone.
 
   | Stage | Machine | Pattern |
   |---|---|---|
@@ -252,7 +253,7 @@ The modpack has no source of rubber yet (Mekanism, MDG, Create and FTB Materials
   | 6 | Rolling Mill | `LgL / sWs / LLL` |
   | 6 | Polymerization Reactor | `LGL / WKW / LLL` |
   | 6 | Vacuum Remelter (gate) | `fLf / WOW / BsB` |
-  | 7 | Arc Furnace | `TyT / WOW / QQQ` |
+  | 6 | Arc Furnace (0.24.0; Titanium Casing before) | `LyL / WOW / QQQ` |
   | 7 | Siemens Reactor | `TGT / WyW / TtT` |
   | 7 | Crystal Puller | `TtT / WGW / TfT` |
   | 7 | Resin Reactor | `TGT / WKW / TtT` |
@@ -260,7 +261,7 @@ The modpack has no source of rubber yet (Mekanism, MDG, Create and FTB Materials
   | 7 | Autoclave | `TtT / WKW / TTT` |
 
   - **Decided (user, 2026-12-20):** every electric controller takes Insulated Copper Wire, so the Rubber Mixing Mill and the Vulcanizer of stage 4 are needed for stage 5; their quests are no longer optional, and the electric machines of stage 5 depend on the Insulated Copper Wire quest.
-  - **Decided (user, 2026-12-20):** steel gears stand in for Machine Parts until the Machine Shop exists; then the recipes of stage 5 change to Machine Parts.
+  - **Decided (user, 2026-12-20):** steel gears stand in for the Gearbox until the Machine Shop exists; then the recipes of stage 5 change to the Gearbox.
 - **Open (found while designing the recipes):** a plain furnace still smelts raw iron, and Create, Mekanism and FTB Materials have their own ways to iron ingots, which skip the Bloomery chain of stage 3. This is for the modpack to decide.
 - **Built (in the playground, not yet seen in game):** the chapters of stages 1–4, 73 quests.
 - **Built (2026-12-20, not yet seen in game; texts and rewards by Claude, Open until the user has checked them):** the chapters of stages 5–7, 51 quests, in the same style: one quest per machine, intermediate product, casing and hatch. Stage 5 opens with the Bessemer Converter and adds the Energy, Fluid and Chemical Input Hatches (electricity from Mekanism Generators and Mekanism Diesel Generators); stage 6 opens with the Electrolytic Cell, stage 7 with the Vacuum Remelter. Stage 7 has no gate machine; its chapter ends in two goals, the Silicon Boule and the Carbon Composite. The Cable Coater, the Insulated Copper Wire and the Polymerization Reactor are optional.
@@ -281,7 +282,31 @@ Since the modpack removed the shortcut recipes of the metals unified by FTB Mate
   | Raw tin (Mekanism tin ore) | more tin | Stamp Mill: raw tin → tin chunk; Jig Table and Smelting Pit do the rest | 2 |
   | Zinc | Create brass (MDG control desk, jerrycan, mechanic workbench) | Stamp Mill → Jig Table → new **Zinc Retort** (charcoal) → zinc ingot | 3 |
   | Uranium | Mekanism fission | Leaching Plant: raw uranium + sulfuric acid → yellowcake; Kroll Reactor reduces it with magnesium | 6 |
-- **Open:** platinum, silver, nickel and the metals without ore get no route for now; nothing in the modpack needs them.
+- **Decided (user, 2026-12-21):** platinum gets a route, and a complex one: the Quantum Wafer of the chip production needs it (see "Chip production"). Mekanism Diesel Generators generates platinum ore. The route is below.
+- **Decided (user, 2026-12-21):** the platinum route follows the real one in ten steps (crushing, grinding, flotation, matte smelting, converting, base metal leaching, chloride leaching, precipitation, calcining, melting), with the machines in the table below. Four are new, all of stage 6: Flotation Cell, Matte Smelter, Peirce-Smith Converter, Pressure Leach Vessel; the other steps use Jaw Crusher, Ball Mill, Chlorinator, Leaching Plant (twice), Calciner and Vacuum Remelter. Platinum is ready at the end of stage 6 for stage 7. **Planned**; steps 3 to 6 are **Built (2026-12-21, not yet formed in game)**: the four new machines in the playground instance (generated by `.claude/skills/new-multiblock/scripts/examples/platinum_route.py`, controller models, sounds, controller recipes, guide and wiki pages); the recipes of the existing machines for steps 1, 2 and 7 to 10, the Frother, Ammonium Chloride and the Copper Sulfate electrolysis are still **Planned**. The inputs and by-products are decided (below); amounts, times and FE are Claude's proposal (**Open**).
+  | Step | Machine (stage) | Recipe (amounts Open) | Ties |
+  |---|---|---|---|
+  | 1 Crushing | Jaw Crusher (4) | raw platinum + 50 mB steam → platinum chunk, 100 ticks | |
+  | 2 Grinding | Ball Mill (5) | platinum chunk + 250 mB water → 2 platinum dirty dust, 160 ticks, 96 FE | |
+  | 3 Flotation | **Flotation Cell** (6, new) | 4 platinum dirty dust + 1000 mB water + 50 mB Frother + 200 mB Compressed Air → PGM Concentrate + 2 sand (tailings), 200 ticks, 128 FE | Frother from Coal Tar |
+  | 4 Matte smelting | **Matte Smelter** (6, new) | 2 PGM Concentrate + quicklime → Furnace Matte + slag, 300 ticks, 768 FE | |
+  | 5 Converting | **Peirce-Smith Converter** (6, new) | Furnace Matte + 1000 mB Compressed Air → Converter Matte + 500 mB sulfur dioxide, 300 ticks, 256 FE | sulfur dioxide (Mekanism) → sulfuric acid, also for the uranium route |
+  | 6 Base metal leaching | **Pressure Leach Vessel** (6, new) | Converter Matte + 250 mB sulfuric acid + 100 mB oxygen + 250 mB steam → PGM Residue + 250 mB Copper Sulfate, 400 ticks, 256 FE | Electrolytic Cell (5): 1000 mB Copper Sulfate → copper ingot + 250 mB sulfuric acid, 200 ticks, 256 FE |
+  | 7 Chloride leaching | Chlorinator (6) | PGM Residue + 200 mB hydrogen chloride + 200 mB chlorine → 250 mB Chloroplatinic Acid + 10 % osmium chunk, 300 ticks, 256 FE | osmium chunk → Reverberatory Furnace |
+  | 8 Precipitation | Leaching Plant (5) | 250 mB Chloroplatinic Acid + Ammonium Chloride → Platinum Salt, 200 ticks, 96 FE | Ammonium Chloride: Chlorinator (6), 200 mB coke oven gas + 100 mB hydrogen chloride → Ammonium Chloride, 100 ticks, 64 FE |
+  | 9 Calcining | Calciner (5) | Platinum Salt → Platinum Sponge + 100 mB chlorine, 200 ticks, 128 FE | chlorine back to step 7 |
+  | 10 Melting | Vacuum Remelter (6) | 2 Platinum Sponge → platinum ingot, 300 ticks, 512 FE | |
+
+  **Decided (user, 2026-12-21):** the yield is 8 raw platinum per platinum ingot; the single amounts above may change as long as it stays so. **Decided (user, 2026-12-21):** the Ion Implanter takes 2 platinum nuggets per 4 Quantum Wafers, as in the chip production table.
+  - **Decided (user, 2026-12-21):** step 4 gets a new **Matte Smelter** (stage 6), not a general Electric Blast Furnace, which would overlap with the Arc Furnace and the Slag Furnace: a long, low electric furnace with a row of electrodes and separate tap holes for matte and slag (look **Open**, Claude's proposal); it may later smelt other mattes. **Decided (user, 2026-12-21):** step 5 gets a new **Peirce-Smith Converter** (stage 6, electricity and Compressed Air), a horizontal cylinder that tilts to pour; the Bessemer Converter stays the gate of stage 4 and makes only steel. **Decided (user, 2026-12-21):** step 6 gets a new **Pressure Leach Vessel** (stage 6): a thick horizontal pressure vessel with agitators, leaching under heat and pressure with oxygen (Mekanism) and steam (the name Autoclave is taken by the Carbon Composite machine). **Decided (user, 2026-12-21):** step 8 stays in the Leaching Plant (stage 5); no Precipitation Tank.
+  - **Decided (user, 2026-12-21):** the base metal solution of step 6 gives only copper back (Copper Sulfate → Electrolytic Cell → copper ingot); no nickel, since nothing needs it.
+  - **Decided (user, 2026-12-21):** the insoluble residue of step 7 gives a chance of osmium, a small bonus for Mekanism; no iridium (no ore, no use). **Open (Claude's proposal):** 10 % osmium chunk per recipe, so it goes on through the Reverberatory Furnace.
+  - **Decided (user, 2026-12-21):** the Frother of step 3 is made from Coal Tar: Coal Tar + sodium (Mekanism) → Frother in the Leaching Plant (stage 5), as cresylic acid was washed out of coal tar with lye. So Coal Tar has a third use besides pitch and the Phenolic Board. Amounts **Open**.
+  - **Decided (user, 2026-12-21):** Ammonium Chloride for step 8 comes from the coke oven gas of the Coking Oven, which carries ammonia: coke oven gas + hydrogen chloride → Ammonium Chloride in the Chlorinator (stage 6). So the gas has a second use besides fuel. Amounts **Open**.
+  - **Decided (user, 2026-12-21, from the 3D mockups in [design/platinum-machines](design/platinum-machines/README.md)):** the looks and sizes (W × H × D): Flotation Cell 7 × 4 × 5, three open cells with agitator motors and a froth launder of slabs, no air header; Matte Smelter 9 × 6 × 5, Refractory Bricks under an Aluminium Casing roof with three graphite electrodes, no feed chutes, busbars or tap holes; Peirce-Smith Converter 7 × 10 × 5, a lying cylinder on two supports whose ends are the side walls, so converters can share a wall, with a hood into an Exhaust Port; no tilt drive, riding rings or tuyere header; Pressure Leach Vessel 9 × 8 × 5, Titanium Casing on saddles with three agitators, no pipes or relief valve, 9 wide for wall sharing. As built, the patterns are blocks only (no formed model, like all machines from stage 4): Flotation Cell 7 × 4 × 5 with Snow Blocks as froth, Waxed Cut Copper Slabs as launder and Steel Casing as motors; Matte Smelter 9 × 6 × 5 with Graphite Blocks (FTB Materials) as electrodes; Peirce-Smith Converter 7 × 8 × 5 (the drum of Steel Casing, a Magma Block as mouth, a hood of Aluminium Casing with the Exhaust Port, which gives off fumes); Pressure Leach Vessel 9 × 7 × 5 with Steel Casing as agitator drives. Ports: any Aluminium Casing may be a hatch, also any Refractory Bricks (Matte Smelter) and Titanium Casing (Pressure Leach Vessel). **Open:** whether the round parts become GeckoLib models. and whether the round parts become GeckoLib models.
+  - New materials: PGM Concentrate, Furnace Matte, Converter Matte, PGM Residue, Ammonium Chloride, Platinum Salt, Platinum Sponge, the fluids Chloroplatinic Acid, Copper Sulfate and Frother. Chunk and dirty dust are FTB Materials forms. **Built (2026-12-21):** registered in `ModContent` and `ModFluids`, with icons and names.
+  - **Decided (user, 2026-12-21):** the power cables of Mekanism Diesel Generators are removed from the modpack entirely (all materials: copper, tin, aluminium, gold, platinum, 1x to 16x); power goes through Mekanism's cables. So the Quantum Wafer is the only use of platinum. **Planned:** the modpack's KubeJS removes their recipes and hides them in EMI. **Open:** whether another MDG recipe takes a power cable as an ingredient.
+- **Open:** silver, nickel and the metals without ore get no route for now; nothing in the modpack needs them.
 - Fluorite needs no route: its ore drops fluorite gems.
 - **Decided (user, 2026-12-20):** Create's own route to ingots is closed: crushing raw osmium, lead, tin, uranium or zinc gives `create:crushed_raw_*`, whose furnace and blast furnace recipes `unification.js` keeps today (the crushed items are not in the unifier DB; not yet checked in game). The modpack's `unification.js` also removes the furnace, blast furnace and washing (encased fan) recipes of the crushed ores of the unified metals. **Planned**. **Decided (user, 2026-12-20):** Create's crushing and milling of these raw ores is removed too, so the crushed ores are no dead end; Fab Core machines do not take crushed ores. **Built (2026-12-20)** in `unification.js` (the playground's KubeJS log shows 49 removed Create recipes, not yet seen in EMI): every recipe with a crushed ore of a unified metal as input or output is removed; crushed iron, copper and gold stay.
 
@@ -428,8 +453,9 @@ The first multiblocks are made with Multiblocked2 (MBD2): structure, logic and t
   - Boiler (`data/fabcore/exhaust/boiler.json`): radius 5, every 20 ticks, Nausea and Weakness for 6 s. Its port is the middle of the top layer; its Photon smoke is gone. In the playground by `scripts/examples/exhaust_ports.py` (patches the `.mb` without regenerating it); `stage4_7_machines.py` builds it with `exhaust=True`.
 - **Open:** MDG's pipes and stacks need steel, which the Bessemer Converter makes only after the Boiler. Until then the Boiler's fumes always escape. Is that wanted, or should Fab Core offer a simple early chimney?
 - **Decided (user, 2026-12-20):** every machine that makes exhaust gas gets the Exhaust Port. **Built (0.20.0; game test `everyBurningMachineOfStageFourOnHasFumes`; not yet seen in game):** the machines of stage 4 on that smoked: Boiler, Sinter Plant, Coking Oven (the port takes the place of one of its Refractory Bricks), Blast Furnace, Bessemer Converter and Arc Furnace. The port is the middle of the top layer, their Photon smoke is gone. Their files in `data/fabcore/exhaust` (proposal): Sinter Plant and Arc Furnace radius 5, Nausea and Weakness; Bessemer Converter radius 6; Coking Oven radius 6 and Blast Furnace radius 8, both also Poison (3 s); Blast Furnace and Bessemer Converter smoke 1.5.
+- **Built (2026-12-21, not yet seen in game):** the Peirce-Smith Converter of the platinum route (stage 6) blows sulfur dioxide out of its mouth and gets an Exhaust Port in the middle of its hood, one block above the drum. `data/fabcore/exhaust/peirce_smith_converter.json` (proposal, **Open**): radius 6, every 20 ticks, smoke 1.5, Nausea (6 s) and Poison (3 s), since the gas is sulfur dioxide. Game test `everyBurningMachineOfStageFourOnHasFumes`.
 - **Decided (user, 2026-12-20):** the burning machines of stages 1–3 (Clay Kiln, Smelting Pit, Crucible Furnace, Roasting Kiln, Lime Kiln, Bloomery: charcoal, open top) get no Exhaust Port: they come before steel, so MDG's pipes and stacks cannot be made for them. The exhaust starts with stage 4.
-- **Open:** whether the Slag Furnace, Calciner or Electrolytic Cell (electric, but with coke or fumes) get one, and a port of the stage's own casing for the later machines (the Arc Furnace's port is riveted iron in titanium casing).
+- **Open:** whether the Slag Furnace, Calciner or Electrolytic Cell (electric, but with coke or fumes) get one, and a port of the stage's own casing for the later machines (the Arc Furnace's port is riveted iron in aluminium casing).
 - **Open:** whether a missing or indoor stack only gives effects (the user's wish so far) or also lowers the machine's speed, like MDG's exhaust efficiency for gensets.
 
 - **Open:** MBD2 21.1.3 does not start on a dedicated server with EMI installed: `AEInterfaceSlot` creates an LDLib2 `ItemSlot` while capabilities are registered, and its EMI support loads a client class. So `runGameTestServer` fails while EMI is in the development runs, and a modpack server would too. Single player is not affected. The game tests of 0.19.2 passed with EMI taken out of the runs for that run only. Worth reporting to MBD2.
@@ -477,6 +503,158 @@ The first multiblocks are made with Multiblocked2 (MBD2): structure, logic and t
 - **Decided (user, 2026-12-19):** ME Stocking Input Hatch: 9 config slots (item, fluid, chemical), each with an amount; the hatch keeps that amount from the network in its own storage, and the machine takes from it. Input only. **Decided (user, 2026-12-19, mockup agreed: [design/me-stocking-input-hatch](design/me-stocking-input-hatch/README.md)):** its own trait; a row of 9 ghost config slots (set by EMI drag and drop or a click with a stack, bucket or tank; amount field on click, mouse wheel ±1 / Shift ±64) above a row with what the hatch holds; status line (stocked, short, offline). Refill every tick (`me_stocking_interval` in `hatches.json`), at most 4,096 items or 64,000 mB per slot; offline it keeps what it holds; a cleared slot returns its stock to the network; when broken online everything goes back to the network, offline items drop and fluids are lost; only the network fills it; no ingredient in two slots; chemicals only with Applied Mekanistics.
 - **Built (0.17.1; game tests `slotsAreSetAsDecided`, `theMachineTakesFromTheStock`, `brokenOfflineItDropsItsItems`, `itKeepsTheAmountFromTheNetwork` in `MeStockingHatchGameTests`; the screen seen in the development client with set, short and stocked slots; EMI drop, mouse wheel and amount field not yet tried by hand):** the ME Stocking Input Hatch. The MBD2 trait `fabcore_me_stocking` is `ae2/MeStockingTraitDefinition` and `ae2/MeStockingTrait`; the grid node code it shares with the ME Output Hatch is `ae2/MeHatchTrait`. The screen part `ae2/MeStockingScreen` gets the state from the server as one tag and sends each change as a command tag (set, add, amount, clear); the Keep slots are LDLib2 phantom slots (EMI drop), the amount field sits under the Holds row instead of over it as in the mockup. `hatches.json` has `me_stocking_interval` (1), `me_stocking_max_items` (4096) and `me_stocking_max_fluid` (64000). `ae2/MeHatches` makes the Hatches tab show *7 / 9 stocked* (and the bytes of an ME Output Hatch's cell). Recipe: aluminium casing + Import Bus + ME Chest; model with AE2's import bus texture. Chemicals (0.17.2): a slot can keep a chemical (set by clicking with a chemical tank, through AE2's container strategies, which Applied Mekanistics extends), up to `me_stocking_max_fluid`, and the machine takes chemicals from the stock. **Open:** whether a fluid or chemical dragged itself from EMI (not as a bucket) lands in a Keep slot (LDLib2's phantom item slot takes items, so a bucket works) is not checked.
 - **Open (Claude's proposal):** Debug Hatch, for testing. Creative only: no recipe, only in the creative tab, one block for all stages (own look, not a casing), allowed at every hatch position. Config slots that the player fills by drag and drop from EMI (`EmiDragDropHandler` in `compat/emi`) or by clicking with a stack; it supplies an unlimited amount of each to recipes. Switches for unlimited FE and heat, and one that makes it take and destroy every output, so a machine can be tested without output hatches.
+
+## Technical components
+
+Crafting components for more complex recipes, above all for technical machines, inspired by GregTech and FTB Skies 2: Aero. They go into the controller recipes of the later stages, like the Insulated Copper Wire today.
+
+- **Decided (user, 2026-12-21):** these components are made, as items of Fab Core:
+  - Mechanical: Small Piston; Motor, Large Motor, Advanced Motor, Large Advanced Motor; Pump, Large Pump, Advanced Pump, Large Advanced Pump; Robot Arm; Heat Exchanger in several sizes.
+  - Electronic parts: Resistor, Transistor, Capacitor, Conductor; N-Doped Plate and P-Doped Plate.
+  - Circuits: Redstone Control Module; Phenolic Board and Analog Circuit; Ceramic Board and Electronic Circuit; Logic Gates; two Digital Circuits (Digital Circuit, Advanced Digital Circuit; decided 2026-12-21); Processing Unit; Quantum Circuit.
+- **Decided (user, 2026-12-21):** the bare board of the Analog Circuit is called **Phenolic Board** (not "Analog Circuit Board"). **Open (Claude's proposal):** it is made from the coal tar of the Coking Oven; the bare board and the populated circuit are two items each (Phenolic Board → Analog Circuit, Ceramic Board → Electronic Circuit).
+- **Decided (user, 2026-12-21):** the bare board of the Electronic Circuit (stage 6) is the **Ceramic Board**, made from Alumina (stage 5); not a fibreglass board, since epoxy comes only in stage 7.
+- **Decided (user, 2026-12-21):** the chips have a long production chain that starts at the Silicon Wafer (see "Chip production" below).
+- **Decided (user, 2026-12-21):** there is no stage 8. Every component belongs to one of the stages up to 7.
+- **Decided (user, 2026-12-21):** silicon starts in stage 6, so that stage 6 gets the Electronic Circuit and stage 7 is not overfull: the Arc Furnace (metallurgical silicon) moves from stage 7 to stage 6, and the N- and P-Doped Plates, the Transistor and the Electronic Circuit are made in stage 6. **Built (0.24.0, 2026-12-21; not yet formed in game):** the move of the Arc Furnace: its structure is Aluminium Casing over Refractory Bricks with the Exhaust Port, its controller has the stage 6 look, its controller recipe takes Aluminium Casing (`LyL / WOW / QQQ`), its three quests (Exhaust Port, Arc Furnace, Metallurgical Silicon) are in the stage 6 chapter (a row above the main line; the Siemens Reactor of stage 7 depends on the silicon quest), and the guide book and wiki pages are under stage 6. An Arc Furnace built of Titanium Casing no longer forms. **Open (Claude's proposal):** in stage 6 the doped plates are made from Metallurgical Silicon; Siemens Reactor and Crystal Puller stay in stage 7, and their pure silicon (Polysilicon, Silicon Boule) goes into the Processing Unit and the Quantum Circuit.
+- **Decided (user, 2026-12-21, with the recipes):** the stages.
+  | Stage | Components |
+  |---|---|
+  | 4 Steam | Small Piston, Small Heat Exchanger, Redstone Control Module |
+  | 5 Aluminium (electricity) | Conductor, Resistor, Capacitor, Phenolic Board, Analog Circuit, Motor, Pump |
+  | 6 Titanium | N- and P-Doped Plate, Transistor, Ceramic Board, Electronic Circuit, Large Motor, Large Pump, Advanced Motor, Advanced Pump, Robot Arm, Medium Heat Exchanger |
+  | 7 Composites & Chips | Logic Gates, Digital Circuits, Processing Unit, Large Advanced Motor, Large Advanced Pump, Large Heat Exchanger, Quantum Circuit (the last goal of the stage 7 chapter) |
+- **Open:** whether there is more than one Robot Arm (the recipes below have three sizes of Heat Exchanger: Small, Medium, Large).
+- **Open:** whether the modpack makes other mods' recipes (Mekanism circuits, AE2 processors) need the components.
+- **Decided (user, 2026-12-21):** these intermediate products are made too (what they go into is Claude's proposal, **Open**):
+  | Stage | Item | Goes into |
+  |---|---|---|
+  | 3 | Iron Bolts | Gearbox, casings, Small Piston |
+  | 3 | Spring | Small Piston, Redstone Control Module |
+  | 4 | Gasket (from Vulcanized Rubber) | Small Piston, Pump, Heat Exchanger |
+  | 4 | Pressure Valve | steam machines, Small Heat Exchanger |
+  | 4 | Pressure Gauge | steam machines, Redstone Control Module |
+  | 5 | Copper Coil (copper wire on an iron rod) | Motor |
+  | 5 | Magnetic Steel Rod | Motor |
+  | 5 | Conveyor Module (Motor and a rubber belt) | Robot Arm, conveying and processing machines |
+  | 5 | Vacuum Tube | Analog Circuit |
+  | 6 | Turbine Blade (titanium) | Large Pump, Medium and Large Heat Exchanger |
+  | 6 | Sensor | Robot Arm |
+  | 7 | Lightweight Frame (Carbon Composite) | Large Advanced Motor and Pump |
+  | 7 | Rotor Blade (Carbon Composite) | Large Advanced Pump |
+- **Decided (user, 2026-12-21):** two intermediate products: the **Gearbox** of the Machine Shop (stage 4, see "The steam stage"; it goes into the Motor and the Robot Arm too, amounts **Open**) and the **UV Emitter** (stage 7), the light source of the Lithography Stepper (in its controller recipe) and a part of the Quantum Circuit.
+
+- **Built (for 0.23.0, 2026-12-21; game tests in `ComponentsGameTests`; not yet seen in game):** the 64 items of this section (package `component` for the wafers, the rest plain items in `ModContent`), placeholder textures, models, names and the hand recipes, all from `.claude/skills/new-multiblock/scripts/examples/components.py`. The hand recipes are in `data/fabcore/recipe/component/` (crafting) and `data/fabcore/recipe/metalworking/iron_bolts.json`, `spring.json`. The wafers are `WaferItem`s; the wafer type is the data component `fabcore:wafer_type` (a string: `logic`, `memory`, `processor`, `quantum`; a modpack may add others, named by `wafer_type.<namespace>.<path>`), and the creative tab holds each typed wafer once per type. The finished wafer of step 8 is called **Metallized Wafer**. Guide book page `components.md`, wiki page `fab-core/components.md`. The machine recipes followed in 0.24.0 (see "Chip production").
+
+### Component recipes
+
+- **Decided (user, 2026-12-21):** stages 3 and 4 make their parts by hand (Metalworking Bench, crafting table), the Gearbox also in the Machine Shop. From stage 5 on every component has an expensive hand recipe, and a new machine of stage 5, the **Assembler** (multiblock, **Planned**, size and values **Open**), makes the same component at twice the yield. The chips of stage 7 come only from the chip production, with no hand recipe. All are JSON recipes; the shapes of the crafting recipes are set when they are built.
+- **Decided (user, 2026-12-21):** the recipes of stages 3 to 5. **Planned**.
+  | Stage | Item | Made by | Ingredients | Yield |
+  |---|---|---|---|---|
+  | 3 | Iron Bolts | Metalworking Bench, File | 1 iron rod | 4 (Machine Shop 8) |
+  | 3 | Spring | Metalworking Bench, Draw Plate | 2 iron wire | 1 |
+  | 4 | Gearbox | crafting | steel gear, 2 steel rods, 2 Iron Bolts | 1 (Machine Shop 2) |
+  | 4 | Gasket | crafting | 1 Vulcanized Rubber | 4 |
+  | 4 | Pressure Valve | crafting | 2 bronze plates, Gasket, steel rod | 2 |
+  | 4 | Pressure Gauge | crafting | glass pane, Spring, 2 copper plates | 1 |
+  | 4 | Small Piston | crafting | steel plate, steel rod, Spring, Gasket, 2 Iron Bolts | 2 |
+  | 4 | Small Heat Exchanger | crafting | 6 copper plates, Pressure Valve, 2 Gaskets | 1 |
+  | 4 | Redstone Control Module | crafting | comparator, 2 redstone, Pressure Gauge, 3 iron plates | 1 |
+  | 5 | Conductor | crafting / Assembler | 2 copper wire, tin nugget | 4 |
+  | 5 | Resistor | crafting / Assembler | Carbon Black, Fire Clay, 2 Conductors | 4 |
+  | 5 | Capacitor | crafting / Assembler | aluminium plate, paper, 2 Conductors | 4 |
+  | 5 | Vacuum Tube | crafting / Assembler | glass pane, iron wire, 2 Conductors | 2 |
+  | 5 | Phenolic Board | Vulcanizer | 2 paper, 250 mB Coal Tar, 500 mB steam | 2 |
+  | 5 | Analog Circuit | crafting / Assembler | Phenolic Board, 2 Vacuum Tubes, 4 Resistors, 2 Capacitors | 1 |
+  | 5 | Copper Coil | crafting / Assembler | 8 copper wire, iron rod | 1 |
+  | 5 | Magnetic Steel Rod | crafting / Assembler | steel rod, 4 redstone | 1 |
+  | 5 | Motor | crafting / Assembler | 2 Copper Coils, Magnetic Steel Rod, Gearbox, Insulated Copper Wire, 4 steel plates | 1 |
+  | 5 | Pump | crafting / Assembler | Motor, aluminium blade, Pressure Valve, 2 Gaskets, 4 aluminium plates | 1 |
+  | 5 | Conveyor Module | crafting / Assembler | 2 Motors, 6 Vulcanized Rubber, Insulated Copper Wire | 1 |
+
+  The yields are those of the hand recipe; the Assembler gives twice as much.
+- The Phenolic Board needs Coal Tar, a by-product of the Coking Oven (see "The steam stage"); the tar is built in 0.24.0, the other by-products are not.
+
+### Chip production
+
+- **Open (Claude's proposal, not agreed):** stage 6 makes discrete parts (doped plates → Transistor → Electronic Circuit); stage 7 makes integrated chips on wafers, in this chain:
+  | Step | Input → output | Machine (proposal) |
+  |---|---|---|
+  | 1 Slicing | Silicon Boule → 8 Silicon Wafers | Wafer Saw |
+  | 2 Polishing | Silicon Wafer + slurry → Polished Wafer | Lapping Machine |
+  | 3 Oxidation | Polished Wafer + oxygen → Oxidized Wafer | Oxidation Furnace |
+  | 4 Coating | Oxidized Wafer + Photoresist (new fluid, Resin Reactor) → Coated Wafer | Spin Coater |
+  | 5 Lithography | Coated Wafer + Photomask (not used up, like the Foundry's moulds) → Exposed Wafer of the mask's type | Lithography Stepper |
+  | 6 Etching | Exposed Wafer + hydrofluoric acid (Mekanism, from fluorite) → Etched Wafer | Wet Bench |
+  | 7 Doping | Etched Wafer + phosphorus or boron → Doped Wafer | Ion Implanter |
+  | 8 Metallization | Doped Wafer + aluminium or copper + argon → finished wafer (Logic Wafer, Memory Wafer, Processor Wafer, Quantum Wafer) | Sputter Chamber |
+  | 9 Dicing and packaging | finished wafer → dies; die + lead frame + epoxy resin → chip | Wafer Saw; Packaging Line |
+  - The photomask decides the wafer type: Logic Wafer → Logic Gates, Memory and Logic Wafers → Digital Circuits, Processor Wafer → Processing Unit, Quantum Wafer (needs pure silicon and a rare material) → Quantum Circuit.
+- **Decided (user, 2026-12-21):** each step of the chain gets its own machine (multiblock), not joined machines. The Wafer Saw does both slicing and dicing. A machine of the chain may take recipes of other chains where that makes sense (for example the Oxidation Furnace or the Sputter Chamber); the rule "each machine makes one form" still holds for the metal forms. **Planned**; the machines and their stage (7) follow the table above, their sizes and values are **Open**.
+- **Decided (user, 2026-12-21):** chip production needs no Cleanroom; the chain is long enough without it.
+- **Decided (user, 2026-12-21):** the wafers are one item per step of the chain (Silicon Wafer, Polished Wafer, Oxidized Wafer, Coated Wafer, Exposed Wafer, Etched Wafer, Doped Wafer, finished Wafer, Die), not one item per step and type: from the Lithography Stepper on, the type (Logic, Memory, Processor, Quantum) is a data component of the item, and recipes (also from KubeJS) match it. The tooltip shows the type and the step of the chain, for example "Logic · Step 6 of 9" (decided, user, 2026-12-21).
+- **Decided (user, 2026-12-21):** the Quantum Wafer needs platinum when it is doped (Ion Implanter). Platinum gets a route of its own, which is meant to be complex; its ten steps are decided (see "Ore routes of the unified metals").
+- **Decided (user, 2026-12-21):** the recipes of stages 6 and 7 and the values of the chain. **Planned**. The yields are those of the hand recipe; the Assembler gives twice as much.
+  | Stage | Item | Made by | Ingredients | Yield |
+  |---|---|---|---|---|
+  | 6 | N-Doped Plate | Calciner | Metallurgical Silicon, Phosphorus | 2 |
+  | 6 | P-Doped Plate | Calciner | Metallurgical Silicon, Boron | 2 |
+  | 6 | Transistor | crafting / Assembler | 2 N-Doped Plates, 1 P-Doped Plate, 3 Conductors | 4 |
+  | 6 | Ceramic Board | Calciner | 2 Alumina, copper plate | 2 |
+  | 6 | Electronic Circuit | crafting / Assembler | Ceramic Board, 4 Transistors, 2 Resistors, 2 Capacitors | 1 |
+  | 6 | Sensor | crafting / Assembler | quartz, Transistor, Insulated Copper Wire, 2 titanium plates | 1 |
+  | 6 | Turbine Blade | crafting / Assembler | 4 titanium blades, titanium rod | 1 |
+  | 6 | Large Motor | crafting / Assembler | 2 Motors, Gearbox, 2 Insulated Copper Wire, 4 titanium plates | 1 |
+  | 6 | Large Pump | crafting / Assembler | Large Motor, 2 Turbine Blades, 2 Pressure Valves, 4 titanium plates | 1 |
+  | 6 | Advanced Motor | crafting / Assembler | Motor, Electronic Circuit, 2 Copper Coils, 4 titanium plates | 1 |
+  | 6 | Advanced Pump | crafting / Assembler | Pump, Electronic Circuit, Sensor, 2 Gaskets, 4 titanium plates | 1 |
+  | 6 | Robot Arm | crafting / Assembler | 2 Motors, 2 Small Pistons, Electronic Circuit, Sensor, Conveyor Module, 2 titanium rods | 1 |
+  | 6 | Medium Heat Exchanger | crafting / Assembler | 2 Small Heat Exchangers, Turbine Blade, 6 titanium plates | 1 |
+  | 7 | Lightweight Frame | crafting / Assembler | 4 Carbon Composite, 4 titanium rods | 2 |
+  | 7 | Rotor Blade | crafting / Assembler | 3 Carbon Composite, titanium rod | 1 |
+  | 7 | UV Emitter | crafting / Assembler | glass pane, Electronic Circuit, 2 Conductors, 2 glowstone dust | 1 |
+  | 7 | Large Heat Exchanger | crafting / Assembler | 2 Medium Heat Exchangers, Lightweight Frame, 6 titanium plates | 1 |
+  | 7 | Large Advanced Motor | crafting / Assembler | 2 Advanced Motors, Digital Circuit, Lightweight Frame, 2 Insulated Copper Wire, 3 titanium plates | 1 |
+  | 7 | Large Advanced Pump | crafting / Assembler | 2 Advanced Pumps, 2 Rotor Blades, Lightweight Frame, Digital Circuit, 3 titanium plates | 1 |
+  | 7 | Digital Circuit | Assembler | Epoxy Board, 2 Logic Gates, Memory Chip, 2 Transistors, 2 Capacitors | 1 |
+  | 7 | Advanced Digital Circuit | Assembler | Epoxy Board, 2 Digital Circuits, Processing Unit, 4 Memory Chips | 1 |
+  | 7 | Quantum Circuit | Assembler | Epoxy Board, 2 Quantum Chips, Processing Unit, UV Emitter, 2 Advanced Digital Circuits | 1 |
+
+  Chain (stage 7, machines only): Wafer Saw: Silicon Boule → 8 Silicon Wafers; Lapping Machine: 4 wafers + Alumina (abrasive) + 200 mB water → 4 Polished Wafers; Oxidation Furnace: + 100 mB oxygen; Spin Coater: + 50 mB Photoresist (new fluid); Lithography Stepper: + Photomask of the type (not used up) → Exposed Wafer; Wet Bench: + 50 mB Hydrofluoric Acid (Mekanism); Ion Implanter: + Phosphorus and Boron (Quantum: + platinum); Sputter Chamber: + aluminium nugget + 10 mB argon → Wafer; Wafer Saw: Wafer → 8 Dies; Packaging Line: Die + Lead Frame + 50 mB Epoxy Resin → Logic Gates, Memory Chip, Processing Unit or Quantum Chip. New items this needs: Memory Chip, Quantum Chip, Epoxy Board (Carbon Fibre + Epoxy Resin, Autoclave), Lead Frame, four Photomasks, the fluid Photoresist.
+- **Decided (user, 2026-12-21):** the Assembler and the nine chip machines are built all at once. They may be large, like the real machines. Every machine gets its working sound from ElevenLabs (see "Sounds").
+- **Built (for 0.24.0, 2026-12-21; in the playground instance, not yet formed in game):** the ten machines, generated by `.claude/skills/new-multiblock/scripts/examples/chip_machines.py` (definitions and recipe types in the instance, like the machines of stages 4 to 7), GeckoLib models from `chip_models.py` (`chip_models_a.py`, `chip_models_b.py`), controller models from `controller_models.py`, guide book and wiki pages from `chip_pages.py`, controller recipes in `data/fabcore/recipe/controller/`, sounds `machine.<name>` (prompts in [sound-prompts.md](sound-prompts.md)), and the fluid `fabcore:photoresist`. All are solid boxes of the stage's casing with the controller in the middle of the front bottom row and any block inside, like stages 4 to 7. **Open (Claude's proposals):** sizes, durations, power and the controller recipes:
+  | Machine | Stage | Size (W × H × D) | Recipes |
+  |---|---|---|---|
+  | Assembler | 5 (Steel Casing) | 5 × 3 × 4 | every "crafting / Assembler" component at twice the hand yield (64–256 FE/t by stage), the three digital circuits (512 FE/t) |
+  | Wafer Saw | 7 (Titanium Casing) | 5 × 3 × 3 | Silicon Boule + 250 mB water → 8 Silicon Wafers; Metallized Wafer + 100 mB water → 8 Dies of its type |
+  | Lapping Machine | 7 | 5 × 3 × 4 | 4 Silicon Wafers + Alumina + 200 mB water → 4 Polished Wafers |
+  | Oxidation Furnace | 7 | 7 × 3 × 3 | 4 Polished Wafers + 100 mB oxygen → 4 Oxidized Wafers |
+  | Spin Coater | 7 | 3 × 4 × 3 | 4 Oxidized Wafers + 50 mB Photoresist → 4 Coated Wafers |
+  | Lithography Stepper | 7 | 5 × 5 × 5 | 4 Coated Wafers + a Photomask (not used up) → 4 Exposed Wafers of the mask's type |
+  | Wet Bench | 7 | 7 × 3 × 3 | 4 Exposed Wafers + 50 mB Hydrofluoric Acid (Mekanism chemical) → 4 Etched Wafers |
+  | Ion Implanter | 7 | 7 × 4 × 4 | 4 Etched Wafers + Phosphorus + Boron (Quantum: + 2 platinum nuggets) → 4 Doped Wafers |
+  | Sputter Chamber | 7 | 5 × 4 × 5 | 4 Doped Wafers + aluminium nugget + 10 mB argon → 4 Metallized Wafers |
+  | Packaging Line | 7 | 7 × 3 × 3 | Die + Lead Frame + 50 mB Epoxy Resin → Logic Gates, Memory Chip, Processing Unit or Quantum Chip by its type |
+
+  From the Lithography Stepper on, every step has one recipe per wafer type: the input is NeoForge's components ingredient (`neoforge:components` with `fabcore:wafer_type`), which matches only that type and gives it to the output (MBD2 makes outputs from `getItems()`; game test `typedWaferIngredientMatchesItsType`, not yet seen in a machine). `mbd2gen` writes it for an item entry with a fifth element, the components.
+- **Built (for 0.24.0, 2026-12-21; generated in the playground with `stage4_7_machines.py`, hand recipes from `components.py`; game test `leadFramesAndPhotomasksAreCrafted`; not yet seen in game):** the recipes that feed the chain. The user asked for them to be made; everything below that the user had not decided before is Claude's proposal, **Open**.
+  | Machine | Recipe | Time, power |
+  |---|---|---|
+  | Coking Oven | coal → coke + 25 % Carbon Black + 100 mB Coal Tar (new fluid `fabcore:coal_tar`) | 15 s |
+  | Vulcanizer | 2 paper + 250 mB Coal Tar + 500 mB steam → 2 Phenolic Boards | 15 s |
+  | Leaching Plant | 1000 mB brine + 200 mB hydrogen chloride → Boric Acid; tried after the Magnesium Chloride recipe (priority 1), so Quicklime in the machine decides | 8 s, 96 FE/t |
+  | Calciner | Metallurgical Silicon + Phosphorus → 2 N-Doped Plates; + Boron → 2 P-Doped Plates; 2 Alumina + copper plate → 2 Ceramic Boards | 10 s, 192 FE/t |
+  | Arc Furnace | 4 bone meal + quartz + coke → 2 Phosphorus (priority −1, before the silicon); 2 Boric Acid + coke → Boron | 10 s, 1024 FE/t |
+  | Resin Reactor | 100 mB Epoxy Resin + glowstone dust → 100 mB Photoresist (like SU-8, an epoxy photoresist) | 5 s, 128 FE/t |
+  | Autoclave | 2 Carbon Fibre + copper plate + 100 mB Epoxy Resin → 2 Epoxy Boards (the copper foil tells it from the Carbon Composite, which now has priority 1) | 10 s, 256 FE/t |
+  | crafting / Assembler | copper plate + tin nugget → 4 Lead Frames (Assembler 8) | |
+  | crafting | each photomask: glass panes and quartz around the chip of the step before it: Logic ← Electronic Circuit, Memory ← Logic Gates, Processor ← 2 Logic Gates + Memory Chip, Quantum ← Processing Unit + UV Emitter | |
+
+  Regenerating a machine now keeps its ElevenLabs sound: `stage2_3_machines.build` sets `machine_sound` from `sounds.json`.
+- **Decided (user, 2026-12-21):** the dopants come from machines that exist, with three new items, Phosphorus, Boric Acid and Boron (amounts **Open**):
+  - Phosphorus: bone meal + quartz + coal coke → Phosphorus in the Arc Furnace (stage 6), the thermal process.
+  - Boron: brine (Mekanism) + hydrogen chloride → Boric Acid in the Leaching Plant (stage 5); Boric Acid → Boron in the Arc Furnace.
 
 ## Metalworking Bench
 

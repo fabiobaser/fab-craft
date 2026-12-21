@@ -1,0 +1,54 @@
+---
+navigation:
+  parent: stage-7.md
+  title: Lapping Machine
+  icon: fabcore:lapping_machine
+  position: 21
+item_ids:
+  - fabcore:lapping_machine
+---
+
+# Lapping Machine
+
+The Lapping Machine grinds the sawn wafers flat and smooth: four Silicon Wafers become four Polished Wafers.
+
+## How it works
+
+Sawing leaves marks and bends in the slices. A lapping machine presses the wafers in carriers onto a large turning plate, while a slurry of water and a hard abrasive powder grinds away the damaged layer. A finer polish follows, until the surface is flatter than a mirror: the light of the lithography would blur on the smallest bump.
+
+In the game, the Lapping Machine runs on FE and uses Alumina as the abrasive and water.
+
+## Crafting
+
+<RecipeFor id="lapping_machine" />
+
+## Building it
+
+<GameScene zoom="1.8" interactive={true}>
+  <ImportStructure src="scenes/lapping_machine_structure.snbt" />
+</GameScene>
+
+The Lapping Machine is 5 × 3 × 4 blocks (width × height × depth) of <ItemLink id="fabcore:titanium_casing" />. The 6 blocks inside may be anything, also air.
+
+Place the controller, <ItemLink id="fabcore:lapping_machine" />, in the middle of the front bottom row. It forms by itself.
+
+## Formed
+
+<!-- formed scene -->
+
+Formed, the machine keeps its blocks. The Titanium Casing blocks join into one frame: the bevelled edge stays only around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
+
+## Inputs and outputs
+
+- 2 input slots
+- 1 input tank of 8000 mB
+- 1 output slot
+- FE storage of 50 000 FE
+
+## Recipes
+
+| Input | Output | Time | Power |
+|---|---|---|---|
+| 4 <ItemLink id="fabcore:silicon_wafer" /> + <ItemLink id="fabcore:alumina" /> + 200 mB Water | 4 <ItemLink id="fabcore:polished_wafer" /> | 12 s | 192 FE/t |
+
+Before: [Wafer Saw](wafer_saw.md) · After: [Oxidation Furnace](oxidation_furnace.md)

@@ -23,6 +23,8 @@ Usage: see examples/stage2_3_machines.py. A machine is a dict:
     light       light level while working (0 = none)
     fx          {'location': 'fabcore:clay_kiln_smoke', 'offset': (x, y, z)} effect while working, or None
     sound       block sound of the machine: 'wood', 'metal' or None (stone, from the template); 'wood': True works too
+    machine_sound  the working state's loop, a sound event ID (stage2_3_machines.build sets fabcore:machine.<name> when
+                sounds.json has it)
     box         rendering box (min xyz, max xyz) in blocks from the controller block's corner, front north; set it
                 for machines larger than 3 x 3 x 3, or parts of the model are culled when the controller is off screen
 
@@ -468,13 +470,18 @@ class Generator:
         kind, ident, amount = entry[:3]
         if kind == 'chemical':
             c = C({'content': C({'amount': Tag(4, amount), 'chemical': S(ident)})})
+        elif kind == 'item' and len(entry) > 4 and entry[4]:
+            # an item with data components, e.g. a wafer of one type: NeoForge's components ingredient, which matches
+            # them as an input and puts them on the stack as an output (MBD2 makes outputs from getItems())
+            c = C({'content': C({'type': S('neoforge:components'), 'items': S(ident), 'strict': B(False),
+                                 'components': C({k: S(v) for k, v in entry[4].items()}), 'count': I(amount)})})
         elif kind == 'item':  # '#c:dusts/sulfur' is an item tag (NeoForge SizedIngredient, flat form; not yet seen in game)
             c = C({'content': C({'tag' if ident.startswith('#') else 'item': S(ident.lstrip('#')), 'count': I(amount)})})
         elif kind == 'fluid':
             c = C({'content': C({'amount': I(amount), 'fluid': S(ident)})})
         else:
             raise ValueError(kind)
-        if len(entry) > 3:
+        if len(entry) > 3 and entry[3] is not None:
             c['chance'] = F(entry[3])
         return c
 
@@ -659,6 +666,10 @@ class Generator:
             p['offset'] = L(5, [F(v) for v in fx['offset']])
         else:
             working['machineFXs'] = C({'_enable': B(False)})
+        if m.get('machine_sound'):  # the working sound, a sound event such as fabcore:machine.<name>
+            working['machineSound'] = C({'volume': F(1.0), 'delay': I(0), 'loop': B(True),
+                                         'sound': S(m['machine_sound']), '_enable': B(True),
+                                         'soundSource': S('BLOCKS'), 'loopWithShuffle': B(False), 'pitch': F(1.0)})
         sound = m.get('sound', 'wood' if m.get('wood') else None)
         if sound:
             for k in ('place', 'step', 'break', 'hit', 'fall'):
