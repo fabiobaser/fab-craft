@@ -39,6 +39,18 @@ public class RepeatedColumnsGameTests {
     }
 
     @GameTest(template = "gametest_empty")
+    public static void countsLayersUpwards(GameTestHelper helper) {
+        RepeatedColumns.Settings layers = new RepeatedColumns.Settings(FabCore.id("test"), 4, 0f, 1, 0f,
+                RepeatedColumns.Axis.HEIGHT, true);
+        RepeatedColumns.Settings none = new RepeatedColumns.Settings(FabCore.id("test"), 2, 0f, 8, 0f,
+                RepeatedColumns.Axis.NONE, false);
+        // 7 wide and 5 high
+        helper.assertTrue(RepeatedColumns.count(layers, structure(7, Direction.EAST), Direction.EAST) == 1, "5 high less 4 is 1 layer");
+        helper.assertTrue(RepeatedColumns.count(none, structure(7, Direction.EAST), Direction.EAST) == 1, "Nothing repeated counts as 1");
+        helper.succeed();
+    }
+
+    @GameTest(template = "gametest_empty")
     public static void stampMillSettingsAreLoaded(GameTestHelper helper) {
         RepeatedColumns.Settings settings = RepeatedColumns.get(FabCore.id("stamp_mill"));
         helper.assertTrue(settings != null, "data/fabcore/repeated_columns/stamp_mill.json was not loaded");
@@ -51,9 +63,12 @@ public class RepeatedColumnsGameTests {
 
     @GameTest(template = "gametest_empty")
     public static void parallelRecipesFollowTheColumns(GameTestHelper helper) {
-        RepeatedColumns.Settings perColumn = new RepeatedColumns.Settings(FabCore.id("test"), 2, 0f, 1, 0f);
-        RepeatedColumns.Settings twoPerColumn = new RepeatedColumns.Settings(FabCore.id("test"), 2, 0f, 2, 0f);
-        RepeatedColumns.Settings off = new RepeatedColumns.Settings(FabCore.id("test"), 2, 0f, 0, 0f);
+        RepeatedColumns.Settings perColumn = new RepeatedColumns.Settings(FabCore.id("test"), 2, 0f, 1, 0f,
+                RepeatedColumns.Axis.WIDTH, false);
+        RepeatedColumns.Settings twoPerColumn = new RepeatedColumns.Settings(FabCore.id("test"), 2, 0f, 2, 0f,
+                RepeatedColumns.Axis.WIDTH, false);
+        RepeatedColumns.Settings off = new RepeatedColumns.Settings(FabCore.id("test"), 2, 0f, 0, 0f,
+                RepeatedColumns.Axis.WIDTH, false);
         helper.assertTrue(RepeatedColumns.maxParallel(perColumn, 5) == 5, "5 stamps should run 5 recipes");
         helper.assertTrue(RepeatedColumns.maxParallel(perColumn, 1) == 1, "1 stamp should run 1 recipe");
         helper.assertTrue(RepeatedColumns.maxParallel(twoPerColumn, 3) == 6, "3 columns with 2 each should run 6");
@@ -63,8 +78,10 @@ public class RepeatedColumnsGameTests {
 
     @GameTest(template = "gametest_empty")
     public static void recipesCountStrokes(GameTestHelper helper) {
-        RepeatedColumns.Settings once = new RepeatedColumns.Settings(FabCore.id("test"), 2, 0f, 1, 1f);
-        RepeatedColumns.Settings twice = new RepeatedColumns.Settings(FabCore.id("test"), 2, 0f, 1, 2f);
+        RepeatedColumns.Settings once = new RepeatedColumns.Settings(FabCore.id("test"), 2, 0f, 1, 1f,
+                RepeatedColumns.Axis.WIDTH, false);
+        RepeatedColumns.Settings twice = new RepeatedColumns.Settings(FabCore.id("test"), 2, 0f, 1, 2f,
+                RepeatedColumns.Axis.WIDTH, false);
         int eightStrokes = RepeatedColumns.strokeDuration(once, 8);
         // 60 RPM is one turn per second: 8 strokes take 8 s = 160 ticks.
         helper.assertTrue(eightStrokes / RepeatedColumns.progressPerTick(60f) == 160, "8 strokes at 60 RPM should take 160 ticks");

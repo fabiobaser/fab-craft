@@ -23,7 +23,8 @@ lime at the bottom, where the fire is. A shaft kiln can run for weeks without st
 In a furnace, quicklime is a flux. It bonds with the sand and clay in the ore and turns them into a slag that melts
 easily and runs off, instead of clogging the furnace.
 
-In the game, the kiln burns <ItemLink id="minecraft:charcoal" />. While it works, the fire in the front arch flickers,
+In the game, the kiln burns <ItemLink id="minecraft:charcoal" />, <ItemLink id="minecraft:coal" /> or
+<ItemLink id="ftbmaterials:coal_coke_gem" />. While it works, the fire in the front arch flickers,
 the inside glows and smoke rises from the top.
 
 ## Crafting
@@ -55,7 +56,8 @@ A tapering stone shaft kiln with the fire arch in front. While working, the fire
 
 - 1 input slot
 - 1 output slot
-- 1 fuel slot for <ItemLink id="minecraft:charcoal" />; one charcoal burns for 40 s
+- 1 fuel slot for <ItemLink id="minecraft:charcoal" /> or <ItemLink id="minecraft:coal" /> (40 s each) or
+  <ItemLink id="ftbmaterials:coal_coke_gem" /> (80 s)
 
 ## Recipes
 

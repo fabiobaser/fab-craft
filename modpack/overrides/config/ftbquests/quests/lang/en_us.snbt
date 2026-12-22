@@ -178,6 +178,16 @@
 		"{\"text\":\"» Guide: Jaw Crusher\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/jaw_crusher.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
 	quest.408C5FD123CA8F4E.quest_subtitle: "Raw ore → chunks and fines"
+	quest.2C7E41B80D5A9F36.quest_desc: [
+		"The &eJumbo Dynamo&r turns steam into the first electricity: 40 mB of steam every tick make 1,024 FE/t, and less steam makes less power. It is named after the steam dynamos of Edison's first power stations."
+		""
+		"All of the steam comes back as water. Pipe it back into the Boiler and the two run in a closed loop. A Boiler with 2 middle layers runs one Jumbo Dynamo, the largest one runs two."
+		""
+		"It is 7 × 3 × 3 blocks of Riveted Iron Casing, with 15 copper blocks as its field magnets."
+		""
+		"{\"text\":\"» Guide: Jumbo Dynamo\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/jumbo_dynamo.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+	]
+	quest.2C7E41B80D5A9F36.quest_subtitle: "Steam → electricity"
 	quest.41B73FBA9E70BE95.quest_desc: [
 		"The &eBlowing Engine&r turns 100 mB of steam into 200 mB of &eCompressed Air&r every second. One Blowing Engine runs a Bessemer Converter, a Blast Furnace and a Sinter Plant."
 		""
@@ -269,7 +279,7 @@
 	]
 	quest.6C999687951EF543.quest_subtitle: "Wooden Sluice: chunk → cluster"
 	quest.6DE953FD2BD7824F.quest_desc: [
-		"The &eBoiler&r burns coal, charcoal or coke and turns water into steam, 10 mB every tick. One Boiler runs a Blowing Engine, a Steam Hammer and a Jaw Crusher."
+		"The &eBoiler&r burns coal, charcoal or coke and turns water into steam. It is 5 × 5 blocks and hollow inside; each of its 1 to 4 middle layers makes 20 mB every tick. The smallest one runs a Blowing Engine, a Steam Hammer and a Jaw Crusher."
 		""
 		"It is built of Riveted Iron Casing. Give it a crude fluid input hatch for water and a crude chemical hatch, switched to output, for the steam."
 		""
@@ -648,7 +658,7 @@
 	quest.6A24A4BA70C4CBB4.quest_desc: [
 		"Aluminium is common in the ground, but it holds on to its oxygen so tightly that no fire can free it. It takes electric current."
 		""
-		"From this stage on, every machine runs on &eelectricity&r (FE). Fab Core makes none: it comes from the diesel engines of &eMekanism Diesel Generators&r, through Mekanism cables. The chapter &ePower&r starts the first one."
+		"From this stage on, every machine runs on &eelectricity&r (FE). The &eJumbo Dynamo&r of stage 4 makes the first of it from steam, then it comes from the diesel engines of &eMekanism Diesel Generators&r, through Mekanism cables. The chapter &ePower&r starts the first one."
 		""
 		"The chain: the &eBall Mill&r grinds bauxite into a slurry, the &eLeaching Plant&r dissolves alumina hydrate out of it, the &eCalciner&r burns it into alumina, and the &6Electrolytic Cell&r, the gate machine of this stage, splits it into aluminium."
 		""
@@ -1423,9 +1433,9 @@
 	quest.698779655E3C48B5.title: "Start-up Power"
 	quest.698779655E3C48B5.quest_subtitle: "Before the first diesel"
 	quest.698779655E3C48B5.quest_desc: [
-		"The Refinery needs electricity before there is any diesel. Make the first power the small way: &eHeat Generators&r of Mekanism Generators burn charcoal or coal, &eW22 Generators&r of Mekanism Diesel Generators turn Create rotation into power (16k SU give 200 FE/t)."
+		"The Refinery needs electricity before there is any diesel. The first power comes from the &eJumbo Dynamos&r of stage 4. &eHeat Generators&r of Mekanism Generators, which burn charcoal or coal, help them, and &eW22 Generators&r of Mekanism Diesel Generators turn Create rotation into power (16k SU give 200 FE/t)."
 		""
-		"Collect it in an &eEnergy Cube&r: the Refinery can then run in bursts until the first diesel is in the tank."
+		"With 8 &eEnergy Upgrades&r in the Refinery, two Jumbo Dynamos run it and two pumpjacks. Without them, collect the power in an &eEnergy Cube&r and run the Refinery in bursts until the first diesel is in the tank."
 		""
 		"{\"text\":\"» Guide: Power\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:power.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
@@ -1660,202 +1670,5 @@
 		"EMI shows where deuterium and tritium come from."
 		""
 		"{\"text\":\"» Guide: Power\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:power.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.F2A74DE452E6B438.quest_subtitle: "Metal parts by hand"
-	quest.F2A74DE452E6B438.quest_desc: [
-		"The &eMetalworking Bench&r turns ingots into plates, rods, wires and gears by hand, with a tool in its tool slot."
-		"The &eFile&r cuts rods into bolts, the &eDraw Plate&r draws rods into wire and wire into springs."
-		""
-		"{\"text\":\"» Guide: Metalworking Bench\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/metalworking_bench.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.6513270E269E0D37.quest_subtitle: "Drawn on the bench"
-	quest.6513270E269E0D37.quest_desc: [
-		"An iron rod and the &eDraw Plate&r on the Metalworking Bench give &eIron Wire&r. Springs are wound from it."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.0C5C7FD0A6A3A450.quest_subtitle: "Four from a rod"
-	quest.0C5C7FD0A6A3A450.quest_desc: [
-		"File an iron rod on the Metalworking Bench: it gives four &eIron Bolts&r. The steam machines of the next stage are bolted together with them."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.D23F0824128B2F33.quest_subtitle: "Two wires, one spring"
-	quest.D23F0824128B2F33.quest_desc: [
-		"Two iron wires and the &eDraw Plate&r make a &eSpring&r. Pressure Gauges, pistons and the crushers of stage 4 need them."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.1818E811892F902B.quest_subtitle: "Watch the pressure"
-	quest.1818E811892F902B.quest_desc: [
-		"A glass pane, a Spring and two copper plates make a &ePressure Gauge&r. Every machine that holds steam or air under pressure has one: the Boiler first of all."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.9531985D5D9DC9F8.quest_subtitle: "The first control"
-	quest.9531985D5D9DC9F8.quest_desc: [
-		"A comparator, two redstone, a Pressure Gauge and three iron plates make the &eRedstone Control Module&r. The Blast Furnace and the Bessemer Converter are controlled with it."
-		""
-		"The comparator needs nether quartz."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.E8E25D940ED90475.quest_subtitle: "Four seals from one rubber"
-	quest.E8E25D940ED90475.quest_desc: [
-		"One Vulcanized Rubber gives four &eGaskets&r. Valves, pistons, pumps and heat exchangers are sealed with them."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.36F675CC81E74EF5.quest_subtitle: "Steel gear, rods and bolts"
-	quest.36F675CC81E74EF5.quest_desc: [
-		"A steel gear, two steel rods and two Iron Bolts make a &eGearbox&r. The machines of stage 5 and every Motor need one."
-		"Make the steel gear from steel plates on the Metalworking Bench."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.1600A35A099950D8.quest_subtitle: "Bronze, rubber and steel"
-	quest.1600A35A099950D8.quest_desc: [
-		"Two bronze plates, a Gasket and a steel rod make two &ePressure Valves&r."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.6B0D549B6F03675A.quest_subtitle: "Two pistons at a time"
-	quest.6B0D549B6F03675A.quest_desc: [
-		"A steel plate, a steel rod, a Spring, a Gasket and two Iron Bolts make two &eSmall Pistons&r. The Extrusion Press of stage 5 pushes with them."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.3D9C172411E20B8F.quest_subtitle: "Copper plates and valves"
-	quest.3D9C172411E20B8F.quest_desc: [
-		"Six copper plates, a Pressure Valve and two Gaskets make a &eSmall Heat Exchanger&r. The Calciner and the furnaces of stage 6 need it."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.8D116ECE1738F7D9.quest_subtitle: "Glass, wire and conductors"
-	quest.8D116ECE1738F7D9.quest_desc: [
-		"A glass pane, an iron wire and two Conductors make two &eVacuum Tubes&r. The Electrolytic Cell rectifies its current with them, and the Analog Circuit needs them."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.0F21DDB66CAD4A26.quest_subtitle: "Wound on an iron rod"
-	quest.0F21DDB66CAD4A26.quest_desc: [
-		"Eight copper wires around an iron rod make a &eCopper Coil&r, the winding of every Motor."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.90C192CFD3AC94AF.quest_subtitle: "Steel and redstone"
-	quest.90C192CFD3AC94AF.quest_desc: [
-		"A steel rod and four redstone make a &eMagnetic Steel Rod&r, the core of a Motor."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.F28C105D1FB17C23.quest_subtitle: "The first electric drive"
-	quest.F28C105D1FB17C23.quest_desc: [
-		"Two Copper Coils, a Magnetic Steel Rod, a Gearbox, an Insulated Copper Wire and four steel plates make a &eMotor&r."
-		"From now on most machines are driven by motors: the Ball Mill first."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.A170B33839263059.quest_subtitle: "A Motor that moves fluids"
-	quest.A170B33839263059.quest_desc: [
-		"A Motor, an aluminium blade, a Pressure Valve, two Gaskets and four aluminium plates make a &ePump&r. The chemical plants of stage 6 need it."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.953F48F1A09F76B5.quest_subtitle: "Two Motors and a rubber belt"
-	quest.953F48F1A09F76B5.quest_desc: [
-		"Two Motors, six Vulcanized Rubber and an Insulated Copper Wire make a &eConveyor Module&r, the belt of the Assembler."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.0FD630F1F29D0DA9.quest_subtitle: "Paper soaked in tar"
-	quest.0FD630F1F29D0DA9.quest_desc: [
-		"The &eVulcanizer&r presses two paper with 250 mB Coal Tar and 500 mB steam into two &ePhenolic Boards&r. Coal Tar comes from the Coking Oven."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.95E60AF593BD04CF.quest_subtitle: "The first circuit"
-	quest.95E60AF593BD04CF.quest_desc: [
-		"A Phenolic Board, two Vacuum Tubes, four Resistors and two Capacitors make an &eAnalog Circuit&r. The Assembler and every machine of stage 6 need one."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.0CB1E29C658CDA14.quest_subtitle: "Quartz and a transistor"
-	quest.0CB1E29C658CDA14.quest_desc: [
-		"Quartz, a Transistor, an Insulated Copper Wire and two titanium plates make a &eSensor&r."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.3898D190F9EBDACC.quest_subtitle: "Titanium blades on a rod"
-	quest.3898D190F9EBDACC.quest_desc: [
-		"Four titanium blades and a titanium rod make a &eTurbine Blade&r, for large pumps and heat exchangers."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.8E81973E0BECD7B0.quest_subtitle: "Two Motors in titanium"
-	quest.8E81973E0BECD7B0.quest_desc: [
-		"Two Motors, a Gearbox, two Insulated Copper Wire and four titanium plates make a &eLarge Motor&r."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.2217BEADDBC496CB.quest_subtitle: "For the vacuum of stage 7"
-	quest.2217BEADDBC496CB.quest_desc: [
-		"A Large Motor, two Turbine Blades, two Pressure Valves and four titanium plates make a &eLarge Pump&r."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.6B4CB2424A23D596.quest_subtitle: "A Motor with a circuit"
-	quest.6B4CB2424A23D596.quest_desc: [
-		"A Motor, an Electronic Circuit, two Copper Coils and four titanium plates make an &eAdvanced Motor&r. The Pressure Leach Vessel stirs with it."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.8A6A63EC24EDE6A4.quest_subtitle: "A Pump that measures"
-	quest.8A6A63EC24EDE6A4.quest_desc: [
-		"A Pump, an Electronic Circuit, a Sensor, two Gaskets and four titanium plates make an &eAdvanced Pump&r."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.922766581E27A1C0.quest_subtitle: "Motors, pistons and a circuit"
-	quest.922766581E27A1C0.quest_desc: [
-		"Two Motors, two Small Pistons, an Electronic Circuit, a Sensor, a Conveyor Module and two titanium rods make a &eRobot Arm&r. The chip machines of stage 7 handle the wafers with it."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.8F6D05584EF8AA38.quest_subtitle: "Two small ones in titanium"
-	quest.8F6D05584EF8AA38.quest_desc: [
-		"Two Small Heat Exchangers, a Turbine Blade and six titanium plates make a &eMedium Heat Exchanger&r."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.AE97BA94D0EDA82F.quest_subtitle: "Carbon and titanium"
-	quest.AE97BA94D0EDA82F.quest_desc: [
-		"Four Carbon Composite and four titanium rods make two &eLightweight Frames&r."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.1A61DBE22E44158B.quest_subtitle: "A blade of carbon"
-	quest.1A61DBE22E44158B.quest_desc: [
-		"Three Carbon Composite and a titanium rod make a &eRotor Blade&r."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.923A736994E3BF91.quest_subtitle: "The largest heat exchanger"
-	quest.923A736994E3BF91.quest_desc: [
-		"Two Medium Heat Exchangers, a Lightweight Frame and six titanium plates make a &eLarge Heat Exchanger&r."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.301850C5A38FD547.quest_subtitle: "Two Advanced Motors, one frame"
-	quest.301850C5A38FD547.quest_desc: [
-		"Two Advanced Motors, a Digital Circuit, a Lightweight Frame, two Insulated Copper Wire and three titanium plates make a &eLarge Advanced Motor&r."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
-	]
-	quest.18F135D25F557203.quest_subtitle: "Two Advanced Pumps, one frame"
-	quest.18F135D25F557203.quest_desc: [
-		"Two Advanced Pumps, two Rotor Blades, a Lightweight Frame, a Digital Circuit and three titanium plates make a &eLarge Advanced Pump&r."
-		""
-		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
 }

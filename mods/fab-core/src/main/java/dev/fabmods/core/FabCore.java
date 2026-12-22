@@ -18,6 +18,7 @@ import dev.fabmods.core.multiblock.MachineEnergy;
 import dev.fabmods.core.multiblock.MachineNamespaces;
 import dev.fabmods.core.multiblock.MachineRotation;
 import dev.fabmods.core.multiblock.MachineScreens;
+import dev.fabmods.core.multiblock.MachineDefaults;
 import dev.fabmods.core.multiblock.MachineSettings;
 import dev.fabmods.core.multiblock.MachinePower;
 import dev.fabmods.core.multiblock.TraitUIs;
@@ -62,6 +63,7 @@ public class FabCore {
         MachineScreens.register();
         MachineEnergy.register();
         MachineSettings.register();
+        MachineDefaults.register();
         MachineRotation.register();
         dev.fabmods.core.ae2.MeHatches.register();
         if (ModList.get().isLoaded("create")) {

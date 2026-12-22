@@ -23,7 +23,8 @@ into slag, which runs out through the tap arch.
 The bloom is still full of slag. It has to be hammered while it is hot to squeeze the slag out, which the
 [Hammer Mill](hammer_mill.md) does.
 
-In the game, the Bloomery burns <ItemLink id="minecraft:charcoal" />, and <ItemLink id="fabcore:quicklime" /> helps the
+In the game, the Bloomery burns <ItemLink id="minecraft:charcoal" />, <ItemLink id="minecraft:coal" /> or
+<ItemLink id="ftbmaterials:coal_coke_gem" />, and <ItemLink id="fabcore:quicklime" /> helps the
 waste rock melt into slag. Compressed Air makes it work faster, but it also works without. While it works, the fire in
 the tap arch flickers and the glowing bloom sits in the arch.
 
@@ -61,7 +62,8 @@ working, the fire burns and the bloom glows in the arch.
 - 2 input slots
 - 1 Compressed Air tank of 2000 mB (optional)
 - 2 output slots
-- 1 fuel slot for <ItemLink id="minecraft:charcoal" />; one charcoal burns for 40 s
+- 1 fuel slot for <ItemLink id="minecraft:charcoal" /> or <ItemLink id="minecraft:coal" /> (40 s each) or
+  <ItemLink id="ftbmaterials:coal_coke_gem" /> (80 s)
 
 ## Recipes
 

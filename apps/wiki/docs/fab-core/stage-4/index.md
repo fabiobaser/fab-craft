@@ -18,12 +18,12 @@ The power of the stage:
 
 | Machine | Runs on |
 |---|---|
-| Jaw Crusher, Steam Hammer, Blowing Engine, Rubber Mixing Mill, Vulcanizer | steam (Mekanism gas) from the Boiler |
+| Jaw Crusher, Steam Hammer, Blowing Engine, Rubber Mixing Mill, Vulcanizer, Jumbo Dynamo | steam (Mekanism gas) from the Boiler |
 | Sinter Plant, Blast Furnace, Bessemer Converter | Compressed Air from the Blowing Engine |
 | Coking Oven | nothing: the coal heats itself |
 | Boiler | coal, charcoal or coke |
 
-One Boiler runs a Blowing Engine, a Steam Hammer and a Jaw Crusher; one Blowing Engine runs a Bessemer Converter, a
+The smallest Boiler runs a Blowing Engine, a Steam Hammer and a Jaw Crusher; one Blowing Engine runs a Bessemer Converter, a
 Blast Furnace and a Sinter Plant.
 
 The machines are built from <Item id="fabcore:riveted_iron_casing" />, the hot ones also from
@@ -31,10 +31,14 @@ The machines are built from <Item id="fabcore:riveted_iron_casing" />, the hot o
 
 Rubber is made with steam alone: the [Rubber Mixing Mill](./rubber-mixing-mill.md) works sulfur and carbon black into raw rubber, and the [Vulcanizer](./vulcanizer.md) cures it into <Item id="fabcore:vulcanized_rubber" />.
 
+With the first steel comes the first electricity: the [Jumbo Dynamo](./jumbo-dynamo.md) turns steam into 1,024 FE/t
+and gives the water back to the Boiler. The largest Boiler runs two of them.
+
 What this stage unlocks:
 
 - <Item id="ftbmaterials:steel_ingot" /> and steel plates for the <Item id="fabcore:steel_casing" /> of
   stage 5.
+- Electricity from steam, to start the machines of stage 5.
 
 Step by step, with every input and by-product: [Steel](../production-lines/steel.md) and [Rubber](../production-lines/rubber.md) lines.
 

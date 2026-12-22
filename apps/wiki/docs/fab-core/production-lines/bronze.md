@@ -21,7 +21,7 @@ The number after the machine is its stage.
 - **Per ingot:** three quarters of a copper cluster and a quarter of a tin cluster. At 25 % tin per gravel, that is
   about one gravel per bronze ingot.
 - **Power:** the Stamp Mill, the Wooden Sluice, the Washing Trommel and the Jig Table turn with Create rotation. The
-  Smelting Pit and the Crucible Furnace burn charcoal; Compressed Air makes them faster, but they work without it.
+  Smelting Pit and the Crucible Furnace burn charcoal, coal or coke; Compressed Air makes them faster, but they work without it.
 - **Shapes:** the Foundry casts the molten bronze into plates, rods and gears too, with the other
   [moulds](../materials.md); it casts copper and tin the same way.
 - **By-products:** the gravel from the Jig Table goes back into the Washing Trommel. Sand and flint are left over.

@@ -21,11 +21,11 @@ steam and Compressed Air alone, without electricity.
 
 | Machine | Input | Output |
 |---|---|---|
-| [Boiler](../stage-4/boiler.md) | 10 mB Water each tick, burns coal, charcoal or coke | 10 mB Steam each tick |
+| [Boiler](../stage-4/boiler.md) | 20 mB Water each tick for each middle layer, burns coal, charcoal or coke | 20 mB Steam each tick for each middle layer |
 | [Blowing Engine](../stage-4/blowing-engine.md) | 100 mB Steam | 200 mB Compressed Air |
 
-One Boiler runs a Blowing Engine, a Steam Hammer and a Jaw Crusher; one Blowing Engine runs the Sinter Plant, the
-Blast Furnace and the Bessemer Converter. So one Boiler and one Blowing Engine run the whole line.
+The smallest Boiler runs a Blowing Engine, a Steam Hammer and a Jaw Crusher; one Blowing Engine runs the Sinter Plant, the
+Blast Furnace and the Bessemer Converter. So one small Boiler and one Blowing Engine run the whole line.
 
 ## Notes
 

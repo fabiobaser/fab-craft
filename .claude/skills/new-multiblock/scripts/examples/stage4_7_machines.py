@@ -93,23 +93,29 @@ def traits_for(recipes):
     peaks = [e[1] for r in recipes for e in r['in'] if e[0] == 'energy']
     if peaks:
         out.append({'type': 'energy', 'name': 'energy', 'io': 'IN', 'capacity': max(50000, max(peaks) * 200)})
+    made = [e[1] for r in recipes for e in r['out'] if e[0] == 'energy']
+    if made:
+        capacity = max(50000, max(made) * 200)
+        out.append({'type': 'energy', 'name': 'energy_out', 'io': 'OUT', 'capacity': capacity, 'max_receive': capacity})
     return out
 
 
 def machine(name, title, stage, size, recipes, refractory_below=0, light=0, smoke=False, hatches_in_refractory=False,
-            fuel=None, exhaust=False):
+            fuel=None, exhaust=False, layers=None, key=None, repeat=None, sound=None):
     """`hatches_in_refractory`: the Refractory Bricks take hatches too, for machines built of them alone. `fuel`: a
     fuel recipe type made in main() and the items it burns, see mbd2gen (`fuel`). `exhaust`: the machine makes fumes, so
     the middle of its top layer is an Exhaust Port (DESIGN.md: Exhaust); its smoke then comes from Fab Core (at the
-    stacks, or around the machine), not from an effect of the machine."""
+    stacks, or around the machine), not from an effect of the machine. `layers`: a pattern of its own instead of the box,
+    with further blocks in `key`. `repeat`: see mbd2gen. `sound`: the working sound, for a machine without one of its own
+    name."""
     w, h, d = size
-    layers = box(w, h, d, refractory_below)
+    layers = layers or box(w, h, d, refractory_below)
     if exhaust:
         row = layers[h - 1][d // 2]
         layers[h - 1][d // 2] = row[:w // 2] + 'E' + row[w // 2 + 1:]
         smoke = False
     m = dict(name=name, title=title, stage=stage, layers=layers,
-             key={'X': CASING[stage], 'F': REFRACTORY, 'C': 'C', '.': 'any', 'E': EXHAUST_PORT}, recipes=recipes,
+             key={'X': CASING[stage], 'F': REFRACTORY, 'C': 'C', '.': 'any', 'E': EXHAUST_PORT, **(key or {})}, recipes=recipes,
              traits=traits_for(recipes), sound='metal', light=light,
              visible=True, connected=(CASING[stage],),
              hatches={'stage': CASING[stage].split(':')[1].removesuffix('_casing'), 'casing': CASING[stage],
@@ -117,6 +123,10 @@ def machine(name, title, stage, size, recipes, refractory_below=0, light=0, smok
              box=((-(w // 2) - 0.5, -0.5, -0.5), (w // 2 + 1.5, h + 0.5, d + 0.5)))
     if fuel:
         m['fuel'] = fuel
+    if repeat:
+        m['repeat'] = repeat
+    if sound:
+        m['machine_sound'] = sound
     if smoke:
         m['fx'] = {'location': SMOKE, 'offset': (0, h - 0.4, (d - 1) / 2)}
     return m
@@ -137,8 +147,29 @@ def r(rid, duration, ins, outs, priority=0):
     return {'id': rid, 'duration': duration, 'in': ins, 'out': outs, 'priority': priority}
 
 
-# what the Boiler burns, in ticks: coke burns twice as long as coal
-BOILER_FUEL = [('minecraft:coal', 1600), ('minecraft:charcoal', 1600), (COKE, 3200), ('minecraft:coal_block', 16000)]
+# what the Boiler burns, in ticks with one middle layer (Fab Core burns it once for each: repeated_columns/boiler.json);
+# coke burns twice as long as coal. One coal makes 16 000 mB of steam at any size
+BOILER_FUEL = [('minecraft:coal', 800), ('minecraft:charcoal', 800), (COKE, 1600), ('minecraft:coal_block', 8000)]
+
+
+def boiler_layers():
+    """5 x 5 and hollow: two layers of Refractory Bricks for the firebox, a layer of casing, the middle layer that is built
+    1 to 4 times, and the top. The inside must be empty: MBD2 takes the repeated layer as often as it fits, and would
+    take the solid top for one more if its inside could be any block."""
+    layers = box(5, 5, 5, 2)
+    return [[row.replace('.', 'A') for row in layer] for layer in layers]
+
+
+# every stage of weathering, waxed or not
+COPPER = tuple(f'minecraft:{wax}{age}' for wax in ('', 'waxed_')
+               for age in ('copper_block', 'exposed_copper', 'weathered_copper', 'oxidized_copper'))
+
+
+def jumbo_layers():
+    """7 x 3 x 3, long and low like Edison's: the steam engine at one end (west) and the field magnets, copper coils that
+    lie along the machine, at the other, with an iron yoke behind them."""
+    layers = box(7, 3, 3)
+    return [layers[0]] + [[row[:3] + row[3:6].replace('X', 'K') + row[6] for row in layer] for layer in layers[1:]]
 
 MACHINES = [
     # ------------------------------------------------------------ stage 4: steel
@@ -177,10 +208,17 @@ MACHINES = [
         r('steam', 20, [STEAM(100)], [f(AIR_ID, 200)]),
     ]),
     # burns solid fuel: the steam of the whole stage (DESIGN.md: Boiler)
-    machine('boiler', 'Boiler', 4, (3, 4, 3), [
-        r('water', 1, [f('minecraft:water', 10)], [g('mekanism:steam', 10)]),  # 1 tick: steam comes out live, not in batches
-    ], refractory_below=1, light=12, exhaust=True,
+    # one recipe for each middle layer at once (repeated_columns/boiler.json)
+    machine('boiler', 'Boiler', 4, (5, 5, 5), [
+        r('water', 1, [f('minecraft:water', 20)], [g('mekanism:steam', 20)]),  # 1 tick: steam comes out live, not in batches
+    ], light=12, exhaust=True, layers=boiler_layers(), key={'A': 'air'}, repeat=(3, 1, 4),
         fuel={'type': 'boiler_fuel', 'items': [i for i, _ in BOILER_FUEL]}),
+    # steam to electricity; up to 8 recipes at once (repeated_columns/jumbo_dynamo.json), so 40 mB/t at full load and
+    # less power with less steam. All steam comes back as water; without a pipe for it Fab Core voids it
+    # (machine_defaults/jumbo_dynamo.json)
+    machine('jumbo_dynamo', 'Jumbo Dynamo', 4, (7, 3, 3), [
+        r('steam', 1, [STEAM(5)], [f('minecraft:water', 5), fe(128)]),
+    ], layers=jumbo_layers(), key={'K': COPPER}, sound='fabcore:machine.blowing_engine'),
     # the rubber of the steam stage: steam, no electricity (DESIGN.md: Rubber)
     machine('rubber_mixing_mill', 'Rubber Mixing Mill', 4, (3, 2, 2), [
         r('raw_rubber', 200, [i('fabcore:raw_rubber', 2), i('#c:dusts/sulfur'), i('fabcore:carbon_black'),
@@ -305,12 +343,14 @@ MACHINES = [
     ]),
 ]
 
+# from stage 4 on the blocks stay visible, so the models below are not shown in the game; newer machines have none
+NO_MODEL = {'jumbo_dynamo'}
 MODELS = {**stage4_5_models.MACHINES, **stage6_7_models.MACHINES, **rubber_models.MACHINES}
 
 
 def main(instance, repo, only):
     gen = Generator(instance)
-    assert sorted(MODELS) == sorted(m['name'] for m in MACHINES), set(MODELS) ^ {m['name'] for m in MACHINES}
+    assert set(MODELS) == {m['name'] for m in MACHINES} - NO_MODEL, set(MODELS) ^ {m['name'] for m in MACHINES}
     selected = [m for m in MACHINES if not only or m['name'] in only]
     if any(m.get('fuel') for m in selected):
         gen.fuel_type('boiler_fuel', BOILER_FUEL)

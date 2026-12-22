@@ -12,7 +12,7 @@ The modpack's technology follows a plan by material in seven stages, each opened
 
 - They are meant to be laborious. Raw ore → chunk (Stamp Mill) → cluster (Sluice) → furnace. Dirty dust and dust are kept for the later ore processing, so that it can yield more.
 - The Clay Kiln has clay bricks of its own, tan and not red. Fire Bricks get no stairs, slab or wall.
-- Primitive look (stone, wood, bricks, more iron in stage 3), GeckoLib models with `idle` and `working`. Charcoal is the only fuel.
+- Primitive look (stone, wood, bricks, more iron in stage 3), GeckoLib models with `idle` and `working`. The furnaces burn charcoal, coal and coal coke.
 - Stage 2 machines are built of **copper**-bound planks, because bronze exists only after the Foundry. Bronze-bound planks are for stage 3.
 - Moulds do not wear out. No electricity and no Mekanism chemicals before stage 4.
 - Compressed Air is an optional boost for Smelting Pit, Crucible Furnace and Bloomery; they also work without.
@@ -22,7 +22,12 @@ The modpack's technology follows a plan by material in seven stages, each opened
 ## The steam stage (4)
 
 - No machine of stage 4 needs electricity: they run on `mekanism:steam`, Compressed Air or their own heat. The core is Boiler → Blowing Engine (makes the Compressed Air) → Bessemer Converter. The Converter has only the air recipe, no oxygen variant.
-- The Boiler makes 10 mB of steam per tick, live and not in batches, only while fuel burns. It exists because nothing else in the modpack makes `mekanism:steam` early enough. One Boiler runs a basic line.
+- The Boiler makes its steam live and not in batches, only while fuel burns. It exists because nothing else in the modpack makes `mekanism:steam` early enough. The smallest one runs a basic line.
+- The Boiler is 5 × 5 blocks wide and deep, at least 5 high, with a middle layer that repeats 1 to 4 times: 20 mB of steam per tick for each middle layer, so at most 80 mB/t, exactly two Jumbo Dynamos. Fuel use grows with the steam made. The inside is hollow (Claude's choice, MBD2 cannot tell the top from another middle layer otherwise).
+- **Jumbo Dynamo** (`fabcore:jumbo_dynamo`), named after Edison's Jumbo steam dynamo: the way to electricity before MDG. 40 mB/t steam → 1,024 FE/t, less steam gives less power. The condenser is part of it: all of the steam comes back as water, for a closed loop with the Boiler (100 %, decided). Without a return line it keeps running and the water is lost (Claude's choice). Its controller needs no Insulated Copper Wire, because the Cable Coater needs power. Boiler and Jumbo run in game tests; not yet seen in the playground.
+- Coal and coke burn in the furnaces of stages 1–3 too (user's wish): coal like charcoal (40 s), coke twice as long, the values are Claude's.
+- Steam need not be worth the same FE everywhere, and Mekanism's Fission Reactor may outscale the Jumbo. The Jumbo must stay below about 33 FE per mB of steam: that is what Mekanism's Resistive Heater and Thermoelectric Boiler use to make it, and more would be free energy.
+- There is no electric steam machine of our own: Resistive Heater and Thermoelectric Boiler do that.
 - The Blast Furnace replaced the Crude Blast Furnace.
 - Iron rods are crafted by hand (2 ingots → 2 rods), half the yield of the Extrusion Press, because the Riveted Iron Casing needs them before stage 5.
 - **Planned (values Open):**
@@ -34,12 +39,12 @@ The modpack's technology follows a plan by material in seven stages, each opened
   - **Machine Shop:** lathes on a steam-driven line shaft. 2 steel plates → steel gear; Gearbox and Iron Bolts at twice the hand yield. The Steel Casing stays at plates and rods.
   - **By-products of the Coking Oven:** coke oven gas (Mekanism chemical), fuel for the Boiler and the Hot Blast Stove, so the Boiler gets a gas port. Coal tar (built) → pitch; pitch + coal coke dust → **carbon anode**, which replaces the graphite ingot in the Electrolytic Cell.
   - **Hoffmann Kiln:** fires Fire Bricks and Refractory Bricks in batches of 8 with solid fuel at about twice the hand yield (5 fire bricks + 4 quicklime → 8 refractory bricks). The hand recipes stay.
-- **Left out on purpose:** Boiler House, Surface Condenser and exhaust steam loop, steam stamp battery (would take the yield from the later ore processing), steam pump, steam saw mill, steam turbine for electricity.
+- **Left out on purpose:** Boiler House, a Surface Condenser of its own (it is part of the Jumbo Dynamo), steam stamp battery (would take the yield from the later ore processing), steam pump, steam saw mill.
 - **Open (ideas):** Wire Drawing Bench, Cement Kiln, a fluid fuel port for the Boiler.
 
 ## Stages 5–7
 
-- Every machine from stage 5 on runs on electricity (FE port). Fab Core makes no electricity; it comes from MDG (see [quests.md](quests.md#power)). So there is no Dynamo Hall.
+- Every machine from stage 5 on runs on electricity (FE port). The first of it comes from the Jumbo Dynamo of the steam stage, then from MDG (see [quests.md](quests.md#power)).
 - Look: stage 4 heavy riveted iron, stages 5–7 industrial in the style of MDG. Each stage has its own casing (Riveted Iron, Steel, Aluminium, Titanium), plus Refractory Bricks for hot furnaces. Casings are grey and differ by surface, not by colour. In a formed machine only the outer edge of the casing area keeps the frame, and each block keeps its motif so that the size still shows ([mockup](../design/casings/README.md)).
 - The Arc Furnace is in stage 6, not 7, so that stage 6 gets the Electronic Circuit.
 - Air Separator and Cleanroom are left out for now.

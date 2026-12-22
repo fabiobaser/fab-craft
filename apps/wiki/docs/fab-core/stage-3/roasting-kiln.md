@@ -16,7 +16,8 @@ becomes porous and crumbly. In the furnace the reducing gases then get into the 
 Early ironworkers roasted ore in a clamp: a low walled heap of ore and fuel that smoulders for days. Air comes in through
 arches at the bottom.
 
-In the game, the kiln burns <Item id="minecraft:charcoal" />. While it works, the two fires in the front arches
+In the game, the kiln burns <Item id="minecraft:charcoal" />, <Item id="minecraft:coal" /> or
+<Item id="ftbmaterials:coal_coke_gem" />. While it works, the two fires in the front arches
 flicker and the heap of ore glows.
 
 ## Crafting
@@ -49,7 +50,8 @@ burn and the heap glows.
 
 - 1 input slot
 - 1 output slot
-- 1 fuel slot for <Item id="minecraft:charcoal" />; one charcoal burns for 40 s
+- 1 fuel slot for <Item id="minecraft:charcoal" /> or <Item id="minecraft:coal" /> (40 s each) or
+  <Item id="ftbmaterials:coal_coke_gem" /> (80 s)
 
 ## Recipes
 

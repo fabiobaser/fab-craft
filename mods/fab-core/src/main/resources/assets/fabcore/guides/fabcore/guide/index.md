@@ -79,8 +79,8 @@ Every machine's screen is laid out the same way:
   chemicals: outputs of a checked kind that do not fit are destroyed, so they never stop the machine.
 - **Right, bottom:** the Redstone tab sets how the machine reacts to a signal: Ignore (always works), High (works
   while it gets a signal), Low (works while it gets none) or Pulse (one recipe for each pulse).
-- **Left, bottom:** for machines that use power, the energy tab. Hover over it to see how much FE per tick the machine
-  uses right now; click it for a graph of the use over the last 30 seconds, 2 or 10 minutes.
+- **Left, bottom:** for machines that use or make power, the energy tab. Hover over it to see how much FE per tick the
+  machine uses or makes right now; click it for a graph of the use over the last 30 seconds, 2 or 10 minutes.
 - **Left, above the energy tab:** for machines that run on Create rotation, the rotation tab: the speed in RPM and
   the stress of the network in su, each against its maximum, and a graph of the speed.
 
@@ -153,10 +153,10 @@ the hatch belongs to are locked: they never move anything. The AE2 hatches have 
 
 ## Power, Fluids and Gases
 
-- Stages 1 to 3 need no electricity. Their furnaces burn <ItemLink id="minecraft:charcoal" />, and their mills turn
-  with Create rotation through a rotation input block.
+- Stages 1 to 3 need no electricity. Their furnaces burn <ItemLink id="minecraft:charcoal" />, <ItemLink id="minecraft:coal" /> or
+  <ItemLink id="ftbmaterials:coal_coke_gem" />, and their mills turn with Create rotation through a rotation input block.
 - Stage 4 runs on steam, Compressed Air and the machines' own heat. From stage 5 on, every machine runs on Forge
-  Energy (FE). Fab Core makes no power itself: it comes from the diesel engines of Mekanism Diesel Generators and, in
+  Energy (FE). The first power comes from the [Jumbo Dynamo](machines/jumbo_dynamo.md), which runs on steam, then from the diesel engines of Mekanism Diesel Generators and, in
   the endgame, from the reactors of Mekanism Generators. Mekanism cables carry it. See [Power](power.md).
 - Liquids such as molten metals are normal fluids. Gases such as oxygen, chlorine, steam or argon are Mekanism
   chemicals: fill them with Mekanism pressurized tubes.

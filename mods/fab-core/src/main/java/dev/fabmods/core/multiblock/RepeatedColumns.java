@@ -9,6 +9,7 @@ import com.lowdragmc.lowdraglib2.gui.sync.bindings.impl.DataBindingBuilder;
 import com.lowdragmc.lowdraglib2.gui.ui.elements.Label;
 import com.lowdragmc.mbd2.api.recipe.MBDRecipe;
 import com.lowdragmc.mbd2.api.recipe.content.ContentModifier;
+import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineOnRecipeFinishEvent;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineOnRecipeWorkingEvent;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineRecipeModifyEvent;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineStructureFormedEvent;
@@ -29,15 +30,17 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 
 /**
- * Multiblocks whose middle column is a repeated aisle of the MBD2 pattern, such as the Stamp Mill.
+ * Multiblocks whose middle column (the Stamp Mill) or middle layer (the Boiler) is a repeated aisle of the MBD2
+ * pattern, and machines that run several recipes at once without one (the Jumbo Dynamo).
  *
- * <p>MBD2 does not store how often an aisle matched. After forming, this measures the width of the structure across
- * its front, and writes the number of repeated columns into the controller's custom data, which MBD2 saves and syncs
+ * <p>MBD2 does not store how often an aisle matched. After forming, this measures the structure along the settings'
+ * {@link Axis}, and writes the number of repeated columns into the controller's custom data, which MBD2 saves and syncs
  * to the client. {@code RepeatingGeckolibRenderer} draws the repeated bone that many times.
  *
  * <p>Which machines this applies to, and how, is data: {@code data/<namespace>/repeated_columns/<name>.json}, so a
@@ -52,6 +55,28 @@ public final class RepeatedColumns {
     public static final String PARALLEL_LABEL = FabCore.MOD_ID + ":parallel";
     public static final String COLUMNS_LABEL = FabCore.MOD_ID + ":columns";
 
+    /** Along which axis the repeated aisles of a machine lie. */
+    public enum Axis implements StringRepresentable {
+        /** Columns side by side across the front. */
+        WIDTH("width"),
+        /** Layers on top of one another. */
+        HEIGHT("height"),
+        /** Nothing is repeated: the machine always counts one column. */
+        NONE("none");
+
+        public static final Codec<Axis> CODEC = StringRepresentable.fromEnum(Axis::values);
+        private final String name;
+
+        Axis(String name) {
+            this.name = name;
+        }
+
+        @Override
+        public String getSerializedName() {
+            return name;
+        }
+    }
+
     /**
      * The settings for one machine.
      *
@@ -61,15 +86,20 @@ public final class RepeatedColumns {
      * @param parallelPerColumn     recipes each repeated column runs at once; 0 leaves parallel recipes to MBD2
      * @param strokesPerTurn        strokes each column makes per turn of the Create input; above 0, a recipe's duration
      *                              is a number of strokes and the recipe is as fast as the input turns. 0: ticks
+     * @param axis                  along which axis the columns are repeated
+     * @param fuelPerRecipe         whether fuel burns once for each recipe running at once, so that twice the output
+     *                              takes twice the fuel; otherwise the machine burns the same however many run
      */
     public record Settings(ResourceLocation machine, int fixedColumns, float stressPerRpmPerColumn,
-            int parallelPerColumn, float strokesPerTurn) {
+            int parallelPerColumn, float strokesPerTurn, Axis axis, boolean fuelPerRecipe) {
         public static final Codec<Settings> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ResourceLocation.CODEC.fieldOf("machine").forGetter(Settings::machine),
                 Codec.INT.optionalFieldOf("fixed_columns", 2).forGetter(Settings::fixedColumns),
                 Codec.FLOAT.optionalFieldOf("stress_per_rpm_per_column", 0f).forGetter(Settings::stressPerRpmPerColumn),
                 Codec.INT.optionalFieldOf("parallel_per_column", 0).forGetter(Settings::parallelPerColumn),
-                Codec.FLOAT.optionalFieldOf("strokes_per_turn", 0f).forGetter(Settings::strokesPerTurn)
+                Codec.FLOAT.optionalFieldOf("strokes_per_turn", 0f).forGetter(Settings::strokesPerTurn),
+                Axis.CODEC.optionalFieldOf("axis", Axis.WIDTH).forGetter(Settings::axis),
+                Codec.BOOL.optionalFieldOf("fuel_per_recipe", false).forGetter(Settings::fuelPerRecipe)
         ).apply(i, Settings::new));
     }
 
@@ -86,6 +116,7 @@ public final class RepeatedColumns {
         NeoForge.EVENT_BUS.addListener(MachineRecipeModifyEvent.After.class, RepeatedColumns::onRecipeModified);
         NeoForge.EVENT_BUS.addListener(MachineUIEvent.class, RepeatedColumns::onUI);
         NeoForge.EVENT_BUS.addListener(MachineOnRecipeWorkingEvent.class, RepeatedColumns::onRecipeWorking);
+        NeoForge.EVENT_BUS.addListener(MachineOnRecipeFinishEvent.class, RepeatedColumns::onRecipeFinished);
     }
 
     /** The settings for a machine definition, or null if it has no repeated columns. */
@@ -101,15 +132,27 @@ public final class RepeatedColumns {
      * @param front     the direction the controller's front faces
      */
     public static int countColumns(Collection<BlockPos> positions, Direction front, int fixedColumns) {
-        Direction.Axis across = front.getClockWise().getAxis();
+        return count(positions, front.getClockWise().getAxis(), fixedColumns);
+    }
+
+    /** How many columns or layers are repeated along the settings' axis. At least 1. */
+    public static int count(Settings s, Collection<BlockPos> positions, Direction front) {
+        return switch (s.axis()) {
+            case WIDTH -> countColumns(positions, front, s.fixedColumns());
+            case HEIGHT -> count(positions, Direction.Axis.Y, s.fixedColumns());
+            case NONE -> 1;
+        };
+    }
+
+    private static int count(Collection<BlockPos> positions, Direction.Axis axis, int fixed) {
         int min = Integer.MAX_VALUE;
         int max = Integer.MIN_VALUE;
         for (BlockPos pos : positions) {
-            int v = pos.get(across);
+            int v = pos.get(axis);
             min = Math.min(min, v);
             max = Math.max(max, v);
         }
-        return positions.isEmpty() ? 1 : Math.max(1, max - min + 1 - fixedColumns);
+        return positions.isEmpty() ? 1 : Math.max(1, max - min + 1 - fixed);
     }
 
     /** The number of repeated columns stored in the machine, 1 if none is stored. */
@@ -158,7 +201,7 @@ public final class RepeatedColumns {
         }
         Collection<BlockPos> positions = new java.util.ArrayList<>(controller.getMultiblockState().getCache());
         positions.add(controller.getPos());
-        int columns = countColumns(positions, controller.getFrontFacing().orElse(Direction.NORTH), s.fixedColumns());
+        int columns = count(s, positions, controller.getFrontFacing().orElse(Direction.NORTH));
         put(controller, COLUMNS, columns);
     }
 
@@ -181,6 +224,7 @@ public final class RepeatedColumns {
     /**
      * After MBD2 has modified a recipe (its own parallel recipes included), runs it as often at once as the columns
      * allow, as far as inputs and output space reach. The machine should then have no Max Parallel modifier of its own.
+     * Space for outputs that the machine's void mode destroys does not count.
      */
     private static void onRecipeModified(MachineRecipeModifyEvent.After event) {
         MBDRecipe recipe = event.getRecipe();
@@ -190,7 +234,12 @@ public final class RepeatedColumns {
         Settings s = get(controller.getDefinition().id());
         int parallel = s == null ? 0 : maxParallel(s, columns(controller));
         if (parallel > 1) {
-            recipe = controller.applyParallel(recipe, parallel);
+            int count = MBDRecipe.accurateParallel(controller.getRecipeLogic(),
+                    MachineSettings.withoutVoided(controller, recipe), parallel, false).getSecond();
+            if (count > 1) {
+                recipe = recipe.copy(ContentModifier.multiplier(count), false);
+            }
+            RUNNING.put(controller, count);
         }
         if (s != null && s.strokesPerTurn() > 0) {
             // A copy, so the registered recipe keeps its duration.
@@ -198,6 +247,33 @@ public final class RepeatedColumns {
             recipe.duration = strokeDuration(s, recipe.duration);
         }
         event.setRecipe(recipe);
+    }
+
+    /** How many recipes the machines run at once now (server only; empty after a restart until the next recipe). */
+    private static final Map<MBDMachine, Integer> RUNNING = new java.util.WeakHashMap<>();
+
+    /**
+     * MBD2 repeats the last recipe as it was modified for as long as it matches. A machine that started with little
+     * input would so stay at few recipes at once, although there is enough for more by now: below the maximum, the
+     * recipe is searched and modified again.
+     */
+    private static void onRecipeFinished(MachineOnRecipeFinishEvent event) {
+        if (!(event.getMachine() instanceof MBDMultiblockMachine controller) || !controller.isFormed()) {
+            return;
+        }
+        Settings s = get(controller.getDefinition().id());
+        int parallel = s == null ? 0 : maxParallel(s, columns(controller));
+        if (parallel > 1 && RUNNING.getOrDefault(controller, 0) < parallel) {
+            controller.getRecipeLogic().markLastRecipeDirty();
+        }
+    }
+
+    /**
+     * The fuel time left after a tick with {@code recipes} running at once, before MBD2 takes its own tick off. It stays
+     * at 1 at least while fuel burns, so MBD2 ends the fuel itself.
+     */
+    public static int fuelTimeLeft(int fuelTime, int recipes) {
+        return fuelTime <= 0 ? fuelTime : Math.max(1, fuelTime - Math.max(0, recipes - 1));
     }
 
     /**
@@ -220,7 +296,9 @@ public final class RepeatedColumns {
     }
 
     /**
-     * For a machine whose recipes count strokes: MBD2 adds 1 to the progress after this event, so the progress grows
+     * Burns the fuel of the further recipes running at once ({@code fuel_per_recipe}).
+     *
+     * <p>For a machine whose recipes count strokes: MBD2 adds 1 to the progress after this event, so the progress grows
      * by {@link #progressPerTick} in total, and stands still without rotation.
      */
     private static void onRecipeWorking(MachineOnRecipeWorkingEvent event) {
@@ -228,10 +306,16 @@ public final class RepeatedColumns {
             return;
         }
         Settings s = get(controller.getDefinition().id());
-        if (s == null || s.strokesPerTurn() <= 0) {
+        if (s == null) {
             return;
         }
         var logic = controller.getRecipeLogic();
+        if (s.fuelPerRecipe() && logic.needFuel()) {
+            logic.setFuelTime(fuelTimeLeft(logic.getFuelTime(), RUNNING.getOrDefault(controller, 1)));
+        }
+        if (s.strokesPerTurn() <= 0) {
+            return;
+        }
         float turned = REMAINDER.getOrDefault(controller, 0f) + progressPerTick(rpm(controller));
         int whole = (int) turned;
         REMAINDER.put(controller, turned - whole);
@@ -250,8 +334,8 @@ public final class RepeatedColumns {
     /**
      * Fills labels of the machine UI by their ID: {@value #PARALLEL_LABEL} with the maximum number of parallel
      * recipes, {@value #COLUMNS_LABEL} with the number of repeated columns. The texts are the translation keys
-     * {@code fabcore.machine.parallel} and {@code fabcore.machine.columns}, with the number as argument. The values come
-     * from the server, which alone has the settings.
+     * {@code fabcore.machine.parallel} and {@code fabcore.machine.columns} (or {@code layers}), with the number as
+     * argument. The values come from the server, which alone has the settings.
      */
     private static void onUI(MachineUIEvent event) {
         if (event.getUi() == null || get(event.getMachine().getDefinition().id()) == null) {
@@ -259,8 +343,17 @@ public final class RepeatedColumns {
         }
         MBDMachine machine = event.getMachine();
         bindLabels(event, PARALLEL_LABEL, () -> Component.translatable("fabcore.machine.parallel", maxParallel(machine)));
-        bindLabels(event, COLUMNS_LABEL, () -> Component.translatable("fabcore.machine.columns",
-                machine instanceof MBDMultiblockMachine c && c.isFormed() ? columns(machine) : 0));
+        bindLabels(event, COLUMNS_LABEL, () -> columnsText(machine));
+    }
+
+    /** "Columns: n" or "Layers: n" of a machine; empty if it has no repeated ones. */
+    public static Component columnsText(MBDMachine machine) {
+        Settings s = get(machine.getDefinition().id());
+        if (s == null || s.axis() == Axis.NONE) {
+            return Component.empty();
+        }
+        return Component.translatable(s.axis() == Axis.HEIGHT ? "fabcore.machine.layers" : "fabcore.machine.columns",
+                machine instanceof MBDMultiblockMachine c && c.isFormed() ? columns(machine) : 0);
     }
 
     private static void bindLabels(MachineUIEvent event, String id, java.util.function.Supplier<Component> text) {

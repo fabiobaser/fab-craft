@@ -3,7 +3,7 @@ python -I guide_scenes.py <instance> <guide folder> [<machine>...].
 
 For each machine two GuideME structures in <guide folder>/machines/scenes/:
 - <name>_structure.snbt: the blocks to build, from the .mb pattern (the first block state each predicate allows;
-  'any' stays empty), controller facing north;
+  'any' and air stay empty), controller facing north;
 - <name>_formed.snbt: the formed machine in the state 'working'. From stage 4 on there is no formed model (see
   DESIGN.md, "Multiblocks"): the scene is the whole structure, the casings in their state formed=true, so that they
   connect, and the controller with the data of a formed machine. The primitive machines (PRIMITIVE) show their
@@ -84,7 +84,8 @@ def main(instance, guide, only=()):
                 controller = i
                 states.append(f'fabcore:{name}{{facing:{h["facing"].v}}}')
             else:
-                states.append(predicate_state(instance, h['predicates'].v[1][0].v))
+                state = predicate_state(instance, h['predicates'].v[1][0].v)
+                states.append(None if state == 'minecraft:air' else state)
         blocks, ctrl_pos = {}, None
         for x in range(X):
             for y in range(Y):

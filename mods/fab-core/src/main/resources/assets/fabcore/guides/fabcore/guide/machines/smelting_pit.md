@@ -21,7 +21,8 @@ still. Copper melts at 1085 °C and tin at only 232 °C, so both can be molten i
 crucible is reduced by the charcoal gases at the same time, and the molten metal collects at the bottom and is poured
 off.
 
-In the game, the pit burns <ItemLink id="minecraft:charcoal" />. Compressed Air makes it work faster, but it also works
+In the game, the pit burns <ItemLink id="minecraft:charcoal" />, <ItemLink id="minecraft:coal" /> or
+<ItemLink id="ftbmaterials:coal_coke_gem" />. Compressed Air makes it work faster, but it also works
 without. While it works, the fire in the front mouth flickers and the melt in the pot glows.
 
 ## Crafting
@@ -57,7 +58,8 @@ side. While working, the embers flicker and the melt glows.
 - 1 input slot
 - 1 Compressed Air tank of 2000 mB (optional)
 - 1 output tank of 4000 mB for molten metal
-- 1 fuel slot for <ItemLink id="minecraft:charcoal" />; one charcoal burns for 40 s
+- 1 fuel slot for <ItemLink id="minecraft:charcoal" /> or <ItemLink id="minecraft:coal" /> (40 s each) or
+  <ItemLink id="ftbmaterials:coal_coke_gem" /> (80 s)
 
 ## Recipes
 

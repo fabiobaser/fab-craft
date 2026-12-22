@@ -273,9 +273,8 @@ public final class MachineScreens {
             int parallel = RepeatedColumns.maxParallel(machine);
             return parallel > 1 ? Component.translatable("fabcore.machine.parallel", parallel) : Component.empty();
         });
-        chip(info, shown, () -> RepeatedColumns.get(machine.getDefinition().id()) != null
-                && machine instanceof MBDMultiblockMachine c && c.isFormed()
-                ? Component.translatable("fabcore.machine.columns", RepeatedColumns.columns(machine)) : Component.empty());
+        chip(info, shown, () -> machine instanceof MBDMultiblockMachine c && c.isFormed()
+                ? RepeatedColumns.columnsText(machine) : Component.empty());
         return info;
     }
 

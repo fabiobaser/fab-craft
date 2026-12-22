@@ -22,7 +22,8 @@ Alloying is done in a crucible that sits in the furnace, above a firebox. The co
 stirred in. The fire must keep the melt hot enough while the metals mix, and blown air helps with that. The furnace mixes
 three parts copper with one part tin.
 
-In the game, the furnace burns <ItemLink id="minecraft:charcoal" />. Compressed Air makes it work faster, but it also
+In the game, the furnace burns <ItemLink id="minecraft:charcoal" />, <ItemLink id="minecraft:coal" /> or
+<ItemLink id="ftbmaterials:coal_coke_gem" />. Compressed Air makes it work faster, but it also
 works without. While it works, the fire in the firebox flickers and the melt in the crucible glows.
 
 ## Crafting
@@ -57,7 +58,8 @@ working, the fire burns and the melt glows.
 - 2 input tanks of 4000 mB each, for molten copper and molten tin
 - 1 Compressed Air tank of 2000 mB (optional)
 - 1 output tank of 4000 mB
-- 1 fuel slot for <ItemLink id="minecraft:charcoal" />; one charcoal burns for 40 s
+- 1 fuel slot for <ItemLink id="minecraft:charcoal" /> or <ItemLink id="minecraft:coal" /> (40 s each) or
+  <ItemLink id="ftbmaterials:coal_coke_gem" /> (80 s)
 
 ## Recipes
 

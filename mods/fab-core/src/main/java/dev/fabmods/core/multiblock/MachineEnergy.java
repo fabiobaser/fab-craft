@@ -28,8 +28,9 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * The energy panel of a machine screen, for machines that take FE: a tab at the bottom left of the screen whose handle
- * tells the current use, and which folds out a bar graph of the use over the last 30 seconds, 2 or 10 minutes.
+ * The energy panel of a machine screen, for machines that take or make FE: a tab at the bottom left of the screen whose
+ * handle tells the current use (or, of a generator such as the Jumbo Dynamo, the output), and which folds out a bar
+ * graph of it over the last 30 seconds, 2 or 10 minutes.
  * <p>
  * The server measures the use: every tick, while a recipe runs, the FE of its per-tick energy inputs (energy taken
  * once is spread over the recipe's duration), and keeps one average per second for the last 10 minutes. It sends the
@@ -113,17 +114,26 @@ public final class MachineEnergy {
     private static void onTick(MachineTickEvent event) {
         MBDMachine machine = event.getMachine();
         if (machine.getLevel() == null || machine.getLevel().isClientSide()
-                || !MachineNamespaces.covers(machine) || !takesEnergy(machine)) {
+                || !MachineNamespaces.covers(machine) || !takesEnergy(machine) && !makesEnergy(machine)) {
             return;
         }
-        HISTORIES.computeIfAbsent(machine, m -> new History()).tick(use(machine));
+        HISTORIES.computeIfAbsent(machine, m -> new History()).tick(takesEnergy(machine) ? use(machine) : made(machine));
     }
 
     /** Whether the machine has an FE storage that recipes take from. */
     public static boolean takesEnergy(MBDMachine machine) {
+        return hasEnergy(machine, IO.IN);
+    }
+
+    /** Whether the machine has an FE storage that recipes give to. */
+    public static boolean makesEnergy(MBDMachine machine) {
+        return hasEnergy(machine, IO.OUT);
+    }
+
+    private static boolean hasEnergy(MBDMachine machine, IO io) {
         for (ITrait trait : machine.getAdditionalTraits()) {
             if (trait instanceof ForgeEnergyCapabilityTrait energy
-                    && energy.getRecipeHandlerTraits().stream().anyMatch(h -> h.getHandlerIO() == IO.IN)) {
+                    && energy.getRecipeHandlerTraits().stream().anyMatch(h -> h.getHandlerIO() == io)) {
                 return true;
             }
         }
@@ -132,12 +142,21 @@ public final class MachineEnergy {
 
     /** FE per tick the running recipe takes; 0 while none runs. */
     public static int use(MBDMachine machine) {
+        return perTick(machine, IO.IN);
+    }
+
+    /** FE per tick the running recipe gives; 0 while none runs. */
+    public static int made(MBDMachine machine) {
+        return perTick(machine, IO.OUT);
+    }
+
+    private static int perTick(MBDMachine machine, IO io) {
         RecipeLogic logic = machine.getRecipeLogic();
         MBDRecipe recipe = logic.getLastRecipe();
         if (!logic.isWorking() || recipe == null) {
             return 0;
         }
-        List<Content> contents = recipe.inputs.get(ForgeEnergyRecipeCapability.CAP);
+        List<Content> contents = (io == IO.IN ? recipe.inputs : recipe.outputs).get(ForgeEnergyRecipeCapability.CAP);
         if (contents == null) {
             return 0;
         }
@@ -164,16 +183,17 @@ public final class MachineEnergy {
     }
 
 
-    /** Adds the energy tab (bottom left) to the screen of a machine that takes FE. */
+    /** Adds the energy tab (bottom left) to the screen of a machine that takes or makes FE. */
     static void add(UIElement root, MBDMachine machine) {
-        if (!takesEnergy(machine)) {
+        if (!takesEnergy(machine) && !makesEnergy(machine)) {
             return;
         }
+        String now = takesEnergy(machine) ? "fabcore.machine.energy.using" : "fabcore.machine.energy.making";
         graphTab(root, "fabcore:energy_tab", "fabcore.machine.tab.energy", "fab-energy-handle", "fab-energy-panel", null,
                 () -> data(machine), List.of(
-                        (tag, values) -> Component.translatable("fabcore.machine.energy.using", fe(tag.getInt("current"))),
+                        (tag, values) -> Component.translatable(now, fe(tag.getInt("current"))),
                         (tag, values) -> Component.translatable("fabcore.machine.energy.peak", fe(max(values)))),
-                tag -> Component.translatable("fabcore.machine.energy.using", fe(tag.getInt("current"))));
+                tag -> Component.translatable(now, fe(tag.getInt("current"))));
     }
 
     static int max(int[] values) {

@@ -8,8 +8,11 @@ Usage: see examples/stage2_3_machines.py. A machine is a dict:
     name        'smelting_pit' -> ID fabcore:smelting_pit
     layers      list over y (bottom first) of lists over z (front first, z = 0 is the front facing north) of strings
                 over x (index 0 = west). One character per block, looked up in `key`.
-    key         char -> 'C' (controller), 'any' (any block, also air), 'rotation' (the machine's Create input),
-                or a block ID ('fabcore:fire_bricks', 'minecraft:stone_bricks'), proxied while formed
+    key         char -> 'C' (controller), 'any' (any block, also air), 'air' (must stay empty), 'rotation' (the machine's
+                Create input), or a block ID ('fabcore:fire_bricks', 'minecraft:stone_bricks'), proxied while formed; a
+                tuple of block IDs takes any of them (the first one is shown), only for machines with `visible`
+    repeat      (y, min, max) (optional): the layer y may be built min to max times. MBD2 matches it greedily, so the
+                layer above must not match it as well: keep its inside 'air' if the next layer is solid
     traits      list of trait dicts: {'type': 'item'|'fluid'|'chemical'|'energy', 'name', 'io': 'IN'|'OUT',
                 'slots' (item) | 'tanks' and 'capacity' (fluid, chemical) | 'capacity' (energy, FE),
                 'filter': [ids] (optional)}
@@ -37,6 +40,7 @@ from nbtio import B, I, S, Tag, deep
 
 TPL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'templates')
 ANY = 'built-in(built-in:any)'
+AIR = 'built-in(built-in:air)'
 # Recipe entry kind -> name of MBD2's recipe capability (key in a recipe's inputs/outputs, part of the slot IDs)
 RECIPE_CAPABILITIES = {'item': 'item', 'fluid': 'fluid', 'chemical': 'mek_chemical', 'energy': 'forge_energy'}
 
@@ -368,10 +372,11 @@ class Generator:
         `connected` is a casing with connected textures: Fab Core sets its block state formed=true while it is part of
         a formed structure, so the predicate takes both states."""
         if visible and block != 'rotation':
-            ns, path = block.split(':')
-            file = f'visible_{ns}_{path}.predicate.nbt'
+            blocks = block if isinstance(block, tuple) else (block,)
+            ns, path = blocks[0].split(':')
+            file = f'visible_{ns}_{path}{"_variants" if len(blocks) > 1 else ""}.predicate.nbt'
             p = deep(self.templates['pred_states'])
-            states = [C({'Name': S(block)})]
+            states = [C({'Name': S(b)}) for b in blocks]
             if block in connected:
                 states.append(C({'Name': S(block), 'Properties': C({'formed': S('true')})}))
             p['data']['states'] = L(10, states)
@@ -626,9 +631,15 @@ class Generator:
         hatches = m.get('hatches')
         for ch in chars:
             block = m['key'][ch]
+            if block == 'air':
+                # Not MBD2's built-in air: that reads the world instead of the snapshot of the structure check, which
+                # runs on another thread, and the machine never forms by itself (MBD2 21.1.3, seen in a game test).
+                block = 'minecraft:air'
             pred = ANY if block in ('C', 'any') else self.predicate(block, name, m.get('visible', False),
                                                                     m.get('connected', ()))
             preds = [pred]
+            if block == 'any' and m.get('repeat'):
+                preds.append(AIR)  # MBD2 21.1.3 does not track cells that are only 'any' (SKILL.md: Repeated aisles)
             if hatches and (block == hatches['casing'] or block in hatches.get('also', ())):
                 preds += self.hatch_predicates(hatches['stage'])
             holders.append(C({'predicates': L(8, [S(p) for p in preds]), 'facing': S('north'),
@@ -644,7 +655,11 @@ class Generator:
         ph['pattern'] = Tag(11, pattern)
         ph['x'], ph['y'], ph['z'] = I(xs), I(ys), I(zs)
         data['layer_axis'] = S('Y')
-        data['aisle_repetitions'] = Tag(11, [1] * (2 * ys))
+        repetitions = [1] * (2 * ys)
+        if m.get('repeat'):
+            y, least, most = m['repeat']
+            repetitions[2 * y:2 * y + 2] = [least, most]
+        data['aisle_repetitions'] = Tag(11, repetitions)
 
         d = data['definition']
         d['id'] = S(f'fabcore:{name}')

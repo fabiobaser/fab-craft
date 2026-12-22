@@ -845,6 +845,45 @@ def boiler():
     return c
 
 
+def jumbo_dynamo():
+    """Edison's Jumbo: the flywheel of the steam engine on the left, on the right the long field magnets, two copper
+    coils above one another in an iron yoke with the armature between them, and a glowing bulb on top."""
+    c = Controller('jumbo_dynamo', 122)
+    industrial(c, 4)
+
+    def coil(x, y):
+        col = hexc(('#e2895a', '#c56b3f', '#8c4426')[x % 3])
+        return shade(col, 0.8) if y == 3 else shade(col, 1.1) if y == 0 else col
+    c.paint('coil', 8, 4, coil)
+    c.noise('iron', 16, 9, ['#6a6560', '#625d58'], 0.05, ['#8a857f'])
+    c.noise('dark', 16, 2, ['#3a3734', '#34312e'])
+
+    def wheel(dx, dy, dist):
+        if dist > 3.2:
+            return hexc('#8a857f')
+        if dist < 1.2:
+            return hexc('#c3cad2')
+        return hexc('#77726c') if abs(dx) < 0.9 or abs(dy) < 0.9 else hexc('#1e1c1b')
+    c.round_image('wheel', 10, wheel)
+    c.noise('rim', 16, 9, ['#77726c', '#6e6963'])
+
+    def armature(dx, dy, dist):
+        return hexc('#e6ebf1') if dist < 0.8 else hexc('#b3b9c1') if int(dx + dy + 8) % 2 else hexc('#8a4a2c')
+    c.round_image('armature', 6, armature)
+    c.noise('bulb', 4, 4, ['#fff3a0', '#ffe680', '#fffbe0'])
+    c.flat('socket', 4, 2, '#b8823a')
+    c.f('bed', 1.5, 1, 14.5, 2.5, 1.8, 'iron')
+    c.disc('wheel', 4.6, 6.6, 4, 1.6, 'rim', image='wheel')
+    c.f('coil_low', 8.8, 3, 13.4, 5.4, 1.8, 'coil')
+    c.f('coil_high', 8.8, 8, 13.4, 10.4, 1.8, 'coil')
+    c.f('yoke', 13.4, 2.5, 14.8, 11, 2, 'iron')
+    c.disc('armature', 10.6, 6.7, 1.7, 1.4, 'rim', image='armature')
+    c.f('shaft', 5, 6.3, 9.2, 7.1, 1, 'dark')
+    c.f('socket', 9.7, 10.4, 11.5, 11.4, 1.2, 'socket')
+    c.f('bulb', 9.3, 11.4, 11.9, 14, 1.6, 'bulb', glow=15)
+    return c
+
+
 # ================================================================ stage 5: steel
 
 def ball_mill():
@@ -1570,7 +1609,7 @@ def packaging_line():
 MACHINES = {f.__name__: f for f in (
     wooden_sluice, stamp_mill, clay_kiln, washing_trommel, jig_table, smelting_pit, crucible_furnace, foundry,
     edge_runner_mill, roasting_kiln, lime_kiln, bloomery, hammer_mill,
-    jaw_crusher, sinter_plant, coking_oven, blast_furnace, bessemer_converter, steam_hammer, blowing_engine, boiler,
+    jaw_crusher, sinter_plant, coking_oven, blast_furnace, bessemer_converter, steam_hammer, blowing_engine, boiler, jumbo_dynamo,
     ball_mill, leaching_plant, calciner, electrolytic_cell, extrusion_press,
     magnet_separator, slag_furnace, chlorinator, kroll_reactor, vacuum_remelter, rolling_mill,
     arc_furnace, carbon_oven, resin_reactor, siemens_reactor, crystal_puller, autoclave,

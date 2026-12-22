@@ -12,15 +12,20 @@ import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineOnRecipe
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineRecipeModifyEvent;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineTickEvent;
 import com.lowdragmc.mbd2.api.recipe.MBDRecipeType;
+import com.mojang.serialization.Codec;
 import dev.fabmods.core.FabCore;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.function.Consumer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
@@ -58,13 +63,20 @@ public final class MachineSettings {
     }
 
     /** What the void mode destroys; {@code capability} is a part of the class name of MBD2's recipe capability. */
-    public enum Void {
+    public enum Void implements StringRepresentable {
         ITEMS("Item"), FLUIDS("Fluid"), CHEMICALS("Chemical");
+
+        public static final Codec<Void> CODEC = StringRepresentable.fromEnum(Void::values);
 
         final String capability;
 
         Void(String capability) {
             this.capability = capability;
+        }
+
+        @Override
+        public String getSerializedName() {
+            return name().toLowerCase(Locale.ROOT);
         }
 
         public String key() {
@@ -102,8 +114,10 @@ public final class MachineSettings {
         return modes[Math.floorMod(read(machine).getInt(REDSTONE), modes.length)];
     }
 
+    /** Whether the machine voids the kind: as the player set it, else as {@link MachineDefaults} says. */
     public static boolean voids(MBDMachine machine, Void type) {
-        return read(machine).getBoolean(type.key());
+        CompoundTag settings = read(machine);
+        return settings.contains(type.key()) ? settings.getBoolean(type.key()) : MachineDefaults.voids(machine, type);
     }
 
     /** The ID of the locked recipe, or null. */
@@ -120,6 +134,9 @@ public final class MachineSettings {
     /** The settings as the screen shows them, with whether a recipe runs now. */
     static CompoundTag data(MBDMachine machine) {
         CompoundTag tag = read(machine).copy();
+        for (Void type : Void.values()) {
+            tag.putBoolean(type.key(), voids(machine, type));
+        }
         tag.putBoolean(RUNNING, machine.getRecipeLogic().isWorking());
         return tag;
     }
@@ -159,7 +176,8 @@ public final class MachineSettings {
     }
 
     public static void toggleVoid(MBDMachine machine, Void type) {
-        edit(machine, s -> s.putBoolean(type.key(), !s.getBoolean(type.key())));
+        boolean voids = !voids(machine, type);
+        edit(machine, s -> s.putBoolean(type.key(), voids));
         // The last recipe may be a copy with voided outputs, or one that should now void: search again.
         machine.getRecipeLogic().markLastRecipeDirty();
     }
@@ -259,8 +277,10 @@ public final class MachineSettings {
         if (voidsAny(machine)) {
             voidWaitingOutputs(machine);
         }
+        // Right after a run too: a machine with short recipes (the Jumbo Dynamo's take one tick) must not pause between two.
+        boolean finished = FINISHED.remove(machine);
         if (voidsAny(machine) && machine.getRecipeLogic().isIdle() && allowed(machine)
-                && machine.getOffsetTimer() % SEARCH_INTERVAL == 0) {
+                && (finished || machine.getOffsetTimer() % SEARCH_INTERVAL == 0)) {
             searchVoiding(machine);
         }
     }
@@ -280,6 +300,7 @@ public final class MachineSettings {
         }
         if (voidsAny(machine)) {
             machine.getRecipeLogic().markLastRecipeDirty();
+            FINISHED.add(machine);
         }
     }
 
@@ -350,6 +371,8 @@ public final class MachineSettings {
 
     /** Ticks between two searches of {@link #searchVoiding}, like MBD2's own search while the machine is idle. */
     static final int SEARCH_INTERVAL = 5;
+    /** Machines with a void mode on that finished a recipe since their last tick (server only). */
+    private static final Set<MBDMachine> FINISHED = Collections.newSetFromMap(new WeakHashMap<>());
 
     /**
      * MBD2's recipe search leaves out every recipe whose outputs do not fit, before the void mode can take them out.

@@ -18,7 +18,8 @@ That heat is enough for two things. Clay that is fired turns into hard, heat-pro
 the clay minerals fuse. And copper, which melts at 1085 °C, can be won from a rich, clean ore concentrate with charcoal,
 which takes the oxygen out of the copper ore.
 
-In the game, the kiln burns <Item id="minecraft:charcoal" />. While it works, flames flicker in the fire mouth, the
+In the game, the kiln burns <Item id="minecraft:charcoal" />, <Item id="minecraft:coal" /> or
+<Item id="ftbmaterials:coal_coke_gem" />. While it works, flames flicker in the fire mouth, the
 spy holes and the chimney throat glow, and smoke rises from the chimney.
 
 ## Crafting
@@ -53,7 +54,8 @@ neck. The controller is the fire mouth with an iron door. While working, the fir
 
 - 1 input slot
 - 1 output slot
-- 1 fuel slot for <Item id="minecraft:charcoal" />; one charcoal burns for 40 s
+- 1 fuel slot for <Item id="minecraft:charcoal" /> or <Item id="minecraft:coal" /> (40 s each) or
+  <Item id="ftbmaterials:coal_coke_gem" /> (80 s)
 
 ## Recipes
 

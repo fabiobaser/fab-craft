@@ -10,7 +10,7 @@ them into molten bronze, and the [Foundry](./foundry.md), the gate machine of th
 moulds.
 
 The machines are built from <Item id="fabcore:copper_bound_planks" /> and <Item id="fabcore:fire_bricks" />. The
-furnaces burn charcoal and work faster with Compressed Air, but they also work without it.
+furnaces burn charcoal, coal or coke and work faster with Compressed Air, but they also work without it.
 
 The [Coagulation Vat](./coagulation-vat.md) turns the latex of the Rubber Dandelion, a crop of Fab Crops, into <Item id="fabcore:raw_rubber" />. It needs neither fuel nor power, only time.
 

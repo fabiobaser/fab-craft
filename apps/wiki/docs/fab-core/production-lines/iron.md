@@ -21,7 +21,7 @@ The number after the machine is its stage.
 - **Per ingot:** one raw iron gives 1.25 ground ore on average, so 1.6 raw iron make one bloom and two ingots: about
   0.8 raw iron per ingot. Each bloom also takes half a calcite.
 - **Power:** the Stamp Mill, the Wooden Sluice, the Edge Runner Mill and the Hammer Mill turn with Create rotation; the kilns and the
-  Bloomery burn charcoal. Compressed Air makes the Bloomery faster (12 s instead of 20 s).
+  Bloomery burn charcoal, coal or coke. Compressed Air makes the Bloomery faster (12 s instead of 20 s).
 - **Plates:** the Hammer Mill also hammers iron, copper and bronze ingots into plates.
 
 Iron plates make the <Item id="fabcore:riveted_iron_casing" /> of stage 4, and Quicklime with Fire Bricks makes

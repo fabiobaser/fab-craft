@@ -60,6 +60,9 @@ def foundry_recipes():
     return out
 
 
+# what the furnaces of stages 1 to 3 burn, in ticks: coke burns twice as long
+PRIMITIVE_FUEL = [('minecraft:charcoal', 800), ('minecraft:coal', 800), ('ftbmaterials:coal_coke_gem', 1600)]
+
 MACHINES = [
     # ------------------------------------------------------------ stage 2
     dict(name='washing_trommel', title='Washing Trommel', wood=True,
@@ -173,6 +176,8 @@ def build(gen, instance, repo, machines, models):
     tmp = os.path.join(instance, 'ldlib2', 'export_tmp')
     for m in machines:
         name = m['name']
+        if m.get('fuel') is True:
+            m = dict(m, fuel={'type': 'charcoal_fuel', 'items': [item for item, _ in PRIMITIVE_FUEL]})
         if f'machine.{name}' in sounds and 'machine_sound' not in m:  # its ElevenLabs sound (sound-prompts.md)
             m = dict(m, machine_sound=f'fabcore:machine.{name}')
         gen.machine(m)
@@ -180,6 +185,8 @@ def build(gen, instance, repo, machines, models):
         lang[f'recipe_type.fabcore.{name}'] = m['title']
         if 'rotation' in m:
             lang[f'block.fabcore.{name}_input'] = f'{m["title"]} Rotation Input'
+        if name not in models:  # its blocks stay visible: no formed model
+            continue
         folder = os.path.join(repo, 'mods', 'fab-core', 'src', 'main', 'mbd2', name)
         os.makedirs(folder, exist_ok=True)
         bb = os.path.join(folder, f'{name}.bbmodel')
@@ -203,7 +210,7 @@ def build(gen, instance, repo, machines, models):
 
 def main(instance, repo, only):
     gen = Generator(instance)
-    gen.fuel_type('charcoal_fuel', [('minecraft:charcoal', 800)])
+    gen.fuel_type('charcoal_fuel', PRIMITIVE_FUEL)
     build(gen, instance, repo, [m for m in MACHINES if not only or m['name'] in only], stage2_3_models.MACHINES)
 
 

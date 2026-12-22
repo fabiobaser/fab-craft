@@ -87,12 +87,14 @@ crafted once and not used up.
 From stage 4 on, the controllers of the machines need the components of their stage, so each stage builds on the
 parts of the one before. Only parts that exist before a machine is needed go into it: the steam machines that come
 before the first steel take Iron Bolts, Springs, Pressure Gauges and Redstone Control Modules, the parts of steel
-(Gearbox, Pressure Valve, Small Piston, Small Heat Exchanger) go into the machines of stage 5.
+(Gearbox, Pressure Valve, Small Piston, Small Heat Exchanger) go into the machines of stage 5, and
+some of them already into the Jumbo Dynamo.
 
 | Stage | Machines | Components in their controllers |
 |---|---|---|
 | 4 | Boiler, Blowing Engine, Jaw Crusher, Steam Hammer, Coking Oven, Sinter Plant, Rubber Mixing Mill, Vulcanizer | Iron Bolts, Spring, Pressure Gauge |
 | 4 | Blast Furnace, Bessemer Converter | Redstone Control Module, Pressure Gauge |
+| 4 | Jumbo Dynamo | Copper Coils, Magnetic Steel Rod, Gearbox, Pressure Gauge |
 | 5 | Cable Coater, Ball Mill, Leaching Plant, Calciner, Extrusion Press | Gearbox, Pressure Valve, Small Piston, Small Heat Exchanger, Redstone Control Module, Motor |
 | 5 | Electrolytic Cell | Vacuum Tubes as rectifiers |
 | 5 | Assembler | Analog Circuit, Motors, Conveyor Module |

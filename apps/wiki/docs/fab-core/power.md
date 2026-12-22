@@ -4,7 +4,8 @@ sidebar_position: 9
 since: "0.27.0"
 ---
 
-Fab Core makes no electricity. From stage 5 to stage 7 the power of the pack comes from the engines of
+The power of the pack grows in three steps. The first electricity comes from steam, with the
+[Jumbo Dynamo](./stage-4/jumbo-dynamo.md) of stage 4. From stage 5 to stage 7 it comes from the engines of
 **Mekanism Diesel Generators**, burning fuel that you pump and refine yourself. In the endgame the reactors of
 **Mekanism Generators** take over. Mekanism Universal Cables carry the power to the
 <Item id="fabcore:energy_input_hatch" /> of each machine.
@@ -25,7 +26,8 @@ stage:
 
 | Stage | Power source | FE/t at full load | Fuel at full load |
 |---|---|---|---|
-| 1 to 4 | none: charcoal, Create rotation and steam | – | – |
+| 1 to 3 | none: charcoal, coal and Create rotation | – | – |
+| 4 | [Jumbo Dynamo](./stage-4/jumbo-dynamo.md) | 1,024 | 40 mB/t steam: one coal lasts 20 s |
 | 5 | Inline-6 diesel genset | 8,192 | 4.0 mB/t diesel |
 | 6 | V8 diesel genset | 16,384 | 7.2 mB/t diesel |
 | 6 | V12 two-stroke genset | 32,768 | 12.8 mB/t diesel, from the oil refinery line |
@@ -38,27 +40,37 @@ stage:
 
 An engine burns fuel for the power the cable takes, but never less than 15 % of its full-load use, even at idle.
 
+## Stage 4: electricity from steam
+
+<Since version="0.28.0" />
+
+The [Boiler](./stage-4/boiler.md) makes steam and the [Jumbo Dynamo](./stage-4/jumbo-dynamo.md) turns it into power and back
+into water, which returns to the Boiler. A Boiler with 2 middle layers runs one Jumbo Dynamo at full load; the largest one,
+with 4, runs two: 2,048 FE/t.
+
+Mekanism can make the same steam from electricity: a <Item id="mekanism:resistive_heater" /> on a Thermoelectric Boiler.
+That takes more power than the Jumbo Dynamo gives back, so use it for the steam machines and not to make power.
+
 ## Stage 5: the first diesel
 
-1. **Start-up power.** The refinery needs power before there is any diesel. Make it the small way:
-   <Item id="mekanismgenerators:heat_generator" />s burn charcoal or coal, and
-   <Item id="mekanismdieselgenerators:small_generator_1" />s turn Create rotation into power (16k SU give
-   200 FE/t). Collect it in a <Item id="mekanism:basic_energy_cube" />.
+1. **Start-up power.** The refinery needs power before there is any diesel. It comes
+   from the Jumbo Dynamos of stage 4. <Item id="mekanismgenerators:heat_generator" />s, which burn charcoal or
+   coal, and <Item id="mekanismdieselgenerators:small_generator_1" />s, which turn Create rotation into power
+   (16k SU give 200 FE/t), can help. Collect it in a <Item id="mekanism:basic_energy_cube" />.
 2. **Crude oil.** The <Item id="mekanismdieselgenerators:oil_pumpjack" /> pumps crude oil with 400 FE/t. Oil lies
    where it does in the real world: everywhere under deserts, in fields under badlands, seas, swamps, plains,
    savannas, tundra and taiga, never under mountains. A pumpjack gives 150 mB per second at a full deposit.
 3. **Diesel.** The <Item id="mekanismdieselgenerators:refinery" /> splits 250 mB of crude oil per second into
-   diesel, gasoline, kerosene and heavy fuel oil, so two pumpjacks feed one refinery. It draws 5,000 FE/t: more than
-   the start-up power gives, so let the Energy Cube fill and run the refinery in bursts until the first diesel is in
-   a tank. Each product leaves through its own port; keep each on its own pipe.
+   diesel, gasoline, kerosene and heavy fuel oil, so two pumpjacks feed one refinery. It draws 5,000 FE/t, but
+   with 8 Mekanism <Item id="mekanism:upgrade_energy" />s only a tenth of that: then two Jumbo Dynamos run it with both
+   pumpjacks. Without the upgrades, let the Energy Cube fill and run the refinery in bursts. Each product leaves through its own port; keep each on its own pipe.
 4. **The Inline-6.** The Inline-6 diesel genset is the power plant of stage 5. Craft its construction blocks
    (<Item id="mekanismdieselgenerators:cylinder_block" />, engine casings, generator windings, a radiator core,
    ports and a control panel), place them in its pattern and right-click one with the
    <Item id="mekanismdieselgenerators:genset_wrench" />. The
    <Item id="mekanismdieselgenerators:machine_blueprint" /> shows the pattern and builds it from your inventory.
-5. **Make the chain pay.** Once the engine runs, it powers its own pumpjacks and refinery. Give the refinery
-   Mekanism <Item id="mekanism:upgrade_energy" />s: with 8 it needs a tenth of the power. Without them the chain
-   burns more diesel than it makes. Gasoline, kerosene and heavy fuel oil pile up; the later engines burn them.
+5. **Make the chain pay.** Once the engine runs, it powers its own pumpjacks and refinery. Keep the
+   Energy Upgrades in the refinery: without them the chain burns more diesel than it makes. Gasoline, kerosene and heavy fuel oil pile up; the later engines burn them.
 6. **Oil.** Engines use oil while they run. Without oil, or above 100 °C, a part breaks and the engine stops until it
    gets a new one. Top it up with <Item id="mekanismdieselgenerators:engine_oil" /> cans, or blend engine oil
    from heavy fuel oil in the <Item id="mekanismdieselgenerators:oil_blender" />.
