@@ -7,6 +7,7 @@ Fab Core holds what more than one mod of the modpack could use. This file is the
 | Primitive stages, The steam stage, Boiler, stages 4–7, casings, Rubber | [decisions/stages.md](decisions/stages.md) |
 | Multiblocks, machine screen, Stamp Mill, Wooden Sluice, Clay Kiln | [decisions/multiblocks.md](decisions/multiblocks.md) |
 | Hatch rework, auto IO, AE2 hatches, Debug Hatch | [decisions/hatches.md](decisions/hatches.md) |
+| Applied Energistics 2 and its addons in the stages, disabled items | [decisions/ae2.md](decisions/ae2.md) |
 | Exhaust | [decisions/exhaust.md](decisions/exhaust.md) |
 | Technical components, Component recipes, Chip production | [decisions/components.md](decisions/components.md) |
 | Ore routes of the unified metals, platinum route | [decisions/ore-routes.md](decisions/ore-routes.md) |

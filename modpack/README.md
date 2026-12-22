@@ -84,6 +84,30 @@ materials, the FTB Materials metals (through their `c:` tags) and its own metals
 - **Steel:** Forgeweave's steel is a duplicate that FTB Materials unifies; its tabs are in `UNIFIED_TABS`.
   `kubejs/server_scripts/forgeweave.js` removes its hand crafting of steel plates, gears, rods, wires and dusts.
 
+## Applied Energistics 2
+
+`kubejs/server_scripts/ae2.js` ties the key devices of AE2 and its addons to the components of stages 5 to 7. The guide
+book page is `kubejs/assets/fabcore/guides/fabcore/guide/applied_energistics.md` (in the pack, because it names items of
+the addons). Change them together.
+
+## Disabled items
+
+Items of the AE2 addons (Advanced AE, AE2 Lightning Tech, ExtendedAE) that are too strong cannot be made and are hidden
+in EMI: Quantum Armor, Celestweave armor, the Electromagnetic Railgun, the infinite cells and the Overloaded
+Controllers, with the parts that serve only them. The same goes for all generators (Furnator, Magmator, Thermo
+Generator, Solar Panel, Reactor) and energy storage (Energy Cell, Ender Cell, Battery) of Powah, which would skip the
+pack's three power stages.
+
+- The list is `kubejs/startup_scripts/disabled_items.js`; `kubejs/server_scripts/disabled_items.js` removes the recipes
+  and `kubejs/client_scripts/disabled_items.js` hides the items.
+- Two sources are not recipes: Overload TNT made Mysterious Cells (`easterEgg.enabled = false` in
+  `config/ae2lt-common.toml`), and End City chests held Inactive Firmament Spirit Cores (switched off in
+  `kubejs/data/ae2lt/loot_modifiers/`).
+- **The page for the players:** the guide book page Disabled Items lists every disabled item, also the gear that
+  Forgeweave replaces. It is in `kubejs/assets/fabcore/guides/fabcore/guide/disabled_items.md` and not in Fab Core,
+  because it belongs to the pack and names items of mods that Fab Core does not need. Change it with every item that is
+  disabled or enabled again.
+
 ## A version for the players
 
 In Claude Code, `/publish-modpack` (optionally `patch`, `minor`, `major` or a version) does all of this.

@@ -1,0 +1,23 @@
+// Removes every recipe that makes a disabled item of the AE2 addons and Powah. The list is in startup_scripts/disabled_items.js.
+//
+// KubeJS may not know the outputs of the addons' own recipe types, so their recipes are also removed by ID. AE2
+// Lightning Tech names a recipe of its Lightning Assembly Chamber after the item it makes.
+
+const DISABLED_RECIPE_IDS = [
+  // The spirit cores of the Celestweave armor and the base of its modules
+  'ae2lt:firmament_conversion/inactive_firmament_spirit_core',
+  'ae2lt:firmament_conversion/overload_module_base',
+  'ae2lt:lightning_assembly/advanced_wireless_overloaded_controller_without_appflux',
+  'extendedae:water_cell',
+  'extendedae:cobblestone_cell',
+]
+
+ServerEvents.recipes(event => {
+  const ids = global.DISABLED_ADDON_ITEMS.filter(id => Item.exists(id))
+  ids.forEach(id => {
+    event.remove({ output: id })
+    if (id.startsWith('ae2lt:')) event.remove({ id: id.replace('ae2lt:', 'ae2lt:lightning_assembly/') })
+  })
+  DISABLED_RECIPE_IDS.forEach(id => event.remove({ id: id }))
+  console.info(`Removed the recipes of ${ids.length} disabled items of the AE2 addons and Powah`)
+})
