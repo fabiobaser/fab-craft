@@ -38,4 +38,5 @@ Mockup: [design/machine-projector](../design/machine-projector/README.md).
 ## Recipe dump
 
 - `/recipedump` replaces the RecipeDump mod; the wiki README describes the import.
-- **Open:** whether a smaller, committed dump is wanted for a published wiki (it is about 68 MB and not in version control); whether EMI's view of the machines replaces the wiki's `## Recipes` tables; the old RecipeDump jar in the Viewer instance clashes with Fab Core's command.
+- The imported recipe dump of the wiki (`apps/wiki/static/recipes/`) is always committed, so that the published wiki has it.
+- **Open:** whether EMI's view of the machines replaces the wiki's `## Recipes` tables; the old RecipeDump jar in the Viewer instance clashes with Fab Core's command.

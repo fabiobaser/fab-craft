@@ -25,7 +25,7 @@ Set `WIKI_BASE_URL` (for example `/fab-mods/`) when the site is not served from 
 | `plugins/item-pages.ts` | Writes a page per item to `docs/<mod>/items/` when the wiki starts (not in version control) |
 | `plugins/recipes.ts` | Reads the recipes for the item pages |
 | `plugins/dump-recipes.ts` | Turns the imported recipe dump into recipes for the item pages |
-| `scripts/import-recipes.mjs` | Copies a recipe dump of Fab Core's `/recipedump` into `static/recipes/` (not in version control) |
+| `scripts/import-recipes.mjs` | Copies a recipe dump of Fab Core's `/recipedump` into `static/recipes/` (committed, the published wiki needs it) |
 | `src/pages/recipes.tsx`, `src/components/RecipeViewer/`, `src/lib/recipe-viewer/` | The Recipe Viewer |
 | `plugins/quests.ts`, `src/pages/quests.tsx`, `src/components/QuestBook/` | The Quest Book (`/quests`): the FTB Quests book of the modpack (`modpack/overrides/config/ftbquests/quests`) with chapters, dependency lines, descriptions, tasks and rewards. The development server reloads it when a file of the book changes |
 | `plugins/vanilla.ts` | Extracts Minecraft's own models and textures from the client jar |
@@ -134,7 +134,7 @@ The recipes come from Fab Core's client command `/recipedump` (needs EMI):
    and the recipes of their ingredients down to raw materials (`-- --all` keeps all), and only the icons they show.
 3. Restart `npm start`, so that the item pages read the new dump.
 
-`static/recipes/` is not in version control. Without it the Recipe Viewer says that there is no dump, and the item pages
+Commit `static/recipes/` after each import: the published wiki is built from the repository. Without it the Recipe Viewer says that there is no dump, and the item pages
 use only the sources above. The Babel setup of Docusaurus compiles spread syntax loosely: write `Array.from(set)`, not
 `[...set]`, for a Set, Map or other iterator in browser code.
 

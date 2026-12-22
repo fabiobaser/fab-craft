@@ -30,7 +30,7 @@ Every mod has its pages in `apps/wiki/docs/<mod id>/`. The wiki reads mod names,
 - A page about something new gets `since: "<version>"` in its front matter; a new section of an existing page gets `<Since version="<version>" />` under its heading. Use the `mod_version` that will release it. The badge then shows "Coming in version ..." until that version is in `gradle.properties`.
 - A `<GameScene>` in a guide book page goes into the wiki page too, with its structure files in a `scenes/` folder next to the page (see the wiki README).
 - Every item gets a generated item page with **Made by** and **Used in**. Machine recipes for it come from the `## Recipes` tables of the machine pages, so keep those tables in the format the wiki README describes.
-- The Recipe Viewer (`/recipes`) and the item pages read a recipe dump of the playground instance, which `npm run import-recipes` copies into `apps/wiki/static/recipes/` (not in version control). Fab Core's `/recipedump` writes it; its format is in `apps/wiki/src/lib/recipe-viewer/dump.ts`.
+- The Recipe Viewer (`/recipes`) and the item pages read a recipe dump of the playground instance, which `npm run import-recipes` copies into `apps/wiki/static/recipes/`. That folder is always committed, because the published wiki needs it: after every new dump, import it and commit the folder. Fab Core's `/recipedump` writes it; its format is in `apps/wiki/src/lib/recipe-viewer/dump.ts`.
 - Run `npm run build` in `apps/wiki` to check the pages; it fails on broken links.
 
 ## Build
