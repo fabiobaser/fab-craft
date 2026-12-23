@@ -1,22 +1,23 @@
 ---
 navigation:
-  parent: stage-7.md
+  parent: machine_groups/chip_production.md
   title: Wet Bench
   icon: fabcore:wet_bench
-  position: 25
+  position: 8
 item_ids:
   - fabcore:wet_bench
+since: "0.24.0"
 ---
 
 # Wet Bench
 
-The Wet Bench etches the exposed pattern into the wafers: four Exposed Wafers become four Etched Wafers of the same type.
+The Wet Bench etches the exposed pattern into the wafers: four Exposed Wafers become four Etched Wafers of the same type. The acid it works with goes through skin as well. The archive recommends gloves.
 
 ## How it works
 
 After the exposure, a developer washes the lit photoresist away. Where the glass layer is now bare, hydrofluoric acid eats it away, while the resist protects the rest. A robot dips the wafers in their cassette from bath to bath: developer, rinse, acid, rinse.
 
-In the game, the Wet Bench runs on FE and takes Hydrofluoric Acid from Mekanism.
+The Wet Bench runs on FE and takes Hydrofluoric Acid from Mekanism.
 
 ## Crafting
 
@@ -57,3 +58,5 @@ Formed, the machine keeps its blocks. The Titanium Casing blocks join into one f
 | 4 <ItemLink id="fabcore:exposed_wafer" /> (Quantum) + 50 mB Hydrofluoric Acid | 4 <ItemLink id="fabcore:etched_wafer" /> (Quantum) | 10 s | 128 FE/t |
 
 Before: [Lithography Stepper](lithography_stepper.md) · After: [Ion Implanter](ion_implanter.md)
+
+Production lines: [Silicon and Chips](../lines/chips.md)

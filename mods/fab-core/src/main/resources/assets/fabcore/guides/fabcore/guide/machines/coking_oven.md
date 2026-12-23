@@ -1,16 +1,22 @@
 ---
 navigation:
-  parent: stage-4.md
+  parent: machine_groups/kilns.md
   title: Coking Oven
   icon: fabcore:coking_oven
-  position: 2
+  position: 4
 item_ids:
   - fabcore:coking_oven
+since: "0.10.0"
+since_sections:
+  Crafting: "0.18.0"
+  Exhaust: "0.20.0"
 ---
 
 # Coking Oven
 
 The Coking Oven bakes coal into coal coke, the fuel and reducing agent of the [Blast Furnace](blast_furnace.md).
+Coal burns.
+Coke burns hotter and cleaner, and it carries the weight of the ore above it without crumbling.
 
 ## How it works
 
@@ -22,7 +28,7 @@ Coke is better than coal in a blast furnace because it does not soften and melt 
 open bed through which the hot gas can rise, even under the weight of the whole furnace charge. With coke, blast
 furnaces could grow far larger than with charcoal.
 
-In the game, the oven needs no energy: as in a real coke oven, the coal heats itself. While it works, the seams of the
+The oven needs no energy: as in a real coke oven, the coal heats itself. While it works, the seams of the
 oven door glow and the peep holes flicker, and its fumes leave through the Exhaust Port (see [Exhaust](#exhaust)).
 
 ## Crafting
@@ -56,7 +62,7 @@ Formed, the machine keeps its blocks. The controller in front shows which machin
 ## Exhaust
 
 The Coking Oven's fumes leave through the Exhaust Port. Lead them away with an Exhaust Stack of Mekanism Diesel Generators
-in the open air, on the port or at the end of Exhaust Pipes, as for the [Boiler](boiler.md#exhaust). Otherwise they collect where they
+in the open air, on the port or at the end of Exhaust Pipes, see [Exhaust](../mechanics/exhaust.md). Otherwise they collect where they
 escape: everyone within 6 blocks gets Nausea, Weakness and Poison while the machine works.
 
 ## Inputs and outputs
@@ -75,3 +81,5 @@ Carbon black is for the [Rubber Mixing Mill](rubber_mixing_mill.md), coal tar fo
 [Vulcanizer](vulcanizer.md).
 
 Next: [Sinter Plant](sinter_plant.md), [Blast Furnace](blast_furnace.md)
+
+Production lines: [Steel](../lines/steel.md), [Rubber](../lines/rubber.md)

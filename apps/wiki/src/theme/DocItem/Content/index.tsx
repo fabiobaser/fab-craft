@@ -1,9 +1,10 @@
 import React, {type ReactNode} from 'react';
 import clsx from 'clsx';
 import {ThemeClassNames} from '@docusaurus/theme-common';
-import {useActivePlugin, useDoc} from '@docusaurus/plugin-content-docs/client';
+import {useDoc} from '@docusaurus/plugin-content-docs/client';
 import Heading from '@theme/Heading';
 import MDXContent from '@theme/MDXContent';
+import {useDocMod} from '@site/src/components/Since';
 import VersionBadge from '@site/src/components/VersionBadge';
 import {useModData} from '@site/src/lib/modData';
 import {useModelIcon} from '@site/src/lib/useModelIcon';
@@ -15,7 +16,7 @@ import {useModelIcon} from '@site/src/lib/useModelIcon';
  */
 export default function DocItemContent({children}: {children: ReactNode}): ReactNode {
   const {metadata, frontMatter, contentTitle} = useDoc();
-  const plugin = useActivePlugin();
+  const mod = useDocMod();
   const since = (frontMatter as {since?: string}).since;
   const showTitle = !frontMatter.hide_title && typeof contentTitle === 'undefined';
   const {items} = useModData();
@@ -36,7 +37,7 @@ export default function DocItemContent({children}: {children: ReactNode}): React
               <Heading as="h1">{metadata.title}</Heading>
             </div>
           ) : null}
-          {since && plugin ? <VersionBadge modId={plugin.pluginId} version={String(since)} /> : null}
+          {since && mod ? <VersionBadge modId={mod} version={String(since)} /> : null}
         </header>
       ) : null}
       <MDXContent>{children}</MDXContent>

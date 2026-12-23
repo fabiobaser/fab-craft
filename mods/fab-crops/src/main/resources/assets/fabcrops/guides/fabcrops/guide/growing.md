@@ -6,6 +6,7 @@ navigation:
   position: 20
 item_ids:
   - seed
+since: "0.3.0"
 ---
 
 # Growing and Harvesting
@@ -13,7 +14,7 @@ item_ids:
 A plant grows on its own as long as its chunk is loaded. Most crops need 8 minutes at Growth 1. Each more point of
 [Growth](genetics.md) makes them 25% faster. Plants without water or with too few nutrients grow slower, see [Soil](soil.md). So do plants infested by
 [weeds](weeds.md). With Mystical Agriculture, Growth Accelerators below the soil make plants faster, see
-[Mystical Agriculture](mystical-agriculture.md).
+[Mystical Agriculture](mystical-agriculture.md#growth-accelerators).
 
 **Right-click** a ripe plant to harvest it. The plant stays in the sticks, keeps its genome and starts to grow again. Each
 point of [Yield](genetics.md) above 1 gives 25% more items.

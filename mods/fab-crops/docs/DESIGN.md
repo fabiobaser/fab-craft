@@ -10,7 +10,7 @@ Look these up instead of writing them down here:
 
 | What | Where |
 |---|---|
-| How a mechanic works for the player | `apps/wiki/docs/fab-crops/<page>.md` |
+| How a mechanic works for the player | `src/main/resources/assets/fabcrops/guides/fabcrops/guide/<page>.md` |
 | All numbers and chances | `src/main/resources/data/fabcrops/fabcrops/settings/default.json` |
 | JSON formats | the codecs (`crop/Crop`, `breeding`, `Settings`) and the files in `src/main/resources/data` |
 | Fertilizers, free nutrients, growth accelerators | `data/fabcrops/data_maps/` |

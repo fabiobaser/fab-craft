@@ -4,12 +4,14 @@ navigation:
   title: Silicon and Chips
   icon: fabcore:processing_unit
   position: 8
+since: "0.26.0"
 ---
 
 # Silicon and Chips
 
-The longest line of Fab Core turns quartz into chips. It starts in [stage 6](../stage-6.md) with silicon, grows a single
-crystal and then takes the wafers through the nine steps of the chip production of [stage 7](../stage-7.md).
+The longest line of Fab Core turns quartz into chips. It starts with silicon, grows a single
+crystal and then takes the wafers through the nine steps of the chip production.
+No other line asks for as much.
 
 ## Silicon
 

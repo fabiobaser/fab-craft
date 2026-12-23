@@ -1,17 +1,21 @@
 ---
 navigation:
-  parent: stage-2.md
+  parent: machine_groups/smelting.md
   title: Smelting Pit
   icon: fabcore:smelting_pit
-  position: 3
+  position: 1
 item_ids:
   - fabcore:smelting_pit
+since: "0.9.0"
+since_sections:
+  Crafting: "0.18.0"
 ---
 
 # Smelting Pit
 
 The Smelting Pit melts copper and tin into liquid metal for the [Crucible Furnace](crucible_furnace.md) and the
 [Foundry](foundry.md).
+It is little more than a hole with a fire in it, and that is enough.
 
 ## How it works
 
@@ -21,7 +25,7 @@ still. Copper melts at 1085 °C and tin at only 232 °C, so both can be molten i
 crucible is reduced by the charcoal gases at the same time, and the molten metal collects at the bottom and is poured
 off.
 
-In the game, the pit burns <ItemLink id="minecraft:charcoal" />, <ItemLink id="minecraft:coal" /> or
+The pit burns <ItemLink id="minecraft:charcoal" />, <ItemLink id="minecraft:coal" /> or
 <ItemLink id="ftbmaterials:coal_coke_gem" />. Compressed Air makes it work faster, but it also works
 without. While it works, the fire in the front mouth flickers and the melt in the pot glows.
 
@@ -71,3 +75,5 @@ side. While working, the embers flicker and the melt glows.
 | <ItemLink id="ftbmaterials:tin_ingot" /> | 144 mB Molten Tin | 5 s |
 
 Before: [Jig Table](jig_table.md). Next: [Crucible Furnace](crucible_furnace.md), [Foundry](foundry.md)
+
+Production lines: [Bronze](../lines/bronze.md)

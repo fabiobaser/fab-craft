@@ -1,11 +1,12 @@
 ---
 navigation:
-  parent: stage-7.md
+  parent: machine_groups/chip_production.md
   title: Ion Implanter
   icon: fabcore:ion_implanter
-  position: 26
+  position: 9
 item_ids:
   - fabcore:ion_implanter
+since: "0.24.0"
 ---
 
 # Ion Implanter
@@ -16,7 +17,7 @@ The Ion Implanter dopes the etched wafers with phosphorus and boron, which makes
 
 An ion source turns phosphorus or boron into charged atoms. A strong magnet bends their beam and lets only the wanted atoms through, an electric field speeds them up, and they shoot into the wafer where the etched pattern leaves the silicon bare. Each kind of doping makes the silicon carry current in a different way; where both meet, a transistor forms.
 
-In the game, the Ion Implanter runs on FE and takes Phosphorus and Boron. Quantum wafers also need platinum.
+The Ion Implanter runs on FE and takes Phosphorus and Boron. Quantum wafers also need platinum.
 
 ## Crafting
 
@@ -56,3 +57,5 @@ Formed, the machine keeps its blocks. The Titanium Casing blocks join into one f
 | 4 <ItemLink id="fabcore:etched_wafer" /> (Quantum) + <ItemLink id="fabcore:phosphorus" /> + <ItemLink id="fabcore:boron" /> + 2 platinum nuggets | 4 <ItemLink id="fabcore:doped_wafer" /> (Quantum) | 30 s | 2048 FE/t |
 
 Before: [Wet Bench](wet_bench.md) · After: [Sputter Chamber](sputter_chamber.md)
+
+Production lines: [Silicon and Chips](../lines/chips.md)

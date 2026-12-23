@@ -1,16 +1,21 @@
 ---
 navigation:
-  parent: stage-6.md
+  parent: machine_groups/smelting.md
   title: Arc Furnace
   icon: fabcore:arc_furnace
-  position: 8
+  position: 7
 item_ids:
   - fabcore:arc_furnace
+since: "0.10.0"
+since_sections:
+  Crafting: "0.22.0"
+  Exhaust: "0.20.0"
 ---
 
 # Arc Furnace
 
 The Arc Furnace reduces quartz with coke to metallurgical silicon. It is the first machine of the silicon chain.
+It is loud, bright and greedy for current. There is no gentler way.
 
 ## How it works
 
@@ -25,7 +30,7 @@ SiO2 + 2 C → Si + 2 CO
 Liquid silicon collects at the bottom and is tapped. It is about 98 % pure: good enough for alloys and chemistry, but
 far too impure for chips. The [Siemens Reactor](siemens_reactor.md) purifies it.
 
-In the game, the Arc Furnace needs more power than any other machine. While it works, the arcs flicker, the electrodes
+The Arc Furnace needs more power than any other machine. While it works, the arcs flicker, the electrodes
 twitch, the tap glows and the status light pulses.
 
 ## Crafting
@@ -60,7 +65,7 @@ around the outside, and each block keeps its own pattern. The controller in fron
 ## Exhaust
 
 The Arc Furnace's fumes leave through the Exhaust Port. Lead them away with an Exhaust Stack of Mekanism Diesel Generators
-in the open air, on the port or at the end of Exhaust Pipes, as for the [Boiler](boiler.md#exhaust). Otherwise they collect where they
+in the open air, on the port or at the end of Exhaust Pipes, see [Exhaust](../mechanics/exhaust.md). Otherwise they collect where they
 escape: everyone within 5 blocks gets Nausea and Weakness while the machine works.
 
 ## Inputs and outputs
@@ -81,4 +86,6 @@ With bone meal in it the furnace makes Phosphorus, not silicon. Boric Acid comes
 [Leaching Plant](leaching_plant.md); Phosphorus and Boron dope silicon in the [Calciner](calciner.md) and the
 [Ion Implanter](ion_implanter.md).
 
-Before: [Vacuum Remelter](vacuum_remelter.md). Next: [Siemens Reactor](siemens_reactor.md)
+Next: [Siemens Reactor](siemens_reactor.md)
+
+Production lines: [Silicon and Chips](../lines/chips.md)

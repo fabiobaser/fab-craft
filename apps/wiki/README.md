@@ -16,13 +16,15 @@ Set `WIKI_BASE_URL` (for example `/fab-mods/`) when the site is not served from 
 
 | Path | Purpose |
 |---|---|
-| `mods.config.ts` | The mods of the wiki: URL id, folder in `mods/`, description, icon item |
-| `docs/<mod id>/` | The pages of a mod. The sidebar is made from this folder |
-| `docs/<mod id>/changelog.mdx` | The mod's version history, made from the pages |
+| `mods.config.ts` | The mods of the wiki: id, folder in `mods/`, place of its chapter in the guide |
+| `plugins/docs.ts` | Writes the guide books of all mods as one guide to `.generated/docs/guide/` (`/guide/`) and the item pages to `.generated/docs/items/` (`/items/`), both not in version control. The sidebar is made from the guide folder |
+| `plugins/guide-pages.ts` | Turns the GuideME pages of a mod into wiki pages, see [Writing pages](#writing-pages) |
+| `item-names.json` | Names of items of other mods for which the id gives a wrong name and the recipe dump has none, for example items the pack switches off |
+| `src/pages/changelog.tsx` | The version history of the mods (`/changelog`), made from the pages |
 | `plugins/mod-data.ts` | Reads name and version (`gradle.properties`), item names (lang files) and item icons from the mods, compiles the 3D scenes, collects the version history and writes the search index |
 | `plugins/blocks.ts` | Everything about blocks: models and textures of the mods and of Minecraft, block states, Fab Crops plants, formed machines (Blockbench files) |
 | `plugins/models.ts` | Resolves block models with their parents into elements and texture URLs |
-| `plugins/item-pages.ts` | Writes a page per item to `docs/<mod>/items/` when the wiki starts (not in version control) |
+| `plugins/item-pages.ts` | Makes a page per item |
 | `plugins/recipes.ts` | Reads the recipes for the item pages |
 | `plugins/dump-recipes.ts` | Turns the imported recipe dump into recipes for the item pages |
 | `scripts/import-recipes.mjs` | Copies a recipe dump of Fab Core's `/recipedump` into `static/recipes/` (committed, the published wiki needs it) |
@@ -34,13 +36,13 @@ Set `WIKI_BASE_URL` (for example `/fab-mods/`) when the site is not served from 
 | `src/components/GameScene.tsx` | Draws a compiled scene: turn, zoom, projection, layers, block names under the pointer |
 | `plugins/search-index.ts` | Splits each page into one search entry per section, as plain text |
 | `src/css/custom.css` | The look: dark zinc theme with Inter and JetBrains Mono, after the docs of Effect (effect.website) |
-| `src/components/` | Mod switcher, version badges, `Item`, `VersionHistory` |
-| `src/theme/` | Changes to the Docusaurus theme: mod switcher in the navbar, version badge under the page title, components every page can use, search |
+| `src/components/` | Version badges, `Item`, `VersionHistory` |
+| `src/theme/` | Changes to the Docusaurus theme: icons in the sidebar, version badge under the page title, components every page can use, search |
 
 ### Adding a mod
 
-1. Add an entry to `mods.config.ts`.
-2. Create `docs/<id>/index.md` (with `sidebar_label: Overview`) and copy `changelog.mdx` from another mod.
+Add an entry to `mods.config.ts`. Fab Core's guide book is the top level of the guide; the book of every other mod is one
+chapter in it, at the place `chapter` gives among the `position`s of Fab Core's pages.
 
 ## Block icons
 
@@ -53,8 +55,9 @@ title.
 
 Minecraft's own models and textures come from the Minecraft client jar that the Gradle build of the mods downloads
 (`~/.gradle/caches/neoformruntime/artifacts/minecraft_<version>_client.jar`, version from the root `gradle.properties`;
-`MINECRAFT_CLIENT_JAR` sets another path). The build extracts them once to `.generated/vanilla/`. So run a Gradle build
-of the mods once before the first wiki build; without the jar the wiki still builds, without Minecraft's blocks.
+`MINECRAFT_CLIENT_JAR` sets another path). Without that jar, for example on a build server, the build downloads it from
+Mojang. It extracts them once to `.generated/vanilla/`. If the download fails too, the wiki still builds, without
+Minecraft's blocks.
 `<Item id="minecraft:...">` in a page gets its icon from there too. Flat items (`item/generated`) stay flat.
 
 ## 3D scenes
@@ -72,8 +75,8 @@ A `<GameScene>` shows blocks in 3D, as in the GuideME books, and takes the same 
 
 | Tag | Meaning |
 |---|---|
-| `ImportStructure` | Blocks from a GuideME structure file (SNBT), relative to the page. Keep the files in a `scenes/` folder next to the page |
-| `Block` | One block. `id` with namespace, block state properties in `state` (`a=b,c=d`) |
+| `ImportStructure` | Blocks from a GuideME structure file (SNBT), relative to the page |
+| `Block` | One block. `id` with namespace, block state properties in `state` (`a=b,c=d`; in a guide page GuideME's `p:a="b"`) |
 | `BlockAnnotation` | Text shown when the pointer is on the block at `x`, `y`, `z`, which gets an outline |
 | `IsometricCamera` | Start view in degrees; default `yaw` 225, `pitch` 30 |
 
@@ -94,11 +97,10 @@ In the browser:
 
 ## Item pages
 
-Every item and block of a mod (`item.<mod id>.*` and `block.<mod id>.*` in its lang file) gets a page under **Items** in
-the sidebar, `/<mod>/items/<item>`, with its id, its tags, the pages that list it under `items`, and two lists of
-recipes: **Made by** and **Used in**. `<Item>` links to these pages. The pages are written to `docs/<mod>/items/` each
-time the wiki starts or builds; that folder is not in version control, so do not edit it. A new item needs a restart of
-`npm start`.
+Every item and block of a mod (`item.<mod id>.*` and `block.<mod id>.*` in its lang file) gets a page,
+`/items/<mod>/<item>`, listed under **Items** in the navbar, with its id, its tags, the pages that list it under `items`, and two lists of
+recipes: **Made by** and **Used in**. `<Item>` links to these pages. The pages are made each
+time the wiki starts or builds.
 
 The recipes come from:
 
@@ -140,53 +142,49 @@ use only the sources above. The Babel setup of Docusaurus compiles spread syntax
 
 ## Search
 
-The search button in the navbar, `Ctrl K` (`⌘ K`) or `/` opens a search over all mods, with hits of the open mod first.
+The search button in the navbar, `Ctrl K` (`⌘ K`) or `/` opens a search over the guide and the item pages.
 It runs in the browser with [MiniSearch](https://github.com/lucaong/minisearch): the build writes `search-index.json`
 with one entry per page intro and per `##`/`###` section, and the dialog loads it when it opens for the first time. New
 pages are found without any further step.
 
 ## Writing pages
 
-A page is a Markdown (MDX) file. Its title is in the front matter, so it has no `#` heading:
+Write pages in the guide books, `mods/<mod>/src/main/resources/assets/<mod id>/guides/<mod id>/guide/`; what only the
+modpack has goes into the same path below `modpack/overrides/kubejs/assets/`. The wiki makes its pages from them, and the
+development server follows changes. Text must fit both, so no "this book" or "this wiki".
 
-```md
----
-title: Vacuum Freezer
-sidebar_position: 7
-since: "1.1.0"
-items:
-  - fabcore:vacuum_freezer
----
-
-The Vacuum Freezer cools ...
-```
-
-| Front matter | Meaning |
+| In the guide page | In the wiki |
 |---|---|
-| `title` | Page title |
-| `sidebar_label` | Shorter name in the sidebar, if needed |
-| `sidebar_position` | Order in the sidebar |
-| `since` | The version of the mod that added it. Shows "Added in version 1.1.0" under the title, or "Coming in version 1.1.0" while the mod's `mod_version` is older. Always in quotes |
-| `items` | Items and blocks the page is about. `<Item>` links to this page |
+| `navigation`: `title`, `position`, `icon` | Title, place and icon in the sidebar |
+| `navigation`: `parent` | Folder, and with it the URL: a page with pages below it is the folder's overview. Changing a parent changes the URL |
+| `item_ids` | `items`: `<Item>` links to this page |
+| `since`, `since_sections` | Version badges, see below. The game ignores them |
+| `# Heading` | Left out, the wiki shows the title |
+| `<ItemLink>`, `<ItemImage>` | `<Item>`, `<Item iconOnly>` |
+| `<RecipeFor>`, `<GameScene>`, `<Block>` | The wiki's component of the same name |
+| `<SubPages />` | A list of links |
+| Links, images, structure files | Point to the wiki page, or are copied next to it |
 
-Folders are categories: `index.md` in a folder is the category's page, `_category_.json` gives its label and position.
+A link, parent, image or structure file that does not exist fails the build. Another GuideME tag needs a conversion in
+`plugins/guide-pages.ts` or a component in `src/theme/MDXComponents.tsx`.
 
 ### Versions
 
-- A new page about a new feature gets `since` with the version that will release it.
-- A section added to an existing page gets a `<Since>` tag on its own line under its heading:
+- A new page about a new feature gets `since` with the version that will release it. It shows "Added in version 1.1.0"
+  under the title, or "Coming in version 1.1.0" while the mod's `mod_version` is older. Always in quotes.
+- A section added to an existing page gets a line under `since_sections`, with its heading as in the page:
 
-  ```md
-  ## Vacuum mode
-
-  <Since version="1.1.0" />
+  ```yaml
+  since: "1.0.0"
+  since_sections:
+    Vacuum mode: "1.1.0"
   ```
 
-- Both appear in the mod's version history automatically.
+- Both appear in the version history automatically.
 
 ### Components
 
-These work in every page without an import:
+These work in every generated page without an import:
 
 | Component | Shows |
 |---|---|
@@ -196,6 +194,4 @@ These work in every page without an import:
 | `<Since version="1.1.0" />` | Version badge for a section |
 | `<DocCardList />` | Cards of the pages in a category, in its `index.md` |
 | `<GameScene>` | 3D scene of blocks, see [3D scenes](#3d-scenes) |
-| `<VersionHistory />` | The version history of the mod |
 
-Links between pages are relative paths to the Markdown files, for example `[Converter](./converter.md)`.

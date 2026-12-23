@@ -1,17 +1,23 @@
 ---
 navigation:
-  parent: stage-4.md
+  parent: machine_groups/kilns.md
   title: Sinter Plant
   icon: fabcore:sinter_plant
-  position: 3
+  position: 5
 item_ids:
   - fabcore:sinter_plant
+since: "0.10.0"
+since_sections:
+  Crafting: "0.18.0"
+  Exhaust: "0.20.0"
 ---
 
 # Sinter Plant
 
 The Sinter Plant bakes fine iron ore into porous lumps of sinter, the best feed for the
 [Blast Furnace](blast_furnace.md).
+Dust thrown
+straight into the furnace would choke it.
 
 ## How it works
 
@@ -23,7 +29,7 @@ their edges into a hard, porous cake, which breaks into lumps when the pallets t
 
 Lime in the sinter is useful later: it is already mixed into the ore, so it melts into slag in the furnace more easily.
 
-In the game, the Sinter Plant needs no electricity: Compressed Air from the [Blowing Engine](blowing_engine.md) draws
+The Sinter Plant needs no electricity: Compressed Air from the [Blowing Engine](blowing_engine.md) draws
 the fire through the bed. While it works, the pallets run along the strand, the drive sprocket turns and the ignition
 hood glows.
 
@@ -55,7 +61,7 @@ around the outside, and each block keeps its own pattern. The controller in fron
 ## Exhaust
 
 The Sinter Plant's fumes leave through the Exhaust Port. Lead them away with an Exhaust Stack of Mekanism Diesel Generators
-in the open air, on the port or at the end of Exhaust Pipes, as for the [Boiler](boiler.md#exhaust). Otherwise they collect where they
+in the open air, on the port or at the end of Exhaust Pipes, see [Exhaust](../mechanics/exhaust.md). Otherwise they collect where they
 escape: everyone within 5 blocks gets Nausea and Weakness while the machine works.
 
 ## Inputs and outputs
@@ -70,5 +76,6 @@ escape: everyone within 5 blocks gets Nausea and Weakness while the machine work
 |---|---|---|
 | 4 <ItemLink id="fabcore:iron_ore_fines" /> + <ItemLink id="fabcore:quicklime" /> + <ItemLink id="ftbmaterials:coal_coke_dust" /> + 200 mB Compressed Air | 3 <ItemLink id="fabcore:iron_sinter" /> | 10 s |
 
-Before: [Jaw Crusher](jaw_crusher.md), [Coking Oven](coking_oven.md), [Lime Kiln](lime_kiln.md). Next:
-[Blast Furnace](blast_furnace.md)
+Before: [Jaw Crusher](jaw_crusher.md), [Coking Oven](coking_oven.md), [Lime Kiln](lime_kiln.md). Next: [Blast Furnace](blast_furnace.md)
+
+Production lines: [Steel](../lines/steel.md)

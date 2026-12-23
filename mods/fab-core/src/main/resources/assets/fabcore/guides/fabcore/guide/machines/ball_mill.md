@@ -1,17 +1,21 @@
 ---
 navigation:
-  parent: stage-5.md
+  parent: machine_groups/ore_processing.md
   title: Ball Mill
   icon: fabcore:ball_mill
-  position: 1
+  position: 7
 item_ids:
   - fabcore:ball_mill
+since: "0.10.0"
+since_sections:
+  Crafting: "0.22.0"
 ---
 
 # Ball Mill
 
 The Ball Mill grinds bauxite with water into bauxite slurry. It is the first step of the Bayer process, which makes
 alumina for aluminium.
+The principle is simple: tumble the ore with something harder, and wait.
 
 ## How it works
 
@@ -23,7 +27,7 @@ Bauxite is milled wet: water, or in a real plant the caustic soda liquor, is fed
 slurry, runs out at the other end. A fine grind gives the liquor a large surface to attack in the
 [Leaching Plant](leaching_plant.md).
 
-In the game, the Ball Mill runs on FE. While it works, the drum and the pinion turn and the status lamp blinks.
+The Ball Mill runs on FE. While it works, the drum and the pinion turn and the status lamp blinks.
 
 ## Crafting
 
@@ -62,4 +66,6 @@ the outside, and each block keeps its own pattern. The controller in front shows
 |---|---|---|---|
 | 2 <ItemLink id="ftbmaterials:bauxite_dust" /> + 1000 mB Water | 1000 mB Bauxite Slurry | 10 s | 96 FE/t |
 
-Before: [Bessemer Converter](bessemer_converter.md). Next: [Leaching Plant](leaching_plant.md)
+Next: [Leaching Plant](leaching_plant.md)
+
+Production lines: [Aluminium](../lines/aluminium.md), [Platinum](../lines/platinum.md)

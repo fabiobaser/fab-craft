@@ -1,22 +1,23 @@
 ---
 navigation:
-  parent: stage-7.md
+  parent: machine_groups/chip_production.md
   title: Lapping Machine
   icon: fabcore:lapping_machine
-  position: 21
+  position: 4
 item_ids:
   - fabcore:lapping_machine
+since: "0.24.0"
 ---
 
 # Lapping Machine
 
-The Lapping Machine grinds the sawn wafers flat and smooth: four Silicon Wafers become four Polished Wafers.
+The Lapping Machine grinds the sawn wafers flat and smooth: four Silicon Wafers become four Polished Wafers. Flat is meant more strictly here than you are used to.
 
 ## How it works
 
 Sawing leaves marks and bends in the slices. A lapping machine presses the wafers in carriers onto a large turning plate, while a slurry of water and a hard abrasive powder grinds away the damaged layer. A finer polish follows, until the surface is flatter than a mirror: the light of the lithography would blur on the smallest bump.
 
-In the game, the Lapping Machine runs on FE and uses Alumina as the abrasive and water.
+The Lapping Machine runs on FE and uses Alumina as the abrasive and water.
 
 ## Crafting
 
@@ -54,3 +55,5 @@ Formed, the machine keeps its blocks. The Titanium Casing blocks join into one f
 | 4 <ItemLink id="fabcore:silicon_wafer" /> + <ItemLink id="fabcore:alumina" /> + 200 mB Water | 4 <ItemLink id="fabcore:polished_wafer" /> | 12 s | 192 FE/t |
 
 Before: [Wafer Saw](wafer_saw.md) · After: [Oxidation Furnace](oxidation_furnace.md)
+
+Production lines: [Silicon and Chips](../lines/chips.md)

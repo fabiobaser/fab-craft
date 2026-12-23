@@ -1,17 +1,21 @@
 ---
 navigation:
-  parent: stage-5.md
+  parent: machine_groups/chemistry.md
   title: Electrolytic Cell
   icon: fabcore:electrolytic_cell
-  position: 4
+  position: 2
 item_ids:
   - fabcore:electrolytic_cell
+since: "0.10.0"
+since_sections:
+  Crafting: "0.22.0"
 ---
 
 # Electrolytic Cell
 
-The Electrolytic Cell is the gate machine of stage 5. It splits alumina into aluminium with electric current, and
+The Electrolytic Cell splits alumina into aluminium with electric current, and
 magnesium chloride into magnesium and chlorine.
+Before current could do this, aluminium was a metal for jewellery.
 
 ## How it works
 
@@ -26,7 +30,7 @@ hundreds of such cells uses as much power as a city.
 **Magnesium.** Molten magnesium chloride is split the same way: magnesium collects in the cell, chlorine gas rises at the
 anode.
 
-In the game, a <ItemLink id="ftbmaterials:graphite_ingot" /> is the carbon anode that is used up. The cell needs a lot
+A <ItemLink id="ftbmaterials:graphite_ingot" /> is the carbon anode that is used up. The cell needs a lot
 of FE. While it works, the anodes move, the bath glows along the edges of the crust and the status lamp blinks.
 
 ## Crafting
@@ -71,5 +75,6 @@ the outside, and each block keeps its own pattern. The controller in front shows
 The magnesium goes to the [Kroll Reactor](kroll_reactor.md) and the chlorine to the [Chlorinator](chlorinator.md). The
 Kroll Reactor gives the magnesium chloride back.
 
-Before: [Calciner](calciner.md), [Leaching Plant](leaching_plant.md). Next: [Extrusion Press](extrusion_press.md), and
-stage 6: [Magnet Separator](magnet_separator.md)
+Before: [Calciner](calciner.md), [Leaching Plant](leaching_plant.md). Next: [Extrusion Press](extrusion_press.md)
+
+Production lines: [Aluminium](../lines/aluminium.md), [Titanium](../lines/titanium.md)

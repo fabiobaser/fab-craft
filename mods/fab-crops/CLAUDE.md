@@ -24,7 +24,7 @@ per screen with a README. Read it before you change a screen or design a new one
 - Code, configuration, in-game text and documentation are in English. Use the terms from the design document (Growth, Yield, Allele, ...) in German conversation too.
 - Do not copy code or textures from CropsNH.
 - Fab Core, Multiblocked2 and LDLib2 are required (for the Managed Greenhouse, in `greenhouse`). Jade, EMI, GuideME and Mystical Agriculture are optional. Use their classes only in `compat/jade`, `compat/emi`, `compat/guideme` and `compat/mysticalagriculture`.
-- When you build or change a mechanic, update the guide book pages in `assets/fabcrops/guides/fabcrops/guide` and the wiki pages in `apps/wiki/docs/fab-crops` in the same change. Both must always say the same (see the root `CLAUDE.md`).
+- When you build or change a mechanic, update the guide book pages in `assets/fabcrops/guides/fabcrops/guide` in the same change. The wiki makes its pages from them (see the root `CLAUDE.md`).
 
 ## Commands
 

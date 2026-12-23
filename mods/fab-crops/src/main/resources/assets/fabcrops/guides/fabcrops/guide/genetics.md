@@ -4,9 +4,12 @@ navigation:
   parent: index.md
   icon: minecraft:spider_eye
   position: 30
+since: "0.3.0"
 ---
 
 # Genetics
+
+Two plants of the same kind are rarely equal. The difference is written in their genes.
 
 ## Genes
 

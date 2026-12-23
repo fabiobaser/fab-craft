@@ -1,17 +1,21 @@
 ---
 navigation:
-  parent: stage-6.md
+  parent: machine_groups/smelting.md
   title: Slag Furnace
   icon: fabcore:slag_furnace
-  position: 2
+  position: 6
 item_ids:
   - fabcore:slag_furnace
+since: "0.10.0"
+since_sections:
+  Crafting: "0.22.0"
 ---
 
 # Slag Furnace
 
 The Slag Furnace smelts the iron out of ilmenite and leaves titanium slag, rich in titanium oxide, for the
 [Chlorinator](chlorinator.md).
+For once, the slag is the product.
 
 ## How it works
 
@@ -21,7 +25,7 @@ reach through the roof. The coke takes the oxygen from the iron oxide, which is 
 which holds its oxygen much more tightly. So the iron melts and sinks to the bottom as pig iron, and the titanium oxide
 stays in a molten slag that floats on top. The slag is tapped and set: it holds about 85 % titanium oxide.
 
-In the game, the furnace runs on FE. Titanium ore needs no separation and gives more slag. While it works, the arcs
+The furnace runs on FE. Titanium ore needs no separation and gives more slag. While it works, the arcs
 flicker under the electrodes, the electrodes twitch, the sight window glows and slag pours from the tap.
 
 ## Crafting
@@ -67,3 +71,5 @@ around the outside, and each block keeps its own pattern. The controller in fron
 The pig iron can go into the [Bessemer Converter](bessemer_converter.md).
 
 Before: [Magnet Separator](magnet_separator.md). Next: [Chlorinator](chlorinator.md)
+
+Production lines: [Titanium](../lines/titanium.md)

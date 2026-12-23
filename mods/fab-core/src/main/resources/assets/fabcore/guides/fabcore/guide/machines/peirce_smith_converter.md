@@ -1,11 +1,12 @@
 ---
 navigation:
-  parent: stage-6.md
+  parent: machine_groups/smelting.md
   title: Peirce-Smith Converter
   icon: fabcore:peirce_smith_converter
-  position: 11
+  position: 9
 item_ids:
   - fabcore:peirce_smith_converter
+since: "0.25.0"
 ---
 
 # Peirce-Smith Converter
@@ -20,10 +21,10 @@ tuyeres along its side. The oxygen burns the iron sulfide: the iron goes into a 
 dioxide through the mouth on top, into a hood. What stays is converter matte, mostly nickel and copper sulfides with the
 platinum metals in them. To pour, the whole drum is turned on its rollers until the mouth points down.
 
-In the game, the Converter takes Furnace Matte and Compressed Air from the [Blowing Engine](blowing_engine.md) and runs on
+The Converter takes Furnace Matte and Compressed Air from the [Blowing Engine](blowing_engine.md) and runs on
 FE. Its sulfur dioxide is a Mekanism gas: Mekanism makes sulfuric acid from it, which the
 [Pressure Leach Vessel](pressure_leach_vessel.md) needs. Its fumes leave through the Exhaust Port in its hood; lead them
-away with an exhaust system, or they make the players around it sick.
+away with an exhaust system, or they make anyone near it sick.
 
 ## Crafting
 
@@ -69,3 +70,5 @@ stays only around the outside, and each block keeps its own pattern. The control
 | <ItemLink id="fabcore:furnace_matte" /> + 1000 mB Compressed Air | <ItemLink id="fabcore:converter_matte" /> + 500 mB Sulfur Dioxide | 15 s | 256 FE/t |
 
 Before: [Matte Smelter](matte_smelter.md). Next: [Pressure Leach Vessel](pressure_leach_vessel.md)
+
+Production lines: [Platinum](../lines/platinum.md)

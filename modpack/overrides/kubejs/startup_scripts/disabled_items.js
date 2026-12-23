@@ -1,10 +1,11 @@
-// Items of the AE2 addons that are too strong for this modpack, and Powah's generators and energy storage, which would
-// skip the pack's own way to power. server_scripts/disabled_items.js removes every recipe
+// Items of the AE2 addons that are too strong for this modpack, the generators of Powah, Draconic Evolution and Productive
+// Bees and Powah's energy storage, which would skip the pack's own way to power, and the quarry cards of RFTools Builder,
+// which would mine whole areas alone. server_scripts/disabled_items.js removes every recipe
 // that makes them, client_scripts/disabled_items.js hides them in EMI. The list is a global so that both scripts read
 // the same one. IDs of items that do not exist are skipped there.
 //
-// The guide page (kubejs/assets/fabcore/guides/fabcore/guide/disabled_items.md) and the wiki page
-// (apps/wiki/docs/fab-core/disabled-items.md) list every disabled item: change them together with this list.
+// The guide page (kubejs/assets/fabcore/guides/fabcore/guide/disabled_items.md) lists every disabled item: change it
+// together with this list.
 //
 // Two sources are not recipes: the Mysterious Cells come from an easter egg of Overload TNT, switched off with
 // easterEgg.enabled = false in config/ae2lt-common.toml, and the Inactive Firmament Spirit Core from End City chests,
@@ -53,5 +54,17 @@ global.DISABLED_ADDON_ITEMS = [].concat(
   inMod('extendedae', ['infinity_water_cell', 'infinity_cobblestone_cell']),
   // Powah: every generator and every energy storage, in all tiers
   inTiers(['furnator', 'magmator', 'thermo_generator', 'solar_panel', 'reactor']),
-  inTiers(['energy_cell', 'ender_cell', 'battery'])
+  inTiers(['energy_cell', 'ender_cell', 'battery']),
+  // Draconic Evolution: the Generator and the Draconic Reactor with its parts. The Energy Core stays.
+  inMod('draconicevolution', [
+    'generator', 'reactor_core', 'reactor_injector', 'reactor_stabilizer', 'reactor_prt_focus_ring',
+    'reactor_prt_in_rotor', 'reactor_prt_out_rotor', 'reactor_prt_rotor_full', 'reactor_prt_stab_frame',
+  ]),
+  // Productive Bees: power from honey
+  inMod('productivebees', ['honey_generator']),
+  // RFTools Builder: the quarry. The Builder stays for building, also switched off in config/rftoolsbuilder-server.toml.
+  inMod('rftoolsbuilder', [
+    'shape_card_quarry', 'shape_card_quarry_silk', 'shape_card_quarry_fortune', 'shape_card_quarry_clear',
+    'shape_card_quarry_clear_silk', 'shape_card_quarry_clear_fortune',
+  ])
 )

@@ -4,11 +4,12 @@ navigation:
   title: Iron
   icon: minecraft:iron_ingot
   position: 2
+since: "0.26.0"
 ---
 
 # Iron
 
-A charcoal fire cannot melt iron. The iron line of [stage 3](../stage-3.md) reduces the ore to a solid bloom and forges
+A charcoal fire cannot melt iron. The iron line reduces the ore to a solid bloom and forges
 it into ingots, the way iron was made before the blast furnace.
 
 | Step | Machine | Input | Output |

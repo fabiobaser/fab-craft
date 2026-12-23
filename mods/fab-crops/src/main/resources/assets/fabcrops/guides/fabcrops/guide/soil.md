@@ -4,6 +4,7 @@ navigation:
   parent: index.md
   icon: minecraft:farmland
   position: 25
+since: "0.13.0"
 ---
 
 # Soil

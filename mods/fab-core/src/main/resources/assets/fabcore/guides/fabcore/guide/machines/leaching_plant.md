@@ -1,17 +1,22 @@
 ---
 navigation:
-  parent: stage-5.md
+  parent: machine_groups/chemistry.md
   title: Leaching Plant
   icon: fabcore:leaching_plant
-  position: 2
+  position: 1
 item_ids:
   - fabcore:leaching_plant
+since: "0.10.0"
+since_sections:
+  Crafting: "0.22.0"
 ---
 
 # Leaching Plant
 
 The Leaching Plant dissolves the alumina out of bauxite slurry and leaves the red mud behind. It also makes magnesium
 chloride from brine for the titanium chain.
+Red mud is the price of aluminium. Our ancestors never
+found much use for it.
 
 ## How it works
 
@@ -24,7 +29,7 @@ pure aluminium hydroxide, alumina hydrate, crystallises out of it.
 **Brine.** Sea water and salt lakes hold a lot of magnesium. Adding lime makes it settle out as magnesium hydroxide, and
 hydrochloric acid dissolves that into magnesium chloride. This is the old Dow process for magnesium.
 
-In the game, sodium (a Mekanism gas) stands for the caustic soda. While it works, the stirrer in the digester turns, the
+Here, sodium (a Mekanism gas) stands for the caustic soda. While it works, the stirrer in the digester turns, the
 rake in the settling tank goes round and the status lamp blinks.
 
 ## Crafting
@@ -75,3 +80,5 @@ With Quicklime the brine gives Magnesium Chloride, without it Boric Acid, which 
 Boron.
 
 Before: [Ball Mill](ball_mill.md). Next: [Calciner](calciner.md), [Electrolytic Cell](electrolytic_cell.md)
+
+Production lines: [Aluminium](../lines/aluminium.md), [Titanium](../lines/titanium.md), [Platinum](../lines/platinum.md)

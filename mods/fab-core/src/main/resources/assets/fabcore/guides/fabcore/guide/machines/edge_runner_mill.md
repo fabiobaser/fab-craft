@@ -1,17 +1,22 @@
 ---
 navigation:
-  parent: stage-3.md
+  parent: machine_groups/ore_processing.md
   title: Edge Runner Mill
   icon: fabcore:edge_runner_mill
-  position: 1
+  position: 5
 item_ids:
   - fabcore:edge_runner_mill
   - fabcore:edge_runner_mill_input
+since: "0.9.0"
+since_sections:
+  Crafting: "0.18.0"
 ---
 
 # Edge Runner Mill
 
 The Edge Runner Mill grinds iron ore clusters into ground iron ore. It is the first machine of the iron chain.
+Stones
+rolling in a circle have crushed olives since antiquity. Ore is only harder.
 
 ## How it works
 
@@ -23,7 +28,7 @@ used for ore, oil seeds and gunpowder, driven by horses or water wheels.
 Ground ore has a much larger surface than lumps. This matters for the next step: in the
 [Roasting Kiln](roasting_kiln.md) the heat and air reach every grain.
 
-In the game, the shaft is driven by Create rotation from above. While it works, the arm turns and the two stones roll
+The shaft is driven by Create rotation from above. While it works, the arm turns and the two stones roll
 round the pan.
 
 ## Crafting
@@ -69,3 +74,5 @@ stones roll.
 | <ItemLink id="ftbmaterials:iron_cluster" /> | <ItemLink id="fabcore:ground_iron_ore" />, 25 % a second <ItemLink id="fabcore:ground_iron_ore" /> | 5 s |
 
 Next: [Roasting Kiln](roasting_kiln.md)
+
+Production lines: [Iron](../lines/iron.md)

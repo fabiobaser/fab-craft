@@ -1,22 +1,23 @@
 ---
 navigation:
-  parent: stage-7.md
+  parent: machine_groups/chip_production.md
   title: Oxidation Furnace
   icon: fabcore:oxidation_furnace
-  position: 22
+  position: 5
 item_ids:
   - fabcore:oxidation_furnace
+since: "0.24.0"
 ---
 
 # Oxidation Furnace
 
-The Oxidation Furnace grows a thin glass layer on the wafers: four Polished Wafers become four Oxidized Wafers.
+The Oxidation Furnace grows a thin glass layer on the wafers: four Polished Wafers become four Oxidized Wafers. Silicon grows its own insulator, and most of electronics rests on this courtesy.
 
 ## How it works
 
 In a long quartz tube, heated to about 1000 °C, oxygen flows over the wafers. It joins with the silicon on the surface into silicon dioxide, a thin layer of glass that insulates and protects. Its thickness is set by the heat and the time, to a few billionths of a metre.
 
-In the game, the Oxidation Furnace runs on FE and takes oxygen from Mekanism. Its heater zones glow while it works.
+The Oxidation Furnace runs on FE and takes oxygen from Mekanism. Its heater zones glow while it works.
 
 ## Crafting
 
@@ -54,3 +55,5 @@ Formed, the machine keeps its blocks. The Titanium Casing blocks join into one f
 | 4 <ItemLink id="fabcore:polished_wafer" /> + 100 mB Oxygen | 4 <ItemLink id="fabcore:oxidized_wafer" /> | 15 s | 512 FE/t |
 
 Before: [Lapping Machine](lapping_machine.md) · After: [Spin Coater](spin_coater.md)
+
+Production lines: [Silicon and Chips](../lines/chips.md)

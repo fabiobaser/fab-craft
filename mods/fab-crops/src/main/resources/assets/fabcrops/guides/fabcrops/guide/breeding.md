@@ -4,12 +4,14 @@ navigation:
   parent: index.md
   icon: minecraft:bone_meal
   position: 40
+since: "0.13.0"
 ---
 
 # Breeding
 
 Crossed <ItemLink id="crop_sticks" /> get a new plant from the **ripe** plants on their four sides. Plants at the corners do
 not count.
+Our ancestors bred plants for ten thousand years without knowing why it worked.
 
 ## One Parent: Copy
 

@@ -1,17 +1,21 @@
 ---
 navigation:
-  parent: stage-4.md
+  parent: machine_groups/ore_processing.md
   title: Jaw Crusher
   icon: fabcore:jaw_crusher
-  position: 1
+  position: 6
 item_ids:
   - fabcore:jaw_crusher
+since: "0.10.0"
+since_sections:
+  Crafting: "0.18.0"
 ---
 
 # Jaw Crusher
 
 The Jaw Crusher breaks raw iron into chunks and fines. It is the first machine of the steel chain: the chunks can go
 straight into the [Blast Furnace](blast_furnace.md), the fines go to the [Sinter Plant](sinter_plant.md).
+It chews. The archive has found no better word.
 
 ## How it works
 
@@ -25,7 +29,7 @@ store energy, so the crusher does not stall on a hard stone.
 Crushing always makes some fine dust besides the lumps. A blast furnace cannot use the fines directly, because they
 would choke the flow of gas through the furnace, so they are sintered first.
 
-In the game, the crusher runs on steam, a Mekanism gas from the [Boiler](boiler.md): a small steam engine drives its
+The crusher runs on steam, a Mekanism gas from the [Boiler](boiler.md): a small steam engine drives its
 flywheels. It needs no electricity. While it works, the eccentric shaft and the flywheels turn, the swing jaw rocks and
 crushed ore pours down the chute.
 
@@ -67,3 +71,5 @@ around the outside, and each block keeps its own pattern. The controller in fron
 | <ItemLink id="ftbmaterials:sulfur_gem" /> + 50 mB Steam | 2 <ItemLink id="ftbmaterials:sulfur_dust" /> | 4 s |
 
 Next: [Sinter Plant](sinter_plant.md), [Blast Furnace](blast_furnace.md)
+
+Production lines: [Steel](../lines/steel.md), [Rubber](../lines/rubber.md), [Platinum](../lines/platinum.md)

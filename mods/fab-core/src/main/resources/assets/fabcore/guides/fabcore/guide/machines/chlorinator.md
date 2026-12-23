@@ -1,17 +1,22 @@
 ---
 navigation:
-  parent: stage-6.md
+  parent: machine_groups/chemistry.md
   title: Chlorinator
   icon: fabcore:chlorinator
   position: 3
 item_ids:
   - fabcore:chlorinator
+since: "0.10.0"
+since_sections:
+  Crafting: "0.22.0"
 ---
 
 # Chlorinator
 
 The Chlorinator turns titanium slag into titanium tetrachloride, a liquid from which the
 [Kroll Reactor](kroll_reactor.md) makes titanium metal.
+It is an unpleasant liquid that smokes in
+moist air. But it can be distilled, and ore cannot.
 
 ## How it works
 
@@ -24,7 +29,7 @@ The hot gas climbs out of the top of the column to a condenser, where it cools t
 Other metals in the slag form chlorides too, and are separated by distillation, so the TiCl4 is very pure. It fumes
 strongly in moist air.
 
-In the game, the Chlorinator takes chlorine as a Mekanism gas and runs on FE. While it works, the sight glass on the
+The Chlorinator takes chlorine as a Mekanism gas and runs on FE. While it works, the sight glass on the
 column flickers with the glow of the bed and the status light pulses.
 
 ## Crafting
@@ -68,3 +73,5 @@ brine into sodium and chlorine).
 | <ItemLink id="fabcore:titanium_slag" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> + 500 mB Chlorine | 500 mB Titanium Tetrachloride | 10 s | 192 FE/t |
 
 Before: [Slag Furnace](slag_furnace.md). Next: [Kroll Reactor](kroll_reactor.md)
+
+Production lines: [Titanium](../lines/titanium.md), [Platinum](../lines/platinum.md)

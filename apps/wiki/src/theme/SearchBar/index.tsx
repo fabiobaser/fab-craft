@@ -4,7 +4,6 @@ import clsx from 'clsx';
 import {useHistory} from '@docusaurus/router';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import type MiniSearch from 'minisearch';
-import {useActiveMod} from '@site/src/components/ModSwitcher';
 import {excerpt, loadIndex, search, type SearchDoc, type SearchHit} from '@site/src/lib/search';
 import styles from './styles.module.css';
 
@@ -30,7 +29,7 @@ function isMac(): boolean {
 }
 
 /**
- * Full-text search over all mods: a button in the navbar and a dialog that opens with it, Ctrl K (⌘ K) or /. The
+ * Full-text search over the wiki: a button in the navbar and a dialog that opens with it, Ctrl K (⌘ K) or /. The
  * index (search-index.json, made by plugins/mod-data.ts) loads when the dialog opens for the first time.
  */
 export default function SearchBar(): ReactNode {
@@ -69,7 +68,6 @@ export default function SearchBar(): ReactNode {
 function SearchDialog({onClose}: {onClose: () => void}) {
   const indexUrl = useBaseUrl('/search-index.json');
   const history = useHistory();
-  const activeMod = useActiveMod();
   const [miniSearch, setMiniSearch] = useState<MiniSearch<SearchDoc>>();
   const [error, setError] = useState<string>();
   const [query, setQuery] = useState('');
@@ -88,8 +86,8 @@ function SearchDialog({onClose}: {onClose: () => void}) {
   }, [indexUrl]);
 
   const hits: SearchHit[] = useMemo(
-    () => (miniSearch && query.trim() ? search(miniSearch, query.trim(), activeMod?.id) : []),
-    [miniSearch, query, activeMod?.id],
+    () => (miniSearch && query.trim() ? search(miniSearch, query.trim()) : []),
+    [miniSearch, query],
   );
 
   useEffect(() => setSelected(0), [query]);
@@ -136,7 +134,7 @@ function SearchDialog({onClose}: {onClose: () => void}) {
           <input
             ref={inputRef}
             className={styles.input}
-            placeholder={activeMod ? `Search ${activeMod.name} and the other mods` : 'Search all mods'}
+            placeholder="Search the wiki"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             role="combobox"
@@ -154,7 +152,7 @@ function SearchDialog({onClose}: {onClose: () => void}) {
           {error ? <p className={styles.message}>The search index could not be loaded: {error}</p> : null}
           {!error && !miniSearch ? <p className={styles.message}>Loading…</p> : null}
           {miniSearch && !query.trim() ? (
-            <p className={styles.message}>Search pages, machines, items and mechanics of all mods.</p>
+            <p className={styles.message}>Search pages, machines, items and mechanics.</p>
           ) : null}
           {miniSearch && query.trim() && hits.length === 0 ? (
             <p className={styles.message}>No results for “{query.trim()}”.</p>
@@ -172,7 +170,7 @@ function SearchDialog({onClose}: {onClose: () => void}) {
                   onMouseMove={() => setSelected(i)}
                   onClick={() => go(hit)}>
                   <span className={styles.path}>
-                    {hit.section ? `${hit.modName} › ${hit.page}` : hit.modName}
+                    {hit.section ? `${hit.area} › ${hit.page}` : hit.area}
                   </span>
                   <span className={styles.title}>
                     <Highlight text={hit.section ?? hit.page} terms={hit.terms} />

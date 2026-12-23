@@ -1,17 +1,22 @@
 ---
 navigation:
-  parent: stage-1.md
+  parent: machine_groups/kilns.md
   title: Clay Kiln
   icon: fabcore:clay_kiln
-  position: 3
+  position: 1
 item_ids:
   - fabcore:clay_kiln
+since: "0.8.3"
+since_sections:
+  Crafting: "0.18.0"
 ---
 
 # Clay Kiln
 
-The Clay Kiln is the gate machine of stage 1. It smelts copper and fires Fire Bricks, the building block of the furnaces
+The Clay Kiln smelts copper and fires Fire Bricks, the building block of the furnaces
 of stage 2.
+It is the first fire on this
+planet that does what it is told.
 
 ## How it works
 
@@ -23,7 +28,7 @@ That heat is enough for two things. Clay that is fired turns into hard, heat-pro
 the clay minerals fuse. And copper, which melts at 1085 °C, can be won from a rich, clean ore concentrate with charcoal,
 which takes the oxygen out of the copper ore.
 
-In the game, the kiln burns <ItemLink id="minecraft:charcoal" />, <ItemLink id="minecraft:coal" /> or
+The kiln burns <ItemLink id="minecraft:charcoal" />, <ItemLink id="minecraft:coal" /> or
 <ItemLink id="ftbmaterials:coal_coke_gem" />. While it works, flames flicker in the fire mouth, the
 spy holes and the chimney throat glow, and smoke rises from the chimney.
 
@@ -73,5 +78,6 @@ neck. The controller is the fire mouth with an iron door. While working, the fir
 | <ItemLink id="fabcore:unfired_rod_mould" /> | <ItemLink id="fabcore:rod_mould" /> | 10 s |
 | <ItemLink id="fabcore:unfired_gear_mould" /> | <ItemLink id="fabcore:gear_mould" /> | 10 s |
 
-Before: [Stamp Mill](stamp_mill.md), [Wooden Sluice](wooden_sluice.md). Next stage: [Washing Trommel](washing_trommel.md),
-[Smelting Pit](smelting_pit.md)
+Before: [Stamp Mill](stamp_mill.md), [Wooden Sluice](wooden_sluice.md)
+
+Production lines: [Copper and Fire Bricks](../lines/copper.md)

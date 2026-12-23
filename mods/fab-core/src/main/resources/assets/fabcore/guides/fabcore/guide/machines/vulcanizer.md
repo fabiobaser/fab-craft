@@ -1,17 +1,21 @@
 ---
 navigation:
-  parent: stage-4.md
+  parent: machine_groups/polymers.md
   title: Vulcanizer
   icon: fabcore:vulcanizer
-  position: 9
+  position: 4
 item_ids:
   - fabcore:vulcanizer
+since: "0.15.0"
+since_sections:
+  Crafting: "0.18.0"
 ---
 
 # Vulcanizer
 
 The Vulcanizer cures <ItemLink id="fabcore:rubber_compound" /> with hot steam into
 <ItemLink id="fabcore:vulcanized_rubber" />.
+Without this step, rubber is sticky in the heat and brittle in the cold.
 
 ## How it works
 
@@ -20,7 +24,7 @@ sulfur becomes firm and elastic and stays so: the sulfur forms bridges between t
 this in vulcanizers, large pressure vessels like a horizontal boiler, into which the goods were rolled on carts and
 cooked under steam for hours.
 
-In the game, the Vulcanizer runs on steam alone, a Mekanism gas from the [Boiler](boiler.md); it needs no electricity.
+The Vulcanizer runs on steam alone, a Mekanism gas from the [Boiler](boiler.md); it needs no electricity.
 While it works, its safety valve puffs now and then.
 
 ## Crafting
@@ -66,3 +70,5 @@ around the outside, and each block keeps its own pattern. The controller in fron
 The coal tar comes from the [Coking Oven](coking_oven.md). The Phenolic Board is the board of the Analog Circuit.
 
 Before: [Rubber Mixing Mill](rubber_mixing_mill.md). Next: [Cable Coater](cable_coater.md)
+
+Production lines: [Rubber](../lines/rubber.md)

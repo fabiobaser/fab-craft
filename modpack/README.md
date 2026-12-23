@@ -96,7 +96,12 @@ Items of the AE2 addons (Advanced AE, AE2 Lightning Tech, ExtendedAE) that are t
 in EMI: Quantum Armor, Celestweave armor, the Electromagnetic Railgun, the infinite cells and the Overloaded
 Controllers, with the parts that serve only them. The same goes for all generators (Furnator, Magmator, Thermo
 Generator, Solar Panel, Reactor) and energy storage (Energy Cell, Ender Cell, Battery) of Powah, which would skip the
-pack's three power stages.
+pack's three power stages. For the same reason the Generator and Reactor of Draconic Evolution and the Honey Generator of
+Productive Bees are off (the Energy Core stays), and so are the quarry cards of RFTools Builder, because the Builder is
+only for building.
+
+Productive Bees is free from the start: a metal bee needs a block of its metal, and its combs give raw ore.
+`kubejs/data/productivebees` changes the two that did not fit: aluminium gives bauxite, iridium raw ore, not nuggets.
 
 - The list is `kubejs/startup_scripts/disabled_items.js`; `kubejs/server_scripts/disabled_items.js` removes the recipes
   and `kubejs/client_scripts/disabled_items.js` hides the items.

@@ -6,6 +6,9 @@ navigation:
   position: 50
 item_ids:
   - seed_cabinet
+since: "0.26.0"
+since_sections:
+  Cheating Seeds: "0.27.0"
 ---
 
 # Seed Cabinet

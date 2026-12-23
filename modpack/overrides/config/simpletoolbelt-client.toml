@@ -1,0 +1,61 @@
+		[appearance.screen.radial_menu]
+			# Default: 70.0
+			# Range: 0.0 ~ 1.7976931348623157E308
+			wheel_radius = 70.0
+			# Default: 20.0
+			# Range: 0.0 ~ 1.7976931348623157E308
+			inner_deadzone_radius = 20.0
+			# Default: 150.0
+			# Range: 0.0 ~ 1.7976931348623157E308
+			outer_stow_zone_radius = 150.0
+			#Clamp the outer radius to (this value) * min(screen width, height). 0 = disabled
+			# Default: 0.45
+			# Range: 0.0 ~ 1.0
+			max_radius_ratio = 0.45
+			#Enable highlighting for the selected item.
+			enable_highlight = true
+			#Enable the blur effect on the background.
+			enable_blur = true
+			show_key_bindings = true
+			#Disable this to eliminate the space occupied by empty slots and allocate a larger area to the occupied slots.
+			show_unused_slots = true
+
+	[appearance.hud]
+		#A list of tools recently used that have hotkeys assigned to them.
+		enabled = true
+		# Default: 0
+		# Range: > -2147483648
+		x_offset = 0
+		# Default: 0
+		# Range: > -2147483648
+		y_offset = 0
+		#A constant used to sort tools by how recently they were used. The closer the value is to 0, the more weight is given to recent usage.
+		# Default: 0.97
+		# Range: 0.0 ~ 1.0
+		damping_ratio = 0.97
+		# Default: 3
+		# Range: > 1
+		length = 3
+
+	[behavior.radial_menu]
+		#Works only in single-player mode. May cause some lag!
+		pause_game = false
+		#Remember the last page you opened.
+		remember_page = true
+		#Moves the selected hotbar slot to the specified position when switching tools. 0 = disabled
+		# Default: 0
+		# Range: 0 ~ 9
+		forced_hotbar_slot = 0
+		#What happens when an item in a slot selected via the radial menu or a hotkey has already been extracted.
+		#Allowed Values: DO_NOTHING, FIND_AND_STOW, FIND_AND_EQUIP
+		already_taken_out = "FIND_AND_EQUIP"
+
+		[behavior.radial_menu.radial_menu_open_condition]
+			allow_empty_hand = true
+			#Auto switch only when the held item matches. Item id or #tag. Empty = always
+			held_item_whitelist = []
+
+	[behavior.auto_switch_condition]
+		allow_empty_hand = false
+		#Auto switch only when the held item matches. Item id or #tag. Empty = always
+		held_item_whitelist = ["#c:tools"]

@@ -1,17 +1,22 @@
 ---
 navigation:
-  parent: stage-2.md
+  parent: machine_groups/ore_processing.md
   title: Jig Table
   icon: fabcore:jig_table
-  position: 2
+  position: 4
 item_ids:
   - fabcore:jig_table
   - fabcore:jig_table_input
+since: "0.9.0"
+since_sections:
+  Crafting: "0.18.0"
 ---
 
 # Jig Table
 
 The Jig Table cleans tin chunks into tin clusters, which the [Smelting Pit](smelting_pit.md) can melt.
+What is left after it
+is tin, and very little else.
 
 ## How it works
 
@@ -20,7 +25,7 @@ minute. Each jerk lifts the grains in the water for a moment. When they settle a
 ones. After many jerks the ore has sorted itself into layers: heavy ore at the bottom, light rock on top, where it is
 skimmed off. Jigs were worked by hand with a lever, later by a water wheel through an eccentric.
 
-In the game, the eccentric is driven by Create rotation. While it works, the rocker arm jerks the sieve up and down.
+The eccentric is driven by Create rotation. While it works, the rocker arm jerks the sieve up and down.
 
 ## Crafting
 
@@ -66,3 +71,5 @@ A water box with a sieve and a rocker arm. While working, the eccentric turns an
 | <ItemLink id="ftbmaterials:tin_chunk" /> + 100 mB Water | <ItemLink id="ftbmaterials:tin_cluster" />, 20 % <ItemLink id="minecraft:gravel" /> | 4 s |
 
 Before: [Washing Trommel](washing_trommel.md). Next: [Smelting Pit](smelting_pit.md)
+
+Production lines: [Bronze](../lines/bronze.md)

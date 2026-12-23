@@ -1,16 +1,22 @@
 ---
 navigation:
-  parent: stage-4.md
+  parent: machine_groups/smelting.md
   title: Blast Furnace
   icon: fabcore:blast_furnace
   position: 4
 item_ids:
   - fabcore:blast_furnace
+since: "0.10.0"
+since_sections:
+  Crafting: "0.18.0"
+  Exhaust: "0.20.0"
 ---
 
 # Blast Furnace
 
 The Blast Furnace smelts iron ore with coke into liquid pig iron. It is the largest machine of stage 4.
+Once lit, such
+furnaces used to burn for years, and nobody wanted to be the one who let them go out.
 
 ## How it works
 
@@ -27,7 +33,7 @@ furnace runs without a break for years.
 The iron from a blast furnace is pig iron. It holds about 4 % carbon, which makes it hard and brittle. The
 [Bessemer Converter](bessemer_converter.md) turns it into steel.
 
-In the game, the Blast Furnace needs no electricity: its blast is Compressed Air from the
+The Blast Furnace needs no electricity: its blast is Compressed Air from the
 [Blowing Engine](blowing_engine.md). While it works, the tuyere eyes glow, iron runs from the tap hole and the skip car
 runs up the tower to charge the furnace.
 
@@ -63,7 +69,7 @@ around the outside, and each block keeps its own pattern. The controller in fron
 ## Exhaust
 
 The Blast Furnace's fumes leave through the Exhaust Port. Lead them away with an Exhaust Stack of Mekanism Diesel Generators
-in the open air, on the port or at the end of Exhaust Pipes, as for the [Boiler](boiler.md#exhaust). Otherwise they collect where they
+in the open air, on the port or at the end of Exhaust Pipes, see [Exhaust](../mechanics/exhaust.md). Otherwise they collect where they
 escape: everyone within 8 blocks gets Nausea, Weakness and Poison while the machine works.
 
 ## Inputs and outputs
@@ -81,5 +87,6 @@ escape: everyone within 8 blocks gets Nausea, Weakness and Poison while the mach
 
 Sinter makes the same pig iron faster than chunks.
 
-Before: [Sinter Plant](sinter_plant.md), [Jaw Crusher](jaw_crusher.md), [Coking Oven](coking_oven.md). Next:
-[Bessemer Converter](bessemer_converter.md)
+Before: [Sinter Plant](sinter_plant.md), [Jaw Crusher](jaw_crusher.md), [Coking Oven](coking_oven.md). Next: [Bessemer Converter](bessemer_converter.md)
+
+Production lines: [Steel](../lines/steel.md)

@@ -4,6 +4,7 @@ navigation:
   title: Platinum
   icon: fabcore:converter_matte
   position: 7
+since: "0.26.0"
 ---
 
 # Platinum
@@ -45,4 +46,4 @@ The number after the machine is its stage. When the line is complete, 8 raw plat
   yet. The osmium chunks of step 7 are meant for a later osmium line.
 
 The Peirce-Smith Converter blows its fumes through the Exhaust Port in its hood; lead them away with an exhaust
-system, or they make the players around it sick.
+system, or they make anyone near it sick.

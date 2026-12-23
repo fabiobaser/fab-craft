@@ -1,16 +1,21 @@
 ---
 navigation:
-  parent: stage-7.md
+  parent: machine_groups/polymers.md
   title: Carbon Oven
   icon: fabcore:carbon_oven
-  position: 5
+  position: 6
 item_ids:
   - fabcore:carbon_oven
+since: "0.10.0"
+since_sections:
+  Crafting: "0.22.0"
 ---
 
 # Carbon Oven
 
 The Carbon Oven bakes precursor fibre into carbon fibre.
+What is left when everything but the carbon has gone is lighter than
+aluminium and stiffer than steel.
 
 ## How it works
 
@@ -21,7 +26,7 @@ gas such as argon or nitrogen. Without oxygen the fibre cannot burn; instead alm
 out, and the carbon atoms join into long, tightly bound sheets along the fibre. The fibre comes out black, thinner than
 a hair and stronger than steel for its weight. It is wound onto a spool at the other end.
 
-In the game, the oven takes argon and FE. While it works, the white fibre unwinds from one spool and the black fibre
+The oven takes argon and FE. While it works, the white fibre unwinds from one spool and the black fibre
 winds onto the other, and the windows of the three heating zones glow one after another.
 
 ## Crafting
@@ -62,3 +67,5 @@ around the outside, and each block keeps its own pattern. The controller in fron
 | <ItemLink id="fabcore:precursor_fibre" /> + 50 mB Argon | <ItemLink id="fabcore:carbon_fibre" /> | 10 s | 256 FE/t |
 
 Before: [Resin Reactor](resin_reactor.md). Next: [Autoclave](autoclave.md)
+
+Production lines: [Carbon Composites](../lines/carbon_composites.md)

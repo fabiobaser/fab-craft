@@ -4,11 +4,12 @@ navigation:
   title: Aluminium
   icon: ftbmaterials:aluminum_ingot
   position: 5
+since: "0.26.0"
 ---
 
 # Aluminium
 
-Aluminium holds on to its oxygen so tightly that no fire can free it. The line of [stage 5](../stage-5.md) has two
+Aluminium holds on to its oxygen so tightly that no fire can free it. The line has two
 processes: the Bayer process makes pure alumina from bauxite (steps 1 to 3), and the Hall-Héroult process splits the
 alumina with electric current (step 4).
 

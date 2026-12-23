@@ -4,6 +4,9 @@ navigation:
   parent: index.md
   icon: minecraft:wheat_seeds
   position: 50
+since: "0.13.0"
+since_sections:
+  Crop families: "0.21.0"
 ---
 
 # New Crops

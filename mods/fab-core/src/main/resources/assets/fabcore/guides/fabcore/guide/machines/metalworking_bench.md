@@ -1,20 +1,22 @@
 ---
 navigation:
-  parent: stage-1.md
+  parent: machine_groups/shaping.md
   title: Metalworking Bench
   icon: fabcore:metalworking_bench
-  position: 4
+  position: 1
 item_ids:
   - fabcore:metalworking_bench
   - fabcore:hammer
   - fabcore:file
   - fabcore:draw_plate
+since: "0.21.0"
 ---
 
 # Metalworking Bench
 
 The Metalworking Bench makes metal parts by hand: plates, rods, gears, blades and wires. It is slower and dearer than
 the machines of the later stages, but it is there from the first copper ingot on.
+It has one drive: you.
 
 ## Using it
 

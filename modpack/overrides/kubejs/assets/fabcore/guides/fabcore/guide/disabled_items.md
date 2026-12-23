@@ -192,6 +192,39 @@ Cubes of Mekanism instead. The other items of Powah stay.
 - <ItemLink id="powah:battery_spirited" />
 - <ItemLink id="powah:battery_nitro" />
 
+## Other generators
+
+These generators would skip the pack's way to power as well. The Energy Core of Draconic Evolution stays, as energy
+storage for the endgame.
+
+### Generators of Draconic Evolution
+
+- <ItemLink id="draconicevolution:generator" />
+- <ItemLink id="draconicevolution:reactor_core" />
+- <ItemLink id="draconicevolution:reactor_injector" />
+- <ItemLink id="draconicevolution:reactor_stabilizer" />
+- <ItemLink id="draconicevolution:reactor_prt_focus_ring" />
+- <ItemLink id="draconicevolution:reactor_prt_in_rotor" />
+- <ItemLink id="draconicevolution:reactor_prt_out_rotor" />
+- <ItemLink id="draconicevolution:reactor_prt_rotor_full" />
+- <ItemLink id="draconicevolution:reactor_prt_stab_frame" />
+
+### Generators of Productive Bees
+
+- <ItemLink id="productivebees:honey_generator" />
+
+## Quarry
+
+The Builder of RFTools builds, copies and moves whole areas, but it does not mine them: its quarry cards are switched
+off.
+
+- <ItemLink id="rftoolsbuilder:shape_card_quarry" />
+- <ItemLink id="rftoolsbuilder:shape_card_quarry_silk" />
+- <ItemLink id="rftoolsbuilder:shape_card_quarry_fortune" />
+- <ItemLink id="rftoolsbuilder:shape_card_quarry_clear" />
+- <ItemLink id="rftoolsbuilder:shape_card_quarry_clear_silk" />
+- <ItemLink id="rftoolsbuilder:shape_card_quarry_clear_fortune" />
+
 ## Tools, weapons and armor
 
 Tools, weapons and armor come from Forgeweave. The gear of the other mods that does the same job is switched off.

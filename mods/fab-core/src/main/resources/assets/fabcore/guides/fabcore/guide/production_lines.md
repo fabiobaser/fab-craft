@@ -1,9 +1,9 @@
 ---
 navigation:
-  parent: index.md
   title: Production Lines
   icon: fabcore:pig_iron
-  position: 8
+  position: 3
+since: "0.26.0"
 ---
 
 # Production Lines
@@ -11,9 +11,12 @@ navigation:
 Most materials of Fab Core pass through several machines, often of more than one stage. Each page here follows one
 line from the raw material to the product, step by step: which machine does what, what else it needs, and where the
 by-products go. The machine pages have the details of each machine.
+Our ancestors spread these steps
+over whole cities. You will need a little less room.
 
 | Line | Stages | Product |
 |---|---|---|
+| [Copper and Fire Bricks](lines/copper.md) | 1 | <ItemLink id="minecraft:copper_ingot" />, <ItemLink id="fabcore:fire_bricks" /> |
 | [Bronze](lines/bronze.md) | 1, 2 | <ItemLink id="ftbmaterials:bronze_ingot" /> |
 | [Iron](lines/iron.md) | 1, 3 | <ItemLink id="minecraft:iron_ingot" /> |
 | [Steel](lines/steel.md) | 3, 4 | <ItemLink id="ftbmaterials:steel_ingot" /> |
@@ -25,5 +28,3 @@ by-products go. The machine pages have the details of each machine.
 | [Carbon Composites](lines/carbon_composites.md) | 7 | <ItemLink id="fabcore:carbon_composite" />, <ItemLink id="fabcore:epoxy_board" /> |
 
 The amounts are those of one recipe. Where a step gives a chance, the line counts the average.
-
-<SubPages />

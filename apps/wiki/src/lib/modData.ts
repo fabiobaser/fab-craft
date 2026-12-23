@@ -16,10 +16,6 @@ export type ModInfo = {
   name: string;
   /** Current version from gradle.properties */
   version: string;
-  description: string;
-  icon?: string;
-  /** URL of the icon item's block model */
-  iconModel?: string;
   history: HistoryEntry[];
 };
 
@@ -29,7 +25,7 @@ export type ItemInfo = {
   icon?: string;
   /** URL of the resolved block model (src/lib/blockModel.ts), for a 3D icon */
   model?: string;
-  /** The item's own page (docs/<mod>/items/) */
+  /** The item's own page (/items/<mod>/<item>) */
   page?: string;
   /** Whether the Recipe Viewer has a plan for it */
   plannable?: boolean;

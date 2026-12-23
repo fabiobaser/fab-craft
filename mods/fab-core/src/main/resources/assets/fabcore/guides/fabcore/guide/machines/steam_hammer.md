@@ -1,16 +1,21 @@
 ---
 navigation:
-  parent: stage-4.md
+  parent: machine_groups/shaping.md
   title: Steam Hammer
   icon: fabcore:steam_hammer
-  position: 6
+  position: 4
 item_ids:
   - fabcore:steam_hammer
+since: "0.10.0"
+since_sections:
+  Crafting: "0.18.0"
 ---
 
 # Steam Hammer
 
 The Steam Hammer forges iron and steel ingots into plates, and steel plates into steel beams.
+Good operators
+used to crack an egg in a wine glass with one, to show that they could. This is not required.
 
 ## How it works
 
@@ -20,7 +25,7 @@ tup; when the steam is let out, the tup falls on the work on the anvil. Because 
 hammer can strike with full force or so gently that it cracks an egg in a glass without breaking the glass. That made it
 possible to forge pieces far larger than any water-driven hammer could.
 
-In the game, the Steam Hammer runs on steam alone, a Mekanism gas from the [Boiler](boiler.md); it needs no
+The Steam Hammer runs on steam alone, a Mekanism gas from the [Boiler](boiler.md); it needs no
 electricity. While it works, the tup rises slowly, falls hard on the anvil, and the exhaust puffs.
 
 ## Crafting
@@ -63,4 +68,6 @@ Steam comes from the [Boiler](boiler.md), or later from Mekanism and Mekanism Di
 | <ItemLink id="ftbmaterials:aluminum_ingot" /> + 250 mB Steam | <ItemLink id="ftbmaterials:aluminum_plate" /> | 6 s |
 | 2 <ItemLink id="ftbmaterials:steel_plate" /> + 500 mB Steam | <ItemLink id="fabcore:steel_beam" /> | 8 s |
 
-Before: [Bessemer Converter](bessemer_converter.md). Next: [Boiler](boiler.md)
+Before: [Bessemer Converter](bessemer_converter.md)
+
+Production lines: [Steel](../lines/steel.md), [Aluminium](../lines/aluminium.md)

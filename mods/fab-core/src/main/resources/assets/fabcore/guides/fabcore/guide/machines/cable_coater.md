@@ -1,17 +1,21 @@
 ---
 navigation:
-  parent: stage-5.md
+  parent: machine_groups/shaping.md
   title: Cable Coater
   icon: fabcore:cable_coater
-  position: 6
+  position: 7
 item_ids:
   - fabcore:cable_coater
+since: "0.15.0"
+since_sections:
+  Crafting: "0.22.0"
 ---
 
 # Cable Coater
 
 The Cable Coater sheathes copper wire in <ItemLink id="fabcore:vulcanized_rubber" />: the result is
 <ItemLink id="fabcore:insulated_copper_wire" />.
+Bare wire carries current just as well, but it does not care where to.
 
 ## How it works
 
@@ -20,7 +24,7 @@ from a reel through the crosshead of an extruder, which presses a hot, even slee
 cools the coating, and a second reel winds up the finished cable. The first electric cables of the 1880s were
 insulated with rubber in just this way.
 
-In the game, the Cable Coater runs on electricity (FE). While it works, its two reels turn.
+The Cable Coater runs on electricity (FE). While it works, its two reels turn.
 
 ## Crafting
 
@@ -63,3 +67,5 @@ the outside, and each block keeps its own pattern. The controller in front shows
 | 4 <ItemLink id="ftbmaterials:copper_wire" /> + <ItemLink id="fabcore:vulcanized_rubber" /> | 4 <ItemLink id="fabcore:insulated_copper_wire" /> | 5 s | 64 FE/t |
 
 Before: [Vulcanizer](vulcanizer.md)
+
+Production lines: [Rubber](../lines/rubber.md)

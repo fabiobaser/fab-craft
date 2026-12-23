@@ -6,6 +6,11 @@ navigation:
   position: 45
 item_ids:
   - crop_analyzer
+since: "0.13.0"
+since_sections:
+  Soil: "0.25.0"
+  Crops: "0.25.0"
+  Genes: "0.25.0"
 ---
 
 # Crop Analyzer

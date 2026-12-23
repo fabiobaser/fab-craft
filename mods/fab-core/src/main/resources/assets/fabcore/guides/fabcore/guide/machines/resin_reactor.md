@@ -1,17 +1,21 @@
 ---
 navigation:
-  parent: stage-7.md
+  parent: machine_groups/polymers.md
   title: Resin Reactor
   icon: fabcore:resin_reactor
-  position: 4
+  position: 5
 item_ids:
   - fabcore:resin_reactor
+since: "0.10.0"
+since_sections:
+  Crafting: "0.22.0"
 ---
 
 # Resin Reactor
 
 The Resin Reactor makes the two raw materials of carbon composites: epoxy resin, and precursor fibre for the
 [Carbon Oven](carbon_oven.md).
+One glues, the other holds. Neither is worth much alone.
 
 ## How it works
 
@@ -25,7 +29,7 @@ carbon atoms and one oxygen atom, which is also made from ethene and oxygen. Rea
 mostly polyacrylonitrile (PAN), spun into fine threads. The game keeps both simpler: ethene with oxygen gives resin, and
 ethene with string gives precursor fibre.
 
-In the game, ethene and oxygen are Mekanism gases. While it works, the agitator coupling and the motor fan turn, and the
+Ethene and oxygen are Mekanism gases. While it works, the agitator coupling and the motor fan turn, and the
 status light pulses.
 
 ## Crafting
@@ -76,3 +80,5 @@ Photoresist coats the wafers in the [Spin Coater](spin_coater.md). Like the real
 hardens where light falls on it; the glowstone makes it sensitive to light.
 
 Next: [Carbon Oven](carbon_oven.md), [Autoclave](autoclave.md)
+
+Production lines: [Carbon Composites](../lines/carbon_composites.md)

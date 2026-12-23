@@ -4,11 +4,12 @@ navigation:
   title: Titanium
   icon: ftbmaterials:titanium_ingot
   position: 6
+since: "0.26.0"
 ---
 
 # Titanium
 
-Hot titanium reacts with air, so it cannot be smelted with carbon like iron. The line of [stage 6](../stage-6.md) uses
+Hot titanium reacts with air, so it cannot be smelted with carbon like iron. The line uses
 the Kroll process: the ore becomes liquid titanium tetrachloride, which molten magnesium reduces to metal under argon.
 The magnesium goes round in a loop with the [Electrolytic Cell](../machines/electrolytic_cell.md) of stage 5.
 

@@ -1,11 +1,14 @@
 ---
 navigation:
-  parent: stage-4.md
+  parent: machine_groups/steam.md
   title: Blowing Engine
   icon: fabcore:blowing_engine
-  position: 8
+  position: 2
 item_ids:
   - fabcore:blowing_engine
+since: "0.15.1"
+since_sections:
+  Crafting: "0.18.0"
 ---
 
 # Blowing Engine
@@ -13,6 +16,7 @@ item_ids:
 The Blowing Engine turns steam from the [Boiler](boiler.md) into Compressed Air for the
 [Sinter Plant](sinter_plant.md), the [Blast Furnace](blast_furnace.md) and the
 [Bessemer Converter](bessemer_converter.md).
+A furnace is only as hot as the breath it gets.
 
 ## How it works
 
@@ -21,7 +25,7 @@ century, iron works built blowing engines for it: a steam engine and a large air
 cylinder rocks the beam, and at its other end the beam works the piston of the air cylinder, which pushes the air into
 the air main that leads to the furnaces.
 
-In the game, the Blowing Engine needs no electricity: it runs on steam alone, a Mekanism gas from the Boiler. While it
+The Blowing Engine needs no electricity: it runs on steam alone, a Mekanism gas from the Boiler. While it
 works, the beam rocks over the two cylinders and the exhaust puffs.
 
 ## Crafting
@@ -68,3 +72,5 @@ One Blowing Engine makes 10 mB of Compressed Air per tick and uses 5 mB of steam
 smallest Boiler makes. That is enough for a Bessemer Converter, a Blast Furnace and a Sinter Plant together.
 
 Before: [Boiler](boiler.md)
+
+Production lines: [Steel](../lines/steel.md)

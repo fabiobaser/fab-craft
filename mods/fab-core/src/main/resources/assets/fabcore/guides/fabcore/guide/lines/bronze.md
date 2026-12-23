@@ -4,12 +4,14 @@ navigation:
   title: Bronze
   icon: ftbmaterials:bronze_ingot
   position: 1
+since: "0.26.0"
 ---
 
 # Bronze
 
-Bronze is three parts copper and one part tin. The copper comes from the machines of [stage 1](../stage-1.md); the tin
-is washed out of gravel in [stage 2](../stage-2.md).
+Bronze is three parts copper and one part tin. The copper comes as clusters from the first two steps of the
+[Copper](copper.md) line; the tin is washed out of gravel.
+Neither metal is hard. Together they are.
 
 | Step | Machine | Input | Output |
 |---|---|---|---|

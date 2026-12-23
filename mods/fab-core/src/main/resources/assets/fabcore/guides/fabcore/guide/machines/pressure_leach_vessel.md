@@ -1,11 +1,12 @@
 ---
 navigation:
-  parent: stage-6.md
+  parent: machine_groups/chemistry.md
   title: Pressure Leach Vessel
   icon: fabcore:pressure_leach_vessel
-  position: 12
+  position: 5
 item_ids:
   - fabcore:pressure_leach_vessel
+since: "0.25.0"
 ---
 
 # Pressure Leach Vessel
@@ -20,7 +21,7 @@ pressure, with sulfuric acid and oxygen, the sulfides of nickel and copper disso
 in the solid residue, now rich enough for the chemistry that follows. The vessels are lined or clad with titanium,
 which the hot acid cannot attack.
 
-In the game, the Pressure Leach Vessel takes Converter Matte, sulfuric acid, oxygen and steam (all Mekanism gases) and
+The Pressure Leach Vessel takes Converter Matte, sulfuric acid, oxygen and steam (all Mekanism gases) and
 runs on FE. The Copper Sulfate solution it gives off is to go back to copper in the [Electrolytic Cell](electrolytic_cell.md); that
 recipe is not built yet.
 
@@ -66,4 +67,6 @@ stays only around the outside, and each block keeps its own pattern. The control
 |---|---|---|---|
 | <ItemLink id="fabcore:converter_matte" /> + 250 mB Sulfuric Acid + 100 mB Oxygen + 250 mB Steam | <ItemLink id="fabcore:pgm_residue" /> + 250 mB Copper Sulfate | 20 s | 256 FE/t |
 
-Before: [Peirce-Smith Converter](peirce_smith_converter.md). Next: the PGM Residue goes on to the platinum chemistry (Chlorinator, Leaching Plant, Calciner, Vacuum Remelter), whose recipes are not built yet.
+Before: [Peirce-Smith Converter](peirce_smith_converter.md). Next: the PGM Residue goes on to the platinum chemistry (Chlorinator, Leaching Plant, Calciner, Vacuum Remelter), whose recipes are not built yet
+
+Production lines: [Platinum](../lines/platinum.md)

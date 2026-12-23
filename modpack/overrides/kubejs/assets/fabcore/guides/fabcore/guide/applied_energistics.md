@@ -9,6 +9,8 @@ navigation:
 
 Applied Energistics 2 (AE2) stores everything in one network and crafts from it. In this pack its key devices take the
 components of Fab Core; everything else keeps the recipes of AE2. The guide book of AE2 explains how its networks work.
+To the archive, it is the
+next best thing to an archive: one that also carries boxes.
 
 ## Storage
 

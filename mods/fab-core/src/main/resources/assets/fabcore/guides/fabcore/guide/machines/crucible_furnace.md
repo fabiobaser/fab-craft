@@ -1,16 +1,20 @@
 ---
 navigation:
-  parent: stage-2.md
+  parent: machine_groups/smelting.md
   title: Crucible Furnace
   icon: fabcore:crucible_furnace
-  position: 4
+  position: 2
 item_ids:
   - fabcore:crucible_furnace
+since: "0.9.0"
+since_sections:
+  Crafting: "0.18.0"
 ---
 
 # Crucible Furnace
 
 The Crucible Furnace mixes molten copper and molten tin into molten bronze.
+An entire age was named after this mixture.
 
 ## How it works
 
@@ -22,7 +26,7 @@ Alloying is done in a crucible that sits in the furnace, above a firebox. The co
 stirred in. The fire must keep the melt hot enough while the metals mix, and blown air helps with that. The furnace mixes
 three parts copper with one part tin.
 
-In the game, the furnace burns <ItemLink id="minecraft:charcoal" />, <ItemLink id="minecraft:coal" /> or
+The furnace burns <ItemLink id="minecraft:charcoal" />, <ItemLink id="minecraft:coal" /> or
 <ItemLink id="ftbmaterials:coal_coke_gem" />. Compressed Air makes it work faster, but it also
 works without. While it works, the fire in the firebox flickers and the melt in the crucible glows.
 
@@ -68,3 +72,5 @@ working, the fire burns and the melt glows.
 | 108 mB Molten Copper + 36 mB Molten Tin | 144 mB Molten Bronze | 5 s, with 25 mB Compressed Air 3 s |
 
 Before: [Smelting Pit](smelting_pit.md). Next: [Foundry](foundry.md)
+
+Production lines: [Bronze](../lines/bronze.md)

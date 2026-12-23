@@ -1,11 +1,12 @@
 ---
 navigation:
-  parent: stage-6.md
+  parent: machine_groups/ore_processing.md
   title: Flotation Cell
   icon: fabcore:flotation_cell
   position: 9
 item_ids:
   - fabcore:flotation_cell
+since: "0.25.0"
 ---
 
 # Flotation Cell
@@ -21,7 +22,7 @@ grains repel water and cling to the air bubbles, which carry them up into a thic
 runs over the lip of the cell into a launder and is collected as the concentrate; the rock stays in the water and leaves
 as tailings.
 
-In the game, the Flotation Cell takes platinum dirty dust, water, Frother and Compressed Air, and runs on FE.
+The Flotation Cell takes platinum dirty dust, water, Frother and Compressed Air, and runs on FE.
 Compressed Air comes from the [Blowing Engine](blowing_engine.md). The dirty dust is to come from the
 [Ball Mill](ball_mill.md), and the Frother from the [Leaching Plant](leaching_plant.md), made from Coal Tar and sodium as
 cresylic acid was once washed out of coal tar with lye; those two recipes are not built yet.
@@ -68,3 +69,5 @@ stays only around the outside, and each block keeps its own pattern. The control
 | 4 <ItemLink id="ftbmaterials:platinum_dirty_dust" /> + 1000 mB Water + 50 mB Frother + 200 mB Compressed Air | <ItemLink id="fabcore:pgm_concentrate" /> + 2 <ItemLink id="minecraft:sand" /> | 10 s | 128 FE/t |
 
 Before: [Ball Mill](ball_mill.md). Next: [Matte Smelter](matte_smelter.md)
+
+Production lines: [Platinum](../lines/platinum.md)

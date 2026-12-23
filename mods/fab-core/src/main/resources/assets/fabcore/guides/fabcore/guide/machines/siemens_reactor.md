@@ -1,16 +1,21 @@
 ---
 navigation:
-  parent: stage-7.md
+  parent: machine_groups/chip_production.md
   title: Siemens Reactor
   icon: fabcore:siemens_reactor
-  position: 2
+  position: 1
 item_ids:
   - fabcore:siemens_reactor
+since: "0.10.0"
+since_sections:
+  Crafting: "0.22.0"
 ---
 
 # Siemens Reactor
 
 The Siemens Reactor purifies metallurgical silicon into polysilicon, pure enough for chips.
+At this point, one
+wrong atom in a million counts as dirt.
 
 ## How it works
 
@@ -24,7 +29,7 @@ about 1100 °C. Trichlorosilane and hydrogen flow into the bell, and on the hot 
 and grows on them, layer by layer, while hydrogen chloride leaves with the offgas. After several days the rods have
 grown as thick as an arm. They are broken into chunks of polysilicon.
 
-In the game, both steps happen in one machine, with hydrogen chloride and hydrogen as Mekanism gases. While it works,
+Here, both steps happen in one machine, with hydrogen chloride and hydrogen as Mekanism gases. While it works,
 the silicon rods glow and pulse behind the viewing port.
 
 ## Crafting
@@ -68,3 +73,5 @@ Hydrogen comes from a Mekanism Electrolytic Separator, hydrogen chloride from a 
 | <ItemLink id="fabcore:metallurgical_silicon" /> + 300 mB Hydrogen Chloride + 200 mB Hydrogen | <ItemLink id="fabcore:polysilicon" /> | 15 s | 512 FE/t |
 
 Before: [Arc Furnace](arc_furnace.md). Next: [Crystal Puller](crystal_puller.md)
+
+Production lines: [Silicon and Chips](../lines/chips.md)

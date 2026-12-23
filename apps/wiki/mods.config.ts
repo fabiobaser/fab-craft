@@ -1,31 +1,23 @@
 /**
- * The mods of the wiki. Each entry gets its own docs in docs/<id>, its own sidebar and an entry in the mod switcher.
- * name and version are read from mods/<folder>/gradle.properties, so they never go out of date.
+ * The mods of the wiki. Their guide books make up one guide: name and version are read from
+ * mods/<folder>/gradle.properties, so they never go out of date.
  */
 export type ModConfig = {
-  /** URL path and folder in docs/; also the docs plugin id */
+  /** Folder of the mod's item pages, of its chapter in the guide, and its anchor in the version history */
   id: string;
   /** Folder of the mod in the repository's mods/ */
   folder: string;
-  /** One sentence for the mod switcher and the home page */
-  description: string;
-  /** Item whose texture is the mod's icon */
-  icon: string;
+  /**
+   * Makes the mod's guide book one chapter of the guide, at this place among the `position`s of the top level. Exactly
+   * one mod has none: its pages are the top level.
+   */
+  chapter?: number;
 };
 
 const mods: ModConfig[] = [
-  {
-    id: 'fab-core',
-    folder: 'fab-core',
-    description: 'Multiblock machines of an ore and metal production chain in seven stages.',
-    icon: 'fabcore:riveted_iron_casing',
-  },
-  {
-    id: 'fab-crops',
-    folder: 'fab-crops',
-    description: 'Crop breeding with genomes: improve genes and cross crops to find new ones.',
-    icon: 'fabcrops:crop_sticks',
-  },
+  {id: 'fab-core', folder: 'fab-core'},
+  // After Components, before Applied Energistics 2
+  {id: 'fab-crops', folder: 'fab-crops', chapter: 10},
 ];
 
 export default mods;

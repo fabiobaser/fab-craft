@@ -3,9 +3,8 @@ import MiniSearch, {type SearchResult} from 'minisearch';
 /** One entry of the search index: the intro of a page or one of its sections. Made by plugins/search-index.ts. */
 export type SearchDoc = {
   id: string;
-  /** Mod id */
-  mod: string;
-  modName: string;
+  /** Part of the wiki: Guide Book or Items */
+  area: string;
   /** Page title */
   page: string;
   /** Section heading; none for the intro of a page */
@@ -28,7 +27,7 @@ export function loadIndex(url: string): Promise<MiniSearch<SearchDoc>> {
     .then((docs) => {
       const search = new MiniSearch<SearchDoc>({
         fields: ['page', 'section', 'text'],
-        storeFields: ['mod', 'modName', 'page', 'section', 'permalink', 'text'],
+        storeFields: ['area', 'page', 'section', 'permalink', 'text'],
         searchOptions: {
           boost: {page: 4, section: 2},
           prefix: true,
@@ -46,15 +45,11 @@ export function loadIndex(url: string): Promise<MiniSearch<SearchDoc>> {
   return index;
 }
 
-/** Search with the hits of the open mod first. */
-export function search(miniSearch: MiniSearch<SearchDoc>, query: string, activeMod?: string): SearchHit[] {
-  const results = miniSearch.search(query, {
-    boostDocument: (_id, _term, stored) => (stored?.mod === activeMod ? 1.5 : 1),
-  }) as (SearchResult & SearchDoc)[];
+export function search(miniSearch: MiniSearch<SearchDoc>, query: string): SearchHit[] {
+  const results = miniSearch.search(query) as (SearchResult & SearchDoc)[];
   return results.slice(0, 30).map((r) => ({
     id: r.id,
-    mod: r.mod,
-    modName: r.modName,
+    area: r.area,
     page: r.page,
     section: r.section,
     permalink: r.permalink,

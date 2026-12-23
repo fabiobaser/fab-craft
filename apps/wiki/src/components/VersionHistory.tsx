@@ -1,17 +1,13 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
-import {useActivePlugin} from '@docusaurus/plugin-content-docs/client';
-import {useMod, type HistoryEntry} from '@site/src/lib/modData';
+import type {HistoryEntry, ModInfo} from '@site/src/lib/modData';
 import {compareVersions} from '@site/src/lib/semver';
 import {versionAnchor} from './VersionBadge';
 import styles from './VersionHistory.module.css';
 
 /** All versions of the mod, newest first, with the pages and sections that came in each. Made from the docs. */
-export default function VersionHistory() {
-  const plugin = useActivePlugin();
-  const mod = useMod(plugin?.pluginId);
-  if (!mod) return null;
+export default function VersionHistory({mod}: {mod: ModInfo}) {
   const byVersion = new Map<string, HistoryEntry[]>();
   for (const entry of mod.history) {
     byVersion.set(entry.version, [...(byVersion.get(entry.version) ?? []), entry]);
@@ -25,7 +21,7 @@ export default function VersionHistory() {
         const entries = byVersion.get(version)!.sort((a, b) => a.title.localeCompare(b.title));
         return (
           <section key={version} className={styles.version}>
-            <Heading as="h2" id={versionAnchor(version)}>
+            <Heading as="h3" id={versionAnchor(mod.id, version)}>
               Version {version}
               {cmp > 0 ? <span className={styles.unreleased}>not released yet</span> : null}
               {cmp === 0 ? <span className={styles.current}>current</span> : null}

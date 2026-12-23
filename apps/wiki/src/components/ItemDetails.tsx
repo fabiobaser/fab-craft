@@ -2,7 +2,7 @@ import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
 import {useDoc} from '@docusaurus/plugin-content-docs/client';
-import {useModData} from '@site/src/lib/modData';
+import {useMod, useModData} from '@site/src/lib/modData';
 import {madeBy, usedIn} from '@site/src/lib/recipes';
 import {useModelIcon} from '@site/src/lib/useModelIcon';
 import RecipeCard from './RecipeCard';
@@ -90,27 +90,33 @@ export default function ItemDetails({id}: {id: string}): ReactNode {
   );
 }
 
-/** All items of a namespace that have a page, as a grid of icons and names (the Items overview) */
-export function ItemList({namespace}: {namespace: string}): ReactNode {
+/** All items of a mod that have a page, as a grid of icons and names under the mod's name (the Items overview) */
+export function ItemList({mod, namespace}: {mod: string; namespace: string}): ReactNode {
   const {items} = useModData();
+  const name = useMod(mod)?.name;
   const list = Object.entries(items)
     .filter(([id, item]) => id.startsWith(`${namespace}:`) && item.page)
     .sort((a, b) => a[1].name.localeCompare(b[1].name));
   return (
-    <ul className={styles.list}>
-      {list.map(([id, item]) => (
-        <li key={id}>
-          <Link to={item.page!} className={styles.entry}>
-            <ListIcon id={id} />
-            <span>{item.name}</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <>
+      <Heading as="h2" id={mod}>
+        {name}
+      </Heading>
+      <ul className={styles.list}>
+        {list.map(([id, item]) => (
+          <li key={id}>
+            <Link to={item.page!} className={styles.entry}>
+              <ListIcon id={id} />
+              <span>{item.name}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
-function ListIcon({id}: {id: string}): ReactNode {
+export function ListIcon({id}: {id: string}): ReactNode {
   const {items} = useModData();
   const model = useModelIcon(items[id]?.model);
   const url = model ?? items[id]?.icon;

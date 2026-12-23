@@ -23,12 +23,11 @@ The modpack is in [modpack](modpack): a CurseForge profile. `manifest.json` list
 
 ## Wiki
 
-Every mod has its pages in `apps/wiki/docs/<mod id>/`. The wiki reads mod names, versions, item names and icons from the mods themselves.
+The wiki makes one guide from the guide books of all mods when it starts or builds: Fab Core's book is the top level, each other mod a chapter in it. It has no guide pages of its own. The wiki also reads mod names, versions, item names and icons from the mods themselves.
 
-- The guide books (GuideME, in `mods/<mod>/src/main/resources/assets/<mod id>/guides/`) and the wiki must always say the same. Every change to a guide book page goes into its wiki page in the same change, and the other way round: text, tables, recipes, item lists and scenes. A page in one without a counterpart in the other is a mistake, unless the user decided otherwise.
-- When you build or change something players see, update its guide book page and its wiki page in the same change.
-- A page about something new gets `since: "<version>"` in its front matter; a new section of an existing page gets `<Since version="<version>" />` under its heading. Use the `mod_version` that will release it. The badge then shows "Coming in version ..." until that version is in `gradle.properties`.
-- A `<GameScene>` in a guide book page goes into the wiki page too, with its structure files in a `scenes/` folder next to the page (see the wiki README).
+- Write only the guide book page (GuideME, in `mods/<mod>/src/main/resources/assets/<mod id>/guides/`, or in `modpack/overrides/kubejs/assets/` for what only the modpack has); never copy it into the wiki. The wiki README says what the wiki makes of GuideME's tags. Text must fit both: no "this book".
+- When you build or change something players see, update its guide book page in the same change.
+- A page about something new gets `since: "<version>"` in the front matter of its guide page; a new section of an existing page gets a line `<heading>: "<version>"` under `since_sections`. The game ignores both. Use the `mod_version` that will release it. The wiki's badge then shows "Coming in version ..." until that version is in `gradle.properties`.
 - Every item gets a generated item page with **Made by** and **Used in**. Machine recipes for it come from the `## Recipes` tables of the machine pages, so keep those tables in the format the wiki README describes.
 - The Recipe Viewer (`/recipes`) and the item pages read a recipe dump of the playground instance, which `npm run import-recipes` copies into `apps/wiki/static/recipes/`. That folder is always committed, because the published wiki needs it: after every new dump, import it and commit the folder. Fab Core's `/recipedump` writes it; its format is in `apps/wiki/src/lib/recipe-viewer/dump.ts`.
 - Run `npm run build` in `apps/wiki` to check the pages; it fails on broken links.

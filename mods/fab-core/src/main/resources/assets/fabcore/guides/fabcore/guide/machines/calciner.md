@@ -1,17 +1,21 @@
 ---
 navigation:
-  parent: stage-5.md
+  parent: machine_groups/kilns.md
   title: Calciner
   icon: fabcore:calciner
-  position: 3
+  position: 6
 item_ids:
   - fabcore:calciner
+since: "0.10.0"
+since_sections:
+  Crafting: "0.22.0"
 ---
 
 # Calciner
 
 The Calciner burns alumina hydrate into alumina, the white powder that the
 [Electrolytic Cell](electrolytic_cell.md) turns into aluminium.
+The fire removes nothing but water. That is the whole task.
 
 ## How it works
 
@@ -23,7 +27,7 @@ Modern plants do this in a gas suspension calciner: the fine powder is blown upw
 burner gases and is calcined within seconds. A cyclone then spins the hot powder out of the gas stream, and a large fan
 at the end of the line pulls the gas through the whole plant.
 
-In the game, the Calciner runs on FE. While it works, the refractory lining glows behind the inspection window, the fan
+The Calciner runs on FE. While it works, the refractory lining glows behind the inspection window, the fan
 turns and the status lamp blinks.
 
 ## Crafting
@@ -72,3 +76,5 @@ The doped plates and the Ceramic Board are the parts of the Transistor and the E
 come from the [Arc Furnace](arc_furnace.md).
 
 Before: [Leaching Plant](leaching_plant.md). Next: [Electrolytic Cell](electrolytic_cell.md)
+
+Production lines: [Aluminium](../lines/aluminium.md), [Platinum](../lines/platinum.md)

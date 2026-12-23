@@ -1,17 +1,22 @@
 ---
 navigation:
-  parent: stage-3.md
+  parent: machine_groups/kilns.md
   title: Lime Kiln
   icon: fabcore:lime_kiln
   position: 3
 item_ids:
   - fabcore:lime_kiln
+since: "0.9.0"
+since_sections:
+  Crafting: "0.18.0"
 ---
 
 # Lime Kiln
 
 The Lime Kiln burns calcite into quicklime. Quicklime is the flux of the [Bloomery](bloomery.md) and the
 [Blast Furnace](blast_furnace.md), and it goes into <ItemLink id="fabcore:refractory_bricks" />.
+The stone loses almost half its
+weight in the fire and gains a temper: it does not take water well afterwards.
 
 ## How it works
 
@@ -23,7 +28,7 @@ lime at the bottom, where the fire is. A shaft kiln can run for weeks without st
 In a furnace, quicklime is a flux. It bonds with the sand and clay in the ore and turns them into a slag that melts
 easily and runs off, instead of clogging the furnace.
 
-In the game, the kiln burns <ItemLink id="minecraft:charcoal" />, <ItemLink id="minecraft:coal" /> or
+The kiln burns <ItemLink id="minecraft:charcoal" />, <ItemLink id="minecraft:coal" /> or
 <ItemLink id="ftbmaterials:coal_coke_gem" />. While it works, the fire in the front arch flickers,
 the inside glows and smoke rises from the top.
 
@@ -66,3 +71,5 @@ A tapering stone shaft kiln with the fire arch in front. While working, the fire
 | <ItemLink id="minecraft:calcite" /> | 2 <ItemLink id="fabcore:quicklime" /> | 10 s |
 
 Next: [Bloomery](bloomery.md), [Sinter Plant](sinter_plant.md), [Blast Furnace](blast_furnace.md)
+
+Production lines: [Iron](../lines/iron.md), [Steel](../lines/steel.md)

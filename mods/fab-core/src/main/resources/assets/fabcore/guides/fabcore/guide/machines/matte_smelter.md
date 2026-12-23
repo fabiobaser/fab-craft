@@ -1,11 +1,12 @@
 ---
 navigation:
-  parent: stage-6.md
+  parent: machine_groups/smelting.md
   title: Matte Smelter
   icon: fabcore:matte_smelter
-  position: 10
+  position: 8
 item_ids:
   - fabcore:matte_smelter
+since: "0.25.0"
 ---
 
 # Matte Smelter
@@ -20,7 +21,7 @@ bath of slag; the current through the slag heats it to about 1500 °C. The conce
 lime form a light slag on top, and the heavy sulfides of iron, nickel and copper sink below it as matte. The platinum
 metals go with the matte, almost all of them. Matte and slag are tapped from the furnace at different heights.
 
-In the game, the Matte Smelter takes PGM Concentrate and <ItemLink id="fabcore:quicklime" /> and runs on a lot of FE. Slag is a
+The Matte Smelter takes PGM Concentrate and <ItemLink id="fabcore:quicklime" /> and runs on a lot of FE. Slag is a
 by-product.
 
 ## Crafting
@@ -64,3 +65,5 @@ stays only around the outside, and each block keeps its own pattern. The control
 | 2 <ItemLink id="fabcore:pgm_concentrate" /> + <ItemLink id="fabcore:quicklime" /> | <ItemLink id="fabcore:furnace_matte" /> + <ItemLink id="fabcore:slag" /> | 15 s | 768 FE/t |
 
 Before: [Flotation Cell](flotation_cell.md). Next: [Peirce-Smith Converter](peirce_smith_converter.md)
+
+Production lines: [Platinum](../lines/platinum.md)

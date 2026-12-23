@@ -4,11 +4,12 @@ navigation:
   title: Steel
   icon: ftbmaterials:steel_ingot
   position: 3
+since: "0.26.0"
 ---
 
 # Steel
 
-The steel line of [stage 4](../stage-4.md) works like a steel works of the 19th century: crush the ore, bake the fines
+The steel line works like a steel works of the 19th century: crush the ore, bake the fines
 into sinter, make coke from coal, smelt pig iron in the blast furnace and blow its carbon out with air. It runs on
 steam and Compressed Air alone, without electricity.
 

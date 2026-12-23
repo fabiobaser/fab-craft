@@ -1,17 +1,21 @@
 ---
 navigation:
-  parent: stage-6.md
+  parent: machine_groups/ore_processing.md
   title: Magnet Separator
   icon: fabcore:magnet_separator
-  position: 1
+  position: 8
 item_ids:
   - fabcore:magnet_separator
+since: "0.10.0"
+since_sections:
+  Crafting: "0.22.0"
 ---
 
 # Magnet Separator
 
 The Magnet Separator pulls ilmenite, the most common titanium ore, out of sand. It is the first machine of the titanium
 chain.
+The ore is barely magnetic, so the magnet has to make up for it.
 
 ## How it works
 
@@ -23,7 +27,7 @@ In a drum magnet separator the sand runs down a chute onto a turning drum with s
 cling to the drum and are carried round past a splitter before they drop off; the rest falls straight off the drum. So
 the sand is split into two bins, one with the ilmenite concentrate and one with clean sand.
 
-In the game, most sand holds no ilmenite. While it works, the drum turns and the magnet light pulses.
+Most sand holds no ilmenite. While it works, the drum turns and the magnet light pulses.
 
 ## Crafting
 
@@ -63,3 +67,5 @@ around the outside, and each block keeps its own pattern. The controller in fron
 | <ItemLink id="minecraft:sand" /> | 25 % <ItemLink id="fabcore:ilmenite_sand" /> | 4 s | 64 FE/t |
 
 Next: [Slag Furnace](slag_furnace.md)
+
+Production lines: [Titanium](../lines/titanium.md)

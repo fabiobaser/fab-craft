@@ -1,17 +1,22 @@
 ---
 navigation:
-  parent: stage-6.md
+  parent: machine_groups/polymers.md
   title: Polymerization Reactor
   icon: fabcore:polymerization_reactor
-  position: 7
+  position: 2
 item_ids:
   - fabcore:polymerization_reactor
+since: "0.15.0"
+since_sections:
+  Crafting: "0.22.0"
 ---
 
 # Polymerization Reactor
 
 The Polymerization Reactor makes synthetic <ItemLink id="fabcore:raw_rubber" /> from ethene, so that rubber no longer
 depends on the Rubber Dandelion alone.
+Our ancestors learned this when a war cut them off from their
+plantations.
 
 ## How it works
 
@@ -20,7 +25,7 @@ reactor the small molecules of a gas link up into long chains, a polymer: the ru
 liquid and is washed and dried. The synthetic rubber plants of the 1940s made more rubber than all the plantations of
 the world.
 
-In the game, the Polymerization Reactor runs on electricity (FE). Its rubber is raw like that of the
+The Polymerization Reactor runs on electricity (FE). Its rubber is raw like that of the
 [Coagulation Vat](coagulation_vat.md) and still has to go through the [Rubber Mixing Mill](rubber_mixing_mill.md) and
 the [Vulcanizer](vulcanizer.md). While it works, the stirrer motor turns.
 
@@ -64,3 +69,5 @@ Ethene comes from a Mekanism Pressurized Reaction Chamber.
 | Input | Output | Time | Power |
 |---|---|---|---|
 | 500 mB Ethene | 2 <ItemLink id="fabcore:raw_rubber" /> | 10 s | 256 FE/t |
+
+Production lines: [Rubber](../lines/rubber.md)

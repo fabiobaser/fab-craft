@@ -1,16 +1,21 @@
 ---
 navigation:
-  parent: stage-6.md
+  parent: machine_groups/shaping.md
   title: Rolling Mill
   icon: fabcore:rolling_mill
   position: 6
 item_ids:
   - fabcore:rolling_mill
+since: "0.10.0"
+since_sections:
+  Crafting: "0.22.0"
 ---
 
 # Rolling Mill
 
 The Rolling Mill rolls steel, aluminium and titanium ingots into plates, and rods into wire.
+It squeezes where a
+smith would strike.
 
 ## How it works
 
@@ -22,7 +27,7 @@ the rolls through a pinion stand, which splits the drive between the upper and l
 
 Rods are rolled into wire the same way, through rolls with grooves of shrinking size.
 
-In the game, the Rolling Mill runs on FE. While it works, the work and backup rolls and the roller tables turn, and the
+The Rolling Mill runs on FE. While it works, the work and backup rolls and the roller tables turn, and the
 status light pulses.
 
 ## Crafting
@@ -66,3 +71,5 @@ around the outside, and each block keeps its own pattern. The controller in fron
 | <ItemLink id="ftbmaterials:titanium_rod" /> | 2 <ItemLink id="ftbmaterials:titanium_wire" /> | 6 s | 96 FE/t |
 
 Before: [Vacuum Remelter](vacuum_remelter.md), [Bessemer Converter](bessemer_converter.md), [Electrolytic Cell](electrolytic_cell.md)
+
+Production lines: [Aluminium](../lines/aluminium.md), [Titanium](../lines/titanium.md)

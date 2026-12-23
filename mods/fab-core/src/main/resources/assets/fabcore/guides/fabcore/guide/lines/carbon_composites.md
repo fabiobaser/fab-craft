@@ -4,12 +4,13 @@ navigation:
   title: Carbon Composites
   icon: fabcore:carbon_composite
   position: 9
+since: "0.26.0"
 ---
 
 # Carbon Composites
 
 Carbon composite is carbon fibre held together by hardened epoxy resin: light and very stiff. Both start as ethene in
-the [Resin Reactor](../machines/resin_reactor.md) of [stage 7](../stage-7.md).
+the [Resin Reactor](../machines/resin_reactor.md).
 
 | Step | Machine | Input | Output |
 |---|---|---|---|

@@ -1,11 +1,12 @@
 ---
 navigation:
-  parent: stage-7.md
+  parent: machine_groups/chip_production.md
   title: Spin Coater
   icon: fabcore:spin_coater
-  position: 23
+  position: 6
 item_ids:
   - fabcore:spin_coater
+since: "0.24.0"
 ---
 
 # Spin Coater
@@ -16,7 +17,7 @@ The Spin Coater spreads Photoresist on the wafers: four Oxidized Wafers become f
 
 Photoresist is a liquid that changes where light falls on it. A drop of it goes on the middle of the wafer, and the wafer spins thousands of times a minute: the liquid runs outwards into a perfectly even film, and the rest flies off into the bowl. A short bake then dries the film.
 
-In the game, the Spin Coater runs on FE and takes Photoresist.
+The Spin Coater runs on FE and takes Photoresist.
 
 ## Crafting
 
@@ -54,3 +55,5 @@ Formed, the machine keeps its blocks. The Titanium Casing blocks join into one f
 | 4 <ItemLink id="fabcore:oxidized_wafer" /> + 50 mB Photoresist | 4 <ItemLink id="fabcore:coated_wafer" /> | 8 s | 128 FE/t |
 
 Before: [Oxidation Furnace](oxidation_furnace.md) · After: [Lithography Stepper](lithography_stepper.md)
+
+Production lines: [Silicon and Chips](../lines/chips.md)

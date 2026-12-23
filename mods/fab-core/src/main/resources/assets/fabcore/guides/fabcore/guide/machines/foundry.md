@@ -1,16 +1,21 @@
 ---
 navigation:
-  parent: stage-2.md
+  parent: machine_groups/shaping.md
   title: Foundry
   icon: fabcore:foundry
-  position: 5
+  position: 2
 item_ids:
   - fabcore:foundry
+since: "0.9.0"
+since_sections:
+  Crafting: "0.18.0"
 ---
 
 # Foundry
 
-The Foundry is the gate machine of stage 2. It casts molten copper, tin and bronze into ingots, plates, rods and gears.
+The Foundry casts molten copper, tin and bronze into ingots, plates, rods and gears.
+Most things made of metal
+began as a hole of the right shape.
 
 ## How it works
 
@@ -19,7 +24,7 @@ hollow. Early foundries used moulds of stone or fired clay. The molten metal is 
 ladle, a pot with a long handle or a crane, and poured into the mould in one steady stream, so no cold seams form. When
 the metal has set, the casting is knocked out and the mould is used again.
 
-In the game, the mould lies in its own slot and is not used up. The mould decides what is cast. Moulds are made from
+The mould lies in its own slot and is not used up. The mould decides what is cast. Moulds are made from
 <ItemLink id="fabcore:fire_clay" /> and fired: <ItemLink id="fabcore:ingot_mould" />,
 <ItemLink id="fabcore:plate_mould" />, <ItemLink id="fabcore:rod_mould" /> and <ItemLink id="fabcore:gear_mould" />.
 While it works, the ladle on the crane tilts over the mould, pours, and the cast fills the mould.
@@ -73,5 +78,6 @@ Each metal works with each mould. The metal is Molten Copper, Molten Tin or Molt
 | <ItemLink id="fabcore:rod_mould" /> | 72 mB | <ItemLink id="ftbmaterials:copper_rod" />, <ItemLink id="ftbmaterials:tin_rod" />, <ItemLink id="ftbmaterials:bronze_rod" /> | 2 s |
 | <ItemLink id="fabcore:gear_mould" /> | 576 mB | <ItemLink id="ftbmaterials:copper_gear" />, <ItemLink id="ftbmaterials:tin_gear" />, <ItemLink id="ftbmaterials:bronze_gear" /> | 8 s |
 
-Before: [Smelting Pit](smelting_pit.md), [Crucible Furnace](crucible_furnace.md). Next stage:
-[Edge Runner Mill](edge_runner_mill.md), [Hammer Mill](hammer_mill.md)
+Before: [Smelting Pit](smelting_pit.md), [Crucible Furnace](crucible_furnace.md)
+
+Production lines: [Bronze](../lines/bronze.md)

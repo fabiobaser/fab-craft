@@ -1,17 +1,21 @@
 ---
 navigation:
-  parent: stage-6.md
+  parent: machine_groups/chemistry.md
   title: Kroll Reactor
   icon: fabcore:kroll_reactor
   position: 4
 item_ids:
   - fabcore:kroll_reactor
+since: "0.10.0"
+since_sections:
+  Crafting: "0.22.0"
 ---
 
 # Kroll Reactor
 
 The Kroll Reactor reduces titanium tetrachloride with magnesium to titanium sponge. It is the heart of the titanium
 chain.
+Its inventor expected the process to be replaced soon. It was not.
 
 ## How it works
 
@@ -29,7 +33,7 @@ retort.
 The magnesium chloride is not waste: electrolysis splits it back into magnesium and chlorine, which are used again. So
 magnesium and chlorine go round in a loop.
 
-In the game, the Kroll Reactor runs on FE. While it works, the heater bands around the retort glow one after another and
+The Kroll Reactor runs on FE. While it works, the heater bands around the retort glow one after another and
 the status light pulses.
 
 ## Crafting
@@ -73,5 +77,6 @@ around the outside, and each block keeps its own pattern. The controller in fron
 
 Put the magnesium chloride back into the [Electrolytic Cell](electrolytic_cell.md) to get magnesium and chlorine again.
 
-Before: [Chlorinator](chlorinator.md), [Electrolytic Cell](electrolytic_cell.md). Next:
-[Vacuum Remelter](vacuum_remelter.md)
+Before: [Chlorinator](chlorinator.md), [Electrolytic Cell](electrolytic_cell.md). Next: [Vacuum Remelter](vacuum_remelter.md)
+
+Production lines: [Titanium](../lines/titanium.md)

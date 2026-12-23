@@ -4,6 +4,7 @@ navigation:
   parent: index.md
   icon: minecraft:dandelion
   position: 57
+since: "0.23.0"
 ---
 
 # Rubber Dandelion

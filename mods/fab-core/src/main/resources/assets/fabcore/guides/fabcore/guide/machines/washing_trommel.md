@@ -1,17 +1,22 @@
 ---
 navigation:
-  parent: stage-2.md
+  parent: machine_groups/ore_processing.md
   title: Washing Trommel
   icon: fabcore:washing_trommel
-  position: 1
+  position: 3
 item_ids:
   - fabcore:washing_trommel
   - fabcore:washing_trommel_input
+since: "0.9.0"
+since_sections:
+  Crafting: "0.18.0"
 ---
 
 # Washing Trommel
 
-The Washing Trommel washes gravel and sorts tin chunks out of it. It is the first machine of the tin chain of stage 2.
+The Washing Trommel washes gravel and sorts tin chunks out of it. It is the first machine of the tin chain.
+Tin ore
+is heavy, gravel is not, and water knows the difference.
 
 ## How it works
 
@@ -22,7 +27,7 @@ ore, cassiterite, from the clay that sticks to them.
 
 Tin was mostly won this way: from stream gravels, where cassiterite collects because it is heavy and does not weather.
 
-In the game, the drum is turned by Create rotation. While it works, the copper-clad drum turns and water sprays from the
+The drum is turned by Create rotation. While it works, the copper-clad drum turns and water sprays from the
 pipe.
 
 ## Crafting
@@ -71,3 +76,5 @@ water spray pulses.
 | <ItemLink id="minecraft:gravel" /> + 100 mB Water | <ItemLink id="minecraft:sand" />, 25 % <ItemLink id="ftbmaterials:tin_chunk" />, 15 % <ItemLink id="minecraft:flint" /> | 5 s |
 
 Next: [Jig Table](jig_table.md)
+
+Production lines: [Bronze](../lines/bronze.md)

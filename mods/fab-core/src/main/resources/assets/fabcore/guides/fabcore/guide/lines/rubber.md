@@ -4,6 +4,7 @@ navigation:
   title: Rubber
   icon: fabcore:vulcanized_rubber
   position: 4
+since: "0.26.0"
 ---
 
 # Rubber

@@ -1,0 +1,32 @@
+# FTB Ultimine Addition client settings.
+
+
+[skills_record]
+# Animations in the Skills Record.
+# Default: true
+animations = true
+
+# Drop shadow on the Skills Record's card viewer text.
+# Default: true
+text_shadow = true
+
+# Where pinned challenges are shown on the HUD.
+# Allowed values: TOP_LEFT, TOP_RIGHT, LEFT, RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
+# Default: LEFT
+challenges_panel_alignment = "LEFT"
+
+[visuals]
+# Shapes listed by the Shape Selector: all, or only the ones that aren't blacklisted.
+# Allowed values: ALL, ENABLED_SHAPES
+# Default: ALL
+shape_selector_filter = "ALL"
+
+[undo]
+# Asks before an undo with missing items, which only puts back the blocks you can pay for.
+# Default: true
+confirm_missing_items = true
+
+[debug]
+# Lets operators edit challenge progress from the Skills Record, and shows debug info in it.
+# Default: false
+skills_record_edit_mode = false

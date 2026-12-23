@@ -7,6 +7,7 @@ navigation:
 item_ids:
   - crop_sticks
   - spade
+since: "0.3.0"
 ---
 
 # Crop Sticks

@@ -1,17 +1,19 @@
 ---
 navigation:
-  parent: stage-4.md
+  parent: machine_groups/steam.md
   title: Jumbo Dynamo
   icon: fabcore:jumbo_dynamo
-  position: 10
+  position: 3
 item_ids:
   - fabcore:jumbo_dynamo
+since: "0.28.0"
 ---
 
 # Jumbo Dynamo
 
-The Jumbo Dynamo turns steam from the [Boiler](boiler.md) into electricity: the first power of the pack, before there is
+The Jumbo Dynamo turns steam from the [Boiler](boiler.md) into electricity: the first power you get, before there is
 any diesel. All of the steam comes back as water.
+Its ancestors of the same name lit the first streets of a great city in 1882.
 
 ## How it works
 
@@ -19,7 +21,7 @@ In 1881 Edison built steam dynamos for the first power stations, far larger than
 the famous circus elephant. A steam engine and the dynamo sat on one iron bed: the engine turned the armature between the
 poles of long field magnets, wound with copper wire, and the current went out to light the lamps.
 
-In the game, the Jumbo Dynamo takes up to 40 mB of steam per tick and makes 1,024 FE/t from it. With less steam it makes
+The Jumbo Dynamo takes up to 40 mB of steam per tick and makes 1,024 FE/t from it. With less steam it makes
 less power, in steps of 5 mB and 128 FE/t. Its condenser turns all of the steam back into water.
 
 ## Crafting

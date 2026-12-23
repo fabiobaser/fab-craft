@@ -1,16 +1,21 @@
 ---
 navigation:
-  parent: stage-3.md
+  parent: machine_groups/kilns.md
   title: Roasting Kiln
   icon: fabcore:roasting_kiln
   position: 2
 item_ids:
   - fabcore:roasting_kiln
+since: "0.9.0"
+since_sections:
+  Crafting: "0.18.0"
 ---
 
 # Roasting Kiln
 
 The Roasting Kiln roasts ground iron ore, so the [Bloomery](bloomery.md) can reduce it more easily.
+It melts nothing. It only
+prepares.
 
 ## How it works
 
@@ -21,7 +26,7 @@ becomes porous and crumbly. In the furnace the reducing gases then get into the 
 Early ironworkers roasted ore in a clamp: a low walled heap of ore and fuel that smoulders for days. Air comes in through
 arches at the bottom.
 
-In the game, the kiln burns <ItemLink id="minecraft:charcoal" />, <ItemLink id="minecraft:coal" /> or
+The kiln burns <ItemLink id="minecraft:charcoal" />, <ItemLink id="minecraft:coal" /> or
 <ItemLink id="ftbmaterials:coal_coke_gem" />. While it works, the two fires in the front arches
 flicker and the heap of ore glows.
 
@@ -65,3 +70,5 @@ burn and the heap glows.
 | <ItemLink id="fabcore:ground_iron_ore" /> | <ItemLink id="fabcore:roasted_iron_ore" /> | 8 s |
 
 Before: [Edge Runner Mill](edge_runner_mill.md). Next: [Bloomery](bloomery.md)
+
+Production lines: [Iron](../lines/iron.md)

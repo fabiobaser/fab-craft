@@ -2,7 +2,7 @@
 
 **Version D was chosen and is built since 0.12.0.** A, B and C are the earlier proposals. They are kept for later ideas.
 
-What the screen does is described in the wiki (`apps/wiki/docs/fab-crops/crop-analyzer.md`), the decisions are in [DESIGN.md](../../DESIGN.md#crop-analyzer). The code is in `client/AnalyzerScreen`,
+What the screen does is described in the guide book (page `crop-analyzer.md`), the decisions are in [DESIGN.md](../../DESIGN.md#crop-analyzer). The code is in `client/AnalyzerScreen`,
 `client/GeneRow`, `client/FertilizerButton` and `client/AnalyzerText`.
 
 ## Version D

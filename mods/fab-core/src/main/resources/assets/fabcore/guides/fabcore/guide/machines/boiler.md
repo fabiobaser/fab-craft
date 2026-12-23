@@ -1,19 +1,24 @@
 ---
 navigation:
-  parent: stage-4.md
+  parent: machine_groups/steam.md
   title: Boiler
   icon: fabcore:boiler
-  position: 7
+  position: 1
 item_ids:
   - fabcore:boiler
-  - fabcore:exhaust_port
+since: "0.14.9"
+since_sections:
+  Crafting: "0.18.0"
+  Size: "0.28.0"
+  Exhaust: "0.20.0"
 ---
 
 # Boiler
 
-The Boiler burns coal or coke and turns water into steam, the power of stage 4: for the [Jaw Crusher](jaw_crusher.md),
+The Boiler burns coal or coke and turns water into steam. It drives the [Jaw Crusher](jaw_crusher.md),
 the [Steam Hammer](steam_hammer.md), the [Blowing Engine](blowing_engine.md), the rubber machines and the
 [Jumbo Dynamo](jumbo_dynamo.md), which turns steam into electricity.
+Most of an age was built on this.
 
 ## How it works
 
@@ -21,7 +26,7 @@ A vertical fire-tube boiler stands on its firebox: the hot gases of the fire ris
 shell and leave by the chimney, and the steam collects in the dome on top. The safety valve on the dome lifts when the
 pressure gets too high. Small boilers like this drove the pumps, cranes and hammers of 19th-century works.
 
-In the game, the Boiler needs no electricity: it works only while fuel burns. While it works, it gives off light and
+The Boiler needs no electricity: it works only while fuel burns. While it works, it gives off light and
 fumes, which leave through the Exhaust Port on its top (see [Exhaust](#exhaust)).
 
 ## Crafting
@@ -71,14 +76,9 @@ around the outside, and each block keeps its own pattern. The controller in fron
 
 ## Exhaust
 
-The fumes of the fire leave through the Exhaust Port. Lead them away with the exhaust system of Mekanism Diesel
-Generators: put an Exhaust Stack on the port, or Exhaust Pipes (with Silencers and Wall Bulkheads, if you like) up to a
-stack in the open air. The stack then smokes while the Boiler works.
-
-Without a stack, with a stack under a roof or with an open pipe, the fumes collect where they escape: everyone within 5
-blocks gets Nausea and Weakness while the Boiler works. The machine itself keeps working.
-
-<RecipeFor id="exhaust_port" />
+The fumes of the fire leave through the Exhaust Port. Lead them away with an Exhaust Stack of Mekanism Diesel Generators
+in the open air, on the port or at the end of Exhaust Pipes, see [Exhaust](../mechanics/exhaust.md).
+Otherwise they collect where they escape: everyone within 5 blocks gets Nausea and Weakness while the Boiler works.
 
 ## Inputs and outputs
 
@@ -105,4 +105,6 @@ This is for one middle layer; more layers run the recipe up to 4 times at once. 
 batches. The smallest Boiler is enough for a basic line: a Blowing Engine (5 mB per tick), a Steam Hammer (about 2.5) and
 a Jaw Crusher (0.5). The largest one runs two Jumbo Dynamos at full load.
 
-Before: [Steam Hammer](steam_hammer.md). Next: [Blowing Engine](blowing_engine.md), [Jumbo Dynamo](jumbo_dynamo.md)
+Next: [Blowing Engine](blowing_engine.md), [Jumbo Dynamo](jumbo_dynamo.md)
+
+Production lines: [Steel](../lines/steel.md)

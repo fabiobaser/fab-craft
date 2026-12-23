@@ -4,12 +4,17 @@ navigation:
   parent: index.md
   icon: minecraft:farmland
   position: 55
+since: "0.22.0"
+since_sections:
+  Growth Accelerators: "0.29.0"
 ---
 
 # Mystical Agriculture
 
 Fab Crops brings the crops of Mystical Agriculture to the crop sticks, if Mystical Agriculture is installed. They grow
 its essences, and there is only one way to get them: breeding. Mystical Agriculture's recipes for seeds no longer work.
+The archive has no entry on what
+these essences are.
 
 Each crop of Mystical Agriculture is a crop of Fab Crops, with a genome like any other. You plant its seed in crop
 sticks, breed it and analyze it as usual. Crops whose material no installed mod has (for example Osmium without

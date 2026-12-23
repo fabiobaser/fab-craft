@@ -2,8 +2,8 @@ import GithubSlugger from 'github-slugger';
 import type {SearchDoc} from '../src/lib/search';
 
 type Page = {
-  modId: string;
-  modName: string;
+  /** Part of the wiki, as in the navbar */
+  area: string;
   title: string;
   permalink: string;
   /** Markdown source of the page */
@@ -27,8 +27,7 @@ export function searchDocs(page: Page, itemName: (id: string) => string): Search
     if (text || section) {
       docs.push({
         id: `${page.permalink}#${section?.id ?? ''}`,
-        mod: page.modId,
-        modName: page.modName,
+        area: page.area,
         page: page.title,
         section: section?.text,
         permalink: section ? `${page.permalink}#${section.id}` : page.permalink,

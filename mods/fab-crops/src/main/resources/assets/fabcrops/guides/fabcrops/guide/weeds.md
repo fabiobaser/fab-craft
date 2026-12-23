@@ -7,6 +7,7 @@ navigation:
 item_ids:
   - plant_fiber
   - mulch
+since: "0.19.0"
 ---
 
 # Weeds

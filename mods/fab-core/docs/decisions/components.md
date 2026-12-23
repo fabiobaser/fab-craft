@@ -1,6 +1,6 @@
 # Technical components
 
-Parts for the controller recipes of the later stages, inspired by GregTech and FTB Skies 2: Aero. Items and recipes: `apps/wiki/docs/fab-core/components.md`, `data/fabcore/recipe/component/`, the wiki pages of the Assembler and the chip machines. Generators: `components.py`, `chip_machines.py`.
+Parts for the controller recipes of the later stages, inspired by GregTech and FTB Skies 2: Aero. Items and recipes: the guide page `components.md`, `data/fabcore/recipe/component/`, the guide pages of the Assembler and the chip machines. Generators: `components.py`, `chip_machines.py`.
 
 ## Decided
 

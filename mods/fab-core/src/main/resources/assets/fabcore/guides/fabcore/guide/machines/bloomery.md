@@ -1,16 +1,21 @@
 ---
 navigation:
-  parent: stage-3.md
+  parent: machine_groups/smelting.md
   title: Bloomery
   icon: fabcore:bloomery
-  position: 4
+  position: 3
 item_ids:
   - fabcore:bloomery
+since: "0.9.0"
+since_sections:
+  Crafting: "0.18.0"
 ---
 
 # Bloomery
 
 The Bloomery turns roasted iron ore into an iron bloom, the first iron of the chain.
+For more than two thousand years, most
+iron came out of furnaces like this one.
 
 ## How it works
 
@@ -23,7 +28,7 @@ into slag, which runs out through the tap arch.
 The bloom is still full of slag. It has to be hammered while it is hot to squeeze the slag out, which the
 [Hammer Mill](hammer_mill.md) does.
 
-In the game, the Bloomery burns <ItemLink id="minecraft:charcoal" />, <ItemLink id="minecraft:coal" /> or
+The Bloomery burns <ItemLink id="minecraft:charcoal" />, <ItemLink id="minecraft:coal" /> or
 <ItemLink id="ftbmaterials:coal_coke_gem" />, and <ItemLink id="fabcore:quicklime" /> helps the
 waste rock melt into slag. Compressed Air makes it work faster, but it also works without. While it works, the fire in
 the tap arch flickers and the glowing bloom sits in the arch.
@@ -72,3 +77,5 @@ working, the fire burns and the bloom glows in the arch.
 | 2 <ItemLink id="fabcore:roasted_iron_ore" /> + <ItemLink id="fabcore:quicklime" /> | <ItemLink id="fabcore:iron_bloom" />, <ItemLink id="fabcore:slag" /> | 20 s, with 100 mB Compressed Air 12 s |
 
 Before: [Roasting Kiln](roasting_kiln.md), [Lime Kiln](lime_kiln.md). Next: [Hammer Mill](hammer_mill.md)
+
+Production lines: [Iron](../lines/iron.md)

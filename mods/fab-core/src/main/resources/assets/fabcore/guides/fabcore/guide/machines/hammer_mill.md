@@ -1,17 +1,22 @@
 ---
 navigation:
-  parent: stage-3.md
+  parent: machine_groups/shaping.md
   title: Hammer Mill
   icon: fabcore:hammer_mill
-  position: 5
+  position: 3
 item_ids:
   - fabcore:hammer_mill
   - fabcore:hammer_mill_input
+since: "0.9.0"
+since_sections:
+  Crafting: "0.18.0"
 ---
 
 # Hammer Mill
 
-The Hammer Mill is the gate machine of stage 3. It forges iron blooms into iron ingots and hammers ingots into plates.
+The Hammer Mill forges iron blooms into iron ingots and hammers ingots into plates.
+Slag does not survive the
+hammer. Iron does.
 
 ## How it works
 
@@ -23,7 +28,7 @@ more, much harder than a smith could.
 A hot bloom is hammered again and again. Each blow squeezes slag out of it and welds the iron together into dense wrought
 iron. The same hammer beats ingots flat into plates.
 
-In the game, the cam shaft is driven by Create rotation. While it works, the cam shaft turns and the hammer rises and
+The cam shaft is driven by Create rotation. While it works, the cam shaft turns and the hammer rises and
 falls on the anvil.
 
 ## Crafting
@@ -71,4 +76,6 @@ working, the cam shaft turns and the hammer strikes.
 | <ItemLink id="ftbmaterials:bronze_ingot" /> | <ItemLink id="ftbmaterials:bronze_plate" /> | 5 s |
 | <ItemLink id="minecraft:copper_ingot" /> | <ItemLink id="ftbmaterials:copper_plate" /> | 4 s |
 
-Before: [Bloomery](bloomery.md). Next stage: [Jaw Crusher](jaw_crusher.md), [Blast Furnace](blast_furnace.md)
+Before: [Bloomery](bloomery.md)
+
+Production lines: [Iron](../lines/iron.md)

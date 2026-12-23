@@ -1,0 +1,281 @@
+# FTB Ultimine Addition server settings.
+
+
+[general]
+# Defines the playstyle mode for the mod:
+# modern: Modern playstyle with Mining Skill Cards, the Skills Record and Shape Certificates.
+# legacy: Restores mechanics from v0.1.0 (only one miner certificate and one challenge).
+# Changes apply at once, and players on a server play by the server's mode.
+# Allowed values: MODERN, LEGACY
+# Default: MODERN
+playstyle_mode = "MODERN"
+
+# Ultimine shapes nobody can use.
+# Press "F3-H" and then hold "Left Shift" in the Shape Selector to see a shape's ID.
+# Example: ["ftbultimine:shapeless", "ftbultimine:small_tunnel"]
+# Default: []
+blacklisted_shapes = []
+
+# An Ultimine of eight blocks or more ends with a soft chime, higher the bigger it was.
+# Default: true
+ultimine_sound = true
+
+# An Ultimine's drops go straight into the player's inventory; what doesn't fit stays on the ground.
+# Default: false
+drops_to_inventory = false
+
+# If enabled, blocks placed by entities don't count towards challenges.
+# Default: true
+is_placed_by_entity_condition = true
+
+# How often (in seconds) Mining Skill Cards are checked for invalid challenges.
+# Range: 1 ~ 600
+# Default: 2
+challenge_validator = 2
+
+[progression]
+# A Mining Skill Card reaching Novice, Apprentice or Adept for the first time gives its owner a Shape Certificate for the card's tool.
+# Using one permanently unlocks its Ultimine shapes for that tool; Mine-Go Juice unlocks every shape while it lasts,
+# and the Miner Certificate unlocks everything for good.
+# Has no effect in the legacy playstyle mode.
+# Default: true
+shape_certificates = true
+
+# Shapes unlocked by the Novice Shape Certificate, for its tool.
+# Default: ["ftbultimine:small_square"]
+novice_certificate_shapes = ["ftbultimine:small_square"]
+
+# Shapes unlocked by the Apprentice Shape Certificate, for its tool.
+# Default: ["ftbultimine:escape_tunnel","ftbultimine:mining_tunnel"]
+apprentice_certificate_shapes = ["ftbultimine:escape_tunnel", "ftbultimine:mining_tunnel"]
+
+# Shapes unlocked by the Adept Shape Certificate, for its tool.
+# Default: ["ftbultimine:small_tunnel","ftbultimine:large_tunnel"]
+adept_certificate_shapes = ["ftbultimine:small_tunnel", "ftbultimine:large_tunnel"]
+
+# Shapes added by other mods (FTB Ultimine plugins) that no certificate lists above join this certificate.
+# none leaves them to the Miner Certificate and Mine-Go Juice.
+# Allowed values: NONE, NOVICE, APPRENTICE, ADEPT
+# Default: ADEPT
+extra_shapes_certificate = "ADEPT"
+
+# Grants a short Mine-Go Juice for the card's tool when a Mining Skill Card tiers up.
+# Default: false
+tier_up_taste = false
+
+# Seconds of free Mine-Go Juice for the card's tool when a Mining Skill Card tiers up. 0 disables it.
+# Range: 0 ~ 600
+# Default: 60
+tier_up_taste_duration = 60
+
+# Every Nth challenge block broken in a streak counts one extra point. 0 disables streaks.
+# Range: 0 ~ 100
+# Default: 5
+streak_bonus_interval = 5
+
+# Seconds allowed between two challenge blocks before the streak resets.
+# Range: 1 ~ 30
+# Default: 3
+streak_window = 3
+
+# Chance for a challenge block to count double.
+# Range: 0.0 ~ 1.0
+# Default: 0.05
+lucky_find_chance = 0.05
+
+# How many unstarted challenges a card can swap for new ones per tier. 0 disables rerolls.
+# Range: 0 ~ 10
+# Default: 1
+rerolls_per_tier = 1
+
+# Ink taken from the Skills Record's pen for each reroll.
+# Range: 0 ~ 1000
+# Default: 16
+reroll_ink_cost = 16
+
+# How many shapes of their own a player may keep, drawn in the Shape Designer (opened from the Shape Selector).
+# A player learns their shape for the tools they can already Ultimine with. 0 turns the designer off.
+# Range: 0 ~ 20
+# Default: 3
+custom_shapes_per_player = 3
+
+# The most blocks a player-made shape may have, besides the one being broken.
+# Range: 1 ~ 24
+# Default: 8
+custom_shapes_max_blocks = 8
+
+# With a number of seconds here, a drunk Mine-Go Juice only runs down for that long after each Ultimine,
+# and waits the rest of the time, so it isn't wasted on the way to the mine. 0 keeps it a plain timer.
+# Range: 0 ~ 600
+# Default: 0
+juice_idle_pause = 0
+
+# A tool counts the blocks Ultimined with it; every 500 add a percent to the blocks its Ultimines can take, up to ten.
+# Has no effect in the legacy playstyle mode.
+# Default: true
+tool_affinity = true
+
+# A Mining Skill Card reaching Novice, Apprentice or Adept offers its owner one of two perks for the card's tool,
+# picked in the Skills Record and kept for good: more blocks in an Ultimine, drops into the inventory,
+# more lucky finds, or a moment of Haste after an Ultimine.
+# Has no effect in the legacy playstyle mode.
+# Default: true
+card_perks = true
+
+# A challenge everyone on the server shares, picked anew each day or each week (by the server's clock).
+# It needs no card: doing it with the right tool counts. /ultimine_addition challenge shows it.
+# Has no effect in the legacy playstyle mode.
+# Allowed values: OFF, DAILY, WEEKLY
+# Default: DAILY
+timed_challenge = "DAILY"
+
+# A team does the daily challenge together: what one member does also counts for the teammates who are online.
+# A team is an FTB Teams party when that mod is installed, otherwise a scoreboard team (/team).
+# Default: true
+timed_challenge_team = true
+
+# Experience points for finishing the daily challenge (four times as much for a weekly one).
+# Range: 0 ~ 10000
+# Default: 50
+timed_challenge_experience = 50
+
+# Seconds of Mine-Go Juice for the challenge's tool for finishing the daily challenge (four times as much for a weekly one). 0 disables it.
+# Range: 0 ~ 3600
+# Default: 180
+timed_challenge_juice = 180
+
+[undo]
+# Lets players undo their last Ultimine operations (Ctrl + Z by default).
+# Undoing puts the blocks back and takes the items (and experience) they dropped back, from the ground first,
+# then from the player's inventory; it's refused when something is missing.
+# Default: true
+enabled = true
+
+# Seconds after an Ultimine operation during which it can be undone.
+# Range: 5 ~ 3600
+# Default: 300
+window = 300
+
+# How many Ultimine operations per player can be undone, newest first.
+# Range: 1 ~ 10
+# Default: 5
+history = 5
+
+# Blocks grow back into place one after another instead of appearing at once.
+# Default: true
+animation = true
+
+# How many blocks start growing back each tick.
+# Range: 1 ~ 64
+# Default: 4
+animation_blocks_per_tick = 4
+
+[mining_skill_cards]
+# A Mining Skill Card belongs to the first player who makes progress on it: nobody else can progress it.
+# Off, a card keeps working for whoever holds it.
+# Default: false
+bind_to_player = false
+
+# A Mastered Mining Skill Card can start over as Unlearned (from its Mastered box in the Skills Record, up to five times).
+# Each time adds 5% to the blocks an Ultimine with the card's tool can take, for good, and its tiers' perks and
+# Shape Certificates can be claimed again on the way back up.
+# Default: true
+prestige = true
+
+# If enabled, carrying a Mastered Mining Skill Card grants Ultimine for its tool.
+# Default: true
+mastered_effect = true
+
+# If enabled, Mine-Go Juice and Shape Certificates limit Ultimine's max blocks by tier.
+# Default: true
+tier_based_max_blocks = true
+
+# Number of challenges a card gets in each tier.
+[mining_skill_cards.challenges_amount]
+# Range: 1 ~ 30
+# Default: 1
+unlearned = 1
+
+# Range: 1 ~ 30
+# Default: 2
+novice = 2
+
+# Range: 1 ~ 30
+# Default: 2
+apprentice = 2
+
+# Range: 1 ~ 30
+# Default: 3
+adept = 3
+
+# Mine-Go Juice brews a card can make in each tier.
+[mining_skill_cards.potion_points]
+# Range: 1 ~ 20
+# Default: 3
+novice = 3
+
+# Range: 1 ~ 20
+# Default: 2
+apprentice = 2
+
+# Range: 1 ~ 20
+# Default: 1
+adept = 1
+
+# Duration (in seconds) of the Mine-Go Juice brewed with a card of each tier.
+[mining_skill_cards.potion_durations]
+# Range: 60 ~ 3600
+# Default: 300
+novice = 300
+
+# Range: 60 ~ 3600
+# Default: 600
+apprentice = 600
+
+# Range: 60 ~ 3600
+# Default: 1200
+adept = 1200
+
+# Ultimine max blocks for each tier.
+[mining_skill_cards.max_blocks]
+# Range: 1 ~ 64
+# Default: 8
+novice = 8
+
+# Range: 1 ~ 64
+# Default: 16
+apprentice = 16
+
+# Range: 1 ~ 64
+# Default: 32
+adept = 32
+
+[skills_record]
+# Chance for each challenge point to use up a paper from the Skills Record.
+# Range: 0.0 ~ 1.0
+# Default: 0.35
+paper_consumption_rate = 0.35
+
+[legacy]
+# Lowest number of ores a sealed Miner Certificate can ask for (legacy playstyle mode only).
+# Range: 1 ~ ∞
+# Default: 64
+required_amount_min = 64
+
+# Highest number of ores a sealed Miner Certificate can ask for (legacy playstyle mode only).
+# Range: 1 ~ ∞
+# Default: 128
+required_amount_max = 128
+
+[debugging]
+# Log blocks that don't count for challenges.
+# Default: false
+ineligible_blocks_logger = false
+
+# Log challenge loading and assignment.
+# Default: false
+challenge_manager_logger = false
+
+# Log every challenge action check.
+# Default: false
+challenge_actions_logger = false

@@ -1,16 +1,20 @@
 ---
 navigation:
-  parent: stage-5.md
+  parent: machine_groups/shaping.md
   title: Extrusion Press
   icon: fabcore:extrusion_press
   position: 5
 item_ids:
   - fabcore:extrusion_press
+since: "0.10.0"
+since_sections:
+  Crafting: "0.22.0"
 ---
 
 # Extrusion Press
 
 The Extrusion Press presses ingots into rods (iron, steel, aluminium, titanium), and blocks of aluminium into aluminium profiles.
+Metal flows like dough if you push hard enough. You have to push very hard.
 
 ## How it works
 
@@ -21,7 +25,7 @@ comes out on the other side as a long bar with exactly the cross-section of the 
 The profile runs out onto a table, cools and is cut to length. Aluminium is ideal for this because it flows easily when
 hot.
 
-In the game, the press runs on FE. While it works, the ram pushes slowly into the container, the profile grows out of
+The press runs on FE. While it works, the ram pushes slowly into the container, the profile grows out of
 the die, and the ram returns.
 
 ## Crafting

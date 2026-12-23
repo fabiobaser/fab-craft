@@ -1,11 +1,14 @@
 ---
 navigation:
-  parent: stage-4.md
+  parent: machine_groups/polymers.md
   title: Rubber Mixing Mill
   icon: fabcore:rubber_mixing_mill
-  position: 8
+  position: 3
 item_ids:
   - fabcore:rubber_mixing_mill
+since: "0.15.0"
+since_sections:
+  Crafting: "0.18.0"
 ---
 
 # Rubber Mixing Mill
@@ -13,6 +16,7 @@ item_ids:
 The Rubber Mixing Mill kneads <ItemLink id="fabcore:raw_rubber" /> with sulfur and
 <ItemLink id="fabcore:carbon_black" /> into <ItemLink id="fabcore:rubber_compound" />, which the
 [Vulcanizer](vulcanizer.md) cures.
+The carbon black is what makes rubber last. It is also what makes it black.
 
 ## How it works
 
@@ -22,7 +26,7 @@ cuts the band, folds it and feeds in the powders until they are evenly worked in
 molecules in the Vulcanizer; carbon black makes the rubber tough and resistant to wear. Mills like this, driven by a
 steam engine, have mixed rubber since the 1830s.
 
-In the game, the Rubber Mixing Mill runs on steam alone, a Mekanism gas from the [Boiler](boiler.md); it needs no
+The Rubber Mixing Mill runs on steam alone, a Mekanism gas from the [Boiler](boiler.md); it needs no
 electricity. While it works, its rolls turn.
 
 ## Crafting
@@ -69,3 +73,5 @@ Sulfur dust comes from sulfur ore through the [Jaw Crusher](jaw_crusher.md), car
 Any sulfur dust works (the tag `c:dusts/sulfur`, also that of Mekanism).
 
 Before: [Coagulation Vat](coagulation_vat.md). Next: [Vulcanizer](vulcanizer.md)
+
+Production lines: [Rubber](../lines/rubber.md)

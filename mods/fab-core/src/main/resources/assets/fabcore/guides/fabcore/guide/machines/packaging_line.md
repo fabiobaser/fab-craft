@@ -1,11 +1,12 @@
 ---
 navigation:
-  parent: stage-7.md
+  parent: machine_groups/chip_production.md
   title: Packaging Line
   icon: fabcore:packaging_line
-  position: 29
+  position: 11
 item_ids:
   - fabcore:packaging_line
+since: "0.24.0"
 ---
 
 # Packaging Line
@@ -16,7 +17,7 @@ The Packaging Line turns a Die into a chip: a Logic, Memory, Processor or Quantu
 
 A die is too small and too fragile to be used as it is. A bonder glues it onto a lead frame, fine gold wires join its pads to the legs of the frame, and a press moulds it into a block of black epoxy. The legs are cut apart, bent and marked, and the chip is ready.
 
-In the game, the Packaging Line runs on FE and takes a Lead Frame and Epoxy Resin.
+The Packaging Line runs on FE and takes a Lead Frame and Epoxy Resin.
 
 ## Crafting
 
@@ -57,3 +58,5 @@ Formed, the machine keeps its blocks. The Titanium Casing blocks join into one f
 | <ItemLink id="fabcore:die" /> (Quantum) + <ItemLink id="fabcore:lead_frame" /> + 50 mB Epoxy Resin | <ItemLink id="fabcore:quantum_chip" /> | 6 s | 128 FE/t |
 
 Before: [Wafer Saw](wafer_saw.md) · After: [Assembler](assembler.md)
+
+Production lines: [Silicon and Chips](../lines/chips.md)

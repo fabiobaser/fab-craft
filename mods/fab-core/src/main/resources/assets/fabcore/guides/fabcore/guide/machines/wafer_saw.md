@@ -1,11 +1,12 @@
 ---
 navigation:
-  parent: stage-7.md
+  parent: machine_groups/chip_production.md
   title: Wafer Saw
   icon: fabcore:wafer_saw
-  position: 20
+  position: 3
 item_ids:
   - fabcore:wafer_saw
+since: "0.24.0"
 ---
 
 # Wafer Saw
@@ -16,7 +17,7 @@ The Wafer Saw slices a silicon boule into eight Silicon Wafers, the first step o
 
 A silicon boule is a single crystal as long as an arm. A saw with a thin wire or a blade edged with diamond cuts it into slices less than a millimetre thick, while water cools the cut and washes the dust away. At the end of the production the same kind of saw cuts the finished wafer along the lines between the chips, and each piece, a die, becomes one chip.
 
-In the game, the Wafer Saw runs on FE and needs water. A Die keeps the type of its wafer.
+The Wafer Saw runs on FE and needs water. A Die keeps the type of its wafer.
 
 ## Crafting
 
@@ -58,3 +59,5 @@ Formed, the machine keeps its blocks. The Titanium Casing blocks join into one f
 | <ItemLink id="fabcore:metallized_wafer" /> (Quantum) + 100 mB Water | 8 <ItemLink id="fabcore:die" /> (Quantum) | 8 s | 256 FE/t |
 
 Before: [Crystal Puller](crystal_puller.md) · After: [Lapping Machine](lapping_machine.md), [Packaging Line](packaging_line.md)
+
+Production lines: [Silicon and Chips](../lines/chips.md)

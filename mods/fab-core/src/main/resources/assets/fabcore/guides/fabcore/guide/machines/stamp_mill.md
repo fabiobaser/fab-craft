@@ -1,18 +1,23 @@
 ---
 navigation:
-  parent: stage-1.md
+  parent: machine_groups/ore_processing.md
   title: Stamp Mill
   icon: fabcore:stamp_mill
-  position: 2
+  position: 1
 item_ids:
   - fabcore:stamp_mill
   - fabcore:stamp_mill_input
+since: "0.8.3"
+since_sections:
+  Crafting: "0.18.0"
 ---
 
 # Stamp Mill
 
 The Stamp Mill crushes raw ore into chunks. It is the first ore machine of the chain and the only one that you can make
 longer: it has 1 to 5 stamps.
+It lifts a
+weight and lets it fall, all day. Ore has never found an answer to that.
 
 ## How it works
 
@@ -25,7 +30,7 @@ towns of the 16th to 19th century.
 The cams are set around the shaft at equal angles, so the stamps do not fall together but one after another. This keeps
 the load on the shaft even.
 
-In the game, the cam shaft is driven by Create rotation. Each stamp works on its own recipe, so 5 stamps crush 5 ores at
+The cam shaft is driven by Create rotation. Each stamp works on its own recipe, so 5 stamps crush 5 ores at
 once. While it works, you see the shaft turn and the stamps rise and fall in turn, as fast as the shaft turns.
 
 ## Crafting
@@ -97,4 +102,6 @@ working, the shaft turns and the stamps fall one after another.
 | <ItemLink id="minecraft:raw_iron" /> | <ItemLink id="ftbmaterials:iron_chunk" /> | 8 strokes (8 s at 60 RPM) |
 | <ItemLink id="minecraft:raw_copper" /> | <ItemLink id="ftbmaterials:copper_chunk" /> | 8 strokes (8 s at 60 RPM) |
 
-Next: [Wooden Sluice](wooden_sluice.md), [Clay Kiln](clay_kiln.md)
+Next: [Wooden Sluice](wooden_sluice.md)
+
+Production lines: [Copper and Fire Bricks](../lines/copper.md), [Bronze](../lines/bronze.md), [Iron](../lines/iron.md)

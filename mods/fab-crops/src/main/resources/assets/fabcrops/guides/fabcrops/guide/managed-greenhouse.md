@@ -6,12 +6,14 @@ navigation:
   position: 52
 item_ids:
   - managed_greenhouse
+since: "0.30.0"
 ---
 
 # Managed Greenhouse
 
 The Managed Greenhouse keeps the crop sticks inside it supplied. At every growth tick it fills their Moisture and
 Nutrients from the water and fertilizer that pipes bring into its hatches, and it removes weeds. It needs FE.
+It does the work of a gardener and never asks for a day off.
 
 ## Building It
 

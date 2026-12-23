@@ -239,6 +239,25 @@ body {
   background: var(--wiki-bg);
 }
 
+/* Icon of the page in the guide book, set by src/theme/DocSidebarItem */
+.menu__link[data-icon] {
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.menu__link[data-icon]::before {
+  content: '';
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.5rem;
+  background: var(--sidebar-icon) center top / cover no-repeat;
+}
+
+.menu__link[data-icon='flat']::before {
+  image-rendering: pixelated;
+}
+
 /* Page */
 
 .theme-doc-markdown {

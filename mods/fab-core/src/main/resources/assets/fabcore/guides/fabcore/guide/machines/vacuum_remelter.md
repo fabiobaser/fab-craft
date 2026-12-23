@@ -1,16 +1,21 @@
 ---
 navigation:
-  parent: stage-6.md
+  parent: machine_groups/smelting.md
   title: Vacuum Remelter
   icon: fabcore:vacuum_remelter
-  position: 5
+  position: 10
 item_ids:
   - fabcore:vacuum_remelter
+since: "0.10.0"
+since_sections:
+  Crafting: "0.22.0"
 ---
 
 # Vacuum Remelter
 
-The Vacuum Remelter is the gate machine of stage 6. It melts titanium sponge into solid titanium ingots.
+The Vacuum Remelter melts titanium sponge into solid titanium ingots.
+Hot titanium takes up air and turns
+brittle, so there is no air.
 
 ## How it works
 
@@ -21,7 +26,7 @@ the electrode drop by drop, while the ram lowers it slowly. The molten titanium 
 the copper does not melt because the water cools it. The vacuum keeps air away from the hot titanium and draws off the
 remains of magnesium and gases. For aircraft parts the ingot is often melted a second or third time.
 
-In the game, the Vacuum Remelter runs on FE. While it works, the electrode ram sinks slowly, the arc flickers behind the
+The Vacuum Remelter runs on FE. While it works, the electrode ram sinks slowly, the arc flickers behind the
 sight window and the status light pulses.
 
 ## Crafting
@@ -61,5 +66,6 @@ around the outside, and each block keeps its own pattern. The controller in fron
 |---|---|---|---|
 | 2 <ItemLink id="fabcore:titanium_sponge" /> | <ItemLink id="ftbmaterials:titanium_ingot" /> | 15 s | 512 FE/t |
 
-Before: [Kroll Reactor](kroll_reactor.md). Next: [Rolling Mill](rolling_mill.md), and stage 7:
-[Arc Furnace](arc_furnace.md)
+Before: [Kroll Reactor](kroll_reactor.md). Next: [Rolling Mill](rolling_mill.md)
+
+Production lines: [Titanium](../lines/titanium.md), [Platinum](../lines/platinum.md)

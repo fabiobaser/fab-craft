@@ -1,22 +1,23 @@
 ---
 navigation:
-  parent: stage-5.md
+  parent: machine_groups/shaping.md
   title: Assembler
   icon: fabcore:assembler
-  position: 20
+  position: 8
 item_ids:
   - fabcore:assembler
+since: "0.24.0"
 ---
 
 # Assembler
 
-The Assembler puts components together: everything from a Conductor to the Quantum Circuit. It makes twice as much as the hand recipe of the same part, and the three digital circuits come only from it.
+The Assembler puts components together: everything from a Conductor to the Quantum Circuit. It makes twice as much as the hand recipe of the same part, and the three digital circuits come only from it. It does the work of a bench full of people, which is convenient, as there is one of you.
 
 ## How it works
 
 An assembly cell is a production line in a box. Parts arrive in trays or on a belt, robot arms pick them up, turn them and place them, and screwdrivers, presses and soldering heads join them. Because the arms always grip the same way, they waste nothing and never get tired, so a factory gets more good parts out of the same material than a worker at a bench.
 
-In the game, the Assembler runs on FE. Put the ingredients of a component in its input slots, in any order: it finds the recipe by itself. Its arms swing over the belt while it works.
+The Assembler runs on FE. Put the ingredients of a component in its input slots, in any order: it finds the recipe by itself. Its arms swing over the belt while it works.
 
 ## Crafting
 

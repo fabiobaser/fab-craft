@@ -1,16 +1,21 @@
 ---
 navigation:
-  parent: stage-7.md
+  parent: machine_groups/chip_production.md
   title: Crystal Puller
   icon: fabcore:crystal_puller
-  position: 3
+  position: 2
 item_ids:
   - fabcore:crystal_puller
+since: "0.10.0"
+since_sections:
+  Crafting: "0.22.0"
 ---
 
 # Crystal Puller
 
 The Crystal Puller grows a single crystal of silicon, the silicon boule, from molten polysilicon.
+It works
+slowly, because a crystal that is hurried stops being one.
 
 ## How it works
 
@@ -21,7 +26,7 @@ pulled up very slowly, a few millimetres a minute, while seed and crucible turn 
 underside of the seed, the silicon freezes and takes over the seed's lattice, atom by atom. So a round crystal, the boule,
 grows out of the melt, up to two metres long. It is later sawn into thin wafers, on which the chips are made.
 
-In the game, the Crystal Puller needs argon. While it works, the boule rises slowly in the window of the pull chamber
+The Crystal Puller needs argon. While it works, the boule rises slowly in the window of the pull chamber
 and turns, and the melt glows in the viewport.
 
 ## Crafting
@@ -63,3 +68,5 @@ around the outside, and each block keeps its own pattern. The controller in fron
 | 4 <ItemLink id="fabcore:polysilicon" /> + 100 mB Argon | <ItemLink id="fabcore:silicon_boule" /> | 30 s | 512 FE/t |
 
 Before: [Siemens Reactor](siemens_reactor.md)
+
+Production lines: [Silicon and Chips](../lines/chips.md)

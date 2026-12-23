@@ -1,9 +1,8 @@
 ---
 navigation:
-  parent: index.md
   title: Materials and Blocks
   icon: fabcore:refractory_bricks
-  position: 10
+  position: 5
 item_ids:
   - fabcore:fire_bricks
   - fabcore:copper_bound_planks
@@ -61,6 +60,13 @@ item_ids:
   - fabcore:rubber_compound
   - fabcore:vulcanized_rubber
   - fabcore:insulated_copper_wire
+since: "0.7.0"
+since_sections:
+  Aluminium and magnesium: "0.10.0"
+  Titanium: "0.10.0"
+  Platinum: "0.25.0"
+  Silicon and composites: "0.10.0"
+  Rubber: "0.15.0"
 ---
 
 # Materials and Blocks
@@ -68,6 +74,7 @@ item_ids:
 The items Fab Core adds besides the machines. Plates, rods, wires, ingots and dusts of the metals come from FTB
 Materials; oxygen, chlorine, hydrogen, steam and the other gases from Mekanism. The machine pages show where each
 item is used.
+This is the inventory of a store that does not exist yet. You will fill it.
 
 ## Building blocks
 
@@ -175,4 +182,4 @@ Rubber comes from the latex of the Rubber Dandelion, a crop of Fab Crops, and la
 
 ## Fluids and gases
 
-Molten Copper, Molten Tin and Molten Bronze come from the Crucible Furnace and the Smelting Pit and are cast in the Foundry. Compressed Air feeds the air boost of the primitive furnaces. Bauxite Slurry comes from the Ball Mill, Titanium Tetrachloride from the Chlorinator, Epoxy Resin and Photoresist from the Resin Reactor; Photoresist coats the wafers in the Spin Coater. Coal Tar, a by-product of the Coking Oven, goes into the Phenolic Board. Argon is a Mekanism gas that Fab Core adds when Mekanism is installed. Frother (for the Flotation Cell), Copper Sulfate (from the Pressure Leach Vessel) and Chloroplatinic Acid belong to the platinum route.
+Where each fluid and gas is made and used is on the page [Gases and Chemicals](mechanics/gases.md).

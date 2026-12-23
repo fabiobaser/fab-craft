@@ -9,6 +9,7 @@ navigation:
 
 Every crop has a genome. Breed crops to improve their genes, and cross different crops to find new ones. New seeds come
 only from breeding.
+The archive knows the plants of home. It does not know what yours will become.
 
 ## First Steps
 
@@ -26,4 +27,4 @@ only from breeding.
 
 <SubPages />
 
-The numbers in this guide are the defaults of the mod. A modpack can change them.
+The numbers here are the defaults of the mod. A modpack can change them.

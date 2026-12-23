@@ -1,16 +1,20 @@
 ---
 navigation:
-  parent: stage-7.md
+  parent: machine_groups/polymers.md
   title: Autoclave
   icon: fabcore:autoclave
-  position: 6
+  position: 7
 item_ids:
   - fabcore:autoclave
+since: "0.10.0"
+since_sections:
+  Crafting: "0.22.0"
 ---
 
 # Autoclave
 
 The Autoclave cures carbon fibre and epoxy resin into a carbon composite, the last product of the carbon chain.
+Heat and pressure together leave no room for bubbles, and a bubble is where a composite breaks.
 
 ## How it works
 
@@ -21,7 +25,7 @@ is locked by a turning ring. Inside, hot gas presses on the part with several ti
 heated to 120–180 °C for some hours. The heat hardens the resin, and the pressure squeezes out bubbles and extra resin.
 What comes out is light, stiff and very strong: the material of racing cars, aircraft and bicycle frames.
 
-In the game, the Autoclave runs on FE. When a cycle starts, the locking ring of the door turns, and the vessel glows
+The Autoclave runs on FE. When a cycle starts, the locking ring of the door turns, and the vessel glows
 softly while it cures.
 
 ## Crafting
@@ -66,3 +70,5 @@ With a copper plate in it the Autoclave presses an Epoxy Board, the board of the
 makes Carbon Composite.
 
 Before: [Carbon Oven](carbon_oven.md), [Resin Reactor](resin_reactor.md)
+
+Production lines: [Carbon Composites](../lines/carbon_composites.md)
