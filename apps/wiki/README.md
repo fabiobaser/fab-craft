@@ -133,7 +133,9 @@ The recipes come from Fab Core's client command `/recipedump` (needs EMI):
    moving icons, which takes longer). It writes `<instance>/recipe-dumps/latest.json` and `icons/`.
 2. Run `npm run import-recipes`. It finds the instance through `playground_mods_dir` in the repository's
    `local.properties`; `-- --dump <file>` takes another dump. It keeps the recipes that make or use an item of the mods,
-   and the recipes of their ingredients down to raw materials (`-- --all` keeps all), and only the icons they show.
+   and the recipes of their ingredients down to raw materials (`-- --all` keeps all; loot, uncrafting and the like do not count as making an
+   ingredient, and a slot keeps 24 of its alternatives), and only the icons they show. Items of the quest book keep their name and icon even when no kept recipe has
+   them, so import again after adding quests for other mods.
 3. Restart `npm start`, so that the item pages read the new dump.
 
 Commit `static/recipes/` after each import: the published wiki is built from the repository. Without it the Recipe Viewer says that there is no dump, and the item pages

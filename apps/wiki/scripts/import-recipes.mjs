@@ -6,17 +6,26 @@
 //   npm run import-recipes -- --namespace <ns>   (repeatable) other namespaces than the mods' ids
 //
 // Without --all, the import keeps the recipes that make or use an item of the mods, and, so that a plan can break
-// ingredients down, the recipes that make their ingredients, down to the raw materials. Icons are copied only when a
-// kept recipe or category shows them.
+// ingredients down, the recipes that make their ingredients, down to the raw materials. Loot, uncrafting and similar
+// recipes (NOT_FOR_PLANS) are no way to make an ingredient, and a slot keeps at most MAX_OPTIONS of its items: the whole
+// modpack's dump would otherwise be far too large for the repository and the browser. Icons are copied only when a
+// kept recipe or category shows them, or the quest book: its items keep name and icon also without a kept recipe.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const FORMAT_VERSION = 3;
+/** Categories that do not make an ingredient for a plan: EMI's own (world interaction, anvil, grindstone …) and others */
+const NOT_FOR_PLANS =
+  /^(emi:|ali:|justenoughstructures:|emi_ores:|awi:|starcatcher:|twilightforest:uncrafting$|ars_nouveau:(apparatus_enchanting|armor_upgrade)$|forgeweave:tool_repair$|minecraft:(overworld|the_nether|the_end)$)/;
+/** Left out also for the mods' items: Twilight Forest takes every crafting recipe apart again. */
+const LEFT_OUT = new Set(['twilightforest:uncrafting']);
+const MAX_OPTIONS = 24;
 const wikiDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = path.resolve(wikiDir, '../..');
 const outDir = path.join(wikiDir, 'static/recipes');
+const questsDir = path.join(repoRoot, 'modpack/overrides/config/ftbquests/quests/chapters');
 
 function readProperties(file) {
   if (!fs.existsSync(file)) return {};
@@ -59,8 +68,10 @@ const stackKey = (stack) => JSON.stringify([stack.kind, stack.id ?? [stack.other
 const ingredients = (recipe) => [...recipe.inputs, ...recipe.catalysts].flatMap((slot) => slot.options);
 
 /** Recipes that make or use an item of the namespaces, and the recipes of all their ingredients */
-function selectRecipes(recipes, namespaces) {
-  const inNamespace = (stack) => namespaces.has(stack.id?.split(':')[0]);
+function selectRecipes(recipes, inNamespace) {
+  // An item counts as used when its slot shows it or is a tag with it, as in plugins/dump-recipes.ts: slots for any item
+  // (enchanting, repairing …) list every item of the game.
+  const uses = (slot) => (slot.tag ? slot.options.some(inNamespace) : slot.options.length > 0 && inNamespace(slot.options[0]));
   const makers = new Map();
   for (const recipe of recipes) {
     for (const output of recipe.outputs) {
@@ -69,7 +80,13 @@ function selectRecipes(recipes, namespaces) {
       makers.get(key).push(recipe);
     }
   }
-  const kept = new Set(recipes.filter((recipe) => recipe.outputs.some(inNamespace) || ingredients(recipe).some(inNamespace)));
+  const kept = new Set(
+    recipes.filter(
+      (recipe) =>
+        !LEFT_OUT.has(recipe.category) &&
+        (recipe.outputs.some(inNamespace) || [...recipe.inputs, ...recipe.catalysts].some(uses)),
+    ),
+  );
   const queue = [...kept];
   const seen = new Set();
   for (const recipe of queue) {
@@ -78,8 +95,7 @@ function selectRecipes(recipes, namespaces) {
       if (seen.has(key)) continue;
       seen.add(key);
       for (const maker of makers.get(key) ?? []) {
-        // EMI's own categories (world interaction, anvil, grindstone …) are no way to make an ingredient for a plan.
-        if (kept.has(maker) || maker.category.startsWith('emi:')) continue;
+        if (kept.has(maker) || NOT_FOR_PLANS.test(maker.category)) continue;
         kept.add(maker);
         queue.push(maker);
       }
@@ -96,6 +112,36 @@ function slim(recipe) {
   return {...recipe, backingRecipe: {...backingRecipe, json: null}};
 }
 
+/** The recipe with at most MAX_OPTIONS items per slot, and all items of the namespaces */
+function trimSlots(recipe, inNamespace) {
+  const trim = (slot) =>
+    slot.options.length <= MAX_OPTIONS
+      ? slot
+      : {...slot, options: slot.options.filter((stack, index) => index < MAX_OPTIONS || inNamespace(stack))};
+  return {...recipe, inputs: recipe.inputs.map(trim), catalysts: recipe.catalysts.map(trim)};
+}
+
+/**
+ * Reads a dump recipe by recipe: the dump of the whole modpack is longer than the longest string Node.js can hold. The
+ * exporter indents by two spaces and writes the recipes last, so each recipe ends at a brace indented by four.
+ */
+function readDump(file) {
+  const data = fs.readFileSync(file);
+  const start = data.indexOf('\n  "recipes": [');
+  if (start < 0) return JSON.parse(data.toString('utf8'));
+  const listStart = data.indexOf('[', start) + 1;
+  const dump = JSON.parse(`${data.toString('utf8', 0, listStart)}]}`);
+  let from = listStart;
+  for (let end; (end = data.indexOf('\n    }', from)) >= 0; ) {
+    dump.recipes.push(slim(JSON.parse(data.toString('utf8', from, end + 6))));
+    from = end + 6;
+    if (data[from] === 0x2c) from++;
+  }
+  const rest = data.toString('utf8', from).replace(/\s/g, '');
+  if (rest !== ']}') throw new Error(`${file} does not have the expected layout after ${dump.recipes.length} recipes.`);
+  return dump;
+}
+
 function iconsOf(recipes, categories) {
   const icons = new Set(categories.map((category) => category.icon).filter(Boolean));
   const add = (stack) => {
@@ -109,21 +155,50 @@ function iconsOf(recipes, categories) {
   return icons;
 }
 
+/** All ids in the chapters of the quest book: items, and a few others (advancements) that match no item */
+function questIds() {
+  if (!fs.existsSync(questsDir)) return new Set();
+  const files = fs.readdirSync(questsDir).filter((file) => file.endsWith('.snbt'));
+  return new Set(
+    files.flatMap((file) =>
+      Array.from(fs.readFileSync(path.join(questsDir, file), 'utf8').matchAll(/"([a-z0-9_.-]+:[a-z0-9_./-]+)"/g), (m) => m[1]),
+    ),
+  );
+}
+
+/** Name and icon of the quest items, from any recipe of the whole dump; a plain stack wins over one with components */
+function questItems(allRecipes) {
+  const wanted = questIds();
+  const found = new Map();
+  for (const recipe of allRecipes) {
+    for (const stack of [...recipe.outputs, ...ingredients(recipe)]) {
+      if (stack.kind !== 'item' || !wanted.has(stack.id) || !stack.name) continue;
+      if (!found.has(stack.id) || (found.get(stack.id).components && !stack.components)) found.set(stack.id, stack);
+    }
+  }
+  return Object.fromEntries(Array.from(found.values(), ({id, name, icon}) => [id, {name, icon}]));
+}
+
 const args = parseArgs(process.argv.slice(2));
 const dumpFile = path.resolve(args.dump ?? defaultDump());
 if (!fs.existsSync(dumpFile)) {
   throw new Error(`${dumpFile} does not exist. Run /recipedump static (or animated) in the game first.`);
 }
-const dump = JSON.parse(fs.readFileSync(dumpFile, 'utf8'));
+const dump = readDump(dumpFile);
 if (dump.formatVersion !== FORMAT_VERSION) {
   throw new Error(`${dumpFile} has format version ${dump.formatVersion}; the wiki reads ${FORMAT_VERSION}.`);
 }
 
 const namespaces = new Set([...modIds(), ...args.namespaces]);
-const recipes = (args.all ? dump.recipes : selectRecipes(dump.recipes, namespaces)).map(slim);
+const inNamespace = (stack) => namespaces.has(stack.id?.split(':')[0]);
+const recipes = args.all
+  ? dump.recipes.map(slim)
+  : selectRecipes(dump.recipes, inNamespace).map((recipe) => trimSlots(slim(recipe), inNamespace));
 const usedCategories = new Set(recipes.map((recipe) => recipe.category));
 const categories = dump.categories.filter((category) => usedCategories.has(category.id));
 const icons = iconsOf(recipes, categories);
+const quests = questItems(dump.recipes);
+for (const {icon} of Object.values(quests)) if (icon) icons.add(icon);
 
 fs.rmSync(outDir, {recursive: true, force: true});
 fs.mkdirSync(path.join(outDir, 'icons'), {recursive: true});
@@ -135,11 +210,12 @@ for (const icon of icons) {
   else missing++;
 }
 // meta.mods is kept whole: it says which modpack the dump is of.
-fs.writeFileSync(path.join(outDir, 'dump.json'), JSON.stringify({...dump, categories, recipes, errors: []}));
+fs.writeFileSync(path.join(outDir, 'dump.json'), JSON.stringify({...dump, categories, recipes, questItems: quests, errors: []}));
 
 const size = (fs.statSync(path.join(outDir, 'dump.json')).size / 1e6).toFixed(1);
 console.log(
   `Imported ${recipes.length} of ${dump.recipes.length} recipes (${size} MB) and ${icons.size - missing} icons` +
     `${args.all ? '' : ` around ${[...namespaces].join(', ')}`} from ${dumpFile}`,
 );
+console.log(`${Object.keys(quests).length} items of the quest book found in the dump`);
 if (missing) console.warn(`${missing} icons are missing in ${iconDir}`);

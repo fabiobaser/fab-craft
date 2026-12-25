@@ -92,6 +92,10 @@ export function readDumpRecipes(staticDir: string, namespaces: string[], baseUrl
       info: recipe.catalysts.map((slot) => `Needs ${slotName(slot)} (not consumed)`),
     });
   }
+  // Items of the quest book whose recipes the import leaves out
+  for (const [id, {name, icon}] of Object.entries((dump.questItems ?? {}) as Record<string, {name: string; icon: string | null}>)) {
+    result.items[id] ??= {name, icon: iconUrl(icon)};
+  }
   return result;
 }
 
