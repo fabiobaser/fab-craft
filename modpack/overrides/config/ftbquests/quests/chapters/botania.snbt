@@ -1,0 +1,686 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "botania"
+	group: "5C694180DFCCD486"
+	icon: {
+		id: "botania:lexicon"
+	}
+	id: "6E024CEE11BF84DF"
+	images: [ ]
+	order_index: 1
+	quest_enhance_decorative_lines: [ ]
+	quest_enhance_hidden_dependency_lines: [ ]
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "botania:lexicon"
+			}
+			id: "32BDA64F0005279B"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "5CC97F6788622C86"
+				item: {
+					count: 1
+					id: "botania:lexicon"
+				}
+				type: "item"
+			}]
+			shape: "circle"
+			size: 1.5d
+			tasks: [{
+				id: "535A33633CB16B1B"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["32BDA64F0005279B"]
+			icon: {
+				id: "botania:pink_mystical_flower"
+			}
+			id: "1EE01ECCF1475FD3"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 8
+				id: "337786AF2BFD6AE2"
+				item: {
+					count: 1
+					id: "minecraft:bone_meal"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				advancement: "botania:main/flower_pickup"
+				criterion: ""
+				id: "7CD24AE647ADFFA7"
+				type: "advancement"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1EE01ECCF1475FD3"]
+			id: "3E863E13E1EBFA55"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "14143A117ABF1F02"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "5B84D1BD41AB7C18"
+				item: { count: 1, id: "botania:apothecary_default" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3E863E13E1EBFA55"]
+			id: "27E607DAF30C0D92"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "79D7521E81242A82"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "11DBD16F55BC2ECE"
+				item: { count: 1, id: "botania:pure_daisy" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["27E607DAF30C0D92"]
+			id: "32C52D766502F13D"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "370415CBE985A68B"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [
+				{
+					count: 16L
+					id: "31743983DD1F5D73"
+					item: { count: 1, id: "botania:livingrock" }
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "77165DF66042BDE6"
+					item: { count: 1, id: "botania:livingwood_log" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["32C52D766502F13D"]
+			id: "575F69C8D4D3DAD8"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1A6C47512F044E37"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "1930A003FA120635"
+				item: { count: 1, id: "botania:twig_wand" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["32C52D766502F13D"]
+			id: "4292AEF05B01F0E6"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "142D23322096B196"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "6792EDD5BC727BA8"
+				item: { count: 1, id: "botania:mana_spreader" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["32C52D766502F13D"]
+			id: "43F73DBB9622FD81"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "75A3094BBED16350"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "4555B2A8768380F9"
+				item: { count: 1, id: "botania:mana_pool" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4292AEF05B01F0E6"]
+			id: "237F30880529BAB4"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 16
+				id: "760DC4FB78C18FB0"
+				item: {
+					count: 1
+					id: "minecraft:coal"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "25DB486F43CF1E97"
+				item: { count: 1, id: "botania:endoflame" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["237F30880529BAB4"]
+			id: "3CD40F5FF8E02665"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "3C2EF0B9B88187A4"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "4695F907657335C1"
+				item: { count: 1, id: "botania:hydroangeas" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"43F73DBB9622FD81"
+				"237F30880529BAB4"
+			]
+			id: "670C28D2F73E76C4"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "764E772CEC1743F0"
+				type: "xp"
+				xp: 30
+			}]
+			size: 1.25d
+			tasks: [{
+				count: 8L
+				id: "137E8D98D17D4851"
+				item: { count: 1, id: "botania:manasteel_ingot" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["43F73DBB9622FD81"]
+			id: "1DCD74D73B817899"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "52A84164923445AE"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				count: 2L
+				id: "4F88DC6DA7B23394"
+				item: { count: 1, id: "botania:spark" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["670C28D2F73E76C4"]
+			id: "6687A4E943064E8F"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1ED15532AE3A9661"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				id: "221349B2C6330912"
+				item: { count: 1, id: "botania:mana_pearl" }
+				type: "item"
+			}]
+			x: 14.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["670C28D2F73E76C4"]
+			id: "700C810875EFC596"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1291E6FE41C93D02"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				id: "78E3DF505469D236"
+				item: { count: 1, id: "botania:mana_diamond" }
+				type: "item"
+			}]
+			x: 14.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["6687A4E943064E8F"]
+			id: "133990ED67B6DFF9"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "3BAF8DF3B72E52D2"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "77CDDCDACBA2B69A"
+				item: { count: 1, id: "botania:mana_tablet" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["700C810875EFC596"]
+			id: "37BE8ECB72B3D3B4"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "4497489803F8C8C0"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				count: 6L
+				id: "3FC7297E915622E2"
+				item: { count: 1, id: "botania:mana_pylon" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"6687A4E943064E8F"
+				"700C810875EFC596"
+			]
+			id: "30BBAF4CFECE3931"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "12B8D0987941B549"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "71B9EE719F22F129"
+				item: { count: 1, id: "botania:runic_altar" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["30BBAF4CFECE3931"]
+			id: "382351E7F1B4D85E"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "270C66BD0084E87C"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [
+				{
+					id: "209635B8B3B50047"
+					item: { count: 1, id: "botania:rune_water" }
+					type: "item"
+				}
+				{
+					id: "1CD95A34FE4EC5A7"
+					item: { count: 1, id: "botania:rune_fire" }
+					type: "item"
+				}
+				{
+					id: "2B246753B83D8C1F"
+					item: { count: 1, id: "botania:rune_earth" }
+					type: "item"
+				}
+				{
+					id: "4CA3C16F2D1A8876"
+					item: { count: 1, id: "botania:rune_air" }
+					type: "item"
+				}
+			]
+			x: 18.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["382351E7F1B4D85E"]
+			id: "577E3700953C4F6B"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "20CB1D0829206E38"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "6A5E73CAAAA69AB9"
+				item: { count: 1, id: "botania:hopperhock" }
+				type: "item"
+			}]
+			x: 18.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["382351E7F1B4D85E"]
+			id: "34902087A0CC9A16"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "3CA8C76A2578C685"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "6C7DBE5EEF3A024F"
+				item: { count: 1, id: "botania:jaded_amaranthus" }
+				type: "item"
+			}]
+			x: 18.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["382351E7F1B4D85E"]
+			id: "6A821E14D6C6D3DC"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "51CF7A38208A567F"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "613F2FA54A784C09"
+				item: { count: 1, id: "botania:rune_mana" }
+				type: "item"
+			}]
+			x: 20.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6A821E14D6C6D3DC"]
+			id: "4744DC347FCAD859"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1CB93C06A1AF1B0B"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "1FFC4A361466CDF6"
+				item: { count: 1, id: "botania:terra_plate" }
+				type: "item"
+			}]
+			x: 22.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4744DC347FCAD859"]
+			id: "2B9D04AEBED93EB2"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "2A417B130461F3A0"
+				type: "xp"
+				xp: 150
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "476DE2540B171795"
+				item: { count: 1, id: "botania:terrasteel_ingot" }
+				type: "item"
+			}]
+			x: 24.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2B9D04AEBED93EB2"]
+			id: "7B4545C4CBAA2A52"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "3B1FCC33E65CCAD3"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "3B9263443961A86E"
+				item: { count: 1, id: "botania:terra_sword" }
+				type: "item"
+			}]
+			x: 24.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["2B9D04AEBED93EB2"]
+			id: "1BA766841BA7E3A8"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "14E19F59664CE159"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "1380C7118911DC51"
+				item: { count: 1, id: "botania:terra_pick" }
+				type: "item"
+			}]
+			x: 24.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2B9D04AEBED93EB2"]
+			id: "48A02D44A11F591D"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "3D6B8CAA1C0FBBB3"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [
+				{
+					id: "211A6FA9B056B9CD"
+					item: { count: 1, id: "botania:alfheim_portal" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "783863A105ACAB79"
+					item: { count: 1, id: "botania:natura_pylon" }
+					type: "item"
+				}
+			]
+			x: 26.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["48A02D44A11F591D"]
+			icon: {
+				id: "botania:alfheim_portal"
+			}
+			id: "100C3B0B6651C4C6"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "234789C8F68ACEAC"
+				type: "xp"
+				xp: 150
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				advancement: "botania:main/elf_portal_open"
+				criterion: ""
+				id: "2F62738C4C3FB3B0"
+				type: "advancement"
+			}]
+			x: 28.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["100C3B0B6651C4C6"]
+			id: "36AF6C456B64F447"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "6817E0E167575F3B"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				count: 4L
+				id: "3E1DE00C1A8908EF"
+				item: { count: 1, id: "botania:elementium_ingot" }
+				type: "item"
+			}]
+			x: 30.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["100C3B0B6651C4C6"]
+			id: "6F3D51C8D849C4A0"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "2C462D9704E4A897"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "3E1F90264E637B6E"
+				item: { count: 1, id: "botania:pixie_dust" }
+				type: "item"
+			}]
+			x: 30.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["100C3B0B6651C4C6"]
+			id: "169964FAABC924ED"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "54184C07F293CA82"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "135DD278BD388A3A"
+				item: { count: 1, id: "botania:dragonstone" }
+				type: "item"
+			}]
+			x: 30.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"36AF6C456B64F447"
+				"6F3D51C8D849C4A0"
+			]
+			id: "57E82E778AE53AAF"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "11410A1C47A46219"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [{
+				count: 4L
+				id: "2191541A6D819364"
+				item: { count: 1, id: "botania:gaia_pylon" }
+				type: "item"
+			}]
+			x: 32.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["57E82E778AE53AAF"]
+			icon: {
+				id: "botania:gaia_head"
+			}
+			id: "511F1F6AA535B882"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "2C7CA83D545BEA25"
+				type: "xp"
+				xp: 300
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				advancement: "botania:main/gaia_guardian_kill"
+				criterion: ""
+				id: "382EEBA4E5AE49BF"
+				type: "advancement"
+			}]
+			x: 34.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["511F1F6AA535B882"]
+			id: "621A5A45035FCB6B"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "493CA1D365129CE9"
+				type: "xp"
+				xp: 150
+			}]
+			tasks: [{
+				id: "4FD6E82BA5D136D1"
+				item: { count: 1, id: "botania:flight_tiara" }
+				type: "item"
+			}]
+			x: 36.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["511F1F6AA535B882"]
+			id: "4E3FA2174F269953"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "65BCA396969B4705"
+				type: "xp"
+				xp: 150
+			}]
+			tasks: [{
+				id: "5364E6431CB19D62"
+				item: { count: 1, id: "botania:gaia_ingot" }
+				type: "item"
+			}]
+			x: 36.0d
+			y: 1.0d
+		}
+	]
+}

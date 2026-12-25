@@ -1,0 +1,514 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ars_nouveau"
+	group: "5C694180DFCCD486"
+	icon: {
+		id: "ars_nouveau:novice_spell_book"
+	}
+	id: "1188F1B63B036295"
+	images: [ ]
+	order_index: 0
+	quest_enhance_decorative_lines: [ ]
+	quest_enhance_hidden_dependency_lines: [ ]
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "ars_nouveau:worn_notebook"
+			}
+			id: "1A3EB7233CF894C8"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "63A46C9A907AF1D4"
+				item: {
+					count: 1
+					id: "ars_nouveau:worn_notebook"
+				}
+				type: "item"
+			}]
+			shape: "circle"
+			size: 1.5d
+			tasks: [{
+				id: "13A305268B583C5E"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1A3EB7233CF894C8"]
+			id: "4BC50F0B5BDCB425"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "2A733A65465E1E04"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "16222A4520E452C5"
+				item: { count: 1, id: "ars_nouveau:novice_spell_book" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1A3EB7233CF894C8"]
+			id: "130B762AC86682E5"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "2687969F0A9929D9"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				count: 8L
+				id: "2B75AE6687B5E097"
+				item: { count: 1, id: "ars_nouveau:archwood_planks" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["130B762AC86682E5"]
+			id: "4FF727078F3AEEE9"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 4
+				id: "4BFBE6875CC77AD7"
+				item: {
+					count: 1
+					id: "minecraft:amethyst_shard"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "35F2BA0C8E330299"
+				item: { count: 1, id: "ars_nouveau:imbuement_chamber" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4FF727078F3AEEE9"]
+			id: "1613E18C48CBB302"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "55A2AC203DA4AA3A"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 8L
+				id: "1E1ADEF8D27DF872"
+				item: { count: 1, id: "ars_nouveau:source_gem" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1613E18C48CBB302"]
+			id: "5AABBF0CF78061A2"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 8
+				id: "1C71A43B33853521"
+				item: {
+					count: 1
+					id: "minecraft:bone_meal"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "79EE5D9C259A039E"
+				item: { count: 1, id: "ars_nouveau:agronomic_sourcelink" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["5AABBF0CF78061A2"]
+			id: "5D52F9799E672390"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "578820214F4256B9"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "11483DC596E03250"
+				item: { count: 1, id: "ars_nouveau:source_jar" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["5AABBF0CF78061A2"]
+			id: "11C20FA873CA51AD"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "47C99D491B530B4E"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				id: "32ED43CCD41CE3B3"
+				item: { count: 1, id: "ars_nouveau:volcanic_sourcelink" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["1613E18C48CBB302"]
+			id: "6450F55F930E06B4"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "460E98125EF80D9E"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				id: "4F15DAB9C6DE9C17"
+				item: { count: 1, id: "ars_nouveau:basic_spell_turret" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"4BC50F0B5BDCB425"
+				"130B762AC86682E5"
+			]
+			id: "29AA8671154A6218"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "4A15B0D6F86E23C0"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "2372FCF5AFB2619A"
+				item: { count: 1, id: "ars_nouveau:scribes_table" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["29AA8671154A6218"]
+			id: "723589C08D84895E"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "211875E891D97CFA"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "58578825DF05FF9E"
+				item: { count: 1, id: "ars_nouveau:apprentice_spell_book" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1613E18C48CBB302"]
+			id: "2B7F4B3C90B13430"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "199E7617AE8E2BAD"
+				type: "xp"
+				xp: 30
+			}]
+			size: 1.25d
+			tasks: [
+				{
+					id: "5FE31C96A665DDC0"
+					item: { count: 1, id: "ars_nouveau:enchanting_apparatus" }
+					type: "item"
+				}
+				{
+					id: "1FB88D9739138E3B"
+					item: { count: 1, id: "ars_nouveau:arcane_core" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "7261BD423FDA9323"
+					item: { count: 1, id: "ars_nouveau:arcane_pedestal" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2B7F4B3C90B13430"]
+			id: "62C7F7354CC532C9"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "7894EACB205CA193"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "36BE7BC37792FF5B"
+				item: { count: 1, id: "ars_nouveau:dominion_wand" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["62C7F7354CC532C9"]
+			id: "453932DDEE0D72B9"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 8
+				id: "654C82264BF6CEEB"
+				item: {
+					count: 1
+					id: "minecraft:gold_nugget"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "289C35ED73C92DB2"
+				item: { count: 1, id: "ars_nouveau:starbuncle_charm" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["453932DDEE0D72B9"]
+			id: "3B06523751417E04"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "106F765C2CA1B9C7"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "37DEF8077F6692A0"
+				item: { count: 1, id: "ars_nouveau:whirlisprig_charm" }
+				type: "item"
+			}]
+			x: 14.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["453932DDEE0D72B9"]
+			id: "74352927ABB853A4"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1CB580A418482C63"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "78A855557EAB06C8"
+				item: { count: 1, id: "ars_nouveau:drygmy_charm" }
+				type: "item"
+			}]
+			x: 14.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["453932DDEE0D72B9"]
+			id: "47CB5BA9F839579E"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "27762AF7E21D6722"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "3FF0FD56B7E2A1DC"
+				item: { count: 1, id: "ars_nouveau:wixie_charm" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["2B7F4B3C90B13430"]
+			id: "41B5FC173D691EF2"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 8
+				id: "74A50C51677BDA8B"
+				item: {
+					count: 1
+					id: "minecraft:bone_meal"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "1169C880EA168BFD"
+				item: { count: 1, id: "ars_nouveau:magebloom_crop" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["41B5FC173D691EF2"]
+			id: "608CA2479AD50906"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "46BAB3DFF8DF476D"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				count: 8L
+				id: "5CE4AC686C41FEF8"
+				item: { count: 1, id: "ars_nouveau:magebloom_fiber" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["608CA2479AD50906"]
+			id: "2B80C94B948FB8DC"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "62401C016FB4343A"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "28C01B47F5A86D4A"
+				item: { count: 1, id: "ars_nouveau:warp_scroll" }
+				type: "item"
+			}]
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2B80C94B948FB8DC"]
+			id: "2B14AB1C7436B364"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "56E32121FC0A86CD"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "4915506C4DEFE0DD"
+				item: { count: 1, id: "ars_nouveau:stable_warp_scroll" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2B7F4B3C90B13430"]
+			id: "2CB8CACF6B8BCB55"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "491C404BB38192DE"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "13008B5FEAED00EF"
+				item: { count: 1, id: "ars_nouveau:ritual_brazier" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2CB8CACF6B8BCB55"]
+			id: "6474A09135AD7F6F"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "256689BABE6B42B8"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [
+				{
+					id: "18AB3BCB629FDA58"
+					item: { count: 1, id: "ars_nouveau:ritual_wilden_summon" }
+					type: "item"
+				}
+				{
+					id: "2E83A65D5CD34B6C"
+					item: { count: 1, id: "ars_nouveau:wilden_horn" }
+					type: "item"
+				}
+				{
+					id: "3DC4831FB89DE824"
+					item: { count: 1, id: "ars_nouveau:wilden_spike" }
+					type: "item"
+				}
+				{
+					id: "7585849493ADD74B"
+					item: { count: 1, id: "ars_nouveau:wilden_wing" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6474A09135AD7F6F"]
+			id: "34E97916B553254C"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1EF7EBA4BCB1D530"
+				type: "xp"
+				xp: 100
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "66488C7317295241"
+				item: { count: 1, id: "ars_nouveau:wilden_tribute" }
+				type: "item"
+			}]
+			x: 14.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"723589C08D84895E"
+				"34E97916B553254C"
+			]
+			id: "6D76E495E786B2F5"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "64F018689975C84C"
+				type: "xp"
+				xp: 250
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "65CA5861ED5E71CA"
+				item: { count: 1, id: "ars_nouveau:archmage_spell_book" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: 3.0d
+		}
+	]
+}

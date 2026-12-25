@@ -1,0 +1,589 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "thaumaturge"
+	group: "5C694180DFCCD486"
+	icon: {
+		id: "thaumaturge:thaumonomicon"
+	}
+	id: "70F1322BB9632B28"
+	images: [ ]
+	order_index: 2
+	quest_enhance_decorative_lines: [ ]
+	quest_enhance_hidden_dependency_lines: [ ]
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "thaumaturge:thaumonomicon"
+			}
+			id: "69037503FBA63BBE"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 4
+				id: "142D344E59737444"
+				item: {
+					count: 1
+					id: "minecraft:redstone"
+				}
+				type: "item"
+			}]
+			shape: "circle"
+			size: 1.5d
+			tasks: [{
+				id: "1E0B4E759577D00C"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["69037503FBA63BBE"]
+			id: "1CB42D9FB8A0C3B9"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "7B52C6E54D4A5711"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				count: 3L
+				id: "66C77DC37076B4C0"
+				item: { count: 1, id: "thaumaturge:essentia_crystal" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1CB42D9FB8A0C3B9"]
+			id: "664D9D7B57EC1F6F"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "7B2D087B8914491B"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "2180BE95F806AECE"
+				item: { count: 1, id: "thaumaturge:salis_mundus" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["664D9D7B57EC1F6F"]
+			id: "588EC0929CA18BAD"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "473C7AE6D7E254D2"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				id: "1E2B83275BF4A576"
+				item: { count: 1, id: "thaumaturge:thaumonomicon" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["588EC0929CA18BAD"]
+			id: "2E6CD8E7E6507D3A"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "7D73E5A9D3830F0B"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				id: "439E8E559F06BCEE"
+				item: { count: 1, id: "thaumaturge:arcane_workbench" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2E6CD8E7E6507D3A"]
+			id: "4194897C99CCC853"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "5898BBDB19151C4A"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "4FAFE66AD1AAA703"
+				item: { count: 1, id: "thaumaturge:thaumometer" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4194897C99CCC853"]
+			id: "67F8874E2B5C7BFC"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 8
+				id: "2B2A34AFD24862C5"
+				item: {
+					count: 1
+					id: "minecraft:paper"
+				}
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "5DDEDA05846DD47F"
+					item: { count: 1, id: "thaumaturge:scribing_tools" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "7D9D0B90EB98F45D"
+					item: { count: 1, id: "thaumaturge:table_wood" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["67F8874E2B5C7BFC"]
+			id: "1589DE58E060EC21"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "157B6591EE72FB75"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "1680603E193782C6"
+				item: { count: 1, id: "thaumaturge:crucible" }
+				type: "item"
+			}]
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1589DE58E060EC21"]
+			id: "238579E46C5B1A6F"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "67A6624FDCFFD861"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "677F4F3DE4011CA9"
+				item: { count: 1, id: "thaumaturge:nitor_yellow" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["238579E46C5B1A6F"]
+			id: "3A96B419695D5E14"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "15DFDDB4B5E7078B"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				id: "1E1C65DA8D876350"
+				item: { count: 1, id: "thaumaturge:alumentum" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1589DE58E060EC21"]
+			id: "25A737357DC6FAE5"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "11F838C99DCD97A8"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "56D83A6C7623B3FF"
+				item: { count: 1, id: "thaumaturge:wand" }
+				type: "item"
+			}]
+			x: 14.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["25A737357DC6FAE5"]
+			id: "1408C6CCE9E4B585"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "42AD6DBBB30BADE0"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [
+				{
+					id: "4000A9790A656310"
+					item: { count: 1, id: "thaumaturge:wand_rod_greatwood" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "48ADBAD5257C94D7"
+					item: { count: 1, id: "thaumaturge:wand_cap_gold" }
+					type: "item"
+				}
+			]
+			x: 16.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1408C6CCE9E4B585"]
+			id: "751379FA3DC7EFEB"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "10C8857E7C3129D7"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [
+				{
+					id: "1166B469F3FA4FA9"
+					item: { count: 1, id: "thaumaturge:focus_1" }
+					type: "item"
+				}
+				{
+					id: "3C6E52778AB635A4"
+					item: { count: 1, id: "thaumaturge:focal_manipulator" }
+					type: "item"
+				}
+			]
+			x: 18.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["238579E46C5B1A6F"]
+			id: "3B03749DFE16DED9"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "60B97089FC3395C8"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				count: 4L
+				id: "43840D54927A26B8"
+				item: { count: 1, id: "thaumaturge:ingot_brass" }
+				type: "item"
+			}]
+			x: 18.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3B03749DFE16DED9"]
+			id: "6F846BC98CA694E0"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1FA0825962F84373"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "48CCEF098E3E779F"
+				item: { count: 1, id: "thaumaturge:goggles_revealing" }
+				type: "item"
+			}]
+			x: 18.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["3B03749DFE16DED9"]
+			id: "7BD1FDDA908B1899"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "390B0A5311531DBB"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				count: 4L
+				id: "307A1AB5A07077CC"
+				item: { count: 1, id: "thaumaturge:ingot_thaumium" }
+				type: "item"
+			}]
+			x: 20.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"3B03749DFE16DED9"
+				"3A96B419695D5E14"
+			]
+			id: "5054A4F22A9944F9"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "21140E020DEC948F"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [
+				{
+					id: "6655783A025111B5"
+					item: { count: 1, id: "thaumaturge:smelter_basic" }
+					type: "item"
+				}
+				{
+					id: "1C0400CE3EA2EF5E"
+					item: { count: 1, id: "thaumaturge:alembic" }
+					type: "item"
+				}
+			]
+			x: 20.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["5054A4F22A9944F9"]
+			id: "475BB94AA1097559"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "2328C7CDFA8765BA"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				count: 4L
+				id: "7341D24EBEF2BF30"
+				item: { count: 1, id: "thaumaturge:jar_normal" }
+				type: "item"
+			}]
+			x: 22.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"7BD1FDDA908B1899"
+				"475BB94AA1097559"
+			]
+			id: "1F0D42AFCE046840"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "142ABAEC30DD23CB"
+				type: "xp"
+				xp: 150
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "2E9EB768324CC978"
+					item: { count: 1, id: "thaumaturge:infusion_matrix" }
+					type: "item"
+				}
+				{
+					count: 5L
+					id: "652952F738AE473C"
+					item: { count: 1, id: "thaumaturge:pedestal_arcane" }
+					type: "item"
+				}
+			]
+			x: 24.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["1F0D42AFCE046840"]
+			id: "51E8CEAEE3B23633"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "6327A3954EEE328D"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [{
+				id: "2DF7448060D0419B"
+				item: { count: 1, id: "thaumaturge:traveller_boots" }
+				type: "item"
+			}]
+			x: 26.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["1F0D42AFCE046840"]
+			id: "5D0699B8F36EDACB"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "2E8CB067941DB6F7"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [{
+				id: "35344C505D09ED01"
+				item: { count: 1, id: "thaumaturge:elemental_pickaxe" }
+				type: "item"
+			}]
+			x: 24.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["5054A4F22A9944F9"]
+			id: "3EF1336E32858E48"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "4050718570501681"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "246779338A9CDE12"
+				item: { count: 1, id: "thaumaturge:mind_clockwork" }
+				type: "item"
+			}]
+			x: 22.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["3EF1336E32858E48"]
+			id: "52989524C644F5FC"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "727CDA0396396852"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [{
+				id: "79498A074EA5B85B"
+				item: { count: 1, id: "thaumaturge:golem" }
+				type: "item"
+			}]
+			x: 24.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["52989524C644F5FC"]
+			id: "185D5FF19D3E3B0A"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "3C8D2C575825A157"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [
+				{
+					id: "5DEAA46F3BFB8014"
+					item: { count: 1, id: "thaumaturge:golem_bell" }
+					type: "item"
+				}
+				{
+					id: "4A0639E000E5E404"
+					item: { count: 1, id: "thaumaturge:seal_pickup" }
+					type: "item"
+				}
+			]
+			x: 26.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["1F0D42AFCE046840"]
+			id: "63BDF21DF94C436A"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "3C2E9F16A7782B7E"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "48DA50FACCCCB4AE"
+				item: { count: 1, id: "thaumaturge:curio_rites" }
+				type: "item"
+			}]
+			x: 26.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["63BDF21DF94C436A"]
+			id: "63D6ECFB4F65E072"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "4FCAB478A7C34BA3"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "5D0BF4391BF21C63"
+				item: { count: 1, id: "thaumaturge:void_seed" }
+				type: "item"
+			}]
+			x: 28.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["63D6ECFB4F65E072"]
+			id: "2C7D9A6FB2630135"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "258649487B24CEF3"
+				type: "xp"
+				xp: 150
+			}]
+			tasks: [{
+				count: 4L
+				id: "605CFB237988C649"
+				item: { count: 1, id: "thaumaturge:ingot_void" }
+				type: "item"
+			}]
+			x: 30.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["2C7D9A6FB2630135"]
+			id: "18A438B5148F5190"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "37CB94E6BD5A0510"
+				type: "xp"
+				xp: 200
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				count: 4L
+				id: "270D760861484549"
+				item: { count: 1, id: "thaumaturge:eldritch_eye" }
+				type: "item"
+			}]
+			x: 32.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["18A438B5148F5190"]
+			id: "6A5641539251B770"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1962BDB59144B006"
+				type: "xp"
+				xp: 300
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "72D3F0EC8F37CE4A"
+				item: { count: 1, id: "thaumaturge:primordial_pearl" }
+				type: "item"
+			}]
+			x: 34.0d
+			y: 1.0d
+		}
+	]
+}
