@@ -9,6 +9,8 @@ import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
@@ -24,6 +26,11 @@ import net.minecraft.client.resources.language.ClientLanguage;
 import net.minecraft.locale.Language;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fStack;
+import org.lwjgl.opengl.GL11C;
+import org.lwjgl.opengl.GL15C;
+import org.lwjgl.opengl.GL21C;
+import org.lwjgl.opengl.GL30C;
+import org.lwjgl.system.MemoryUtil;
 
 /**
  * English display names and rendered icons of stacks and recipe categories. Client (render) thread only.
@@ -288,9 +295,7 @@ final class StackVisuals implements AutoCloseable {
                 graphics.flush();
             }
             try (NativeImage image = new NativeImage(ICON_SIZE, ICON_SIZE, false)) {
-                RenderSystem.bindTexture(target.getColorTextureId());
-                image.downloadTexture(0, false);
-                image.flipY();
+                readPixels(image);
                 return image.asByteArray();
             }
         } finally {
@@ -298,6 +303,35 @@ final class StackVisuals implements AutoCloseable {
             RenderSystem.applyModelViewMatrix();
             RenderSystem.restoreProjectionMatrix();
             mc.getMainRenderTarget().bindWrite(true);
+        }
+    }
+
+    /**
+     * Copies the offscreen buffer into the image, top row first.
+     *
+     * <p>Not with {@link NativeImage#downloadTexture}: that reads whatever texture OpenGL has bound, at its full size.
+     * An item renderer that binds a texture past Minecraft's state cache makes the bind before it a no-op, and a
+     * larger texture then overruns the image and crashes the JVM. This call never writes more than the icon.
+     */
+    private void readPixels(NativeImage image) {
+        ByteBuffer pixels = MemoryUtil.memAlloc(ICON_SIZE * ICON_SIZE * 4);
+        try {
+            GL30C.glBindFramebuffer(GL30C.GL_FRAMEBUFFER, target.frameBufferId);
+            GL15C.glBindBuffer(GL21C.GL_PIXEL_PACK_BUFFER, 0);
+            GL11C.glPixelStorei(GL11C.GL_PACK_ALIGNMENT, 4);
+            GL11C.glPixelStorei(GL11C.GL_PACK_ROW_LENGTH, 0);
+            GL11C.glPixelStorei(GL11C.GL_PACK_SKIP_ROWS, 0);
+            GL11C.glPixelStorei(GL11C.GL_PACK_SKIP_PIXELS, 0);
+            GL11C.glReadPixels(0, 0, ICON_SIZE, ICON_SIZE, GL11C.GL_RGBA, GL11C.GL_UNSIGNED_BYTE, pixels);
+            // RGBA bytes read as a little-endian int are the ABGR value NativeImage takes.
+            pixels.order(ByteOrder.LITTLE_ENDIAN);
+            for (int y = 0; y < ICON_SIZE; y++) {
+                for (int x = 0; x < ICON_SIZE; x++) {
+                    image.setPixelRGBA(x, ICON_SIZE - 1 - y, pixels.getInt((y * ICON_SIZE + x) * 4));
+                }
+            }
+        } finally {
+            MemoryUtil.memFree(pixels);
         }
     }
 
