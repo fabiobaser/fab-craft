@@ -113,6 +113,18 @@ Productive Bees is free from the start: a metal bee needs a block of its metal, 
   because it belongs to the pack and names items of mods that Fab Core does not need. Change it with every item that is
   disabled or enabled again.
 
+## Food variety
+
+Spice of Life: Onion rewards a varied diet; hunger itself stays vanilla. `config/solonion.json` holds the settings:
+
+- **Points:** each different food among the last 32 eaten counts once: simple food 1 point, a cooked dish 3, raw or
+  spoiled food 0. The older the meal, the less it counts. The mod's own formula is off, because it multiplies nutrition
+  and saturation: one Noodle Soup would give almost 10 points, bread 1.
+- **Which food is what:** the item tags `fabcraft:diet/dishes` and `fabcraft:diet/worthless` in `kubejs/data/fabcraft/`.
+  Add the dishes of new mods there; everything else is simple food.
+- **Rewards:** a heart at 5, 15 and 32 points, 10% mining speed at 10, 5% movement speed at 20, 10% attack damage at 26.
+  No Regeneration, which would refill the health that Neo Vitae takes as a resource. Death does not reset the diet.
+
 ## A version for the players
 
 In Claude Code, `/publish-modpack` (optionally `patch`, `minor`, `major` or a version) does all of this.
