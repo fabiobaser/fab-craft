@@ -15,7 +15,7 @@ since_sections:
 
 The Calciner burns alumina hydrate into alumina, the white powder that the
 [Electrolytic Cell](electrolytic_cell.md) turns into aluminium. It also burns Platinum Salt to Platinum Sponge, the ninth
-step of the [Platinum](../lines/platinum.md) line.
+step of the [Platinum](../lines/platinum.md) line, and bakes coke into graphite.
 From the alumina the fire removes nothing but water. That is the whole task.
 
 ## How it works
@@ -30,6 +30,9 @@ at the end of the line pulls the gas through the whole plant.
 
 Platinum Salt falls apart in the heat: ammonia and chlorine leave as gas, and the metal stays behind as a grey, porous
 sponge. The chlorine can go back to the [Chlorinator](chlorinator.md).
+
+Graphite is carbon like coke, only in better order. In a strong electric furnace, far hotter than for alumina, the carbon
+atoms of the coke settle into flat sheets that conduct electricity well.
 
 The Calciner runs on FE. While it works, the refractory lining glows behind the inspection window, the fan
 turns and the status lamp blinks.
@@ -73,10 +76,14 @@ the outside, and each block keeps its own pattern. The controller in front shows
 | Input | Output | Time | Power |
 |---|---|---|---|
 | <ItemLink id="fabcore:alumina_hydrate" /> | <ItemLink id="fabcore:alumina" /> | 8 s | 128 FE/t |
+| 2 <ItemLink id="ftbmaterials:coal_coke_dust" /> | <ItemLink id="ftbmaterials:graphite_ingot" /> | 10 s | 192 FE/t |
 | <ItemLink id="fabcore:metallurgical_silicon" /> + <ItemLink id="fabcore:phosphorus" /> | 2 <ItemLink id="fabcore:n_doped_plate" /> | 10 s | 192 FE/t |
 | <ItemLink id="fabcore:metallurgical_silicon" /> + <ItemLink id="fabcore:boron" /> | 2 <ItemLink id="fabcore:p_doped_plate" /> | 10 s | 192 FE/t |
 | 2 <ItemLink id="fabcore:alumina" /> + copper plate | 2 <ItemLink id="fabcore:ceramic_board" /> | 10 s | 192 FE/t |
 | <ItemLink id="fabcore:platinum_salt" /> | <ItemLink id="fabcore:platinum_sponge" /> + 100 mB Chlorine | 10 s | 128 FE/t |
+
+The coke dust comes from the [Jaw Crusher](jaw_crusher.md). The graphite is the anode of the Electrolytic Cell and part of
+its controller.
 
 The doped plates and the Ceramic Board are the parts of the Transistor and the Electronic Circuit. Phosphorus and Boron
 come from the [Arc Furnace](arc_furnace.md).

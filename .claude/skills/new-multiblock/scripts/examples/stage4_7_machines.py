@@ -278,6 +278,8 @@ MACHINES = [
         # platinum, step 9: the chlorine goes back to step 7
         r('platinum_salt', 200, [i('fabcore:platinum_salt'), fe(128)],
           [i('fabcore:platinum_sponge'), g('mekanism:chlorine', 100)]),
+        # graphite for the anodes of the Electrolytic Cell, so it must not need anything that comes after it
+        r('graphite', 200, [i(f'{FTB}:coal_coke_dust', 2), fe(192)], [i(f'{FTB}:graphite_ingot')]),
     ], refractory_below=2, light=12),
     machine('electrolytic_cell', 'Electrolytic Cell', 5, (5, 3, 3), [
         r('alumina', 200, [i('fabcore:alumina', 2), i(f'{FTB}:graphite_ingot'), fe(512)],
@@ -316,6 +318,10 @@ MACHINES = [
         r('pgm_residue', 300, [i('fabcore:pgm_residue'), g('mekanism:hydrogen_chloride', 200),
                                g('mekanism:chlorine', 200), fe(256)],
           [f('fabcore:chloroplatinic_acid', 250), i(f'{FTB}:osmium_chunk', 1, 0.1)]),
+    ]),
+    # one Air Separator makes the argon of one Kroll Reactor
+    machine('air_separator', 'Air Separator', 6, (3, 7, 3), [
+        r('compressed_air', 200, [AIR(1000), fe(256)], [g('mekanism:oxygen', 200), g('fabcore:argon', 50)]),
     ]),
     machine('kroll_reactor', 'Kroll Reactor', 6, (3, 4, 3), [
         r('titanium_tetrachloride', 400, [f('fabcore:titanium_tetrachloride', 500), i('fabcore:magnesium_ingot', 2),
@@ -384,7 +390,7 @@ MACHINES = [
 ]
 
 # from stage 4 on the blocks stay visible, so the models below are not shown in the game; newer machines have none
-NO_MODEL = {'jumbo_dynamo'}
+NO_MODEL = {'jumbo_dynamo', 'air_separator'}
 MODELS = {**stage4_5_models.MACHINES, **stage6_7_models.MACHINES, **rubber_models.MACHINES}
 
 

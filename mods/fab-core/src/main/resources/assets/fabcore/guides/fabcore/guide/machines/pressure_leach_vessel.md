@@ -3,7 +3,7 @@ navigation:
   parent: machine_groups/chemistry.md
   title: Pressure Leach Vessel
   icon: fabcore:pressure_leach_vessel
-  position: 5
+  position: 6
 item_ids:
   - fabcore:pressure_leach_vessel
 since: "0.25.0"

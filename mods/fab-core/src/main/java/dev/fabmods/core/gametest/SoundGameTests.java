@@ -22,7 +22,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public class SoundGameTests {
     /** The machines with a working sound in sounds.json. */
     private static final List<String> MACHINE_SOUNDS = List.of(
-            "arc_furnace", "autoclave", "ball_mill", "bessemer_converter", "blast_furnace", "bloomery",
+            "air_separator", "arc_furnace", "autoclave", "ball_mill", "bessemer_converter", "blast_furnace", "bloomery",
             "blowing_engine", "boiler", "cable_coater", "calciner", "carbon_oven", "chlorinator", "clay_kiln",
             "coagulation_vat", "coking_oven", "crucible_furnace", "crystal_puller", "edge_runner_mill",
             "electrolytic_cell", "extrusion_press", "foundry", "hammer_mill", "jaw_crusher", "jig_table",

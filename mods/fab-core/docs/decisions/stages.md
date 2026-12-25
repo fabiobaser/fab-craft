@@ -46,8 +46,9 @@ The modpack's technology follows a plan by material in seven stages, each opened
 - Every machine from stage 5 on runs on electricity (FE port). The first of it comes from the Jumbo Dynamo of the steam stage, then from MDG (see [quests.md](quests.md#power)).
 - Look: stage 4 heavy riveted iron, stages 5–7 industrial in the style of MDG. Each stage has its own casing (Riveted Iron, Steel, Aluminium, Titanium), plus Refractory Bricks for hot furnaces. Casings are grey and differ by surface, not by colour. In a formed machine only the outer edge of the casing area keeps the frame, and each block keeps its motif so that the size still shows ([mockup](../design/casings/README.md)).
 - The Arc Furnace is in stage 6, not 7, so that stage 6 gets the Electronic Circuit.
-- Air Separator and Cleanroom are left out for now.
-- **Open:** argon (Kroll Reactor, Carbon Oven, Crystal Puller, Sputter Chamber) has no source until the Air Separator exists.
+- The **Air Separator** makes argon and oxygen from Compressed Air (Fabio asked for a source of argon). It is in stage 6 and its controller needs no titanium, because the Kroll Reactor needs argon for the first titanium. One Air Separator keeps one Kroll Reactor running (Claude's choice).
+- Graphite is baked from Coal Coke Dust in the Calciner, because the Electrolytic Cell needs it in its controller and as anode. So this recipe must never need anything that comes after the cell.
+- Cleanroom is left out for now.
 - **Open:** the magnesium loop: the Leaching Plant makes the first magnesium chloride, the Kroll Reactor gives it back, the Electrolytic Cell splits it into magnesium and chlorine.
 - **Open:** the energy of a recipe is not drawn on its recipe page.
 

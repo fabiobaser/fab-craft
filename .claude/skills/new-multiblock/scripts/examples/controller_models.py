@@ -1074,6 +1074,28 @@ def chlorinator():
     return c
 
 
+def air_separator():
+    """A tall white cold box full of sieve trays, frosted at the foot; the oxygen leaves by a blue pipe at the bottom,
+    the argon by a yellow one at the side."""
+    c = Controller('air_separator', 154)
+    industrial(c, 6)
+    panel(c, 'alu', '#eef1f4', '#c9cfd6', '#aab1ba', '#7f868f', w=16, h=16)
+    c.grad('cold', 6, 12, ('#cfe6f7', '#8fc4ec', '#5a9fdc'))
+    c.paint('tray', 6, 2, lambda x, y: hexc('#5c6570') if x % 2 else hexc('#aab1ba'))
+    c.noise('frost', 12, 3, ['#ffffff', '#eaf5fc', '#d8ecf8'])
+    c.noise('oxygen', 5, 2, ['#78c4ff', '#66b4f0'])
+    c.noise('argon', 5, 2, ['#ffe65a', '#f0d84a'])
+    c.f('column', 4, 1, 12, 15, 1.2, 'alu')
+    c.f('window', 5, 2.5, 11, 14, 1.4, 'cold', glow=6)
+    for k, v in enumerate((4.5, 7, 9.5, 12)):
+        c.f(f'tray_{k}', 5, v, 11, v + 0.8, 1.6, 'tray')
+    c.f('cap', 5, 15, 11, 16, 1.2, 'alu')
+    c.f('frost', 3, 1, 13, 2.6, 1.8, 'frost')
+    c.f('oxygen', 11, 3.6, 15, 5, 1.5, 'oxygen')
+    c.f('argon', 11, 8.2, 15, 9.6, 1.5, 'argon')
+    return c
+
+
 def kroll_reactor():
     """A sealed retort with glowing heater bands round it and a bolted lid with two feed pipes, gas and fluid."""
     c = Controller('kroll_reactor', 128)
@@ -1611,7 +1633,7 @@ MACHINES = {f.__name__: f for f in (
     edge_runner_mill, roasting_kiln, lime_kiln, bloomery, hammer_mill,
     jaw_crusher, sinter_plant, coking_oven, blast_furnace, bessemer_converter, steam_hammer, blowing_engine, boiler, jumbo_dynamo,
     ball_mill, leaching_plant, calciner, electrolytic_cell, extrusion_press,
-    magnet_separator, slag_furnace, chlorinator, kroll_reactor, vacuum_remelter, rolling_mill,
+    magnet_separator, slag_furnace, chlorinator, air_separator, kroll_reactor, vacuum_remelter, rolling_mill,
     arc_furnace, carbon_oven, resin_reactor, siemens_reactor, crystal_puller, autoclave,
     coagulation_vat, rubber_mixing_mill, vulcanizer, cable_coater, polymerization_reactor,
     assembler, wafer_saw, lapping_machine, oxidation_furnace, spin_coater, lithography_stepper, wet_bench,

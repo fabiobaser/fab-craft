@@ -37,9 +37,11 @@ brine are enough for a first batch.
 ## Notes
 
 - **Per ingot:** two sponges, so two slag, four ilmenite sand and on average 16 sand, 4 coke and 200 mB argon.
-- **Raw titanium ore,** if you have some, goes straight into the Slag Furnace: with one coke it gives 2 titanium slag.
+- **Raw titanium ore,** if you have some, goes straight into the Slag Furnace: with one coke it gives 2 titanium slag. A furnace
+  does not smelt it.
 - **Gases:** chlorine comes from the loop (or from brine in a Mekanism Electrolytic Separator), hydrogen chloride from a
-  Mekanism Chemical Infuser, argon is a gas that Fab Core adds to Mekanism.
+  Mekanism Chemical Infuser, argon from the [Air Separator](../machines/air_separator.md), which takes it out of
+  Compressed Air. Build it before the Kroll Reactor; it needs no titanium.
 - **By-products:** the pig iron from the Slag Furnace goes into the [Bessemer Converter](../machines/bessemer_converter.md)
   of the [Steel](steel.md) line.
 - **Shapes:** the Rolling Mill rolls rods into wire; the [Extrusion Press](../machines/extrusion_press.md) presses ingots

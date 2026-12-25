@@ -3,7 +3,7 @@ navigation:
   parent: machine_groups/chemistry.md
   title: Kroll Reactor
   icon: fabcore:kroll_reactor
-  position: 4
+  position: 5
 item_ids:
   - fabcore:kroll_reactor
 since: "0.10.0"
@@ -81,6 +81,8 @@ around the outside, and each block keeps its own pattern. The controller in fron
 
 Put the magnesium chloride back into the [Electrolytic Cell](electrolytic_cell.md) to get magnesium and chlorine again.
 
-Before: [Chlorinator](chlorinator.md), [Electrolytic Cell](electrolytic_cell.md). Next: [Vacuum Remelter](vacuum_remelter.md)
+The argon comes from the [Air Separator](air_separator.md).
+
+Before: [Chlorinator](chlorinator.md), [Air Separator](air_separator.md), [Electrolytic Cell](electrolytic_cell.md). Next: [Vacuum Remelter](vacuum_remelter.md)
 
 Production lines: [Titanium](../lines/titanium.md), [Zinc, Lead, Osmium and Uranium](../lines/other_metals.md)

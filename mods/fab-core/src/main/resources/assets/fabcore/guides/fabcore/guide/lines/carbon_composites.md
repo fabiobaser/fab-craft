@@ -21,7 +21,7 @@ the [Resin Reactor](../machines/resin_reactor.md).
 | 4 | or [Autoclave](../machines/autoclave.md) | 2 <ItemLink id="fabcore:carbon_fibre" /> + copper plate + 100 mB Epoxy Resin | 2 <ItemLink id="fabcore:epoxy_board" /> |
 
 - **Per composite:** 2 string, 600 mB ethene (400 for the fibre, 200 for the resin), 100 mB oxygen and 200 mB argon.
-- **Gases:** ethene and oxygen come from Mekanism; argon is a gas that Fab Core adds to Mekanism.
+- **Gases:** ethene and oxygen come from Mekanism; argon comes from the [Air Separator](../machines/air_separator.md).
 - **Two products:** with a copper plate in it, the Autoclave presses <ItemLink id="fabcore:epoxy_board" />, the board of
   the digital circuits; without one it makes carbon composite.
 

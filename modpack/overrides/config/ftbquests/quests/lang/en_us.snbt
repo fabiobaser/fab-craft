@@ -1040,7 +1040,7 @@
 	quest.61C6BF638DC8741E.quest_desc: [
 		"Some water is not on a material but in it. It takes a very hot furnace to disagree."
 		""
-		"The &eCalciner&r burns the water out of the hydrate: one Alumina Hydrate gives one Alumina in 8 seconds, at 128 FE/t."
+		"The &eCalciner&r burns the water out of the hydrate: one Alumina Hydrate gives one Alumina in 8 seconds, at 128 FE/t. It also bakes coke dust into the graphite you need next."
 		""
 		"It is 3 × 5 × 3 blocks: the bottom two layers Refractory Bricks, the top three Steel Casing. The centre blocks of the second, third and fourth layer may be anything."
 		""
@@ -1059,13 +1059,13 @@
 	quest.2BCC5FACD05A84BA.quest_desc: [
 		"The current needs a way into the cell. Graphite carries it and burns away slowly while it does."
 		""
-		"The Electrolytic Cell needs a &eGraphite Ingot&r as the anode for each batch of aluminium. EMI shows where graphite comes from."
+		"The Electrolytic Cell needs a &eGraphite Ingot&r as the anode for each batch of aluminium, and one more for its controller. The Calciner bakes two Coal Coke Dust into one in 10 seconds, at 192 FE/t. The Jaw Crusher grinds the dust from coke."
 		""
 		"It is used up with every batch, so plan for a steady supply."
 		""
 		"{\"text\":\"» Guide: Aluminium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/aluminium.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
-	quest.2BCC5FACD05A84BA.quest_subtitle: "The anode"
+	quest.2BCC5FACD05A84BA.quest_subtitle: "Calciner: coke dust → graphite"
 	quest.6F8CB8ABA60E7B84.quest_subtitle: "Gate machine of stage 5"
 	quest.6F8CB8ABA60E7B84.quest_desc: [
 		"Emperor Napoleon III is said to have kept aluminium cutlery for his most honoured guests, while the others ate from gold. In 1886 two men found this process, and it became foil."
@@ -1189,7 +1189,7 @@
 	quest.77DCA9D591B009F1.quest_desc: [
 		"Titanium is strong and light, and hostile to every furnace that lets air in. It cannot be smelted with carbon like iron. It is made by the &eKroll process&r. The frame of the Anchor needs it, because steel would tear under the load."
 		""
-		"The chain: the &eMagnet Separator&r pulls ilmenite out of sand, the &eSlag Furnace&r smelts the iron out of it, the &eChlorinator&r makes titanium tetrachloride, the &eKroll Reactor&r reduces it with magnesium to titanium sponge, and the &6Vacuum Remelter&r, the gate machine of this stage, melts the sponge into ingots."
+		"The chain: the &eMagnet Separator&r pulls ilmenite out of sand, the &eSlag Furnace&r smelts the iron out of it, the &eChlorinator&r makes titanium tetrachloride, the &eKroll Reactor&r reduces it with magnesium to titanium sponge, under argon from the &eAir Separator&r, and the &6Vacuum Remelter&r, the gate machine of this stage, melts the sponge into ingots."
 		""
 		"The magnesium goes round in a loop: the Kroll Reactor gives back Magnesium Chloride, and the Electrolytic Cell of stage 5 splits it into magnesium and chlorine again."
 		""
@@ -1261,7 +1261,7 @@
 		""
 		"The &eKroll Reactor&r reduces titanium tetrachloride with magnesium under argon: 500 mB of Titanium Tetrachloride, two Magnesium Ingots and 100 mB of argon give a Titanium Sponge and two Magnesium Chloride in 20 seconds, at 256 FE/t."
 		""
-		"Put the Magnesium Chloride back into the Electrolytic Cell to get magnesium and chlorine again."
+		"The argon comes from the Air Separator. Put the Magnesium Chloride back into the Electrolytic Cell to get magnesium and chlorine again."
 		""
 		"It is 3 × 4 × 3 blocks of Aluminium Casing; the centre blocks of the second and third layer may be anything."
 		""
@@ -5757,4 +5757,16 @@
 		"{\"text\":\"» Guide: Kroll Reactor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/kroll_reactor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
 	quest.2F2E8873832157D6.quest_subtitle: "Kroll Reactor: yellowcake → ingot"
+	quest.667407C61ACCE0B7.quest_desc: [
+		"One part in a hundred of every breath you take is argon. It reacts with nothing, which makes it dull company and an excellent guard."
+		""
+		"The &eAir Separator&r cools Compressed Air until it turns liquid and takes it apart: 1,000 mB give 200 mB of oxygen and 50 mB of &eargon&r in 10 seconds, at 256 FE/t. The air comes from the Blowing Engine of stage 4."
+		""
+		"It is 3 × 7 × 3 blocks of Aluminium Casing; the centre blocks of the second to the sixth layer may be anything. It needs no titanium."
+		""
+		"Pipe the oxygen away as well, or the machine stops when its tank is full. The argon goes to the Kroll Reactor. Without it, hot titanium burns itself brittle."
+		""
+		"{\"text\":\"» Guide: Air Separator\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/air_separator.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+	]
+	quest.667407C61ACCE0B7.quest_subtitle: "Compressed Air → argon"
 }

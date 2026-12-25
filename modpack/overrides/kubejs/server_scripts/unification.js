@@ -10,9 +10,8 @@
 // ore processing keeps its purpose. See modpack/README.md, "Duplicate materials".
 
 const FTBM_UNIFIER_DB = 'config/ftbmaterials/unifier-db.json'
-// The lookahead keeps <metal>_ingot_from_smelting_<metal>_raw_ore out: it ends like a storage recipe. Raw titanium
-// stays smeltable for now: its line needs argon, and nothing makes argon yet.
-const FTBM_STORAGE_RECIPE = /^ftbmaterials:(?!(?!titanium_)[a-z_]+_from_(?:smelting|blasting)_)[a-z_]+_(block|ingot|nugget|raw_block|raw_ore|ingot_from_[a-z_]+_block|raw_ore_from_[a-z_]+_raw_block)$/
+// The lookahead keeps <metal>_ingot_from_smelting_<metal>_raw_ore out: it ends like a storage recipe.
+const FTBM_STORAGE_RECIPE = /^ftbmaterials:(?![a-z_]+_from_(?:smelting|blasting)_)[a-z_]+_(block|ingot|nugget|raw_block|raw_ore|ingot_from_[a-z_]+_block|raw_ore_from_[a-z_]+_raw_block)$/
 const FURNACE_TYPES = ['minecraft:smelting', 'minecraft:blasting']
 const CREATE_CRUSHED_METALS = ['zinc', 'osmium', 'platinum', 'silver', 'tin', 'lead', 'quicksilver', 'aluminum', 'uranium', 'nickel']
 

@@ -11,9 +11,9 @@ Ores in the world: Mekanism tin, osmium, lead, uranium, fluorite; Create zinc; M
 - Bauxite comes from ore in every Overworld biome (`modpack/overrides/kubejs/data/fabcraft/`, values **Open**). MDG's aluminium ore is off, so there is no raw aluminium without a use.
 - Raw metals run through machines, not through the furnace (Fabio), and through machines that exist: no Reverberatory Furnace and no Zinc Retort. Lead smelts in the Roasting Kiln (roast and reaction), zinc in the Clay Kiln (closed retorts), osmium is sintered in the Sinter Plant, uranium goes through yellowcake into the Kroll Reactor. Recipes in the wiki, amounts and times **Open** until played.
 - One ingot per raw ore everywhere, like iron and copper.
-- Uranium needs no argon (Ames process), because nothing makes argon yet.
+- Uranium needs no argon (Ames process).
 - Silver, nickel, antimony, tungsten and iridium have no ore in the world, only essences, bees and meteors. The Arc Furnace smelts them in one step; nothing important needs them. Raw aluminium becomes bauxite dust. Fluorite needs no route.
-- Raw titanium keeps its furnace recipe until something makes argon, because the Kroll Reactor needs argon for titanium. Then remove the exception in `unification.js`.
+- Raw titanium does not smelt either: it goes into the Slag Furnace and through the Kroll process.
 - **Open:** Neo Vitae's metal dusts still smelt to ingots, which bypasses these routes.
 
 ## Platinum

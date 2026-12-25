@@ -13,7 +13,7 @@ MACHINES = ['wooden_sluice', 'stamp_mill', 'clay_kiln', 'washing_trommel', 'jig_
             'jaw_crusher', 'sinter_plant', 'coking_oven', 'blast_furnace', 'bessemer_converter', 'steam_hammer', 'boiler', 'blowing_engine',
             'jumbo_dynamo',
             'ball_mill', 'leaching_plant', 'calciner', 'electrolytic_cell', 'extrusion_press',
-            'magnet_separator', 'slag_furnace', 'chlorinator', 'kroll_reactor', 'vacuum_remelter', 'rolling_mill',
+            'magnet_separator', 'slag_furnace', 'chlorinator', 'air_separator', 'kroll_reactor', 'vacuum_remelter', 'rolling_mill',
             'arc_furnace', 'carbon_oven', 'resin_reactor', 'siemens_reactor', 'crystal_puller', 'autoclave',
             'coagulation_vat', 'rubber_mixing_mill', 'vulcanizer', 'cable_coater', 'polymerization_reactor',
             'assembler', 'wafer_saw', 'lapping_machine', 'oxidation_furnace', 'spin_coater', 'lithography_stepper',

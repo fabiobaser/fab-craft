@@ -71,6 +71,6 @@ around the outside, and each block keeps its own pattern. The controller in fron
 One Blowing Engine makes 10 mB of Compressed Air per tick and uses 5 mB of steam per tick, a quarter of what the
 smallest Boiler makes. That is enough for a Bessemer Converter, a Blast Furnace and a Sinter Plant together.
 
-Before: [Boiler](boiler.md)
+Before: [Boiler](boiler.md). Next, in stage 6: [Air Separator](air_separator.md)
 
 Production lines: [Steel](../lines/steel.md)

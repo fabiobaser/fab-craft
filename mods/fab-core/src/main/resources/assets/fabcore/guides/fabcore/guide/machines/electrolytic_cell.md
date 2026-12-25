@@ -33,7 +33,8 @@ anode.
 **Copper.** Copper Sulfate from the [Pressure Leach Vessel](pressure_leach_vessel.md) needs no molten bath, because it is a
 solution. Copper settles on the negative plate, and the sulfate is left in the water as sulfuric acid.
 
-For aluminium, a <ItemLink id="ftbmaterials:graphite_ingot" /> is the carbon anode that is used up. The cell needs a lot
+For aluminium, a <ItemLink id="ftbmaterials:graphite_ingot" /> is the carbon anode that is used up. The
+[Calciner](calciner.md) bakes it from coke dust. The cell needs a lot
 of FE. While it works, the anodes move, the bath glows along the edges of the crust and the status lamp blinks.
 
 ## Crafting

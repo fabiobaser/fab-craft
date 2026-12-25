@@ -57,7 +57,7 @@ around the outside, and each block keeps its own pattern. The controller in fron
 ## Inputs and outputs
 
 - 1 input slot
-- 1 gas tank of 16 000 mB for argon
+- 1 gas tank of 16 000 mB for argon, from the [Air Separator](air_separator.md)
 - 1 output slot
 - FE storage of 102 400 FE
 

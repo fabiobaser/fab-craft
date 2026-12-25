@@ -64,6 +64,6 @@ One Blowing Engine makes 10 mB of Compressed Air per tick. That is enough for a 
 Furnace (1.7 mB) and a Sinter Plant (1 mB) together. Compressed Air is a fluid, so it goes through fluid hatches and
 fluid pipes.
 
-The [Flotation Cell](../machines/flotation_cell.md) and the
-[Peirce-Smith Converter](../machines/peirce_smith_converter.md) use Compressed Air as an ingredient and run on
-electricity.
+The [Flotation Cell](../machines/flotation_cell.md), the
+[Peirce-Smith Converter](../machines/peirce_smith_converter.md) and the
+[Air Separator](../machines/air_separator.md) (5 mB per tick) use Compressed Air as an ingredient and run on electricity.

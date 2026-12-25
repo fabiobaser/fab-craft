@@ -11,7 +11,7 @@ The FTB Quests files are in `modpack/overrides/config/ftbquests/quests`, the con
 - The rubber of stage 2 and the Mixing Mill and Vulcanizer of stage 4 are required.
 - EMI's recipe keys work over task and reward buttons and the "Valid items" list, not over the quests of the chapter map.
 - Quest IDs must fit a signed 64-bit number (first hex digit 0–7): FTB Quests replaces larger ones and drops the dependencies on them.
-- **Open:** texts and rewards of stages 5–7 and the chip production; the reconstructed dependencies of stages 1–4; the remaining crossings (2 in stage 4, 1 in stage 7, one line past the Motor in stage 5), which the dependencies force; where Bauxite Dust and Graphite Ingots come from (the quests point to EMI).
+- **Open:** texts and rewards of stages 5–7 and the chip production; the reconstructed dependencies of stages 1–4; the remaining crossings (2 in stage 4, 1 in stage 7, one line past the Motor in stage 5), which the dependencies force.
 
 ## Controller recipes
 

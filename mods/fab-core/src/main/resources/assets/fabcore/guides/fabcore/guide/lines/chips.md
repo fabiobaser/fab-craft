@@ -57,8 +57,8 @@ turns the dies into <ItemLink id="fabcore:logic_gates" />, <ItemLink id="fabcore
 - **Lead Frames** come from the Assembler: a copper plate and a tin nugget give 8.
 - **Alumina** comes from the [Aluminium](aluminium.md) line, **platinum** for the Quantum wafers from the
   [Platinum](platinum.md) line.
-- **Gases:** hydrogen, hydrogen chloride, oxygen and hydrofluoric acid come from Mekanism; argon is a gas that Fab Core
-  adds to Mekanism.
+- **Gases:** hydrogen, hydrogen chloride, oxygen and hydrofluoric acid come from Mekanism; argon comes from the
+  [Air Separator](../machines/air_separator.md).
 
 The silicon of step 1 also goes the other way: in the [Calciner](../machines/calciner.md), with Phosphorus or Boron, it
 becomes the doped plates of the Transistor.

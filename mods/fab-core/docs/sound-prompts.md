@@ -8,6 +8,7 @@ Machines driven by Create rotation change speed with the shaft, so their prompts
 of an exact beat. The rhythm in a prompt follows the machine's `working` animation.
 
 Done: all machines of stages 1 to 7, the Assembler, the chip production and the platinum route.
+Missing: the Air Separator, which borrows the loop of the Autoclave.
 
 ## Stage 1
 
@@ -199,6 +200,12 @@ Automated assembly cell in a factory, two electric robot arms whirring and servo
 
 ```
 Fluidised bed chlorination reactor, gas blown up through a hot column with a constant rushing hiss, roiling and bubbling bed of powder like a boiling liquid, low furnace rumble, steady hum of electric blowers and pipework, faint metallic ticking. Industrial chemical plant. No music, no voices, seamless loop.
+```
+
+### Air Separator (`air_separator`)
+
+```
+Cryogenic air separation column in a steel cold box, steady hum of a turbo expander, soft rushing of cold gas through pipes, quiet hiss of a vent, liquid air trickling down over metal trays, faint creaking of frosted steel. Calm and constant, industrial gas plant. No music, no voices, seamless loop.
 ```
 
 ### Kroll Reactor (`kroll_reactor`)

@@ -41,8 +41,7 @@ lead, uranium, fluorite; Create: zinc, brass and sheets; AE2: silicon). FTB Mate
   game after rebuilding the DB.
 - **No shortcuts:** metals and ores are processed in machines. `kubejs/server_scripts/unification.js` removes every
   recipe of FTB Materials except the storage recipes (nugget, ingot and block; raw ore and raw block), so no furnace
-  recipes and no crafting of other forms (tiny dust, cluster). Only raw titanium still smelts, until something makes
-  the argon of its line. It also removes the furnace and blast furnace recipes of
+  recipes and no crafting of other forms (tiny dust, cluster). It also removes the furnace and blast furnace recipes of
   other mods whose input is a unified material, such as Mekanism's raw tin to tin ingot. Vanilla recipes stay.
   Create's crushed ores of the unified metals (`create:crushed_raw_osmium`, `_zinc`, ...) are gone from every recipe:
   no crushing or milling into them, no smelting, blasting or washing out of them; crushed iron, copper and gold stay.

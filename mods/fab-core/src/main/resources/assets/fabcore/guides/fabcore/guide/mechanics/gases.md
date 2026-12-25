@@ -31,13 +31,13 @@ advises against finding out by smell which ones.
 | Sulfur Trioxide | Chemical Infuser | sulfur dioxide + oxygen |
 | Sulfuric Acid | Chemical Infuser | sulfur trioxide + water vapour |
 | Hydrofluoric Acid | Chemical Dissolution Chamber | fluorite + sulfuric acid |
-| Argon | nothing makes it yet | – |
+| Argon, Oxygen | [Air Separator](../machines/air_separator.md) | Compressed Air |
 
 The machines without a link are Mekanism's. EMI shows the exact amounts.
 
 Argon is a gas that Fab Core adds to Mekanism. The [Kroll Reactor](../machines/kroll_reactor.md), the
 [Carbon Oven](../machines/carbon_oven.md), the [Crystal Puller](../machines/crystal_puller.md) and the
-[Sputter Chamber](../machines/sputter_chamber.md) need it; the machine that makes it comes with a later version.
+[Sputter Chamber](../machines/sputter_chamber.md) need it.
 
 ## Fluids of Fab Core
 
