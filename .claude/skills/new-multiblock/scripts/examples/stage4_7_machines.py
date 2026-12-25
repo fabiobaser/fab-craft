@@ -243,6 +243,12 @@ MACHINES = [
         # the same brine without Quicklime: tried after the Magnesium Chloride (MBD2 tries lower priorities first)
         r('boric_acid', 160, [g('mekanism:brine', 1000), g('mekanism:hydrogen_chloride', 200), fe(96)],
           [i('fabcore:boric_acid')], priority=1),
+        # for the platinum route: the cresylic acid of the coal tar, washed out with lye, is the Frother of the
+        # Flotation Cell; the ammonia of its gas liquor gives the Ammonium Chloride that precipitates the platinum
+        r('frother', 160, [f('fabcore:coal_tar', 250), g('mekanism:sodium', 100), fe(96)],
+          [f('fabcore:frother', 250)]),
+        r('ammonium_chloride', 160, [f('fabcore:coal_tar', 250), g('mekanism:hydrogen_chloride', 200), fe(96)],
+          [i('fabcore:ammonium_chloride')]),
     ]),
     machine('calciner', 'Calciner', 5, (3, 5, 3), [
         r('alumina_hydrate', 160, [i('fabcore:alumina_hydrate'), fe(128)], [i('fabcore:alumina')]),

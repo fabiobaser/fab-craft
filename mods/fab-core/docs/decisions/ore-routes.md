@@ -25,7 +25,7 @@ Ores in the world: Mekanism tin, osmium, lead, uranium, fluorite; Create zinc; M
 
 - A complex route in ten steps, after the real one, ready at the end of stage 6. Its only use is the Quantum Wafer. **Decided:** 8 raw platinum per ingot; single amounts may change as long as that stays.
 - Four new machines of stage 6: Flotation Cell, **Matte Smelter** (not a general electric blast furnace, which would overlap with Arc and Slag Furnace; may smelt other mattes later), **Peirce-Smith Converter** (the Bessemer Converter stays the gate of stage 4 and makes only steel), **Pressure Leach Vessel** (the name Autoclave is taken). Step 8 stays in the Leaching Plant, no Precipitation Tank. Looks: [design/platinum-machines](../design/platinum-machines/README.md).
-- Steps 3 to 6 are built (recipes in the wiki). **Planned**, amounts are proposals:
+- Steps 3 to 6 are built (recipes in the wiki), and Frother and Ammonium Chloride. Both come from Coal Tar in the Leaching Plant, the gas decides which. Ammonium Chloride was planned from coke oven gas in the Chlorinator; the gas does not exist yet, and the gas liquor in the tar holds the same ammonia (Claude's choice, amounts **Open**). **Planned**, amounts are proposals:
 
   | Step | Machine | Recipe |
   |---|---|---|
@@ -35,8 +35,6 @@ Ores in the world: Mekanism tin, osmium, lead, uranium, fluorite; Create zinc; M
   | 8 | Leaching Plant | 250 mB Chloroplatinic Acid + Ammonium Chloride → Platinum Salt, 200 ticks, 96 FE |
   | 9 | Calciner | Platinum Salt → Platinum Sponge + 100 mB chlorine (back to step 7), 200 ticks, 128 FE |
   | 10 | Vacuum Remelter | 2 Platinum Sponge → platinum ingot, 300 ticks, 512 FE |
-  | for 3 | Leaching Plant | Coal Tar + sodium → Frother |
-  | for 8 | Chlorinator | 200 mB coke oven gas + 100 mB hydrogen chloride → Ammonium Chloride, 100 ticks, 64 FE |
   | after 6 | Electrolytic Cell | 1000 mB Copper Sulfate → copper ingot + 250 mB sulfuric acid, 200 ticks, 256 FE |
 
 - Step 6 gives back only copper, no nickel. Step 7 gives a chance of osmium as a bonus for Mekanism, no iridium.

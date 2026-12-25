@@ -14,7 +14,7 @@ since_sections:
 # Leaching Plant
 
 The Leaching Plant dissolves the alumina out of bauxite slurry and leaves the red mud behind. It also makes magnesium
-chloride from brine for the titanium chain.
+chloride from brine for the titanium chain, and Frother and Ammonium Chloride from coal tar for the platinum line.
 Red mud is the price of aluminium. Our ancestors never
 found much use for it.
 
@@ -28,6 +28,11 @@ pure aluminium hydroxide, alumina hydrate, crystallises out of it.
 
 **Brine.** Sea water and salt lakes hold a lot of magnesium. Adding lime makes it settle out as magnesium hydroxide, and
 hydrochloric acid dissolves that into magnesium chloride. This is the old Dow process for magnesium.
+
+**Coal tar.** Coal tar is a mixture of hundreds of substances, and lye and acid each take their own share out of it. Lye
+binds the cresylic acid, an oil that froths strongly and was long the usual frother of the ore mills. The watery gas
+liquor that comes over with the tar is full of ammonia, and hydrochloric acid turns that into ammonium chloride, sal
+ammoniac.
 
 Here, sodium (a Mekanism gas) stands for the caustic soda. While it works, the stirrer in the digester turns, the
 rake in the settling tank goes round and the status lamp blinks.
@@ -60,9 +65,10 @@ the outside, and each block keeps its own pattern. The controller in front shows
 ## Inputs and outputs
 
 - 1 input slot
-- 1 input tank of 8000 mB for slurry
+- 1 input tank of 8000 mB for Bauxite Slurry or Coal Tar
 - 2 gas tanks of 16 000 mB each
 - 2 output slots
+- 1 output tank of 8000 mB for Frother
 - FE storage of 50 000 FE
 
 Sodium, brine and hydrogen chloride come from Mekanism: an Electrolytic Separator splits brine into sodium and chlorine,
@@ -75,9 +81,15 @@ and a Chemical Infuser makes hydrogen chloride from hydrogen and chlorine.
 | 1000 mB Bauxite Slurry + 200 mB Sodium | 2 <ItemLink id="fabcore:alumina_hydrate" />, <ItemLink id="fabcore:red_mud" /> | 10 s | 128 FE/t |
 | 1000 mB Brine + 200 mB Hydrogen Chloride + <ItemLink id="fabcore:quicklime" /> | <ItemLink id="fabcore:magnesium_chloride" /> | 8 s | 96 FE/t |
 | 1000 mB Brine + 200 mB Hydrogen Chloride | <ItemLink id="fabcore:boric_acid" /> | 8 s | 96 FE/t |
+| 250 mB Coal Tar + 100 mB Sodium | 250 mB Frother | 8 s | 96 FE/t |
+| 250 mB Coal Tar + 200 mB Hydrogen Chloride | <ItemLink id="fabcore:ammonium_chloride" /> | 8 s | 96 FE/t |
 
 With Quicklime the brine gives Magnesium Chloride, without it Boric Acid, which the [Arc Furnace](arc_furnace.md) turns into
 Boron.
+
+The gas decides what becomes of the Coal Tar from the [Coking Oven](coking_oven.md). Frother is for the
+[Flotation Cell](flotation_cell.md); it leaves through a fluid output hatch. Ammonium Chloride is for a later step of the
+[Platinum](../lines/platinum.md) line, which is not built yet.
 
 Before: [Ball Mill](ball_mill.md). Next: [Calciner](calciner.md), [Electrolytic Cell](electrolytic_cell.md)
 

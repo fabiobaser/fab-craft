@@ -152,7 +152,7 @@ Platinum has a long route of its own, for the Quantum Wafer of the chip producti
 | <ItemImage id="fabcore:furnace_matte" /> | Furnace Matte | Matte Smelter; Peirce-Smith Converter |
 | <ItemImage id="fabcore:converter_matte" /> | Converter Matte | Peirce-Smith Converter; Pressure Leach Vessel |
 | <ItemImage id="fabcore:pgm_residue" /> | PGM Residue | Pressure Leach Vessel; Chlorinator (planned) |
-| <ItemImage id="fabcore:ammonium_chloride" /> | Ammonium Chloride | Chlorinator (planned); Leaching Plant (planned) |
+| <ItemImage id="fabcore:ammonium_chloride" /> | Ammonium Chloride | Leaching Plant; Leaching Plant again for Platinum Salt (planned) |
 | <ItemImage id="fabcore:platinum_salt" /> | Platinum Salt | Leaching Plant (planned); Calciner (planned) |
 | <ItemImage id="fabcore:platinum_sponge" /> | Platinum Sponge | Calciner (planned); Vacuum Remelter (planned) |
 

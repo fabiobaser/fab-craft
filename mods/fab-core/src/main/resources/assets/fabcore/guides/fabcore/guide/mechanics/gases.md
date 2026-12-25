@@ -46,10 +46,11 @@ Argon is a gas that Fab Core adds to Mekanism. The [Kroll Reactor](../machines/k
 | Molten Copper, Molten Tin | [Smelting Pit](../machines/smelting_pit.md) | [Crucible Furnace](../machines/crucible_furnace.md), [Foundry](../machines/foundry.md) |
 | Molten Bronze | [Crucible Furnace](../machines/crucible_furnace.md) | [Foundry](../machines/foundry.md) |
 | Compressed Air | [Blowing Engine](../machines/blowing_engine.md) | see [What Machines Run On](drives.md#compressed-air) |
-| Coal Tar | [Coking Oven](../machines/coking_oven.md) | [Vulcanizer](../machines/vulcanizer.md), for the <ItemLink id="fabcore:phenolic_board" /> |
+| Coal Tar | [Coking Oven](../machines/coking_oven.md) | [Vulcanizer](../machines/vulcanizer.md), for the <ItemLink id="fabcore:phenolic_board" />; [Leaching Plant](../machines/leaching_plant.md), for Frother and <ItemLink id="fabcore:ammonium_chloride" /> |
 | Bauxite Slurry | [Ball Mill](../machines/ball_mill.md) | [Leaching Plant](../machines/leaching_plant.md) |
 | Titanium Tetrachloride | [Chlorinator](../machines/chlorinator.md) | [Kroll Reactor](../machines/kroll_reactor.md) |
 | Epoxy Resin | [Resin Reactor](../machines/resin_reactor.md) | [Autoclave](../machines/autoclave.md), [Packaging Line](../machines/packaging_line.md), Photoresist |
 | Photoresist | [Resin Reactor](../machines/resin_reactor.md) | [Spin Coater](../machines/spin_coater.md) |
-| Frother, Chloroplatinic Acid | not built yet | the [Platinum](../lines/platinum.md) line |
+| Frother | [Leaching Plant](../machines/leaching_plant.md) | [Flotation Cell](../machines/flotation_cell.md) |
+| Chloroplatinic Acid | not built yet | the [Platinum](../lines/platinum.md) line |
 | Copper Sulfate | [Pressure Leach Vessel](../machines/pressure_leach_vessel.md) | no use yet |

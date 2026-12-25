@@ -14,8 +14,8 @@ Platinum is needed for one thing only: the [Ion Implanter](../machines/ion_impla
 crushed, ground, floated, smelted to matte, converted, leached free of copper, dissolved, precipitated, calcined and
 melted. Raw platinum comes from platinum ore, which Mekanism Diesel Generators generates.
 
-Only steps 3 to 6 are built yet. The recipes of the other steps come with a later version; until then the line ends
-at the PGM Residue.
+Only steps 3 to 6 are built yet, and the recipes for the Frother of step 3 and the Ammonium Chloride of step 8. The
+recipes of the other steps come with a later version, also those of the first two, so the line does not run yet.
 
 | Step | Machine | Input | Output |
 |---|---|---|---|
@@ -39,8 +39,9 @@ The number after the machine is its stage. When the line is complete, 8 raw plat
 - **Quicklime** for the Matte Smelter comes from the [Lime Kiln](../machines/lime_kiln.md) of stage 3.
 - **Sulfur dioxide** from the Peirce-Smith Converter is a Mekanism gas. Mekanism's Chemical Infuser turns it with
   oxygen into sulfur trioxide, and that with water vapour into sulfuric acid: the acid that step 6 needs.
-- **Frother** for the Flotation Cell will be made from Coal Tar of the [Coking Oven](../machines/coking_oven.md); that
-  recipe is not built yet either.
+- **Frother** for the Flotation Cell and **Ammonium Chloride** for step 8 are made in the
+  [Leaching Plant](../machines/leaching_plant.md) from Coal Tar of the [Coking Oven](../machines/coking_oven.md): with
+  sodium the tar gives Frother, with hydrogen chloride Ammonium Chloride.
 - **Chlorine** from step 9 goes back into step 7.
 - **By-products:** sand from the Flotation Cell and slag from the Matte Smelter are left over. Copper Sulfate has no use
   yet. The osmium chunks of step 7 are meant for a later osmium line.

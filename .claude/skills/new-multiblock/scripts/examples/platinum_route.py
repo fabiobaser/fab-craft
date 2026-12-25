@@ -13,7 +13,8 @@ mods/fab-core/src/main/mbd2/<name>/ (like controller_models.py). `machines` writ
 the block and recipe type names into Fab Core's language file.
 
 Only the recipes of the four new machines are here; the steps of the route in machines that exist (Jaw Crusher, Ball
-Mill, Chlorinator, Leaching Plant, Calciner, Vacuum Remelter, Electrolytic Cell) are not added yet.
+Mill, Chlorinator, Leaching Plant, Calciner, Vacuum Remelter, Electrolytic Cell) are not added yet,
+except the Frother and the Ammonium Chloride of the Leaching Plant (stage4_7_machines.py).
 """
 import json
 import os
