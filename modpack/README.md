@@ -113,6 +113,21 @@ Productive Bees is free from the start: a metal bee needs a block of its metal, 
   because it belongs to the pack and names items of mods that Fab Core does not need. Change it with every item that is
   disabled or enabled again.
 
+## Starting book
+
+A new player starts with one book, the guide of Fab Core (the ship's archive). `kubejs/startup_scripts/starting_book.js`
+gives it on the first login. The books that other mods hand out are off and stay craftable:
+
+| Book | Switched off in |
+|---|---|
+| Alex's Mobs: Animal Dictionary | `giveBookOnStartup` in `config/alexsmobs-common.toml` |
+| Ars Nouveau: Worn Notebook | `spawnBook` in `config/ars_nouveau-common.toml` |
+| Forgeweave: Materials and You | `spawnWithBook` in `config/forgeweave/general-server.toml` |
+| Starcatcher: Starcatcher's Guide | `give_guide` in `config/starcatcher-server.toml` |
+| Remnants: Roguelite Dungeons: Archivist's Journal | no setting: `starting_book.js`; its recipe is in `kubejs/server_scripts/starting_book.js` |
+
+After adding a mod, check the inventory in a new world.
+
 ## Food variety
 
 Spice of Life: Onion rewards a varied diet; hunger itself stays vanilla. `config/solonion.json` holds the settings:
