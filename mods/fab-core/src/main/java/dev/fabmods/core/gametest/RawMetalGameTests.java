@@ -36,6 +36,13 @@ public class RawMetalGameTests {
                 Map.of("ftbmaterials:osmium_chunk", 1));
     }
 
+    @GameTest(template = "gametest_empty", batch = "metal_coke", timeoutTicks = 600)
+    public static void jawCrusherGrindsCoke(GameTestHelper helper) {
+        MachineBatch.run(helper, new MachineBatch.Machine("jaw_crusher", "fabcore:riveted_iron_casing", 3, 3, 0), 80,
+                Map.of("ftbmaterials:coal_coke_gem", 1, "mekanism:steam", 50),
+                Map.of("ftbmaterials:coal_coke_dust", 1));
+    }
+
     @GameTest(template = "gametest_empty", batch = "metal_osmium_2", timeoutTicks = 600)
     public static void sinterPlantMakesOsmium(GameTestHelper helper) {
         MachineBatch.run(helper, new MachineBatch.Machine("sinter_plant", "fabcore:riveted_iron_casing", 5, 2, 0, true), 200,

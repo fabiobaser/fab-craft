@@ -35,7 +35,6 @@ The modpack's technology follows a plan by material in seven stages, each opened
   - **Hot Blast Stove:** a brick tower heated with blast furnace gas turns Compressed Air into hot blast (a fluid); the Blast Furnace needs less coke with it and gives off blast furnace gas (Mekanism chemical).
   - **Puddling Furnace:** pig iron → wrought iron, a new material. **Open:** what needs it.
   - **Rod Mill:** iron rods at a better yield than by hand. **Open:** whether the hand recipe stays, and how it differs from the Extrusion Press.
-  - **Jaw Crusher:** coal coke → coal coke dust. Until then nothing makes the dust the Sinter Plant needs.
   - **Machine Shop:** lathes on a steam-driven line shaft. 2 steel plates → steel gear; Gearbox and Iron Bolts at twice the hand yield. The Steel Casing stays at plates and rods.
   - **By-products of the Coking Oven:** coke oven gas (Mekanism chemical), fuel for the Boiler and the Hot Blast Stove, so the Boiler gets a gas port. Coal tar (built) → pitch; pitch + coal coke dust → **carbon anode**, which replaces the graphite ingot in the Electrolytic Cell.
   - **Hoffmann Kiln:** fires Fire Bricks and Refractory Bricks in batches of 8 with solid fuel at about twice the hand yield (5 fire bricks + 4 quicklime → 8 refractory bricks). The hand recipes stay.

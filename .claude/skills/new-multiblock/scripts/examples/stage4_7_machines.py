@@ -178,6 +178,7 @@ MACHINES = [
         r('sulfur_gem', 80, [i(f'{FTB}:sulfur_gem'), STEAM(50)], [i(f'{FTB}:sulfur_dust', 2)]),
         # the platinum route, step 1; its steps 3 to 6 are in platinum_route.py
         r('raw_platinum', 100, [i('#c:raw_materials/platinum'), STEAM(50)], [i(f'{FTB}:platinum_chunk')]),
+        r('coal_coke', 80, [i(COKE), STEAM(50)], [i(f'{FTB}:coal_coke_dust')]),  # for the Sinter Plant
         r('raw_osmium', 100, [i('#c:raw_materials/osmium'), STEAM(50)], [i(f'{FTB}:osmium_chunk')]),
         r('bauxite_ore', 100, [i('#c:ores/bauxite'), STEAM(50)], [i(f'{FTB}:bauxite_dust')]),
         # raw aluminium has no ore in the world, only Neo Vitae's meteors bring it

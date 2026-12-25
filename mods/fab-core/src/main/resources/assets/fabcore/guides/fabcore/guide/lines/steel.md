@@ -38,7 +38,8 @@ Blast Furnace and the Bessemer Converter. So one small Boiler and one Blowing En
 - **Two ways into the Blast Furnace:** each raw iron gives a chunk and fines. The chunks go straight into the Blast
   Furnace (20 s); the fines go through the Sinter Plant first, and sinter smelts faster (15 s). Per raw iron that is
   1.75 pig iron: one from the chunk and 0.75 from the sinter of the fines. Each pig iron gives one steel ingot.
-- **Coke:** the Blast Furnace takes coke as fuel, the Sinter Plant coke dust; the Boiler can burn coke too.
+- **Coke:** the Blast Furnace takes coke as fuel, the Sinter Plant coke dust, which the
+  [Jaw Crusher](../machines/jaw_crusher.md) makes from coke; the Boiler can burn coke too.
 - **By-products:** carbon black and coal tar from the Coking Oven go into the [Rubber](rubber.md) line and the
   Phenolic Board. Slag is left over.
 - **Shapes:** the Steam Hammer forges iron and aluminium plates too, and 2 steel plates with 500 mB steam into a
