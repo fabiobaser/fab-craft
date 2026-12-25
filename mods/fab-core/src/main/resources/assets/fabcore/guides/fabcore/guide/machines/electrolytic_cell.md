@@ -14,7 +14,7 @@ since_sections:
 # Electrolytic Cell
 
 The Electrolytic Cell splits alumina into aluminium with electric current, and
-magnesium chloride into magnesium and chlorine.
+magnesium chloride into magnesium and chlorine. It also takes the copper out of Copper Sulfate.
 Before current could do this, aluminium was a metal for jewellery.
 
 ## How it works
@@ -30,7 +30,10 @@ hundreds of such cells uses as much power as a city.
 **Magnesium.** Molten magnesium chloride is split the same way: magnesium collects in the cell, chlorine gas rises at the
 anode.
 
-A <ItemLink id="ftbmaterials:graphite_ingot" /> is the carbon anode that is used up. The cell needs a lot
+**Copper.** Copper Sulfate from the [Pressure Leach Vessel](pressure_leach_vessel.md) needs no molten bath, because it is a
+solution. Copper settles on the negative plate, and the sulfate is left in the water as sulfuric acid.
+
+For aluminium, a <ItemLink id="ftbmaterials:graphite_ingot" /> is the carbon anode that is used up. The cell needs a lot
 of FE. While it works, the anodes move, the bath glows along the edges of the crust and the status lamp blinks.
 
 ## Crafting
@@ -61,8 +64,10 @@ the outside, and each block keeps its own pattern. The controller in front shows
 ## Inputs and outputs
 
 - 2 input slots
+- 1 input tank of 8000 mB for Copper Sulfate
 - 1 output slot
-- 1 output gas tank of 16 000 mB for chlorine
+- 1 output gas tank of 16 000 mB for chlorine or sulfuric acid. It holds one of them at a time, so empty it before you
+  switch.
 - FE storage of 102 400 FE
 
 ## Recipes
@@ -71,10 +76,11 @@ the outside, and each block keeps its own pattern. The controller in front shows
 |---|---|---|---|
 | 2 <ItemLink id="fabcore:alumina" /> + <ItemLink id="ftbmaterials:graphite_ingot" /> | 2 <ItemLink id="ftbmaterials:aluminum_ingot" /> | 10 s | 512 FE/t |
 | <ItemLink id="fabcore:magnesium_chloride" /> | <ItemLink id="fabcore:magnesium_ingot" />, 500 mB Chlorine | 8 s | 384 FE/t |
+| 1000 mB Copper Sulfate | <ItemLink id="minecraft:copper_ingot" />, 250 mB Sulfuric Acid | 10 s | 256 FE/t |
 
 The magnesium goes to the [Kroll Reactor](kroll_reactor.md) and the chlorine to the [Chlorinator](chlorinator.md). The
 Kroll Reactor gives the magnesium chloride back.
 
 Before: [Calciner](calciner.md), [Leaching Plant](leaching_plant.md). Next: [Extrusion Press](extrusion_press.md)
 
-Production lines: [Aluminium](../lines/aluminium.md), [Titanium](../lines/titanium.md)
+Production lines: [Aluminium](../lines/aluminium.md), [Titanium](../lines/titanium.md), [Platinum](../lines/platinum.md)

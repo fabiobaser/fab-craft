@@ -14,7 +14,8 @@ since_sections:
 # Chlorinator
 
 The Chlorinator turns titanium slag into titanium tetrachloride, a liquid from which the
-[Kroll Reactor](kroll_reactor.md) makes titanium metal.
+[Kroll Reactor](kroll_reactor.md) makes titanium metal. It also dissolves PGM Residue, the seventh step of the
+[Platinum](../lines/platinum.md) line.
 It is an unpleasant liquid that smokes in
 moist air. But it can be distilled, and ore cannot.
 
@@ -28,6 +29,10 @@ oxide. Titanium tetrachloride (TiCl4) forms, which is a gas at this heat, and th
 The hot gas climbs out of the top of the column to a condenser, where it cools to a clear liquid; TiCl4 boils at 136 °C.
 Other metals in the slag form chlorides too, and are separated by distillation, so the TiCl4 is very pure. It fumes
 strongly in moist air.
+
+Platinum resists every single acid. Hydrochloric acid with chlorine dissolves it all the same: the chlorine attacks the
+metal, and the acid holds it in solution as Chloroplatinic Acid. Osmium does not go along, and now and then a chunk of it
+is left.
 
 The Chlorinator takes chlorine as a Mekanism gas and runs on FE. While it works, the sight glass on the
 column flickers with the glow of the bed and the status light pulses.
@@ -59,19 +64,23 @@ around the outside, and each block keeps its own pattern. The controller in fron
 ## Inputs and outputs
 
 - 2 input slots
-- 1 gas tank of 16 000 mB for chlorine
-- 1 output tank of 8000 mB for titanium tetrachloride
-- FE storage of 50 000 FE
+- 2 gas tanks of 16 000 mB each, for chlorine and hydrogen chloride
+- 1 output tank of 8000 mB for titanium tetrachloride or Chloroplatinic Acid
+- 1 output slot for osmium chunks
+- FE storage of 51 200 FE
 
 Chlorine comes from the [Electrolytic Cell](electrolytic_cell.md), or from Mekanism (an Electrolytic Separator splits
-brine into sodium and chlorine).
+brine into sodium and chlorine). The [Calciner](calciner.md) gives some of it back from Platinum Salt.
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
 | <ItemLink id="fabcore:titanium_slag" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> + 500 mB Chlorine | 500 mB Titanium Tetrachloride | 10 s | 192 FE/t |
+| <ItemLink id="fabcore:pgm_residue" /> + 200 mB Hydrogen Chloride + 200 mB Chlorine | 250 mB Chloroplatinic Acid, 10 % <ItemLink id="ftbmaterials:osmium_chunk" /> | 15 s | 256 FE/t |
 
 Before: [Slag Furnace](slag_furnace.md). Next: [Kroll Reactor](kroll_reactor.md)
+
+For platinum, before: [Pressure Leach Vessel](pressure_leach_vessel.md). Next: [Leaching Plant](leaching_plant.md)
 
 Production lines: [Titanium](../lines/titanium.md), [Platinum](../lines/platinum.md)

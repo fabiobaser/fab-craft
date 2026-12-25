@@ -176,6 +176,8 @@ MACHINES = [
     machine('jaw_crusher', 'Jaw Crusher', 4, (3, 3, 3), [
         r('raw_iron', 100, [i('minecraft:raw_iron'), STEAM(50)], [i(f'{FTB}:iron_chunk'), i('fabcore:iron_ore_fines')]),
         r('sulfur_gem', 80, [i(f'{FTB}:sulfur_gem'), STEAM(50)], [i(f'{FTB}:sulfur_dust', 2)]),
+        # the platinum route, step 1; its steps 3 to 6 are in platinum_route.py
+        r('raw_platinum', 100, [i('#c:raw_materials/platinum'), STEAM(50)], [i(f'{FTB}:platinum_chunk')]),
     ]),
     machine('sinter_plant', 'Sinter Plant', 4, (5, 2, 3), [
         r('iron_ore_fines', 200, [i('fabcore:iron_ore_fines', 4), i('fabcore:quicklime'), i(f'{FTB}:coal_coke_dust'),
@@ -234,6 +236,8 @@ MACHINES = [
     machine('ball_mill', 'Ball Mill', 5, (5, 3, 3), [
         r('bauxite', 200, [i(f'{FTB}:bauxite_dust', 2), f('minecraft:water', 1000), fe(96)],
           [f('fabcore:bauxite_slurry', 1000)]),
+        r('platinum_chunk', 160, [i(f'{FTB}:platinum_chunk'), f('minecraft:water', 250), fe(96)],  # platinum, step 2
+          [i(f'{FTB}:platinum_dirty_dust', 2)]),
     ]),
     machine('leaching_plant', 'Leaching Plant', 5, (3, 4, 3), [
         r('bauxite_slurry', 200, [f('fabcore:bauxite_slurry', 1000), g('mekanism:sodium', 200), fe(128)],
@@ -249,6 +253,9 @@ MACHINES = [
           [f('fabcore:frother', 250)]),
         r('ammonium_chloride', 160, [f('fabcore:coal_tar', 250), g('mekanism:hydrogen_chloride', 200), fe(96)],
           [i('fabcore:ammonium_chloride')]),
+        # platinum, step 8
+        r('platinum_salt', 200, [f('fabcore:chloroplatinic_acid', 250), i('fabcore:ammonium_chloride'), fe(96)],
+          [i('fabcore:platinum_salt')]),
     ]),
     machine('calciner', 'Calciner', 5, (3, 5, 3), [
         r('alumina_hydrate', 160, [i('fabcore:alumina_hydrate'), fe(128)], [i('fabcore:alumina')]),
@@ -258,12 +265,18 @@ MACHINES = [
           [i('fabcore:p_doped_plate', 2)]),
         r('ceramic_board', 200, [i('fabcore:alumina', 2), i('#c:plates/copper'), fe(192)],
           [i('fabcore:ceramic_board', 2)]),
+        # platinum, step 9: the chlorine goes back to step 7
+        r('platinum_salt', 200, [i('fabcore:platinum_salt'), fe(128)],
+          [i('fabcore:platinum_sponge'), g('mekanism:chlorine', 100)]),
     ], refractory_below=2, light=12),
     machine('electrolytic_cell', 'Electrolytic Cell', 5, (5, 3, 3), [
         r('alumina', 200, [i('fabcore:alumina', 2), i(f'{FTB}:graphite_ingot'), fe(512)],
           [i(f'{FTB}:aluminum_ingot', 2)]),
         r('magnesium_chloride', 160, [i('fabcore:magnesium_chloride'), fe(384)],
           [i('fabcore:magnesium_ingot'), g('mekanism:chlorine', 500)]),
+        # the copper of the platinum route (Pressure Leach Vessel), the acid goes back to its step 6
+        r('copper_sulfate', 200, [f('fabcore:copper_sulfate', 1000), fe(256)],
+          [i('minecraft:copper_ingot'), g('mekanism:sulfuric_acid', 250)]),
     ], light=10),
     machine('extrusion_press', 'Extrusion Press', 5, (5, 3, 2), [
         # the profile takes a block, so it does not compete with the rod for the ingot (MBD2 runs the first match)
@@ -289,6 +302,10 @@ MACHINES = [
     machine('chlorinator', 'Chlorinator', 6, (3, 4, 3), [
         r('titanium_slag', 200, [i('fabcore:titanium_slag'), i(COKE), g('mekanism:chlorine', 500), fe(192)],
           [f('fabcore:titanium_tetrachloride', 500)]),
+        # platinum, step 7
+        r('pgm_residue', 300, [i('fabcore:pgm_residue'), g('mekanism:hydrogen_chloride', 200),
+                               g('mekanism:chlorine', 200), fe(256)],
+          [f('fabcore:chloroplatinic_acid', 250), i(f'{FTB}:osmium_chunk', 1, 0.1)]),
     ]),
     machine('kroll_reactor', 'Kroll Reactor', 6, (3, 4, 3), [
         r('titanium_tetrachloride', 400, [f('fabcore:titanium_tetrachloride', 500), i('fabcore:magnesium_ingot', 2),
@@ -297,6 +314,7 @@ MACHINES = [
     ], light=8),
     machine('vacuum_remelter', 'Vacuum Remelter', 6, (3, 5, 3), [
         r('titanium_sponge', 300, [i('fabcore:titanium_sponge', 2), fe(512)], [i(f'{FTB}:titanium_ingot')]),
+        r('platinum_sponge', 300, [i('fabcore:platinum_sponge', 2), fe(512)], [i(f'{FTB}:platinum_ingot')]),  # step 10
     ], light=12),
     machine('rolling_mill', 'Rolling Mill', 6, (5, 3, 2), [
         r('steel_plate', 80, [i(f'{FTB}:steel_ingot'), fe(128)], [i(f'{FTB}:steel_plate')]),

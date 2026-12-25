@@ -1915,7 +1915,7 @@
 		""
 		"Platinum is needed for one thing: the Ion Implanter of stage 7 dopes Quantum wafers with it, two platinum nuggets for every four wafers."
 		""
-		"The line starts with &ePlatinum Dirty Dust&r: platinum ore from Mekanism Diesel Generators, crushed in the Jaw Crusher and ground in the Ball Mill. These two steps are not built yet."
+		"The line starts with &ePlatinum Dirty Dust&r: the Jaw Crusher breaks raw platinum into a chunk, and the Ball Mill grinds the chunk with 250 mB of water into two dust. The ore lies in the stone of the Overworld. A furnace will not melt it."
 		""
 		"{\"text\":\"» Guide: Platinum\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/platinum.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
@@ -1955,7 +1955,7 @@
 		""
 		"The &ePressure Leach Vessel&r leaches the copper out of Converter Matte with 250 mB of sulfuric acid, 100 mB of oxygen and 250 mB of steam. The &ePGM Residue&r is left, and 250 mB of copper sulfate."
 		""
-		"For now the platinum line ends here."
+		"The residue looks like soot. Do not throw it away. The Chlorinator is next."
 		""
 		"{\"text\":\"» Guide: Pressure Leach Vessel\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/pressure_leach_vessel.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
@@ -1963,43 +1963,43 @@
 	quest.175F83D5E46BE08C.quest_desc: [
 		"Platinum gives in to very few things. This is one of them."
 		""
-		"The Chlorinator will dissolve the PGM Residue with hydrogen chloride and chlorine into &eChloroplatinic Acid&r, with a chance of an osmium chunk."
+		"The Chlorinator dissolves a PGM Residue with 200 mB of hydrogen chloride and 200 mB of chlorine into 250 mB of &eChloroplatinic Acid&r. One time in ten an osmium chunk is left over."
 		""
-		"The recipes of this step come with a later version of the pack."
+		"Lead the acid into a Leaching Plant. It holds all the platinum you have, so check the pipe first."
 		""
-		"{\"text\":\"» Guide: Platinum\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/platinum.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+		"{\"text\":\"» Guide: Chlorinator\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/chlorinator.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
-	quest.175F83D5E46BE08C.quest_subtitle: "Residue → acid (coming later)"
+	quest.175F83D5E46BE08C.quest_subtitle: "Residue → acid"
 	quest.53D94985B7D02A75.quest_desc: [
 		"A yellow salt that has more platinum in it than it admits."
 		""
-		"The Leaching Plant will precipitate &ePlatinum Salt&r from Chloroplatinic Acid and Ammonium Chloride."
+		"The Leaching Plant precipitates &ePlatinum Salt&r from 250 mB of Chloroplatinic Acid and one Ammonium Chloride."
 		""
-		"The recipes of this step come with a later version of the pack."
+		"The other metals stay in the liquid. The salt goes into the Calciner."
 		""
-		"{\"text\":\"» Guide: Platinum\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/platinum.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+		"{\"text\":\"» Guide: Leaching Plant\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/leaching_plant.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
-	quest.53D94985B7D02A75.quest_subtitle: "Acid → salt (coming later)"
+	quest.53D94985B7D02A75.quest_subtitle: "Acid → salt"
 	quest.504C68663D019209.quest_desc: [
 		"A metal sponge once more. The archive is beginning to see a pattern."
 		""
-		"The Calciner will burn Platinum Salt into &ePlatinum Sponge&r. The chlorine it gives off goes back to the Chlorinator."
+		"The Calciner burns Platinum Salt into &ePlatinum Sponge&r. It also gives off 100 mB of chlorine, half of what the Chlorinator took."
 		""
-		"The recipes of this step come with a later version of the pack."
+		"Lead the chlorine back to the Chlorinator, because a full tank stops the Calciner."
 		""
-		"{\"text\":\"» Guide: Platinum\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/platinum.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+		"{\"text\":\"» Guide: Calciner\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/calciner.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
-	quest.504C68663D019209.quest_subtitle: "Salt → sponge (coming later)"
+	quest.504C68663D019209.quest_subtitle: "Salt → sponge"
 	quest.42A1CDE00EAADA2F.quest_desc: [
 		"Very little metal for a great deal of work. That has always been its price."
 		""
-		"The Vacuum Remelter will melt Platinum Sponge into &ePlatinum Ingots&r. With the whole line, eight raw platinum make one ingot."
+		"The Vacuum Remelter melts two Platinum Sponge into a &ePlatinum Ingot&r. Over the whole line, eight raw platinum make one ingot."
 		""
-		"The recipes of this step come with a later version of the pack."
+		"One ingot is nine nuggets, and the Ion Implanter of stage 7 takes two for every four Quantum wafers."
 		""
-		"{\"text\":\"» Guide: Platinum\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/platinum.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+		"{\"text\":\"» Guide: Vacuum Remelter\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/vacuum_remelter.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
-	quest.42A1CDE00EAADA2F.quest_subtitle: "Sponge → ingot (coming later)"
+	quest.42A1CDE00EAADA2F.quest_subtitle: "Sponge → ingot"
 	quest.00B980679161DE20.quest_desc: [
 		"You can see your face in it. The archive hopes it looks confident."
 		""
@@ -4907,9 +4907,9 @@
 		""
 		"The Pressure Leach Vessel gives 250 mB of &eCopper Sulfate&r with every PGM Residue. All the copper of the matte is in it."
 		""
-		"It has no use yet. Lead it into a tank, because a full output stops the vessel. You get it once the platinum line can run, with a later version of the pack."
+		"The Electrolytic Cell takes the copper back out: 1,000 mB give a copper ingot and 250 mB of sulfuric acid, which the vessel can use again. Lead the sulfate away, because a full output stops the vessel."
 		""
-		"{\"text\":\"» Guide: Platinum\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/platinum.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+		"{\"text\":\"» Guide: Electrolytic Cell\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/electrolytic_cell.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
 	quest.1337A52E42AA629A.quest_subtitle: "Blue, and left over"
 	quest.109E1441EFDDA394.quest_desc: [
@@ -4917,7 +4917,7 @@
 		""
 		"The water in Coal Tar is full of ammonia. In the Leaching Plant, 250 mB of Coal Tar and 200 mB of hydrogen chloride give one &eAmmonium Chloride&r. With sodium instead, the same tar becomes Frother."
 		""
-		"Later it will make the platinum fall out of the Chloroplatinic Acid as a yellow salt. That step comes with a later version of the pack, but the shelf is already labelled."
+		"It makes the platinum fall out of the Chloroplatinic Acid as a yellow salt. You need one for every 250 mB of acid."
 		""
 		"{\"text\":\"» Guide: Leaching Plant\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/leaching_plant.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]

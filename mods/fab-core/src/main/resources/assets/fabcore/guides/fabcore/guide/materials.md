@@ -144,17 +144,17 @@ Fire Clay is shaped by crafting and fired in a furnace or, twice as fast, in the
 
 ## Platinum
 
-Platinum has a long route of its own, for the Quantum Wafer of the chip production: the ore is ground, floated, smelted to matte, converted, leached and refined. Only its first steps are built yet; the machines marked as planned do not have these recipes yet.
+Platinum has a long route of its own, for the Quantum Wafer of the chip production: the ore is ground, floated, smelted to matte, converted, leached and refined.
 
 | | Item | Made by or used for |
 |---|---|---|
 | <ItemImage id="fabcore:pgm_concentrate" /> | PGM Concentrate | Flotation Cell; Matte Smelter |
 | <ItemImage id="fabcore:furnace_matte" /> | Furnace Matte | Matte Smelter; Peirce-Smith Converter |
 | <ItemImage id="fabcore:converter_matte" /> | Converter Matte | Peirce-Smith Converter; Pressure Leach Vessel |
-| <ItemImage id="fabcore:pgm_residue" /> | PGM Residue | Pressure Leach Vessel; Chlorinator (planned) |
-| <ItemImage id="fabcore:ammonium_chloride" /> | Ammonium Chloride | Leaching Plant; Leaching Plant again for Platinum Salt (planned) |
-| <ItemImage id="fabcore:platinum_salt" /> | Platinum Salt | Leaching Plant (planned); Calciner (planned) |
-| <ItemImage id="fabcore:platinum_sponge" /> | Platinum Sponge | Calciner (planned); Vacuum Remelter (planned) |
+| <ItemImage id="fabcore:pgm_residue" /> | PGM Residue | Pressure Leach Vessel; Chlorinator |
+| <ItemImage id="fabcore:ammonium_chloride" /> | Ammonium Chloride | Leaching Plant; Leaching Plant again, for Platinum Salt |
+| <ItemImage id="fabcore:platinum_salt" /> | Platinum Salt | Leaching Plant; Calciner |
+| <ItemImage id="fabcore:platinum_sponge" /> | Platinum Sponge | Calciner; Vacuum Remelter |
 
 ## Silicon and composites
 

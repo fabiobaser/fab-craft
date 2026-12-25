@@ -22,8 +22,8 @@ in the solid residue, now rich enough for the chemistry that follows. The vessel
 which the hot acid cannot attack.
 
 The Pressure Leach Vessel takes Converter Matte, sulfuric acid, oxygen and steam (all Mekanism gases) and
-runs on FE. The Copper Sulfate solution it gives off is to go back to copper in the [Electrolytic Cell](electrolytic_cell.md); that
-recipe is not built yet.
+runs on FE. The Copper Sulfate solution it gives off goes back to copper in the
+[Electrolytic Cell](electrolytic_cell.md), which also returns the acid.
 
 ## Crafting
 
@@ -67,6 +67,6 @@ stays only around the outside, and each block keeps its own pattern. The control
 |---|---|---|---|
 | <ItemLink id="fabcore:converter_matte" /> + 250 mB Sulfuric Acid + 100 mB Oxygen + 250 mB Steam | <ItemLink id="fabcore:pgm_residue" /> + 250 mB Copper Sulfate | 20 s | 256 FE/t |
 
-Before: [Peirce-Smith Converter](peirce_smith_converter.md). Next: the PGM Residue goes on to the platinum chemistry (Chlorinator, Leaching Plant, Calciner, Vacuum Remelter), whose recipes are not built yet
+Before: [Peirce-Smith Converter](peirce_smith_converter.md). Next: [Chlorinator](chlorinator.md)
 
 Production lines: [Platinum](../lines/platinum.md)

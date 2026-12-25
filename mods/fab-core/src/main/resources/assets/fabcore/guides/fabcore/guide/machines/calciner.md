@@ -14,8 +14,9 @@ since_sections:
 # Calciner
 
 The Calciner burns alumina hydrate into alumina, the white powder that the
-[Electrolytic Cell](electrolytic_cell.md) turns into aluminium.
-The fire removes nothing but water. That is the whole task.
+[Electrolytic Cell](electrolytic_cell.md) turns into aluminium. It also burns Platinum Salt to Platinum Sponge, the ninth
+step of the [Platinum](../lines/platinum.md) line.
+From the alumina the fire removes nothing but water. That is the whole task.
 
 ## How it works
 
@@ -26,6 +27,9 @@ that does not take up water again.
 Modern plants do this in a gas suspension calciner: the fine powder is blown upwards through a hot furnace shell by the
 burner gases and is calcined within seconds. A cyclone then spins the hot powder out of the gas stream, and a large fan
 at the end of the line pulls the gas through the whole plant.
+
+Platinum Salt falls apart in the heat: ammonia and chlorine leave as gas, and the metal stays behind as a grey, porous
+sponge. The chlorine can go back to the [Chlorinator](chlorinator.md).
 
 The Calciner runs on FE. While it works, the refractory lining glows behind the inspection window, the fan
 turns and the status lamp blinks.
@@ -61,6 +65,7 @@ the outside, and each block keeps its own pattern. The controller in front shows
 
 - 2 input slots
 - 1 output slot
+- 1 output gas tank of 16 000 mB for chlorine
 - FE storage of 50 000 FE
 
 ## Recipes
@@ -71,10 +76,11 @@ the outside, and each block keeps its own pattern. The controller in front shows
 | <ItemLink id="fabcore:metallurgical_silicon" /> + <ItemLink id="fabcore:phosphorus" /> | 2 <ItemLink id="fabcore:n_doped_plate" /> | 10 s | 192 FE/t |
 | <ItemLink id="fabcore:metallurgical_silicon" /> + <ItemLink id="fabcore:boron" /> | 2 <ItemLink id="fabcore:p_doped_plate" /> | 10 s | 192 FE/t |
 | 2 <ItemLink id="fabcore:alumina" /> + copper plate | 2 <ItemLink id="fabcore:ceramic_board" /> | 10 s | 192 FE/t |
+| <ItemLink id="fabcore:platinum_salt" /> | <ItemLink id="fabcore:platinum_sponge" /> + 100 mB Chlorine | 10 s | 128 FE/t |
 
 The doped plates and the Ceramic Board are the parts of the Transistor and the Electronic Circuit. Phosphorus and Boron
 come from the [Arc Furnace](arc_furnace.md).
 
-Before: [Leaching Plant](leaching_plant.md). Next: [Electrolytic Cell](electrolytic_cell.md)
+Before: [Leaching Plant](leaching_plant.md). Next: [Electrolytic Cell](electrolytic_cell.md); for platinum: [Vacuum Remelter](vacuum_remelter.md)
 
 Production lines: [Aluminium](../lines/aluminium.md), [Platinum](../lines/platinum.md)

@@ -52,5 +52,5 @@ Argon is a gas that Fab Core adds to Mekanism. The [Kroll Reactor](../machines/k
 | Epoxy Resin | [Resin Reactor](../machines/resin_reactor.md) | [Autoclave](../machines/autoclave.md), [Packaging Line](../machines/packaging_line.md), Photoresist |
 | Photoresist | [Resin Reactor](../machines/resin_reactor.md) | [Spin Coater](../machines/spin_coater.md) |
 | Frother | [Leaching Plant](../machines/leaching_plant.md) | [Flotation Cell](../machines/flotation_cell.md) |
-| Chloroplatinic Acid | not built yet | the [Platinum](../lines/platinum.md) line |
-| Copper Sulfate | [Pressure Leach Vessel](../machines/pressure_leach_vessel.md) | no use yet |
+| Chloroplatinic Acid | [Chlorinator](../machines/chlorinator.md) | [Leaching Plant](../machines/leaching_plant.md), for <ItemLink id="fabcore:platinum_salt" /> |
+| Copper Sulfate | [Pressure Leach Vessel](../machines/pressure_leach_vessel.md) | [Electrolytic Cell](../machines/electrolytic_cell.md), for copper |

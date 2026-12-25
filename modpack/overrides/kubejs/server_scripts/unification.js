@@ -63,6 +63,9 @@ ServerEvents.recipes(event => {
   })
 
   remove({ mod: 'ftbmaterials', not: { id: FTBM_STORAGE_RECIPE } })
+  // FTBM_STORAGE_RECIPE also matches <metal>_ingot_from_smelting_<metal>_raw_ore, so those furnace recipes stay. Raw
+  // platinum has its whole line in Fab Core, so it loses them here.
+  remove({ id: /^ftbmaterials:platinum_ingot_from_(smelting|blasting)_[a-z_]+$/ })
 
   const materials = unifiedMaterials()
   if (materials.length === 0) console.warn(`No ${FTBM_UNIFIER_DB}: furnace recipes of other mods stay`)

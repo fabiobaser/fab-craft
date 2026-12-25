@@ -24,8 +24,8 @@ as tailings.
 
 The Flotation Cell takes platinum dirty dust, water, Frother and Compressed Air, and runs on FE.
 Compressed Air comes from the [Blowing Engine](blowing_engine.md). The Frother comes from the
-[Leaching Plant](leaching_plant.md), which washes it out of Coal Tar with sodium. The dirty dust is to come from the
-[Ball Mill](ball_mill.md); that recipe is not built yet.
+[Leaching Plant](leaching_plant.md), which washes it out of Coal Tar with sodium. The dirty dust comes from the
+[Ball Mill](ball_mill.md).
 
 ## Crafting
 

@@ -13,7 +13,8 @@ since_sections:
 
 # Vacuum Remelter
 
-The Vacuum Remelter melts titanium sponge into solid titanium ingots.
+The Vacuum Remelter melts titanium sponge into solid titanium ingots, and Platinum Sponge into platinum ingots, the last
+step of the [Platinum](../lines/platinum.md) line.
 Hot titanium takes up air and turns
 brittle, so there is no air.
 
@@ -65,7 +66,10 @@ around the outside, and each block keeps its own pattern. The controller in fron
 | Input | Output | Time | Power |
 |---|---|---|---|
 | 2 <ItemLink id="fabcore:titanium_sponge" /> | <ItemLink id="ftbmaterials:titanium_ingot" /> | 15 s | 512 FE/t |
+| 2 <ItemLink id="fabcore:platinum_sponge" /> | <ItemLink id="ftbmaterials:platinum_ingot" /> | 15 s | 512 FE/t |
 
 Before: [Kroll Reactor](kroll_reactor.md). Next: [Rolling Mill](rolling_mill.md)
+
+For platinum, before: [Calciner](calciner.md). Next: [Ion Implanter](ion_implanter.md)
 
 Production lines: [Titanium](../lines/titanium.md), [Platinum](../lines/platinum.md)

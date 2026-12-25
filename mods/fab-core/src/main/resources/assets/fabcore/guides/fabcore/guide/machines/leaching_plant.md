@@ -34,6 +34,9 @@ binds the cresylic acid, an oil that froths strongly and was long the usual frot
 liquor that comes over with the tar is full of ammonia, and hydrochloric acid turns that into ammonium chloride, sal
 ammoniac.
 
+**Platinum.** Ammonium chloride makes the platinum fall out of Chloroplatinic Acid as a yellow salt that hardly dissolves
+in water. The other metals stay in the liquid, so this step also cleans the platinum.
+
 Here, sodium (a Mekanism gas) stands for the caustic soda. While it works, the stirrer in the digester turns, the
 rake in the settling tank goes round and the status lamp blinks.
 
@@ -65,7 +68,7 @@ the outside, and each block keeps its own pattern. The controller in front shows
 ## Inputs and outputs
 
 - 1 input slot
-- 1 input tank of 8000 mB for Bauxite Slurry or Coal Tar
+- 1 input tank of 8000 mB for Bauxite Slurry, Coal Tar or Chloroplatinic Acid
 - 2 gas tanks of 16 000 mB each
 - 2 output slots
 - 1 output tank of 8000 mB for Frother
@@ -83,13 +86,15 @@ and a Chemical Infuser makes hydrogen chloride from hydrogen and chlorine.
 | 1000 mB Brine + 200 mB Hydrogen Chloride | <ItemLink id="fabcore:boric_acid" /> | 8 s | 96 FE/t |
 | 250 mB Coal Tar + 100 mB Sodium | 250 mB Frother | 8 s | 96 FE/t |
 | 250 mB Coal Tar + 200 mB Hydrogen Chloride | <ItemLink id="fabcore:ammonium_chloride" /> | 8 s | 96 FE/t |
+| 250 mB Chloroplatinic Acid + <ItemLink id="fabcore:ammonium_chloride" /> | <ItemLink id="fabcore:platinum_salt" /> | 10 s | 96 FE/t |
 
 With Quicklime the brine gives Magnesium Chloride, without it Boric Acid, which the [Arc Furnace](arc_furnace.md) turns into
 Boron.
 
 The gas decides what becomes of the Coal Tar from the [Coking Oven](coking_oven.md). Frother is for the
-[Flotation Cell](flotation_cell.md); it leaves through a fluid output hatch. Ammonium Chloride is for a later step of the
-[Platinum](../lines/platinum.md) line, which is not built yet.
+[Flotation Cell](flotation_cell.md); it leaves through a fluid output hatch. Ammonium Chloride
+goes back into this machine with the Chloroplatinic Acid of the [Chlorinator](chlorinator.md); the Platinum Salt then goes
+to the [Calciner](calciner.md).
 
 Before: [Ball Mill](ball_mill.md). Next: [Calciner](calciner.md), [Electrolytic Cell](electrolytic_cell.md)
 
