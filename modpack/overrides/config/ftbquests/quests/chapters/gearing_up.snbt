@@ -1,0 +1,657 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "gearing_up"
+	group: "79022B624E8D35AB"
+	icon: {
+		id: "forgeweave:pickaxe"
+	}
+	id: "643E0D422FB33887"
+	images: [ ]
+	order_index: 0
+	quest_enhance_decorative_lines: [ ]
+	quest_enhance_hidden_dependency_lines: [ ]
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "forgeweave:tool_station"
+			}
+			id: "7F9DB02775230C88"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 8
+				id: "15E14C9F62FCEA70"
+				item: {
+					count: 1
+					id: "minecraft:oak_log"
+				}
+				type: "item"
+			}]
+			shape: "circle"
+			size: 1.5d
+			tasks: [{
+				id: "38BC7D79D634984D"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7F9DB02775230C88"]
+			id: "78D625FE46949746"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "18A2CC3A7DC21E19"
+				type: "xp"
+				xp: 5
+			}]
+			tasks: [{
+				count: 4L
+				id: "117D30EFB054A312"
+				item: { count: 1, id: "forgeweave:pattern_blank" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["78D625FE46949746"]
+			id: "19BFC5333C4D364E"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "4F1E47CA8BA7EB3B"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "1DDDF76D692F1CA2"
+				item: { count: 1, id: "forgeweave:stencil_table" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["78D625FE46949746"]
+			id: "2BA0806E0CA5B6BC"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "39D862A272447891"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "3B8EF4BB0468912B"
+				item: { count: 1, id: "forgeweave:part_builder" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["78D625FE46949746"]
+			id: "16331963ABB30ECB"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "18A6866AE7E25C60"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "2BDE2486482EE7D8"
+				item: { count: 1, id: "forgeweave:tool_station" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"19BFC5333C4D364E"
+				"2BA0806E0CA5B6BC"
+				"16331963ABB30ECB"
+			]
+			id: "19987FA345850526"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 16
+				id: "17F372CDA77D7390"
+				item: {
+					count: 1
+					id: "minecraft:torch"
+				}
+				type: "item"
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "1AF01A3726236AF8"
+				item: { count: 1, id: "forgeweave:pickaxe" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["19987FA345850526"]
+			id: "2BDF5FDA5DB7D775"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "764B68B5B73796AE"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [
+				{
+					id: "74CDCBA4154B508E"
+					item: { count: 1, id: "forgeweave:hatchet" }
+					type: "item"
+				}
+				{
+					id: "1EEBEF7659C369DA"
+					item: { count: 1, id: "forgeweave:shovel" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["19987FA345850526"]
+			id: "22C5432A895A95E2"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "56595A50A5DE81AF"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				id: "5FBDFC44313427A1"
+				item: { count: 1, id: "forgeweave:broadsword" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["22C5432A895A95E2"]
+			id: "2F35D34B89957279"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "39401A0D9852DE03"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				advancement: "forgeweave:ranged/bow"
+				criterion: ""
+				id: "10D36913858CB1D7"
+				type: "advancement"
+			}]
+			x: 10.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["22C5432A895A95E2"]
+			id: "6B7C9D07AD4F90E1"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1B89D7373F3D992B"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				advancement: "forgeweave:armor/shield"
+				criterion: ""
+				id: "4750638BB4359C9F"
+				type: "advancement"
+			}]
+			x: 10.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["19987FA345850526"]
+			id: "72B4012E1F2661B7"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1D343738BACB83BE"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				advancement: "forgeweave:tools/repair"
+				criterion: ""
+				id: "5FB579A3A3A3CF44"
+				type: "advancement"
+			}]
+			x: 8.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["72B4012E1F2661B7"]
+			id: "532E05132B660CE6"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1251699510D61B27"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				advancement: "forgeweave:tools/part_exchange"
+				criterion: ""
+				id: "61BDD60C78972C99"
+				type: "advancement"
+			}]
+			x: 10.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["72B4012E1F2661B7"]
+			id: "12FB774DA5DF1659"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "222C2C8B316D4F5E"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				advancement: "forgeweave:leveling/first_level"
+				criterion: ""
+				id: "277D7899323DD711"
+				type: "advancement"
+			}]
+			x: 10.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["12FB774DA5DF1659"]
+			id: "3C3A8AD538DDDFD6"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "4E6806A82ED315A4"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				advancement: "forgeweave:smeltery/first_modifier"
+				criterion: ""
+				id: "2D10261E642C42B3"
+				type: "advancement"
+			}]
+			x: 12.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["3C3A8AD538DDDFD6"]
+			id: "19DECBA30CB3FA63"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "15961586224C1C32"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "2A97C402BCCB8E44"
+				item: { count: 1, id: "forgeweave:modifier_worktable" }
+				type: "item"
+			}]
+			x: 14.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["19987FA345850526"]
+			id: "1FC068E7FF6D31A6"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 16
+				id: "10959439395333FB"
+				item: {
+					count: 1
+					id: "minecraft:clay_ball"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				count: 16L
+				id: "14B4DA09B51609FE"
+				item: { count: 1, id: "forgeweave:seared_brick" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1FC068E7FF6D31A6"]
+			id: "6FC31BE229EAB882"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "7389D2DF148EA6A0"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				advancement: "forgeweave:armor/first_piece"
+				criterion: ""
+				id: "76043BBFB1E8291C"
+				type: "advancement"
+			}]
+			x: 12.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["6FC31BE229EAB882"]
+			id: "3461368D5109289E"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "65E4CEB4A8CEA873"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				advancement: "forgeweave:armor/full_set"
+				criterion: ""
+				id: "62DE0E0E1C114DB1"
+				type: "advancement"
+			}]
+			x: 14.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["1FC068E7FF6D31A6"]
+			id: "474FF3818744CE3D"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "61E61533C8A5985F"
+				type: "xp"
+				xp: 50
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3D956751045F6545"
+					item: { count: 1, id: "forgeweave:standard_core" }
+					type: "item"
+				}
+				{
+					id: "728F3FA35BF8948C"
+					item: { count: 1, id: "forgeweave:seared_tank" }
+					type: "item"
+				}
+				{
+					advancement: "forgeweave:smeltery/build_smeltery"
+					criterion: ""
+					id: "7C7A4ACAB11E4A35"
+					type: "advancement"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["474FF3818744CE3D"]
+			id: "1A762859EBB00D66"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "33CB158AD2E2F1A9"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [
+				{
+					id: "16C784CB1CBD687F"
+					item: { count: 1, id: "forgeweave:faucet" }
+					type: "item"
+				}
+				{
+					id: "7C2F71A0B9E9595C"
+					item: { count: 1, id: "forgeweave:casting_table" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1A762859EBB00D66"]
+			id: "55EDDE8D622A2D7B"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 2
+				id: "7A13383A622AAF86"
+				item: {
+					count: 1
+					id: "minecraft:gold_ingot"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				advancement: "forgeweave:smeltery/cast"
+				criterion: ""
+				id: "3B3BFB50FF73DB80"
+				type: "advancement"
+			}]
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["55EDDE8D622A2D7B"]
+			id: "37E600EB5F9DC0EB"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "531A48C7191BD288"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				advancement: "forgeweave:smeltery/first_cast"
+				criterion: ""
+				id: "41E9FAA501AFAF2F"
+				type: "advancement"
+			}]
+			x: 16.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["37E600EB5F9DC0EB"]
+			id: "4FAB09768F9528B5"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "5C819FE54B1914A4"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				advancement: "forgeweave:smeltery/first_alloy"
+				criterion: ""
+				id: "2F44108FA34E3462"
+				type: "advancement"
+			}]
+			x: 18.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["37E600EB5F9DC0EB"]
+			id: "39E089BAF700E10B"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "11B20A5EA0F41AA6"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "2ACECF9FBEE976BE"
+				item: { count: 1, id: "forgeweave:tool_forge" }
+				type: "item"
+			}]
+			x: 18.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["39E089BAF700E10B"]
+			id: "279BA0C98127C859"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "6CBA2E1AB61D9844"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [{
+				advancement: "forgeweave:smeltery/large_tool"
+				criterion: ""
+				id: "3A5566ED1EB0DFBF"
+				type: "advancement"
+			}]
+			x: 20.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["279BA0C98127C859"]
+			id: "503FE8FA92DE0595"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "10A94F7FB8A0ECE0"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [{
+				advancement: "forgeweave:smeltery/emboss"
+				criterion: ""
+				id: "20AEFDFBAA1CD881"
+				type: "advancement"
+			}]
+			x: 22.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["4FAB09768F9528B5"]
+			id: "7905136558C26C82"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "160CA89A5104D7F3"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [
+				{
+					count: 2L
+					id: "15BCA41C693FE16E"
+					item: { count: 1, id: "forgeweave:cobalt_ingot" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "2ED16AD560DC81BA"
+					item: { count: 1, id: "forgeweave:ardite_ingot" }
+					type: "item"
+				}
+			]
+			x: 20.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7905136558C26C82"]
+			id: "6E2AD249DD2B0826"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "5BE623BC85CE7FD3"
+				type: "xp"
+				xp: 100
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				count: 2L
+				id: "46DFBB82AD0A7995"
+				item: { count: 1, id: "forgeweave:manyullyn_ingot" }
+				type: "item"
+			}]
+			x: 22.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4FAB09768F9528B5"]
+			id: "4611212D67CD0C2E"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "12B0DF17500533DF"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				advancement: "forgeweave:smeltery/hotter_fuel"
+				criterion: ""
+				id: "26D76DC5007B30AF"
+				type: "advancement"
+			}]
+			x: 22.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4611212D67CD0C2E"]
+			id: "2577C0A77BB8ACD7"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "7D668118C7BE3F66"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [{
+				advancement: "forgeweave:smeltery/core_tier"
+				criterion: ""
+				id: "611881DE75BBA112"
+				type: "advancement"
+			}]
+			x: 24.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"6E2AD249DD2B0826"
+				"4611212D67CD0C2E"
+			]
+			id: "203B472A93086CED"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1F305DAD2B2E5950"
+				type: "xp"
+				xp: 150
+			}]
+			tasks: [{
+				advancement: "forgeweave:alloys/deep"
+				criterion: ""
+				id: "3EE22C4F5A1A0C8E"
+				type: "advancement"
+			}]
+			x: 24.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["203B472A93086CED"]
+			id: "68739A0B7930943C"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "6128A8E8225B2455"
+				type: "xp"
+				xp: 300
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				advancement: "forgeweave:alloys/deepest"
+				criterion: ""
+				id: "489AF47F42F81BF8"
+				type: "advancement"
+			}]
+			x: 26.0d
+			y: 0.0d
+		}
+	]
+}

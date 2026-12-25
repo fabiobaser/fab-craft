@@ -1,0 +1,681 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "neo_vitae"
+	group: "5C694180DFCCD486"
+	icon: {
+		id: "neovitae:ara_vitae"
+	}
+	id: "4949590C0B635006"
+	images: [ ]
+	order_index: 4
+	quest_enhance_decorative_lines: [ ]
+	quest_enhance_hidden_dependency_lines: [ ]
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "neovitae:guide_book"
+			}
+			id: "77C3E95F7BE04025"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 8
+				id: "20AD96ABD00BAA52"
+				item: {
+					count: 1
+					id: "minecraft:bread"
+				}
+				type: "item"
+			}]
+			shape: "circle"
+			size: 1.5d
+			tasks: [{
+				id: "7AEA450CA5938210"
+				item: { count: 1, id: "neovitae:guide_book" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["77C3E95F7BE04025"]
+			id: "3914B032FF21CDBB"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "47FC6A0B26AA672A"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "5B9C847CF7BE320D"
+				item: { count: 1, id: "neovitae:ara_vitae" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3914B032FF21CDBB"]
+			id: "675E10B33885EEA7"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 8
+				id: "337B340BA02318F6"
+				item: {
+					count: 1
+					id: "minecraft:cooked_beef"
+				}
+				type: "item"
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "5E6BFC3638516A74"
+				item: { count: 1, id: "neovitae:blood_orb_weak" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["675E10B33885EEA7"]
+			id: "68A9134B67F6099A"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "11C059D7FD4E5301"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				count: 2L
+				id: "713E6D54FA3DED6D"
+				item: { count: 1, id: "neovitae:tabula_rasa" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["675E10B33885EEA7"]
+			id: "28D805F41641655D"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "4720576C86806A84"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "7A29637C79B26268"
+				item: { count: 1, id: "neovitae:incense_altar" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["68A9134B67F6099A"]
+			id: "398B2EA09E33085E"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1724BB4A391AFDC7"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "7103D4F76919BA94"
+				item: { count: 1, id: "neovitae:tabula_vitae" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["68A9134B67F6099A"]
+			id: "79C54C437EFBC073"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "22EF17466B3AC190"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				count: 8L
+				id: "12DF92E277E6D199"
+				item: { count: 1, id: "neovitae:rune_blank" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["79C54C437EFBC073"]
+			id: "3D3E7AE702B70AE8"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "706941D06886FD3B"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "2C3F94345743F5E4"
+				item: { count: 1, id: "neovitae:blood_orb_apprentice" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"398B2EA09E33085E"
+				"3D3E7AE702B70AE8"
+			]
+			id: "3AEB4174E3ADD78F"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "169679539E4DD7BE"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "6EA4743F12D60842"
+				item: { count: 1, id: "neovitae:arcane_scribe_tool" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["3AEB4174E3ADD78F"]
+			id: "52544F720EC825AB"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "4B2503253E58C60D"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "3230413A79CA0C6E"
+				item: { count: 1, id: "neovitae:sigil_divination" }
+				type: "item"
+			}]
+			x: 14.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["52544F720EC825AB"]
+			id: "1C8D8A6EFD4207D3"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "4FEA1BA217ABAC41"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "1DC4182BB297DA2B"
+				item: { count: 1, id: "neovitae:sigil_water" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"398B2EA09E33085E"
+				"3D3E7AE702B70AE8"
+			]
+			id: "49F88462131EA111"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "47C02AE4179C190B"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [
+				{
+					count: 16L
+					id: "400A3BB2E04E7437"
+					item: { count: 1, id: "neovitae:throwing_dagger" }
+					type: "item"
+				}
+				{
+					advancement: "neovitae:neovitae/spiritus"
+					criterion: ""
+					id: "3F3717CA2CA97EED"
+					type: "advancement"
+				}
+			]
+			x: 10.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["49F88462131EA111"]
+			id: "3CB6E1D6A6558CAF"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "5560E7584D3FBFA8"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [
+				{
+					id: "77BB1A471245D1B7"
+					item: { count: 1, id: "neovitae:hellfire_forge" }
+					type: "item"
+				}
+				{
+					id: "647401A23D45B1A9"
+					item: { count: 1, id: "neovitae:spiritus_gem_petty" }
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3CB6E1D6A6558CAF"]
+			id: "6FD1B0A2C7FFF369"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "3EB726EAE8A660E4"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "4AC6F85AA6AF2352"
+				item: { count: 1, id: "neovitae:spiritus_gem_lesser" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3CB6E1D6A6558CAF"]
+			id: "4F01CC319EB2971B"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "60A41365933023AC"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "4C3D1D63A6DBF8D3"
+				item: { count: 1, id: "neovitae:sentient_sword" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["6FD1B0A2C7FFF369"]
+			id: "606397FD7D7CFC37"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "540F3E7A3B0627C1"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				advancement: "neovitae:neovitae/blood_mending"
+				criterion: ""
+				id: "13A14E06B64B494B"
+				type: "advancement"
+			}]
+			x: 18.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["3D3E7AE702B70AE8"]
+			id: "4F9D31346DB1BF25"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "24081A0AD8B8FD79"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				count: 2L
+				id: "2006B0EABF69B5E1"
+				item: { count: 1, id: "neovitae:tabula_robur" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4F9D31346DB1BF25"]
+			id: "155EB657459EA033"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "3B43DB630CCCE2B1"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [
+				{
+					count: 2L
+					id: "3EE236FCD727D778"
+					item: { count: 1, id: "neovitae:rune_speed" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "135BE8CE57B534CE"
+					item: { count: 1, id: "neovitae:rune_sacrifice_self" }
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["155EB657459EA033"]
+			id: "68F891D377BB7413"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "5A88CDD39C44F488"
+				type: "xp"
+				xp: 100
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "4FA3380E37CBF719"
+				item: { count: 1, id: "neovitae:blood_orb_magician" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["68F891D377BB7413"]
+			id: "2BDED19B09BE46A2"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "524475369053EB52"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				count: 2L
+				id: "2B611C0BA988D5A3"
+				item: { count: 1, id: "neovitae:tabula_animata" }
+				type: "item"
+			}]
+			x: 18.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["2BDED19B09BE46A2"]
+			id: "1B5221751CCF98A7"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1489E61BD4C22762"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "78B9DD6D762B74DF"
+				item: { count: 1, id: "neovitae:athanor" }
+				type: "item"
+			}]
+			x: 20.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["68F891D377BB7413"]
+			id: "19278C2259BFBD82"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "597C8F4D36A16B6E"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [{
+				id: "18475486E25AEE0D"
+				item: { count: 1, id: "neovitae:teleposer" }
+				type: "item"
+			}]
+			x: 18.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["68F891D377BB7413"]
+			id: "676F6817AE78CDE4"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1ACB1E2F7F7CAF08"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [
+				{
+					id: "1727AE1C8ED54498"
+					item: { count: 1, id: "neovitae:ritual_diviner" }
+					type: "item"
+				}
+				{
+					id: "4720CC3C6BD361B9"
+					item: { count: 1, id: "neovitae:master_ritual_stone" }
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "5E6FEDDCCAEDAC83"
+					item: { count: 1, id: "neovitae:ritual_stone" }
+					type: "item"
+				}
+			]
+			x: 18.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["676F6817AE78CDE4"]
+			id: "1403354A27D3678E"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "15CD84963C1778D6"
+				type: "xp"
+				xp: 100
+			}]
+			size: 1.25d
+			tasks: [
+				{
+					id: "1AF2B8DDB9B8C65E"
+					item: { count: 1, id: "neovitae:activation_crystal_weak" }
+					type: "item"
+				}
+				{
+					advancement: "neovitae:neovitae/first_ritual"
+					criterion: ""
+					id: "1A50F5D5B2AAE132"
+					type: "advancement"
+				}
+			]
+			x: 20.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["259315D861BAEC6C"]
+			id: "1BEDFE38F60E8AB4"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "54D9997DDA715BF5"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				advancement: "neovitae:neovitae/well_of_suffering"
+				criterion: ""
+				id: "43DDBC6901FD1DB3"
+				type: "advancement"
+			}]
+			x: 28.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"1403354A27D3678E"
+				"6FD1B0A2C7FFF369"
+			]
+			id: "65DD242AB38E602D"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "37AEC1B6A47A08C7"
+				type: "xp"
+				xp: 150
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				advancement: "neovitae:neovitae/edge_of_hidden_realm"
+				criterion: ""
+				id: "1FB6C7778B1F5DDE"
+				type: "advancement"
+			}]
+			x: 22.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"1B5221751CCF98A7"
+				"65DD242AB38E602D"
+			]
+			id: "142D96CD28341AE7"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "27A1DAD07193A676"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				count: 2L
+				id: "23A40E97E454FF36"
+				item: { count: 1, id: "neovitae:weak_blood_shard" }
+				type: "item"
+			}]
+			x: 24.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5B48E77405BF9122"]
+			id: "259315D861BAEC6C"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "44AE3539941656BB"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "1F6B4AD985E342CA"
+				item: { count: 1, id: "neovitae:ritual_diviner_tenebrae" }
+				type: "item"
+			}]
+			x: 28.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["142D96CD28341AE7"]
+			id: "5B48E77405BF9122"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "7C0A53207762EF38"
+				type: "xp"
+				xp: 150
+			}]
+			tasks: [{
+				id: "668D5F57066A2E85"
+				item: { count: 1, id: "neovitae:blood_orb_master" }
+				type: "item"
+			}]
+			x: 26.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["259315D861BAEC6C"]
+			id: "776214022DC1495A"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "3B9EAC14ECD77924"
+				type: "xp"
+				xp: 150
+			}]
+			tasks: [
+				{
+					advancement: "neovitae:neovitae/demonite"
+					criterion: ""
+					id: "3975C788D5636CC9"
+					type: "advancement"
+				}
+				{
+					count: 9L
+					id: "17CFEE2B6DD16047"
+					item: { count: 1, id: "neovitae:ingot_hellforged" }
+					type: "item"
+				}
+			]
+			x: 30.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["776214022DC1495A"]
+			id: "18ADAD1F512DF1C4"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "4729274BCCF0C6E6"
+				type: "xp"
+				xp: 250
+			}]
+			tasks: [{
+				id: "6E0EDD24D5A28438"
+				item: { count: 1, id: "neovitae:blood_orb_archmage" }
+				type: "item"
+			}]
+			x: 32.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5B48E77405BF9122"]
+			id: "128C6A95AD877C23"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "144280C5DFBAA0F8"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				advancement: "neovitae:neovitae/sentient_armor"
+				criterion: ""
+				id: "47C7C8CAB7578D0D"
+				type: "advancement"
+			}]
+			x: 26.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["18ADAD1F512DF1C4"]
+			id: "2264F1E15E8B2F11"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "38B33E9C329D617F"
+				type: "xp"
+				xp: 500
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "1352A68CAD945B58"
+				item: { count: 1, id: "neovitae:blood_orb_transcendent" }
+				type: "item"
+			}]
+			x: 34.0d
+			y: 0.0d
+		}
+	]
+}
