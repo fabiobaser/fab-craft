@@ -24,7 +24,9 @@ RECIPES = {
     # Unfired mould -> mould, in the time of a Fire Brick (half the vanilla furnace's 400 ticks).
     'clay_kiln': (False, [
         {'id': f'{m}_mould', 'duration': 200, 'in': [item(f'fabcore:unfired_{m}_mould')], 'out': [item(f'fabcore:{m}_mould')]}
-        for m in ('ingot', 'plate', 'rod', 'gear')]),
+        for m in ('ingot', 'plate', 'rod', 'gear')] + [
+        # the kiln as a zinc retort; as long as the copper cluster
+        {'id': 'zinc_cluster', 'duration': 160, 'in': [item(f'{FTB}:zinc_cluster')], 'out': [item(f'{FTB}:zinc_ingot')]}]),
     # Chunks -> clusters with water; driven by Create rotation (a Hand Crank early on, sluice_rotation.py).
     'wooden_sluice': (True, [
         {'id': f'{m}_chunk', 'duration': 100, 'in': [item(f'{FTB}:{m}_chunk'), ('fluid', 'minecraft:water', 100), 'rotation'],
@@ -32,8 +34,9 @@ RECIPES = {
         for m in ('iron', 'copper')]),
     # Raw ore -> chunk; the duration counts stamp strokes (repeated_columns JSON), 8 strokes = 8 s at 60 RPM.
     'stamp_mill': (True, [
-        {'id': f'raw_{m}', 'duration': 8, 'in': [item(f'minecraft:raw_{m}'), 'rotation'], 'out': [item(f'{FTB}:{m}_chunk')]}
-        for m in ('iron', 'copper')]),
+        {'id': f'raw_{m}', 'duration': 8, 'in': [item(raw), 'rotation'], 'out': [item(f'{FTB}:{m}_chunk')]}
+        for m, raw in (('iron', 'minecraft:raw_iron'), ('copper', 'minecraft:raw_copper'), ('tin', '#c:raw_materials/tin'),
+                       ('zinc', '#c:raw_materials/zinc'), ('lead', '#c:raw_materials/lead'))]),
 }
 
 

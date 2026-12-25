@@ -17,9 +17,9 @@ most of the work is getting rid of it.
 | [Stamp Mill](../machines/stamp_mill.md) | crushes raw ore into chunks | rotation | 1 |
 | [Wooden Sluice](../machines/wooden_sluice.md) | washes chunks into clusters | rotation | 1 |
 | [Washing Trommel](../machines/washing_trommel.md) | washes tin chunks out of gravel | rotation | 2 |
-| [Jig Table](../machines/jig_table.md) | cleans tin chunks into clusters | rotation | 2 |
+| [Jig Table](../machines/jig_table.md) | cleans tin, zinc and lead chunks into clusters | rotation | 2 |
 | [Edge Runner Mill](../machines/edge_runner_mill.md) | grinds iron clusters | rotation | 3 |
-| [Jaw Crusher](../machines/jaw_crusher.md) | breaks raw iron into chunks and fines, sulfur gems into dust | steam | 4 |
+| [Jaw Crusher](../machines/jaw_crusher.md) | breaks raw iron, platinum and osmium into chunks, sulfur gems and bauxite ore into dust | steam | 4 |
 | [Ball Mill](../machines/ball_mill.md) | grinds bauxite with water into slurry | FE | 5 |
 | [Magnet Separator](../machines/magnet_separator.md) | pulls ilmenite out of sand | FE | 6 |
 | [Flotation Cell](../machines/flotation_cell.md) | floats platinum minerals out of ground ore | FE, Compressed Air | 6 |

@@ -26,5 +26,6 @@ over whole cities. You will need a little less room.
 | [Platinum](lines/platinum.md) | 4, 5, 6 | Platinum Ingot, for the Quantum Wafers |
 | [Silicon and Chips](lines/chips.md) | 5, 6, 7 | <ItemLink id="fabcore:logic_gates" />, <ItemLink id="fabcore:memory_chip" />, <ItemLink id="fabcore:processing_unit" />, <ItemLink id="fabcore:quantum_chip" /> |
 | [Carbon Composites](lines/carbon_composites.md) | 7 | <ItemLink id="fabcore:carbon_composite" />, <ItemLink id="fabcore:epoxy_board" /> |
+| [Zinc, Lead, Osmium and Uranium](lines/other_metals.md) | 1 to 6 | <ItemLink id="ftbmaterials:zinc_ingot" />, <ItemLink id="ftbmaterials:lead_ingot" />, <ItemLink id="ftbmaterials:osmium_ingot" />, <ItemLink id="ftbmaterials:uranium_ingot" /> |
 
 The amounts are those of one recipe. Where a step gives a chance, the line counts the average.

@@ -15,9 +15,8 @@ since_sections:
 # Sinter Plant
 
 The Sinter Plant bakes fine iron ore into porous lumps of sinter, the best feed for the
-[Blast Furnace](blast_furnace.md).
-Dust thrown
-straight into the furnace would choke it.
+[Blast Furnace](blast_furnace.md). It also bakes osmium into ingots.
+Dust thrown straight into the furnace would choke it.
 
 ## How it works
 
@@ -28,6 +27,9 @@ through the bed, so the burning zone moves down through it while the pallets tra
 their edges into a hard, porous cake, which breaks into lumps when the pallets tip over at the end of the strand.
 
 Lime in the sinter is useful later: it is already mixed into the ore, so it melts into slag in the furnace more easily.
+
+Osmium takes the same way for another reason. It melts only at about 3000 °C, and no furnace here gets that hot. But its
+grains fuse at their edges long before they melt, so it is sintered and never becomes liquid.
 
 The Sinter Plant needs no electricity: Compressed Air from the [Blowing Engine](blowing_engine.md) draws
 the fire through the bed. While it works, the pallets run along the strand, the drive sprocket turns and the ignition
@@ -75,7 +77,8 @@ escape: everyone within 5 blocks gets Nausea and Weakness while the machine work
 | Input | Output | Time |
 |---|---|---|
 | 4 <ItemLink id="fabcore:iron_ore_fines" /> + <ItemLink id="fabcore:quicklime" /> + <ItemLink id="ftbmaterials:coal_coke_dust" /> + 200 mB Compressed Air | 3 <ItemLink id="fabcore:iron_sinter" /> | 10 s |
+| 2 <ItemLink id="ftbmaterials:osmium_chunk" /> + <ItemLink id="fabcore:quicklime" /> + <ItemLink id="ftbmaterials:coal_coke_dust" /> + 200 mB Compressed Air | 2 <ItemLink id="ftbmaterials:osmium_ingot" /> | 10 s |
 
 Before: [Jaw Crusher](jaw_crusher.md), [Coking Oven](coking_oven.md), [Lime Kiln](lime_kiln.md). Next: [Blast Furnace](blast_furnace.md)
 
-Production lines: [Steel](../lines/steel.md)
+Production lines: [Steel](../lines/steel.md), [Zinc, Lead, Osmium and Uranium](../lines/other_metals.md)

@@ -14,7 +14,8 @@ since_sections:
 # Leaching Plant
 
 The Leaching Plant dissolves the alumina out of bauxite slurry and leaves the red mud behind. It also makes magnesium
-chloride from brine for the titanium chain, and Frother and Ammonium Chloride from coal tar for the platinum line.
+chloride from brine for the titanium chain, Frother and Ammonium Chloride from coal tar for the platinum line, and
+yellowcake from raw uranium.
 Red mud is the price of aluminium. Our ancestors never
 found much use for it.
 
@@ -36,6 +37,9 @@ ammoniac.
 
 **Platinum.** Ammonium chloride makes the platinum fall out of Chloroplatinic Acid as a yellow salt that hardly dissolves
 in water. The other metals stay in the liquid, so this step also cleans the platinum.
+
+**Uranium.** Sulfuric acid dissolves the uranium out of its ore. What is won back from the acid is a yellow powder, the
+yellowcake.
 
 Here, sodium (a Mekanism gas) stands for the caustic soda. While it works, the stirrer in the digester turns, the
 rake in the settling tank goes round and the status lamp blinks.
@@ -87,6 +91,7 @@ and a Chemical Infuser makes hydrogen chloride from hydrogen and chlorine.
 | 250 mB Coal Tar + 100 mB Sodium | 250 mB Frother | 8 s | 96 FE/t |
 | 250 mB Coal Tar + 200 mB Hydrogen Chloride | <ItemLink id="fabcore:ammonium_chloride" /> | 8 s | 96 FE/t |
 | 250 mB Chloroplatinic Acid + <ItemLink id="fabcore:ammonium_chloride" /> | <ItemLink id="fabcore:platinum_salt" /> | 10 s | 96 FE/t |
+| <ItemLink id="ftbmaterials:uranium_raw_ore" /> + 250 mB Sulfuric Acid | <ItemLink id="mekanism:yellow_cake_uranium" /> | 10 s | 96 FE/t |
 
 With Quicklime the brine gives Magnesium Chloride, without it Boric Acid, which the [Arc Furnace](arc_furnace.md) turns into
 Boron.
@@ -98,4 +103,5 @@ to the [Calciner](calciner.md).
 
 Before: [Ball Mill](ball_mill.md). Next: [Calciner](calciner.md), [Electrolytic Cell](electrolytic_cell.md)
 
-Production lines: [Aluminium](../lines/aluminium.md), [Titanium](../lines/titanium.md), [Platinum](../lines/platinum.md)
+Production lines: [Aluminium](../lines/aluminium.md), [Titanium](../lines/titanium.md), [Platinum](../lines/platinum.md),
+[Zinc, Lead, Osmium and Uranium](../lines/other_metals.md)

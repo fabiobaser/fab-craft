@@ -14,7 +14,8 @@ since_sections:
 
 # Arc Furnace
 
-The Arc Furnace reduces quartz with coke to metallurgical silicon. It is the first machine of the silicon chain.
+The Arc Furnace reduces quartz with coke to metallurgical silicon. It is the first machine of the silicon chain,
+and it smelts rare raw metals.
 It is loud, bright and greedy for current. There is no gentler way.
 
 ## How it works
@@ -81,6 +82,13 @@ escape: everyone within 5 blocks gets Nausea and Weakness while the machine work
 | 2 <ItemLink id="minecraft:quartz" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="fabcore:metallurgical_silicon" /> | 10 s | 1024 FE/t |
 | 4 <ItemLink id="minecraft:bone_meal" /> + <ItemLink id="minecraft:quartz" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | 2 <ItemLink id="fabcore:phosphorus" /> | 10 s | 1024 FE/t |
 | 2 <ItemLink id="fabcore:boric_acid" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="fabcore:boron" /> | 10 s | 1024 FE/t |
+| <ItemLink id="ftbmaterials:nickel_raw_ore" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="ftbmaterials:nickel_ingot" /> | 10 s | 1024 FE/t |
+| <ItemLink id="ftbmaterials:silver_raw_ore" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="ftbmaterials:silver_ingot" /> | 10 s | 1024 FE/t |
+| <ItemLink id="ftbmaterials:antimony_raw_ore" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="ftbmaterials:antimony_ingot" /> | 10 s | 1024 FE/t |
+| <ItemLink id="ftbmaterials:tungsten_raw_ore" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="ftbmaterials:tungsten_ingot" /> | 10 s | 1024 FE/t |
+| <ItemLink id="ftbmaterials:iridium_raw_ore" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="ftbmaterials:iridium_ingot" /> | 10 s | 1024 FE/t |
+
+The five raw metals at the end have no ore in the world: they come from essences, bees and meteors.
 
 With bone meal in it the furnace makes Phosphorus, not silicon. Boric Acid comes from the
 [Leaching Plant](leaching_plant.md); Phosphorus and Boron dope silicon in the [Calciner](calciner.md) and the
@@ -88,4 +96,4 @@ With bone meal in it the furnace makes Phosphorus, not silicon. Boric Acid comes
 
 Next: [Siemens Reactor](siemens_reactor.md)
 
-Production lines: [Silicon and Chips](../lines/chips.md)
+Production lines: [Silicon and Chips](../lines/chips.md), [Zinc, Lead, Osmium and Uranium](../lines/other_metals.md)

@@ -10,7 +10,7 @@ since: "0.26.0"
 # Bronze
 
 Bronze is three parts copper and one part tin. The copper comes as clusters from the first two steps of the
-[Copper](copper.md) line; the tin is washed out of gravel.
+[Copper](copper.md) line; the tin is washed out of gravel or mined as ore.
 Neither metal is hard. Together they are.
 
 | Step | Machine | Input | Output |
@@ -27,6 +27,8 @@ The number after the machine is its stage.
 
 - **Per ingot:** three quarters of a copper cluster and a quarter of a tin cluster. At 25 % tin per gravel, that is
   about one gravel per bronze ingot.
+- **Raw tin** from tin ore gives more tin than gravel: the Stamp Mill crushes it into <ItemLink id="ftbmaterials:tin_chunk" />,
+  one from each, and step 4 goes on from there.
 - **Power:** the Stamp Mill, the Wooden Sluice, the Washing Trommel and the Jig Table turn with Create rotation. The
   Smelting Pit and the Crucible Furnace burn charcoal, coal or coke; Compressed Air makes them faster, but they work without it.
 - **Shapes:** the Foundry casts the molten bronze into plates, rods and gears too, with the other

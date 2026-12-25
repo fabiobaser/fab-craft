@@ -973,5 +973,46 @@
 			x: 18.5d
 			y: 9.5d
 		}
+		{
+			dependencies: ["77DCA9D591B009F1"]
+			id: "7D03E46954D1E8C1"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "2B39A993F8B59564"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				count: 8L
+				id: "643E5EA1AA8EDCD4"
+				item: { count: 1, id: "mekanism:yellow_cake_uranium" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"7D03E46954D1E8C1"
+				"0723231024B49F5C"
+			]
+			id: "2F2E8873832157D6"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "620338366F6348B4"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				count: 4L
+				id: "473298B642EAC3C8"
+				item: { count: 1, id: "ftbmaterials:uranium_ingot" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 2.5d
+		}
 	]
 }

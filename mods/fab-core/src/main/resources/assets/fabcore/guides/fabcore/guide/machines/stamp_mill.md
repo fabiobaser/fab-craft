@@ -101,7 +101,11 @@ working, the shaft turns and the stamps fall one after another.
 |---|---|---|
 | <ItemLink id="minecraft:raw_iron" /> | <ItemLink id="ftbmaterials:iron_chunk" /> | 8 strokes (8 s at 60 RPM) |
 | <ItemLink id="minecraft:raw_copper" /> | <ItemLink id="ftbmaterials:copper_chunk" /> | 8 strokes (8 s at 60 RPM) |
+| <ItemLink id="ftbmaterials:tin_raw_ore" /> | <ItemLink id="ftbmaterials:tin_chunk" /> | 8 strokes (8 s at 60 RPM) |
+| <ItemLink id="ftbmaterials:zinc_raw_ore" /> | <ItemLink id="ftbmaterials:zinc_chunk" /> | 8 strokes (8 s at 60 RPM) |
+| <ItemLink id="ftbmaterials:lead_raw_ore" /> | <ItemLink id="ftbmaterials:lead_chunk" /> | 8 strokes (8 s at 60 RPM) |
 
-Next: [Wooden Sluice](wooden_sluice.md)
+Next: [Wooden Sluice](wooden_sluice.md) for iron and copper, [Jig Table](jig_table.md) for tin, zinc and lead
 
-Production lines: [Copper and Fire Bricks](../lines/copper.md), [Bronze](../lines/bronze.md), [Iron](../lines/iron.md)
+Production lines: [Copper and Fire Bricks](../lines/copper.md), [Bronze](../lines/bronze.md), [Iron](../lines/iron.md),
+[Zinc, Lead, Osmium and Uranium](../lines/other_metals.md)

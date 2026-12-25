@@ -14,9 +14,9 @@ since_sections:
 
 # Jig Table
 
-The Jig Table cleans tin chunks into tin clusters, which the [Smelting Pit](smelting_pit.md) can melt.
-What is left after it
-is tin, and very little else.
+The Jig Table cleans tin, zinc and lead chunks into clusters. The [Smelting Pit](smelting_pit.md) can melt the tin
+clusters; zinc goes to the [Clay Kiln](clay_kiln.md) and lead to the [Roasting Kiln](roasting_kiln.md).
+What is left after it is metal ore, and very little else.
 
 ## How it works
 
@@ -69,7 +69,10 @@ A water box with a sieve and a rocker arm. While working, the eccentric turns an
 | Input | Output | Time |
 |---|---|---|
 | <ItemLink id="ftbmaterials:tin_chunk" /> + 100 mB Water | <ItemLink id="ftbmaterials:tin_cluster" />, 20 % <ItemLink id="minecraft:gravel" /> | 4 s |
+| <ItemLink id="ftbmaterials:zinc_chunk" /> + 100 mB Water | <ItemLink id="ftbmaterials:zinc_cluster" />, 20 % <ItemLink id="minecraft:gravel" /> | 4 s |
+| <ItemLink id="ftbmaterials:lead_chunk" /> + 100 mB Water | <ItemLink id="ftbmaterials:lead_cluster" />, 20 % <ItemLink id="minecraft:gravel" /> | 4 s |
 
-Before: [Washing Trommel](washing_trommel.md). Next: [Smelting Pit](smelting_pit.md)
+Before: [Washing Trommel](washing_trommel.md), [Stamp Mill](stamp_mill.md). Next: [Smelting Pit](smelting_pit.md),
+[Clay Kiln](clay_kiln.md), [Roasting Kiln](roasting_kiln.md)
 
-Production lines: [Bronze](../lines/bronze.md)
+Production lines: [Bronze](../lines/bronze.md), [Zinc, Lead, Osmium and Uranium](../lines/other_metals.md)

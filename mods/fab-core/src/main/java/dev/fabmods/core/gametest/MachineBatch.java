@@ -1,0 +1,135 @@
+package dev.fabmods.core.gametest;
+
+import com.lowdragmc.mbd2.api.machine.IMachine;
+import com.lowdragmc.mbd2.common.machine.MBDMultiblockMachine;
+import com.lowdragmc.mbd2.common.trait.fluid.FluidTankCapabilityTrait;
+import com.lowdragmc.mbd2.common.trait.forgeenergy.ForgeEnergyCapabilityTrait;
+import com.lowdragmc.mbd2.common.trait.item.ItemSlotCapabilityTrait;
+import com.lowdragmc.mbd2.integration.mekanism.trait.chemical.ChemicalTankCapabilityTrait;
+import dev.fabmods.core.FabCore;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.stream.Stream;
+import mekanism.api.MekanismAPI;
+import mekanism.api.chemical.ChemicalStack;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.fluids.FluidStack;
+
+/**
+ * Builds a machine for a game test, puts one batch into it and checks everything that is in it after the recipe. The
+ * definitions are in the playground instance, so a test passes unchecked where the development run has no copy in
+ * {@code ldlib2/assets/mbd2}.
+ */
+final class MachineBatch {
+    private MachineBatch() {
+    }
+
+    /**
+     * A box three blocks deep, with the controller in the middle of the front bottom row. The refractory layers are at the
+     * bottom, and the Exhaust Port is in the middle of the roof.
+     */
+    record Machine(String name, String casing, int width, int height, int refractoryLayers, boolean exhaust) {
+        Machine(String name, String casing, int width, int height, int refractoryLayers) {
+            this(name, casing, width, height, refractoryLayers, false);
+        }
+    }
+
+    static void run(GameTestHelper helper, Machine spec, int ticks, Map<String, Integer> in, Map<String, Integer> out,
+            String... byChance) {
+        ResourceLocation id = FabCore.id(spec.name);
+        if (!BuiltInRegistries.BLOCK.containsKey(id)) {
+            helper.succeed();
+            return;
+        }
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 0));
+        for (int x = -(spec.width / 2); x <= spec.width / 2; x++) {
+            for (int y = 0; y < spec.height; y++) {
+                for (int z = 0; z < 3; z++) {
+                    String block = y < spec.refractoryLayers ? "fabcore:refractory_bricks" : spec.casing;
+                    helper.getLevel().setBlockAndUpdate(pos.offset(x, y, z),
+                            BuiltInRegistries.BLOCK.get(ResourceLocation.parse(block)).defaultBlockState());
+                }
+            }
+        }
+        if (spec.exhaust) {
+            helper.getLevel().setBlockAndUpdate(pos.offset(0, spec.height - 1, 1),
+                    BuiltInRegistries.BLOCK.get(FabCore.id("exhaust_port")).defaultBlockState());
+        }
+        helper.getLevel().setBlockAndUpdate(pos, BuiltInRegistries.BLOCK.get(id).defaultBlockState());
+        helper.runAfterDelay(40, () -> {
+            MBDMultiblockMachine machine = (MBDMultiblockMachine) IMachine.ofMachine(helper.getLevel(), pos).orElseThrow();
+            helper.assertTrue(machine.isFormed(), spec.name + " does not form");
+            // the long recipes need more than the storage holds, so the power keeps coming like from a cable
+            for (int delay = 0; delay <= ticks; delay += 20) {
+                helper.runAfterDelay(delay, () -> charge(machine));
+            }
+            charge(machine);
+            traits(machine, ItemSlotCapabilityTrait.class).filter(trait -> trait.getDefinition().getName().equals("fuel"))
+                    .forEach(trait -> trait.storage.setStackInSlot(0, new ItemStack(Items.CHARCOAL)));
+            int[] next = new int[3];
+            in.forEach((name, amount) -> insert(helper, machine, ResourceLocation.parse(name), amount, next));
+            helper.runAfterDelay(ticks + 30, () -> {
+                Map<String, Integer> found = contents(machine);
+                List.of(byChance).forEach(found::remove);
+                helper.assertTrue(found.equals(new TreeMap<>(out)), spec.name + " holds " + found + " instead of " + out);
+                helper.succeed();
+            });
+        });
+    }
+
+    /** Chemicals first: Mekanism has fluids of the same names, but the recipes here take the chemicals. */
+    private static void insert(GameTestHelper helper, MBDMultiblockMachine machine, ResourceLocation id, int amount, int[] next) {
+        if (MekanismAPI.CHEMICAL_REGISTRY.containsKey(id)) {
+            traits(machine, ChemicalTankCapabilityTrait.class).findFirst().orElseThrow().storages[next[0]++]
+                    .setStack(new ChemicalStack(MekanismAPI.CHEMICAL_REGISTRY.wrapAsHolder(MekanismAPI.CHEMICAL_REGISTRY.get(id)), amount));
+        } else if (BuiltInRegistries.FLUID.containsKey(id)) {
+            traits(machine, FluidTankCapabilityTrait.class).findFirst().orElseThrow().storages[next[1]++]
+                    .setFluid(new FluidStack(BuiltInRegistries.FLUID.get(id), amount));
+        } else {
+            helper.assertTrue(BuiltInRegistries.ITEM.containsKey(id), "No item " + id);
+            traits(machine, ItemSlotCapabilityTrait.class).findFirst().orElseThrow().storage
+                    .setStackInSlot(next[2]++, new ItemStack(BuiltInRegistries.ITEM.get(id), amount));
+        }
+    }
+
+    private static void charge(MBDMultiblockMachine machine) {
+        traits(machine, ForgeEnergyCapabilityTrait.class).forEach(trait -> {
+            while (trait.storage.receiveEnergy(Integer.MAX_VALUE, false) > 0) {
+                // the storage takes a limited amount at a time
+            }
+        });
+    }
+
+    private static Map<String, Integer> contents(MBDMultiblockMachine machine) {
+        Map<String, Integer> found = new TreeMap<>();
+        traits(machine, ItemSlotCapabilityTrait.class).forEach(trait -> {
+            for (int slot = 0; slot < trait.storage.getSlots(); slot++) {
+                ItemStack stack = trait.storage.getStackInSlot(slot);
+                if (!stack.isEmpty()) {
+                    found.merge(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(), stack.getCount(), Integer::sum);
+                }
+            }
+        });
+        traits(machine, FluidTankCapabilityTrait.class).flatMap(trait -> Stream.of(trait.storages)).forEach(tank -> {
+            if (!tank.getFluid().isEmpty()) {
+                found.merge(BuiltInRegistries.FLUID.getKey(tank.getFluid().getFluid()).toString(), tank.getFluidAmount(), Integer::sum);
+            }
+        });
+        traits(machine, ChemicalTankCapabilityTrait.class).flatMap(trait -> Stream.of(trait.storages)).forEach(tank -> {
+            if (!tank.isEmpty()) {
+                found.merge(tank.getStack().getTypeRegistryName().toString(), (int) tank.getStored(), Integer::sum);
+            }
+        });
+        return found;
+    }
+
+    private static <T> Stream<T> traits(MBDMultiblockMachine machine, Class<T> type) {
+        return machine.getAdditionalTraits().stream().filter(type::isInstance).map(type::cast);
+    }
+}

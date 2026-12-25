@@ -9,17 +9,12 @@ Ores in the world: Mekanism tin, osmium, lead, uranium, fluorite; Create zinc; M
 - Mystical Agriculture essences craft only into raw ores, never into ingots, so the ore processing keeps its purpose; aluminium essence gives bauxite ore. Alloy essences give the raw materials of their metals, in two recipes each (amounts **Open**).
 - Create's route is closed: no crushed ores of the unified metals, neither made nor used. Crushed iron, copper and gold stay. Fab Core machines take no crushed ores.
 - Bauxite comes from ore in every Overworld biome (`modpack/overrides/kubejs/data/fabcraft/`, values **Open**). MDG's aluminium ore is off, so there is no raw aluminium without a use.
-- Silver, nickel and the metals without ore get no route for now; nothing needs them. Fluorite needs none.
-
-## Planned (amounts and times Open)
-
-| Material | Why | Route | Stage |
-|---|---|---|---|
-| Osmium, lead | Mekanism's steel casing and basic circuit, before stage 5 | Jaw Crusher: raw → chunk (steam); new **Reverberatory Furnace** (coke-fired, Compressed Air, no electricity): chunk + coal coke + quicklime → ingot + slag. A machine of its own, not recipes of the Blast Furnace | 4 |
-| Raw tin | more tin than from gravel | Stamp Mill: raw tin → tin chunk | 2 |
-| Zinc | Create brass for MDG | Stamp Mill → Jig Table → new **Zinc Retort** (charcoal) → ingot | 3 |
-| Uranium | Mekanism fission | Leaching Plant: raw uranium + sulfuric acid → yellowcake; Kroll Reactor reduces it with magnesium | 6 |
-| Bauxite | Ball Mill | Jaw Crusher: bauxite ore → bauxite dust | 4 |
+- Raw metals run through machines, not through the furnace (Fabio), and through machines that exist: no Reverberatory Furnace and no Zinc Retort. Lead smelts in the Roasting Kiln (roast and reaction), zinc in the Clay Kiln (closed retorts), osmium is sintered in the Sinter Plant, uranium goes through yellowcake into the Kroll Reactor. Recipes in the wiki, amounts and times **Open** until played.
+- One ingot per raw ore everywhere, like iron and copper.
+- Uranium needs no argon (Ames process), because nothing makes argon yet.
+- Silver, nickel, antimony, tungsten and iridium have no ore in the world, only essences, bees and meteors. The Arc Furnace smelts them in one step; nothing important needs them. Raw aluminium becomes bauxite dust. Fluorite needs no route.
+- Raw titanium keeps its furnace recipe until something makes argon, because the Kroll Reactor needs argon for titanium. Then remove the exception in `unification.js`.
+- **Open:** Neo Vitae's metal dusts still smelt to ingots, which bypasses these routes.
 
 ## Platinum
 

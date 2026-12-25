@@ -13,7 +13,7 @@ since_sections:
 
 # Clay Kiln
 
-The Clay Kiln smelts copper and fires Fire Bricks, the building block of the furnaces
+The Clay Kiln smelts copper and zinc and fires Fire Bricks, the building block of the furnaces
 of stage 2.
 It is the first fire on this
 planet that does what it is told.
@@ -27,6 +27,10 @@ top. The bottle shape makes a strong draught, so the fire gets enough air to rea
 That heat is enough for two things. Clay that is fired turns into hard, heat-proof ceramic: the water is driven out and
 the clay minerals fuse. And copper, which melts at 1085 °C, can be won from a rich, clean ore concentrate with charcoal,
 which takes the oxygen out of the copper ore.
+
+Zinc is harder to catch, because it boils at 907 °C: over an open fire it leaves through the chimney as smoke. So the ore
+is sealed into clay retorts together with charcoal. The zinc vapour can only escape through a narrow neck, where it cools
+and drips out as metal. Furnaces full of such retorts stood in Zawar, in India, long before Europe could make zinc.
 
 The kiln burns <ItemLink id="minecraft:charcoal" />, <ItemLink id="minecraft:coal" /> or
 <ItemLink id="ftbmaterials:coal_coke_gem" />. While it works, flames flicker in the fire mouth, the
@@ -72,12 +76,14 @@ neck. The controller is the fire mouth with an iron door. While working, the fir
 | Input | Output | Time |
 |---|---|---|
 | <ItemLink id="ftbmaterials:copper_cluster" /> | <ItemLink id="minecraft:copper_ingot" /> | 8 s |
+| <ItemLink id="ftbmaterials:zinc_cluster" /> | <ItemLink id="ftbmaterials:zinc_ingot" /> | 8 s |
 | <ItemLink id="fabcore:unfired_fire_brick" /> | <ItemLink id="fabcore:fire_brick" /> | 10 s |
 | <ItemLink id="fabcore:unfired_ingot_mould" /> | <ItemLink id="fabcore:ingot_mould" /> | 10 s |
 | <ItemLink id="fabcore:unfired_plate_mould" /> | <ItemLink id="fabcore:plate_mould" /> | 10 s |
 | <ItemLink id="fabcore:unfired_rod_mould" /> | <ItemLink id="fabcore:rod_mould" /> | 10 s |
 | <ItemLink id="fabcore:unfired_gear_mould" /> | <ItemLink id="fabcore:gear_mould" /> | 10 s |
 
-Before: [Stamp Mill](stamp_mill.md), [Wooden Sluice](wooden_sluice.md)
+Before: [Stamp Mill](stamp_mill.md), [Wooden Sluice](wooden_sluice.md); for zinc: [Jig Table](jig_table.md)
 
-Production lines: [Copper and Fire Bricks](../lines/copper.md)
+Production lines: [Copper and Fire Bricks](../lines/copper.md),
+[Zinc, Lead, Osmium and Uranium](../lines/other_metals.md)

@@ -21,6 +21,8 @@ alumina with electric current (step 4).
 | 4 | [Electrolytic Cell](../machines/electrolytic_cell.md) | 2 <ItemLink id="fabcore:alumina" /> + <ItemLink id="ftbmaterials:graphite_ingot" /> | 2 <ItemLink id="ftbmaterials:aluminum_ingot" /> |
 | 5 | [Rolling Mill](../machines/rolling_mill.md) (6) or [Steam Hammer](../machines/steam_hammer.md) (4) | <ItemLink id="ftbmaterials:aluminum_ingot" /> | <ItemLink id="ftbmaterials:aluminum_plate" /> |
 
+- **Bauxite dust** comes from bauxite ore: the [Jaw Crusher](../machines/jaw_crusher.md) breaks each ore into one dust, with
+  50 mB of steam.
 - **Per ingot:** one bauxite dust and half a graphite ingot. The graphite is the anode that burns away in the cell.
 - **Sodium** stands for the caustic soda of the Bayer process. It is a Mekanism gas: an Electrolytic Separator splits
   brine into sodium and chlorine. Keep the chlorine: the [Titanium](titanium.md) line needs it.

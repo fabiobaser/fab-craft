@@ -20,7 +20,7 @@ ore and go back to it if you let them. The furnaces disagree.
 | [Blast Furnace](../machines/blast_furnace.md) | smelts iron ore with coke into pig iron | Compressed Air | 4 |
 | [Bessemer Converter](../machines/bessemer_converter.md) | blows pig iron into steel | Compressed Air | 4 |
 | [Slag Furnace](../machines/slag_furnace.md) | smelts the iron out of ilmenite | FE | 6 |
-| [Arc Furnace](../machines/arc_furnace.md) | makes silicon, phosphorus and boron | FE | 6 |
+| [Arc Furnace](../machines/arc_furnace.md) | makes silicon, phosphorus and boron, smelts rare raw metals | FE | 6 |
 | [Matte Smelter](../machines/matte_smelter.md) | melts platinum concentrate to matte | FE | 6 |
 | [Peirce-Smith Converter](../machines/peirce_smith_converter.md) | blows iron and sulfur out of matte | FE, Compressed Air | 6 |
 | [Vacuum Remelter](../machines/vacuum_remelter.md) | melts titanium sponge into ingots | FE | 6 |

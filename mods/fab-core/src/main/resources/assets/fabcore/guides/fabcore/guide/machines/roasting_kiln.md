@@ -13,15 +13,19 @@ since_sections:
 
 # Roasting Kiln
 
-The Roasting Kiln roasts ground iron ore, so the [Bloomery](bloomery.md) can reduce it more easily.
-It melts nothing. It only
-prepares.
+The Roasting Kiln roasts ground iron ore, so the [Bloomery](bloomery.md) can reduce it more easily. It also smelts
+lead.
+Iron it only prepares. Lead does not need more than this.
 
 ## How it works
 
 Roasting heats ore in plenty of air, well below its melting point. The heat drives out water and carbon dioxide that are
 bound in the ore, and burns off sulfur, which would make the iron brittle. The ore loses weight, turns red-brown and
 becomes porous and crumbly. In the furnace the reducing gases then get into the porous ore much more easily.
+
+Lead ore is different. Its sulfur is the fuel: while one part of the ore roasts to lead oxide, the oxide reacts with the
+ore that is still raw, the sulfur leaves as gas, and lead runs out at the bottom. It melts at 327 °C, so this small fire
+is enough.
 
 Early ironworkers roasted ore in a clamp: a low walled heap of ore and fuel that smoulders for days. Air comes in through
 arches at the bottom.
@@ -68,7 +72,8 @@ burn and the heap glows.
 | Input | Output | Time |
 |---|---|---|
 | <ItemLink id="fabcore:ground_iron_ore" /> | <ItemLink id="fabcore:roasted_iron_ore" /> | 8 s |
+| <ItemLink id="ftbmaterials:lead_cluster" /> | <ItemLink id="ftbmaterials:lead_ingot" /> | 8 s |
 
-Before: [Edge Runner Mill](edge_runner_mill.md). Next: [Bloomery](bloomery.md)
+Before: [Edge Runner Mill](edge_runner_mill.md); for lead: [Jig Table](jig_table.md). Next: [Bloomery](bloomery.md)
 
-Production lines: [Iron](../lines/iron.md)
+Production lines: [Iron](../lines/iron.md), [Zinc, Lead, Osmium and Uranium](../lines/other_metals.md)

@@ -14,8 +14,8 @@ each page to its end before you open a valve.
 
 | Machine | What it does | Runs on | Stage |
 |---|---|---|---|
-| [Leaching Plant](../machines/leaching_plant.md) | dissolves alumina out of bauxite, makes magnesium chloride and boric acid from brine, Frother and Ammonium Chloride from coal tar | FE | 5 |
+| [Leaching Plant](../machines/leaching_plant.md) | dissolves alumina out of bauxite, makes magnesium chloride and boric acid from brine, Frother and Ammonium Chloride from coal tar, yellowcake from uranium | FE | 5 |
 | [Electrolytic Cell](../machines/electrolytic_cell.md) | splits alumina into aluminium, magnesium chloride into magnesium and chlorine | FE | 5 |
 | [Chlorinator](../machines/chlorinator.md) | turns titanium slag into titanium tetrachloride | FE | 6 |
-| [Kroll Reactor](../machines/kroll_reactor.md) | reduces titanium tetrachloride to titanium sponge | FE | 6 |
+| [Kroll Reactor](../machines/kroll_reactor.md) | reduces titanium tetrachloride to titanium sponge, yellowcake to uranium | FE | 6 |
 | [Pressure Leach Vessel](../machines/pressure_leach_vessel.md) | leaches copper out of platinum matte | FE, steam | 6 |

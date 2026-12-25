@@ -15,7 +15,7 @@ since_sections:
 
 The Jaw Crusher breaks raw iron into chunks and fines. It is the first machine of the steel chain: the chunks can go
 straight into the [Blast Furnace](blast_furnace.md), the fines go to the [Sinter Plant](sinter_plant.md). It also breaks
-raw platinum, the first step of the [Platinum](../lines/platinum.md) line.
+raw platinum, raw osmium and bauxite ore.
 It chews. The archive has found no better word.
 
 ## How it works
@@ -71,7 +71,13 @@ around the outside, and each block keeps its own pattern. The controller in fron
 | <ItemLink id="minecraft:raw_iron" /> + 50 mB Steam | <ItemLink id="ftbmaterials:iron_chunk" />, <ItemLink id="fabcore:iron_ore_fines" /> | 5 s |
 | <ItemLink id="ftbmaterials:sulfur_gem" /> + 50 mB Steam | 2 <ItemLink id="ftbmaterials:sulfur_dust" /> | 4 s |
 | <ItemLink id="ftbmaterials:platinum_raw_ore" /> + 50 mB Steam | <ItemLink id="ftbmaterials:platinum_chunk" /> | 5 s |
+| <ItemLink id="ftbmaterials:osmium_raw_ore" /> + 50 mB Steam | <ItemLink id="ftbmaterials:osmium_chunk" /> | 5 s |
+| <ItemLink id="ftbmaterials:bauxite_stone_ore" /> + 50 mB Steam | <ItemLink id="ftbmaterials:bauxite_dust" /> | 5 s |
+| <ItemLink id="ftbmaterials:aluminum_raw_ore" /> + 50 mB Steam | <ItemLink id="ftbmaterials:bauxite_dust" /> | 5 s |
 
-Next: [Sinter Plant](sinter_plant.md), [Blast Furnace](blast_furnace.md); for platinum: [Ball Mill](ball_mill.md)
+Bauxite ore from deepslate, the Nether and the End works too.
 
-Production lines: [Steel](../lines/steel.md), [Rubber](../lines/rubber.md), [Platinum](../lines/platinum.md)
+Next: [Sinter Plant](sinter_plant.md), [Blast Furnace](blast_furnace.md); for platinum and bauxite: [Ball Mill](ball_mill.md)
+
+Production lines: [Steel](../lines/steel.md), [Rubber](../lines/rubber.md), [Aluminium](../lines/aluminium.md),
+[Platinum](../lines/platinum.md), [Zinc, Lead, Osmium and Uranium](../lines/other_metals.md)

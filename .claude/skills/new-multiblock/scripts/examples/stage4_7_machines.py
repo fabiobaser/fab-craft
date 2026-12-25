@@ -178,10 +178,17 @@ MACHINES = [
         r('sulfur_gem', 80, [i(f'{FTB}:sulfur_gem'), STEAM(50)], [i(f'{FTB}:sulfur_dust', 2)]),
         # the platinum route, step 1; its steps 3 to 6 are in platinum_route.py
         r('raw_platinum', 100, [i('#c:raw_materials/platinum'), STEAM(50)], [i(f'{FTB}:platinum_chunk')]),
+        r('raw_osmium', 100, [i('#c:raw_materials/osmium'), STEAM(50)], [i(f'{FTB}:osmium_chunk')]),
+        r('bauxite_ore', 100, [i('#c:ores/bauxite'), STEAM(50)], [i(f'{FTB}:bauxite_dust')]),
+        # raw aluminium has no ore in the world, only Neo Vitae's meteors bring it
+        r('raw_aluminum', 100, [i('#c:raw_materials/aluminum'), STEAM(50)], [i(f'{FTB}:bauxite_dust')]),
     ]),
     machine('sinter_plant', 'Sinter Plant', 4, (5, 2, 3), [
         r('iron_ore_fines', 200, [i('fabcore:iron_ore_fines', 4), i('fabcore:quicklime'), i(f'{FTB}:coal_coke_dust'),
                                   AIR(200)], [i('fabcore:iron_sinter', 3)]),
+        # no furnace melts osmium: its grains are sintered together
+        r('osmium_chunk', 200, [i(f'{FTB}:osmium_chunk', 2), i('fabcore:quicklime'), i(f'{FTB}:coal_coke_dust'),
+                                AIR(200)], [i(f'{FTB}:osmium_ingot', 2)]),
     ], light=10, exhaust=True),
     machine('coking_oven', 'Coking Oven', 4, (3, 4, 3), [
         # Carbon Black stands in for the coke oven gas until it is built (DESIGN.md: Rubber); the coal tar goes into the
@@ -256,6 +263,8 @@ MACHINES = [
         # platinum, step 8
         r('platinum_salt', 200, [f('fabcore:chloroplatinic_acid', 250), i('fabcore:ammonium_chloride'), fe(96)],
           [i('fabcore:platinum_salt')]),
+        r('raw_uranium', 200, [i('#c:raw_materials/uranium'), g('mekanism:sulfuric_acid', 250), fe(96)],
+          [i('mekanism:yellow_cake_uranium')]),
     ]),
     machine('calciner', 'Calciner', 5, (3, 5, 3), [
         r('alumina_hydrate', 160, [i('fabcore:alumina_hydrate'), fe(128)], [i('fabcore:alumina')]),
@@ -311,6 +320,9 @@ MACHINES = [
         r('titanium_tetrachloride', 400, [f('fabcore:titanium_tetrachloride', 500), i('fabcore:magnesium_ingot', 2),
                                           g('fabcore:argon', 100), fe(256)],
           [i('fabcore:titanium_sponge'), i('fabcore:magnesium_chloride', 2)]),
+        # the Ames process: a closed vessel without argon; the magnesium is lost in the slag
+        r('yellow_cake_uranium', 400, [i('mekanism:yellow_cake_uranium'), i('fabcore:magnesium_ingot', 2), fe(256)],
+          [i(f'{FTB}:uranium_ingot')]),
     ], light=8),
     machine('vacuum_remelter', 'Vacuum Remelter', 6, (3, 5, 3), [
         r('titanium_sponge', 300, [i('fabcore:titanium_sponge', 2), fe(512)], [i(f'{FTB}:titanium_ingot')]),
@@ -335,6 +347,9 @@ MACHINES = [
         r('phosphorus', 200, [i('minecraft:bone_meal', 4), i('minecraft:quartz'), i(COKE), fe(1024)],
           [i('fabcore:phosphorus', 2)], priority=-1),
         r('boric_acid', 200, [i('fabcore:boric_acid', 2), i(COKE), fe(1024)], [i('fabcore:boron')]),
+        # metals without an ore in the world (essences, bees, meteors)
+        *(r(f'raw_{m}', 200, [i(f'#c:raw_materials/{m}'), i(COKE), fe(1024)], [i(f'{FTB}:{m}_ingot')])
+          for m in ('nickel', 'silver', 'antimony', 'tungsten', 'iridium')),
     ], refractory_below=2, light=15, exhaust=True),
     # ------------------------------------------------------------ stage 7: composites and chips
     machine('carbon_oven', 'Carbon Oven', 7, (5, 3, 3), [

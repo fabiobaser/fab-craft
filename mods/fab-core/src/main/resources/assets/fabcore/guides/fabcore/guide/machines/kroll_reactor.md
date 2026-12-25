@@ -14,7 +14,7 @@ since_sections:
 # Kroll Reactor
 
 The Kroll Reactor reduces titanium tetrachloride with magnesium to titanium sponge. It is the heart of the titanium
-chain.
+chain. It makes uranium the same way.
 Its inventor expected the process to be replaced soon. It was not.
 
 ## How it works
@@ -32,6 +32,9 @@ retort.
 
 The magnesium chloride is not waste: electrolysis splits it back into magnesium and chlorine, which are used again. So
 magnesium and chlorine go round in a loop.
+
+**Uranium.** Magnesium takes the oxygen from yellowcake too. This is the Ames process of the 1940s. It runs in a closed
+steel vessel lined with lime, so it needs no argon, but the magnesium ends in the slag and is lost.
 
 The Kroll Reactor runs on FE. While it works, the heater bands around the retort glow one after another and
 the status light pulses.
@@ -63,7 +66,7 @@ around the outside, and each block keeps its own pattern. The controller in fron
 
 ## Inputs and outputs
 
-- 1 input slot
+- 2 input slots
 - 1 input tank of 8000 mB for titanium tetrachloride
 - 1 gas tank of 16 000 mB for argon
 - 2 output slots
@@ -74,9 +77,10 @@ around the outside, and each block keeps its own pattern. The controller in fron
 | Input | Output | Time | Power |
 |---|---|---|---|
 | 500 mB Titanium Tetrachloride + 2 <ItemLink id="fabcore:magnesium_ingot" /> + 100 mB Argon | <ItemLink id="fabcore:titanium_sponge" />, 2 <ItemLink id="fabcore:magnesium_chloride" /> | 20 s | 256 FE/t |
+| <ItemLink id="mekanism:yellow_cake_uranium" /> + 2 <ItemLink id="fabcore:magnesium_ingot" /> | <ItemLink id="ftbmaterials:uranium_ingot" /> | 20 s | 256 FE/t |
 
 Put the magnesium chloride back into the [Electrolytic Cell](electrolytic_cell.md) to get magnesium and chlorine again.
 
 Before: [Chlorinator](chlorinator.md), [Electrolytic Cell](electrolytic_cell.md). Next: [Vacuum Remelter](vacuum_remelter.md)
 
-Production lines: [Titanium](../lines/titanium.md)
+Production lines: [Titanium](../lines/titanium.md), [Zinc, Lead, Osmium and Uranium](../lines/other_metals.md)

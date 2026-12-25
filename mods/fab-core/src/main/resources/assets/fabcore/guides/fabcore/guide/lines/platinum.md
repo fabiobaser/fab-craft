@@ -44,7 +44,8 @@ The number after the machine is its stage. 8 raw platinum make one platinum ingo
 - **Copper Sulfate** from step 6 goes into the Electrolytic Cell: 1000 mB give a copper ingot and 250 mB of sulfuric acid.
   Lead it away, because a full tank stops the Pressure Leach Vessel.
 - **By-products:** sand from the Flotation Cell and slag from the Matte Smelter are left over. The osmium
-  chunks of step 7 have no use yet.
+  chunks of step 7 go to the [Sinter Plant](../machines/sinter_plant.md), see
+  [Zinc, Lead, Osmium and Uranium](other_metals.md).
 
 The Peirce-Smith Converter blows its fumes through the Exhaust Port in its hood; lead them away with an exhaust
 system, or they make anyone near it sick.
