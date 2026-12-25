@@ -24,8 +24,8 @@ The user works in two phases: first the multiblock is made complete in the **pla
 
 Paths:
 
-- Instance: `C:/Users/fbase/curseforge/minecraft/Instances/Exrtreme Crops Playground` (called `<instance>` below)
-- Repository: `C:/Users/fbase/Developer/fab-mods`
+- Instance: the parent folder of `playground_mods_dir` in `local.properties` (called `<instance>` below)
+- Repository: the folder that contains this `.claude` folder
 
 ## Step 1: Concept
 

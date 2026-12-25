@@ -9,8 +9,7 @@ The modpack is a CurseForge profile (see `modpack/README.md`). A version is publ
 the GitHub Action `.github/workflows/modpack.yml` then runs `gradlew exportModpack` and creates a GitHub Release with the zip.
 Players import that zip in the CurseForge app as a new profile.
 
-Invoking this skill is the user's go-ahead to commit on `main`, push, and push the tag. Work in the repository root
-(`C:\Users\fbase\Developer\fab-mods`). Talk to the user in German; commit messages and files stay in English.
+Invoking this skill is the user's go-ahead to commit on `main`, push, and push the tag. Work in the repository root. Talk to the user in German; commit messages and files stay in English.
 
 ## Steps
 

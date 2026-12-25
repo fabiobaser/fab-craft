@@ -17,7 +17,7 @@ Apps that are not mods are in `apps/`:
 
 The modpack is in [modpack](modpack): a CurseForge profile. `manifest.json` lists the CurseForge mods, `overrides/` holds `config/`, `defaultconfigs/` and `kubejs/` of the pack. Its [README](modpack/README.md) says how to add mods and export a version. Only CurseForge: no packwiz, no Prism or other launcher; players import a new profile zip for each version.
 
-- The **playground instance** is the CurseForge instance that `playground_mods_dir` points to. Its `config`, `defaultconfigs` and `kubejs` folders are junctions to `modpack/overrides/`, so changes there are changes in the repository.
+- The **playground instance** is the CurseForge instance that `playground_mods_dir` points to. Its `config`, `defaultconfigs` and `kubejs` folders are links (Windows: junctions, macOS: symlinks) to `modpack/overrides/`, so changes there are changes in the repository.
 - Mods of the pack are added, updated and removed in the CurseForge app, in the playground instance. Then `./gradlew syncModpack` writes `modpack/manifest.json` and `modpack/modlist.md`; commit both.
 - `./gradlew exportModpack` builds our mods and the profile zip with them in `overrides/mods/`. A tag `modpack-v<version>` (matching `modpack_version` in `modpack/gradle.properties`) makes the GitHub Action `.github/workflows/modpack.yml` build it and attach it to a GitHub Release. The skill `publish-modpack` (`.claude/skills/publish-modpack`) does the whole release: sync, raise the version, commit, push, tag, watch the Action.
 
@@ -82,6 +82,8 @@ Run them in the repository root; `<mod>` is the folder name in `mods/`, for exam
 ```properties
 playground_mods_dir=C:/path/to/curseforge/Instances/<instance>/mods
 ```
+
+On macOS the path is `/Users/<user>/Documents/curseforge/minecraft/Instances/<instance>/mods`. Spaces in it need no escaping.
 
 Raise `mod_version` in `mods/<mod>/gradle.properties` for each version that goes to the playground.
 

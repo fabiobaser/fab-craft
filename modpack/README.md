@@ -12,7 +12,7 @@ The modpack is a CurseForge profile. Players import a new profile zip for each v
 | `build.gradle` | The tasks `syncModpack` and `exportModpack` |
 
 The playground instance is the CurseForge instance that `playground_mods_dir` in `local.properties` points to.
-Its `config`, `defaultconfigs` and `kubejs` folders are junctions to `overrides/`, so changes made in the game
+Its `config`, `defaultconfigs` and `kubejs` folders are links (Windows: junctions, macOS: symlinks) to `overrides/`, so changes made in the game
 (FTB Quests editor, KubeJS, configs) land directly in the repository.
 
 ## Adding, updating or removing a mod
@@ -134,11 +134,20 @@ In Claude Code, `/publish-modpack` (optionally `patch`, `minor`, `major` or a ve
 The CurseForge app downloads every mod of the manifest itself, also those that other launchers may not download
 (Mekanism Diesel Generator, Nordlogix Automation).
 
-## Setting up the junctions
+## Setting up the links
 
-Once per instance, in PowerShell, with the game closed (rename the old folders first so nothing is lost):
+Once per instance, in the repository root, with the game closed. The old folders are renamed first so nothing is lost.
+
+Windows (PowerShell, junctions):
 
 ```powershell
 $cf = 'C:\path\to\curseforge\Instances\<instance>'
 foreach ($d in 'config','defaultconfigs','kubejs') { Rename-Item "$cf\$d" "$d.bak"; New-Item -ItemType Junction -Path "$cf\$d" -Target "$PWD\modpack\overrides\$d" }
+```
+
+macOS (symlinks):
+
+```bash
+cf="$HOME/Documents/curseforge/minecraft/Instances/<instance>"
+for d in config defaultconfigs kubejs; do [ -e "$cf/$d" ] && mv "$cf/$d" "$cf/$d.bak"; ln -s "$PWD/modpack/overrides/$d" "$cf/$d"; done
 ```
