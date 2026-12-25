@@ -1,8 +1,8 @@
-"""Generates fabcraft.bbmodel: the 3D scene of the FabCraft icon (grass block, crop, gear) as a Blockbench project in
+"""Generates fabrica.bbmodel: the 3D scene of the Fabrica icon (grass block, crop, gear) as a Blockbench project in
 the format of the Minecraft Title Generator plugin, so the title text can be added there (File > New > Minecraft Title
 uses the same format; in this project: Tools > Add Minecraft Title Text).
 
-Run: python -I fabcraft_bbmodel.py   (uses bbmodel.py of the new-multiblock skill; standard library only)
+Run: python -I fabrica_bbmodel.py   (uses bbmodel.py of the new-multiblock skill; standard library only)
 
 The scene is built as if the camera looked at it from the front (-z) and 35 degrees above. The plugin's camera looks
 from the front and 28 degrees below, so the group "scene" is tilted by -63 degrees around x to show the top of the
@@ -59,7 +59,7 @@ def voxel_faces(key):
             'up': f'{key}_up', 'down': f'{key}_ew'}
 
 
-m = Model('fabcraft', tex, modid='fabcraft', texture_folder='')
+m = Model('fabrica', tex, modid='fabrica', texture_folder='')
 
 
 def voxels(name, rows, px, x_center, y_bottom, z0, z1):
@@ -88,7 +88,7 @@ block = m.group('grass_block', [0, 0, 0], [m.cube('block', [-16, 0, -16], [16, 3
     'up': 'grass_top', 'north': 'side_ns', 'south': 'side_ns', 'east': 'side_ew', 'west': 'side_ew'},
     skip=('down',))], rotation=[0, 45, 0])
 
-# Crop on top of the block (same pixel picture as fabcraft.png)
+# Crop on top of the block (same pixel picture as fabrica.png)
 PLANT = [
     '.....w......',
     '....YyY..w..',
@@ -138,7 +138,7 @@ scene['origin'] = [0, 0, 0]
 d = m.to_json()
 d['meta']['model_format'] = 'minecraft_title'
 d['textures'][0]['namespace'] = ''
-out = os.path.join(HERE, 'fabcraft.bbmodel')
+out = os.path.join(HERE, 'fabrica.bbmodel')
 import json  # noqa: E402
 
 with open(out, 'w', encoding='utf-8') as f:

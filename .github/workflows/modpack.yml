@@ -47,6 +47,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" modpack/build/modpack/*.zip \
-            --title "FabCraft ${GITHUB_REF_NAME#modpack-v}" \
+            --title "Fabrica ${GITHUB_REF_NAME#modpack-v}" \
             --notes "Import in the CurseForge app: Create Custom Profile > Import, then choose the zip." \
             --generate-notes

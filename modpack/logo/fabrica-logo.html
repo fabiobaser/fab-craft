@@ -2,9 +2,9 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>FabCraft logo</title>
-<!-- Source of the FabCraft modpack icon. Render: open in a browser at 1024x1024, or headless:
-     msedge --headless --force-device-scale-factor=1 --window-size=1024,1024 --screenshot=fabcraft.png fabcraft-logo.html -->
+<title>Fabrica logo</title>
+<!-- Source of the Fabrica modpack icon. Render: open in a browser at 1024x1024, or headless:
+     msedge --headless --force-device-scale-factor=1 --window-size=1024,1024 --screenshot=fabrica.png fabrica-logo.html -->
 <style>html,body{margin:0;padding:0;background:#000;overflow:hidden}canvas{display:block}</style>
 </head>
 <body>
@@ -121,9 +121,9 @@ const F = {
   B: ['11110', '10001', '10001', '11110', '10001', '10001', '11110'],
   C: ['01111', '10000', '10000', '10000', '10000', '10000', '01111'],
   R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
-  T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
+  I: ['11111', '00100', '00100', '00100', '00100', '00100', '11111'],
 };
-const word = 'FABCRAFT', q = 19, gap = 1;
+const word = 'FABRICA', q = 19, gap = 1;
 const width = word.length * 5 * q + (word.length - 1) * gap * q;
 const x0 = Math.round((W - width) / 2), y0 = 792;
 const cells = [];
@@ -137,7 +137,7 @@ for (const p of cells) ctx.fillRect(p.x - 6, p.y - 6, q + 12, q + 12 + depth);
 // Extrusion
 for (const p of cells) { ctx.fillStyle = p.i < 3 ? '#1f5414' : '#7a4a0c'; ctx.fillRect(p.x, p.y + depth, q, q); }
 for (const p of cells) { ctx.fillStyle = p.i < 3 ? '#2b6e1c' : '#9a6012'; ctx.fillRect(p.x, p.y + 4, q, q + depth - 4); }
-// Front with a vertical gradient: green for FAB, wheat gold for CRAFT
+// Front with a vertical gradient: green for FAB, wheat gold for RICA
 const gGreen = ctx.createLinearGradient(0, y0, 0, y0 + 7 * q);
 gGreen.addColorStop(0, '#b8f070'); gGreen.addColorStop(0.5, '#6cc23a'); gGreen.addColorStop(1, '#3f8f24');
 const gGold = ctx.createLinearGradient(0, y0, 0, y0 + 7 * q);
