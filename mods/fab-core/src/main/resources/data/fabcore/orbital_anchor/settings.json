@@ -1,0 +1,45 @@
+{
+  "interval": 5,
+  "buffer": 20,
+  "landing": {
+    "min_distance": 150,
+    "max_distance": 300,
+    "position_error": 50,
+    "attempts": 16,
+    "chunk_timeout": 600,
+    "message_range": 128
+  },
+  "phases": [
+    {
+      "name": "signal",
+      "deliveries": [
+        {
+          "item": "fabcore:steel_beam",
+          "count": 32
+        },
+        {
+          "item": "fabcore:copper_coil",
+          "count": 16
+        },
+        {
+          "item": "fabcore:magnetic_steel_rod",
+          "count": 8
+        },
+        {
+          "item": "fabcore:redstone_control_module",
+          "count": 4
+        }
+      ],
+      "energy": 50000000,
+      "min_energy_per_tick": 1024,
+      "capsule": {
+        "component": {
+          "id": "fabcore:power_regulator",
+          "count": 1
+        },
+        "loot": "fabcore:capsule/signal",
+        "energy": 5000000
+      }
+    }
+  ]
+}

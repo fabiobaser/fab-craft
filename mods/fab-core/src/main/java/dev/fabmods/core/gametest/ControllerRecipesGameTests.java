@@ -31,7 +31,7 @@ public class ControllerRecipesGameTests {
             "washing_trommel", "jig_table", "smelting_pit", "crucible_furnace", "foundry", "coagulation_vat",
             "edge_runner_mill", "roasting_kiln", "lime_kiln", "bloomery", "hammer_mill",
             "boiler", "blowing_engine", "jumbo_dynamo", "jaw_crusher", "steam_hammer", "coking_oven", "sinter_plant",
-            "blast_furnace", "bessemer_converter", "rubber_mixing_mill", "vulcanizer",
+            "blast_furnace", "bessemer_converter", "rubber_mixing_mill", "vulcanizer", "orbital_anchor",
             "cable_coater", "ball_mill", "leaching_plant", "calciner", "extrusion_press", "electrolytic_cell",
             "magnet_separator", "slag_furnace", "chlorinator", "kroll_reactor", "air_separator",
             "rolling_mill", "polymerization_reactor",

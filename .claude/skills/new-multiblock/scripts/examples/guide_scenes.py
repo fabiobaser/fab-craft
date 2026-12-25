@@ -29,18 +29,24 @@ PRIMITIVE = {'clay_kiln', 'stamp_mill', 'wooden_sluice', 'crucible_furnace', 'fo
 CONNECTED_CASINGS = {'fabcore:aluminium_casing', 'fabcore:riveted_iron_casing', 'fabcore:steel_casing',
                      'fabcore:titanium_casing'}
 
+# machines whose definition ships in Fab Core's jar instead of being in the instance
+SHIPPED = ['orbital_anchor']
+SOURCES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', '..', 'mods', 'fab-core', 'src',
+                       'main', 'mbd2')
+
 # extra data of the formed controller, for machines whose renderer reads it
 FORMED_DATA = {
     'stamp_mill': 'customData: {fabcore: {columns: 1, rpm: 32.0f}}, ',
 }
 
 
-def predicate_state(instance, ref):
+def predicate_state(instance, ref, shipped=None):
     """The block state string of a predicate reference, or None for 'any'."""
     if ref.startswith('built-in('):
         return None
     m = re.match(r'file\(\./(.+)\)$', ref)
-    tag = nbtio.load(os.path.join(instance, m.group(1)))['data']
+    path = os.path.join(SOURCES, shipped, os.path.basename(m.group(1))) if shipped else os.path.join(instance, m.group(1))
+    tag = nbtio.load(path)['data']
     if tag['type'].v == 'blockstates':
         st = tag['states'].v[1][0]
         name = st['Name'].v
@@ -71,8 +77,10 @@ def main(instance, guide, only=()):
     out = os.path.join(guide, 'machines', 'scenes')
     os.makedirs(out, exist_ok=True)
     sizes = {}
-    for name in [n for n in MACHINES if not only or n in only]:
-        data = nbtio.load(os.path.join(instance, 'ldlib2', 'assets', 'mbd2', 'multiblock', f'{name}.mb'))['data']
+    for name in [n for n in MACHINES + SHIPPED if not only or n in only]:
+        shipped = name if name in SHIPPED else None
+        folder = os.path.join(SOURCES, name) if shipped else os.path.join(instance, 'ldlib2', 'assets', 'mbd2', 'multiblock')
+        data = nbtio.load(os.path.join(folder, f'{name}.mb'))['data']
         ph = data['placeholders']
         X, Y, Z = ph['x'].v, ph['y'].v, ph['z'].v
         pattern = ph['pattern'].v[1] if ph['pattern'].t == 9 else ph['pattern'].v
@@ -84,7 +92,7 @@ def main(instance, guide, only=()):
                 controller = i
                 states.append(f'fabcore:{name}{{facing:{h["facing"].v}}}')
             else:
-                state = predicate_state(instance, h['predicates'].v[1][0].v)
+                state = predicate_state(instance, h['predicates'].v[1][0].v, shipped)
                 states.append(None if state == 'minecraft:air' else state)
         blocks, ctrl_pos = {}, None
         for x in range(X):

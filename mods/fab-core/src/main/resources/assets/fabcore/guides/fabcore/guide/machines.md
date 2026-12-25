@@ -21,5 +21,6 @@ outputs and the recipes. The plans were drawn for a whole crew. One pair of hand
 | make rubber, resin or carbon fibre | [Rubber and Composites](machine_groups/polymers.md) |
 | make silicon and chips | [Silicon and Chips](machine_groups/chip_production.md) |
 | make steam, Compressed Air or the first electricity | [Steam and Air](machine_groups/steam.md) |
+| call the ship | [Orbital Anchor](machines/orbital_anchor.md) |
 
 How a machine is built, run and connected is the same for all of them: see [How Machines Work](mechanics.md).

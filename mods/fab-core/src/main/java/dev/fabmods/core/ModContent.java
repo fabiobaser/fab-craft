@@ -1,6 +1,8 @@
 package dev.fabmods.core;
 
 import com.mojang.serialization.Codec;
+import dev.fabmods.core.anchor.SupplyCapsuleBlock;
+import dev.fabmods.core.anchor.SupplyCapsuleBlockEntity;
 import dev.fabmods.core.compat.guideme.GuideBook;
 import dev.fabmods.core.component.WaferItem;
 import net.minecraft.core.component.DataComponentType;
@@ -26,7 +28,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
@@ -50,6 +54,7 @@ public final class ModContent {
     public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, FabCore.MOD_ID);
     public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, FabCore.MOD_ID);
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, FabCore.MOD_ID);
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, FabCore.MOD_ID);
     public static final DeferredRegister.DataComponents DATA_COMPONENTS =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, FabCore.MOD_ID);
@@ -230,6 +235,16 @@ public final class ModContent {
             BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.METAL).strength(5.0F, 6.0F));
     public static final DeferredItem<BlockItem> EXHAUST_PORT_ITEM = ITEMS.registerSimpleBlockItem(EXHAUST_PORT);
 
+    // What the ship drops for the Orbital Anchor (see anchor): a capsule with a component the ground cannot make yet. The
+    // capsule has no item.
+    public static final DeferredItem<Item> POWER_REGULATOR = ITEMS.registerSimpleItem("power_regulator", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredBlock<SupplyCapsuleBlock> SUPPLY_CAPSULE = BLOCKS.registerBlock("supply_capsule", SupplyCapsuleBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(3.0F, 3600000.0F).sound(SoundType.METAL)
+                    .noOcclusion().noLootTable().pushReaction(PushReaction.BLOCK)
+                    .lightLevel(state -> state.getValue(SupplyCapsuleBlock.SMOKING) ? 7 : 0));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SupplyCapsuleBlockEntity>> SUPPLY_CAPSULE_ENTITY =
+            BLOCK_ENTITIES.register("supply_capsule", () -> BlockEntityType.Builder.of(SupplyCapsuleBlockEntity::new, SUPPLY_CAPSULE.get()).build(null));
+
     // Helps building multiblocks: lists the machines and shows a hologram of one in the world (see projector).
     public static final DeferredItem<ProjectorItem> MACHINE_PROJECTOR = ITEMS.registerItem("machine_projector", ProjectorItem::new);
 
@@ -290,6 +305,7 @@ public final class ModContent {
         ITEMS.register(modEventBus);
         RECIPE_TYPES.register(modEventBus);
         RECIPE_SERIALIZERS.register(modEventBus);
+        BLOCK_ENTITIES.register(modEventBus);
         MENUS.register(modEventBus);
         DATA_COMPONENTS.register(modEventBus);
         INGREDIENT_TYPES.register(modEventBus);

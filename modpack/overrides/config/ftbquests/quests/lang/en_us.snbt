@@ -148,11 +148,11 @@
 		""
 		"The &6Bessemer Converter&r blows air through molten pig iron and burns its carbon out. Four Pig Iron and 2,000 mB of Compressed Air give four steel ingots and slag in 20 seconds."
 		""
-		"Building it opens &6Stage 5: Aluminium&r."
+		"Its steel builds the &6Orbital Anchor&r, the gate to stage 5."
 		""
 		"{\"text\":\"» Guide: Bessemer Converter\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/bessemer_converter.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
-	quest.1FF22DD368C0C581.quest_subtitle: "Gate machine of stage 4"
+	quest.1FF22DD368C0C581.quest_subtitle: "Pig iron → steel"
 	quest.2046FC3056499995.quest_desc: [
 		"It looks finished and is not. In the heat it would still turn sticky."
 		""
@@ -610,7 +610,7 @@
 	quest.48B4D944D1F55E8F.quest_desc: [
 		"Now the age of steam begins, in heavy riveted iron. Nothing in it needs electricity: the &eBoiler&r burns coal or coke and makes steam, and the &eBlowing Engine&r turns steam into Compressed Air."
 		""
-		"It makes steel the way steel works made it in the 19th century: crush the ore, bake fine ore into sinter, make coke from coal, smelt pig iron in the blast furnace and blow its carbon out with air in the &6Bessemer Converter&r, the gate machine of this stage."
+		"It makes steel the way steel works made it in the 19th century: crush the ore, bake fine ore into sinter, make coke from coal, smelt pig iron in the blast furnace and blow its carbon out with air in the &eBessemer Converter&r. At the end of this stage the steel and the first electricity go into the &6Orbital Anchor&r, which calls the ship."
 		""
 		"From now on the casings of a formed machine join up, and a casing may be replaced by a &ehatch&r."
 		""
@@ -960,7 +960,7 @@
 		""
 		"The chain: the &eBall Mill&r grinds bauxite into a slurry, the &eLeaching Plant&r dissolves alumina hydrate out of it, the &eCalciner&r burns it into alumina, and the &6Electrolytic Cell&r, the gate machine of this stage, splits it into aluminium."
 		""
-		"The machines are built from &eSteel Casing&r, and their controllers need &eInsulated Copper Wire&r: build the &eCable Coater&r first. Its rubber comes from the Vulcanizer of stage 4. The Fab Core guide book shows each machine in 3D."
+		"The machines are built from &eSteel Casing&r, and their controllers need &eInsulated Copper Wire&r: build the &eCable Coater&r first, with the &ePower Regulator&r the ship sent you. Its rubber comes from the Vulcanizer of stage 4. The Fab Core guide book shows each machine in 3D."
 		""
 		"{\"text\":\"» Guide: Aluminium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/aluminium.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
@@ -1166,7 +1166,7 @@
 		""
 		"The &eCable Coater&r sheathes copper wire in rubber: four Copper Wire and one Vulcanized Rubber from stage 4 give four Insulated Copper Wire in 5 seconds, at 64 FE/t."
 		""
-		"Build it first: the controller of every other electric machine needs two &eInsulated Copper Wire&r."
+		"Its controller takes the &ePower Regulator&r from the first capsule. Build it first: the controller of every other electric machine needs two &eInsulated Copper Wire&r."
 		""
 		"It is 5 × 2 × 2 blocks of Steel Casing."
 		""
@@ -4487,7 +4487,7 @@
 		""
 		"A comparator, two redstone, a Pressure Gauge and three iron plates make the &eRedstone Control Module&r."
 		""
-		"The Blast Furnace and the Bessemer Converter need it now, the Cable Coater and the Calciner in stage 5."
+		"The Blast Furnace and the Bessemer Converter need it now, then the Orbital Anchor takes several, and in stage 5 the Calciner."
 		""
 		"{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
@@ -5769,4 +5769,37 @@
 		"{\"text\":\"» Guide: Air Separator\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/air_separator.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
 	quest.667407C61ACCE0B7.quest_subtitle: "Compressed Air → argon"
+	quest.683D9CBB094AEB2B.quest_subtitle: "Gate machine of stage 4"
+	quest.683D9CBB094AEB2B.quest_desc: [
+		"The archive has kept these plans under lock until now. There is current on the ground, so there is somebody to call."
+		""
+		"The &6Orbital Anchor&r stands on a plate of 21 × 21 blocks. Almost all of it is &eStone Bricks&r and &eLight Gray Concrete&r; only the core and the footings take 44 &eSteel Casing&r. The mast is built from Create's Metal Girders or from Iron Bars, with a Redstone Lamp at the tip."
+		""
+		"Choose a place under open sky, near your Jumbo Dynamo. The Anchor stays there for good and grows in later stages. The rest of the plate is yours to build on."
+		""
+		"{\"text\":\"» Guide: Orbital Anchor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/orbital_anchor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+	]
+	quest.2DB16C292F47DB50.title: "Signal"
+	quest.2DB16C292F47DB50.quest_subtitle: "Somebody is down here"
+	quest.2DB16C292F47DB50.quest_desc: [
+		"One steady tone, sent upward until the ship has measured where it comes from. She has had time. She has had nothing but time."
+		""
+		"Bring 32 &eSteel Beams&r, 16 &eCopper Coils&r, 8 &eMagnetic Steel Rods&r and 4 &eRedstone Control Modules&r: press &eDeliver&r on the Anchor's screen, or use an Item Input Hatch."
+		""
+		"Then charge it with 50M FE, at no less than 1,024 FE/t. For that, put an &eEnergy Input Hatch&r into its core: a Steel Casing and a Mekanism Basic Universal Cable. One Jumbo Dynamo needs about 40 minutes, two need 20. What is charged stays charged."
+		""
+		"Check this off when the ship has answered."
+		""
+		"{\"text\":\"» Guide: Orbital Anchor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/orbital_anchor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+	]
+	quest.21CDD9FC888A6BDE.quest_subtitle: "The first supply capsule"
+	quest.21CDD9FC888A6BDE.quest_desc: [
+		"She answered. Something is falling."
+		""
+		"The capsule lands 150 to 300 blocks away. The Anchor's screen tells you roughly where. Walk there and look for the column of smoke."
+		""
+		"Inside is a &ePower Regulator&r, made in a workshop you do not have. It opens &6Stage 5: Aluminium&r. Later you need a second one: the Anchor calls another capsule for 5M FE, as often as you ask."
+		""
+		"{\"text\":\"» Guide: Orbital Anchor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/orbital_anchor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+	]
 }

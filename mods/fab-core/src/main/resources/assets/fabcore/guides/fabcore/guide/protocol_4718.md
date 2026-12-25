@@ -45,7 +45,8 @@ and has to be beaten into shape. From here on, muscle is not enough.
 
 **4. Steel and steam.** Air blown through molten iron burns out what makes it brittle. Steam drives the hammers, and
 near the end of this age a dynamo turns for the first time. On that evening there will be electric light on this planet.
-Look up. If they could see you, they would see it.
+Look up. If they could see you, they would see it. So give them something to see: with the first current, raise the
+mast of the [Orbital Anchor](machines/orbital_anchor.md).
 
 **5. Aluminium.** It lies in ordinary earth, and no fire will free it. Only current can. The engines that supply it burn
 oil that has waited underground for longer than anyone can tell.
@@ -65,7 +66,10 @@ crossed with patience, they give rubber and much else that this ground does not 
 
 ## The Orbital Anchor
 
-When it stands, it will need more power than everything you have built before put together. The archive recommends
+You do not build it at the end of the road. You build it along the way, and each age adds to it. The holds of the ship
+are full of parts this ground cannot make yet, and as soon as she knows where you are, she can send them down.
+
+When it stands complete, it will need more power than everything you have built before put together. The archive recommends
 fusion. A great many engines will do as well.
 
 First the Anchor finds the ship and calls her. Then its field takes hold. Then the *Fabrica* comes down, slowly, for the

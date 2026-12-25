@@ -1386,6 +1386,26 @@ def cable_coater():
     return c
 
 
+def orbital_anchor():
+    """A dish aimed at the sky, seen from the side, with its feed glowing amber, and the arcs of its call above it."""
+    c = Controller('orbital_anchor', 171)
+    industrial(c, 5)
+    c.noise('dish', 10, 3, ['#d9dde2', '#c8cdd4'])
+    c.noise('mount', 6, 6, ['#6a7078', '#747a83'])
+    c.flat('feed', 2, 2, '#ffb84d')
+    c.flat('arc', 8, 1, '#ffd98a')
+    c.f('foot', 5, 2, 11, 3.4, 1.4, 'mount')
+    c.f('post', 7.2, 3, 8.8, 6.4, 1.2, 'mount')
+    c.f('dish_bottom', 6, 5.6, 10, 6.8, 1.8, 'dish')
+    c.f('dish_left', 3.4, 6.4, 6.4, 7.6, 1.8, 'dish', rot=22.5)
+    c.f('dish_right', 9.6, 6.4, 12.6, 7.6, 1.8, 'dish', rot=-22.5)
+    c.f('feed_arm', 7.7, 6.8, 8.3, 9, 1.2, 'mount')
+    c.f('feed', 7.2, 8.8, 8.8, 10.2, 1.6, 'feed', glow=12)
+    for k, (v, w) in enumerate(((11.2, 2), (12.6, 3), (14, 4))):
+        c.f(f'arc_{k}', 8 - w, v, 8 + w, v + 0.6, 0.8, 'arc', glow=12)
+    return c
+
+
 def polymerization_reactor():
     """A tall stirred reactor: the vessel with a sight glass showing the pale rubber crumb, the stirrer motor on top."""
     c = Controller('polymerization_reactor', 134)
@@ -1637,7 +1657,7 @@ MACHINES = {f.__name__: f for f in (
     arc_furnace, carbon_oven, resin_reactor, siemens_reactor, crystal_puller, autoclave,
     coagulation_vat, rubber_mixing_mill, vulcanizer, cable_coater, polymerization_reactor,
     assembler, wafer_saw, lapping_machine, oxidation_furnace, spin_coater, lithography_stepper, wet_bench,
-    ion_implanter, sputter_chamber, packaging_line)}
+    ion_implanter, sputter_chamber, packaging_line, orbital_anchor)}
 
 if __name__ == '__main__':
     args = sys.argv[1:]

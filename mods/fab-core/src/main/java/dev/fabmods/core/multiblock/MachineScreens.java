@@ -110,6 +110,7 @@ public final class MachineScreens {
     /** The machine's screen; {@code stylesheets} are those of its MBD2 UI, Fab Core's comes after them. */
     public static UI create(MBDMachine machine, List<Stylesheet> stylesheets) {
         UIElement root = element("fab-machine");
+        root.addClass("fab-" + machine.getDefinition().id().getPath().replace('_', '-')); // to style one machine
         MachinePanels.State settings = new MachinePanels.State();
         root.addChild(header(machine, settings));
 
@@ -382,7 +383,7 @@ public final class MachineScreens {
     }
 
     /** Shows or hides an element (by the property {@code display}; LDLib2's setDisplay needs its layout engine's classes). */
-    static void show(UIElement element, boolean shown) {
+    public static void show(UIElement element, boolean shown) {
         element.lss("display", shown ? "flex" : "none", StyleOrigin.INLINE);
     }
 

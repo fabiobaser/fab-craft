@@ -1,6 +1,7 @@
 package dev.fabmods.core;
 
 import com.mojang.logging.LogUtils;
+import dev.fabmods.core.anchor.OrbitalAnchor;
 import dev.fabmods.core.compat.create.KineticColumns;
 import dev.fabmods.core.compat.create.ShaftInputs;
 import dev.fabmods.core.compat.emi.recipedump.RecipeDump;
@@ -65,6 +66,7 @@ public class FabCore {
         MachineSettings.register();
         MachineDefaults.register();
         MachineRotation.register();
+        OrbitalAnchor.register();
         dev.fabmods.core.ae2.MeHatches.register();
         if (ModList.get().isLoaded("create")) {
             KineticColumns.register();

@@ -8,7 +8,7 @@ item_ids:
   - fabcore:electrolytic_cell
 since: "0.10.0"
 since_sections:
-  Crafting: "0.22.0"
+  Crafting: "0.30.0"
 ---
 
 # Electrolytic Cell
@@ -40,6 +40,9 @@ of FE. While it works, the anodes move, the bath glows along the edges of the cr
 ## Crafting
 
 <RecipeFor id="electrolytic_cell" />
+
+The <ItemLink id="fabcore:power_regulator" /> comes from the ship: call a second capsule with the
+[Orbital Anchor](orbital_anchor.md).
 
 ## Building it
 

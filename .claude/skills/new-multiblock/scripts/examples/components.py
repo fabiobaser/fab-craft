@@ -23,6 +23,8 @@ ITEMS = {
     'gearbox': 'Gearbox', 'gasket': 'Gasket', 'pressure_valve': 'Pressure Valve', 'pressure_gauge': 'Pressure Gauge',
     'small_piston': 'Small Piston', 'small_heat_exchanger': 'Small Heat Exchanger',
     'redstone_control_module': 'Redstone Control Module',
+    # from the Orbital Anchor's first capsule (no recipe)
+    'power_regulator': 'Power Regulator',
     # stage 5
     'conductor': 'Conductor', 'resistor': 'Resistor', 'capacitor': 'Capacitor', 'vacuum_tube': 'Vacuum Tube',
     'phenolic_board': 'Phenolic Board', 'analog_circuit': 'Analog Circuit', 'copper_coil': 'Copper Coil',

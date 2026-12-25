@@ -8,7 +8,7 @@ item_ids:
   - fabcore:cable_coater
 since: "0.15.0"
 since_sections:
-  Crafting: "0.22.0"
+  Crafting: "0.30.0"
 ---
 
 # Cable Coater
@@ -29,6 +29,9 @@ The Cable Coater runs on electricity (FE). While it works, its two reels turn.
 ## Crafting
 
 <RecipeFor id="cable_coater" />
+
+The <ItemLink id="fabcore:power_regulator" /> cannot be made on the ground. It comes down in the first capsule of the
+[Orbital Anchor](orbital_anchor.md).
 
 Build it first: the controller of every other electric machine needs two <ItemLink id="fabcore:insulated_copper_wire" />.
 
@@ -66,6 +69,6 @@ the outside, and each block keeps its own pattern. The controller in front shows
 |---|---|---|---|
 | 4 <ItemLink id="ftbmaterials:copper_wire" /> + <ItemLink id="fabcore:vulcanized_rubber" /> | 4 <ItemLink id="fabcore:insulated_copper_wire" /> | 5 s | 64 FE/t |
 
-Before: [Vulcanizer](vulcanizer.md)
+Before: [Vulcanizer](vulcanizer.md), [Orbital Anchor](orbital_anchor.md)
 
 Production lines: [Rubber](../lines/rubber.md)

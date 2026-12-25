@@ -153,6 +153,44 @@
   gap-all: 2;
 }
 
+// the Orbital Anchor (anchor/AnchorScreen): deliveries, charge and capsules one below the other
+.fab-orbital-anchor .fab-body {
+  height: 98;
+}
+
+.fab-anchor-row {
+  flex-direction: row;
+  align-items: center;
+  gap-all: 3;
+}
+
+.fab-anchor-delivery {
+  align-items: center;
+  gap-all: 1;
+}
+
+.fab-anchor-bar {
+  width: 180;
+  height: 8;
+}
+
+.fab-anchor-bar .__progress-bar_bar-container__ {
+  background: built-in(ui-mc:RECT_2);
+  padding-all: 1;
+}
+
+.fab-anchor-bar .__progress-bar_bar__ {
+  background: rect(#e0a030);
+}
+
+.fab-anchor-bar .__progress-bar_label__ {
+  display: none;
+}
+
+.fab-anchor-row .fab-mode {
+  width: 44;
+}
+
 // zone 6: info strip
 .fab-info {
   flex-direction: row;

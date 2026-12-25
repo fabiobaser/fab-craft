@@ -70,7 +70,8 @@ item_ids:
   - fabcore:quantum_circuit
 since: "0.23.0"
 since_sections:
-  "Which machine needs which components?": "0.27.0"
+  "From the ship": "0.30.0"
+  "Which machine needs which components?": "0.30.0"
 ---
 
 # Components
@@ -166,6 +167,15 @@ Every circuit is a board with parts on it. The digital circuits also need chips.
 | <ItemImage id="fabcore:advanced_digital_circuit" /> | Advanced Digital Circuit | Assembler: Epoxy Board, 2 Digital Circuits, Processing Unit, 4 Memory Chips | 7 |
 | <ItemImage id="fabcore:quantum_circuit" /> | Quantum Circuit | Assembler: Epoxy Board, 2 Quantum Chips, Processing Unit, UV Emitter, 2 Advanced Digital Circuits | 7 |
 
+## From the ship
+
+Some parts need a workshop that is still in orbit. The [Orbital Anchor](machines/orbital_anchor.md) calls them down, one
+in each supply capsule. They have no recipe.
+
+| | Item | Used in | Stage |
+|---|---|---|---|
+| <ItemImage id="fabcore:power_regulator" /> | Power Regulator | [Cable Coater](machines/cable_coater.md), [Electrolytic Cell](machines/electrolytic_cell.md) | 4 |
+
 ## Parts of the chip production
 
 | | Item | Made from | Stage |
@@ -200,8 +210,10 @@ The controllers of the machines from stage 4 on take these components. Each mach
 | Boiler, Blowing Engine, Jaw Crusher, Steam Hammer, Coking Oven, Sinter Plant, Rubber Mixing Mill, Vulcanizer | Iron Bolts, Spring, Pressure Gauge | 4 |
 | Blast Furnace, Bessemer Converter | Redstone Control Module, Pressure Gauge | 4 |
 | Jumbo Dynamo | Copper Coils, Magnetic Steel Rod, Gearbox, Pressure Gauge | 4 |
-| Cable Coater, Ball Mill, Leaching Plant, Calciner, Extrusion Press | Gearbox, Pressure Valve, Small Piston, Small Heat Exchanger, Redstone Control Module, Motor | 5 |
-| Electrolytic Cell | Vacuum Tubes as rectifiers | 5 |
+| Orbital Anchor | Redstone Control Module, 2 Copper Coils; more for its first phase | 4 |
+| Cable Coater | Power Regulator, Gearbox | 5 |
+| Ball Mill, Leaching Plant, Calciner, Extrusion Press | Gearbox, Pressure Valve, Small Piston, Small Heat Exchanger, Redstone Control Module, Motor | 5 |
+| Electrolytic Cell | Power Regulator, Vacuum Tubes as rectifiers | 5 |
 | Assembler | Analog Circuit, Motors, Conveyor Module | 5 |
 | Magnet Separator, Slag Furnace, Chlorinator, Kroll Reactor, Rolling Mill, Polymerization Reactor, Arc Furnace, Flotation Cell | Analog Circuit, with Motors, Pumps, Pressure Valves, Small Heat Exchangers, Copper Coils or a Conveyor Module | 6 |
 | Vacuum Remelter | Analog Circuit, 2 Pumps | 6 |

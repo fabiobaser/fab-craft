@@ -755,6 +755,23 @@ def circuits():
     }
 
 
+def power_regulator():
+    """What the ship sends in the first capsule: too clean for anything made on the ground. A white housing with
+    cooling fins, two copper terminals and a cyan core."""
+    i = Icon()
+    white = Mat('#dfe3e8')
+    i.capsule(3.5, 3, 3.5, 5, 1.2, Mat('#c8743a'))
+    i.capsule(10.5, 3, 10.5, 5, 1.2, Mat('#c8743a'))
+    i.box(1, 3, 14, 14, 3, white)
+    for x in (2, 4, 8, 10):
+        i.rect(x, 7, x, 13, Mat('#8f98a4'))
+    i.rect(5, 7, 7, 13, DARK_STEEL)
+    i.rect(5, 8, 7, 12, Mat('#38d8e8', glow=True))
+    i.put(6, 9, (235, 255, 255))
+    i.put(6, 10, (200, 250, 255))
+    return i
+
+
 def draw_all():
     icons = {
         'iron_bolts': iron_bolts(), 'spring': spring(), 'gearbox': gearbox(), 'gasket': gasket(),
@@ -775,7 +792,7 @@ def draw_all():
         'processing_unit': chip(TYPE_COLOURS['processor'], True), 'quantum_chip': chip(TYPE_COLOURS['quantum'], True),
         'phosphorus': pile(['#c63a2c', '#b8301f', '#d64a38'], '#ff8a70'),
         'boric_acid': pile(['#eeeee6', '#e2e2da', '#f8f8f2'], '#ffffff'),
-        'boron': boron(),
+        'boron': boron(), 'power_regulator': power_regulator(),
     }
     icons.update(circuits())
     for t, c in TYPE_COLOURS.items():

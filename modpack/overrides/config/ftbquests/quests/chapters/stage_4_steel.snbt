@@ -931,5 +931,67 @@
 			x: 12.5d
 			y: -1.0d
 		}
+		{
+			dependencies: [
+				"2C7E41B80D5A9F36"
+				"3FFEF6C5F44EBEF8"
+			]
+			id: "683D9CBB094AEB2B"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				count: 32
+				id: "1C57A1CF73B3257E"
+				item: {
+					count: 1
+					id: "minecraft:light_gray_concrete"
+				}
+				type: "item"
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "76574865D10402C4"
+				item: { count: 1, id: "fabcore:orbital_anchor" }
+				type: "item"
+			}]
+			x: 35.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["683D9CBB094AEB2B"]
+			icon: {
+				id: "minecraft:redstone_lamp"
+			}
+			id: "2DB16C292F47DB50"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "5D024417C8A30409"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "4B7A662507BCE6C7"
+				type: "checkmark"
+			}]
+			x: 37.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2DB16C292F47DB50"]
+			id: "21CDD9FC888A6BDE"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "194E419AD2D4522E"
+				type: "xp"
+				xp: 150
+			}]
+			tasks: [{
+				id: "6BBA28F218A65791"
+				item: { count: 1, id: "fabcore:power_regulator" }
+				type: "item"
+			}]
+			x: 40.0d
+			y: -2.5d
+		}
 	]
 }
