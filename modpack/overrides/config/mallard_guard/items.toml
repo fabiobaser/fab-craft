@@ -1,0 +1,16 @@
+#Mallard Guard config format revision.
+# Default: 149
+# Range: > 0
+configRevision = 149
+
+[shields]
+	#Shield Defaults: every value shields guard with unless they set their own, as key=value;key=value.
+	values = "reduction=100;blocks=8;breakDamage=20;pushback=120;recoil=25;parryReturn=0;perfectReturn=0;cone=90;coneReach=5;conePush=35;stun=30"
+
+[emptyHand]
+	#Values of the empty hand that differ from the Default Values. guard=1 lets it guard.
+	values = "blocks=2;breakDamage=5;movement=85"
+
+[items]
+	#One entry per item with its own values: mod:item[key=value;@damage_type=1]. guard=1 or guard=0 switches it on or off. Only changed values are stored; an entry that can't be read is skipped.
+	values = []

@@ -1,0 +1,306 @@
+#Mallard Guard config format revision.
+# Default: 149
+# Range: > 0
+configRevision = 149
+
+	[global.parrying]
+		#Perfect Window: Ticks at the start of the parry window that count as perfect. 0 turns perfect parries off. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 2
+		# Range: 0 ~ 10
+		perfectTicks = 2
+		#Parry Window: Total time to catch a hit, including perfect timing. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 6
+		# Range: 1 ~ 10
+		parryTicks = 6
+		#Recharge: Wait before another parry attempt. Regular parries halve it; perfect parries reset it. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 10
+		# Range: 1 ~ 60
+		rechargeTicks = 10
+		#Follow-Up Parries: How long a successful parry keeps catching more hits. 0 turns it off. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 5
+		# Range: 0 ~ 20
+		followUpTicks = 5
+		#Facing Angle: Width of the parry cone around where you look. 360° covers every direction. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 90
+		# Range: 0 ~ 360
+		facingAngle = 90
+		#Parry Mode: Hold keeps the window open only while the key is held. Tap opens the whole window from one press. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 1
+		# Range: 0 ~ 1
+		parryMode = 1
+
+	[global.blocking]
+		#Block Reduction: Damage prevented by a held block. 100% prevents it all. 0 turns it off. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 50
+		# Range: 0 ~ 100
+		reduction = 50
+		#Blocks Before Break: Blocked hits before the guard breaks. 0 allows unlimited blocks. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 5
+		# Range: 0 ~ 10
+		blocksBeforeBreak = 5
+		#Damage Before Break: Blocked damage before the guard breaks, each hit counted in full. The guard breaks at this or the block count, whichever comes first. 0 turns this limit off. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 15
+		# Range: 0 ~ 200
+		damageBeforeBreak = 15
+		#Guard Break Recharge: Wait after a guard break before guarding again. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 80
+		# Range: 1 ~ 200
+		breakRechargeTicks = 80
+		#Block Deflect: Chance that a held block deflects a projectile. 0 turns it off. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 0
+		# Range: 0 ~ 100
+		deflectChance = 0
+		#Guard Movement: Movement speed while guarding. 100% is normal speed. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 55
+		# Range: 0 ~ 100
+		movement = 55
+
+	[global.knockback]
+		#Attacker Knockback: How far a parry pushes the attacker. 0 turns it off. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 80
+		# Range: 0 ~ 200
+		attackerKnockback = 80
+		#Defender Recoil: How far a parry pushes you back. 0 turns it off. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 80
+		# Range: 0 ~ 200
+		defenderRecoil = 80
+		#Perfect Knockback: Knockback of a perfect parry compared with a regular one. 0 turns it off. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 100
+		# Range: 0 ~ 300
+		perfectKnockback = 100
+
+	[global.health]
+		#Parry Healing: Hearts a perfect parry heals; regular parries heal half. 0 turns it off. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 0
+		# Range: 0 ~ 5
+		parryHealingHearts = 0
+		#Retaliation Basis: Damage Taken returns a share of the damage you parried. Weapon Damage returns your guarding item's full hit, up to the retaliation cap. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 0
+		# Range: 0 ~ 1
+		retaliationBasis = 0
+		#Regular Retaliation: Share of the parried damage returned to the attacker. 0 turns it off. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 0
+		# Range: 0 ~ 200
+		regularRetaliation = 0
+		#Perfect Retaliation: Share of the perfect-parried damage returned to the attacker. Shields deal it to everything in their cone. 0 turns it off. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 50
+		# Range: 0 ~ 200
+		perfectRetaliation = 50
+
+	[global.whenParried]
+		#Stun Length: How long a parried attacker can't move, attack or guard. 0 turns it off. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 15
+		# Range: 0 ~ 60
+		stunTicks = 15
+		#Guard Break Length: How long a parried attacker can't guard. 0 turns it off. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 15
+		# Range: 0 ~ 60
+		guardBreakTicks = 15
+
+	[global.durability]
+		#Parry Durability: Share of the item's durability used by a regular parry. 0 turns it off. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 2
+		# Range: 0 ~ 100
+		parryWear = 2
+		#Perfect Durability: Share of the item's durability used by a perfect parry. 0 turns it off. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 1
+		# Range: 0 ~ 100
+		perfectWear = 1
+		#Block Durability: Share of the item's durability used by a blocked hit. 0 turns it off. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 4
+		# Range: 0 ~ 100
+		blockWear = 4
+
+	[global.damageSources]
+		#Projectile Parry: Parry projectiles. Regular parries send them forward; perfect parries send them back. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 1
+		# Range: 0 ~ 2
+		projectiles = 1
+		#Explosion Parry: Parry explosion damage. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 1
+		# Range: 0 ~ 2
+		explosions = 1
+		#Fall Parry: Parry falls while looking down. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 1
+		# Range: 0 ~ 2
+		fall = 1
+		#Fall Launch: Launch after a fall parry, carrying your horizontal momentum. Perfect parries launch twice as far. 0 turns it off. Every item that isn't a shield guards with it unless it sets its own.
+		# Default: 20
+		# Range: 0 ~ 200
+		fallLaunch = 20
+		#Block Projectiles: A held block reduces projectile damage it doesn't deflect. Every item that isn't a shield guards with it unless it sets its own.
+		blockProjectiles = true
+		#Block Explosions: A held block reduces explosion damage. Every item that isn't a shield guards with it unless it sets its own.
+		blockExplosions = true
+		#Damage types whose parry rule differs from the built-in one, as damage_type_id=1 or =0, separated by commas. Configure in game.
+		sources = ""
+
+[rules]
+	#Allow parries.
+	parry = true
+	#Keep guarding after the parry window while the key is held. Off lowers guard after a parry and disables held blocking.
+	block = true
+	#Tools Guard By Default: which tools guard unless you switch them, using the Default Values. 0: attack-damage tools without a use action. 1: all attack-damage tools. 2: none. Shields guard unless switched off.
+	# Default: 0
+	# Range: 0 ~ 2
+	eligibilityMode = 0
+	#Extra item IDs, #tags, @mod namespaces, or ID/tag keywords using shield mechanics. Built-in shields and blocking items are detected automatically.
+	shieldItems = ""
+	#Item IDs, #tags, @mod namespaces, or ID/tag keywords excluded from shield recognition.
+	shieldBlacklist = ""
+	#Boss entity IDs or #entity tags that perfect shield parries can stun. Other bosses are immune.
+	stunnableBosses = ""
+	#Maximum damage one parry returns to each target. 0 removes the cap.
+	# Default: 25
+	# Range: 0 ~ 1000
+	retaliationCap = 25
+
+	[rules.conditions]
+		#An item with an active cooldown can't guard. Another eligible hand still can.
+		cooldownPreventsGuard = true
+		#Guarding waits until the attack swing has fully recharged.
+		attackCooldownPreventsGuard = true
+		#Food and drinks in either hand take priority over guarding.
+		consumablePriority = true
+
+	[rules.hands]
+		#Guarding hand: 0 Random, 1 Off-Hand, 2 Main-Hand. Falls back to the other eligible hand.
+		# Default: 2
+		# Range: 0 ~ 2
+		parryHandPriority = 2
+		#When a shield is available: 0 Random, 1 Prefer Shield, 2 Prefer Main-Hand, 3 Shield Key.
+		# Default: 1
+		# Range: 0 ~ 3
+		shieldParryPriority = 1
+		#Crouching guards with the off-hand whenever it can, overriding every other hand priority.
+		forceCrouchOffhand = true
+
+	[rules.fall]
+		#Blast size after parrying a fall of more than ten blocks. 0 turns it off.
+		# Default: 100
+		# Range: 0 ~ 200
+		blastStrength = 100
+		#Let the long-fall blast break terrain.
+		blastBreaksBlocks = true
+
+	[rules.stun]
+		#Only perfect parries stun with the shield stun. Off lets regular parries stun too.
+		perfectOnly = true
+		#Only shields and shield-type items stun with the shield stun. Off lets any guarding item stun.
+		shieldOnly = false
+
+[world]
+	#Volume of guard sounds in this world, before each player's own volumes. 0 mutes them.
+	# Default: 100
+	# Range: 0 ~ 100
+	masterVolume = 100
+	#World volume of tool and weapon parries, regular and perfect. 0 mutes it.
+	# Default: 100
+	# Range: 0 ~ 100
+	toolParryVolume = 100
+	#World volume of hits blocked with a tool or weapon. 0 mutes it.
+	# Default: 100
+	# Range: 0 ~ 100
+	toolBlockVolume = 100
+	#World volume of shield parries, regular and perfect. 0 mutes it.
+	# Default: 100
+	# Range: 0 ~ 100
+	shieldParryVolume = 100
+	#World volume of shield blocks. 0 mutes it.
+	# Default: 100
+	# Range: 0 ~ 100
+	shieldBlockVolume = 100
+	#World volume of fall and empty-hand parries, regular and perfect. 0 mutes it.
+	# Default: 100
+	# Range: 0 ~ 100
+	fallParryVolume = 100
+	#Show world particles on parries. Blocks create none.
+	parryEffects = true
+
+[clientEnforcement]
+	#Apply server chosen client defaults when players connect and lock the categories turned on in Overrides.
+	enabled = false
+	#Client categories editable after receiving server defaults: 1 world particles, 2 HUD icons, 4 audio, 8 screen effects, 16 animations, 32 experimental Punchy poses, 64 particle colors.
+	# Default: 0
+	# Range: 0 ~ 127
+	dontEnforceMask = 0
+	#Client defaults shared by the server; changed in the Overrides category of the settings screen.
+	defaults = "1,1,1,3,10,85,0,0,0,0,0,1,100,65,0,65,2,0,2,4,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,400,350,400,400,0,0,0,97,0,1,400,186,110,200,101,30,1,0,200,8,0,1,1,0,0,0,1,17,13,-28,7,-14,74,-3,34,3,38,28,-39,0,0,0,36,-7,-19,120,360,4,200,1,91,10,-30,22,-6,-10,26,21,-20,16,-21,-18,0,0,0,55,9,13,120,360,4,200,1,-10,100,-12,-23,11,54,-22,36,-10,31,-5,-46,0,0,0,38,-29,11,120,360,4,200,0,68,19,-24,4,-33,80,-18,-9,3,-26,25,-6,0,0,0,24,180,10,120,360,4,200,1,4,3,-58,-15,-12,51,-26,3,25,-28,24,-20,0,0,0,0,-8,10,120,360,4,200,1,100,100,100,100,4,1,100,100,100,100,9,1,100,100,100,100,5,1,100,100,100,100,5,1,100,100,100,100,6,50,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,75,50,0,85,16770762,16757103,13684944,100,4,200,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,200,30,30,8,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,65,12,8,0,4,0,0,6,5000,5000,6,90,0,0,0,0,0,0,10,0,0,0,100,100,1,8,45,25,100,65,100,65,100,100,0,0,100,50,4,100,100,150,100,125,25,65"
+
+[mobs]
+	#Allow whitelisted non-boss humanoids with eligible weapons or shields to guard. Empty hands, bows and crossbows do not qualify.
+	enabled = false
+	#Scales all chance-based mob guard decisions, including rush and repeat guard. 100% uses normal chances; 50% halves them; 0 prevents new decisions. Gear chance and timing are independent.
+	# Default: 100
+	# Range: 0 ~ 100
+	guardDifficulty = 100
+	#Landed damaging combat hits needed for a pressure-based guarding attempt. Does not limit approach or tactical guarding. The hit that triggers the stance still deals damage; the mob can parry subsequent attacks.
+	# Default: 1
+	# Range: 1 ~ 3
+	hitsBeforeGuard = 1
+	#Perfect timing at the start of each mob stance. Remaining stance time is regular parry. 0 disables perfect.
+	# Default: 15
+	# Range: 0 ~ 20
+	perfectTicks = 15
+	#Maximum rush after a successful mob parry; ends after one melee attempt. 0 disables rushing.
+	# Default: 20
+	# Range: 0 ~ 40
+	counterTicks = 20
+	#Chance to raise guard on the first close approach to a target, within the randomly chosen approach distance. Scaled by mob guard difficulty. 0 disables.
+	# Default: 100
+	# Range: 0 ~ 100
+	approachChance = 100
+	#Chance per scheduled combat decision (every 2-4 seconds) to begin tactical guarding. Scaled by difficulty and limited by its cooldown. 0 disables.
+	# Default: 100
+	# Range: 0 ~ 100
+	tacticalChance = 100
+	#Maximum tactical stance duration, randomly 1 second through this value. One continuous parry window; no repeated raises.
+	# Default: 2
+	# Range: 1 ~ 10
+	tacticalMaxSeconds = 2
+	#Wait after the reserved tactical stance end before another tactical attempt.
+	# Default: 100
+	# Range: 20 ~ 1200
+	tacticalCooldownTicks = 100
+	#Only these exact entity IDs can guard. Of them, vanilla zombies, skeletons, piglins, vindicators and pillagers can also receive generated gear. Comma-separated; bosses remain excluded. Empty means none.
+	whitelist = "minecraft:skeleton,minecraft:zombie,minecraft:piglin,minecraft:zombified_piglin,minecraft:bogged,minecraft:husk"
+	#Return damage on regular mob parries using the regular server multiplier. Shield regular parries return no damage.
+	regularRetaliation = true
+	#Return damage on perfect mob parries using the perfect server multiplier, or shield retaliation for shields.
+	perfectRetaliation = true
+	#Movement speed retained while a mob guards. Independent of player guarding speed. 100% causes no guard slowdown; 0% prevents deliberate movement.
+	# Default: 100
+	# Range: 0 ~ 100
+	guardMovement = 100
+	#Random close-approach trigger distance from 1 block through this maximum.
+	# Default: 3
+	# Range: 1 ~ 5
+	approachDistance = 3
+	#Maximum approach or pressure stance duration, randomly 1 second through this value. One continuous parry window.
+	# Default: 2
+	# Range: 1 ~ 10
+	approachMaxSeconds = 2
+	#Chance to rush after a successful parry, scaled by difficulty. Otherwise the mob lowers guard or attempts one follow-up stance.
+	# Default: 100
+	# Range: 0 ~ 100
+	rushChance = 100
+	#Chance to add assigned equipment to a fresh whitelisted vanilla humanoid. Only empty slots are filled; weapons, shields and armor a mob spawned with stay. Independent of Difficulty.
+	# Default: 50
+	# Range: 0 ~ 100
+	gearChance = 50
+	#Allowed mob spawn equipment. IDs, #tags, @mods and ! exceptions use the shared assignment rules. Only usable equipment enters the gear pool.
+	gearWhitelist = "minecraft:leather_helmet,minecraft:leather_chestplate,minecraft:leather_leggings,minecraft:leather_boots,minecraft:chainmail_helmet,minecraft:chainmail_chestplate,minecraft:chainmail_leggings,minecraft:chainmail_boots,minecraft:iron_helmet,minecraft:iron_chestplate,minecraft:iron_leggings,minecraft:iron_boots,minecraft:golden_helmet,minecraft:golden_chestplate,minecraft:golden_leggings,minecraft:golden_boots,minecraft:diamond_helmet,minecraft:diamond_chestplate,minecraft:diamond_leggings,minecraft:diamond_boots,minecraft:wooden_sword,minecraft:wooden_pickaxe,minecraft:wooden_shovel,minecraft:wooden_hoe,minecraft:stone_sword,minecraft:stone_pickaxe,minecraft:stone_shovel,minecraft:stone_hoe,minecraft:iron_sword,minecraft:iron_pickaxe,minecraft:iron_shovel,minecraft:iron_hoe,minecraft:golden_sword,minecraft:golden_pickaxe,minecraft:golden_shovel,minecraft:golden_hoe,minecraft:diamond_sword,minecraft:diamond_pickaxe,minecraft:diamond_shovel,minecraft:diamond_hoe"
+	#Disallowed mob spawn equipment; overrides the whitelist. Items absent from the whitelist are not generated.
+	gearBlacklist = ""
+	#Hottest color of mob parry particles: new Flying Sparks, tracers and the impact.
+	# Default: 16777215
+	# Range: 0 ~ 16777215
+	tracerStartColor = 16777215
+	#Middle color of mob parry particles: Flying Sparks cool into it, Spark Debris start from it.
+	# Default: 16777215
+	# Range: 0 ~ 16777215
+	tracerMiddleColor = 16777215
+	#Final color of mob parry particles: debris, tracers and the impact cool toward it.
+	# Default: 16777215
+	# Range: 0 ~ 16777215
+	tracerEndColor = 16777215

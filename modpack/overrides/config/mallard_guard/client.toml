@@ -1,0 +1,587 @@
+#Mallard Guard config format revision.
+# Default: 149
+# Range: > 0
+configRevision = 149
+
+[display]
+	#Show the parry shield at its configured HUD position.
+	hud = true
+	#Animate the guard icon: a ready outline and parry flashes. Tool blocks flash red, shield blocks emit a short white echo, and the darker icon trembles with repeating echoes while held.
+	shieldEffects = true
+	#Brief white screen flash after parries. Meme flash always uses a full white flash. Blocks never flash.
+	screenFlash = true
+	#When on, the ordinary white screen flash occurs only on perfect parries. Meme flash still shows a white flash for either parry.
+	perfectOnlyFlash = false
+	#Show one of four full-screen meme images alongside a local meme clip. Both start with the white parry flash after hitlag; the image holds 0.5 seconds and fades over 0.2 seconds. Blocks never trigger it.
+	memeFlash = false
+	#A brief grayscale flash lasting as long as the configured hitlag.
+	# Default: 0
+	# Range: 0 ~ 1
+	impactFrames = 0
+	#When enabled, only perfect parries show the grayscale impact image. Regular parries skip it.
+	impactPerfectOnly = true
+	#Brightness of the captured impact image; adjust inside the live preview.
+	# Default: 400
+	# Range: 0 ~ 400
+	impactBrightness = 400
+	#Contrast of the captured impact image; adjust inside the live preview.
+	# Default: 350
+	# Range: 0 ~ 400
+	impactContrast = 350
+	#Darkening of edges in the captured impact image; adjust inside the live preview.
+	# Default: 400
+	# Range: 0 ~ 400
+	impactEdges = 400
+	#Fine roughness in the captured impact image; adjust inside the live preview.
+	# Default: 400
+	# Range: 0 ~ 400
+	impactGrain = 400
+	#RGB channel separation in your still impact image. 0 disables it. Adjust in the preview.
+	# Default: 400
+	# Range: 0 ~ 400
+	impactChromatic = 400
+	#Independent brightness when a mob perfectly parries you; used with Adapt off.
+	# Default: 186
+	# Range: 0 ~ 400
+	mobImpactBrightness = 186
+	#Independent mob impact contrast, with Adapt off.
+	# Default: 110
+	# Range: 0 ~ 400
+	mobImpactContrast = 110
+	#Independent mob impact edge strength, with Adapt off.
+	# Default: 200
+	# Range: 0 ~ 400
+	mobImpactEdges = 200
+	#Independent mob impact grain, with Adapt off.
+	# Default: 101
+	# Range: 0 ~ 400
+	mobImpactGrain = 101
+	#Independent mob impact RGB separation, with Adapt off.
+	# Default: 30
+	# Range: 0 ~ 400
+	mobImpactChromatic = 30
+	#Mob impact images follow your own impact settings. Turn off to customize them independently.
+	mobImpactAdapt = true
+	#Invert the mob impact image, independently of Adapt.
+	mobImpactInvert = false
+	#Animated RGB separation after parries. Smoothly expands and settles. 0 disables it.
+	# Default: 200
+	# Range: 0 ~ 200
+	chromaticIntensity = 200
+	#Duration of animated RGB separation; changing duration also changes animation speed.
+	# Default: 8
+	# Range: 1 ~ 40
+	chromaticTicks = 8
+	#Only perfect parries trigger animated RGB separation when enabled. Off applies it to both parry types.
+	chromaticPerfectOnly = false
+	#Also separate HUD color channels. Off processes the world view before HUD drawing.
+	chromaticHud = true
+	#Regular parry freeze duration, in ticks.
+	#Used when Perfect Only is disabled. 0 disables regular hitlag and impact feedback.
+	# Default: 1
+	# Range: 0 ~ 30
+	regularHitlagTicks = 1
+	#Perfect parry local freeze duration in ticks. 20 ticks = one second. Impact Frame occurs inside this freeze; 0 disables hitlag.
+	# Default: 3
+	# Range: 0 ~ 30
+	hitlagTicks = 3
+	#Strength of the brief screen flash, as a percentage. 0 disables it.
+	# Default: 10
+	# Range: 0 ~ 100
+	flashStrength = 10
+	#Perfect-parry camera shake strength. 0 disables motion. Regular strength has its own setting.
+	# Default: 85
+	# Range: 0 ~ 100
+	shakeStrength = 85
+	#Shake your view after a parry.
+	# Default: 1
+	# Range: 0 ~ 1
+	cameraShakeEnabled = 1
+	#Add a colored fringe around the edges of your view.
+	# Default: 1
+	# Range: 0 ~ 1
+	chromaticEnabled = 1
+	#Briefly freeze your view on a parry impact.
+	# Default: 1
+	# Range: 0 ~ 1
+	hitlagEnabled = 1
+	#Only perfect parries freeze your view.
+	# Default: 0
+	# Range: 0 ~ 1
+	hitlagPerfectOnly = 0
+	#Show this part of the icon animation.
+	# Default: 0
+	# Range: 0 ~ 1
+	icon0Component0 = 0
+	#Show this part of the icon animation.
+	# Default: 1
+	# Range: 0 ~ 1
+	icon0Component1 = 1
+	#Show this part of the icon animation.
+	# Default: 1
+	# Range: 0 ~ 1
+	icon0Component2 = 1
+	#Show this part of the icon animation.
+	# Default: 0
+	# Range: 0 ~ 1
+	icon1Component0 = 0
+	#Show this part of the icon animation.
+	# Default: 1
+	# Range: 0 ~ 1
+	icon1Component1 = 1
+	#Show this part of the icon animation.
+	# Default: 1
+	# Range: 0 ~ 1
+	icon1Component2 = 1
+	#Show this part of the icon animation.
+	# Default: 1
+	# Range: 0 ~ 1
+	icon1Component3 = 1
+	#Show this part of the icon animation.
+	# Default: 0
+	# Range: 0 ~ 1
+	icon2Component0 = 0
+	#Show this part of the icon animation.
+	# Default: 1
+	# Range: 0 ~ 1
+	icon2Component1 = 1
+	#Show this part of the icon animation.
+	# Default: 1
+	# Range: 0 ~ 1
+	icon2Component2 = 1
+	#Show this part of the icon animation.
+	# Default: 1
+	# Range: 0 ~ 1
+	icon2Component3 = 1
+	#Show this part of the icon animation.
+	# Default: 1
+	# Range: 0 ~ 1
+	icon3Component0 = 1
+	#Show this part of the icon animation.
+	# Default: 1
+	# Range: 0 ~ 1
+	icon3Component1 = 1
+	#Show this part of the icon animation.
+	# Default: 1
+	# Range: 0 ~ 1
+	icon3Component2 = 1
+	#Show this part of the icon animation.
+	# Default: 1
+	# Range: 0 ~ 1
+	icon3Component3 = 1
+	#Show this part of the icon animation.
+	# Default: 1
+	# Range: 0 ~ 1
+	icon4Component0 = 1
+	#Show this part of the icon animation.
+	# Default: 1
+	# Range: 0 ~ 1
+	icon4Component2 = 1
+	#Invert the impact image colors.
+	# Default: 0
+	# Range: 0 ~ 1
+	playerImpactInvert = 0
+	#Brightness of the regular-parry flash.
+	# Default: 10
+	# Range: 0 ~ 100
+	regularFlashIntensity = 10
+	#Camera shake strength after a regular parry. Zero shows it on perfect parries only.
+	# Default: 65
+	# Range: 0 ~ 100
+	regularShakeStrength = 65
+	#Perfect-parry camera shake lifetime. 0 disables it.
+	# Default: 12
+	# Range: 0 ~ 40
+	perfectShakeTicks = 12
+	#Regular-parry camera shake lifetime. 0 disables it.
+	# Default: 8
+	# Range: 0 ~ 40
+	regularShakeTicks = 8
+	#Only perfect parries shake the camera.
+	# Default: 0
+	# Range: 0 ~ 1
+	shakePerfectOnly = 0
+	#How long regular-parry color separation lasts.
+	# Default: 4
+	# Range: 1 ~ 40
+	regularChromaticTicks = 4
+	#Position of the shield icon.
+	# Default: 6
+	# Range: 0 ~ 9
+	iconAnchor = 6
+	#Horizontal position of the shield icon.
+	# Default: 5000
+	# Range: 0 ~ 10000
+	iconX = 5000
+	#Vertical position of the shield icon.
+	# Default: 5000
+	# Range: 0 ~ 10000
+	iconY = 5000
+	#Space between the icon and nearby HUD elements or screen edges.
+	# Default: 6
+	# Range: 0 ~ 80
+	iconGap = 6
+	#Size of the shield icon and its reactions.
+	# Default: 90
+	# Range: 50 ~ 200
+	iconSize = 90
+	#Overall strength of every icon reaction. 0 turns them off.
+	# Default: 100
+	# Range: 0 ~ 200
+	hudStrength = 100
+	#How often a parry shows a meme instead of the regular white flash.
+	# Default: 100
+	# Range: 1 ~ 100
+	memeFlashChance = 100
+	#How strongly your view sways the way the sparks fly. 0 turns it off.
+	# Default: 100
+	# Range: 0 ~ 100
+	cameraMotion = 100
+
+	[display.stunEcho]
+		#Show afterimages around stunned entities.
+		# Default: 1
+		# Range: 0 ~ 1
+		enabled = 1
+		#How long the afterimage lasts, up to the stun duration.
+		# Default: 8
+		# Range: 0 ~ 200
+		ticks = 8
+		#Visibility of the stun afterimage. 0 turns it off.
+		# Default: 45
+		# Range: 0 ~ 100
+		opacity = 45
+		#How far the afterimage spreads from the entity.
+		# Default: 25
+		# Range: 0 ~ 200
+		expansion = 25
+
+[animation]
+	#Punchy's walking and sprint arm animations were automatically disabled once. You may re-enable them in Punchy's menu; Mallard Guard will not override later edits.
+	punchyMovementDefaultsApplied = false
+	#Whether the automatic Shield Expansion Item Only Mode notice has appeared on this client.
+	shieldExpansionNoticeShown = false
+	#Whether the Simply Swords keybind notice has already appeared in chat on this client.
+	simplySwordsNoticeShown = false
+	#Show the simple blocking pose on yourself and other guarding players and humanoid mobs. Off hides this pose for everyone on your client; server guard mechanics do not change.
+	thirdPersonGuardPose = true
+	#Show first-person guard animations: the edited animations with Punchy, otherwise the plain built-in pose. Shields use their own pose.
+	firstPersonGuardPose = true
+	#Use Mallard Guard's plain built-in guard pose instead of the edited animations.
+	# Default: 0
+	# Range: 0 ~ 1
+	firstPersonSimpleMode = 0
+
+[audio]
+	#Your own master playback level for Mallard Guard sounds, including the meme clip. 100% is the recorded level before other volume settings; 0% mutes it.
+	# Default: 100
+	# Range: 0 ~ 100
+	masterVolume = 100
+	#Your playback volume for tool and weapon parries, regular and perfect; multiplied by the master level.
+	# Default: 65
+	# Range: 0 ~ 100
+	parryVolume = 65
+	#Your playback volume for shield blocks; multiplied by the master level.
+	# Default: 65
+	# Range: 0 ~ 100
+	blockVolume = 65
+	#Your playback volume for shield parries, regular and perfect; multiplied by the master level.
+	# Default: 65
+	# Range: 0 ~ 100
+	shieldParryVolume = 65
+	#Your playback volume for fall and empty-hand parries, regular and perfect; multiplied by the master level.
+	# Default: 65
+	# Range: 0 ~ 100
+	fallParryVolume = 65
+	#Your playback volume for the meme flash clip; multiplied by the master level.
+	# Default: 100
+	# Range: 0 ~ 100
+	memeVolume = 100
+	#Your playback volume for hits blocked with a tool or weapon; multiplied by the master level.
+	# Default: 65
+	# Range: 0 ~ 100
+	toolBlockVolume = 65
+
+[particles]
+	#Amount of sparks, debris and tracers. Perfect parries add 20%. 0 turns them off.
+	# Default: 100
+	# Range: 0 ~ 300
+	intensity = 100
+
+	[particles.flyingSparks]
+		#Regular-parry spark amount as a percentage of 100 sparks. Zero disables regular-parry sparks.
+		# Default: 2
+		# Range: 0 ~ 200
+		baseIntensity = 2
+		#Extra percentage of the selected amount per intercepted damage point. Zero disables damage scaling. Counts are capped at 512 per burst; projectile hits use an estimate when exact damage is unavailable.
+		# Default: 2
+		# Range: 0 ~ 100
+		damageScaling = 2
+		#Particle size. Zero hides this particle type.
+		# Default: 75
+		# Range: 0 ~ 200
+		size = 75
+		#How much spark sizes vary. Zero gives them all the same size.
+		# Default: 50
+		# Range: 0 ~ 100
+		sizeVariance = 50
+		#How long particles last.
+		# Default: 30
+		# Range: 1 ~ 80
+		lifetimeTicks = 30
+		#Show this particle effect.
+		# Default: 1
+		# Range: 0 ~ 1
+		enabled = 1
+
+	[particles.dotStreaks]
+		#Regular-parry spark debris amount as a percentage of 100 debris sparks. Zero disables regular-parry spark debris.
+		# Default: 4
+		# Range: 0 ~ 200
+		baseIntensity = 4
+		#Extra percentage of the selected debris amount per intercepted damage point. Zero disables scaling. Flying Sparks and Spark Debris share the burst and active budgets.
+		# Default: 2
+		# Range: 0 ~ 100
+		damageScaling = 2
+		#Particle size. Zero hides this particle type.
+		# Default: 85
+		# Range: 0 ~ 200
+		size = 85
+		#How long particles last.
+		# Default: 30
+		# Range: 1 ~ 80
+		lifetimeTicks = 30
+		#Show this particle effect.
+		# Default: 1
+		# Range: 0 ~ 1
+		enabled = 1
+
+	[particles.shootingSparks]
+		#Base amount. 100% produces 100 tracer heads; 0% disables Spark Tracers completely.
+		# Default: 4
+		# Range: 0 ~ 200
+		baseIntensity = 4
+		#Increase amount per damage point: 10% × 5 damage adds 50%. 0% adds nothing. All particles share burst and active head caps.
+		# Default: 2
+		# Range: 0 ~ 100
+		damageScaling = 2
+		#Hottest color: new Flying Sparks, Spark Tracers and the Center Impact.
+		# Default: 16770762
+		# Range: 0 ~ 16777215
+		startColor = 16770762
+		#Flying Sparks cool into it and Spark Debris start from it.
+		# Default: 16757103
+		# Range: 0 ~ 16777215
+		middleColor = 16757103
+		#Spark Debris, Spark Tracers and the Center Impact cool toward it.
+		# Default: 13684944
+		# Range: 0 ~ 16777215
+		endColor = 13684944
+		#Particle size. Zero hides this particle type.
+		# Default: 100
+		# Range: 0 ~ 200
+		overallSize = 100
+		#How long tracer tails last.
+		# Default: 4
+		# Range: 1 ~ 4
+		trailTicks = 4
+		#How long particles last.
+		# Default: 8
+		# Range: 1 ~ 80
+		lifetimeTicks = 8
+		#Show this particle effect.
+		# Default: 1
+		# Range: 0 ~ 1
+		enabled = 1
+
+	[particles.centerImpact]
+		#Size of the impact star.
+		# Default: 200
+		# Range: 0 ~ 200
+		size = 200
+		#How long the impact animation lasts. Longer plays more slowly.
+		# Default: 14
+		# Range: 1 ~ 40
+		durationTicks = 14
+		#Only perfect parries show the impact ring.
+		# Default: 1
+		# Range: 0 ~ 1
+		ringPerfectOnly = 1
+		#How far the impact ring spreads.
+		# Default: 200
+		# Range: 0 ~ 200
+		ringSize = 200
+		#Show this particle effect.
+		# Default: 1
+		# Range: 0 ~ 1
+		enabled = 1
+
+	[particles.bloom]
+		#Glow around parry particles. Zero turns it off.
+		# Default: 10
+		# Range: 0 ~ 200
+		strength = 10
+
+	[particles.parryFlash]
+		#A round flash of light at the point of the parry, larger on perfect parries.
+		# Default: 0
+		# Range: 0 ~ 1
+		enabled = 0
+		#Size of the Legacy Flash.
+		# Default: 100
+		# Range: 0 ~ 200
+		size = 100
+		#Opacity of the Legacy Flash at its brightest.
+		# Default: 50
+		# Range: 0 ~ 100
+		opacity = 50
+		#How long the Legacy Flash lasts.
+		# Default: 4
+		# Range: 1 ~ 20
+		durationTicks = 4
+
+	[experimental.guardStrain]
+		#How dark the edges of your view get when a hit lands on your guard.
+		# Default: 100
+		# Range: 0 ~ 200
+		dimming = 100
+		#How far your view narrows after your guard breaks.
+		# Default: 150
+		# Range: 0 ~ 200
+		breakZoom = 150
+		#How strongly colours split after your guard breaks.
+		# Default: 100
+		# Range: 0 ~ 200
+		breakChromatic = 100
+		#How long the dimming and the narrowing last.
+		# Default: 125
+		# Range: 25 ~ 200
+		duration = 125
+		#How long after your guard breaks the narrowing and the heartbeat come.
+		# Default: 25
+		# Range: 0 ~ 40
+		breakDelayTicks = 25
+
+	[shieldReactions.parry]
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 1
+		# Range: 0 ~ 1
+		enabled = 1
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 100
+		# Range: 0 ~ 200
+		expansion = 100
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 100
+		# Range: 0 ~ 200
+		shake = 100
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 100
+		# Range: 0 ~ 200
+		flash = 100
+		#Reaction lifetime in ticks. 20 ticks = one second.
+		# Default: 4
+		# Range: 1 ~ 40
+		duration = 4
+
+	[shieldReactions.perfect]
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 1
+		# Range: 0 ~ 1
+		enabled = 1
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 100
+		# Range: 0 ~ 200
+		expansion = 100
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 100
+		# Range: 0 ~ 200
+		shake = 100
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 100
+		# Range: 0 ~ 200
+		flash = 100
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 100
+		# Range: 0 ~ 200
+		echo = 100
+		#Reaction lifetime in ticks. 20 ticks = one second.
+		# Default: 9
+		# Range: 1 ~ 40
+		duration = 9
+
+	[shieldReactions.block]
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 1
+		# Range: 0 ~ 1
+		enabled = 1
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 100
+		# Range: 0 ~ 200
+		expansion = 100
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 100
+		# Range: 0 ~ 200
+		shake = 100
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 100
+		# Range: 0 ~ 200
+		flash = 100
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 100
+		# Range: 0 ~ 200
+		echo = 100
+		#Reaction lifetime in ticks. 20 ticks = one second.
+		# Default: 5
+		# Range: 1 ~ 40
+		duration = 5
+
+	[shieldReactions.guardBreak]
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 1
+		# Range: 0 ~ 1
+		enabled = 1
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 100
+		# Range: 0 ~ 200
+		expansion = 100
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 100
+		# Range: 0 ~ 200
+		shake = 100
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 100
+		# Range: 0 ~ 200
+		flash = 100
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 100
+		# Range: 0 ~ 200
+		echo = 100
+		#Reaction lifetime in ticks. 20 ticks = one second.
+		# Default: 5
+		# Range: 1 ~ 40
+		duration = 5
+
+	[shieldReactions.recharge]
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 1
+		# Range: 0 ~ 1
+		enabled = 1
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 100
+		# Range: 0 ~ 200
+		expansion = 100
+		#Reaction control. 100% retains the default effect; 0 disables this component.
+		# Default: 100
+		# Range: 0 ~ 200
+		flash = 100
+		#Reaction lifetime in ticks. 20 ticks = one second.
+		# Default: 6
+		# Range: 1 ~ 40
+		duration = 6
+
+[debug]
+	#Local diagnostic flags, set from the Diagnostics page. 16384 is the master switch; without it nothing is logged.
+	# Default: 0
+	# Range: 0 ~ 32767
+	logging = 0

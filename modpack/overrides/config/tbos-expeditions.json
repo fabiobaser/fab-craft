@@ -1,0 +1,61 @@
+{
+  "expeditions": {
+    "_about": "Memory Keys, Fracture Tiers and the Remember-or-Forget reward loop.",
+    "max_tier": 20,
+    "health_per_tier": 0.1,
+    "damage_per_tier": 0.05,
+    "reward_per_tier": 0.12,
+    "reward_per_heat": 0.15,
+    "momentum_per_floor": 0.25,
+    "renown_room": 15,
+    "renown_warden": 40,
+    "renown_boss": 120,
+    "hourglass_seconds": 480,
+    "hourglass_renown_bonus": 0.25,
+    "party_radius": 24,
+    "valor_fraction": 0.25,
+    "dimmed_key_on_failure": true,
+    "recollections": true,
+    "recollect_once_per_structure": true,
+    "key_recipe": true
+  },
+  "distortions": {
+    "_about": "Heat modifiers chosen on a Memory Key. Each active Distortion adds one Heat.",
+    "fortified_health": 0.3,
+    "tyrannical_health": 0.4,
+    "tyrannical_damage": 0.15,
+    "bolster_radius": 10.0,
+    "bolster_seconds": 10,
+    "volatile_damage": 4.0,
+    "volatile_radius": 3.0,
+    "haunt_seconds": 30
+  },
+  "codex": {
+    "_about": "Renown levels and Insights. Level L to L+1 costs level_base + level_step * L Renown.",
+    "max_level": 30,
+    "level_base": 150,
+    "level_step": 50,
+    "free_respec": true
+  },
+  "weekly": {
+    "_about": "The Weekly Recollection: one fixed-seed key per player per week (weeks start Monday 00:00 UTC).",
+    "enabled": true,
+    "min_tier": 6,
+    "max_tier": 10,
+    "distortions": 2
+  },
+  "relics": {
+    "_about": "Relic gear recovered from floor bosses and wardens.",
+    "enabled": true,
+    "announce_epic": true,
+    "iron_until_tier": 6,
+    "diamond_until_tier": 13,
+    "remnant_from_tier": 10
+  },
+  "party": {
+    "_about": "The /party system and party frames.",
+    "max_size": 4,
+    "invite_seconds": 60,
+    "frames": true
+  }
+}

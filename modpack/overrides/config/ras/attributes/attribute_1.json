@@ -1,0 +1,15 @@
+{
+  "display_name": "Vitality : ",
+  "description": "Base Health: 20.0 (10 hearts). Each point adds 1.0 Health (+0.5 heart). Default max level: 500.",
+  "cmd_to_exc": [
+    "/attribute @s minecraft:max_health base set [param(1.0)]"
+  ],
+  "on_level_event": "effect give @s minecraft:instant_health 2 3",
+  "tip_to_display": "§7Represents your overall durability. §7More health means you can survive longer in battle",
+  "init_val_attribute": 20.0,
+  "max_level": 500.0,
+  "base_value_per_point": 1.0,
+  "lock": false,
+  "enabled": true,
+  "icon_path": "screens/att_1.png"
+}
