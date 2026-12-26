@@ -54,6 +54,16 @@ The modpack's technology follows a plan by material in seven stages, each opened
 - **Open:** the magnesium loop: the Leaching Plant makes the first magnesium chloride, the Kroll Reactor gives it back, the Electrolytic Cell splits it into magnesium and chlorine.
 - **Open:** the energy of a recipe is not drawn on its recipe page.
 
+## Expeditions and magic
+
+Concept with bosses, items and shortcuts: [artifact](https://claude.ai/artifact/JBae6Fbkavq8Ya3Pjv3Bga).
+
+- Fighting and exploring are required to progress, and the player has to gear up for them. Before, nothing made anyone leave the factory (Fabio, 2026-12-26).
+- **Planned:** five required gates: the Bessemer Converter and each of the four phases of the Orbital Anchor need something from outside the factory.
+- **Open (Claude's proposal):** a Breeze Rod for the Bessemer Converter, one boss trophy out of a list for each phase, and for phases 2 and 3 also an item from a magic mod. Whether one magic mod of the player's choice is enough or all five are required is not decided.
+- **Open:** no boss has been seen in the modpack yet; they are tried with the gear of their stage before the gates are built.
+- The gates belong in the modpack (KubeJS), not in Fab Core, which runs without these mods: an unknown item in the Anchor's settings stops the Anchor.
+
 ## Rubber
 
 - The modpack's first rubber comes from the Rubber Dandelion of Fab Crops ([its design](../../../fab-crops/docs/DESIGN.md#fab-core-integration)); this ties the two mods together. All rubber items, Latex included, are in Fab Core, which does not depend on Fab Crops.
