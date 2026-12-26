@@ -76,6 +76,10 @@ tasks.register('exportModpack', Zip) {
     archiveFileName = "${packName.replace(' ', '-')}-${packVersion}.zip"
     destinationDirectory = layout.buildDirectory.dir('modpack')
     from(writeExportManifest)
-    from('overrides') { into 'overrides' }
+    from('overrides') {
+        into 'overrides'
+        // the EMI search history, and which shader is on: personal, and also in .gitignore
+        exclude 'config/emisearchplus-history.json', 'config/iris.properties'
+    }
     ownMods.each { mod -> from(mod.tasks.named('jar')) { into 'overrides/mods' } }
 }
