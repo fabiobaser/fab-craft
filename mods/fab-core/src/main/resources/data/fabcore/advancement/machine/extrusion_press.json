@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:extrusion_press"
+    }
+  ],
+  "parent": "fabcore:machine/electrolytic_cell",
+  "display": {
+    "icon": {
+      "id": "fabcore:extrusion_press"
+    },
+    "title": {
+      "translate": "block.fabcore.extrusion_press"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.extrusion_press.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:extrusion_press"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:wooden_sluice"
+    }
+  ],
+  "parent": "fabcore:machine/stamp_mill",
+  "display": {
+    "icon": {
+      "id": "fabcore:wooden_sluice"
+    },
+    "title": {
+      "translate": "block.fabcore.wooden_sluice"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.wooden_sluice.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:wooden_sluice"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:packaging_line"
+    }
+  ],
+  "parent": "fabcore:machine/sputter_chamber",
+  "display": {
+    "icon": {
+      "id": "fabcore:packaging_line"
+    },
+    "title": {
+      "translate": "block.fabcore.packaging_line"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.packaging_line.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:packaging_line"
+      }
+    }
+  }
+}

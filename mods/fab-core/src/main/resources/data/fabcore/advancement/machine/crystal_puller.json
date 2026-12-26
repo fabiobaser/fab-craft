@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:crystal_puller"
+    }
+  ],
+  "parent": "fabcore:machine/siemens_reactor",
+  "display": {
+    "icon": {
+      "id": "fabcore:crystal_puller"
+    },
+    "title": {
+      "translate": "block.fabcore.crystal_puller"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.crystal_puller.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:crystal_puller"
+      }
+    }
+  }
+}

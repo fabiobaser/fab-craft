@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:crucible_furnace"
+    }
+  ],
+  "parent": "fabcore:machine/smelting_pit",
+  "display": {
+    "icon": {
+      "id": "fabcore:crucible_furnace"
+    },
+    "title": {
+      "translate": "block.fabcore.crucible_furnace"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.crucible_furnace.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:crucible_furnace"
+      }
+    }
+  }
+}

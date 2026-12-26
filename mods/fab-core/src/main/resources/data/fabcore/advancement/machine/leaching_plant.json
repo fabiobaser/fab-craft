@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:leaching_plant"
+    }
+  ],
+  "parent": "fabcore:machine/ball_mill",
+  "display": {
+    "icon": {
+      "id": "fabcore:leaching_plant"
+    },
+    "title": {
+      "translate": "block.fabcore.leaching_plant"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.leaching_plant.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:leaching_plant"
+      }
+    }
+  }
+}

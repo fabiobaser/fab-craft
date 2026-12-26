@@ -5,13 +5,25 @@ The FTB Quests files are in `modpack/overrides/config/ftbquests/quests`, the con
 ## Quest book
 
 - One chapter per stage in the group "Tech Stages", linear progression. A chapter opens with the gate machine of the stage before; stages 5, 6 and 7 open with the Power Regulator, the Heat Regulator and the Process Computer out of the capsules of the [Orbital Anchor](orbital-anchor.md).
-- Very detailed: one quest per multiblock (task: the controller), per intermediate product, and per building block and hatch. The technical components have no quests of their own; the guide book page Components covers them (their leftover quest texts were deleted at the user's word).
+- Very detailed: one quest per multiblock (tasks: the controller, then the formed machine), per intermediate product, and per building block and hatch. The technical components have no quests of their own; the guide book page Components covers them (their leftover quest texts were deleted at the user's word).
 - Dependencies follow the recipes, transitively reduced. A dependency on another chapter goes through a quest link. Lines should not cross where the dependencies allow it.
 - Rewards are helper items and some XP, never a controller.
 - The rubber of stage 2 and the Mixing Mill and Vulcanizer of stage 4 are required.
 - EMI's recipe keys work over task and reward buttons and the "Valid items" list, not over the quests of the chapter map.
 - Quest IDs must fit a signed 64-bit number (first hex digit 0–7): FTB Quests replaces larger ones and drops the dependencies on them.
 - **Open:** texts and rewards of stages 5–7 and the chip production; the reconstructed dependencies of stages 1–4; the remaining crossings (2 in stage 4, 1 in stage 7, one line past the Motor in stage 5), which the dependencies force.
+
+## Advancements
+
+Fabio wants advancements, because they steer the quests better than items do. What no item shows (a formed machine, a phase of the Orbital Anchor, the landing) is an advancement of Fab Core (`data/fabcore/advancement`), and the quest has an advancement task. How it is done is Claude's choice:
+
+- A machine does not know its builder, so players near it count. It is looked at once a second, not only when it forms: so machines of existing worlds count as soon as their owner is near.
+- The controller stays a task beside the formed machine, for EMI's recipe keys. Only the Orbital Anchor's quest has the controller alone, because its reward is building material; the quest Signal needs it formed.
+- An old checkmark task keeps its ID when it becomes an advancement task, and FTB Quests remembers finished quests, so nothing finished opens again.
+- Ordinary machines show no message of their own, because the quest book already shows one. Gate machines and the Anchor do.
+- Mekanism's reactors and turbine still count by their item.
+- **Open:** whether the landing also gives an item.
+- **Open:** the advancement tab and the changed quests are not yet seen in the modpack.
 
 ## Controller recipes
 
@@ -24,7 +36,7 @@ The FTB Quests files are in `modpack/overrides/config/ftbquests/quests`, the con
 ## Power
 
 - Power has three stages: electricity from steam (the Jumbo Dynamo, see [stages.md](stages.md#the-steam-stage-4)), then MDG as the big midgame from stage 5 to 7, then the Fusion Reactor of Mekanism Generators as a variation for the endgame. Quest book and guide cover it, with MDG's oil refinery line. Order and gating (KubeJS `power.js`: bigger machines need components of later stages) are Claude's proposal, accepted by the user.
-- FTB Quests cannot check a structure, so formed machines have checkmark tasks.
+- MDG has no event for its formed machines, so its advancement comes when a player forms or right-clicks one. One that stood before 0.33.0 needs that click.
 - **Open (Claude's proposals, not answered yet):** Mekanism's Heat Generator moves behind stage 5; the Fission Reactor is needed only for the polonium of the Fusion Reactor; MDG's steam turbine gets parts of stage 7; Powah stays out.
 - **Open:** the V12 differs from the Inline-6 only in the quest book (same blocks). MDG's further refinery units are not in the quest book. The quests of the gated machines do not depend on Turbine Blades or Lightweight Frames.
 - Not yet seen in game: the chapter Power and the changed recipes.

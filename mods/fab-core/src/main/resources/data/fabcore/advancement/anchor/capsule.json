@@ -1,0 +1,42 @@
+{
+  "parent": "fabcore:anchor/signal",
+  "display": {
+    "icon": {
+      "id": "fabcore:supply_capsule"
+    },
+    "title": {
+      "translate": "advancements.fabcore.anchor.capsule.title"
+    },
+    "description": {
+      "translate": "advancements.fabcore.anchor.capsule.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "opened": {
+      "trigger": "fabcore:capsule_opened"
+    },
+    "has_component": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fabcore:power_regulator",
+              "fabcore:heat_regulator",
+              "fabcore:process_computer"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "opened",
+      "has_component"
+    ]
+  ]
+}

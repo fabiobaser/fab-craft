@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:sputter_chamber"
+    }
+  ],
+  "parent": "fabcore:machine/ion_implanter",
+  "display": {
+    "icon": {
+      "id": "fabcore:sputter_chamber"
+    },
+    "title": {
+      "translate": "block.fabcore.sputter_chamber"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.sputter_chamber.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:sputter_chamber"
+      }
+    }
+  }
+}

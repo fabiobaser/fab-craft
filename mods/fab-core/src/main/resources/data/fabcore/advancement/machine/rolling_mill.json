@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:rolling_mill"
+    }
+  ],
+  "parent": "fabcore:machine/vacuum_remelter",
+  "display": {
+    "icon": {
+      "id": "fabcore:rolling_mill"
+    },
+    "title": {
+      "translate": "block.fabcore.rolling_mill"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.rolling_mill.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:rolling_mill"
+      }
+    }
+  }
+}

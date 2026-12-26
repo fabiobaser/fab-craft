@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:coking_oven"
+    }
+  ],
+  "parent": "fabcore:machine/boiler",
+  "display": {
+    "icon": {
+      "id": "fabcore:coking_oven"
+    },
+    "title": {
+      "translate": "block.fabcore.coking_oven"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.coking_oven.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:coking_oven"
+      }
+    }
+  }
+}

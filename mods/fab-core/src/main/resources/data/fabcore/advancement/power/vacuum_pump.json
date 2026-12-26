@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanismdieselgenerators"
+    }
+  ],
+  "parent": "fabcore:power/vacuum_column",
+  "display": {
+    "icon": {
+      "id": "mekanismdieselgenerators:controller_utilities"
+    },
+    "title": {
+      "translate": "machine.mekanismdieselgenerators.vacuum_pump"
+    },
+    "description": {
+      "translate": "advancements.fabcore.power.vacuum_pump.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "mekanismdieselgenerators:vacuum_pump"
+      }
+    }
+  }
+}

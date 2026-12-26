@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:roasting_kiln"
+    }
+  ],
+  "parent": "fabcore:machine/edge_runner_mill",
+  "display": {
+    "icon": {
+      "id": "fabcore:roasting_kiln"
+    },
+    "title": {
+      "translate": "block.fabcore.roasting_kiln"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.roasting_kiln.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:roasting_kiln"
+      }
+    }
+  }
+}

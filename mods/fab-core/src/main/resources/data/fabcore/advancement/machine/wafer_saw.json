@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:wafer_saw"
+    }
+  ],
+  "parent": "fabcore:machine/crystal_puller",
+  "display": {
+    "icon": {
+      "id": "fabcore:wafer_saw"
+    },
+    "title": {
+      "translate": "block.fabcore.wafer_saw"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.wafer_saw.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:wafer_saw"
+      }
+    }
+  }
+}

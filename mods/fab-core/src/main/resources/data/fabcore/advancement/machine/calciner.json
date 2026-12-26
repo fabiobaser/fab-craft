@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:calciner"
+    }
+  ],
+  "parent": "fabcore:machine/leaching_plant",
+  "display": {
+    "icon": {
+      "id": "fabcore:calciner"
+    },
+    "title": {
+      "translate": "block.fabcore.calciner"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.calciner.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:calciner"
+      }
+    }
+  }
+}

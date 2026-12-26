@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:jaw_crusher"
+    }
+  ],
+  "parent": "fabcore:machine/boiler",
+  "display": {
+    "icon": {
+      "id": "fabcore:jaw_crusher"
+    },
+    "title": {
+      "translate": "block.fabcore.jaw_crusher"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.jaw_crusher.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:jaw_crusher"
+      }
+    }
+  }
+}

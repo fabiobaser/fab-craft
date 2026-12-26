@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:ion_implanter"
+    }
+  ],
+  "parent": "fabcore:machine/wet_bench",
+  "display": {
+    "icon": {
+      "id": "fabcore:ion_implanter"
+    },
+    "title": {
+      "translate": "block.fabcore.ion_implanter"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.ion_implanter.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:ion_implanter"
+      }
+    }
+  }
+}

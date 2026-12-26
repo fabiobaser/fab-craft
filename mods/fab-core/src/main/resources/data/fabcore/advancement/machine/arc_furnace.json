@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:arc_furnace"
+    }
+  ],
+  "parent": "fabcore:anchor/field",
+  "display": {
+    "icon": {
+      "id": "fabcore:arc_furnace"
+    },
+    "title": {
+      "translate": "block.fabcore.arc_furnace"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.arc_furnace.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:arc_furnace"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:blast_furnace"
+    }
+  ],
+  "parent": "fabcore:machine/sinter_plant",
+  "display": {
+    "icon": {
+      "id": "fabcore:blast_furnace"
+    },
+    "title": {
+      "translate": "block.fabcore.blast_furnace"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.blast_furnace.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:blast_furnace"
+      }
+    }
+  }
+}

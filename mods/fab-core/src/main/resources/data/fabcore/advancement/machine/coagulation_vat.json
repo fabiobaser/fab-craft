@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:coagulation_vat"
+    }
+  ],
+  "parent": "fabcore:machine/clay_kiln",
+  "display": {
+    "icon": {
+      "id": "fabcore:coagulation_vat"
+    },
+    "title": {
+      "translate": "block.fabcore.coagulation_vat"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.coagulation_vat.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:coagulation_vat"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:bessemer_converter"
+    }
+  ],
+  "parent": "fabcore:machine/blowing_engine",
+  "display": {
+    "icon": {
+      "id": "fabcore:bessemer_converter"
+    },
+    "title": {
+      "translate": "block.fabcore.bessemer_converter"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.bessemer_converter.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:bessemer_converter"
+      }
+    }
+  }
+}

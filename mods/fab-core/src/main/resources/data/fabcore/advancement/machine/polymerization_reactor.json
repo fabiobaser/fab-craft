@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:polymerization_reactor"
+    }
+  ],
+  "parent": "fabcore:anchor/field",
+  "display": {
+    "icon": {
+      "id": "fabcore:polymerization_reactor"
+    },
+    "title": {
+      "translate": "block.fabcore.polymerization_reactor"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.polymerization_reactor.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:polymerization_reactor"
+      }
+    }
+  }
+}

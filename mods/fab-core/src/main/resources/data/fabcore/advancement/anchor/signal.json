@@ -1,0 +1,25 @@
+{
+  "parent": "fabcore:machine/orbital_anchor",
+  "display": {
+    "icon": {
+      "id": "minecraft:redstone_lamp"
+    },
+    "title": {
+      "translate": "advancements.fabcore.anchor.signal.title"
+    },
+    "description": {
+      "translate": "advancements.fabcore.anchor.signal.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "fabcore:orbital_anchor",
+      "conditions": {
+        "phases": 1
+      }
+    }
+  }
+}

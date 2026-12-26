@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:jig_table"
+    }
+  ],
+  "parent": "fabcore:machine/washing_trommel",
+  "display": {
+    "icon": {
+      "id": "fabcore:jig_table"
+    },
+    "title": {
+      "translate": "block.fabcore.jig_table"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.jig_table.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:jig_table"
+      }
+    }
+  }
+}

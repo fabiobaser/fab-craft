@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:autoclave"
+    }
+  ],
+  "parent": "fabcore:machine/carbon_oven",
+  "display": {
+    "icon": {
+      "id": "fabcore:autoclave"
+    },
+    "title": {
+      "translate": "block.fabcore.autoclave"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.autoclave.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:autoclave"
+      }
+    }
+  }
+}

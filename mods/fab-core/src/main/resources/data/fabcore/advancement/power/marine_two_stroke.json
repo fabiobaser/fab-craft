@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanismdieselgenerators"
+    }
+  ],
+  "parent": "fabcore:power/wartsila",
+  "display": {
+    "icon": {
+      "id": "mekanismdieselgenerators:port_cold"
+    },
+    "title": {
+      "translate": "machine.mekanismdieselgenerators.marine6"
+    },
+    "description": {
+      "translate": "advancements.fabcore.power.marine_two_stroke.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "mekanismdieselgenerators:marine6"
+      }
+    }
+  }
+}

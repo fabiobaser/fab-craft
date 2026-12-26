@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:wet_bench"
+    }
+  ],
+  "parent": "fabcore:machine/lithography_stepper",
+  "display": {
+    "icon": {
+      "id": "fabcore:wet_bench"
+    },
+    "title": {
+      "translate": "block.fabcore.wet_bench"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.wet_bench.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:wet_bench"
+      }
+    }
+  }
+}

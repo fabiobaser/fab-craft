@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:jumbo_dynamo"
+    }
+  ],
+  "parent": "fabcore:machine/bessemer_converter",
+  "display": {
+    "icon": {
+      "id": "fabcore:jumbo_dynamo"
+    },
+    "title": {
+      "translate": "block.fabcore.jumbo_dynamo"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.jumbo_dynamo.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:jumbo_dynamo"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:stamp_mill"
+    }
+  ],
+  "parent": "fabcore:root",
+  "display": {
+    "icon": {
+      "id": "fabcore:stamp_mill"
+    },
+    "title": {
+      "translate": "block.fabcore.stamp_mill"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.stamp_mill.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:stamp_mill"
+      }
+    }
+  }
+}

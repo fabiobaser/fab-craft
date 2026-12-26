@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:washing_trommel"
+    }
+  ],
+  "parent": "fabcore:machine/clay_kiln",
+  "display": {
+    "icon": {
+      "id": "fabcore:washing_trommel"
+    },
+    "title": {
+      "translate": "block.fabcore.washing_trommel"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.washing_trommel.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:washing_trommel"
+      }
+    }
+  }
+}

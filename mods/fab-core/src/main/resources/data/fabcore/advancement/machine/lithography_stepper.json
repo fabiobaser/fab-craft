@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:lithography_stepper"
+    }
+  ],
+  "parent": "fabcore:machine/spin_coater",
+  "display": {
+    "icon": {
+      "id": "fabcore:lithography_stepper"
+    },
+    "title": {
+      "translate": "block.fabcore.lithography_stepper"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.lithography_stepper.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:lithography_stepper"
+      }
+    }
+  }
+}

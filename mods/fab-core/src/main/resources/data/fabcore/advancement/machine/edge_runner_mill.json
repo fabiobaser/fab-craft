@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:edge_runner_mill"
+    }
+  ],
+  "parent": "fabcore:machine/foundry",
+  "display": {
+    "icon": {
+      "id": "fabcore:edge_runner_mill"
+    },
+    "title": {
+      "translate": "block.fabcore.edge_runner_mill"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.edge_runner_mill.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:edge_runner_mill"
+      }
+    }
+  }
+}

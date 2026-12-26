@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanismdieselgenerators"
+    }
+  ],
+  "parent": "fabcore:power/distillation_column",
+  "display": {
+    "icon": {
+      "id": "mekanismdieselgenerators:controller_storage"
+    },
+    "title": {
+      "translate": "machine.mekanismdieselgenerators.storage_tank"
+    },
+    "description": {
+      "translate": "advancements.fabcore.power.storage_tank.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "mekanismdieselgenerators:storage_tank"
+      }
+    }
+  }
+}

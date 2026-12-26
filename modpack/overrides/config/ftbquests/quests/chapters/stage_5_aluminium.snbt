@@ -145,11 +145,19 @@
 				type: "xp"
 				xp: 50
 			}]
-			tasks: [{
-				id: "396B2724D96A44F0"
-				item: { count: 1, id: "fabcore:ball_mill" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "396B2724D96A44F0"
+					item: { count: 1, id: "fabcore:ball_mill" }
+					type: "item"
+				}
+				{
+					advancement: "fabcore:machine/ball_mill"
+					criterion: ""
+					id: "34C0CA5FAC6E306B"
+					type: "advancement"
+				}
+			]
 			x: 5.0d
 			y: 0.0d
 		}
@@ -166,11 +174,19 @@
 				type: "xp"
 				xp: 50
 			}]
-			tasks: [{
-				id: "0640847979581741"
-				item: { count: 1, id: "fabcore:leaching_plant" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "0640847979581741"
+					item: { count: 1, id: "fabcore:leaching_plant" }
+					type: "item"
+				}
+				{
+					advancement: "fabcore:machine/leaching_plant"
+					criterion: ""
+					id: "201EF0283EDA47A0"
+					type: "advancement"
+				}
+			]
 			x: 7.5d
 			y: 0.0d
 		}
@@ -201,11 +217,19 @@
 				type: "xp"
 				xp: 50
 			}]
-			tasks: [{
-				id: "5B5F50C1B43F0754"
-				item: { count: 1, id: "fabcore:calciner" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "5B5F50C1B43F0754"
+					item: { count: 1, id: "fabcore:calciner" }
+					type: "item"
+				}
+				{
+					advancement: "fabcore:machine/calciner"
+					criterion: ""
+					id: "6DF6E5950A4C9ACB"
+					type: "advancement"
+				}
+			]
 			x: 12.5d
 			y: 0.0d
 		}
@@ -259,11 +283,19 @@
 			}]
 			shape: "hexagon"
 			size: 2.0d
-			tasks: [{
-				id: "27823927C46D7595"
-				item: { count: 1, id: "fabcore:electrolytic_cell" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "27823927C46D7595"
+					item: { count: 1, id: "fabcore:electrolytic_cell" }
+					type: "item"
+				}
+				{
+					advancement: "fabcore:machine/electrolytic_cell"
+					criterion: ""
+					id: "7C954963A2E8C734"
+					type: "advancement"
+				}
+			]
 			x: 17.5d
 			y: 0.0d
 		}
@@ -297,11 +329,19 @@
 				type: "xp"
 				xp: 50
 			}]
-			tasks: [{
-				id: "0BA9769448E30E40"
-				item: { count: 1, id: "fabcore:extrusion_press" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "0BA9769448E30E40"
+					item: { count: 1, id: "fabcore:extrusion_press" }
+					type: "item"
+				}
+				{
+					advancement: "fabcore:machine/extrusion_press"
+					criterion: ""
+					id: "608D565BC204090C"
+					type: "advancement"
+				}
+			]
 			x: 22.5d
 			y: 5.0d
 		}
@@ -431,11 +471,19 @@
 				type: "xp"
 				xp: 50
 			}]
-			tasks: [{
-				id: "1B1F842DBE2C8BCB"
-				item: { count: 1, id: "fabcore:cable_coater" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "1B1F842DBE2C8BCB"
+					item: { count: 1, id: "fabcore:cable_coater" }
+					type: "item"
+				}
+				{
+					advancement: "fabcore:machine/cable_coater"
+					criterion: ""
+					id: "349187BD7C709F9F"
+					type: "advancement"
+				}
+			]
 			x: 5.0d
 			y: 7.5d
 		}
@@ -470,11 +518,19 @@
 				type: "xp"
 				xp: 100
 			}]
-			tasks: [{
-				id: "6B3E7ABF2D6A490E"
-				item: { count: 1, id: "fabcore:assembler" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "6B3E7ABF2D6A490E"
+					item: { count: 1, id: "fabcore:assembler" }
+					type: "item"
+				}
+				{
+					advancement: "fabcore:machine/assembler"
+					criterion: ""
+					id: "2B3209C1A950A3F2"
+					type: "advancement"
+				}
+			]
 			x: 7.5d
 			y: 2.5d
 		}
@@ -815,8 +871,10 @@
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
+				advancement: "fabcore:anchor/field"
+				criterion: ""
 				id: "4C10B7E25F8D3A91"
-				type: "checkmark"
+				type: "advancement"
 			}]
 			x: 31.0d
 			y: 3.0d

@@ -1,0 +1,26 @@
+{
+  "parent": "fabcore:anchor/landing",
+  "display": {
+    "icon": {
+      "id": "fabcore:quantum_circuit"
+    },
+    "title": {
+      "translate": "advancements.fabcore.anchor.fabrica.title"
+    },
+    "description": {
+      "translate": "advancements.fabcore.anchor.fabrica.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "fabcore:orbital_anchor",
+      "conditions": {
+        "phases": 4,
+        "ship": true
+      }
+    }
+  }
+}

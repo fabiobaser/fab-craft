@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanismdieselgenerators"
+    }
+  ],
+  "parent": "fabcore:power/gas_turbine",
+  "display": {
+    "icon": {
+      "id": "mekanismdieselgenerators:turbo_casing"
+    },
+    "title": {
+      "translate": "machine.mekanismdieselgenerators.genset"
+    },
+    "description": {
+      "translate": "advancements.fabcore.power.v16.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "mekanismdieselgenerators:genset"
+      }
+    }
+  }
+}

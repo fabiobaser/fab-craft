@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:spin_coater"
+    }
+  ],
+  "parent": "fabcore:machine/oxidation_furnace",
+  "display": {
+    "icon": {
+      "id": "fabcore:spin_coater"
+    },
+    "title": {
+      "translate": "block.fabcore.spin_coater"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.spin_coater.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:spin_coater"
+      }
+    }
+  }
+}

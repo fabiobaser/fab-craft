@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:air_separator"
+    }
+  ],
+  "parent": "fabcore:anchor/field",
+  "display": {
+    "icon": {
+      "id": "fabcore:air_separator"
+    },
+    "title": {
+      "translate": "block.fabcore.air_separator"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.air_separator.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:air_separator"
+      }
+    }
+  }
+}

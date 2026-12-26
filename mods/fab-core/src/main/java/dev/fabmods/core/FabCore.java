@@ -1,6 +1,7 @@
 package dev.fabmods.core;
 
 import com.mojang.logging.LogUtils;
+import dev.fabmods.core.advancement.ModTriggers;
 import dev.fabmods.core.anchor.OrbitalAnchor;
 import dev.fabmods.core.compat.create.KineticColumns;
 import dev.fabmods.core.compat.create.ShaftInputs;
@@ -10,6 +11,7 @@ import dev.fabmods.core.compat.mekanism.ChemicalOutputs;
 import dev.fabmods.core.compat.mekanism.ModChemicals;
 import dev.fabmods.core.fluid.ModFluids;
 import dev.fabmods.core.compat.mdg.MdgExhaust;
+import dev.fabmods.core.compat.mdg.MdgMachines;
 import dev.fabmods.core.multiblock.Exhaust;
 import dev.fabmods.core.multiblock.FormedCasings;
 import dev.fabmods.core.multiblock.HandWorked;
@@ -56,6 +58,7 @@ public class FabCore {
         Exhaust.register();
         if (ModList.get().isLoaded(MdgExhaust.MOD_ID)) {
             MdgExhaust.register();
+            MdgMachines.register();
         }
         Hatches.register();
         HatchAutoIO.register();
@@ -67,6 +70,7 @@ public class FabCore {
         MachineDefaults.register();
         MachineRotation.register();
         OrbitalAnchor.register();
+        ModTriggers.register(modEventBus);
         dev.fabmods.core.ae2.MeHatches.register();
         if (ModList.get().isLoaded("create")) {
             KineticColumns.register();

@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanismdieselgenerators"
+    }
+  ],
+  "parent": "fabcore:power/recycle_compressor",
+  "display": {
+    "icon": {
+      "id": "mekanismdieselgenerators:controller_process"
+    },
+    "title": {
+      "translate": "machine.mekanismdieselgenerators.hydrotreater"
+    },
+    "description": {
+      "translate": "advancements.fabcore.power.hydrotreater.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "mekanismdieselgenerators:hydrotreater"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:lapping_machine"
+    }
+  ],
+  "parent": "fabcore:machine/wafer_saw",
+  "display": {
+    "icon": {
+      "id": "fabcore:lapping_machine"
+    },
+    "title": {
+      "translate": "block.fabcore.lapping_machine"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.lapping_machine.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:lapping_machine"
+      }
+    }
+  }
+}

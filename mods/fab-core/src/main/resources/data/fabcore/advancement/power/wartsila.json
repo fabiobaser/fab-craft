@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanismdieselgenerators"
+    }
+  ],
+  "parent": "fabcore:power/v16",
+  "display": {
+    "icon": {
+      "id": "mekanismdieselgenerators:air_compressor"
+    },
+    "title": {
+      "translate": "machine.mekanismdieselgenerators.w50"
+    },
+    "description": {
+      "translate": "advancements.fabcore.power.wartsila.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "mekanismdieselgenerators:w50"
+      }
+    }
+  }
+}

@@ -2,9 +2,11 @@ package dev.fabmods.core.anchor;
 
 import com.mojang.serialization.MapCodec;
 import dev.fabmods.core.ModContent;
+import dev.fabmods.core.advancement.ModTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
@@ -77,6 +79,9 @@ public class SupplyCapsuleBlock extends BaseEntityBlock {
         if (level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof SupplyCapsuleBlockEntity capsule) {
             player.openMenu(capsule);
             opened(server, pos, state);
+            if (player instanceof ServerPlayer finder) {
+                ModTriggers.CAPSULE_OPENED.get().trigger(finder);
+            }
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }

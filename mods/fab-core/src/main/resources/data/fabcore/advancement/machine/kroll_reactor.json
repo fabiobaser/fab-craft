@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:kroll_reactor"
+    }
+  ],
+  "parent": "fabcore:machine/chlorinator",
+  "display": {
+    "icon": {
+      "id": "fabcore:kroll_reactor"
+    },
+    "title": {
+      "translate": "block.fabcore.kroll_reactor"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.kroll_reactor.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:kroll_reactor"
+      }
+    }
+  }
+}

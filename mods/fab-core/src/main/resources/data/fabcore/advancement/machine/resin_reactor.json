@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:resin_reactor"
+    }
+  ],
+  "parent": "fabcore:anchor/orbit",
+  "display": {
+    "icon": {
+      "id": "fabcore:resin_reactor"
+    },
+    "title": {
+      "translate": "block.fabcore.resin_reactor"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.resin_reactor.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:resin_reactor"
+      }
+    }
+  }
+}

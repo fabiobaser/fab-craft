@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:assembler"
+    }
+  ],
+  "parent": "fabcore:machine/cable_coater",
+  "display": {
+    "icon": {
+      "id": "fabcore:assembler"
+    },
+    "title": {
+      "translate": "block.fabcore.assembler"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.assembler.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:assembler"
+      }
+    }
+  }
+}

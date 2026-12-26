@@ -1,0 +1,25 @@
+{
+  "parent": "fabcore:anchor/orbit",
+  "display": {
+    "icon": {
+      "id": "fabcore:field_emitter"
+    },
+    "title": {
+      "translate": "advancements.fabcore.anchor.landing.title"
+    },
+    "description": {
+      "translate": "advancements.fabcore.anchor.landing.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "fabcore:orbital_anchor",
+      "conditions": {
+        "phases": 4
+      }
+    }
+  }
+}

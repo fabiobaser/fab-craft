@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:vacuum_remelter"
+    }
+  ],
+  "parent": "fabcore:machine/kroll_reactor",
+  "display": {
+    "icon": {
+      "id": "fabcore:vacuum_remelter"
+    },
+    "title": {
+      "translate": "block.fabcore.vacuum_remelter"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.vacuum_remelter.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:vacuum_remelter"
+      }
+    }
+  }
+}

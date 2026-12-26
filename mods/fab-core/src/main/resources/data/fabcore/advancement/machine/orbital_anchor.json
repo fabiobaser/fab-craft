@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:orbital_anchor"
+    }
+  ],
+  "parent": "fabcore:machine/jumbo_dynamo",
+  "display": {
+    "icon": {
+      "id": "fabcore:orbital_anchor"
+    },
+    "title": {
+      "translate": "block.fabcore.orbital_anchor"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.orbital_anchor.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:orbital_anchor"
+      }
+    }
+  }
+}

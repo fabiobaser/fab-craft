@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:flotation_cell"
+    }
+  ],
+  "parent": "fabcore:anchor/field",
+  "display": {
+    "icon": {
+      "id": "fabcore:flotation_cell"
+    },
+    "title": {
+      "translate": "block.fabcore.flotation_cell"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.flotation_cell.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:flotation_cell"
+      }
+    }
+  }
+}

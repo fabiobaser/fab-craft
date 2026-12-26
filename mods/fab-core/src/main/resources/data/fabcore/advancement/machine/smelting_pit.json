@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:smelting_pit"
+    }
+  ],
+  "parent": "fabcore:machine/clay_kiln",
+  "display": {
+    "icon": {
+      "id": "fabcore:smelting_pit"
+    },
+    "title": {
+      "translate": "block.fabcore.smelting_pit"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.smelting_pit.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:smelting_pit"
+      }
+    }
+  }
+}
