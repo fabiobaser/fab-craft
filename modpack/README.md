@@ -9,6 +9,7 @@ The modpack is a CurseForge profile. Players import a new profile zip for each v
 | `overrides/` | `config/`, `defaultconfigs/` and `kubejs/` of the pack |
 | `gradle.properties` | Name, author and version of the pack |
 | `logo/` | The pack icon `fabrica.jpeg` (2048×2048), made by Fabio. The other files belong to the earlier icon with the grass block: `fabrica-logo.html` draws it (the render command is at the top of the file), `fabrica.bbmodel` is its 3D scene for Blockbench with the plugin Minecraft Title Generator; `fabrica_bbmodel.py` generates it |
+| `curseforge/` | The page of the CurseForge project, which is called "Fabrica: Protocol 4718" because "Fabrica" was taken: `overview.md` is the text for the Description tab, `fabrica-logo.png` the logo. In the game and in the zip the pack is still "Fabrica" |
 | `build.gradle` | The tasks `syncModpack` and `exportModpack` |
 
 The playground instance is the CurseForge instance that `playground_mods_dir` in `local.properties` points to.

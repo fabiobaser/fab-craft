@@ -8,9 +8,9 @@ The archive holds 4,717 protocols for accidents, and every one of them begins wi
 
 **Build your way up from clay and copper to quantum circuits, raise the Orbital Anchor, and bring the ship down.**
 
-## What is Fabrica?
+## What is Fabrica: Protocol 4718?
 
-Fabrica is a progression-focused tech modpack for NeoForge 1.21.1. You walk through the history of metallurgy, with processes based on real ones: bloomeries, Bessemer converters, the Kroll process, silicon wafers. Metals and ores go through machines, with no furnace shortcuts for the pack's metals, and each age is built with the materials of the one before it.
+Fabrica: Protocol 4718 is a progression-focused tech modpack for NeoForge 1.21.1. You walk through the history of metallurgy, with processes based on real ones: bloomeries, Bessemer converters, the Kroll process, silicon wafers. Metals and ores go through machines, with no furnace shortcuts for the pack's metals, and each age is built with the materials of the one before it.
 
 ## Seven stages
 
@@ -47,6 +47,6 @@ The goal of the pack is not a single machine at the end. You raise the first pha
 
 ## Credits
 
-Fabrica includes two mods made for this pack by fabiobaser: **Fab Core** (machines, components and the Orbital Anchor) and **Fab Crops** (crop genetics).
+Fabrica: Protocol 4718 includes two mods made for this pack by fabiobaser: **Fab Core** (machines, components and the Orbital Anchor) and **Fab Crops** (crop genetics).
 
 Everything else is the work of more than 200 other projects and their authors. Thank you! You find all of them in the Relations tab.
