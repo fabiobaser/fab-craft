@@ -54,4 +54,17 @@ A <ItemLink id="ae2:pattern_provider" /> hands the ingredients of a pattern to a
 
 The <ItemLink id="ae2lt:lightning_collector" /> and the <ItemLink id="ae2lt:lightning_simulation_room" /> of AE2 Lightning Tech need no component of Fab Core.
 
+## Ars Énergistique
+
+Ars Énergistique stores the Source of Ars Nouveau in the network. It keeps its own recipes, most of them on the
+<ItemLink id="ars_nouveau:enchanting_apparatus" />. The archive has no entry on Source; what stands here comes from sensor scans.
+
+- **Storage.** A <ItemLink id="arseng:source_storage_cell_1k" /> holds about 1,000,000 Source, a <ItemLink id="ars_nouveau:source_jar" /> 10,000. The
+  bigger cells take the components of the table above.
+- **In and out.** The <ItemLink id="arseng:me_source_jar" /> gives access to the Source of the whole network. Sourcelinks and devices look only
+  for normal jars nearby, so connect it to one with a <ItemLink id="ars_nouveau:relay" /> and the <ItemLink id="ars_nouveau:dominion_wand" />.
+- **Power.** The <ItemLink id="arseng:source_acceptor" /> turns 1 Source into 16 AE, as much as 32 FE, for the network it is connected to.
+- **Tunnels.** Use a <ItemLink id="ars_nouveau:source_gem" /> on a placed <ItemLink id="ae2:me_p2p_tunnel" /> for Source, or a <ItemLink id="ars_nouveau:novice_spell_book" /> for
+  spells. A spell shot at the entrance flies on from the exit.
+
 Some items of the addons are switched off, see [Disabled Items](disabled_items.md).

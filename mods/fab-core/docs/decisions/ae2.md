@@ -14,7 +14,11 @@ The hatches for AE2 are in [hatches.md](hatches.md). What is disabled and how: `
 - AE2 keeps its own silicon from Certus Quartz Dust in the furnace, so that processors work in stage 5. This is an exception to "Silicon starts in stage 6" in [components.md](components.md).
 - The Reaction Chamber of Advanced AE takes a Digital Circuit (Claude's choice): without it, it could be built in stage 5.
 
+- The quest book has a chapter Applied Energistics 2 from stage 5 to 7, in the tech group like Power. No stage depends on it (Claude's choice).
+- Ars Énergistique (added by the user, 2026-12-26) belongs to the AE2 quests (the user). Its five quests are optional, because Ars Nouveau is; they start after the ME Drive and the Essences of Ars Nouveau. It keeps its own recipes: the bigger cells are gated by the components of AE2 (Claude's choice).
+- Its ME Source Jar is not found by the Sourcelinks and devices of Ars Nouveau, which look only for normal jars (read in the jars of 2.1.1-beta and Ars Nouveau 5.14.0). A Source Relay connects it, so quest and guide page say so.
+
 ## Open
 
-- AE2 is not in the quest book yet.
-- Not yet seen in game: the changed recipes and the disabled items.
+- ExtendedAE, Advanced AE and AE2 Lightning Tech have no quests yet.
+- Not yet seen in game: the chapter, the changed recipes and the disabled items.

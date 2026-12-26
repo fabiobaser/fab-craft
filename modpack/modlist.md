@@ -30,6 +30,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Architectury API](https://www.curseforge.com/minecraft/mc-mods/architectury-api) | architectury-13.0.12-neoforge.jar |
 | [Ars Elemental](https://www.curseforge.com/minecraft/mc-mods/ars-elemental) | ars_elemental-1.21.1-0.7.12.1.jar |
 | [Ars Nouveau](https://www.curseforge.com/minecraft/mc-mods/ars-nouveau) | ars_nouveau-1.21.1-5.14.0.jar |
+| [Ars Énergistique](https://www.curseforge.com/minecraft/mc-mods/ars-energistique) | arseng-2.1.1-beta.jar |
 | [Artifacts](https://www.curseforge.com/minecraft/mc-mods/artifacts) | artifacts-neoforge-13.2.5.jar |
 | [Athena](https://www.curseforge.com/minecraft/mc-mods/athena) | athena-neoforge-1.21.1-4.0.6.jar |
 | [Azimuth API](https://www.curseforge.com/minecraft/mc-mods/azimuth-api) | azimuth-1.4.10.jar |
