@@ -47,7 +47,26 @@ public class OrbitalAnchorGameTests {
         return BuiltInRegistries.BLOCK.get(FabCore.id(id)).defaultBlockState();
     }
 
-    /** Builds the Anchor from its own shape; iron bars stand in for Create's girders. Returns the controller, formed. */
+    /**
+     * Builds the mast of iron bars. Without Create the shape has air there, which the pattern then takes too, so a mast
+     * nobody placed would hide that the pattern does not take the bars.
+     */
+    private static void mast(ServerLevel level, BlockPos controller, net.minecraft.core.Direction front) {
+        BlockPos foot = controller.below().relative(front.getOpposite(), 2);
+        for (int y = 3; y <= 17; y++) {
+            for (int x = -1; x <= 1; x++) {
+                for (int z = -1; z <= 1; z++) {
+                    boolean leg = x != 0 && z != 0 && y <= 10;
+                    boolean brace = (x == 0) != (z == 0) && (y == 6 || y == 10);
+                    if (leg || brace || x == 0 && z == 0 && y >= 10) {
+                        level.setBlock(foot.offset(x, y, z), Blocks.IRON_BARS.defaultBlockState(), Block.UPDATE_CLIENTS);
+                    }
+                }
+            }
+        }
+    }
+
+    /** Builds the Anchor from its own shape, with a mast of iron bars. Returns the controller, formed. */
     private static MBDMultiblockMachine build(GameTestHelper helper, int up) {
         ServerLevel level = helper.getLevel();
         BlockPos origin = helper.absolutePos(new BlockPos(0, up, 0));
@@ -65,14 +84,14 @@ public class OrbitalAnchorGameTests {
                             controller = pos;
                         }
                         if (isController == (pass == 1)) {
-                            boolean lattice = !state.isAir() && BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().equals("metal_girder");
-                            level.setBlock(pos, lattice ? Blocks.IRON_BARS.defaultBlockState() : state, Block.UPDATE_CLIENTS);
+                            level.setBlock(pos, state, Block.UPDATE_CLIENTS);
                         }
                     }
                 }
             }
         }
         helper.assertTrue(controller != null, "The shape has no controller");
+        mast(level, controller, net.minecraft.core.Direction.NORTH);
         // hatches in the core, left and right of the controller
         level.setBlockAndUpdate(controller.west(), block("energy_input_hatch"));
         level.setBlockAndUpdate(controller.east(), block("item_input_hatch"));
@@ -318,11 +337,7 @@ public class OrbitalAnchorGameTests {
         helper.assertTrue(shape != null, "The projector has no phase 4");
         BlockPos pos = helper.absolutePos(new BlockPos(0, 120, 0));
         MachineBuilder.build(level, shape, pos, net.minecraft.core.Direction.EAST, null);
-        BlockPos.betweenClosed(pos.offset(-30, -1, -30), pos.offset(30, 18, 30)).forEach(p -> {
-            if (BuiltInRegistries.BLOCK.getKey(level.getBlockState(p).getBlock()).getPath().equals("metal_girder")) {
-                level.setBlock(p, Blocks.IRON_BARS.defaultBlockState(), Block.UPDATE_CLIENTS);
-            }
-        });
+        mast(level, pos, net.minecraft.core.Direction.EAST);
         var machine = (MBDMultiblockMachine) IMachine.ofMachine(level, pos).orElseThrow();
         helper.assertTrue(machine.checkPattern(), "It does not form: " + error(machine));
         machine.onStructureFormed();

@@ -149,7 +149,8 @@ class AnchorGenerator(Generator):
         p['data']['io'] = S('BOTH')
         p['data']['maxCount'] = I(-1)
         p['data']['proxyWhileFormed']['_enable'] = B(False)
-        file = f'blocks_{block.replace(":", "_")}.predicate.nbt'
+        # a name of its own: a file of the same name in <game dir>/ldlib2/assets, left by the MBD2 editor, wins over the jar's
+        file = f'{NAME}_{"lattice" if block == LATTICE[0] else "lamp"}.predicate.nbt'
         self.save(p, 'fabcore', 'mbd2', 'predicate', file)
         return f'file(./ldlib2/assets/fabcore/mbd2/predicate/{file})'
 

@@ -30,6 +30,7 @@ The large multiblock that is the gate between the tech stages and, in the end, t
 - The target chunk loads in the background, so generating new land does not stop the server.
 - The Power Regulator replaces the Redstone Control Module (Cable Coater) and the block of copper (Electrolytic Cell) in the controller recipes.
 - The mast takes Create's Metal Girder or iron bars; the bars are for a game without Create.
+- The lattice and the lamp have predicate files of their own names (since 0.33.1). Before, an old `blocks_create_metal_girder` from the MBD2 editor in the instance hid the one in the jar, and the mast took girders only.
 - A structure check takes about 1 ms on the development Mac (game test `theAnchorForms`).
 
 ## Open

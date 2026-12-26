@@ -115,7 +115,7 @@ Ask the user to build the structure, form it, look at it from all four sides and
 4. Add game tests in `mods/fab-core/src/main/java/dev/fabmods/core/gametest/MultiblockGameTests.java` like the vending machine's (block and item registered, shape uses the shipped predicate) and run `./gradlew :fab-core:runGameTestServer`.
 5. Shorten the entry in `mods/fab-core/docs/decisions/`: remove **Planned** and everything the wiki page or the code now says, keep the decisions with their reasons and the open points. Raise `mod_version` in `mods/fab-core/gradle.properties`, and `./gradlew :fab-core:deploy` (Minecraft closed).
 
-The instance copies of the definitions in `<instance>/ldlib2/assets/mbd2/` still win over Fab Core's. Tell the user, and let them decide whether to keep them for further editing.
+The instance copies of the definitions in `<instance>/ldlib2/assets/mbd2/` still win over Fab Core's. The same goes for resources: a file of the same name in `<instance>/ldlib2/assets/fabcore/mbd2/` wins, however old, so start a predicate that is not the shared standard one with the machine's name. Tell the user, and let them decide whether to keep them for further editing.
 
 When something is found out in game (orientation of GeckoLib models, where files must go, what the editor needs), write it into this skill or its references in the same turn, and into `mods/fab-core/docs/decisions/` if it is a decision.
 
