@@ -144,6 +144,12 @@ Spice of Life: Onion rewards a varied diet; hunger itself stays vanilla. `config
 - **Rewards:** a heart at 5, 15 and 32 points, 10% mining speed at 10, 5% movement speed at 20, 10% attack damage at 26.
   No Regeneration, which would refill the health that Neo Vitae takes as a resource. Death does not reset the diet.
 
+## Level rewards
+
+Remnants | RPG Stats, Skills & Progression gives an item at each level. `config/ras/levelup_rewards.json` gives only
+potions, food and arrows (Fabio, 2026-12-26). The mod's own list had iron tools, diamond armor, metals and netherite,
+but gear comes from Forgeweave and metals from the machines.
+
 ## A version for the players
 
 In Claude Code, `/publish-modpack` (optionally `patch`, `minor`, `major` or a version) does all of this.
