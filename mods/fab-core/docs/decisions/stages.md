@@ -60,7 +60,9 @@ Concept with bosses, items and shortcuts: [artifact](https://claude.ai/artifact/
 
 - Fighting and exploring are required to progress, and the player has to gear up for them. Before, nothing made anyone leave the factory (Fabio, 2026-12-26).
 - **Planned:** five required gates: the Bessemer Converter and each of the four phases of the Orbital Anchor need something from outside the factory.
-- **Open (Claude's proposal):** a Breeze Rod for the Bessemer Converter, one boss trophy out of a list for each phase, and for phases 2 and 3 also an item from a magic mod. Whether one magic mod of the player's choice is enough or all five are required is not decided.
+- Of the magic mods, Botania, Malum, Thaumaturge and Neo Vitae lead to the gates. Ars Nouveau does not and stays optional, because it has too few items that make sense for it (Fabio, 2026-12-26).
+- **Open (Claude's proposal):** a Breeze Rod for the Bessemer Converter; for each phase one boss trophy out of a list and one item of a magic mod: Soul Stained Steel (Malum), Terrasteel (Botania), Void Metal (Thaumaturge), Master Blood Orb (Neo Vitae).
+- The ways of Mystical Agriculture and Productive Bees to breeze rods and terrasteel have to go with it.
 - **Open:** no boss has been seen in the modpack yet; they are tried with the gear of their stage before the gates are built.
 - The gates belong in the modpack (KubeJS), not in Fab Core, which runs without these mods: an unknown item in the Anchor's settings stops the Anchor.
 
