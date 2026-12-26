@@ -1,0 +1,208 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ore_multiplication"
+	group: "1DFB26784C8484F1"
+	icon: {
+		id: "ftbmaterials:copper_crystal"
+	}
+	id: "157D5013F9F261DC"
+	images: [ ]
+	order_index: 8
+	quest_enhance_decorative_lines: [ ]
+	quest_enhance_hidden_dependency_lines: [ ]
+	quest_links: [
+		{
+			id: "0D8C41E1340144F1"
+			linked_quest: "408C5FD123CA8F4E"
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			id: "71D31E5460DC3D9D"
+			linked_quest: "741E092F0B9F4D3C"
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			id: "723DED05DC19163C"
+			linked_quest: "06CCDC9E0A46A449"
+			x: 5.0d
+			y: 2.5d
+		}
+		{
+			id: "75963CE89A201D83"
+			linked_quest: "08DAB10A4FB1BF7C"
+			x: 7.5d
+			y: 2.5d
+		}
+		{
+			id: "65098D78ECC0755C"
+			linked_quest: "5783894232D20239"
+			x: 10.0d
+			y: 2.5d
+		}
+	]
+	quests: [
+		{
+			dependencies: ["408C5FD123CA8F4E"]
+			icon: {
+				id: "ftbmaterials:copper_chunk"
+			}
+			id: "5B4C372AA68B93D3"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "3C2F924E99A44F3D"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "circle"
+			tasks: [{
+				count: 8L
+				id: "06B44909F614EDB7"
+				item: { count: 1, id: "ftbmaterials:copper_chunk" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5B4C372AA68B93D3"
+				"741E092F0B9F4D3C"
+			]
+			icon: {
+				id: "ftbmaterials:copper_dirty_dust"
+			}
+			id: "64940B69D9E4B341"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "6C091BAFE73C7D03"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				count: 16L
+				id: "3581837DD29C5870"
+				item: { count: 1, id: "ftbmaterials:copper_dirty_dust" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["64940B69D9E4B341"]
+			icon: {
+				id: "ftbmaterials:copper_dust"
+			}
+			id: "0F0D5B80CE530ED5"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "70B86C9702641850"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				count: 16L
+				id: "3995A82FB45D1B8D"
+				item: { count: 1, id: "ftbmaterials:copper_dust" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"64940B69D9E4B341"
+				"06CCDC9E0A46A449"
+			]
+			icon: {
+				id: "ftbmaterials:copper_clump"
+			}
+			id: "275B711D6E2BBB9A"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "49CE757FA3CDF884"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				count: 16L
+				id: "77D6CFE06B4ACC4A"
+				item: { count: 1, id: "ftbmaterials:copper_clump" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["275B711D6E2BBB9A"]
+			icon: {
+				id: "ftbmaterials:nickel_dirty_dust"
+			}
+			id: "43AA64A7CCE11B6E"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "0AD7F352F937705E"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "6592F2811AB62404"
+				item: { count: 1, id: "ftbmaterials:nickel_dirty_dust" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"275B711D6E2BBB9A"
+				"08DAB10A4FB1BF7C"
+			]
+			icon: {
+				id: "ftbmaterials:copper_shard"
+			}
+			id: "53DD8811F8CC73BC"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "72B15CA2163B04BB"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				count: 10L
+				id: "16C424938EA9A410"
+				item: { count: 1, id: "ftbmaterials:copper_shard" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"53DD8811F8CC73BC"
+				"5783894232D20239"
+			]
+			icon: {
+				id: "ftbmaterials:copper_crystal"
+			}
+			id: "0AF087F667DE2704"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1836A02B8C43C209"
+				type: "xp"
+				xp: 250
+			}]
+			shape: "hexagon"
+			tasks: [{
+				count: 10L
+				id: "3F562000D94A9F8C"
+				item: { count: 1, id: "ftbmaterials:copper_crystal" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 0.0d
+		}
+	]
+}

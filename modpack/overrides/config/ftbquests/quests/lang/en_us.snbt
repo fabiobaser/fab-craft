@@ -252,7 +252,7 @@
 	quest.408C5FD123CA8F4E.quest_desc: [
 		"Two iron jaws, one of which moves. It replaces the Stamp Mill and does not get tired."
 		""
-		"The &eJaw Crusher&r runs on steam. Raw iron and 50 mB of steam give an iron chunk and &eIron Ore Fines&r in 5 seconds; a sulfur gem gives two sulfur dust. It also breaks raw osmium, raw platinum and bauxite ore."
+		"The &eJaw Crusher&r runs on steam. Raw iron and 50 mB of steam give an iron chunk and &eIron Ore Fines&r in 5 seconds; a sulfur gem gives two sulfur dust. It also breaks raw platinum, bauxite ore and the raw ore of seven more metals."
 		""
 		"{\"text\":\"» Guide: Jaw Crusher\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/jaw_crusher.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
@@ -1036,6 +1036,8 @@
 		"It is 5 × 3 × 3 blocks of Steel Casing; the three middle blocks of the middle layer may be anything."
 		""
 		"Pipe the slurry straight into the Leaching Plant."
+		""
+		"The mill also grinds a chunk of metal into two dirty dust, and that doubles your ore. The chapter &6Ore Multiplication&r shows how."
 		""
 		"{\"text\":\"» Guide: Ball Mill\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/ball_mill.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
@@ -1989,6 +1991,8 @@
 		""
 		"The Leaching Plant makes the Frother out of Coal Tar and sodium. Lead it here in a pipe, because every batch needs some."
 		""
+		"The cell cleans the dirty dust of eight more metals and saves their by-products, see the chapter &6Ore Multiplication&r."
+		""
 		"{\"text\":\"» Guide: Flotation Cell\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/flotation_cell.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
 	quest.06CCDC9E0A46A449.quest_subtitle: "Dirty dust → concentrate"
@@ -2021,6 +2025,8 @@
 		"The &ePressure Leach Vessel&r leaches the copper out of Converter Matte with 250 mB of sulfuric acid, 100 mB of oxygen and 250 mB of steam. The &ePGM Residue&r is left, and 250 mB of copper sulfate."
 		""
 		"The residue looks like soot. Do not throw it away. The Chlorinator is next."
+		""
+		"The vessel also makes shards out of clumps, the step to five ingots for each raw ore. See the chapter &6Ore Multiplication&r."
 		""
 		"{\"text\":\"» Guide: Pressure Leach Vessel\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/pressure_leach_vessel.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
@@ -6017,4 +6023,89 @@
 		"{\"text\":\"» Guide: Orbital Anchor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/orbital_anchor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
 	task.5D92E6B80C71F4A3.title: "She is down"
+	chapter.157D5013F9F261DC.title: "Ore Multiplication"
+	chapter.157D5013F9F261DC.chapter_subtitle: ["More metal out of every raw ore"]
+	quest.5B4C372AA68B93D3.title: "One for One"
+	quest.5B4C372AA68B93D3.quest_subtitle: "Raw ore → chunk"
+	quest.5B4C372AA68B93D3.quest_desc: [
+		"One stone in, one ingot out. It is honest work, and most of the metal stays in the waste."
+		""
+		"The &eJaw Crusher&r breaks the raw ore of iron, copper, gold, tin, zinc, lead, osmium and uranium into &echunks&r. A chunk gives one ingot, as in the stages before. Iron gives a little more, because the Jaw Crusher keeps its fines."
+		""
+		"This chapter goes back for the rest: &6two ingots&r for each raw ore from stage 5 on, and &6five&r in stage 7."
+		""
+		"The quests here count copper. The other seven metals take the same steps in the same amounts. Keep some chunks, the Ball Mill wants them next."
+		""
+		"{\"text\":\"» Guide: Ore Multiplication\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/ore_multiplication.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+	]
+	quest.64940B69D9E4B341.title: "Ground Fine"
+	quest.64940B69D9E4B341.quest_subtitle: "Ball Mill: chunk → 2 dirty dust"
+	quest.64940B69D9E4B341.quest_desc: [
+		"A lump hides its metal inside. Dust has no inside."
+		""
+		"The &eBall Mill&r grinds a chunk with 250 mB of water into two &edirty dust&r. Here the metal doubles."
+		""
+		"The dirt still has to come off. The Washing Trommel does it now, and the Flotation Cell does it better in stage 6."
+		""
+		"{\"text\":\"» Guide: Ore Multiplication\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/ore_multiplication.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+	]
+	quest.0F0D5B80CE530ED5.title: "Two for One"
+	quest.0F0D5B80CE530ED5.quest_subtitle: "Washing Trommel: dirty dust → dust"
+	quest.0F0D5B80CE530ED5.quest_desc: [
+		"The trommel from stage 2 is back in service. The archive did not expect that either."
+		""
+		"The &eWashing Trommel&r washes each dirty dust with 100 mB of water into a &edust&r, and each dust melts into one ingot. So every raw ore gives &6two ingots&r."
+		""
+		"Every metal has its furnace. The Clay Kiln takes copper, gold and zinc, the Smelting Pit copper and tin, the Roasting Kiln iron and lead. The Sinter Plant takes osmium, and iron for steel. Uranium dust goes into the Leaching Plant."
+		""
+		"{\"text\":\"» Guide: Ore Multiplication\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/ore_multiplication.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+	]
+	quest.275B711D6E2BBB9A.title: "What Floats"
+	quest.275B711D6E2BBB9A.quest_subtitle: "Flotation Cell: dirty dust → clumps"
+	quest.275B711D6E2BBB9A.quest_desc: [
+		"You know the bubbles from the platinum. They are not proud, and carry copper as well."
+		""
+		"The &eFlotation Cell&r turns two dirty dust into two &eclumps&r, with 500 mB of water, 25 mB of Frother and 100 mB of Compressed Air. Clumps melt like dust, so the yield stays at two."
+		""
+		"It is worth it for two reasons. The cell saves the by-products that the Washing Trommel rinses away, and only clumps lead on to five ingots."
+		""
+		"{\"text\":\"» Guide: Ore Multiplication\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/ore_multiplication.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+	]
+	quest.43AA64A7CCE11B6E.title: "Stowaways"
+	quest.43AA64A7CCE11B6E.quest_subtitle: "By-products of the Flotation Cell"
+	quest.43AA64A7CCE11B6E.quest_desc: [
+		"No ore is alone in its rock. Up to now you threw its company away."
+		""
+		"Each batch has a chance of a second metal: &enickel&r from iron, gold from copper, &esilver&r from gold and lead, &etungsten&r from tin, lead from zinc and &eiridium&r from osmium. Nickel, silver, tungsten and iridium melt in the Arc Furnace with coal coke."
+		""
+		"Minerals come out too: quartz, lapis, sulfur and fluorite, now and then an &aemerald&r from tin or a &bdiamond&r from osmium."
+		""
+		"This quest asks for a nickel dirty dust, so put iron through the cell. One batch in five gives one."
+		""
+		"{\"text\":\"» Guide: Ore Multiplication\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/ore_multiplication.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+	]
+	quest.53DD8811F8CC73BC.title: "Under Pressure"
+	quest.53DD8811F8CC73BC.quest_subtitle: "Pressure Leach Vessel: 2 clumps → 5 shards"
+	quest.53DD8811F8CC73BC.quest_desc: [
+		"Two clumps go in and five shards come out. The archive has checked the sum twice. The rest was always there, only never dissolved."
+		""
+		"The &ePressure Leach Vessel&r takes two clumps with 250 mB of sulfuric acid, 100 mB of oxygen and 250 mB of steam, and gives five &eshards&r. It draws 8,192 FE/t."
+		""
+		"Shards do not melt. The Leaching Plant grows them into crystals, and for that it needs the Epoxy Resin of stage 7."
+		""
+		"{\"text\":\"» Guide: Ore Multiplication\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/ore_multiplication.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+	]
+	quest.0AF087F667DE2704.title: "Five for One"
+	quest.0AF087F667DE2704.quest_subtitle: "Leaching Plant: shards → crystals"
+	quest.0AF087F667DE2704.quest_desc: [
+		"There is nothing left in the waste now. The planet has been read to the last page."
+		""
+		"The &eLeaching Plant&r grows five shards into five &ecrystals&r with 50 mB of Epoxy Resin and 200 mB of hydrogen chloride. The &eElectrolytic Cell&r turns them into five ingots, without any furnace."
+		""
+		"That makes &6five ingots&r for each raw ore. Iron crystals also go into the Sinter Plant, so steel gets all five too."
+		""
+		"Both machines draw 8,192 FE/t for this. You will need a lot of metal for what comes down from orbit."
+		""
+		"{\"text\":\"» Guide: Ore Multiplication\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/ore_multiplication.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+	]
 }

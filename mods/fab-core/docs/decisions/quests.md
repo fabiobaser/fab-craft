@@ -7,6 +7,7 @@ The FTB Quests files are in `modpack/overrides/config/ftbquests/quests`, the con
 - One chapter per stage in the group "Tech Stages", linear progression. A chapter opens with the gate machine of the stage before; stages 5, 6 and 7 open with the Power Regulator, the Heat Regulator and the Process Computer out of the capsules of the [Orbital Anchor](orbital-anchor.md).
 - Very detailed: one quest per multiblock (tasks: the controller, then the formed machine), per intermediate product, and per building block and hatch. The technical components have no quests of their own; the guide book page Components covers them (their leftover quest texts were deleted at the user's word).
 - Dependencies follow the recipes, transitively reduced. A dependency on another chapter goes through a quest link. Lines should not cross where the dependencies allow it.
+- The [ore multiplication](ore-routes.md#ore-multiplication) has a chapter of its own from stage 4 to 7, like Power, because it takes machines of four stages. The quests count copper as the example (nickel for the by-products), because no installed mod connects the Smart Filter to quest tasks (looked up in the jars; the choice of Claude). It is optional: no stage depends on it. **Open:** not yet seen in game.
 - Rewards are helper items and some XP, never a controller.
 - The rubber of stage 2 and the Mixing Mill and Vulcanizer of stage 4 are required.
 - EMI's recipe keys work over task and reward buttons and the "Valid items" list, not over the quests of the chapter map.
