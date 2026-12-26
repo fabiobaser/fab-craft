@@ -16,6 +16,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Alex's Mobs (Unofficial Port)](https://www.curseforge.com/minecraft/mc-mods/alexs-mobs-1-21-1-port) | alexsmobs-1.22.17.jar |
 | [Alex's Mobs + Naturalist: Wild Threefold Compat](https://www.curseforge.com/minecraft/mc-mods/alexs-mobs-naturalist-wild-threefold-compat) | wldthreefoldcompat-1.0.0.jar |
 | [AllTheLeaks (Memory Leak Fix)](https://www.curseforge.com/minecraft/mc-mods/alltheleaks) | alltheleaks-1.1.16-1.21.1-neoforge.jar |
+| [Almanac Lib](https://www.curseforge.com/minecraft/mc-mods/almanac-lib) | almanac-neoforge-1.21.1-1.26.11.1.jar |
 | [AmbientSounds 6](https://www.curseforge.com/minecraft/mc-mods/ambientsounds) | AmbientSounds_NEOFORGE_v6.4.1_mc1.21.1.jar |
 | [Apotheosis](https://www.curseforge.com/minecraft/mc-mods/apotheosis) | Apotheosis-1.21.1-8.9.0.jar |
 | [Apothic Attributes](https://www.curseforge.com/minecraft/mc-mods/apothic-attributes) | ApothicAttributes-1.21.1-2.11.0.jar |
@@ -78,7 +79,6 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [EMI Search Plus (EMIS+)](https://www.curseforge.com/minecraft/mc-mods/emisp) | emi-search-plus-1.7.0-1.21.1-neoforge.jar |
 | [Enchantment Descriptions](https://www.curseforge.com/minecraft/mc-mods/enchantment-descriptions) | enchdesc-neoforge-1.21.1-21.1.11.jar |
 | [Entity Culling Fabric/Forge](https://www.curseforge.com/minecraft/mc-mods/entityculling) | entityculling-neoforge-1.12.3-mc1.21.1.jar |
-| [EntityStudio](https://www.curseforge.com/minecraft/mc-mods/entitystudio) | entitystudio-1.21.1-21.0.0.4.alpha-all.jar |
 | [Entropy Lib/Cosmic Entropy](https://www.curseforge.com/minecraft/mc-mods/entropy-lib) | cosmicentropy-neoforge-1.21.1-0.0.4.jar |
 | [Epic Death Screen](https://www.curseforge.com/minecraft/mc-mods/epic-death-screen) | epicdeathscreen-neoforge-1.21.1-1.1.0-beta.2.jar |
 | [Explorer's Compass](https://www.curseforge.com/minecraft/mc-mods/explorers-compass) | ExplorersCompass-1.21.1-3.4.0-neoforge.jar |
@@ -86,6 +86,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [FancyMenu](https://www.curseforge.com/minecraft/mc-mods/fancymenu) | fancymenu_neoforge_3.11.2_MC_1.21.1.jar |
 | [Farmer's Delight](https://www.curseforge.com/minecraft/mc-mods/farmers-delight) | FarmersDelight-1.21.1-1.3.4.jar |
 | [Fast Leaf Decay](https://www.curseforge.com/minecraft/mc-mods/fast-leaf-decay) | fastleafdecay-35.jar |
+| [FastSuite](https://www.curseforge.com/minecraft/mc-mods/fastsuite) | FastSuite-1.21.1-6.0.7.jar |
 | [FAUNA Engine](https://www.curseforge.com/minecraft/mc-mods/fauna-engine) | faunaengine-1.3-1.21.1-neoforge.jar |
 | [FerriteCore ((Neo)Forge)](https://www.curseforge.com/minecraft/mc-mods/ferritecore) | ferritecore-7.0.3-neoforge.jar |
 | [Forgeweave](https://www.curseforge.com/minecraft/mc-mods/forgeweave) | forgeweave-1.1.3.jar |
@@ -131,6 +132,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [L_Ender 's Cataclysm](https://www.curseforge.com/minecraft/mc-mods/lendercataclysm) | L_Ender's Cataclysm 1.21.1-3.33.jar |
 | [LDLib](https://www.curseforge.com/minecraft/mc-mods/ldlib) | ldlib2-neoforge-1.21.1-2.2.52-all.jar |
 | [Let it Walk!](https://www.curseforge.com/minecraft/mc-mods/let-it-walk) | let_it_walk-1.0.0.jar |
+| [Let Me Despawn](https://www.curseforge.com/minecraft/mc-mods/let-me-despawn) | letmedespawn-neoforge-1.21.1-1.26.11.1.jar |
 | [LibTooltips](https://www.curseforge.com/minecraft/mc-mods/libtooltips) | libtooltips-3.0-NEOFORGE-1.21.1.jar |
 | [Lionfish API](https://www.curseforge.com/minecraft/mc-mods/lionfish-api) | lionfishapi-3.1.jar |
 | [Lithium (Fabric/NeoForge)](https://www.curseforge.com/minecraft/mc-mods/lithium) | lithium-neoforge-0.15.4+mc1.21.1.jar |
@@ -163,6 +165,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Naturalist Delight](https://www.curseforge.com/minecraft/mc-mods/naturalist-delight) | farmerd_naturalist_compat-0.2-1.21.1.jar |
 | [Nature's Compass](https://www.curseforge.com/minecraft/mc-mods/natures-compass) | NaturesCompass-1.21.1-3.4.0-neoforge.jar |
 | [Neo Vitae](https://www.curseforge.com/minecraft/mc-mods/neovitae) | neovitae-1.21.1-1.1.55.jar |
+| [NoisiumForked](https://www.curseforge.com/minecraft/mc-mods/noisiumforked) | noisium-neoforge-2.7.0+mc1.21-1.21.1.jar |
 | [Nordlogix Automation](https://www.curseforge.com/minecraft/mc-mods/nordlogix-automation) | nordlogix-automation-1.0.0.jar |
 | [Not Enough Glyphs](https://www.curseforge.com/minecraft/mc-mods/not-enough-glyphs) | not_enough_glyphs-1.21.1-4.6.4.jar |
 | [Obscure Tooltips](https://www.curseforge.com/minecraft/mc-mods/obscure-tooltips) | obscure_tooltips-neoforge-1.21.1-4.2.5.jar |
@@ -207,6 +210,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [spark](https://www.curseforge.com/minecraft/mc-mods/spark) | spark-1.10.124-neoforge.jar |
 | [Spice of Life Onion](https://www.curseforge.com/minecraft/mc-mods/spice-of-life-onion) | Spice of Life Onion_NEOFORGE_v1.5.7_mc1.21.1.jar |
 | [Starcatcher](https://www.curseforge.com/minecraft/mc-mods/starcatcher) | starcatcher-4.4-NEOFORGE-1.21.1.jar |
+| [Structure Layout Optimizer](https://www.curseforge.com/minecraft/mc-mods/structure-layout-optimizer) | structure_layout_optimizer-neoforge-1.0.14.jar |
 | [Strut Your Stuff (Struts)](https://www.curseforge.com/minecraft/mc-mods/strut-your-stuff) | struts-1.3.1.jar |
 | [SuperMartijn642's Config Lib](https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-config-lib) | supermartijn642configlib-1.1.8-neoforge-mc1.21.jar |
 | [SuperMartijn642's Core Lib](https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-core-lib) | supermartijn642corelib-1.1.29.1-neoforge-mc1.21.jar |
