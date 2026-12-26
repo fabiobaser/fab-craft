@@ -30,21 +30,25 @@ from stage4_7_materials import write  # noqa: E402
 
 TYPE_TITLES = {'item': 'Item', 'fluid': 'Fluid', 'chemical': 'Chemical', 'energy': 'Energy', 'heat': 'Heat',
                'crude_fluid': 'Crude Fluid', 'crude_chemical': 'Crude Chemical',
+               'advanced_item': 'Advanced Item', 'high_current_energy': 'High-Current Energy',
                'me_interface': 'ME Interface', 'me_pattern_provider': 'ME Pattern Provider', 'me_output': 'ME Output',
                'me_stocking_input': 'ME Stocking Input'}
 AE2_TEXTURES = {'me_interface': 'ae2:block/interface', 'me_pattern_provider': 'ae2:block/pattern_provider',
                 'me_output': 'ae2:block/drive/drive_front', 'me_stocking_input': 'ae2:part/import_bus'}
-# The recipe part of each hatch (decided): Mekanism's basic transport blocks, a bucket and glass for the crude
+# The recipe part of each hatch (decided): Mekanism's basic transport blocks (a better one
+# for the two advanced hatches), a bucket and glass for the crude
 # hatches, AE2's own block for the AE2 hatches. Recipe: the material's casing and the part, shapeless.
 RECIPE_PARTS = {
     'item': 'mekanism:basic_logistical_transporter', 'fluid': 'mekanism:basic_mechanical_pipe',
     'chemical': 'mekanism:basic_pressurized_tube', 'heat': 'mekanism:basic_thermodynamic_conductor',
     'energy': 'mekanism:basic_universal_cable', 'crude_fluid': 'minecraft:bucket', 'crude_chemical': 'minecraft:glass',
+    'advanced_item': 'mekanism:advanced_logistical_transporter', 'high_current_energy': 'mekanism:elite_universal_cable',
     'me_interface': 'ae2:interface', 'me_pattern_provider': 'ae2:pattern_provider',
     'me_output': ['ae2:export_bus', 'ae2:chest'], 'me_stocking_input': ['ae2:import_bus', 'ae2:chest'],
 }
 # The plain hatches have no recipe without Mekanism (decided), though their blocks work without it. AE2 is required.
-RECIPE_MODS = {**HATCH_MODS, 'item': 'mekanism', 'fluid': 'mekanism', 'energy': 'mekanism'}
+RECIPE_MODS = {**HATCH_MODS, 'item': 'mekanism', 'fluid': 'mekanism', 'energy': 'mekanism',
+               'advanced_item': 'mekanism', 'high_current_energy': 'mekanism'}
 # UI texts of the direction buttons Fab Core adds to a hatch's screen, and the type names its Hatches tab shows
 UI_LANG = {
     'fabcore.hatch.direction': 'Direction',

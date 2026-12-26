@@ -249,6 +249,13 @@ def fluid_trait(spec, templates):
     return t
 
 
+def keep_progress(definition, traits):
+    """MBD2 takes 2 ticks of progress back for every tick a running recipe lacks power, so a machine with too little of it
+    would use energy and never finish. Machines that take FE keep their progress and only get slower."""
+    if any(t['type'] == 'energy' and t['io'] == 'IN' for t in traits):
+        definition['recipeLogicSettings']['recipeDampingValue'] = I(0)
+
+
 def heat_trait(spec):
     """A Mekanism heat container (MBD2 'mek_heat_container')."""
     return C({
@@ -291,18 +298,24 @@ def me_stocking_trait(spec):
 # ---------------------------------------------------------------- hatches
 
 # The hatches (DESIGN.md "Hatch rework", decided): one hatch per type, in the material its recipe needs; every hatch
-# fits every casing position of every stage 4 to 7 machine. Type -> material.
+# fits every casing position of every stage 4 to 7 machine. The Advanced Item Hatch and the High-Current Energy Hatch are
+# the two exceptions (decided). Type -> material.
 HATCHES = {'item': 'steel', 'fluid': 'steel', 'chemical': 'steel', 'heat': 'steel', 'energy': 'steel',
-           'crude_fluid': 'riveted_iron', 'crude_chemical': 'riveted_iron'}
+           'crude_fluid': 'riveted_iron', 'crude_chemical': 'riveted_iron',
+           'advanced_item': 'aluminium', 'high_current_energy': 'titanium'}
 ME_HATCHES = {'me_interface': 'aluminium', 'me_pattern_provider': 'aluminium', 'me_output': 'aluminium',
               'me_stocking_input': 'aluminium'}
 HATCH_MATERIALS = ('riveted_iron', 'steel', 'aluminium', 'titanium')  # the casings of stages 4 to 7
 # The kind of trait of a hatch type whose trait is another type's
-TRAIT_KIND = {'crude_fluid': 'fluid', 'crude_chemical': 'chemical'}
+TRAIT_KIND = {'crude_fluid': 'fluid', 'crude_chemical': 'chemical', 'advanced_item': 'item',
+              'high_current_energy': 'energy'}
 # Capacities (decided)
 HATCH_TRAITS = {
     'item': {'slots': 1}, 'fluid': {'capacity': 4000}, 'chemical': {'capacity': 4000},
     'energy': {'capacity': 100000}, 'heat': {}, 'crude_fluid': {'capacity': 1000}, 'crude_chemical': {'capacity': 1000},
+    'advanced_item': {'slots': 9},
+    # like the plain one it holds ten ticks of what it takes at once, enough for the Orbital Anchor's steps of five
+    'high_current_energy': {'capacity': 50000000, 'max_receive': 5000000},
     'me_interface': {}, 'me_pattern_provider': {}, 'me_output': {}, 'me_stocking_input': {},
 }
 # Hatches that need an optional mod for their trait (AE2 is a required dependency of Fab Core)
@@ -664,6 +677,7 @@ class Generator:
         d = data['definition']
         d['id'] = S(f'fabcore:{name}')
         d['recipeLogicSettings']['recipeType'] = S(f'fabcore:{name}')
+        keep_progress(d, m['traits'])
         set_controller_model(d, name)
         # states: base -> formed (renderer) -> working (light, fx) -> waiting; formed -> suspend
         base = d['stateMachine']['root']

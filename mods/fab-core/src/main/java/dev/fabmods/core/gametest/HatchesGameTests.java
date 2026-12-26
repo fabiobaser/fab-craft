@@ -19,10 +19,11 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(FabCore.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class HatchesGameTests {
-    /** The hatches of the rework: one per type and direction, no neutral ones, none per stage. */
+    /** The hatches of the rework: one per type and direction and the two bigger ones, no neutral ones, none per stage. */
     @GameTest(template = "gametest_empty")
     public static void everyHatchIsLoadedOnce(GameTestHelper helper) {
-        String[] types = {"item", "fluid", "chemical", "heat", "energy", "crude_fluid", "crude_chemical"};
+        String[] types = {"item", "fluid", "chemical", "heat", "energy", "crude_fluid", "crude_chemical",
+                "advanced_item", "high_current_energy"};
         for (String type : types) {
             for (String direction : new String[] {Hatches.INPUT, Hatches.OUTPUT}) {
                 Hatches.Entry entry = Hatches.get(FabCore.id(type + "_" + direction + "_hatch"));
@@ -35,7 +36,7 @@ public class HatchesGameTests {
             helper.assertTrue(entry != null && entry.variant().direction().isEmpty(), "The " + me + " hatch should have no direction");
         }
         helper.assertTrue(Hatches.get(FabCore.id("item_input_hatch")).settings().variants().size() == types.length * 2 + 4,
-                "expected 7 types x 2 directions + 4 AE2 hatches");
+                "expected 9 types x 2 directions + 4 AE2 hatches");
         for (String old : new String[] {"steel_hatch", "riveted_iron_item_input_hatch", "aluminium_me_interface_hatch"}) {
             helper.assertTrue(Hatches.get(FabCore.id(old)) == null, old + " should be gone");
         }
@@ -55,12 +56,17 @@ public class HatchesGameTests {
         helper.succeed();
     }
 
-    /** The capacities decided for the rework: 1 slot, 4,000 mB, 1,000 mB for the crude hatches, 100,000 FE. */
+    /** The capacities decided for the rework: 1 slot, 4,000 mB, 1,000 mB for the crude hatches, 100,000 FE; and the two bigger hatches. */
     @GameTest(template = "gametest_empty")
     public static void hatchesHaveTheirCapacities(GameTestHelper helper) {
         var item = HatchAutoIOGameTests.place(helper, new BlockPos(0, 1, 0), "item_input_hatch");
         int slots = HatchAutoIOGameTests.trait(item, com.lowdragmc.mbd2.common.trait.item.ItemSlotCapabilityTrait.class).storage.getSlots();
         helper.assertTrue(slots == 1, "The item hatch should have 1 slot, has " + slots);
+        for (String direction : new String[] {Hatches.INPUT, Hatches.OUTPUT}) {
+            var advanced = HatchAutoIOGameTests.place(helper, new BlockPos(0, 1, 2), "advanced_item_" + direction + "_hatch");
+            slots = HatchAutoIOGameTests.trait(advanced, com.lowdragmc.mbd2.common.trait.item.ItemSlotCapabilityTrait.class).storage.getSlots();
+            helper.assertTrue(slots == 9, "The advanced item " + direction + " hatch should have 9 slots, has " + slots);
+        }
         for (String[] fluid : new String[][] {{"fluid_output_hatch", "4000"}, {"crude_fluid_input_hatch", "1000"}}) {
             var hatch = HatchAutoIOGameTests.place(helper, new BlockPos(2, 1, 0), fluid[0]);
             int capacity = HatchAutoIOGameTests.trait(hatch, com.lowdragmc.mbd2.common.trait.fluid.FluidTankCapabilityTrait.class).storages[0].getCapacity();
@@ -69,6 +75,25 @@ public class HatchesGameTests {
         var energy = HatchAutoIOGameTests.place(helper, new BlockPos(2, 1, 2), "energy_input_hatch");
         int fe = HatchAutoIOGameTests.trait(energy, com.lowdragmc.mbd2.common.trait.forgeenergy.ForgeEnergyCapabilityTrait.class).storage.getMaxEnergyStored();
         helper.assertTrue(fe == 100000, "The energy hatch should hold 100000 FE, holds " + fe);
+        helper.succeed();
+    }
+
+    /** What a cable gets into and out of the high-current hatches in one tick, through the block's energy capability. */
+    @GameTest(template = "gametest_empty")
+    public static void highCurrentHatchesCarryFiveMillion(GameTestHelper helper) {
+        BlockPos rel = new BlockPos(1, 1, 1);
+        var capability = net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK;
+        HatchAutoIOGameTests.place(helper, rel, "high_current_energy_input_hatch");
+        var in = helper.getLevel().getCapability(capability, helper.absolutePos(rel), Direction.NORTH);
+        helper.assertTrue(in != null && in.getMaxEnergyStored() == 50_000_000, "The hatch should hold 50,000,000 FE");
+        int taken = in.receiveEnergy(Integer.MAX_VALUE, false);
+        helper.assertTrue(taken == 5_000_000, "The input hatch should take 5,000,000 FE at once, took " + taken);
+        var hatch = HatchAutoIOGameTests.place(helper, rel, "high_current_energy_output_hatch");
+        HatchAutoIOGameTests.trait(hatch, com.lowdragmc.mbd2.common.trait.forgeenergy.ForgeEnergyCapabilityTrait.class)
+                .storage.receiveEnergy(6_000_000, false);
+        var out = helper.getLevel().getCapability(capability, helper.absolutePos(rel), Direction.NORTH);
+        int given = out == null ? 0 : out.extractEnergy(5_000_000, false);
+        helper.assertTrue(given == 5_000_000, "The output hatch should give 5,000,000 FE at once, gave " + given);
         helper.succeed();
     }
 
@@ -99,6 +124,8 @@ public class HatchesGameTests {
                 {"crude_chemical_input_hatch", "riveted_iron_casing", String.valueOf(mekanism)},
                 {"item_input_hatch", "steel_casing", String.valueOf(mekanism)},
                 {"energy_input_hatch", "steel_casing", String.valueOf(mekanism)},
+                {"advanced_item_input_hatch", "aluminium_casing", String.valueOf(mekanism)},
+                {"high_current_energy_input_hatch", "titanium_casing", String.valueOf(mekanism)},
                 {"me_interface_hatch", "aluminium_casing", "true"},
                 {"me_pattern_provider_hatch", "aluminium_casing", "true"},
                 {"me_output_hatch", "aluminium_casing", "true"},

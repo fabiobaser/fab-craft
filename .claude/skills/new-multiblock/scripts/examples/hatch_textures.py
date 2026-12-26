@@ -32,6 +32,8 @@ TYPES = {  # ring colour per type, after the MBD2 traits of the same kind
 }
 TYPES['crude_fluid'] = TYPES['fluid']  # the crude hatches differ by their material (riveted iron), not by colour
 TYPES['crude_chemical'] = TYPES['chemical']
+TYPES['advanced_item'] = TYPES['item']  # likewise aluminium and titanium
+TYPES['high_current_energy'] = TYPES['energy']
 AE2 = {  # AE2 type: AE2's block texture whose middle it shows
     'me_interface': 'interface',  # AE2 ME Interface
     'me_pattern_provider': 'pattern_provider',  # AE2 ME Pattern Provider
