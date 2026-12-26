@@ -33,6 +33,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Artifacts](https://www.curseforge.com/minecraft/mc-mods/artifacts) | artifacts-neoforge-13.2.5.jar |
 | [Athena](https://www.curseforge.com/minecraft/mc-mods/athena) | athena-neoforge-1.21.1-4.0.6.jar |
 | [Azimuth API](https://www.curseforge.com/minecraft/mc-mods/azimuth-api) | azimuth-1.4.10.jar |
+| [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) | balm-neoforge-1.21.1-21.0.68.jar |
 | [Better Advanced Tooltips](https://www.curseforge.com/minecraft/mc-mods/better-advanced-tooltips) | better-advanced-tooltips-2101.1.0-build.5.jar |
 | [Better P2P](https://www.curseforge.com/minecraft/mc-mods/betterp2p) | betterp2p-1.6.0.jar |
 | [BetterF3](https://www.curseforge.com/minecraft/mc-mods/betterf3) | BetterF3-11.0.3-NeoForge-1.21.1.jar |
@@ -89,6 +90,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [FastSuite](https://www.curseforge.com/minecraft/mc-mods/fastsuite) | FastSuite-1.21.1-6.0.7.jar |
 | [FAUNA Engine](https://www.curseforge.com/minecraft/mc-mods/fauna-engine) | faunaengine-1.3-1.21.1-neoforge.jar |
 | [FerriteCore ((Neo)Forge)](https://www.curseforge.com/minecraft/mc-mods/ferritecore) | ferritecore-7.0.3-neoforge.jar |
+| [Flux Networks](https://www.curseforge.com/minecraft/mc-mods/flux-networks) | FluxNetworks-1.21.1-8.0.0.jar |
 | [Forgeweave](https://www.curseforge.com/minecraft/mc-mods/forgeweave) | forgeweave-1.1.3.jar |
 | [Forgified Fabric API](https://www.curseforge.com/minecraft/mc-mods/forgified-fabric-api) | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar |
 | [Fragmentum 🧩 NeoForge](https://www.curseforge.com/minecraft/mc-mods/fragmentum-neoforge) | fragmentum-5.6.0-1.21.1-neoforge.jar |
@@ -116,6 +118,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [ImmediatelyFast](https://www.curseforge.com/minecraft/mc-mods/immediatelyfast) | ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar |
 | [Immersive Damage Indicators](https://www.curseforge.com/minecraft/mc-mods/immersive-damage-indicators) | immersivedamageindicators-2.0.0-1.21.1-neoforge.jar |
 | [Immersive Messages API](https://www.curseforge.com/minecraft/mc-mods/immersive-messages-api) | immersivemessages-2.0.1-1.21.1-neoforge.jar |
+| [Inventory Essentials](https://www.curseforge.com/minecraft/mc-mods/inventory-essentials) | inventoryessentials-neoforge-1.21.1-21.1.20.jar |
 | [Iris Shaders](https://www.curseforge.com/minecraft/mc-mods/irisshaders) | iris-neoforge-1.8.14-beta.1+mc1.21.1.jar |
 | [Item Collectors](https://www.curseforge.com/minecraft/mc-mods/item-collectors) | itemcollectors-1.1.13-neoforge-mc1.21.jar |
 | [Jade Addons (Neo/Forge)](https://www.curseforge.com/minecraft/mc-mods/jade-addons) | JadeAddons-1.21.1-NeoForge-6.1.2.jar |
@@ -154,6 +157,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Mekanism Generators](https://www.curseforge.com/minecraft/mc-mods/mekanism-generators) | MekanismGenerators-1.21.1-10.7.20.86.jar |
 | [Melody](https://www.curseforge.com/minecraft/mc-mods/melody) | melody_neoforge_1.0.10_MC_1.21.jar |
 | [MmmMmmMmmMmm (Target Dummy)](https://www.curseforge.com/minecraft/mc-mods/mmmmmmmmmmmm) | dummmmmmy-1.21-2.1.2-neoforge.jar |
+| [Model Gap Fix](https://www.curseforge.com/minecraft/mc-mods/model-gap-fix) | modelfix-1.21-1.10.jar |
 | [ModernFix](https://www.curseforge.com/minecraft/mc-mods/modernfix) | modernfix-neoforge-5.29.0-mc1.21.1.jar |
 | [Modonomicon](https://www.curseforge.com/minecraft/mc-mods/modonomicon) | modonomicon-1.21.1-neoforge-1.123.3.jar |
 | [Moonlight Lib](https://www.curseforge.com/minecraft/mc-mods/selene) | moonlight-1.21.1-3.9.3-neoforge.jar |
