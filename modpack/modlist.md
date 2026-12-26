@@ -205,6 +205,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Sophisticated Storage](https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage) | sophisticatedstorage-1.21.1-1.6.31.2284.jar |
 | [Sound Physics Remastered](https://www.curseforge.com/minecraft/mc-mods/sound-physics-remastered) | sound-physics-remastered-neoforge-1.21.1-1.5.5.jar |
 | [spark](https://www.curseforge.com/minecraft/mc-mods/spark) | spark-1.10.124-neoforge.jar |
+| [Spice of Life Onion](https://www.curseforge.com/minecraft/mc-mods/spice-of-life-onion) | Spice of Life Onion_NEOFORGE_v1.5.7_mc1.21.1.jar |
 | [Starcatcher](https://www.curseforge.com/minecraft/mc-mods/starcatcher) | starcatcher-4.4-NEOFORGE-1.21.1.jar |
 | [Strut Your Stuff (Struts)](https://www.curseforge.com/minecraft/mc-mods/strut-your-stuff) | struts-1.3.1.jar |
 | [SuperMartijn642's Config Lib](https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-config-lib) | supermartijn642configlib-1.1.8-neoforge-mc1.21.jar |
