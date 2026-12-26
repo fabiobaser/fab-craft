@@ -10,6 +10,8 @@
 //   andesite alloy.
 // - Fission Reactor Casing: Titanium Casing (the casing of stage 7) instead of Mekanism's Steel Casing.
 // - Fusion Reactor Controller: Quantum Circuits (the last goal of stage 7) instead of ultimate circuits.
+// - Flux Core (every plug, point, controller and storage of Flux Networks): Quantum Circuit and Fission Reactor Casing
+//   instead of an ender eye and obsidian, so wireless power comes with the reactors and not with the first redstone.
 // The Inline-6, V8 and V12 keep MDG's recipes: their blocks are the first electricity of stage 5.
 
 const STEEL = '#mekanismdieselgenerators:steel'
@@ -42,4 +44,8 @@ ServerEvents.recipes(event => {
       C: 'fabcore:quantum_circuit', G: '#c:glass_panes', F: 'mekanismgenerators:fusion_reactor_frame',
       T: 'mekanism:basic_chemical_tank',
     })
+
+  replace('fluxnetworks:flux_core', Item.of('fluxnetworks:flux_core', 4),
+    ['DCD', 'CQC', 'DCD'],
+    { D: 'fluxnetworks:flux_dust', C: 'mekanismgenerators:fission_reactor_casing', Q: 'fabcore:quantum_circuit' })
 })
