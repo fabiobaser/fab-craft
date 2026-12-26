@@ -61,6 +61,16 @@ export function readQuestBook(dir: string): QuestBook {
   const groups = groupIds.map((id) => ({id, title: text(`chapter_group.${id}.title`) ?? id}));
   const defaultShape: string = data.default_quest_shape || 'circle';
 
+  // Names of the loot crates by the ID their items carry
+  const tablesDir = path.join(dir, 'reward_tables');
+  const crates = new Map<string, string>(
+    (fs.existsSync(tablesDir) ? fs.readdirSync(tablesDir) : [])
+      .filter((f) => f.endsWith('.snbt'))
+      .map((f) => parseSnbt(fs.readFileSync(path.join(tablesDir, f), 'utf8')).loot_crate)
+      .filter(Boolean)
+      .map((crate: any) => [crate.string_id, crate.item_name || crate.string_id]),
+  );
+
   const chaptersDir = path.join(dir, 'chapters');
   const chapters: (Chapter & {order: number})[] = fs.existsSync(chaptersDir)
     ? fs
@@ -81,7 +91,8 @@ export function readQuestBook(dir: string): QuestBook {
               type: r.type,
               stack: stackOf(r, r.count),
               xp: r.xp ?? r.xp_levels,
-              title: text(`reward.${r.id}.title`),
+              coins: r.type === 'currency' ? Number(r.amount) : undefined,
+              title: text(`reward.${r.id}.title`) ?? crates.get(r.item?.components?.['ftbquests:loot_crate']),
             }));
             return {
               id: q.id,

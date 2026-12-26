@@ -489,12 +489,14 @@ function QuestDetails({
         <>
           <h3>Rewards</h3>
           <ul className={styles.stacks}>
-            {quest.rewards.map((reward) => (
+            {quest.rewards.filter((reward) => reward.type !== 'gamestage').map((reward) => (
               <li key={reward.id}>
                 {reward.title ? (
                   <Formatted text={reward.title} />
                 ) : reward.stack ? (
                   <StackView stack={reward.stack} itemName={itemName} />
+                ) : reward.type === 'currency' ? (
+                  <span>{reward.coins} coins</span>
                 ) : reward.type === 'xp' ? (
                   <span>{reward.xp} XP</span>
                 ) : reward.type === 'xp_levels' ? (

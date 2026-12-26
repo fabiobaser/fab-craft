@@ -18,6 +18,7 @@ export type QuestReward = {
   type: string;
   stack?: QuestStack;
   xp?: number;
+  coins?: number;
   title?: string;
 };
 
