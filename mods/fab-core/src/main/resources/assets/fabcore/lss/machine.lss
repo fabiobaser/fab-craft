@@ -155,7 +155,17 @@
 
 // the Orbital Anchor (anchor/AnchorScreen): deliveries, charge and capsules one below the other
 .fab-orbital-anchor .fab-body {
-  height: 98;
+  height: auto;
+  min-height: 98;
+}
+
+// it has no slots of its own, so the middle part takes the whole width
+.fab-orbital-anchor .fab-inputs, .fab-orbital-anchor .fab-outputs {
+  display: none;
+}
+
+.fab-anchor {
+  width: 190;
 }
 
 .fab-anchor-row {

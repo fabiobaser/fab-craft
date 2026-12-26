@@ -7,6 +7,8 @@ navigation:
 item_ids:
   - fabcore:lithography_stepper
 since: "0.24.0"
+since_sections:
+  Crafting: "0.32.0"
 ---
 
 # Lithography Stepper
@@ -22,6 +24,9 @@ The Lithography Stepper runs on FE. Put a Photomask in with the wafers: it is no
 ## Crafting
 
 <RecipeFor id="lithography_stepper" />
+
+The <ItemLink id="fabcore:process_computer" /> comes from the ship: call another capsule of the
+[Orbital Anchor](orbital_anchor.md)'s phase *Orbit Correction*.
 
 ## Building it
 

@@ -6,6 +6,8 @@ import com.lowdragmc.mbd2.api.registry.MBDRegistries;
 import com.lowdragmc.mbd2.common.machine.definition.MultiblockMachineDefinition;
 import com.lowdragmc.mbd2.utils.ControllerBlockInfo;
 import dev.fabmods.core.FabCore;
+import dev.fabmods.core.anchor.AnchorExtensions;
+import dev.fabmods.core.anchor.OrbitalAnchor;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -42,6 +44,9 @@ public final class ProjectorShape {
     private final Cell controller;
     private final Direction facing;
     private final int stage;
+    /** Phase of the Orbital Anchor whose blocks are in this shape too, or 0, and the index of its first cell of an extension. */
+    private int phase;
+    private int extensionStart;
 
     private ProjectorShape(MultiblockMachineDefinition definition, List<Cell> cells, int width, int height, int depth,
             Cell controller, Direction facing, int stage) {
@@ -64,6 +69,11 @@ public final class ProjectorShape {
                 ProjectorShape shape = of(multiblock);
                 if (shape != null) {
                     shapes.add(shape);
+                    if (multiblock.id().equals(OrbitalAnchor.ID)) {
+                        for (int phase = 2; phase <= AnchorExtensions.all().size() + 1; phase++) {
+                            shapes.add(shape.extended(phase));
+                        }
+                    }
                 }
             }
         }
@@ -144,6 +154,39 @@ public final class ProjectorShape {
                 movedController, facing, stageOf(moved));
     }
 
+    /** The Orbital Anchor as it stands in {@code phase} (2 to 4): this shape and the blocks the phases up to it add. */
+    public ProjectorShape extended(int phase) {
+        List<Cell> all = new ArrayList<>(cells);
+        Rotation rotation = Rotation.NONE;
+        while (rotation.rotate(Direction.NORTH) != facing && rotation != Rotation.COUNTERCLOCKWISE_90) {
+            rotation = rotation.getRotated(Rotation.CLOCKWISE_90);
+        }
+        for (AnchorExtensions.Extension extension : AnchorExtensions.all().subList(0, phase - 1)) {
+            for (AnchorExtensions.Group group : extension.groups()) {
+                for (BlockPos cell : group.blocks().isEmpty() ? List.<BlockPos>of() : group.cells()) {
+                    BlockPos p = cell.rotate(rotation);
+                    all.add(new Cell(controller.x() + p.getX(), controller.y() + p.getY(), controller.z() + p.getZ(),
+                            group.blocks().getFirst().defaultBlockState()));
+                }
+            }
+        }
+        // the landing pad may lie on any side of the plate
+        int minX = all.stream().mapToInt(Cell::x).min().orElse(0);
+        int minZ = all.stream().mapToInt(Cell::z).min().orElse(0);
+        List<Cell> moved = all.stream().map(c -> new Cell(c.x() - minX, c.y(), c.z() - minZ, c.state())).toList();
+        ProjectorShape shape = new ProjectorShape(definition, moved, moved.stream().mapToInt(Cell::x).max().orElse(0) + 1,
+                moved.stream().mapToInt(Cell::y).max().orElse(0) + 1, moved.stream().mapToInt(Cell::z).max().orElse(0) + 1,
+                moved.get(cells.indexOf(controller)), facing, stageOf(moved));
+        shape.phase = phase;
+        shape.extensionStart = cells.size();
+        return shape;
+    }
+
+    /** The cells the extensions of the Orbital Anchor add; empty for every other shape. */
+    public List<Cell> extension() {
+        return phase == 0 ? List.of() : cells.subList(extensionStart, cells.size());
+    }
+
     @Nullable
     private static Direction facingOf(MultiblockMachineDefinition definition, BlockState state) {
         DirectionProperty property = definition.blockProperties().rotationState().property.orElse(null);
@@ -181,12 +224,14 @@ public final class ProjectorShape {
         return definition;
     }
 
+    /** The machine's ID, for a later phase of the Orbital Anchor with {@code /<phase>} behind it. */
     public ResourceLocation id() {
-        return definition.id();
+        return phase == 0 ? definition.id() : definition.id().withSuffix("/" + phase);
     }
 
     public Component name() {
-        return Component.translatable(definition.getDescriptionId());
+        Component name = Component.translatable(definition.getDescriptionId());
+        return phase == 0 ? name : Component.translatable("fabcore.projector.phase", name, phase);
     }
 
     public List<Cell> cells() {

@@ -772,6 +772,36 @@ def power_regulator():
     return i
 
 
+def heat_regulator():
+    """From the second capsule: the same white housing, with a copper coil around a glowing core."""
+    i = Icon()
+    white = Mat('#dfe3e8')
+    i.box(1, 1, 14, 4, 2, white)
+    i.box(1, 11, 14, 14, 2, white)
+    i.rect(3, 5, 12, 10, DARK_STEEL)
+    i.rect(6, 5, 9, 10, Mat('#ff9a30', glow=True))
+    i.rect(7, 6, 8, 9, Mat('#ffe9a0', glow=True))
+    for y in (5, 7, 9):
+        i.rect(3, y, 5, y, Mat('#c8743a'))
+        i.rect(10, y, 12, y, Mat('#c8743a'))
+    i.put(3, 13, (56, 216, 232))
+    return i
+
+
+def process_computer():
+    """From the third capsule: a white housing with a cyan screen that shows a curve, and a row of keys."""
+    i = Icon()
+    white = Mat('#dfe3e8')
+    i.box(1, 1, 14, 14, 3, white)
+    i.rect(3, 3, 12, 9, Mat('#173038'))
+    for x, y in ((3, 8), (4, 8), (5, 7), (6, 5), (7, 4), (8, 5), (9, 7), (10, 7), (11, 6), (12, 6)):
+        i.put(x, y, (80, 232, 245))
+    for x in (3, 5, 7):
+        i.rect(x, 11, x, 12, Mat('#8f98a4'))
+    i.rect(11, 11, 12, 12, Mat('#ff9a30', glow=True))
+    return i
+
+
 def draw_all():
     icons = {
         'iron_bolts': iron_bolts(), 'spring': spring(), 'gearbox': gearbox(), 'gasket': gasket(),
@@ -793,6 +823,7 @@ def draw_all():
         'phosphorus': pile(['#c63a2c', '#b8301f', '#d64a38'], '#ff8a70'),
         'boric_acid': pile(['#eeeee6', '#e2e2da', '#f8f8f2'], '#ffffff'),
         'boron': boron(), 'power_regulator': power_regulator(),
+        'heat_regulator': heat_regulator(), 'process_computer': process_computer(),
     }
     icons.update(circuits())
     for t, c in TYPE_COLOURS.items():

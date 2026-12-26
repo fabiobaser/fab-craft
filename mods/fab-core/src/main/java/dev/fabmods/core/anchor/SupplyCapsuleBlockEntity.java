@@ -7,6 +7,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.player.Inventory;
@@ -34,6 +35,15 @@ public class SupplyCapsuleBlockEntity extends BaseContainerBlockEntity {
             items.set(i == 0 ? SLOTS / 2 : free.remove(random.nextInt(free.size())), contents.get(i));
         }
         setChanged();
+    }
+
+    /** Emptied by a hopper or a pipe counts as opened. */
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        if (level instanceof ServerLevel server && isEmpty() && getBlockState().getValue(SupplyCapsuleBlock.SMOKING)) {
+            SupplyCapsuleBlock.opened(server, worldPosition, getBlockState());
+        }
     }
 
     @Override

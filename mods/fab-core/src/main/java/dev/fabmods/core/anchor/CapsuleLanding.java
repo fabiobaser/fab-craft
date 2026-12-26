@@ -47,6 +47,7 @@ public final class CapsuleLanding {
     public static final TagKey<Block> GROUND = TagKey.create(Registries.BLOCK, FabCore.id("capsule_ground"));
     private static final String[] DIRECTIONS = {"south", "south_west", "west", "north_west", "north", "north_east", "east", "south_east"};
     private static final int BESIDE = 32;
+    private static final int PAD_RADIUS = 4;
 
     private static final class Search {
         ChunkPos chunk;
@@ -70,14 +71,20 @@ public final class CapsuleLanding {
     }
 
     /** One step of the search; returns the capsule once it has landed, else null. */
-    static AnchorState.Landed tick(ServerLevel level, MBDMultiblockMachine anchor, AnchorSettings.Phase phase, AnchorSettings settings) {
+    static AnchorState.Landed tick(ServerLevel level, MBDMultiblockMachine anchor, AnchorSettings.Capsule contents,
+                                   AnchorSettings.Accuracy accuracy, AnchorSettings settings) {
         AnchorSettings.Landing landing = settings.landing();
+        if (accuracy.pad()) {
+            BlockPos spot = onPad(level, anchor);
+            SEARCHES.remove(anchor);
+            return land(level, anchor.getPos(), spot == null ? beside(level, anchor) : spot, spot != null, contents, accuracy, landing);
+        }
         Search search = SEARCHES.computeIfAbsent(anchor, a -> new Search());
         BlockPos spot = null;
         if (search.attempts >= landing.attempts()) {
             spot = beside(level, anchor);
         } else if (search.chunk == null) {
-            search.chunk = target(level, anchor.getPos(), landing);
+            search.chunk = target(level, anchor.getPos(), accuracy);
             search.waited = 0;
             level.getChunkSource().addRegionTicket(ticket(settings), search.chunk, 1, search.chunk);
             return null;
@@ -92,10 +99,10 @@ public final class CapsuleLanding {
             return null;
         }
         SEARCHES.remove(anchor);
-        return land(level, anchor.getPos(), spot, phase, landing);
+        return land(level, anchor.getPos(), spot, false, contents, accuracy, landing);
     }
 
-    private static ChunkPos target(ServerLevel level, BlockPos anchor, AnchorSettings.Landing landing) {
+    private static ChunkPos target(ServerLevel level, BlockPos anchor, AnchorSettings.Accuracy landing) {
         RandomSource random = level.random;
         double angle = random.nextDouble() * Math.PI * 2;
         double distance = Mth.lerp(random.nextDouble(), landing.minDistance(), landing.maxDistance());
@@ -116,6 +123,26 @@ public final class CapsuleLanding {
             BlockPos pos = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column);
             if (free(level, pos) && level.getBlockState(pos.below()).is(GROUND)) {
                 return pos;
+            }
+        }
+        return null;
+    }
+
+    /** The middle of the landing pad, or if a capsule with something in it stands there, another place on it, or null. */
+    private static BlockPos onPad(ServerLevel level, MBDMultiblockMachine anchor) {
+        BlockPos middle = AnchorExtensions.pad(anchor).above();
+        if (AnchorExtensions.check(level, anchor).built() < 2 || !level.isLoaded(middle)) {
+            return null; // the pad is part of the second extension
+        }
+        for (int r = 0; r <= PAD_RADIUS; r += 2) { // a gap between the capsules
+            for (int x = -r; x <= r; x += 2) {
+                for (int z = -r; z <= r; z += 2) {
+                    BlockPos pos = middle.offset(x, 0, z);
+                    if (Math.max(Math.abs(x), Math.abs(z)) == r && (free(level, pos)
+                            || level.getBlockEntity(pos) instanceof SupplyCapsuleBlockEntity capsule && capsule.isEmpty())) {
+                        return pos;
+                    }
+                }
             }
         }
         return null;
@@ -162,9 +189,9 @@ public final class CapsuleLanding {
     }
 
     /** Puts the capsule down; without any place its contents drop in front of the controller. */
-    private static AnchorState.Landed land(ServerLevel level, BlockPos anchor, BlockPos spot, AnchorSettings.Phase phase,
-                                           AnchorSettings.Landing landing) {
-        List<ItemStack> contents = contents(level, spot == null ? anchor : spot, phase.capsule());
+    private static AnchorState.Landed land(ServerLevel level, BlockPos anchor, BlockPos spot, boolean onPad, AnchorSettings.Capsule capsuleContents,
+                                           AnchorSettings.Accuracy accuracy, AnchorSettings.Landing landing) {
+        List<ItemStack> contents = contents(level, spot == null ? anchor : spot, capsuleContents);
         if (spot == null) {
             contents.forEach(stack -> Containers.dropItemStack(level, anchor.getX() + 0.5, anchor.getY() + 1, anchor.getZ() + 0.5, stack));
             spot = anchor;
@@ -177,8 +204,9 @@ public final class CapsuleLanding {
             level.playSound(null, spot, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 8, 0.6F);
             level.sendParticles(ParticleTypes.EXPLOSION, spot.getX() + 0.5, spot.getY() + 0.5, spot.getZ() + 0.5, 6, 1, 0.5, 1, 0);
         }
-        AnchorState.Landed landed = report(level, anchor, spot, landing);
-        Component message = Component.translatable(OrbitalAnchor.TEXT + "landed", place(landed));
+        AnchorState.Landed landed = report(level, anchor, spot, accuracy);
+        Component message = onPad ? Component.translatable(OrbitalAnchor.TEXT + "landed.pad")
+                : Component.translatable(OrbitalAnchor.TEXT + "landed", place(landed));
         for (ServerPlayer player : level.players()) {
             if (player.blockPosition().closerThan(anchor, landing.messageRange())) {
                 player.sendSystemMessage(message);
@@ -200,7 +228,7 @@ public final class CapsuleLanding {
     }
 
     /** What the Anchor tells: the position is off by up to the configured error, rounded to ten blocks. */
-    private static AnchorState.Landed report(ServerLevel level, BlockPos anchor, BlockPos spot, AnchorSettings.Landing landing) {
+    private static AnchorState.Landed report(ServerLevel level, BlockPos anchor, BlockPos spot, AnchorSettings.Accuracy landing) {
         int error = landing.positionError();
         boolean near = spot.closerThan(anchor, Math.max(BESIDE * 2, error)); // beside the Anchor there is nothing to search for
         int x = near ? spot.getX() : round(spot.getX() + Mth.nextInt(level.random, -error, error));
@@ -216,9 +244,13 @@ public final class CapsuleLanding {
         return Math.round(value / 10F) * 10;
     }
 
+    private static boolean exact(AnchorState.Landed capsule) {
+        return capsule.nearX() == capsule.pos().getX() && capsule.nearZ() == capsule.pos().getZ();
+    }
+
     /** "about 240 blocks north-east, near x 1200, z -340" */
     static Component place(AnchorState.Landed capsule) {
-        return Component.translatable(OrbitalAnchor.TEXT + "place", capsule.distance(),
+        return Component.translatable(OrbitalAnchor.TEXT + (exact(capsule) ? "place.exact" : "place"), capsule.distance(),
                 Component.translatable(OrbitalAnchor.TEXT + "direction." + DIRECTIONS[Math.floorMod(capsule.direction(), 8)]),
                 capsule.nearX(), capsule.nearZ());
     }

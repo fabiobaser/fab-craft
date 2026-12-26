@@ -70,8 +70,8 @@ item_ids:
   - fabcore:quantum_circuit
 since: "0.23.0"
 since_sections:
-  "From the ship": "0.30.0"
-  "Which machine needs which components?": "0.30.0"
+  "From the ship": "0.32.0"
+  "Which machine needs which components?": "0.32.0"
 ---
 
 # Components
@@ -175,6 +175,8 @@ in each supply capsule. They have no recipe.
 | | Item | Used in | Stage |
 |---|---|---|---|
 | <ItemImage id="fabcore:power_regulator" /> | Power Regulator | [Cable Coater](machines/cable_coater.md), [Electrolytic Cell](machines/electrolytic_cell.md) | 4 |
+| <ItemImage id="fabcore:heat_regulator" /> | Heat Regulator | [Kroll Reactor](machines/kroll_reactor.md), [Arc Furnace](machines/arc_furnace.md) | 5 |
+| <ItemImage id="fabcore:process_computer" /> | Process Computer | [Resin Reactor](machines/resin_reactor.md), [Lithography Stepper](machines/lithography_stepper.md) | 6 |
 
 ## Parts of the chip production
 
@@ -210,13 +212,17 @@ The controllers of the machines from stage 4 on take these components. Each mach
 | Boiler, Blowing Engine, Jaw Crusher, Steam Hammer, Coking Oven, Sinter Plant, Rubber Mixing Mill, Vulcanizer | Iron Bolts, Spring, Pressure Gauge | 4 |
 | Blast Furnace, Bessemer Converter | Redstone Control Module, Pressure Gauge | 4 |
 | Jumbo Dynamo | Copper Coils, Magnetic Steel Rod, Gearbox, Pressure Gauge | 4 |
-| Orbital Anchor | Redstone Control Module, 2 Copper Coils; more for its first phase | 4 |
+| Orbital Anchor | Redstone Control Module, 2 Copper Coils; more for each of its phases | 4 |
 | Cable Coater | Power Regulator, Gearbox | 5 |
 | Ball Mill, Leaching Plant, Calciner, Extrusion Press | Gearbox, Pressure Valve, Small Piston, Small Heat Exchanger, Redstone Control Module, Motor | 5 |
 | Electrolytic Cell | Power Regulator, Vacuum Tubes as rectifiers | 5 |
 | Assembler | Analog Circuit, Motors, Conveyor Module | 5 |
-| Magnet Separator, Slag Furnace, Chlorinator, Kroll Reactor, Rolling Mill, Polymerization Reactor, Arc Furnace, Flotation Cell | Analog Circuit, with Motors, Pumps, Pressure Valves, Small Heat Exchangers, Copper Coils or a Conveyor Module | 6 |
+| Magnet Separator, Slag Furnace, Chlorinator, Rolling Mill, Polymerization Reactor, Flotation Cell | Analog Circuit, with Motors, Pumps, Pressure Valves, Small Heat Exchangers, Copper Coils or a Conveyor Module | 6 |
+| Kroll Reactor | Heat Regulator, Analog Circuit | 6 |
+| Arc Furnace | Heat Regulator, 2 Copper Coils | 6 |
 | Vacuum Remelter | Analog Circuit, 2 Pumps | 6 |
 | Matte Smelter, Peirce-Smith Converter | Electronic Circuit | 6 |
 | Pressure Leach Vessel | Advanced Motor, 2 Sensors | 6 |
-| the machines of the chip production | Electronic Circuits, Robot Arms, Large and Advanced Motors and Pumps, Medium Heat Exchangers, UV Emitter | 7 |
+| Resin Reactor | Process Computer | 7 |
+| Lithography Stepper | Process Computer, Robot Arm, UV Emitter | 7 |
+| the other machines of the chip production | Electronic Circuits, Robot Arms, Large and Advanced Motors and Pumps, Medium Heat Exchangers, UV Emitter | 7 |

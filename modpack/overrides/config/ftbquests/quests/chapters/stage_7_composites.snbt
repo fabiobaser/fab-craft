@@ -14,7 +14,7 @@
 	quest_links: [
 		{
 			id: "5FCA871E765469ED"
-			linked_quest: "7825AF143651A06A"
+			linked_quest: "2E6D90A4F7135BC8"
 			x: -3.0d
 			y: 0.0d
 		}
@@ -51,7 +51,7 @@
 	]
 	quests: [
 		{
-			dependencies: ["7825AF143651A06A"]
+			dependencies: ["2E6D90A4F7135BC8"]
 			icon: {
 				id: "fabcore:carbon_composite"
 			}
@@ -958,6 +958,68 @@
 			}]
 			x: 52.5d
 			y: 2.0d
+		}
+		{
+			dependencies: ["02E6DDCEE4747D8E"]
+			id: "68C3A7195E0B2D4F"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "6F1E83C5A2704BD9"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "26DA4F180B95E7C3"
+				item: { count: 1, id: "fabcore:field_emitter" }
+				type: "item"
+			}]
+			x: 62.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"7BF128685580AF65"
+				"68C3A7195E0B2D4F"
+			]
+			icon: {
+				id: "fabcore:orbital_anchor"
+			}
+			id: "1F74D2B86A9E503C"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "44F7A06E1D3B95C8"
+				type: "xp"
+				xp: 1000
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "390C5BD7F4E8162A"
+				type: "checkmark"
+			}]
+			x: 65.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1F74D2B86A9E503C"]
+			icon: {
+				id: "fabcore:quantum_circuit"
+			}
+			id: "70A5E93B1C48D627"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "18A3C7F92E5D604B"
+				type: "xp"
+				xp: 2000
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "5D92E6B80C71F4A3"
+				type: "checkmark"
+			}]
+			x: 68.0d
+			y: 0.0d
 		}
 	]
 }

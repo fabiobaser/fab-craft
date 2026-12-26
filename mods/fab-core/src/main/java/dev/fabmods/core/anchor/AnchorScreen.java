@@ -46,12 +46,12 @@ final class AnchorScreen {
         }
 
         long energy() {
-            return calls() ? charged().capsule().energy() : charged().energy();
+            return calls() ? charged().capsule().map(AnchorSettings.Capsule::energy).orElse(1L) : charged().energy();
         }
 
-        /** The last finished phase: its capsule is the one the button calls. */
+        /** The finished phase whose capsule the button calls. */
         int callable() {
-            return settings == null ? -1 : Math.min(state.phase, settings.phases().size()) - 1;
+            return settings == null ? -1 : OrbitalAnchor.selected(state, settings);
         }
     }
 
@@ -80,14 +80,15 @@ final class AnchorScreen {
         bar.addClass("fab-anchor-bar");
         bar.bind(DataBindingBuilder.floatValS2C(() -> {
             View v = view(machine);
-            return v.charged() == null ? 0F : (float) ((double) v.charge() / v.energy());
+            return v.charged() == null ? (v.settings() == null ? 0F : 1F) : (float) ((double) v.charge() / v.energy());
         }).build());
         center.addChild(bar);
         center.addChild(line(() -> energy(view(machine)), "fab-anchor-text"));
         center.addChild(line(() -> power(view(machine)), "fab-anchor-text"));
+        center.addChild(line(() -> left(view(machine)), "fab-anchor-text"));
 
+        center.addChild(line(() -> capsule(view(machine)), "fab-anchor-text"));
         UIElement capsule = element("fab-anchor-row");
-        capsule.addChild(line(() -> capsule(view(machine)), "fab-anchor-text"));
         Button call = button(() -> {
             View v = view(machine);
             if (v.calls()) {
@@ -100,6 +101,13 @@ final class AnchorScreen {
             OrbitalAnchor.toggleCall(machine, v.calls() ? v.state().calling : v.callable());
         });
         capsule.addChild(call);
+        Button other = button(() -> {
+            View v = view(machine);
+            return v.settings() != null && !v.calls() && OrbitalAnchor.callable(v.state(), v.settings()).size() > 1
+                    ? Component.translatable(TEXT + "other") : Component.empty();
+        }, "other.tooltip");
+        other.setOnServerClick(e -> OrbitalAnchor.selectNext(machine));
+        capsule.addChild(other);
         center.addChild(capsule);
         for (int i = 0; i < CAPSULES; i++) {
             int index = i;
@@ -117,7 +125,7 @@ final class AnchorScreen {
     }
 
     private static Component energy(View v) {
-        return v.charged() == null ? Component.translatable(TEXT + "complete.text") : Component.translatable(TEXT + "energy",
+        return v.charged() == null ? Component.translatable(TEXT + (v.state().ship == 0 ? "complete.text" : v.state().arrived ? "ship.down" : "ship.falling")) : Component.translatable(TEXT + "energy",
                 OrbitalAnchor.compact(v.charge()), OrbitalAnchor.compact(v.energy()), OrbitalAnchor.percent(v.charge(), v.energy()));
     }
 
@@ -125,9 +133,12 @@ final class AnchorScreen {
         if (v.charged() == null) {
             return Component.empty();
         }
-        Component power = Component.translatable(TEXT + "power", OrbitalAnchor.number(v.state().power), OrbitalAnchor.number(v.charged().minPower()));
-        return v.state().power <= 0 ? power
-                : Component.translatable(TEXT + "power_time", power, time((v.energy() - v.charge()) / v.state().power / 20));
+        return Component.translatable(TEXT + "power", OrbitalAnchor.number(v.state().power), OrbitalAnchor.number(v.charged().minPower()));
+    }
+
+    private static Component left(View v) {
+        return v.charged() == null || v.state().power <= 0 ? Component.empty()
+                : Component.translatable(TEXT + "time", time((v.energy() - v.charge()) / v.state().power / 20));
     }
 
     private static String time(long seconds) {
@@ -146,15 +157,18 @@ final class AnchorScreen {
         if (callable < 0) {
             return Component.empty();
         }
-        AnchorSettings.Capsule capsule = v.settings().phases().get(callable).capsule();
+        AnchorSettings.Capsule capsule = v.settings().phases().get(callable).capsule().orElseThrow();
         return Component.translatable(TEXT + "capsule", capsule.component().getHoverName(), OrbitalAnchor.compact(capsule.energy()));
     }
 
     private static Component landed(View v, int index) {
         List<AnchorState.Landed> capsules = v.state().capsules;
         // the latest first
-        return index < capsules.size() ? Component.translatable(TEXT + "unopened", CapsuleLanding.place(capsules.get(capsules.size() - 1 - index)))
-                : Component.empty();
+        if (index >= capsules.size()) {
+            return Component.empty();
+        }
+        AnchorState.Landed capsule = capsules.get(capsules.size() - 1 - index);
+        return Component.translatable(TEXT + "unopened", capsule.nearX(), capsule.nearZ(), capsule.distance());
     }
 
     // ---------------------------------------------------------------- elements
@@ -169,12 +183,17 @@ final class AnchorScreen {
         ItemSlot slot = new ItemSlot();
         slot.bind(DataBindingBuilder.itemStackS2C(() -> {
             AnchorSettings.Delivery d = delivery.get();
-            return d == null ? ItemStack.EMPTY : new ItemStack(d.item());
+            if (d == null) {
+                return ItemStack.EMPTY;
+            }
+            long second = machine.getLevel() == null ? 0 : machine.getLevel().getGameTime() / 20;
+            return new ItemStack(d.items().get((int) (second % d.items().size()))); // shows each of them in turn
         }).onRemoteSyncReceived(stack -> MachineScreens.show(cell, !stack.isEmpty())).build());
         cell.addChild(slot);
         cell.addChild(line(() -> {
             AnchorSettings.Delivery d = delivery.get();
-            return d == null ? Component.empty() : Component.literal(d.count() - OrbitalAnchor.missing(AnchorState.of(machine), d) + "/" + d.count());
+            return d == null ? Component.empty() : Component.literal(
+                    OrbitalAnchor.count(d.count() - OrbitalAnchor.missing(AnchorState.of(machine), d)) + "/" + OrbitalAnchor.count(d.count()));
         }, "fab-anchor-text"));
         return cell;
     }

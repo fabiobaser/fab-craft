@@ -112,9 +112,23 @@ def main(instance, guide, only=()):
             formed = {pos: state + '{formed:true}' if state in CONNECTED_CASINGS else state
                       for pos, state in blocks.items()}
         write(os.path.join(out, f'{name}_formed.snbt'), (X, Y, Z), formed, {ctrl_pos: formed_nbt})
+        if name == 'orbital_anchor':
+            anchor_phases(out, blocks, ctrl_pos)
         sizes[name] = {'size': [X, Y, Z], 'controller': list(ctrl_pos)}
         fill_page(os.path.join(guide, 'machines', f'{name}.md'), name, (X, Y, Z))
     print(json.dumps(sizes))
+
+
+def anchor_phases(out, base, controller):
+    """The Orbital Anchor with the blocks of its later phases, one scene per phase."""
+    import orbital_anchor
+    blocks = dict(base)
+    for phase, (_, cells) in enumerate(orbital_anchor.extensions(), 2):
+        for pos, kinds in cells.items():
+            blocks[tuple(controller[i] + pos[i] - orbital_anchor.CONTROLLER[i] for i in range(3))] = kinds[0]
+        formed = {pos: state + '{formed:true}' if state in CONNECTED_CASINGS else state for pos, state in blocks.items()}
+        size = tuple(max(p[i] for p in blocks) + 1 for i in range(3))
+        write(os.path.join(out, f'orbital_anchor_phase_{phase}.snbt'), size, formed)
 
 
 def zoom(size):

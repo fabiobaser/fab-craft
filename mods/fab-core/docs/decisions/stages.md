@@ -1,6 +1,6 @@
 # Stages
 
-The modpack's technology follows a plan by material in seven stages, each opened by a gate multiblock ([whiteboard](https://claude.ai/artifact/UptyqP9GzkRGdsZogKu8Fa)): 1 Stone & Copper (Clay Kiln), 2 Bronze (Foundry), 3 Iron (Hammer Mill), 4 Steel, steam (Bessemer Converter, then the first phase of the [Orbital Anchor](orbital-anchor.md)), 5 Aluminium, electricity (Electrolytic Cell), 6 Titanium (Vacuum Remelter), 7 Composites & Chips (no gate). There is no stage 8.
+The modpack's technology follows a plan by material in seven stages, each opened by a gate multiblock ([whiteboard](https://claude.ai/artifact/UptyqP9GzkRGdsZogKu8Fa)): 1 Stone & Copper (Clay Kiln), 2 Bronze (Foundry), 3 Iron (Hammer Mill), 4 Steel, steam (Bessemer Converter, then the first phase of the [Orbital Anchor](orbital-anchor.md)), 5 Aluminium, electricity (Electrolytic Cell, then its second phase), 6 Titanium (Vacuum Remelter, then its third), 7 Composites & Chips (its last phase, the end of the modpack). There is no stage 8.
 
 ## All stages
 

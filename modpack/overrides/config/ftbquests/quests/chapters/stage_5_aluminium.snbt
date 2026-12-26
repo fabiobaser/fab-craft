@@ -797,5 +797,46 @@
 			x: 28.0d
 			y: -1.5d
 		}
+		{
+			dependencies: [
+				"18C591CB9222A5A5"
+				"6331A6E1BAC71E46"
+			]
+			icon: {
+				id: "minecraft:copper_block"
+			}
+			id: "3A91C5D07B2E4F18"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "35E2F96A0D7B8C14"
+				type: "xp"
+				xp: 200
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "4C10B7E25F8D3A91"
+				type: "checkmark"
+			}]
+			x: 31.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["3A91C5D07B2E4F18"]
+			id: "4D27E8B1603C9A5F"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "2A08C6F5B391D7E4"
+				type: "xp"
+				xp: 200
+			}]
+			tasks: [{
+				id: "5B7D1A43E8F02C96"
+				item: { count: 1, id: "fabcore:heat_regulator" }
+				type: "item"
+			}]
+			x: 33.5d
+			y: 3.0d
+		}
 	]
 }

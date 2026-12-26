@@ -1,5 +1,6 @@
 package dev.fabmods.core.projector.client;
 
+import dev.fabmods.core.anchor.AnchorExtensions;
 import dev.fabmods.core.multiblock.ConnectedCasingBlock;
 import dev.fabmods.core.multiblock.Hatches;
 import dev.fabmods.core.projector.LayerMode;
@@ -133,7 +134,7 @@ final class Hologram {
 
     /** The same block, or a hatch in the place of a casing (hatches may take the casings' places). */
     private static boolean matches(BlockState there, BlockState wanted) {
-        if (there.getBlock() == wanted.getBlock()) {
+        if (there.getBlock() == wanted.getBlock() || AnchorExtensions.interchangeable(there, wanted)) {
             return true;
         }
         return wanted.getBlock() instanceof ConnectedCasingBlock

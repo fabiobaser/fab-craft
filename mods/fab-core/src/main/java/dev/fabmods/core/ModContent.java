@@ -1,6 +1,7 @@
 package dev.fabmods.core;
 
 import com.mojang.serialization.Codec;
+import dev.fabmods.core.anchor.FabricaEntity;
 import dev.fabmods.core.anchor.SupplyCapsuleBlock;
 import dev.fabmods.core.anchor.SupplyCapsuleBlockEntity;
 import dev.fabmods.core.compat.guideme.GuideBook;
@@ -29,6 +30,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.block.Blocks;
@@ -54,6 +60,7 @@ public final class ModContent {
     public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, FabCore.MOD_ID);
     public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, FabCore.MOD_ID);
+    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, FabCore.MOD_ID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, FabCore.MOD_ID);
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, FabCore.MOD_ID);
     public static final DeferredRegister.DataComponents DATA_COMPONENTS =
@@ -238,6 +245,15 @@ public final class ModContent {
     // What the ship drops for the Orbital Anchor (see anchor): a capsule with a component the ground cannot make yet. The
     // capsule has no item.
     public static final DeferredItem<Item> POWER_REGULATOR = ITEMS.registerSimpleItem("power_regulator", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> HEAT_REGULATOR = ITEMS.registerSimpleItem("heat_regulator", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> PROCESS_COMPUTER = ITEMS.registerSimpleItem("process_computer", new Item.Properties().rarity(Rarity.UNCOMMON));
+    // The crown of the Anchor's last phase, and the ship it brings down.
+    public static final DeferredBlock<Block> FIELD_EMITTER = BLOCKS.registerSimpleBlock("field_emitter",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_BLACK).strength(5.0F, 6.0F).lightLevel(state -> 7));
+    public static final DeferredItem<BlockItem> FIELD_EMITTER_ITEM = ITEMS.registerSimpleBlockItem(FIELD_EMITTER);
+    public static final DeferredHolder<EntityType<?>, EntityType<FabricaEntity>> FABRICA = ENTITY_TYPES.register("fabrica",
+            () -> EntityType.Builder.<FabricaEntity>of(FabricaEntity::new, MobCategory.MISC).sized(1, 1).noSave().noSummon()
+                    .fireImmune().clientTrackingRange(32).updateInterval(200).build("fabrica"));
     public static final DeferredBlock<SupplyCapsuleBlock> SUPPLY_CAPSULE = BLOCKS.registerBlock("supply_capsule", SupplyCapsuleBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(3.0F, 3600000.0F).sound(SoundType.METAL)
                     .noOcclusion().noLootTable().pushReaction(PushReaction.BLOCK)
@@ -306,6 +322,10 @@ public final class ModContent {
         RECIPE_TYPES.register(modEventBus);
         RECIPE_SERIALIZERS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);
+        ENTITY_TYPES.register(modEventBus);
+        // pipes empty a capsule too, so the landing pad can be automated
+        modEventBus.addListener(RegisterCapabilitiesEvent.class, e -> e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+                SUPPLY_CAPSULE_ENTITY.get(), (capsule, side) -> new InvWrapper(capsule)));
         MENUS.register(modEventBus);
         DATA_COMPONENTS.register(modEventBus);
         INGREDIENT_TYPES.register(modEventBus);

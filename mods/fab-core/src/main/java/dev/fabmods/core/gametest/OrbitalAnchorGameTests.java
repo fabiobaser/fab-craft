@@ -10,12 +10,17 @@ import com.lowdragmc.mbd2.common.machine.definition.MultiblockMachineDefinition;
 import com.lowdragmc.mbd2.common.trait.forgeenergy.ForgeEnergyCapabilityTrait;
 import dev.fabmods.core.FabCore;
 import dev.fabmods.core.ModContent;
+import dev.fabmods.core.anchor.AnchorExtensions;
 import dev.fabmods.core.anchor.AnchorSettings;
 import dev.fabmods.core.anchor.AnchorState;
+import dev.fabmods.core.anchor.FabricaEntity;
 import dev.fabmods.core.anchor.OrbitalAnchor;
 import dev.fabmods.core.anchor.SupplyCapsuleBlock;
 import dev.fabmods.core.anchor.SupplyCapsuleBlockEntity;
+import dev.fabmods.core.multiblock.ConnectedCasingBlock;
 import dev.fabmods.core.multiblock.MachineScreens;
+import dev.fabmods.core.projector.MachineBuilder;
+import dev.fabmods.core.projector.ProjectorShape;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -89,12 +94,15 @@ public class OrbitalAnchorGameTests {
                 .map(ForgeEnergyCapabilityTrait.class::cast).findFirst().orElseThrow();
     }
 
-    /** The real settings with other sums, so a test does not need 50M FE. */
+    /** The real settings with other sums for the first phase, so a test does not need 50M FE. */
     private static AnchorSettings settings(long energy, long call) {
         AnchorSettings real = AnchorSettings.get();
-        AnchorSettings.Phase p = real.phases().getFirst();
-        return new AnchorSettings(List.of(new AnchorSettings.Phase(p.name(), p.deliveries(), energy, p.minPower(),
-                new AnchorSettings.Capsule(p.capsule().component(), p.capsule().loot(), call))), real.interval(), real.buffer(), real.landing());
+        return new AnchorSettings(List.of(cheap(real.phases().getFirst(), energy, call)), real.interval(), real.buffer(), real.landing());
+    }
+
+    private static AnchorSettings.Phase cheap(AnchorSettings.Phase p, long energy, long call) {
+        return new AnchorSettings.Phase(p.name(), p.deliveries(), energy, p.minPower(),
+                p.capsule().map(c -> new AnchorSettings.Capsule(c.component(), c.loot(), call)), p.landing(), p.ship());
     }
 
     @GameTest(template = "gametest_empty")
@@ -102,8 +110,10 @@ public class OrbitalAnchorGameTests {
         AnchorSettings settings = AnchorSettings.get();
         helper.assertTrue(settings != null, "data/fabcore/orbital_anchor/settings.json was not read");
         AnchorSettings.Phase signal = settings.phases().getFirst();
-        helper.assertTrue(signal.capsule().component().is(ModContent.POWER_REGULATOR.get()), "The first capsule holds " + signal.capsule().component());
+        helper.assertTrue(signal.capsule().orElseThrow().component().is(ModContent.POWER_REGULATOR.get()), "The first capsule holds " + signal.capsule().orElseThrow().component());
         helper.assertTrue(signal.minPower() == MIN && signal.energy() == 50_000_000, "Phase 1 needs " + signal);
+        helper.assertValueEqual(settings.phases().stream().mapToLong(AnchorSettings.Phase::energy).sum(), 1_000_000_000_000L, "FE of all phases");
+        helper.assertTrue(settings.phases().size() == AnchorExtensions.all().size() + 1 && settings.phases().getLast().ship(), "Phases and extensions do not match");
         helper.succeed();
     }
 
@@ -177,7 +187,7 @@ public class OrbitalAnchorGameTests {
             OrbitalAnchor.step(level, machine, settings);
             AnchorState state = AnchorState.of(machine);
             if (state.phase == 1 && !called[0] && state.landing < 0 && state.capsules.size() == 1) {
-                open(helper, state.capsules.getFirst(), machine.getPos(), settings.landing());
+                open(helper, state.capsules.getFirst(), machine.getPos(), phase.landing().orElseThrow(), ModContent.POWER_REGULATOR.get());
                 OrbitalAnchor.step(level, machine, settings);
                 helper.assertTrue(AnchorState.of(machine).capsules.isEmpty(), "An opened capsule is still listed");
                 OrbitalAnchor.toggleCall(machine, 0);
@@ -191,7 +201,7 @@ public class OrbitalAnchorGameTests {
         });
     }
 
-    private static void open(GameTestHelper helper, AnchorState.Landed landed, BlockPos anchor, AnchorSettings.Landing landing) {
+    private static void open(GameTestHelper helper, AnchorState.Landed landed, BlockPos anchor, AnchorSettings.Accuracy landing, net.minecraft.world.item.Item component) {
         ServerLevel level = helper.getLevel();
         level.getChunk(landed.pos());
         BlockState state = level.getBlockState(landed.pos());
@@ -200,11 +210,127 @@ public class OrbitalAnchorGameTests {
         helper.assertTrue(distance > landing.minDistance() - 24 && distance < landing.maxDistance() + 24, "The capsule is " + distance + " blocks away");
         helper.assertTrue(Math.abs(landed.nearX() - landed.pos().getX()) <= landing.positionError() + 10, "The told position is too far off");
         var capsule = (SupplyCapsuleBlockEntity) level.getBlockEntity(landed.pos());
-        helper.assertTrue(capsule != null && capsule.getItem(4).is(ModContent.POWER_REGULATOR.get()), "No Power Regulator in the capsule");
+        helper.assertTrue(capsule != null && capsule.getItem(4).is(component), "No " + component + " in the capsule");
         helper.assertTrue(java.util.stream.IntStream.range(0, 9).filter(i -> !capsule.getItem(i).isEmpty()).count() >= 4, "The capsule has no loot");
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         state.useWithoutItem(level, player, new net.minecraft.world.phys.BlockHitResult(landed.pos().getCenter(), net.minecraft.core.Direction.UP, landed.pos(), false));
         helper.assertFalse(level.getBlockState(landed.pos()).getValue(SupplyCapsuleBlock.SMOKING), "An opened capsule still smokes");
+    }
+
+    /** Puts an extension into the world with the projector's Creative Build, which must leave the controller alone. */
+    private static void extend(GameTestHelper helper, MBDMultiblockMachine machine, int phase) {
+        ProjectorShape shape = MachineBuilder.shapeOf(OrbitalAnchor.ID.withSuffix("/" + phase));
+        helper.assertTrue(shape != null, "The projector has no phase " + phase);
+        MachineBuilder.build(helper.getLevel(), shape, machine.getPos(), machine.getFrontFacing().orElseThrow(), null);
+    }
+
+    /** Phases 2 to 4 with their real parts and minimum power: blocks first, then parts, a capsule near by, one on the pad, the ship. */
+    @GameTest(template = "gametest_empty", batch = "orbital_anchor_later", timeoutTicks = 4000)
+    public static void theLaterPhasesEndWithTheShip(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        MBDMultiblockMachine machine = build(helper, 40);
+        AnchorSettings real = AnchorSettings.get();
+        AnchorSettings settings = new AnchorSettings(real.phases().stream().map(p -> cheap(p, p.minPower() * 20, p.minPower() * 10)).toList(),
+                real.interval(), real.buffer(), real.landing());
+        level.setBlockAndUpdate(machine.getPos().west(), block("high_current_energy_input_hatch"));
+        helper.assertTrue(machine.checkPattern(), "It does not take the High-Current Energy Hatch: " + error(machine));
+        machine.onStructureFormed();
+        BlockPos.betweenClosedStream(machine.getPos().offset(-16, 0, -16), machine.getPos().offset(16, 0, 16)) // the ship needs chunks that tick
+                .map(net.minecraft.world.level.ChunkPos::new).distinct().toList().forEach(c -> level.setChunkForced(c.x, c.z, true));
+        AnchorState start = AnchorState.of(machine);
+        start.phase = 1;
+        start.save(machine);
+        var storage = energy(machine).storage;
+        int[] waited = {0, 0}; // ticks in this phase, the phase
+        boolean[] padCalled = {false};
+        helper.onEachTick(() -> {
+            AnchorState state = AnchorState.of(machine);
+            if (state.phase != waited[1]) {
+                waited[0] = 0;
+                waited[1] = state.phase;
+            }
+            storage.receiveEnergy(5_000_000, false);
+            OrbitalAnchor.step(level, machine, settings);
+            state = AnchorState.of(machine);
+            if (state.landing >= 0 || state.phase >= 4) {
+                return;
+            }
+            if (state.phase == 2 && !state.capsules.isEmpty() && waited[0] == 0) {
+                open(helper, state.capsules.getFirst(), machine.getPos(), real.phases().get(1).landing().orElseThrow(), ModContent.HEAT_REGULATOR.get());
+            }
+            if (state.phase == 3 && state.capsules.size() == 1 && !padCalled[0]) {
+                AnchorState.Landed landed = state.capsules.getFirst();
+                helper.assertTrue(landed.pos().getY() == machine.getPos().getY() && landed.distance() == 17, "Not on the middle of the pad: " + landed);
+                var items = level.getCapability(Capabilities.ItemHandler.BLOCK, landed.pos(), null);
+                helper.assertTrue(items != null && items.getStackInSlot(4).is(ModContent.PROCESS_COMPUTER.get()), "No Process Computer on the pad");
+                for (int i = 0; i < items.getSlots(); i++) {
+                    items.extractItem(i, 64, false);
+                }
+                helper.assertFalse(level.getBlockState(landed.pos()).getValue(SupplyCapsuleBlock.SMOKING), "A capsule emptied by a pipe still smokes");
+                OrbitalAnchor.selectNext(machine); // the capsule before: a Heat Regulator, but on the pad now
+                OrbitalAnchor.toggleCall(machine, 1);
+                padCalled[0] = true;
+                return;
+            }
+            if (state.phase == 3 && state.calling >= 0) {
+                return;
+            }
+            waited[0]++;
+            if (waited[0] == 1) {
+                Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+                for (var d : settings.phases().get(state.phase).deliveries()) {
+                    for (int left = d.count(), i = 0; left > 0; i++) { // a mix of all it takes
+                        int count = Math.min(left, 64);
+                        player.getInventory().setItem(0, new ItemStack(d.items().get(i % d.items().size()), count));
+                        OrbitalAnchor.deliverFrom(machine, player);
+                        helper.assertTrue(player.getInventory().getItem(0).isEmpty(), "It does not take " + d);
+                        left -= count;
+                    }
+                }
+            } else if (waited[0] == 45) {
+                helper.assertTrue(state.charge == 0 && machine.getRecipeLogic().isWaiting(), "Phase " + (state.phase + 1) + " charges without its blocks");
+                FabCore.LOGGER.info("Orbital Anchor phase {} waits: {}", state.phase + 1, machine.getRecipeLogic().getWaitingReason().getString());
+                extend(helper, machine, state.phase + 1);
+            } else if (waited[0] == 600) {
+                helper.fail("Phase " + (state.phase + 1) + " does not end: charge " + state.charge + ", " + machine.getRecipeLogic().getWaitingReason());
+            }
+        });
+        helper.succeedWhen(() -> {
+            AnchorState state = AnchorState.of(machine);
+            helper.assertTrue(state.phase == 4 && padCalled[0] && state.capsules.size() == 1, "Phase " + state.phase + ", capsules " + state.capsules);
+            var capsule = (SupplyCapsuleBlockEntity) level.getBlockEntity(state.capsules.getFirst().pos());
+            helper.assertTrue(capsule != null && capsule.getItem(4).is(ModContent.HEAT_REGULATOR.get()), "The earlier capsule was not called");
+            var ships = level.getEntitiesOfClass(FabricaEntity.class, new net.minecraft.world.phys.AABB(machine.getPos()).inflate(40));
+            helper.assertTrue(ships.size() == 1, "Ships over the Anchor: " + ships);
+            helper.assertTrue(state.ship > 0 && !state.arrived, "The ship is down at once");
+            BlockPos crown = machine.getPos().offset(0, 22, 0);
+            boolean connected = BlockPos.betweenClosedStream(crown.offset(-9, 0, -9), crown.offset(9, 0, 13)).map(level::getBlockState)
+                    .filter(s -> s.getBlock() instanceof ConnectedCasingBlock).allMatch(s -> s.getValue(ConnectedCasingBlock.FORMED));
+            helper.assertTrue(connected, "The crown's casings do not connect");
+        });
+    }
+
+    /** The extensions stand where the check looks for them, whichever way the controller faces. */
+    @GameTest(template = "gametest_empty", batch = "orbital_anchor_turned", timeoutTicks = 200)
+    public static void theExtensionsTurnWithTheController(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ProjectorShape shape = MachineBuilder.shapeOf(OrbitalAnchor.ID.withSuffix("/4"));
+        helper.assertTrue(shape != null, "The projector has no phase 4");
+        BlockPos pos = helper.absolutePos(new BlockPos(0, 120, 0));
+        MachineBuilder.build(level, shape, pos, net.minecraft.core.Direction.EAST, null);
+        BlockPos.betweenClosed(pos.offset(-30, -1, -30), pos.offset(30, 18, 30)).forEach(p -> {
+            if (BuiltInRegistries.BLOCK.getKey(level.getBlockState(p).getBlock()).getPath().equals("metal_girder")) {
+                level.setBlock(p, Blocks.IRON_BARS.defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+        });
+        var machine = (MBDMultiblockMachine) IMachine.ofMachine(level, pos).orElseThrow();
+        helper.assertTrue(machine.checkPattern(), "It does not form: " + error(machine));
+        machine.onStructureFormed();
+        long start = System.nanoTime();
+        AnchorExtensions.Check check = AnchorExtensions.check(level, machine);
+        FabCore.LOGGER.info("Orbital Anchor: checking all extensions takes {} ms", (System.nanoTime() - start) / 1e6);
+        helper.assertValueEqual(check.built(), 3, "Extensions (missing " + check.missing() + ", next " + check.next() + ")");
+        helper.succeed();
     }
 
     /** The broken controller's item keeps the progress and gives it back. */

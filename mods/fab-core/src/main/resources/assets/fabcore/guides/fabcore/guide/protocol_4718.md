@@ -72,7 +72,7 @@ are full of parts this ground cannot make yet, and as soon as she knows where yo
 When it stands complete, it will need more power than everything you have built before put together. The archive recommends
 fusion. A great many engines will do as well.
 
-First the Anchor finds the ship and calls her. Then its field takes hold. Then the *Fabrica* comes down, slowly, for the
+First the Anchor finds the ship and calls her. Then its field takes hold. Then it draws her down, orbit by orbit. Then the *Fabrica* comes down, slowly, for the
 first and last time. And then ten thousand people wake up hungry. Have a harvest ready.
 
 They will ask who brought them down. Your [record](user_profile.md) will no longer say "none worth noting".

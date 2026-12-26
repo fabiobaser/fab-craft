@@ -2,9 +2,6 @@
   "interval": 5,
   "buffer": 20,
   "landing": {
-    "min_distance": 150,
-    "max_distance": 300,
-    "position_error": 50,
     "attempts": 16,
     "chunk_timeout": 600,
     "message_range": 128
@@ -39,7 +36,110 @@
         },
         "loot": "fabcore:capsule/signal",
         "energy": 5000000
+      },
+      "landing": {
+        "min_distance": 150,
+        "max_distance": 300,
+        "position_error": 50
       }
+    },
+    {
+      "name": "anchor_field",
+      "deliveries": [
+        {
+          "item": "fabcore:aluminium_profile",
+          "count": 64
+        },
+        {
+          "item": "fabcore:motor",
+          "count": 8
+        },
+        {
+          "item": "fabcore:pump",
+          "count": 4
+        },
+        {
+          "item": "fabcore:analog_circuit",
+          "count": 8
+        }
+      ],
+      "energy": 1000000000,
+      "min_energy_per_tick": 8192,
+      "capsule": {
+        "component": {
+          "id": "fabcore:heat_regulator",
+          "count": 1
+        },
+        "loot": "fabcore:capsule/anchor_field",
+        "energy": 100000000
+      },
+      "landing": {
+        "min_distance": 30,
+        "max_distance": 60,
+        "position_error": 0
+      }
+    },
+    {
+      "name": "orbit_correction",
+      "deliveries": [
+        {
+          "item": "fabcore:turbine_blade",
+          "count": 16
+        },
+        {
+          "item": "fabcore:large_motor",
+          "count": 4
+        },
+        {
+          "item": "fabcore:sensor",
+          "count": 8
+        },
+        {
+          "item": "fabcore:electronic_circuit",
+          "count": 8
+        }
+      ],
+      "energy": 25000000000,
+      "min_energy_per_tick": 131072,
+      "capsule": {
+        "component": {
+          "id": "fabcore:process_computer",
+          "count": 1
+        },
+        "loot": "fabcore:capsule/orbit_correction",
+        "energy": 2500000000
+      },
+      "landing": {
+        "min_distance": 30,
+        "max_distance": 60,
+        "position_error": 0,
+        "pad": true
+      }
+    },
+    {
+      "name": "landing",
+      "deliveries": [
+        {
+          "item": "fabcore:quantum_circuit",
+          "count": 4
+        },
+        {
+          "item": "fabcore:lightweight_frame",
+          "count": 16
+        },
+        {
+          "item": [
+            "minecraft:wheat",
+            "minecraft:carrot",
+            "minecraft:potato",
+            "minecraft:beetroot"
+          ],
+          "count": 10000
+        }
+      ],
+      "energy": 973950000000,
+      "min_energy_per_tick": 5000000,
+      "ship": true
     }
   ]
 }

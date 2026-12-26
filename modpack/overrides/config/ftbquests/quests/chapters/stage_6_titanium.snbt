@@ -24,7 +24,7 @@
 	quest_links: [
 		{
 			id: "70DC60B52DAE8F1E"
-			linked_quest: "6F8CB8ABA60E7B84"
+			linked_quest: "4D27E8B1603C9A5F"
 			x: -3.12d
 			y: 0.0d
 		}
@@ -61,7 +61,7 @@
 	]
 	quests: [
 		{
-			dependencies: ["6F8CB8ABA60E7B84"]
+			dependencies: ["4D27E8B1603C9A5F"]
 			icon: {
 				id: "ftbmaterials:titanium_ingot"
 			}
@@ -1067,6 +1067,47 @@
 			}]
 			x: 27.5d
 			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5E2C7A90D3B1648F"
+				"53F174A1BE9922FE"
+			]
+			icon: {
+				id: "fabcore:titanium_casing"
+			}
+			id: "51B8F02D9C6E7A34"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "13B9E47D6A0C5F82"
+				type: "xp"
+				xp: 400
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "61F3D90B4E27A85C"
+				type: "checkmark"
+			}]
+			x: 32.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["51B8F02D9C6E7A34"]
+			id: "2E6D90A4F7135BC8"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "57C06E93D8A41B2F"
+				type: "xp"
+				xp: 400
+			}]
+			tasks: [{
+				id: "4E85A21FC7D6903B"
+				item: { count: 1, id: "fabcore:process_computer" }
+				type: "item"
+			}]
+			x: 34.5d
+			y: -4.0d
 		}
 	]
 }

@@ -76,12 +76,17 @@ public class SupplyCapsuleBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof SupplyCapsuleBlockEntity capsule) {
             player.openMenu(capsule);
-            if (state.getValue(SMOKING)) {
-                level.setBlockAndUpdate(pos, state.setValue(SMOKING, false));
-            }
-            CapsuleRecords.opened(server, pos);
+            opened(server, pos, state);
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
+    }
+
+    /** Somebody has found it: the smoke ends, and the Anchor strikes it off its list. */
+    static void opened(ServerLevel level, BlockPos pos, BlockState state) {
+        if (state.getValue(SMOKING)) {
+            level.setBlockAndUpdate(pos, state.setValue(SMOKING, false));
+        }
+        CapsuleRecords.opened(level, pos);
     }
 
     @Override

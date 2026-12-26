@@ -34,15 +34,22 @@ public record AnchorSettings(List<Phase> phases, int interval, int buffer, Landi
             ? com.mojang.serialization.DataResult.success(v)
             : com.mojang.serialization.DataResult.error(() -> "Must be positive: " + v));
 
-    /** An item the phase needs before it charges. */
-    public record Delivery(Item item, int count) {
+    /** Items the phase needs before it charges: {@code count} in all, of any of {@code items}. */
+    public record Delivery(List<Item> items, int count) {
+        private static final Codec<List<Item>> ONE_OR_MORE = Codec.withAlternative(
+                ExtraCodecs.nonEmptyList(BuiltInRegistries.ITEM.byNameCodec().listOf()), BuiltInRegistries.ITEM.byNameCodec(), List::of);
         static final Codec<Delivery> CODEC = RecordCodecBuilder.create(i -> i.group(
-                BuiltInRegistries.ITEM.byNameCodec().fieldOf("item").forGetter(Delivery::item),
+                ONE_OR_MORE.fieldOf("item").forGetter(Delivery::items),
                 ExtraCodecs.POSITIVE_INT.fieldOf("count").forGetter(Delivery::count)
         ).apply(i, Delivery::new));
 
+        /** The item that stands for them all. */
+        public Item item() {
+            return items.getFirst();
+        }
+
         String key() {
-            return BuiltInRegistries.ITEM.getKey(item).toString();
+            return BuiltInRegistries.ITEM.getKey(item()).toString();
         }
     }
 
@@ -66,14 +73,20 @@ public record AnchorSettings(List<Phase> phases, int interval, int buffer, Landi
      * @param deliveries the items, at most {@value AnchorScreen#SLOTS}
      * @param energy     the FE of the phase
      * @param minPower   FE per tick below which charging pauses
+     * @param capsule    what the ship drops at the end
+     * @param landing    where capsules come down once this phase is done, also those of earlier phases
+     * @param ship       whether the ship herself comes down at the end
      */
-    public record Phase(String name, List<Delivery> deliveries, long energy, long minPower, Capsule capsule) {
+    public record Phase(String name, List<Delivery> deliveries, long energy, long minPower, Optional<Capsule> capsule,
+                        Optional<Accuracy> landing, boolean ship) {
         static final Codec<Phase> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("name").forGetter(Phase::name),
                 Delivery.CODEC.listOf(0, AnchorScreen.SLOTS).fieldOf("deliveries").forGetter(Phase::deliveries),
                 POSITIVE_LONG.fieldOf("energy").forGetter(Phase::energy),
                 POSITIVE_LONG.fieldOf("min_energy_per_tick").forGetter(Phase::minPower),
-                Capsule.CODEC.fieldOf("capsule").forGetter(Phase::capsule)
+                Capsule.CODEC.optionalFieldOf("capsule").forGetter(Phase::capsule),
+                Accuracy.CODEC.optionalFieldOf("landing").forGetter(Phase::landing),
+                Codec.BOOL.optionalFieldOf("ship", false).forGetter(Phase::ship)
         ).apply(i, Phase::new));
 
         public String key() {
@@ -85,21 +98,30 @@ public record AnchorSettings(List<Phase> phases, int interval, int buffer, Landi
      * @param minDistance   least distance from the Anchor, in blocks
      * @param maxDistance   greatest distance
      * @param positionError how far off the position the Anchor tells may be, on each axis
+     * @param pad           whether the capsule comes down on the landing pad instead
+     */
+    public record Accuracy(int minDistance, int maxDistance, int positionError, boolean pad) {
+        static final Codec<Accuracy> CODEC = RecordCodecBuilder.<Accuracy>create(i -> i.group(
+                ExtraCodecs.NON_NEGATIVE_INT.fieldOf("min_distance").forGetter(Accuracy::minDistance),
+                ExtraCodecs.POSITIVE_INT.fieldOf("max_distance").forGetter(Accuracy::maxDistance),
+                ExtraCodecs.NON_NEGATIVE_INT.fieldOf("position_error").forGetter(Accuracy::positionError),
+                Codec.BOOL.optionalFieldOf("pad", false).forGetter(Accuracy::pad)
+        ).apply(i, Accuracy::new)).validate(l -> l.minDistance <= l.maxDistance
+                ? com.mojang.serialization.DataResult.success(l)
+                : com.mojang.serialization.DataResult.error(() -> "min_distance is larger than max_distance"));
+    }
+
+    /**
      * @param attempts      chunks to try before the capsule comes down beside the Anchor
      * @param chunkTimeout  ticks to wait for a chunk to load
      * @param messageRange  players this close to the Anchor are told of the landing
      */
-    public record Landing(int minDistance, int maxDistance, int positionError, int attempts, int chunkTimeout, int messageRange) {
-        static final Codec<Landing> CODEC = RecordCodecBuilder.<Landing>create(i -> i.group(
-                ExtraCodecs.NON_NEGATIVE_INT.fieldOf("min_distance").forGetter(Landing::minDistance),
-                ExtraCodecs.POSITIVE_INT.fieldOf("max_distance").forGetter(Landing::maxDistance),
-                ExtraCodecs.NON_NEGATIVE_INT.fieldOf("position_error").forGetter(Landing::positionError),
+    public record Landing(int attempts, int chunkTimeout, int messageRange) {
+        static final Codec<Landing> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ExtraCodecs.NON_NEGATIVE_INT.fieldOf("attempts").forGetter(Landing::attempts),
                 ExtraCodecs.POSITIVE_INT.fieldOf("chunk_timeout").forGetter(Landing::chunkTimeout),
                 ExtraCodecs.NON_NEGATIVE_INT.fieldOf("message_range").forGetter(Landing::messageRange)
-        ).apply(i, Landing::new)).validate(l -> l.minDistance <= l.maxDistance
-                ? com.mojang.serialization.DataResult.success(l)
-                : com.mojang.serialization.DataResult.error(() -> "min_distance is larger than max_distance"));
+        ).apply(i, Landing::new));
     }
 
     public static final Codec<AnchorSettings> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -108,6 +130,16 @@ public record AnchorSettings(List<Phase> phases, int interval, int buffer, Landi
             ExtraCodecs.POSITIVE_INT.fieldOf("buffer").forGetter(AnchorSettings::buffer),
             Landing.CODEC.fieldOf("landing").forGetter(AnchorSettings::landing)
     ).apply(i, AnchorSettings::new));
+
+    /** Where a capsule comes down when {@code done} phases are finished. */
+    Accuracy accuracy(int done) {
+        for (int i = Math.min(done, phases.size()) - 1; i >= 0; i--) {
+            if (phases.get(i).landing().isPresent()) {
+                return phases.get(i).landing().get();
+            }
+        }
+        return new Accuracy(0, 1, 0, false);
+    }
 
     private static final ResourceLocation FILE = FabCore.id("settings");
     private static volatile AnchorSettings current;

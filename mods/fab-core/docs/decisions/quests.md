@@ -4,7 +4,7 @@ The FTB Quests files are in `modpack/overrides/config/ftbquests/quests`, the con
 
 ## Quest book
 
-- One chapter per stage in the group "Tech Stages", linear progression. A chapter opens with the gate machine of the stage before; stage 5 opens with the Power Regulator out of the first capsule of the [Orbital Anchor](orbital-anchor.md).
+- One chapter per stage in the group "Tech Stages", linear progression. A chapter opens with the gate machine of the stage before; stages 5, 6 and 7 open with the Power Regulator, the Heat Regulator and the Process Computer out of the capsules of the [Orbital Anchor](orbital-anchor.md).
 - Very detailed: one quest per multiblock (task: the controller), per intermediate product, and per building block and hatch. The technical components have no quests of their own; the guide book page Components covers them (their leftover quest texts were deleted at the user's word).
 - Dependencies follow the recipes, transitively reduced. A dependency on another chapter goes through a quest link. Lines should not cross where the dependencies allow it.
 - Rewards are helper items and some XP, never a controller.

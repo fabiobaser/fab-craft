@@ -34,6 +34,11 @@ public final class AnchorState {
     public long callCharge;
     /** Phase whose capsule is on its way down, or -1. */
     public int landing = -1;
+    /** Phase whose capsule the player chose to call, or -1 for the latest. */
+    public int selected = -1;
+    /** Game time at which the ship began to come down, or 0, and whether its arrival was announced. */
+    public long ship;
+    public boolean arrived;
     /** Whether it is charging, and with how much FE per tick. */
     public boolean charging;
     public long power;
@@ -52,6 +57,9 @@ public final class AnchorState {
         s.calling = tag.getInt("calling") - 1;
         s.callCharge = tag.getLong("call_charge");
         s.landing = tag.getInt("landing") - 1;
+        s.selected = tag.getInt("selected") - 1;
+        s.ship = tag.getLong("ship");
+        s.arrived = tag.getBoolean("arrived");
         s.charging = tag.getBoolean("charging");
         s.power = tag.getLong("power");
         for (Tag t : tag.getList("capsules", Tag.TAG_COMPOUND)) {
@@ -72,6 +80,9 @@ public final class AnchorState {
         tag.putInt("calling", calling + 1); // so a missing value is "none"
         tag.putLong("call_charge", callCharge);
         tag.putInt("landing", landing + 1);
+        tag.putInt("selected", selected + 1);
+        tag.putLong("ship", ship);
+        tag.putBoolean("arrived", arrived);
         tag.putBoolean("charging", charging);
         tag.putLong("power", power);
         ListTag list = new ListTag();

@@ -8,7 +8,7 @@ item_ids:
   - fabcore:resin_reactor
 since: "0.10.0"
 since_sections:
-  Crafting: "0.22.0"
+  Crafting: "0.32.0"
 ---
 
 # Resin Reactor
@@ -35,6 +35,9 @@ status light pulses.
 ## Crafting
 
 <RecipeFor id="resin_reactor" />
+
+The <ItemLink id="fabcore:process_computer" /> comes from the ship: it lies in the capsule at the end of the
+[Orbital Anchor](orbital_anchor.md)'s phase *Orbit Correction*.
 
 ## Building it
 

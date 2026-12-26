@@ -3,6 +3,7 @@ package dev.fabmods.core.projector;
 import com.lowdragmc.mbd2.api.registry.MBDRegistries;
 import com.lowdragmc.mbd2.common.machine.definition.MultiblockMachineDefinition;
 import dev.fabmods.core.FabCore;
+import dev.fabmods.core.anchor.OrbitalAnchor;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -51,6 +52,10 @@ public final class MachineBuilder {
 
     @Nullable
     public static ProjectorShape shapeOf(net.minecraft.resources.ResourceLocation id) {
+        String anchor = OrbitalAnchor.ID.getPath() + "/";
+        if (id.getNamespace().equals(FabCore.MOD_ID) && id.getPath().startsWith(anchor)) {
+            return ProjectorShape.all().stream().filter(shape -> shape.id().equals(id)).findFirst().orElse(null);
+        }
         if (!id.getNamespace().equals(FabCore.MOD_ID)
                 || !(MBDRegistries.MACHINE_DEFINITIONS.get(id) instanceof MultiblockMachineDefinition definition)) {
             return null;
@@ -60,12 +65,14 @@ public final class MachineBuilder {
 
     /**
      * Builds every block of the shape with the controller at {@code controllerPos} facing {@code facing}. Blocks that
-     * stand there are replaced. The controller comes last, so that the machine forms when it is placed.
+     * stand there are replaced. The controller comes last, so that the machine forms when it is placed. A later phase of
+     * the Orbital Anchor on its standing controller adds only the new blocks, so its progress and hatches stay.
      */
     public static void build(ServerLevel level, ProjectorShape shape, BlockPos controllerPos, Direction facing,
             @Nullable ServerPlayer player) {
         Rotation rotation = shape.rotationFor(facing);
-        List<ProjectorShape.Cell> cells = new ArrayList<>(shape.cells());
+        boolean extend = !shape.extension().isEmpty() && level.getBlockState(controllerPos).is(shape.definition().block());
+        List<ProjectorShape.Cell> cells = new ArrayList<>(extend ? shape.extension() : shape.cells());
         cells.sort(Comparator.comparing(cell -> cell == shape.controller()));
         for (ProjectorShape.Cell cell : cells) {
             BlockPos pos = shape.worldPos(cell, controllerPos, rotation);

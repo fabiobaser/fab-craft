@@ -7,9 +7,12 @@ where the build ships them. It has no recipes: Fab Core's anchor package does it
 dummy. Unlike the other generated machines it is not in the instance. Run `controller_models.py orbital_anchor` for the
 controller and guide_scenes.py for the scenes of the guide page.
 
-The later phases only add blocks to this structure, nothing of it is torn down (decided).
+The later phases only add blocks to this structure, nothing of it is torn down (decided). MBD2 checks only the first
+phase; the blocks the others add go into assets/fabcore/orbital_anchor/extensions.json, which Fab Core checks itself
+(anchor/AnchorExtensions), so an Anchor without them stays formed.
 """
 import glob
+import json
 import os
 import shutil
 import sys
@@ -58,6 +61,82 @@ def layers():
     return [[''.join(block(x, y, z) for x in span) for z in span] for y in range(19)]
 
 
+# ---------------------------------------------------------------- the later phases
+
+ALUMINIUM, TITANIUM, EMITTER = 'fabcore:aluminium_casing', 'fabcore:titanium_casing', 'fabcore:field_emitter'
+# copper in every state of its patina
+COPPER = tuple(f'minecraft:{w}{a}copper{b}' for w in ('', 'waxed_')
+               for a, b in (('', '_block'), ('exposed_', ''), ('weathered_', ''), ('oxidized_', '')))
+PAD = (17, 0, 0)  # the middle of the landing pad, beside the plate
+
+
+def extensions():
+    """[(name, {(x, y, z): blocks})] from the middle of the plate: what phases 2 to 4 add. The first of the blocks is
+    the one the guide and the projector show, the others count too."""
+    span, signs = range(-9, 10), (-1, 1)
+    ring = [(x, z) for x in span for z in span if round((x * x + z * z) ** 0.5) in (7, 8)]
+    # Anchor Field: a raised ring on eight copper coils
+    field = {(x, 4, z): (ALUMINIUM,) for x, z in ring}
+    for i in signs:
+        for k in signs:
+            for a in (6, 7):
+                for b in (3, 4):
+                    for x, z in ((i * a, k * b), (i * b, k * a)):
+                        field.update({(x, y, z): COPPER for y in range(1, 4)})
+                        field[x, 5, z] = (ALUMINIUM,)
+    # Orbit Correction: four pylons on the footings, leaning in, and the landing pad
+    orbit = {}
+    for i in signs:
+        for k in signs:
+            for y in range(2, 9):
+                for a in (7, 8, 9):
+                    for b in (7, 8, 9):
+                        if (a, b) != (8, 8):
+                            orbit[i * a, y, k * b] = (TITANIUM,) if a != 8 and b != 8 else ('minecraft:gray_concrete',)
+            for y in range(9, 23):
+                c = 7 if y < 13 else 6 if y < 18 else 5
+                for a in (c, c + 1):
+                    for b in (c, c + 1):
+                        orbit[i * a, y, k * b] = (TITANIUM,) if a == b else LATTICE
+    for dx in range(-4, 5):
+        for dz in range(-4, 5):
+            corner = abs(dx) == abs(dz) == 4
+            orbit[PAD[0] + dx, 0, dz] = ('minecraft:glowstone',) if corner else ('minecraft:gray_concrete',)
+    # Landing: a crown with four groups of emitters
+    crown = {(x, 23, z): (TITANIUM,) for x, z in ring}
+    for i in signs:
+        for turn in (False, True):
+            def put(a, y, b, blocks):
+                crown[(b, y, a) if turn else (a, y, b)] = blocks
+            for y in (22, 24):
+                for a in (-1, 0, 1):
+                    for b in (7, 8):
+                        put(a, y, i * b, (EMITTER,))
+            for b in range(3, 7):
+                put(0, 23, i * b, LATTICE)
+            put(0, 23, i * 2, (EMITTER,))
+    return [('anchor_field', field), ('orbit_correction', orbit), ('landing', crown)]
+
+
+def write_extensions(path):
+    """Positions from the controller, for a controller that faces north; grouped by block."""
+    taken = {(x, y, z) for x in range(-R, R + 1) for y in range(19) for z in range(-R, R + 1) if block(x, y, z) != '.'}
+    rel = lambda p: [p[i] - CONTROLLER[i] for i in range(3)]  # noqa: E731
+    out = []
+    for name, cells in extensions():
+        assert not taken & cells.keys(), (name, sorted(taken & cells.keys()))
+        taken |= cells.keys()
+        groups = {}
+        for pos, blocks in sorted(cells.items(), key=lambda c: (c[0][1], c[0][2], c[0][0])):
+            groups.setdefault(blocks, []).append(rel(pos))
+        out.append({'name': name, 'groups': [{'blocks': list(b), 'cells': c} for b, c in groups.items()]})
+        print(name, {b[0]: len(c) for b, c in groups.items()})
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    text = json.dumps({'pad': rel(PAD), 'extensions': out}, separators=(',', ':'))
+    with open(path, 'w') as f:
+        f.write(text.replace('{"name"', '\n{"name"').replace('{"blocks"', '\n  {"blocks"') + '\n')
+
+
 class AnchorGenerator(Generator):
     """Blocks with states of their own (the lamp's light, the directions of the lattice) are taken in every state."""
 
@@ -91,6 +170,7 @@ def main(out):
     for ch in ''.join(''.join(layer) for layer in layers()):
         count[KEY[ch]] = count.get(KEY[ch], 0) + 1
     print(count)
+    write_extensions(os.path.join(REPO, 'mods', 'fab-core', 'src', 'main', 'resources', 'assets', 'fabcore', NAME, 'extensions.json'))
 
 
 if __name__ == '__main__':

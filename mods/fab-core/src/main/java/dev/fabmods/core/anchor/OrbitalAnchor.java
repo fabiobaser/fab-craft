@@ -9,6 +9,7 @@ import com.lowdragmc.mbd2.common.machine.MBDMachine;
 import com.lowdragmc.mbd2.common.machine.MBDMultiblockMachine;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineDropsEvent;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachinePlacedEvent;
+import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineStructureFormedEvent;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineTickEvent;
 import com.lowdragmc.mbd2.common.trait.ITrait;
 import com.lowdragmc.mbd2.common.trait.forgeenergy.ForgeEnergyCapabilityTrait;
@@ -17,6 +18,7 @@ import dev.fabmods.core.multiblock.MachineScreens;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.IntStream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -26,6 +28,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemLore;
@@ -61,11 +64,20 @@ public final class OrbitalAnchor {
         NeoForge.EVENT_BUS.addListener(MachineTickEvent.class, OrbitalAnchor::onTick);
         NeoForge.EVENT_BUS.addListener(MachineDropsEvent.class, OrbitalAnchor::onDrops);
         NeoForge.EVENT_BUS.addListener(MachinePlacedEvent.class, OrbitalAnchor::onPlaced);
+        NeoForge.EVENT_BUS.addListener(MachineStructureFormedEvent.class, OrbitalAnchor::onFormed);
         MachineScreens.setCenter(ID, AnchorScreen::center);
     }
 
     static boolean is(MBDMachine machine) {
         return machine.getDefinition().id().equals(ID);
+    }
+
+    /** The casings of the base were just connected without those of the extensions: look at the extensions again. */
+    private static void onFormed(MachineStructureFormedEvent event) {
+        if (is(event.getMachine()) && event.getMachine() instanceof MBDMultiblockMachine controller
+                && controller.getLevel() instanceof ServerLevel level) {
+            level.getServer().execute(() -> AnchorExtensions.forget(controller)); // MBD2 may call this on another thread
+        }
     }
 
     // ---------------------------------------------------------------- the work
@@ -89,20 +101,25 @@ public final class OrbitalAnchor {
             state.landing = -1;
         }
         if (state.landing >= 0) { // also while switched off: it is falling
-            AnchorSettings.Phase phase = settings.phases().get(state.landing);
-            AnchorState.Landed landed = CapsuleLanding.tick(level, controller, phase, settings);
+            AnchorSettings.Capsule capsule = settings.phases().get(state.landing).capsule().orElse(null);
+            AnchorState.Landed landed = capsule == null ? null
+                    : CapsuleLanding.tick(level, controller, capsule, settings.accuracy(state.phase), settings);
             if (landed != null) {
                 state.capsules.add(landed);
+            }
+            if (landed != null || capsule == null) {
                 state.landing = -1;
             }
         }
+        AnchorExtensions.Check extensions = AnchorExtensions.check(level, controller);
+        FabricaEntity.tickAnchor(level, controller, state, settings);
         if (logic.isSuspend()) { // the power switch or redstone
             state.charging = false;
             state.power = 0;
             state.save(controller);
             return;
         }
-        if (state.calling >= settings.phases().size()) {
+        if (state.calling >= settings.phases().size() || state.calling >= 0 && settings.phases().get(state.calling).capsule().isEmpty()) {
             state.calling = -1;
         }
         AnchorSettings.Phase phase = state.phase < settings.phases().size() ? settings.phases().get(state.phase) : null;
@@ -115,14 +132,20 @@ public final class OrbitalAnchor {
             stop(state);
         } else if (state.calling >= 0) {
             AnchorSettings.Phase called = settings.phases().get(state.calling);
-            long taken = charge(controller, state, called.minPower(), called.capsule().energy() - state.callCharge, settings);
+            long energy = called.capsule().orElseThrow().energy();
+            long taken = charge(controller, state, called.minPower(), energy - state.callCharge, settings);
             state.callCharge += taken;
             waiting = lowPower(state, called);
-            if (state.callCharge >= called.capsule().energy() && state.landing < 0) {
+            if (state.callCharge >= energy && state.landing < 0) {
                 state.landing = state.calling;
                 state.calling = -1;
                 state.callCharge = 0;
             }
+        } else if (phase != null && extensions.built() < state.phase) {
+            waiting = extensions.next() == null || extensions.block() == null ? Component.translatable(TEXT + "needs_blocks")
+                    : Component.translatable(TEXT + "needs_blocks.next", extensions.missing(), extensions.block().getName(),
+                            extensions.next().getX(), extensions.next().getY(), extensions.next().getZ());
+            stop(state);
         } else if (phase != null && !delivered(state, phase)) {
             waiting = Component.translatable(TEXT + "needs_parts");
             stop(state);
@@ -130,7 +153,12 @@ public final class OrbitalAnchor {
             state.charge += charge(controller, state, phase.minPower(), phase.energy() - state.charge, settings);
             waiting = lowPower(state, phase);
             if (state.charge >= phase.energy() && state.landing < 0) {
-                state.landing = state.phase++;
+                state.landing = phase.capsule().isPresent() ? state.phase : -1;
+                state.phase++;
+                state.selected = -1;
+                if (phase.ship()) {
+                    state.ship = Math.max(1, level.getGameTime());
+                }
                 state.delivered.clear();
                 state.charge = 0;
             }
@@ -225,7 +253,7 @@ public final class OrbitalAnchor {
     private static void takeItems(MBDMultiblockMachine controller, AnchorState state, AnchorSettings.Phase phase) {
         for (AnchorSettings.Delivery delivery : phase.deliveries()) {
             int missing = missing(state, delivery);
-            List<?> left = List.of(new SizedIngredient(Ingredient.of(delivery.item()), Math.max(1, missing)));
+            List<?> left = List.of(new SizedIngredient(Ingredient.of(delivery.items().toArray(Item[]::new)), Math.max(1, missing)));
             for (IO io : missing > 0 ? List.of(IO.IN, IO.BOTH) : List.<IO>of()) {
                 List<IRecipeHandler<?>> handlers = controller.getRecipeCapabilitiesProxy().get(io, ItemRecipeCapability.CAP);
                 for (IRecipeHandler<?> handler : handlers == null ? List.<IRecipeHandler<?>>of() : handlers) {
@@ -258,7 +286,7 @@ public final class OrbitalAnchor {
             int missing = missing(state, delivery);
             for (int slot = 0; slot < player.getInventory().items.size() && missing > 0; slot++) {
                 ItemStack stack = player.getInventory().items.get(slot);
-                if (stack.is(delivery.item())) {
+                if (delivery.items().contains(stack.getItem())) {
                     int count = Math.min(missing, stack.getCount());
                     stack.shrink(count);
                     deliver(state, delivery, count);
@@ -271,6 +299,32 @@ public final class OrbitalAnchor {
     }
 
     // ---------------------------------------------------------------- calling a capsule again
+
+    /** The finished phases with a capsule. */
+    static List<Integer> callable(AnchorState state, AnchorSettings settings) {
+        return IntStream.range(0, Math.min(state.phase, settings.phases().size()))
+                .filter(i -> settings.phases().get(i).capsule().isPresent()).boxed().toList();
+    }
+
+    /** The phase whose capsule the Call button brings, or -1. */
+    static int selected(AnchorState state, AnchorSettings settings) {
+        List<Integer> phases = callable(state, settings);
+        return phases.isEmpty() ? -1 : phases.contains(state.selected) ? state.selected : phases.getLast();
+    }
+
+    /** The Other button: the capsule of the phase before, and after the first the latest again. */
+    public static void selectNext(MBDMachine machine) {
+        AnchorSettings settings = AnchorSettings.get();
+        AnchorState state = AnchorState.of(machine);
+        if (settings == null || state.calling >= 0) {
+            return;
+        }
+        List<Integer> phases = callable(state, settings);
+        if (phases.size() > 1) {
+            state.selected = phases.get(Math.floorMod(phases.indexOf(selected(state, settings)) - 1, phases.size()));
+            state.save(machine);
+        }
+    }
 
     /** Whether the capsule of the phase can be called now: the phase is done and no other call or landing is under way. */
     static boolean canCall(AnchorState state, int phase) {
@@ -359,6 +413,11 @@ public final class OrbitalAnchor {
     /** 1,024 */
     static String number(long value) {
         return String.format(Locale.ROOT, "%,d", value);
+    }
+
+    /** 640, 9.9k: short enough to stand under a slot. */
+    static String count(int value) {
+        return value >= 1000 ? decimal(value / 1e3) + "k" : String.valueOf(value);
     }
 
     /** 12.5M, for the large sums of energy. */

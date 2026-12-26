@@ -8,7 +8,7 @@ item_ids:
   - fabcore:kroll_reactor
 since: "0.10.0"
 since_sections:
-  Crafting: "0.22.0"
+  Crafting: "0.32.0"
 ---
 
 # Kroll Reactor
@@ -42,6 +42,9 @@ the status light pulses.
 ## Crafting
 
 <RecipeFor id="kroll_reactor" />
+
+The <ItemLink id="fabcore:heat_regulator" /> comes from the ship: it lies in the capsule at the end of the
+[Orbital Anchor](orbital_anchor.md)'s phase *Anchor Field*.
 
 ## Building it
 

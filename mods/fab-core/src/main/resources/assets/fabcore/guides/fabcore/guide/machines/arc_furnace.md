@@ -8,7 +8,7 @@ item_ids:
   - fabcore:arc_furnace
 since: "0.10.0"
 since_sections:
-  Crafting: "0.22.0"
+  Crafting: "0.32.0"
   Exhaust: "0.20.0"
 ---
 
@@ -37,6 +37,9 @@ twitch, the tap glows and the status light pulses.
 ## Crafting
 
 <RecipeFor id="arc_furnace" />
+
+The <ItemLink id="fabcore:heat_regulator" /> comes from the ship: call another capsule of the
+[Orbital Anchor](orbital_anchor.md)'s phase *Anchor Field*.
 
 ## Building it
 
