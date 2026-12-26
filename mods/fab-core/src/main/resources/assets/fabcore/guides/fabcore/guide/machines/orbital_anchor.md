@@ -74,7 +74,8 @@ It does not work in a world with a ceiling, such as the Nether.
    inventory.
 2. **Charge it.** The Anchor needs 50M FE, at no less than 1,024 FE/t. With less it waits and keeps what it has. One
    [Jumbo Dynamo](jumbo_dynamo.md) takes about 40 minutes, two take 20. The lamp blinks while it charges.
-3. **Find the capsule.** It comes down 150 to 300 blocks away. The Anchor knows the place to within about 50 blocks. Look
+3. **Call the capsule.** Press *Call* on the screen. Nothing comes down before you do. The first capsule of a phase is free.
+4. **Find it.** It comes down 150 to 300 blocks away. The Anchor knows the place to within about 50 blocks. Look
    for the column of smoke, it stands until somebody opens the capsule.
 
 | Parts | Power | At least | Capsule |
@@ -169,7 +170,8 @@ of their own.
 | Anchor Field | <ItemLink id="fabcore:heat_regulator" /> | [Kroll Reactor](kroll_reactor.md), [Arc Furnace](arc_furnace.md) | 100M FE |
 | Orbit Correction | <ItemLink id="fabcore:process_computer" /> | [Resin Reactor](resin_reactor.md), [Lithography Stepper](lithography_stepper.md) | 2.5G FE |
 
-*Call* on the Anchor's screen brings another capsule for energy alone, as often as you like. *Other* switches to the capsule
+No capsule comes down by itself: press *Call* on the Anchor's screen when you want it. The first one of each phase is free and
+falls at once. Each further one costs energy alone, as often as you like. *Other* switches to the capsule
 of an earlier phase. If you lose a part, call for a new one.
 
 No explosion harms a capsule, and it does not vanish. The Anchor's screen lists the capsules that nobody has opened.

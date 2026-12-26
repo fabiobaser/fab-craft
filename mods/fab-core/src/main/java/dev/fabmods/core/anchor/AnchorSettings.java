@@ -54,7 +54,7 @@ public record AnchorSettings(List<Phase> phases, int interval, int buffer, Landi
     }
 
     /**
-     * The capsule a phase opens. The first one belongs to the phase.
+     * The capsule a phase opens. The first one is free, but the player calls it too.
      *
      * @param component what every capsule holds for certain
      * @param loot      the loot table of the rest

@@ -3,10 +3,12 @@ package dev.fabmods.core.gametest;
 import com.lowdragmc.lowdraglib2.gui.ui.UI;
 import com.lowdragmc.lowdraglib2.utils.data.BlockInfo;
 import com.lowdragmc.mbd2.api.machine.IMachine;
+import com.lowdragmc.mbd2.api.pattern.MultiblockWorldSavedData;
 import com.lowdragmc.mbd2.api.registry.MBDRegistries;
 import com.lowdragmc.mbd2.common.machine.MBDMachine;
 import com.lowdragmc.mbd2.common.machine.MBDMultiblockMachine;
 import com.lowdragmc.mbd2.common.machine.definition.MultiblockMachineDefinition;
+import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineStructureFormedEvent;
 import com.lowdragmc.mbd2.common.trait.forgeenergy.ForgeEnergyCapabilityTrait;
 import dev.fabmods.core.FabCore;
 import dev.fabmods.core.ModContent;
@@ -22,6 +24,7 @@ import dev.fabmods.core.multiblock.MachineScreens;
 import dev.fabmods.core.projector.MachineBuilder;
 import dev.fabmods.core.projector.ProjectorShape;
 import java.util.List;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -32,7 +35,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RedstoneLampBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -197,7 +202,7 @@ public class OrbitalAnchorGameTests {
         OrbitalAnchor.step(level, machine, settings);
         helper.assertTrue(machine.getRecipeLogic().isWaiting() && AnchorState.of(machine).charge == charge, "The charge must stay without power");
 
-        boolean[] called = {false};
+        boolean[] called = {false, false};
         helper.onEachTick(() -> {
             if (machine.isInValid()) {
                 return;
@@ -205,11 +210,19 @@ public class OrbitalAnchorGameTests {
             storage.receiveEnergy(10_000, false);
             OrbitalAnchor.step(level, machine, settings);
             AnchorState state = AnchorState.of(machine);
+            if (state.phase == 1 && !called[1]) {
+                helper.assertTrue(state.landing < 0 && state.capsules.isEmpty(), "A capsule comes down without a call");
+                OrbitalAnchor.toggleCall(machine, 0);
+                state = AnchorState.of(machine);
+                helper.assertTrue(state.landing == 0 && state.calling < 0 && state.free.isEmpty(), "The first capsule is not free");
+                called[1] = true;
+            }
             if (state.phase == 1 && !called[0] && state.landing < 0 && state.capsules.size() == 1) {
                 open(helper, state.capsules.getFirst(), machine.getPos(), phase.landing().orElseThrow(), ModContent.POWER_REGULATOR.get());
                 OrbitalAnchor.step(level, machine, settings);
                 helper.assertTrue(AnchorState.of(machine).capsules.isEmpty(), "An opened capsule is still listed");
                 OrbitalAnchor.toggleCall(machine, 0);
+                helper.assertTrue(AnchorState.of(machine).calling == 0, "The second capsule must be charged");
                 called[0] = true;
             }
         });
@@ -274,6 +287,11 @@ public class OrbitalAnchorGameTests {
             if (state.landing >= 0 || state.phase >= 4) {
                 return;
             }
+            if (!state.free.isEmpty()) {
+                helper.assertTrue(state.free.contains(state.phase - 1), "Free capsules: " + state.free);
+                OrbitalAnchor.toggleCall(machine, state.phase - 1);
+                return;
+            }
             if (state.phase == 2 && !state.capsules.isEmpty() && waited[0] == 0) {
                 open(helper, state.capsules.getFirst(), machine.getPos(), real.phases().get(1).landing().orElseThrow(), ModContent.HEAT_REGULATOR.get());
             }
@@ -326,6 +344,57 @@ public class OrbitalAnchorGameTests {
             boolean connected = BlockPos.betweenClosedStream(crown.offset(-9, 0, -9), crown.offset(9, 0, 13)).map(level::getBlockState)
                     .filter(s -> s.getBlock() instanceof ConnectedCasingBlock).allMatch(s -> s.getValue(ConnectedCasingBlock.FORMED));
             helper.assertTrue(connected, "The crown's casings do not connect");
+        });
+    }
+
+    /**
+     * While it charges, the lamp blinks without the Anchor forming again; and when it does form again, the casings of the
+     * extensions keep their texture.
+     */
+    @GameTest(template = "gametest_empty", batch = "orbital_anchor_flicker", timeoutTicks = 200)
+    public static void theCasingsDoNotFlicker(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        MBDMultiblockMachine machine = build(helper, 40);
+        MultiblockWorldSavedData.getOrCreate(level).addMapping(machine.getMultiblockState()); // as MBD2 does in a game
+        BlockPos.betweenClosedStream(machine.getPos().offset(-16, 0, -16), machine.getPos().offset(16, 0, 16))
+                .map(net.minecraft.world.level.ChunkPos::new).distinct().toList().forEach(c -> level.setChunkForced(c.x, c.z, true));
+        for (int phase = 2; phase <= 4; phase++) {
+            extend(helper, machine, phase);
+        }
+        AnchorState start = AnchorState.of(machine);
+        AnchorSettings.get().phases().getFirst().deliveries()
+                .forEach(d -> start.delivered.put(BuiltInRegistries.ITEM.getKey(d.item()).toString(), d.count()));
+        start.save(machine);
+        List<BlockPos> casings = BlockPos.betweenClosedStream(machine.getPos().offset(-14, -2, -14), machine.getPos().offset(14, 30, 18))
+                .filter(p -> level.getBlockState(p).getBlock() instanceof ConnectedCasingBlock).map(BlockPos::immutable).toList();
+        BlockPos lamp = machine.getPos().above(17).relative(machine.getFrontFacing().orElseThrow().getOpposite(), 2);
+        int[] count = {0, 0, 0}; // ticks, times it formed, changes of the lamp
+        Consumer<MachineStructureFormedEvent> listener = e -> count[1] += e.getMachine() == machine ? 1 : 0;
+        NeoForge.EVENT_BUS.addListener(MachineStructureFormedEvent.class, listener);
+        boolean[] lit = {false};
+        helper.onEachTick(() -> {
+            energy(machine).storage.receiveEnergy(100_000, false);
+            if (++count[0] < 40) {
+                count[1] = 0;
+                return; // the extensions are found once a second
+            }
+            boolean now = level.getBlockState(lamp).getValue(RedstoneLampBlock.LIT);
+            count[2] += now != lit[0] ? 1 : 0;
+            lit[0] = now;
+            if (count[0] == 100) {
+                helper.assertTrue(count[2] >= 4, "The lamp does not blink");
+                helper.assertValueEqual(count[1], 0, "Times the Anchor formed again while charging");
+            }
+            if (count[0] > 100) {
+                level.setBlock(lamp, level.getBlockState(lamp).cycle(RedstoneLampBlock.LIT), Block.UPDATE_CLIENTS);
+            }
+            long open = casings.stream().filter(p -> !level.getBlockState(p).getValue(ConnectedCasingBlock.FORMED)).count();
+            helper.assertTrue(open == 0, open + " of " + casings.size() + " casings lost their texture in tick " + count[0]);
+            if (count[0] == 130) {
+                helper.assertTrue(count[1] > 0, "The Anchor did not form again, so this test shows nothing");
+                NeoForge.EVENT_BUS.unregister(listener);
+                helper.succeed();
+            }
         });
     }
 

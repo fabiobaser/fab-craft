@@ -1,19 +1,25 @@
 package dev.fabmods.core.multiblock;
 
 import com.lowdragmc.mbd2.api.machine.IMultiController;
+import com.lowdragmc.mbd2.api.pattern.MultiblockState;
+import com.lowdragmc.mbd2.api.pattern.MultiblockWorldSavedData;
 import com.lowdragmc.mbd2.common.machine.MBDMachine;
+import com.lowdragmc.mbd2.common.machine.MBDMultiblockMachine;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineStructureFormedEvent;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineStructureInvalidEvent;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.function.BiFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -25,14 +31,18 @@ import net.neoforged.neoforge.event.level.LevelEvent;
  * Sets {@link ConnectedCasingBlock#FORMED} on the casings of a Multiblocked2 structure while it is formed, so that their
  * textures connect, and clears it when the structure breaks.
  *
- * <p>Multiblocked2 ignores a change of block state that keeps the block, so setting the state does not check the
- * structure again. A casing that two formed structures share stays formed until both are broken.
+ * <p>Multiblocked2 checks and forms a structure again whenever the state of one of its blocks changes, even if the block
+ * stays the same. {@link #setQuietly} changes a state without that. A casing that two formed structures share stays
+ * formed until both are broken.
  */
 public final class FormedCasings {
     /** Positions of each formed structure, by level and controller position. */
     private static final Map<Level, Map<BlockPos, LongSet>> STRUCTURES = new WeakHashMap<>();
     /** How far the search for formed casings of a structure that was not recorded goes. */
     private static final int MAX_SEARCH = 4096;
+
+    /** Blocks of a formed machine that Multiblocked2 does not know, by machine. */
+    private static final Map<ResourceLocation, BiFunction<ServerLevel, MBDMultiblockMachine, Collection<BlockPos>>> MORE = new HashMap<>();
 
     private FormedCasings() {
     }
@@ -47,6 +57,11 @@ public final class FormedCasings {
         });
     }
 
+    /** The casings at the positions {@code more} gives connect too whenever the machine forms. Called on the server thread. */
+    public static void addPositions(ResourceLocation machine, BiFunction<ServerLevel, MBDMultiblockMachine, Collection<BlockPos>> more) {
+        MORE.put(machine, more);
+    }
+
     private static void onEvent(MBDMachine machine, boolean formed) {
         if (!(machine.getLevel() instanceof ServerLevel level) || !(machine instanceof IMultiController controller)) {
             return;
@@ -56,7 +71,14 @@ public final class FormedCasings {
         List<BlockPos> positions = List.copyOf(controller.getMultiblockState().getCache());
         level.getServer().execute(() -> {
             if (formed) {
-                formed(level, pos, positions);
+                var more = MORE.get(machine.getDefinition().id());
+                if (more != null && machine instanceof MBDMultiblockMachine multiblock) {
+                    List<BlockPos> all = new ArrayList<>(positions);
+                    all.addAll(more.apply(level, multiblock));
+                    formed(level, pos, all);
+                } else {
+                    formed(level, pos, positions);
+                }
             } else {
                 invalid(level, pos, positions);
             }
@@ -139,7 +161,24 @@ public final class FormedCasings {
         }
         BlockState state = level.getBlockState(pos);
         if (state.getBlock() instanceof ConnectedCasingBlock && state.getValue(ConnectedCasingBlock.FORMED) != formed) {
-            level.setBlock(pos, state.setValue(ConnectedCasingBlock.FORMED, formed), Block.UPDATE_CLIENTS);
+            setQuietly(level, pos, state.setValue(ConnectedCasingBlock.FORMED, formed));
         }
+    }
+
+    /**
+     * Changes the state of a block, which must stay the same block, without Multiblocked2 checking and forming the
+     * structures around it again. Only on the server thread.
+     */
+    public static void setQuietly(Level level, BlockPos pos, BlockState state) {
+        Runnable set = () -> level.setBlock(pos, state, Block.UPDATE_CLIENTS);
+        if (level instanceof ServerLevel server) {
+            for (MultiblockState structure : MultiblockWorldSavedData.getOrCreate(server).getControllerInPos(pos)) {
+                if (structure.isPosInCache(pos)) {
+                    Runnable inner = set;
+                    set = () -> structure.runInternalStructureInvaliding(inner);
+                }
+            }
+        }
+        set.run();
     }
 }

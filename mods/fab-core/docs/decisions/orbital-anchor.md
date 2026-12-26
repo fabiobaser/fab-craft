@@ -7,6 +7,7 @@ The large multiblock that is the gate between the tech stages and, in the end, t
 - It is built after stage 4 and extended after stages 5, 6 and 7. Each time it takes items and energy and opens the next stage. Only blocks are added, nothing is torn down.
 - The gate is a component that exists only in a **supply capsule** from the ship. Each capsule also holds some loot. It really lands in the world and has to be found, more precisely with each extension.
 - A capsule can be called again, to build more machines out of its component.
+- No capsule comes down by itself when a phase ends: the player calls it (after the play test of 2026-12-26).
 - About 20 × 20 blocks from phase 1, and mostly not casings. Look and size of the mockup are approved.
 - All phases together take 1T FE, the last one with at least 1 MFE/t. Fusion helps, but is not required.
 - Phase 1 opens the **Cable Coater**, not the Electrolytic Cell, because every other electric machine needs its wire. Each component is used in two machines: the Power Regulator in the Cable Coater, then in the Electrolytic Cell.
@@ -20,6 +21,8 @@ The large multiblock that is the gate between the tech stages and, in the end, t
 - **Charge without a recipe.** An MBD2 recipe loses progress without power, and an FE storage holds an `int`. So the Anchor counts for itself with `long`s and keeps the charge below the minimum; it only waits.
 - **The minimum is what the hatches give**, so energy stores between generator and Anchor count.
 - **No dead end.** A further capsule costs energy alone (5M FE), so a lost component can always be replaced. An unopened capsule never vanishes, is blast proof, and its place is on the Anchor's screen. Without dry natural ground in 16 chunks it comes down beside the Anchor.
+- **The first capsule of a phase is free** (not decided by Fabio): the phase already paid for it. The Anchor keeps it as `free` until it is called, also in the controller item. Phases finished before 0.33.2 have none, their capsule already came down.
+- **MBD2 forms a structure again on every state change** of one of its blocks, even if the block stays. The blinking lamp did that twice a second and took the texture off the extensions' casings. State changes of our own go through `FormedCasings.setQuietly`, and `FormedCasings.addPositions` names the blocks MBD2 does not know.
 - The controller item keeps phase, parts and charge.
 - **MBD2 checks only phase 1.** The blocks of phases 2 to 4 are checked by `AnchorExtensions`, once a second, from `assets/fabcore/orbital_anchor/extensions.json` (written by `orbital_anchor.py`). So a missing extension never breaks the machine: it only does not charge its phase, and still calls capsules. This replaces the idea of one MBD2 pattern per phase. Checking all three takes about 2 ms the first time (game test `theExtensionsTurnWithTheController`).
 - The Machine Projector lists the Anchor once per phase. Creative Build of a later phase on a standing controller adds only the new blocks.

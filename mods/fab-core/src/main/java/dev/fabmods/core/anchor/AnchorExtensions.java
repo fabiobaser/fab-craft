@@ -134,9 +134,22 @@ public final class AnchorExtensions {
         return now;
     }
 
-    /** The next check looks at the world again, and connects the textures again. */
-    static void forget(MBDMultiblockMachine controller) {
-        CHECKS.remove(controller);
+    /**
+     * The blocks of the extensions that were complete at the last check. Multiblocked2 can form the Anchor again at any
+     * time; without these positions the casings of the extensions would lose their texture until the next check.
+     */
+    static List<BlockPos> finished(ServerLevel level, MBDMultiblockMachine controller) {
+        Check last = CHECKS.get(controller);
+        return last == null ? List.of() : cells(controller, last.built());
+    }
+
+    private static List<BlockPos> cells(MBDMultiblockMachine controller, int built) {
+        Rotation rotation = rotation(controller);
+        List<BlockPos> positions = new ArrayList<>();
+        for (Extension extension : all().subList(0, built)) {
+            extension.groups().forEach(g -> g.cells().forEach(c -> positions.add(controller.getPos().offset(c.rotate(rotation)))));
+        }
+        return positions;
     }
 
     private static Check look(ServerLevel level, MBDMultiblockMachine controller, @Nullable Check before) {
@@ -171,11 +184,8 @@ public final class AnchorExtensions {
     }
 
     private static void connect(ServerLevel level, MBDMultiblockMachine controller, int built) {
-        Rotation rotation = rotation(controller);
         List<BlockPos> positions = new ArrayList<>(controller.getMultiblockState().getCache());
-        for (Extension extension : all().subList(0, built)) {
-            extension.groups().forEach(g -> g.cells().forEach(c -> positions.add(controller.getPos().offset(c.rotate(rotation)))));
-        }
+        positions.addAll(cells(controller, built));
         FormedCasings.formed(level, controller.getPos(), positions);
     }
 

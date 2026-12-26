@@ -158,6 +158,9 @@ final class AnchorScreen {
             return Component.empty();
         }
         AnchorSettings.Capsule capsule = v.settings().phases().get(callable).capsule().orElseThrow();
+        if (v.state().free.contains(callable)) {
+            return Component.translatable(TEXT + "capsule.free", capsule.component().getHoverName());
+        }
         return Component.translatable(TEXT + "capsule", capsule.component().getHoverName(), OrbitalAnchor.compact(capsule.energy()));
     }
 

@@ -207,12 +207,17 @@ public final class CapsuleLanding {
         AnchorState.Landed landed = report(level, anchor, spot, accuracy);
         Component message = onPad ? Component.translatable(OrbitalAnchor.TEXT + "landed.pad")
                 : Component.translatable(OrbitalAnchor.TEXT + "landed", place(landed));
+        tell(level, anchor, landing, message);
+        return landed;
+    }
+
+    /** Tells the players near the Anchor. */
+    static void tell(ServerLevel level, BlockPos anchor, AnchorSettings.Landing landing, Component message) {
         for (ServerPlayer player : level.players()) {
             if (player.blockPosition().closerThan(anchor, landing.messageRange())) {
                 player.sendSystemMessage(message);
             }
         }
-        return landed;
     }
 
     static List<ItemStack> contents(ServerLevel level, BlockPos pos, AnchorSettings.Capsule capsule) {

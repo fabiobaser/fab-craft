@@ -5,7 +5,9 @@ import dev.fabmods.core.FabCore;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -32,6 +34,8 @@ public final class AnchorState {
     /** Phase whose capsule is being called again, or -1, and the FE charged for it. */
     public int calling = -1;
     public long callCharge;
+    /** Finished phases whose first capsule was not called yet; it is free. */
+    public final Set<Integer> free = new TreeSet<>();
     /** Phase whose capsule is on its way down, or -1. */
     public int landing = -1;
     /** Phase whose capsule the player chose to call, or -1 for the latest. */
@@ -56,6 +60,9 @@ public final class AnchorState {
         s.charge = tag.getLong("charge");
         s.calling = tag.getInt("calling") - 1;
         s.callCharge = tag.getLong("call_charge");
+        for (int i : tag.getIntArray("free")) {
+            s.free.add(i);
+        }
         s.landing = tag.getInt("landing") - 1;
         s.selected = tag.getInt("selected") - 1;
         s.ship = tag.getLong("ship");
@@ -79,6 +86,7 @@ public final class AnchorState {
         tag.putLong("charge", charge);
         tag.putInt("calling", calling + 1); // so a missing value is "none"
         tag.putLong("call_charge", callCharge);
+        tag.putIntArray("free", List.copyOf(free));
         tag.putInt("landing", landing + 1);
         tag.putInt("selected", selected + 1);
         tag.putLong("ship", ship);

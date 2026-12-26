@@ -9,11 +9,11 @@ import com.lowdragmc.mbd2.common.machine.MBDMachine;
 import com.lowdragmc.mbd2.common.machine.MBDMultiblockMachine;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineDropsEvent;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachinePlacedEvent;
-import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineStructureFormedEvent;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineTickEvent;
 import com.lowdragmc.mbd2.common.trait.ITrait;
 import com.lowdragmc.mbd2.common.trait.forgeenergy.ForgeEnergyCapabilityTrait;
 import dev.fabmods.core.FabCore;
+import dev.fabmods.core.multiblock.FormedCasings;
 import dev.fabmods.core.multiblock.MachineScreens;
 import java.util.ArrayList;
 import java.util.List;
@@ -42,10 +42,10 @@ import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
 /**
  * The Orbital Anchor, the Multiblocked2 machine {@code fabcore:orbital_anchor}. It has no recipes: each phase takes its
- * items out of the hatches, then charges with at least a minimum power, and then the ship drops a capsule with a
- * component of the next stage ({@link CapsuleLanding}). Energy charged stays charged: below the minimum it only pauses
- * (an MBD2 recipe would lose progress). A capsule of a finished phase can be called again for energy alone, so a lost
- * component never blocks the way on.
+ * items out of the hatches, then charges with at least a minimum power, and then the player can call a capsule with a
+ * component of the next stage ({@link CapsuleLanding}); none comes down by itself. Energy charged stays charged: below
+ * the minimum it only pauses (an MBD2 recipe would lose progress). The first capsule of a phase is free, each further
+ * one costs energy alone, so a lost component never blocks the way on.
  *
  * <p>The minimum is what the hatches can give, so energy stores between generator and Anchor count (decided).
  */
@@ -64,20 +64,12 @@ public final class OrbitalAnchor {
         NeoForge.EVENT_BUS.addListener(MachineTickEvent.class, OrbitalAnchor::onTick);
         NeoForge.EVENT_BUS.addListener(MachineDropsEvent.class, OrbitalAnchor::onDrops);
         NeoForge.EVENT_BUS.addListener(MachinePlacedEvent.class, OrbitalAnchor::onPlaced);
-        NeoForge.EVENT_BUS.addListener(MachineStructureFormedEvent.class, OrbitalAnchor::onFormed);
+        FormedCasings.addPositions(ID, AnchorExtensions::finished);
         MachineScreens.setCenter(ID, AnchorScreen::center);
     }
 
     static boolean is(MBDMachine machine) {
         return machine.getDefinition().id().equals(ID);
-    }
-
-    /** The casings of the base were just connected without those of the extensions: look at the extensions again. */
-    private static void onFormed(MachineStructureFormedEvent event) {
-        if (is(event.getMachine()) && event.getMachine() instanceof MBDMultiblockMachine controller
-                && controller.getLevel() instanceof ServerLevel level) {
-            level.getServer().execute(() -> AnchorExtensions.forget(controller)); // MBD2 may call this on another thread
-        }
     }
 
     // ---------------------------------------------------------------- the work
@@ -117,6 +109,7 @@ public final class OrbitalAnchor {
             state.charging = false;
             state.power = 0;
             state.save(controller);
+            blink(level, controller, false);
             return;
         }
         if (state.calling >= settings.phases().size() || state.calling >= 0 && settings.phases().get(state.calling).capsule().isEmpty()) {
@@ -153,7 +146,10 @@ public final class OrbitalAnchor {
             state.charge += charge(controller, state, phase.minPower(), phase.energy() - state.charge, settings);
             waiting = lowPower(state, phase);
             if (state.charge >= phase.energy() && state.landing < 0) {
-                state.landing = phase.capsule().isPresent() ? state.phase : -1;
+                if (phase.capsule().isPresent()) {
+                    state.free.add(state.phase);
+                    CapsuleLanding.tell(level, controller.getPos(), settings.landing(), Component.translatable(TEXT + "ready"));
+                }
                 state.phase++;
                 state.selected = -1;
                 if (phase.ship()) {
@@ -167,9 +163,7 @@ public final class OrbitalAnchor {
         }
         state.save(controller);
         setStatus(logic, state.charging, waiting);
-        if (state.charging) {
-            blink(level, controller);
-        }
+        blink(level, controller, state.charging);
     }
 
     private static void stop(AnchorState state) {
@@ -298,7 +292,7 @@ public final class OrbitalAnchor {
         state.save(machine);
     }
 
-    // ---------------------------------------------------------------- calling a capsule again
+    // ---------------------------------------------------------------- calling a capsule
 
     /** The finished phases with a capsule. */
     static List<Integer> callable(AnchorState state, AnchorSettings settings) {
@@ -306,10 +300,13 @@ public final class OrbitalAnchor {
                 .filter(i -> settings.phases().get(i).capsule().isPresent()).boxed().toList();
     }
 
-    /** The phase whose capsule the Call button brings, or -1. */
+    /** The phase whose capsule the Call button brings, or -1: the chosen one, else the latest free one, else the latest. */
     static int selected(AnchorState state, AnchorSettings settings) {
         List<Integer> phases = callable(state, settings);
-        return phases.isEmpty() ? -1 : phases.contains(state.selected) ? state.selected : phases.getLast();
+        if (phases.isEmpty() || phases.contains(state.selected)) {
+            return phases.isEmpty() ? -1 : state.selected;
+        }
+        return phases.stream().filter(state.free::contains).reduce((a, b) -> b).orElse(phases.getLast());
     }
 
     /** The Other button: the capsule of the phase before, and after the first the latest again. */
@@ -331,10 +328,19 @@ public final class OrbitalAnchor {
         return phase >= 0 && phase < state.phase && state.calling < 0 && state.landing < 0;
     }
 
-    /** The Call button: starts to charge for another capsule of the phase, or gives up the call (its energy is lost). */
+    /**
+     * The Call button: brings the free first capsule of the phase at once, or starts to charge for another one, or gives
+     * up the call (its energy is lost).
+     */
     public static void toggleCall(MBDMachine machine, int phase) {
         AnchorState state = AnchorState.of(machine);
-        if (canCall(state, phase)) {
+        if (canCall(state, phase) && state.free.contains(phase)) {
+            if (machine.getLevel() == null || machine.getLevel().dimensionType().hasCeiling()) {
+                return; // no sky: it stays free
+            }
+            state.free.remove(phase);
+            state.landing = phase;
+        } else if (canCall(state, phase)) {
             state.calling = phase;
         } else if (state.calling >= 0 && state.calling == phase) {
             state.calling = -1;
@@ -390,17 +396,24 @@ public final class OrbitalAnchor {
 
     // ---------------------------------------------------------------- the lamp
 
-    /** The lamp at the tip blinks once a second while the Anchor charges; without a signal it goes out by itself. */
-    private static void blink(ServerLevel level, MBDMultiblockMachine controller) {
-        if (level.getGameTime() % 20 >= AnchorSettings.get().interval()) {
-            return;
-        }
+    /**
+     * The lamp at the tip blinks once a second while the Anchor charges. It is part of the structure, so it changes
+     * quietly: otherwise Multiblocked2 would form the Anchor again twice a second.
+     */
+    private static void blink(ServerLevel level, MBDMultiblockMachine controller, boolean charging) {
         Direction front = controller.getFrontFacing().orElse(Direction.NORTH);
         BlockPos pos = controller.getPos().above(LAMP_UP).relative(front.getOpposite(), LAMP_BACK);
-        BlockState lamp = level.isLoaded(pos) ? level.getBlockState(pos) : Blocks.AIR.defaultBlockState();
-        if (lamp.is(Blocks.REDSTONE_LAMP) && !lamp.getValue(RedstoneLampBlock.LIT)) {
-            level.setBlock(pos, lamp.setValue(RedstoneLampBlock.LIT, true), Block.UPDATE_CLIENTS);
-            level.scheduleTick(pos, Blocks.REDSTONE_LAMP, 10);
+        if (!level.isLoaded(pos)) {
+            return;
+        }
+        BlockState lamp = level.getBlockState(pos);
+        boolean lit = charging && level.getGameTime() % 20 < 10;
+        if (!lamp.is(Blocks.REDSTONE_LAMP) || lamp.getValue(RedstoneLampBlock.LIT) == lit || !lit && level.hasNeighborSignal(pos)) {
+            return;
+        }
+        FormedCasings.setQuietly(level, pos, lamp.setValue(RedstoneLampBlock.LIT, lit));
+        if (lit) {
+            level.scheduleTick(pos, Blocks.REDSTONE_LAMP, 15); // it goes out even if the Anchor breaks now
         }
     }
 
