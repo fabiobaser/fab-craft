@@ -35,6 +35,6 @@ Look these up instead of writing them down here:
 ## For everything
 
 - **Open:** recipes, amounts, times, energy values, machine sizes and quest rewards are Claude's proposals until the user has checked them in game, unless a topic file says they are decided.
-- Applied Energistics 2, Applied Mekanistics, Mekanism, MBD2 (with LDLib2) and GeckoLib are required, since the modpack always has them; the classes of AE2 and MBD2 may be used outside `compat`. Whether the older `mod_loaded: mekanism` conditions and `compat/mekanism` stay is decided later. Mekanism Diesel Generators (MDG), Create, EMI and GuideME are optional.
+- Applied Energistics 2, Applied Mekanistics, Mekanism, MBD2 (with LDLib2) and GeckoLib are required, since the modpack always has them; the classes of AE2 and MBD2 may be used outside `compat`. Whether the older `mod_loaded: mekanism` conditions and `compat/mekanism` stay is decided later. Mekanism Diesel Generators (MDG), Create, EMI, GuideME and FTB Economy are optional.
 - **Planned:** Photon becomes a required dependency (MBD2 plays the machine effects only with it).
 - **Open:** which further shared items Fab Core gets.

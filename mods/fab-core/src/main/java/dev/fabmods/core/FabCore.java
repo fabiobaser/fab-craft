@@ -6,6 +6,7 @@ import dev.fabmods.core.anchor.OrbitalAnchor;
 import dev.fabmods.core.compat.create.KineticColumns;
 import dev.fabmods.core.compat.create.ShaftInputs;
 import dev.fabmods.core.compat.emi.recipedump.RecipeDump;
+import dev.fabmods.core.compat.ftbeconomy.VendingMachine;
 import dev.fabmods.core.compat.mekanism.ChemicalContents;
 import dev.fabmods.core.compat.mekanism.ChemicalOutputs;
 import dev.fabmods.core.compat.mekanism.ModChemicals;
@@ -80,6 +81,9 @@ public class FabCore {
             ModChemicals.register(modEventBus);
             ChemicalContents.register();
             ChemicalOutputs.register();
+        }
+        if (ModList.get().isLoaded(VendingMachine.MOD_ID)) {
+            VendingMachine.register(modEventBus);
         }
         if (FMLEnvironment.dist.isClient() && ModList.get().isLoaded("emi")) {
             RecipeDump.register();

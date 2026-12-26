@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:vending_machine"
+    }
+  ],
+  "parent": "fabcore:machine/hammer_mill",
+  "display": {
+    "icon": {
+      "id": "fabcore:vending_machine"
+    },
+    "title": {
+      "translate": "block.fabcore.vending_machine"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.vending_machine.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:vending_machine"
+      }
+    }
+  }
+}

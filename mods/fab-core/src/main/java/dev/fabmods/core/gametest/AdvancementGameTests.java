@@ -4,7 +4,6 @@ import com.lowdragmc.mbd2.api.machine.IMachine;
 import com.lowdragmc.mbd2.api.registry.MBDRegistries;
 import com.lowdragmc.mbd2.common.machine.MBDMultiblockMachine;
 import com.lowdragmc.mbd2.common.machine.definition.MultiblockMachineDefinition;
-import com.mojang.authlib.GameProfile;
 import dev.fabmods.core.FabCore;
 import dev.fabmods.core.ModContent;
 import dev.fabmods.core.advancement.ModTriggers;
@@ -12,21 +11,16 @@ import dev.fabmods.core.anchor.AnchorState;
 import dev.fabmods.core.anchor.OrbitalAnchor;
 import java.util.List;
 import java.util.Set;
-import java.util.UUID;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.Connection;
-import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.ServerAdvancementManager;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.network.CommonListenerCookie;
-import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -40,24 +34,15 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public class AdvancementGameTests {
     /** Machines outside the tech stages. */
-    private static final Set<String> WITHOUT = Set.of("vending_machine", "managed_greenhouse");
+    private static final Set<String> WITHOUT = Set.of("managed_greenhouse");
 
     private static boolean done(ServerPlayer player, String advancement) {
         AdvancementHolder holder = player.server.getAdvancements().get(FabCore.id(advancement));
         return holder != null && player.getAdvancements().getOrStartProgress(holder).isDone();
     }
 
-    /**
-     * A player of its own with a connection to nowhere. Not in the world: the helper's mock players see each other, and
-     * then Mekanism sends them payloads they cannot take.
-     */
     private static ServerPlayer player(GameTestHelper helper, BlockPos pos) {
-        ServerLevel level = helper.getLevel();
-        CommonListenerCookie cookie = CommonListenerCookie.createInitial(new GameProfile(UUID.randomUUID(), "advancement-test"), false);
-        ServerPlayer player = new ServerPlayer(level.getServer(), level, cookie.gameProfile(), cookie.clientInformation());
-        new ServerGamePacketListenerImpl(level.getServer(), new Connection(PacketFlow.SERVERBOUND), player, cookie); // sets player.connection
-        player.setPos(pos.getCenter());
-        return player;
+        return TestPlayers.create(helper.getLevel(), pos);
     }
 
     @GameTest(template = "gametest_empty")

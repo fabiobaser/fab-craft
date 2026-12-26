@@ -53,6 +53,10 @@ dependencies {
     compileOnly "curse.maven:ftb-library-forge-404465:${ftblibrary_curse_file}"
     compileOnly "curse.maven:architectury-api-419699:${architectury_curse_file}"
 
+    // Optional: FTB Economy, whose shop the Vending Machine opens and whose coins the quests pay (compat/ftbeconomy).
+    compileOnly "curse.maven:ftb-economy-1860700:${ftbeconomy_curse_file}"
+    localRuntime "curse.maven:ftb-economy-1860700:${ftbeconomy_curse_file}"
+
     // Unit tests of the recipe dump's writer (plain JUnit, no game)
     testImplementation 'com.google.code.gson:gson:2.10.1'
     testImplementation platform('org.junit:junit-bom:5.11.4')

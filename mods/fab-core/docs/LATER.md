@@ -4,5 +4,4 @@ Questions the user has set aside on purpose. They are not forgotten **Open** poi
 
 | Question | Context |
 |---|---|
-| What does the vending machine do, and which block of it is the controller? | Only its model is built |
 | The guide pages list the default recipes as text, so a modpack that changes recipes has to change the pages too. | GuideME cannot show MBD2 recipes itself |

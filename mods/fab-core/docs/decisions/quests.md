@@ -14,6 +14,18 @@ The FTB Quests files are in `modpack/overrides/config/ftbquests/quests`, the con
 - Quest IDs must fit a signed 64-bit number (first hex digit 0–7): FTB Quests replaces larger ones and drops the dependencies on them.
 - **Open:** texts and rewards of stages 5–7 and the chip production; the reconstructed dependencies of stages 1–4; the remaining crossings (2 in stage 4, 1 in stage 7, one line past the Motor in stage 5), which the dependencies force.
 
+## Coins, crates and the Vending Machine
+
+- The user wants loot bags (or the like) as quest rewards, and FTB Economy's shop to sell items for its coins in the game. The Vending Machine was meant for that from the start.
+- The Vending Machine opens a server shop of FTB Economy instead of having a shop of its own. FTB Economy keeps shops in the world, not in the pack, so Fab Core writes the offers from data files (`data/<namespace>/vending_machine`) into the shop at every start. What is sold and for how much belongs to the modpack.
+- Fab Core also connects FTB Economy's coins to the currency reward of FTB Quests, which gives nothing otherwise.
+- Claude's choices, **Open** until the user has played with them:
+  - The loot bags are FTB Quests' loot crates, because they need no further mod; five of them, by stage and one for the side chapters. Every quest pays coins on top of its old reward; machines and goal quests also give a crate.
+  - Shop and crates give supplies, metals and components the player can already make, never a controller, a boss item or an item of the magic mods, so that no [expedition](stages.md#expeditions-and-magic) can be bought.
+  - The shop only sells. If it bought items, a farm would print coins.
+  - Offers of the stages 4–7 appear with the opening quest of their chapter (game stage `fabrica_stage_<n>`).
+  - Prices and amounts.
+
 ## Advancements
 
 Fabio wants advancements, because they steer the quests better than items do. What no item shows (a formed machine, a phase of the Orbital Anchor, the landing) is an advancement of Fab Core (`data/fabcore/advancement`), and the quest has an advancement task. How it is done is Claude's choice:
@@ -37,6 +49,7 @@ Fabio wants advancements, because they steer the quests better than items do. Wh
 ## Power
 
 - Power has three stages: electricity from steam (the Jumbo Dynamo, see [stages.md](stages.md#the-steam-stage-4)), then MDG as the big midgame from stage 5 to 7, then the Fusion Reactor of Mekanism Generators as a variation for the endgame. Quest book and guide cover it, with MDG's oil refinery line. Order and gating (KubeJS `power.js`: bigger machines need components of later stages) are Claude's proposal, accepted by the user.
+- Flux Networks (wireless power) belongs to the endgame, about where the Fission Reactor is (the user, 2026-12-26). KubeJS `power.js` gates its Flux Core, which every plug, point, controller and storage needs: one Quantum Circuit and four Fission Reactor Casings make four. The recipe is Claude's choice.
 - MDG has no event for its formed machines, so its advancement comes when a player forms or right-clicks one. One that stood before 0.33.0 needs that click.
 - **Open (Claude's proposals, not answered yet):** Mekanism's Heat Generator moves behind stage 5; the Fission Reactor is needed only for the polonium of the Fusion Reactor; MDG's steam turbine gets parts of stage 7; Powah stays out.
 - **Open:** the V12 differs from the Inline-6 only in the quest book (same blocks). MDG's further refinery units are not in the quest book. The quests of the gated machines do not depend on Turbine Blades or Lightweight Frames.

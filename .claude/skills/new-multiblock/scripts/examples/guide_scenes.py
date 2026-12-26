@@ -24,13 +24,13 @@ from patch_controllers import MACHINES  # noqa: E402
 # stages 1 to 3: machines with a formed model that replaces the structure
 PRIMITIVE = {'clay_kiln', 'stamp_mill', 'wooden_sluice', 'crucible_furnace', 'foundry', 'jig_table', 'smelting_pit',
              'washing_trommel', 'bloomery', 'edge_runner_mill', 'hammer_mill', 'lime_kiln', 'roasting_kiln',
-             'coagulation_vat'}
+             'coagulation_vat', 'vending_machine'}
 # blocks with the state formed=true while they belong to a formed machine (ConnectedCasingBlock)
 CONNECTED_CASINGS = {'fabcore:aluminium_casing', 'fabcore:riveted_iron_casing', 'fabcore:steel_casing',
                      'fabcore:titanium_casing'}
 
 # machines whose definition ships in Fab Core's jar instead of being in the instance
-SHIPPED = ['orbital_anchor']
+SHIPPED = ['orbital_anchor', 'vending_machine']
 SOURCES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', '..', 'mods', 'fab-core', 'src',
                        'main', 'mbd2')
 

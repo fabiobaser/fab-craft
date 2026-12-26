@@ -84,7 +84,7 @@ public class MeOutputHatchGameTests {
         helper.assertFalse(trait.cell.isItemValid(0, new ItemStack(Items.DIRT)), "Dirt is no storage cell");
         trait.cell.setStackInSlot(0, AEItems.ITEM_CELL_1K.stack());
         outputItems(trait, new ItemStack(Items.COPPER_INGOT, 20), false);
-        var player = helper.makeMockServerPlayerInLevel(); // broken by a player in survival: the block's loot drops too
+        var player = TestPlayers.create(helper.getLevel(), helper.absolutePos(rel)); // broken by a player in survival: the block's loot drops too
         player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         player.gameMode.destroyBlock(helper.absolutePos(rel));
         List<ItemStack> cells = dropped(helper).stream().filter(s -> s.is(AEItems.ITEM_CELL_1K.asItem())).toList();
