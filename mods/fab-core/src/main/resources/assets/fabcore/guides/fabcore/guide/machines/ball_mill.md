@@ -14,8 +14,9 @@ since_sections:
 # Ball Mill
 
 The Ball Mill grinds bauxite with water into bauxite slurry. It is the first step of the Bayer process, which makes
-alumina for aluminium. It also grinds platinum chunks to platinum dirty dust, the second step of the
-[Platinum](../lines/platinum.md) line.
+alumina for aluminium. It also grinds the chunks of other metals to dirty dust, two for each chunk. That
+is the step that gets [more ingots out of raw ore](../lines/ore_multiplication.md); for platinum it is the second step of
+the [Platinum](../lines/platinum.md) line.
 The principle is simple: tumble the ore with something harder, and wait.
 
 ## How it works
@@ -62,7 +63,7 @@ the outside, and each block keeps its own pattern. The controller in front shows
 - 1 input slot
 - 1 input tank of 8000 mB for water
 - 1 output tank of 8000 mB for slurry
-- 1 output slot for platinum dirty dust
+- 1 output slot for dirty dust
 - FE storage of 50 000 FE
 
 ## Recipes
@@ -71,7 +72,15 @@ the outside, and each block keeps its own pattern. The controller in front shows
 |---|---|---|---|
 | 2 <ItemLink id="ftbmaterials:bauxite_dust" /> + 1000 mB Water | 1000 mB Bauxite Slurry | 10 s | 96 FE/t |
 | <ItemLink id="ftbmaterials:platinum_chunk" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:platinum_dirty_dust" /> | 8 s | 768 FE/t |
+| <ItemLink id="ftbmaterials:iron_chunk" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:iron_dirty_dust" /> | 8 s | 96 FE/t |
+| <ItemLink id="ftbmaterials:copper_chunk" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:copper_dirty_dust" /> | 8 s | 96 FE/t |
+| <ItemLink id="ftbmaterials:gold_chunk" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:gold_dirty_dust" /> | 8 s | 96 FE/t |
+| <ItemLink id="ftbmaterials:tin_chunk" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:tin_dirty_dust" /> | 8 s | 96 FE/t |
+| <ItemLink id="ftbmaterials:zinc_chunk" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:zinc_dirty_dust" /> | 8 s | 96 FE/t |
+| <ItemLink id="ftbmaterials:lead_chunk" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:lead_dirty_dust" /> | 8 s | 96 FE/t |
+| <ItemLink id="ftbmaterials:osmium_chunk" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:osmium_dirty_dust" /> | 8 s | 96 FE/t |
+| <ItemLink id="ftbmaterials:uranium_chunk" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:uranium_dirty_dust" /> | 8 s | 96 FE/t |
 
-Next: [Leaching Plant](leaching_plant.md); for platinum: [Flotation Cell](flotation_cell.md)
+Next: [Leaching Plant](leaching_plant.md); for dirty dust: [Washing Trommel](washing_trommel.md) or [Flotation Cell](flotation_cell.md)
 
-Production lines: [Aluminium](../lines/aluminium.md), [Platinum](../lines/platinum.md)
+Production lines: [Ore Multiplication](../lines/ore_multiplication.md), [Aluminium](../lines/aluminium.md), [Platinum](../lines/platinum.md)

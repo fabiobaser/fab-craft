@@ -11,6 +11,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
 import nbtio  # noqa: E402
+sys.path.insert(0, HERE)
+import ore_chain  # noqa: E402
 from mbd2gen import Generator  # noqa: E402
 
 FTB = 'ftbmaterials'
@@ -26,7 +28,7 @@ RECIPES = {
         {'id': f'{m}_mould', 'duration': 200, 'in': [item(f'fabcore:unfired_{m}_mould')], 'out': [item(f'fabcore:{m}_mould')]}
         for m in ('ingot', 'plate', 'rod', 'gear')] + [
         # the kiln as a zinc retort; as long as the copper cluster
-        {'id': 'zinc_cluster', 'duration': 160, 'in': [item(f'{FTB}:zinc_cluster')], 'out': [item(f'{FTB}:zinc_ingot')]}]),
+        {'id': 'zinc_cluster', 'duration': 160, 'in': [item(f'{FTB}:zinc_cluster')], 'out': [item(f'{FTB}:zinc_ingot')]}] + ore_chain.clay_kiln()),
     # Chunks -> clusters with water; driven by Create rotation (a Hand Crank early on, sluice_rotation.py).
     'wooden_sluice': (True, [
         {'id': f'{m}_chunk', 'duration': 100, 'in': [item(f'{FTB}:{m}_chunk'), ('fluid', 'minecraft:water', 100), 'rotation'],

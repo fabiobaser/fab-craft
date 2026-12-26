@@ -72,7 +72,7 @@ the outside, and each block keeps its own pattern. The controller in front shows
 - 1 output slot
 - 1 output gas tank of 16 000 mB for chlorine or sulfuric acid. It holds one of them at a time, so empty it before you
   switch.
-- FE storage of 102 400 FE
+- FE storage of 163 840 FE
 
 ## Recipes
 
@@ -81,10 +81,18 @@ the outside, and each block keeps its own pattern. The controller in front shows
 | 2 <ItemLink id="fabcore:alumina" /> + <ItemLink id="ftbmaterials:graphite_ingot" /> | 2 <ItemLink id="ftbmaterials:aluminum_ingot" /> | 10 s | 512 FE/t |
 | <ItemLink id="fabcore:magnesium_chloride" /> | <ItemLink id="fabcore:magnesium_ingot" />, 500 mB Chlorine | 8 s | 384 FE/t |
 | 1000 mB Copper Sulfate | <ItemLink id="minecraft:copper_ingot" />, 250 mB Sulfuric Acid | 10 s | 2048 FE/t |
+| 5 <ItemLink id="ftbmaterials:iron_crystal" /> | 5 <ItemLink id="minecraft:iron_ingot" /> | 10 s | 8192 FE/t |
+| 5 <ItemLink id="ftbmaterials:copper_crystal" /> | 5 <ItemLink id="minecraft:copper_ingot" /> | 10 s | 8192 FE/t |
+| 5 <ItemLink id="ftbmaterials:gold_crystal" /> | 5 <ItemLink id="minecraft:gold_ingot" /> | 10 s | 8192 FE/t |
+| 5 <ItemLink id="ftbmaterials:tin_crystal" /> | 5 <ItemLink id="ftbmaterials:tin_ingot" /> | 10 s | 8192 FE/t |
+| 5 <ItemLink id="ftbmaterials:zinc_crystal" /> | 5 <ItemLink id="ftbmaterials:zinc_ingot" /> | 10 s | 8192 FE/t |
+| 5 <ItemLink id="ftbmaterials:lead_crystal" /> | 5 <ItemLink id="ftbmaterials:lead_ingot" /> | 10 s | 8192 FE/t |
+| 5 <ItemLink id="ftbmaterials:osmium_crystal" /> | 5 <ItemLink id="ftbmaterials:osmium_ingot" /> | 10 s | 8192 FE/t |
+| 5 <ItemLink id="ftbmaterials:uranium_crystal" /> | 5 <ItemLink id="ftbmaterials:uranium_ingot" /> | 10 s | 8192 FE/t |
 
 The magnesium goes to the [Kroll Reactor](kroll_reactor.md) and the chlorine to the [Chlorinator](chlorinator.md). The
 Kroll Reactor gives the magnesium chloride back.
 
 Before: [Calciner](calciner.md), [Leaching Plant](leaching_plant.md). Next: [Extrusion Press](extrusion_press.md)
 
-Production lines: [Aluminium](../lines/aluminium.md), [Titanium](../lines/titanium.md), [Platinum](../lines/platinum.md)
+Production lines: [Ore Multiplication](../lines/ore_multiplication.md), [Aluminium](../lines/aluminium.md), [Titanium](../lines/titanium.md), [Platinum](../lines/platinum.md)

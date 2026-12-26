@@ -10,7 +10,7 @@ The modpack's technology follows a plan by material in seven stages, each opened
 
 ## Primitive stages (1–3)
 
-- They are meant to be laborious. Raw ore → chunk (Stamp Mill) → cluster (Sluice) → furnace. Dirty dust and dust are kept for the later ore processing, so that it can yield more.
+- They are meant to be laborious. Raw ore → chunk (Stamp Mill) → cluster (Sluice) → furnace. Dirty dust and dust belong to the later ore processing, which yields more ([ore-routes](ore-routes.md#ore-multiplication)).
 - The Clay Kiln has clay bricks of its own, tan and not red. Fire Bricks get no stairs, slab or wall.
 - Primitive look (stone, wood, bricks, more iron in stage 3), GeckoLib models with `idle` and `working`. The furnaces burn charcoal, coal and coal coke.
 - Stage 2 machines are built of **copper**-bound planks, because bronze exists only after the Foundry. Bronze-bound planks are for stage 3.

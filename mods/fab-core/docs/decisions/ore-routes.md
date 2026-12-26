@@ -10,11 +10,25 @@ Ores in the world: Mekanism tin, osmium, lead, uranium, fluorite; Create zinc; M
 - Create's route is closed: no crushed ores of the unified metals, neither made nor used. Crushed iron, copper and gold stay. Fab Core machines take no crushed ores.
 - Bauxite comes from ore in every Overworld biome (`modpack/overrides/kubejs/data/fabcraft/`, values **Open**). MDG's aluminium ore is off, so there is no raw aluminium without a use.
 - Raw metals run through machines, not through the furnace (Fabio), and through machines that exist: no Reverberatory Furnace and no Zinc Retort. Lead smelts in the Roasting Kiln (roast and reaction), zinc in the Clay Kiln (closed retorts), osmium is sintered in the Sinter Plant, uranium goes through yellowcake into the Kroll Reactor. Recipes in the wiki, amounts and times **Open** until played.
-- One ingot per raw ore everywhere, like iron and copper.
+- One ingot per raw ore in the first routes; later machines give more, see [Ore multiplication](#ore-multiplication).
 - Uranium needs no argon (Ames process).
 - Silver, nickel, antimony, tungsten and iridium have no ore in the world, only essences, bees and meteors. The Arc Furnace smelts them in one step; nothing important needs them. Raw aluminium becomes bauxite dust. Fluorite needs no route.
 - Raw titanium does not smelt either: it goes into the Slag Furnace and through the Kroll process.
-- **Open:** Neo Vitae's metal dusts still smelt to ingots, which bypasses these routes.
+
+## Ore multiplication
+
+- **Decided (Fabio):** several ways, counted per raw ore: 1:1 at the start, then 1:2, and 1:5 at the end. By-products are wanted, gems too. The forms of FTB Materials (dirty dust, dust, clump, shard, crystal) are the items in between; no new machines.
+- For iron, copper, gold, tin, zinc, lead, osmium and uranium. Platinum (8 raw ore per ingot), titanium and aluminium stay out.
+- Built in 0.34.0, recipes in the wiki (`lines/ore_multiplication.md`) and in `ore_chain.py` of the skill `new-multiblock`:
+  - 1:2 from stage 5: chunk → 2 dirty dust (Ball Mill) → dust (Washing Trommel) → the metal's furnace. The Flotation Cell (stage 6) makes clumps instead of dust, with by-products.
+  - 1:5 from stage 7: 2 clumps → 5 shards (Pressure Leach Vessel) → crystals (Leaching Plant) → ingots (Electrolytic Cell).
+- Shards are made only of clumps, never of dust: other mods grind ingots to dust, which would be a loop.
+- Epoxy Resin in the Leaching Plant is what ties 1:5 to stage 7 (Claude's choice).
+- **Decided (Fabio approved the proposal):** Mekanism's ore processing of these metals is removed. Neo Vitae gives 1.5 per ore or raw ore, and has no way for aluminium, platinum, titanium and uranium. `modpack/overrides/kubejs/server_scripts/ore_processing.js`.
+- Iron, copper and gold keep the vanilla furnace recipe: Andesite Alloy needs nuggets early.
+- Ruby, sapphire and apatite exist as items but no recipe needs them, so they are no by-products (Claude's choice). Diamond, emerald, lapis, quartz, fluorite and sulfur are.
+- **Open:** iron gets 0.75 more in every way from stage 4 on, from the fines of the Jaw Crusher.
+- **Open:** all amounts, times, power and chances until played; a use for silver, nickel, tungsten and iridium.
 
 ## Platinum
 

@@ -50,6 +50,9 @@ lead, uranium, fluorite; Create: zinc, brass and sheets; AE2: silicon). FTB Mate
   with Mystical Agriculture's amounts, so the ore processing keeps its purpose. Alloy essences (bronze, brass, steel,
   constantan, electrum, invar) give the raw materials of their metals: the ring of 8 the main metal, a plus of 5 the
   second one.
+- **Ore multiplication:** only Fab Core's machines get more than one ingot out of a raw ore (up to 5).
+  `kubejs/server_scripts/ore_processing.js` removes Mekanism's ore processing of the same metals, lowers Neo Vitae's
+  Athanor to 1.5 fragments per ore or raw ore, and closes Neo Vitae for aluminium, platinum, titanium and uranium.
 - **Bauxite ore:** FTB Materials has a bauxite ore but generates none. `kubejs/data/fabcraft/` adds it to every
   Overworld biome (`neoforge/biome_modifier/ore_bauxite.json`, with the vein size, count and height of Mekanism Diesel
   Generators' aluminium ore). That aluminium ore is switched off (`generate_aluminum = false` in

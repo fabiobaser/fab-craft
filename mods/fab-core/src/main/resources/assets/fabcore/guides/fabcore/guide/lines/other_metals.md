@@ -13,7 +13,8 @@ These four metals are not part of the way from stage to stage, but the machines 
 cannot smelt their raw ores. Each has a short line through machines you already build.
 None of them is difficult. Each of them has one bad habit.
 
-The number after the machine is its stage. Every line gives one ingot for each raw ore.
+The number after the machine is its stage. Every line gives one ingot for each raw ore. From stage 5 on,
+[Ore Multiplication](ore_multiplication.md) gets more out of it.
 
 ## Zinc
 
@@ -58,7 +59,8 @@ Mekanism's Chemical Infuser, magnesium from the [Electrolytic Cell](../machines/
 
 ## Metals without an ore
 
-Nickel, silver, antimony, tungsten and iridium have no ore in the world. If essences, bees or a meteor bring you their raw
+Nickel, silver, antimony, tungsten and iridium have no ore in the world. All but antimony are by-products of the
+[Flotation Cell](../machines/flotation_cell.md), see [Ore Multiplication](ore_multiplication.md). If essences, bees or a meteor bring you their raw
 ore, the [Arc Furnace](../machines/arc_furnace.md) of stage 6 smelts it with coal coke:
 
 | Input | Output |

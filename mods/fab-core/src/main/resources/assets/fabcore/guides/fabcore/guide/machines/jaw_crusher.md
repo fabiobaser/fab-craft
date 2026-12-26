@@ -15,7 +15,7 @@ since_sections:
 
 The Jaw Crusher breaks raw iron into chunks and fines. It is the first machine of the steel chain: the chunks can go
 straight into the [Blast Furnace](blast_furnace.md), the fines go to the [Sinter Plant](sinter_plant.md). It also breaks
-raw platinum, raw osmium, bauxite ore and the coke for the Sinter Plant.
+the raw ore of every other metal, bauxite ore and the coke for the Sinter Plant.
 It chews. The archive has found no better word.
 
 ## How it works
@@ -75,10 +75,16 @@ around the outside, and each block keeps its own pattern. The controller in fron
 | <ItemLink id="ftbmaterials:osmium_raw_ore" /> + 50 mB Steam | <ItemLink id="ftbmaterials:osmium_chunk" /> | 5 s |
 | <ItemLink id="ftbmaterials:bauxite_stone_ore" /> + 50 mB Steam | <ItemLink id="ftbmaterials:bauxite_dust" /> | 5 s |
 | <ItemLink id="ftbmaterials:aluminum_raw_ore" /> + 50 mB Steam | <ItemLink id="ftbmaterials:bauxite_dust" /> | 5 s |
+| <ItemLink id="minecraft:raw_copper" /> + 50 mB Steam | <ItemLink id="ftbmaterials:copper_chunk" /> | 5 s |
+| <ItemLink id="minecraft:raw_gold" /> + 50 mB Steam | <ItemLink id="ftbmaterials:gold_chunk" /> | 5 s |
+| <ItemLink id="ftbmaterials:tin_raw_ore" /> + 50 mB Steam | <ItemLink id="ftbmaterials:tin_chunk" /> | 5 s |
+| <ItemLink id="ftbmaterials:zinc_raw_ore" /> + 50 mB Steam | <ItemLink id="ftbmaterials:zinc_chunk" /> | 5 s |
+| <ItemLink id="ftbmaterials:lead_raw_ore" /> + 50 mB Steam | <ItemLink id="ftbmaterials:lead_chunk" /> | 5 s |
+| <ItemLink id="ftbmaterials:uranium_raw_ore" /> + 50 mB Steam | <ItemLink id="ftbmaterials:uranium_chunk" /> | 5 s |
 
 Bauxite ore from deepslate, the Nether and the End works too.
 
-Next: [Sinter Plant](sinter_plant.md), [Blast Furnace](blast_furnace.md); for platinum and bauxite: [Ball Mill](ball_mill.md)
+Next: [Sinter Plant](sinter_plant.md), [Blast Furnace](blast_furnace.md); for more ingots per raw ore, platinum and bauxite: [Ball Mill](ball_mill.md)
 
-Production lines: [Steel](../lines/steel.md), [Rubber](../lines/rubber.md), [Aluminium](../lines/aluminium.md),
+Production lines: [Ore Multiplication](../lines/ore_multiplication.md), [Steel](../lines/steel.md), [Rubber](../lines/rubber.md), [Aluminium](../lines/aluminium.md),
 [Platinum](../lines/platinum.md), [Zinc, Lead, Osmium and Uranium](../lines/other_metals.md)

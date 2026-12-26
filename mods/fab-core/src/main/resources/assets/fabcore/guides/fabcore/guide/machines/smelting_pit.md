@@ -73,7 +73,11 @@ side. While working, the embers flicker and the melt glows.
 | <ItemLink id="ftbmaterials:tin_cluster" /> | 144 mB Molten Tin | 10 s, with 50 mB Compressed Air 6 s |
 | <ItemLink id="minecraft:copper_ingot" /> | 144 mB Molten Copper | 5 s |
 | <ItemLink id="ftbmaterials:tin_ingot" /> | 144 mB Molten Tin | 5 s |
+| <ItemLink id="ftbmaterials:copper_dust" /> | 144 mB Molten Copper | 10 s, with 50 mB Compressed Air 6 s |
+| <ItemLink id="ftbmaterials:copper_clump" /> | 144 mB Molten Copper | 10 s, with 50 mB Compressed Air 6 s |
+| <ItemLink id="ftbmaterials:tin_dust" /> | 144 mB Molten Tin | 10 s, with 50 mB Compressed Air 6 s |
+| <ItemLink id="ftbmaterials:tin_clump" /> | 144 mB Molten Tin | 10 s, with 50 mB Compressed Air 6 s |
 
 Before: [Jig Table](jig_table.md). Next: [Crucible Furnace](crucible_furnace.md), [Foundry](foundry.md)
 
-Production lines: [Bronze](../lines/bronze.md)
+Production lines: [Ore Multiplication](../lines/ore_multiplication.md), [Bronze](../lines/bronze.md)

@@ -17,6 +17,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
 sys.path.insert(0, HERE)
+import ore_chain  # noqa: E402
 import stage2_3_machines  # noqa: E402  (reuses its export of models and names)
 import stage4_5_models  # noqa: E402
 import stage6_7_models  # noqa: E402
@@ -182,7 +183,7 @@ MACHINES = [
         # the platinum route, step 1; its steps 3 to 6 are in platinum_route.py
         r('raw_platinum', 100, [i('#c:raw_materials/platinum'), STEAM(50)], [i(f'{FTB}:platinum_chunk')]),
         r('coal_coke', 80, [i(COKE), STEAM(50)], [i(f'{FTB}:coal_coke_dust')]),  # for the Sinter Plant
-        r('raw_osmium', 100, [i('#c:raw_materials/osmium'), STEAM(50)], [i(f'{FTB}:osmium_chunk')]),
+        *ore_chain.jaw_crusher(done=('iron',)),
         r('bauxite_ore', 100, [i('#c:ores/bauxite'), STEAM(50)], [i(f'{FTB}:bauxite_dust')]),
         # raw aluminium has no ore in the world, only Neo Vitae's meteors bring it
         r('raw_aluminum', 100, [i('#c:raw_materials/aluminum'), STEAM(50)], [i(f'{FTB}:bauxite_dust')]),
@@ -193,6 +194,7 @@ MACHINES = [
         # no furnace melts osmium: its grains are sintered together
         r('osmium_chunk', 200, [i(f'{FTB}:osmium_chunk', 2), i('fabcore:quicklime'), i(f'{FTB}:coal_coke_dust'),
                                 AIR(200)], [i(f'{FTB}:osmium_ingot', 2)]),
+        *ore_chain.sinter_plant(),
     ], light=10, exhaust=True),
     machine('coking_oven', 'Coking Oven', 4, (3, 4, 3), [
         # Carbon Black stands in for the coke oven gas until it is built (DESIGN.md: Rubber); the coal tar goes into the
@@ -249,6 +251,7 @@ MACHINES = [
           [f('fabcore:bauxite_slurry', 1000)]),
         r('platinum_chunk', 160, [i(f'{FTB}:platinum_chunk'), f('minecraft:water', 250), fe(768, True)],  # step 2
           [i(f'{FTB}:platinum_dirty_dust', 2)]),
+        *ore_chain.ball_mill(),
     ]),
     machine('leaching_plant', 'Leaching Plant', 5, (3, 4, 3), [
         r('bauxite_slurry', 200, [f('fabcore:bauxite_slurry', 1000), g('mekanism:sodium', 200), fe(128)],
@@ -269,6 +272,7 @@ MACHINES = [
                                  fe(768, True)], [i('fabcore:platinum_salt')]),
         r('raw_uranium', 200, [i('#c:raw_materials/uranium'), g('mekanism:sulfuric_acid', 250), fe(768, True)],
           [i('mekanism:yellow_cake_uranium')]),
+        *ore_chain.leaching_plant(),
     ]),
     machine('calciner', 'Calciner', 5, (3, 5, 3), [
         r('alumina_hydrate', 160, [i('fabcore:alumina_hydrate'), fe(128)], [i('fabcore:alumina')]),
@@ -292,6 +296,7 @@ MACHINES = [
         # the copper of the platinum route (Pressure Leach Vessel), the acid goes back to its step 6
         r('copper_sulfate', 200, [f('fabcore:copper_sulfate', 1000), fe(2048, True)],
           [i('minecraft:copper_ingot'), g('mekanism:sulfuric_acid', 250)]),
+        *ore_chain.electrolytic_cell(),
     ], light=10),
     machine('extrusion_press', 'Extrusion Press', 5, (5, 3, 2), [
         # the profile takes a block, so it does not compete with the rod for the ingot (MBD2 runs the first match)
@@ -360,6 +365,7 @@ MACHINES = [
         # metals without an ore in the world (essences, bees, meteors)
         *(r(f'raw_{m}', 200, [i(f'#c:raw_materials/{m}'), i(COKE), fe(8192)], [i(f'{FTB}:{m}_ingot')])
           for m in ('nickel', 'silver', 'antimony', 'tungsten', 'iridium')),
+        *ore_chain.arc_furnace(),
     ], refractory_below=2, light=15, exhaust=True),
     # ------------------------------------------------------------ stage 7: composites and chips
     machine('carbon_oven', 'Carbon Oven', 7, (5, 3, 3), [

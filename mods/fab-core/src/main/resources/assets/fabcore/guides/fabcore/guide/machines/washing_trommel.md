@@ -15,6 +15,7 @@ since_sections:
 # Washing Trommel
 
 The Washing Trommel washes gravel and sorts tin chunks out of it. It is the first machine of the tin chain.
+Later it washes the dirty dust of the [Ball Mill](ball_mill.md) clean.
 Tin ore
 is heavy, gravel is not, and water knows the difference.
 
@@ -74,7 +75,15 @@ water spray pulses.
 | Input | Output | Time |
 |---|---|---|
 | <ItemLink id="minecraft:gravel" /> + 100 mB Water | <ItemLink id="minecraft:sand" />, 25 % <ItemLink id="ftbmaterials:tin_chunk" />, 15 % <ItemLink id="minecraft:flint" /> | 5 s |
+| <ItemLink id="ftbmaterials:iron_dirty_dust" /> + 100 mB Water | <ItemLink id="ftbmaterials:iron_dust" /> | 5 s |
+| <ItemLink id="ftbmaterials:copper_dirty_dust" /> + 100 mB Water | <ItemLink id="ftbmaterials:copper_dust" /> | 5 s |
+| <ItemLink id="ftbmaterials:gold_dirty_dust" /> + 100 mB Water | <ItemLink id="ftbmaterials:gold_dust" /> | 5 s |
+| <ItemLink id="ftbmaterials:tin_dirty_dust" /> + 100 mB Water | <ItemLink id="ftbmaterials:tin_dust" /> | 5 s |
+| <ItemLink id="ftbmaterials:zinc_dirty_dust" /> + 100 mB Water | <ItemLink id="ftbmaterials:zinc_dust" /> | 5 s |
+| <ItemLink id="ftbmaterials:lead_dirty_dust" /> + 100 mB Water | <ItemLink id="ftbmaterials:lead_dust" /> | 5 s |
+| <ItemLink id="ftbmaterials:osmium_dirty_dust" /> + 100 mB Water | <ItemLink id="ftbmaterials:osmium_dust" /> | 5 s |
+| <ItemLink id="ftbmaterials:uranium_dirty_dust" /> + 100 mB Water | <ItemLink id="ftbmaterials:uranium_dust" /> | 5 s |
 
 Next: [Jig Table](jig_table.md)
 
-Production lines: [Bronze](../lines/bronze.md)
+Production lines: [Ore Multiplication](../lines/ore_multiplication.md), [Bronze](../lines/bronze.md)

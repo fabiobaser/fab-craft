@@ -73,7 +73,11 @@ burn and the heap glows.
 |---|---|---|
 | <ItemLink id="fabcore:ground_iron_ore" /> | <ItemLink id="fabcore:roasted_iron_ore" /> | 8 s |
 | <ItemLink id="ftbmaterials:lead_cluster" /> | <ItemLink id="ftbmaterials:lead_ingot" /> | 8 s |
+| <ItemLink id="ftbmaterials:iron_dust" /> | <ItemLink id="fabcore:roasted_iron_ore" /> | 8 s |
+| <ItemLink id="ftbmaterials:iron_clump" /> | <ItemLink id="fabcore:roasted_iron_ore" /> | 8 s |
+| <ItemLink id="ftbmaterials:lead_dust" /> | <ItemLink id="ftbmaterials:lead_ingot" /> | 8 s |
+| <ItemLink id="ftbmaterials:lead_clump" /> | <ItemLink id="ftbmaterials:lead_ingot" /> | 8 s |
 
 Before: [Edge Runner Mill](edge_runner_mill.md); for lead: [Jig Table](jig_table.md). Next: [Bloomery](bloomery.md)
 
-Production lines: [Iron](../lines/iron.md), [Zinc, Lead, Osmium and Uranium](../lines/other_metals.md)
+Production lines: [Ore Multiplication](../lines/ore_multiplication.md), [Iron](../lines/iron.md), [Zinc, Lead, Osmium and Uranium](../lines/other_metals.md)

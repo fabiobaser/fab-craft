@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
 sys.path.insert(0, HERE)
 import geoexport  # noqa: E402
+import ore_chain  # noqa: E402
 import stage2_3_models  # noqa: E402
 from mbd2gen import Generator  # noqa: E402
 
@@ -73,7 +74,7 @@ MACHINES = [
          recipes=[{'id': 'gravel', 'duration': 100,
                    'in': [('item', 'minecraft:gravel', 1), ('fluid', WATER, 100), 'rotation'],
                    'out': [('item', 'minecraft:sand', 1), ('item', f'{FTB}:tin_chunk', 1, 0.25),
-                           ('item', 'minecraft:flint', 1, 0.15)]}]),
+                           ('item', 'minecraft:flint', 1, 0.15)]}] + ore_chain.washing_trommel()),
     dict(name='jig_table', title='Jig Table', wood=True,
          layers=[['CP'], ['PR']],
          key={'P': 'fabcore:copper_bound_planks', 'C': 'C', 'R': 'rotation'},
@@ -92,6 +93,7 @@ MACHINES = [
                            'out': [('fluid', 'fabcore:molten_copper', 144)]}, 50, 120)
          + with_air({'id': 'tin_cluster', 'duration': 200, 'in': [('item', f'{FTB}:tin_cluster', 1)],
                      'out': [('fluid', 'fabcore:molten_tin', 144)]}, 50, 120)
+         + [r for washed in ore_chain.smelting_pit() for r in with_air(washed, 50, 120)]
          + [{'id': 'copper_ingot', 'duration': 100, 'in': [('item', 'minecraft:copper_ingot', 1)],
              'out': [('fluid', 'fabcore:molten_copper', 144)], 'priority': 1},
             {'id': 'tin_ingot', 'duration': 100, 'in': [('item', f'{FTB}:tin_ingot', 1)],
@@ -134,7 +136,7 @@ MACHINES = [
                    'out': [('item', 'fabcore:roasted_iron_ore', 1)]},
                   # roast and reaction: the roasted part of the lead ore reduces the rest
                   {'id': 'lead_cluster', 'duration': 160, 'in': [('item', f'{FTB}:lead_cluster', 1)],
-                   'out': [('item', f'{FTB}:lead_ingot', 1)]}]),
+                   'out': [('item', f'{FTB}:lead_ingot', 1)]}] + ore_chain.roasting_kiln()),
     dict(name='lime_kiln', title='Lime Kiln', fuel=True, light=15,
          fx={'location': SMOKE, 'offset': (0, 3.0, 1.0)},
          layers=[['SCS', 'SSS', 'SSS'], ['SSS', 'S.S', 'SSS'], ['SSS', 'S.S', 'SSS']],

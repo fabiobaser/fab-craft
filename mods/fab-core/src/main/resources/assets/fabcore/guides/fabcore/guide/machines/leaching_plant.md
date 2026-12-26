@@ -72,11 +72,11 @@ the outside, and each block keeps its own pattern. The controller in front shows
 ## Inputs and outputs
 
 - 1 input slot
-- 1 input tank of 8000 mB for Bauxite Slurry, Coal Tar or Chloroplatinic Acid
+- 1 input tank of 8000 mB for Bauxite Slurry, Coal Tar, Chloroplatinic Acid or Epoxy Resin
 - 2 gas tanks of 16 000 mB each
 - 2 output slots
 - 1 output tank of 8000 mB for Frother
-- FE storage of 50 000 FE
+- FE storage of 163 840 FE
 
 Sodium, brine and hydrogen chloride come from Mekanism: an Electrolytic Separator splits brine into sodium and chlorine,
 and a Chemical Infuser makes hydrogen chloride from hydrogen and chlorine.
@@ -92,6 +92,19 @@ and a Chemical Infuser makes hydrogen chloride from hydrogen and chlorine.
 | 250 mB Coal Tar + 200 mB Hydrogen Chloride | <ItemLink id="fabcore:ammonium_chloride" /> | 8 s | 768 FE/t |
 | 250 mB Chloroplatinic Acid + <ItemLink id="fabcore:ammonium_chloride" /> | <ItemLink id="fabcore:platinum_salt" /> | 10 s | 768 FE/t |
 | <ItemLink id="ftbmaterials:uranium_raw_ore" /> + 250 mB Sulfuric Acid | <ItemLink id="mekanism:yellow_cake_uranium" /> | 10 s | 768 FE/t |
+| 5 <ItemLink id="ftbmaterials:iron_shard" /> + 50 mB Epoxy Resin + 200 mB Hydrogen Chloride | 5 <ItemLink id="ftbmaterials:iron_crystal" /> | 10 s | 8192 FE/t |
+| 5 <ItemLink id="ftbmaterials:copper_shard" /> + 50 mB Epoxy Resin + 200 mB Hydrogen Chloride | 5 <ItemLink id="ftbmaterials:copper_crystal" /> | 10 s | 8192 FE/t |
+| 5 <ItemLink id="ftbmaterials:gold_shard" /> + 50 mB Epoxy Resin + 200 mB Hydrogen Chloride | 5 <ItemLink id="ftbmaterials:gold_crystal" /> | 10 s | 8192 FE/t |
+| 5 <ItemLink id="ftbmaterials:tin_shard" /> + 50 mB Epoxy Resin + 200 mB Hydrogen Chloride | 5 <ItemLink id="ftbmaterials:tin_crystal" /> | 10 s | 8192 FE/t |
+| 5 <ItemLink id="ftbmaterials:zinc_shard" /> + 50 mB Epoxy Resin + 200 mB Hydrogen Chloride | 5 <ItemLink id="ftbmaterials:zinc_crystal" /> | 10 s | 8192 FE/t |
+| 5 <ItemLink id="ftbmaterials:lead_shard" /> + 50 mB Epoxy Resin + 200 mB Hydrogen Chloride | 5 <ItemLink id="ftbmaterials:lead_crystal" /> | 10 s | 8192 FE/t |
+| 5 <ItemLink id="ftbmaterials:osmium_shard" /> + 50 mB Epoxy Resin + 200 mB Hydrogen Chloride | 5 <ItemLink id="ftbmaterials:osmium_crystal" /> | 10 s | 8192 FE/t |
+| 5 <ItemLink id="ftbmaterials:uranium_shard" /> + 50 mB Epoxy Resin + 200 mB Hydrogen Chloride | 5 <ItemLink id="ftbmaterials:uranium_crystal" /> | 10 s | 8192 FE/t |
+| <ItemLink id="ftbmaterials:uranium_dust" /> + 250 mB Sulfuric Acid | <ItemLink id="mekanism:yellow_cake_uranium" /> | 10 s | 768 FE/t |
+| <ItemLink id="ftbmaterials:uranium_clump" /> + 250 mB Sulfuric Acid | <ItemLink id="mekanism:yellow_cake_uranium" /> | 10 s | 768 FE/t |
+
+Shards dissolve in Hydrogen Chloride, and the Epoxy Resin of the [Resin Reactor](resin_reactor.md) (stage 7) takes the
+metal out of the solution again: it grows as crystals for the [Electrolytic Cell](electrolytic_cell.md).
 
 With Quicklime the brine gives Magnesium Chloride, without it Boric Acid, which the [Arc Furnace](arc_furnace.md) turns into
 Boron.
@@ -103,5 +116,5 @@ to the [Calciner](calciner.md).
 
 Before: [Ball Mill](ball_mill.md). Next: [Calciner](calciner.md), [Electrolytic Cell](electrolytic_cell.md)
 
-Production lines: [Aluminium](../lines/aluminium.md), [Titanium](../lines/titanium.md), [Platinum](../lines/platinum.md),
+Production lines: [Ore Multiplication](../lines/ore_multiplication.md), [Aluminium](../lines/aluminium.md), [Titanium](../lines/titanium.md), [Platinum](../lines/platinum.md),
 [Zinc, Lead, Osmium and Uranium](../lines/other_metals.md)

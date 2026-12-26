@@ -22,6 +22,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
 sys.path.insert(0, HERE)
+import ore_chain  # noqa: E402
 from component_icons import Icon, Mat, pile  # noqa: E402
 from controller_models import Controller, hexc, industrial, panel  # noqa: E402
 from mbd2gen import Generator  # noqa: E402
@@ -278,6 +279,7 @@ MACHINES = [
         r('platinum_dirty_dust', 200, [i(f'{FTB}:platinum_dirty_dust', 4), f('minecraft:water', 1000),
                                        f(F + 'frother', 50), AIR(200), fe(1024)],
           [i(F + 'pgm_concentrate'), i('minecraft:sand', 2)]),
+        *ore_chain.flotation_cell(),
     ]),
     # step 4: an electric furnace; the Refractory Bricks take hatches too, the roof is the only casing
     spec('matte_smelter', 'Matte Smelter', MATTE_SMELTER, [
@@ -294,6 +296,7 @@ MACHINES = [
         r('converter_matte', 400, [i(F + 'converter_matte'), g(SULFURIC_ACID, 250), g(OXYGEN, 100), g(STEAM, 250),
                                    fe(2048)],
           [i(F + 'pgm_residue'), f(F + 'copper_sulfate', 250)]),
+        *ore_chain.pressure_leach_vessel(),
     ], hatch_also=(TI,)),
 ]
 

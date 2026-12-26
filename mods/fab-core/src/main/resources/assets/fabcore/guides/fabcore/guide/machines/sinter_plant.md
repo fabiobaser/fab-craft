@@ -78,7 +78,12 @@ escape: everyone within 5 blocks gets Nausea and Weakness while the machine work
 |---|---|---|
 | 4 <ItemLink id="fabcore:iron_ore_fines" /> + <ItemLink id="fabcore:quicklime" /> + <ItemLink id="ftbmaterials:coal_coke_dust" /> + 200 mB Compressed Air | 3 <ItemLink id="fabcore:iron_sinter" /> | 10 s |
 | 2 <ItemLink id="ftbmaterials:osmium_chunk" /> + <ItemLink id="fabcore:quicklime" /> + <ItemLink id="ftbmaterials:coal_coke_dust" /> + 200 mB Compressed Air | 2 <ItemLink id="ftbmaterials:osmium_ingot" /> | 10 s |
+| 4 <ItemLink id="ftbmaterials:iron_dust" /> + <ItemLink id="fabcore:quicklime" /> + <ItemLink id="ftbmaterials:coal_coke_dust" /> + 200 mB Compressed Air | 4 <ItemLink id="fabcore:iron_sinter" /> | 10 s |
+| 4 <ItemLink id="ftbmaterials:iron_clump" /> + <ItemLink id="fabcore:quicklime" /> + <ItemLink id="ftbmaterials:coal_coke_dust" /> + 200 mB Compressed Air | 4 <ItemLink id="fabcore:iron_sinter" /> | 10 s |
+| 4 <ItemLink id="ftbmaterials:iron_crystal" /> + <ItemLink id="fabcore:quicklime" /> + <ItemLink id="ftbmaterials:coal_coke_dust" /> + 200 mB Compressed Air | 4 <ItemLink id="fabcore:iron_sinter" /> | 10 s |
+| 2 <ItemLink id="ftbmaterials:osmium_dust" /> + <ItemLink id="fabcore:quicklime" /> + <ItemLink id="ftbmaterials:coal_coke_dust" /> + 200 mB Compressed Air | 2 <ItemLink id="ftbmaterials:osmium_ingot" /> | 10 s |
+| 2 <ItemLink id="ftbmaterials:osmium_clump" /> + <ItemLink id="fabcore:quicklime" /> + <ItemLink id="ftbmaterials:coal_coke_dust" /> + 200 mB Compressed Air | 2 <ItemLink id="ftbmaterials:osmium_ingot" /> | 10 s |
 
 Before: [Jaw Crusher](jaw_crusher.md), [Coking Oven](coking_oven.md), [Lime Kiln](lime_kiln.md). Next: [Blast Furnace](blast_furnace.md)
 
-Production lines: [Steel](../lines/steel.md), [Zinc, Lead, Osmium and Uranium](../lines/other_metals.md)
+Production lines: [Ore Multiplication](../lines/ore_multiplication.md), [Steel](../lines/steel.md), [Zinc, Lead, Osmium and Uranium](../lines/other_metals.md)

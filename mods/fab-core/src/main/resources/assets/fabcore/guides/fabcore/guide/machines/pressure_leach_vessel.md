@@ -14,6 +14,9 @@ since: "0.25.0"
 The Pressure Leach Vessel is the sixth step of the platinum route. It dissolves the copper out of the Converter Matte
 and leaves the platinum metals behind as PGM Residue.
 
+From stage 7 on it also opens clumps: acid and oxygen reach the metal that no furnace gets out of them, and 2 clumps
+give 5 shards.
+
 ## How it works
 
 The converter matte is ground and pumped into a lying pressure vessel with several stirred compartments. Under heat and
@@ -66,7 +69,15 @@ stays only around the outside, and each block keeps its own pattern. The control
 | Input | Output | Time | Power |
 |---|---|---|---|
 | <ItemLink id="fabcore:converter_matte" /> + 250 mB Sulfuric Acid + 100 mB Oxygen + 250 mB Steam | <ItemLink id="fabcore:pgm_residue" /> + 250 mB Copper Sulfate | 20 s | 2048 FE/t |
+| 2 <ItemLink id="ftbmaterials:iron_clump" /> + 250 mB Sulfuric Acid + 100 mB Oxygen + 250 mB Steam | 5 <ItemLink id="ftbmaterials:iron_shard" /> | 10 s | 8192 FE/t |
+| 2 <ItemLink id="ftbmaterials:copper_clump" /> + 250 mB Sulfuric Acid + 100 mB Oxygen + 250 mB Steam | 5 <ItemLink id="ftbmaterials:copper_shard" /> | 10 s | 8192 FE/t |
+| 2 <ItemLink id="ftbmaterials:gold_clump" /> + 250 mB Sulfuric Acid + 100 mB Oxygen + 250 mB Steam | 5 <ItemLink id="ftbmaterials:gold_shard" /> | 10 s | 8192 FE/t |
+| 2 <ItemLink id="ftbmaterials:tin_clump" /> + 250 mB Sulfuric Acid + 100 mB Oxygen + 250 mB Steam | 5 <ItemLink id="ftbmaterials:tin_shard" /> | 10 s | 8192 FE/t |
+| 2 <ItemLink id="ftbmaterials:zinc_clump" /> + 250 mB Sulfuric Acid + 100 mB Oxygen + 250 mB Steam | 5 <ItemLink id="ftbmaterials:zinc_shard" /> | 10 s | 8192 FE/t |
+| 2 <ItemLink id="ftbmaterials:lead_clump" /> + 250 mB Sulfuric Acid + 100 mB Oxygen + 250 mB Steam | 5 <ItemLink id="ftbmaterials:lead_shard" /> | 10 s | 8192 FE/t |
+| 2 <ItemLink id="ftbmaterials:osmium_clump" /> + 250 mB Sulfuric Acid + 100 mB Oxygen + 250 mB Steam | 5 <ItemLink id="ftbmaterials:osmium_shard" /> | 10 s | 8192 FE/t |
+| 2 <ItemLink id="ftbmaterials:uranium_clump" /> + 250 mB Sulfuric Acid + 100 mB Oxygen + 250 mB Steam | 5 <ItemLink id="ftbmaterials:uranium_shard" /> | 10 s | 8192 FE/t |
 
-Before: [Peirce-Smith Converter](peirce_smith_converter.md). Next: [Chlorinator](chlorinator.md)
+Before: [Peirce-Smith Converter](peirce_smith_converter.md). Next: [Chlorinator](chlorinator.md); for shards: [Leaching Plant](leaching_plant.md)
 
-Production lines: [Platinum](../lines/platinum.md)
+Production lines: [Ore Multiplication](../lines/ore_multiplication.md), [Platinum](../lines/platinum.md)
