@@ -59,12 +59,25 @@ The modpack's technology follows a plan by material in seven stages, each opened
 Concept with bosses, items and shortcuts: [artifact](https://claude.ai/artifact/JBae6Fbkavq8Ya3Pjv3Bga).
 
 - Fighting and exploring are required to progress, and the player has to gear up for them. Before, nothing made anyone leave the factory (Fabio, 2026-12-26).
-- **Planned:** five required gates: the Bessemer Converter and each of the four phases of the Orbital Anchor need something from outside the factory.
+- Five required gates: the Bessemer Converter and each of the four phases of the Orbital Anchor need something from outside the factory (Fabio, 2026-12-26).
 - Of the magic mods, Botania, Malum, Thaumaturge and Neo Vitae lead to the gates. Ars Nouveau does not and stays optional, because it has too few items that make sense for it (Fabio, 2026-12-26).
-- **Open (Claude's proposal):** a Breeze Rod for the Bessemer Converter; for each phase one boss trophy out of a list and one item of a magic mod: Soul Stained Steel (Malum), Terrasteel (Botania), Void Metal (Thaumaturge), Master Blood Orb (Neo Vitae).
-- The ways of Mystical Agriculture and Productive Bees to breeze rods and terrasteel have to go with it.
-- **Open:** no boss has been seen in the modpack yet; they are tried with the gear of their stage before the gates are built.
-- The gates belong in the modpack (KubeJS), not in Fab Core, which runs without these mods: an unknown item in the Anchor's settings stops the Anchor.
+- What they take (Claude's proposal, accepted by Fabio on 2026-12-26), one of each:
+
+| Gate | From outside | From magic |
+|---|---|---|
+| Bessemer Converter | Breeze Rod, in the place of the Pressure Gauge | |
+| Signal | trophy of the Naga or the Twilight Lich | Soulstained Steel (Malum) |
+| Anchor Field | trophy of the Hydra, the Ur-Ghast or the Snow Queen | Terrasteel (Botania) |
+| Orbit Correction | Monstrous Horn, Ignitium Ingot, Sandstorm in a Bottle or Cursium Ingot (Cataclysm) | Void Metal (Thaumaturge) |
+| Landing | Crypt Sigil, Watcher's Eye or Sovereign's Sigil (Remnants, Eclipsed Realm) | Master Blood Orb (Neo Vitae; the game calls it Magus Orb) |
+
+- Mystical Agriculture and Productive Bees no longer make breeze rods and terrasteel (`expeditions.js`).
+- The gates are in the modpack, not in Fab Core, which runs without these mods: an unknown item in the Anchor's settings stops the Anchor. `kubejs/data/fabcore/orbital_anchor/settings.json` is a **copy** of Fab Core's file with two more deliveries per phase, so a change of the numbers there has to be made in both.
+- The trophy quests have an advancement task (`fabcraft:expedition/phase_1` to `4`), because an item task cannot ask for one of several items. The magic quests are linked from their own chapters. The quest Breeze Rod depends on a full set of armor.
+- Old worlds: finished phases and built controllers stay valid. A phase that is under way asks for the new parts and keeps its charge.
+- Checked on a dedicated server with the mods of the pack: recipe, removed recipes, deliveries, advancements and quests load.
+- **Open:** no boss has been seen or fought in the modpack yet, so whether the gear of each stage is enough is a guess.
+- **Open:** chests of the structures still hold iron and diamond gear, against the rule that gear comes from Forgeweave.
 
 ## Rubber
 

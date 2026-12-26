@@ -15,6 +15,7 @@ The large multiblock that is the gate between the tech stages and, in the end, t
 - The finale needs at least 5 MFE/t; phases 2 and 3 take 1G and 25G FE.
 - The Heat Regulator is used in the Kroll Reactor, then in the Arc Furnace; the Process Computer in the Resin Reactor, then in the Lithography Stepper.
 - The finale also takes 10,000 crops (wheat, carrots, potatoes, beetroot in any mix), one meal per settler.
+- In the modpack each phase also takes a boss trophy and an item of a magic mod, see [stages.md](stages.md#expeditions-and-magic).
 
 ## How it is built
 
