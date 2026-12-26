@@ -57,15 +57,27 @@
 			}
 			id: "48B4D944D1F55E8F"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 16
-				id: "2A6E3985BFC67026"
-				item: {
-					count: 1
-					id: "minecraft:coal"
+			rewards: [
+				{
+					count: 16
+					id: "2A6E3985BFC67026"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 20L
+					id: "3F7ADD54D1BD1E94"
+					type: "currency"
+				}
+				{
+					id: "36E7CDCD5E8ED28F"
+					stage: "fabrica_stage_4"
+					type: "gamestage"
+				}
+			]
 			shape: "circle"
 			size: 1.0625d
 			tasks: [{
@@ -79,15 +91,22 @@
 			dependencies: ["48B4D944D1F55E8F"]
 			id: "2EA22369E969C6F1"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 2
-				id: "089A55F4676EB9CF"
-				item: {
-					count: 1
-					id: "minecraft:bucket"
+			rewards: [
+				{
+					count: 2
+					id: "089A55F4676EB9CF"
+					item: {
+						count: 1
+						id: "minecraft:bucket"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 20L
+					id: "10ABD1F90B2566E8"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "235608C5F486C8FC"
 				item: { count: 1, id: "fabcore:crude_fluid_input_hatch" }
@@ -100,15 +119,22 @@
 			dependencies: ["48B4D944D1F55E8F"]
 			id: "0B9412E32B046D43"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 8
-				id: "02BE1CA5C09BD982"
-				item: {
-					count: 1
-					id: "minecraft:glass"
+			rewards: [
+				{
+					count: 8
+					id: "02BE1CA5C09BD982"
+					item: {
+						count: 1
+						id: "minecraft:glass"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 20L
+					id: "30FAFE483BF9B0DC"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "21198F07619F96F4"
 				item: { count: 1, id: "fabcore:crude_chemical_input_hatch" }
@@ -124,15 +150,33 @@
 			]
 			id: "6DE953FD2BD7824F"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 32
-				id: "53C0472C3F9AE38F"
-				item: {
-					count: 1
-					id: "minecraft:coal"
+			rewards: [
+				{
+					count: 32
+					id: "53C0472C3F9AE38F"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 40L
+					id: "5A5518046D6A9094"
+					type: "currency"
+				}
+				{
+					id: "105B15D152847F6E"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "steel"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "1F435B82A8ECD692"
@@ -153,15 +197,33 @@
 			dependencies: ["6DE953FD2BD7824F"]
 			id: "408C5FD123CA8F4E"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 16
-				id: "6B24AFEA30C1010D"
-				item: {
-					count: 1
-					id: "minecraft:raw_iron"
+			rewards: [
+				{
+					count: 16
+					id: "6B24AFEA30C1010D"
+					item: {
+						count: 1
+						id: "minecraft:raw_iron"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 40L
+					id: "1507C75EA802BC3B"
+					type: "currency"
+				}
+				{
+					id: "7953CDDFA84487FB"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "steel"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "4488E324FEA5A048"
@@ -182,11 +244,18 @@
 			dependencies: ["408C5FD123CA8F4E"]
 			id: "1415C9DC273F558B"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "751CAF3D3163BB62"
-				type: "xp"
-				xp: 20
-			}]
+			rewards: [
+				{
+					id: "751CAF3D3163BB62"
+					type: "xp"
+					xp: 20
+				}
+				{
+					amount: 20L
+					id: "1C03F37FE85E8706"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 8L
 				id: "670EFB60525EAB6A"
@@ -200,11 +269,29 @@
 			dependencies: ["6DE953FD2BD7824F"]
 			id: "1C1ED7EB5E1259EA"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "347AF293765F781B"
-				type: "xp"
-				xp: 40
-			}]
+			rewards: [
+				{
+					id: "347AF293765F781B"
+					type: "xp"
+					xp: 40
+				}
+				{
+					amount: 40L
+					id: "3F7FAD172ABEA7C0"
+					type: "currency"
+				}
+				{
+					id: "5391345A2C87697D"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "steel"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "4B2AC71D85BC310A"
@@ -225,11 +312,29 @@
 			dependencies: ["6DE953FD2BD7824F"]
 			id: "41B73FBA9E70BE95"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "0E50E9BF93AD497F"
-				type: "xp"
-				xp: 40
-			}]
+			rewards: [
+				{
+					id: "0E50E9BF93AD497F"
+					type: "xp"
+					xp: 40
+				}
+				{
+					amount: 40L
+					id: "3F1D7C0B413EB5CE"
+					type: "currency"
+				}
+				{
+					id: "52AEE5A1174C93BA"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "steel"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "49C73451737D4242"
@@ -250,15 +355,33 @@
 			dependencies: ["70FB8143E5669453"]
 			id: "3FB253636C6846CE"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 32
-				id: "0FC299CB981CCCF0"
-				item: {
-					count: 1
-					id: "minecraft:coal"
+			rewards: [
+				{
+					count: 32
+					id: "0FC299CB981CCCF0"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 40L
+					id: "32776C6D531E926A"
+					type: "currency"
+				}
+				{
+					id: "7A230E19B8E0C770"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "steel"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "36A04BD117252F8E"
@@ -279,11 +402,18 @@
 			dependencies: ["3FB253636C6846CE"]
 			id: "70C4E8E48725C594"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "700DB8769E034DDA"
-				type: "xp"
-				xp: 20
-			}]
+			rewards: [
+				{
+					id: "700DB8769E034DDA"
+					type: "xp"
+					xp: 20
+				}
+				{
+					amount: 20L
+					id: "791DA719C149AC2E"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 8L
 				id: "10860160F75A9CE0"
@@ -302,11 +432,29 @@
 			]
 			id: "03609474FE1525F1"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "55B331C084F541CB"
-				type: "xp"
-				xp: 40
-			}]
+			rewards: [
+				{
+					id: "55B331C084F541CB"
+					type: "xp"
+					xp: 40
+				}
+				{
+					amount: 40L
+					id: "53D4DBD993299B63"
+					type: "currency"
+				}
+				{
+					id: "7A57E2FFE49B849B"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "steel"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "02A7D2D27586EEDE"
@@ -330,15 +478,22 @@
 			]
 			id: "59810F0FF30937AE"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 8
-				id: "0FCBFC203EA70DA9"
-				item: {
-					count: 1
-					id: "fabcore:quicklime"
+			rewards: [
+				{
+					count: 8
+					id: "0FCBFC203EA70DA9"
+					item: {
+						count: 1
+						id: "fabcore:quicklime"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 20L
+					id: "1C910912F920D153"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 6L
 				id: "426B522A670C42A8"
@@ -356,11 +511,29 @@
 			]
 			id: "0C815B8A9EF5DB0F"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "6AB7F0AD8B6A17D0"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					id: "6AB7F0AD8B6A17D0"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 40L
+					id: "1D17DC6CB64AAB7C"
+					type: "currency"
+				}
+				{
+					id: "337403F862AD7E58"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "steel"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "6C40C04CF7E1449F"
@@ -384,11 +557,18 @@
 			]
 			id: "1684E3FD9F047175"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "3303B64EB08CEBDC"
-				type: "xp"
-				xp: 30
-			}]
+			rewards: [
+				{
+					id: "3303B64EB08CEBDC"
+					type: "xp"
+					xp: 30
+				}
+				{
+					amount: 20L
+					id: "16EB380026FA761D"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 8L
 				id: "0C1FCE57314C56F9"
@@ -405,11 +585,29 @@
 			]
 			id: "1FF22DD368C0C581"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "0AB988680974E0A1"
-				type: "xp"
-				xp: 150
-			}]
+			rewards: [
+				{
+					id: "0AB988680974E0A1"
+					type: "xp"
+					xp: 150
+				}
+				{
+					amount: 80L
+					id: "5DF4CC51BA18A7F4"
+					type: "currency"
+				}
+				{
+					id: "3708F834EBD14CAF"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "steel"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -432,11 +630,18 @@
 			dependencies: ["1FF22DD368C0C581"]
 			id: "1EFE62E9AA12B5E5"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "159096CB90CB26EC"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					id: "159096CB90CB26EC"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 20L
+					id: "5665AE5FB8864FC0"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 16L
 				id: "6C843F236DD912E0"
@@ -450,11 +655,18 @@
 			dependencies: ["1C1ED7EB5E1259EA"]
 			id: "26050BE256084762"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "138B3ACF6D66B9B0"
-				type: "xp"
-				xp: 30
-			}]
+			rewards: [
+				{
+					id: "138B3ACF6D66B9B0"
+					type: "xp"
+					xp: 30
+				}
+				{
+					amount: 20L
+					id: "3ECB8140F4C18742"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 8L
 				id: "51622E55324C4AFE"
@@ -469,11 +681,18 @@
 			id: "3FFEF6C5F44EBEF8"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "747F5C5C9644AC75"
-				type: "xp"
-				xp: 20
-			}]
+			rewards: [
+				{
+					id: "747F5C5C9644AC75"
+					type: "xp"
+					xp: 20
+				}
+				{
+					amount: 20L
+					id: "5289AD6090C2DBB8"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 4L
 				id: "5CEDDB6994823C6A"
@@ -487,11 +706,18 @@
 			dependencies: ["1EFE62E9AA12B5E5"]
 			id: "780A37B4371E2DE8"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "1966FD743A29F80D"
-				type: "xp"
-				xp: 30
-			}]
+			rewards: [
+				{
+					id: "1966FD743A29F80D"
+					type: "xp"
+					xp: 30
+				}
+				{
+					amount: 20L
+					id: "1EB61053ECC0C94A"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 8L
 				id: "513A0D22F3CE0603"
@@ -508,15 +734,22 @@
 			]
 			id: "027039815B703583"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 8
-				id: "6BC8A8DC55C5B1C1"
-				item: {
-					count: 1
-					id: "ftbmaterials:steel_ingot"
+			rewards: [
+				{
+					count: 8
+					id: "6BC8A8DC55C5B1C1"
+					item: {
+						count: 1
+						id: "ftbmaterials:steel_ingot"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 20L
+					id: "3BCD5D172714630B"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 16L
 				id: "54EC3E803F9718AF"
@@ -530,11 +763,29 @@
 			dependencies: ["027039815B703583"]
 			id: "2C7E41B80D5A9F36"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "4D1B86F3529E07CA"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "4D1B86F3529E07CA"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 40L
+					id: "7B8964C0F0A999A9"
+					type: "currency"
+				}
+				{
+					id: "7F3761739DFF9F39"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "steel"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "3A95D2607F1C4E8B"
@@ -555,11 +806,18 @@
 			dependencies: ["408C5FD123CA8F4E"]
 			id: "41D801F6EDF02311"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "31D6BCC593AA4C2B"
-				type: "xp"
-				xp: 15
-			}]
+			rewards: [
+				{
+					id: "31D6BCC593AA4C2B"
+					type: "xp"
+					xp: 15
+				}
+				{
+					amount: 20L
+					id: "3627F56BD28C512E"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 4L
 				id: "5C633C97F9D464A4"
@@ -573,11 +831,18 @@
 			dependencies: ["3FB253636C6846CE"]
 			id: "20E80907659C46F1"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "5D8F621421D1BCC4"
-				type: "xp"
-				xp: 15
-			}]
+			rewards: [
+				{
+					id: "5D8F621421D1BCC4"
+					type: "xp"
+					xp: 15
+				}
+				{
+					amount: 20L
+					id: "388E2A81E54BEA71"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 2L
 				id: "5C9282D55A3B6760"
@@ -594,11 +859,29 @@
 			]
 			id: "6A44F5FE0AFB7A79"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "72FE5051E30D91EB"
-				type: "xp"
-				xp: 30
-			}]
+			rewards: [
+				{
+					id: "72FE5051E30D91EB"
+					type: "xp"
+					xp: 30
+				}
+				{
+					amount: 40L
+					id: "72AE4DADDEF0F866"
+					type: "currency"
+				}
+				{
+					id: "149EFCC5850D9DDD"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "steel"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "7F9BC5C8D6003070"
@@ -622,11 +905,18 @@
 			]
 			id: "2046FC3056499995"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "0D0D21966769ED7C"
-				type: "xp"
-				xp: 20
-			}]
+			rewards: [
+				{
+					id: "0D0D21966769ED7C"
+					type: "xp"
+					xp: 20
+				}
+				{
+					amount: 20L
+					id: "76188B16AE41DB0C"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 4L
 				id: "739B83E967C62E74"
@@ -644,11 +934,29 @@
 			]
 			id: "405BE97EF37EFB48"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "1B4CE9ED0BE50F10"
-				type: "xp"
-				xp: 30
-			}]
+			rewards: [
+				{
+					id: "1B4CE9ED0BE50F10"
+					type: "xp"
+					xp: 30
+				}
+				{
+					amount: 40L
+					id: "5FA47E7646A4B407"
+					type: "currency"
+				}
+				{
+					id: "342A639F8E54C4F9"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "steel"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "5B49A71EAC2CE1FA"
@@ -669,11 +977,18 @@
 			dependencies: ["405BE97EF37EFB48"]
 			id: "7DC921AA831FCD35"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "118277D7BA3EEBEB"
-				type: "xp"
-				xp: 30
-			}]
+			rewards: [
+				{
+					id: "118277D7BA3EEBEB"
+					type: "xp"
+					xp: 30
+				}
+				{
+					amount: 20L
+					id: "3CC79A379934C5E3"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 4L
 				id: "7F4EABB9B707DDBE"
@@ -687,11 +1002,18 @@
 			dependencies: ["70C4E8E48725C594"]
 			id: "16F0777C3103E99B"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "3755052C5E2B5194"
-				type: "xp"
-				xp: 20
-			}]
+			rewards: [
+				{
+					id: "3755052C5E2B5194"
+					type: "xp"
+					xp: 20
+				}
+				{
+					amount: 20L
+					id: "7882513AE964CC7E"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 4L
 				id: "44B5C6991CB4C0F0"
@@ -705,11 +1027,18 @@
 			dependencies: ["48B4D944D1F55E8F"]
 			id: "26B7C2841BC8412D"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "1789FFD74126B55E"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "1789FFD74126B55E"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 20L
+					id: "1D612BB92B0F95BB"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "672B4895866FE776"
 				item: { count: 1, id: "fabcore:pressure_gauge" }
@@ -722,11 +1051,18 @@
 			dependencies: ["26B7C2841BC8412D"]
 			id: "128BB540B5AFB193"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "42E3D7355E55A147"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "42E3D7355E55A147"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 20L
+					id: "3CA62F1FB9486F13"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "6C9F0F597EB48D2C"
 				item: { count: 1, id: "fabcore:redstone_control_module" }
@@ -740,11 +1076,18 @@
 			id: "5E68A3C21F940E4C"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "1FAB254E07C11187"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "1FAB254E07C11187"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 20L
+					id: "111FA31E8C0B5CBB"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "4FF9F06117B259A4"
 				item: { count: 1, id: "fabcore:compressed_air_bucket" }
@@ -757,11 +1100,18 @@
 			dependencies: ["2EA22369E969C6F1"]
 			id: "5A5A6E609AC62C5D"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "69D1BE4C77017699"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "69D1BE4C77017699"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 20L
+					id: "58100BC58A04F8E7"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "26F7F8E888E0990E"
 				item: { count: 1, id: "fabcore:crude_fluid_output_hatch" }
@@ -774,11 +1124,18 @@
 			dependencies: ["0B9412E32B046D43"]
 			id: "71F29FD170387C91"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "4415C678DA6C0B3C"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "4415C678DA6C0B3C"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 20L
+					id: "169DF442002AAA63"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "3DAC35C46ACD2C6E"
 				item: { count: 1, id: "fabcore:crude_chemical_output_hatch" }
@@ -792,11 +1149,18 @@
 			id: "75EEF30A5F65A2FC"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "29327339F6272DD9"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "29327339F6272DD9"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 20L
+					id: "56CBF702CD3DA7C7"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "23D62E011B0B7E73"
 				item: { count: 1, id: "fabcore:coal_tar_bucket" }
@@ -809,11 +1173,18 @@
 			dependencies: ["7DC921AA831FCD35"]
 			id: "3D12590758AEEB59"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "1F9E071C92D05F89"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "1F9E071C92D05F89"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 20L
+					id: "5FA820D33D7B54F9"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 4L
 				id: "5E942FDFB408F2F5"
@@ -827,11 +1198,18 @@
 			dependencies: ["3D12590758AEEB59"]
 			id: "77D972CAB2E37439"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "1F925556640BBD8E"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "1F925556640BBD8E"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 20L
+					id: "3949A29764A285B5"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "2A5A9144FB547A56"
 				item: { count: 1, id: "fabcore:pressure_valve" }
@@ -844,11 +1222,18 @@
 			dependencies: ["77D972CAB2E37439"]
 			id: "11ECB8376974F192"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "1D0B3826DA62F266"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "1D0B3826DA62F266"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 20L
+					id: "7793C2206520F12A"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "1B2C323896492150"
 				item: { count: 1, id: "fabcore:small_heat_exchanger" }
@@ -861,11 +1246,18 @@
 			dependencies: ["3D12590758AEEB59"]
 			id: "124FD21B0852FE2D"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "2D937F63E13FE389"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "2D937F63E13FE389"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 20L
+					id: "7807E36772E31C3C"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "420534036CB82690"
 				item: { count: 1, id: "fabcore:small_piston" }
@@ -878,11 +1270,18 @@
 			dependencies: ["780A37B4371E2DE8"]
 			id: "5FDBB6BE53D4E6D6"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "1C65EAD256E2468C"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "1C65EAD256E2468C"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 20L
+					id: "3191CA8625416546"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "18D8C32EEB6AB302"
 				item: { count: 1, id: "fabcore:gearbox" }
@@ -895,11 +1294,18 @@
 			dependencies: ["780A37B4371E2DE8"]
 			id: "75D8AAFF33AE1DAD"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "62040655F5B727A7"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "62040655F5B727A7"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 20L
+					id: "5482D82E206D51B7"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "77A108C485A3207E"
 				item: { count: 1, id: "fabcore:magnetic_steel_rod" }
@@ -912,11 +1318,18 @@
 			dependencies: ["780A37B4371E2DE8"]
 			id: "1770372C914E91BB"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "503F2D65D4BB39B3"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "503F2D65D4BB39B3"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 20L
+					id: "1A8FAD83E39BECA2"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "1496AD1B88C453B9"
 				item: { count: 1, id: "fabcore:copper_coil" }
@@ -929,11 +1342,18 @@
 			dependencies: ["027039815B703583"]
 			id: "5CC98D5C83D77AFC"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "702278B37A917F7F"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "702278B37A917F7F"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 20L
+					id: "7729805E23BB9FB6"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "58CF9525F0272976"
 				item: { count: 1, id: "fabcore:item_input_hatch" }
@@ -946,11 +1366,18 @@
 			dependencies: ["5CC98D5C83D77AFC"]
 			id: "707FA888F5F36FD3"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "5D040B3BF42CB96D"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "5D040B3BF42CB96D"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 20L
+					id: "14FA0B0FC4DE9835"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "654AC30F98BEC95E"
 				item: { count: 1, id: "fabcore:item_output_hatch" }
@@ -964,11 +1391,18 @@
 			id: "220C4A77FDD893B0"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "13BDC83D01B1C364"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "13BDC83D01B1C364"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 20L
+					id: "176B3CD7C2377C4C"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "7CFC069AE8EB1BD1"
 				item: { count: 1, id: "fabcore:heat_input_hatch" }
@@ -982,11 +1416,18 @@
 			id: "554D424E8CFAB230"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "69C9C340DAF5311E"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "69C9C340DAF5311E"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 20L
+					id: "59AA1FC43FD1CA30"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "12186E6FD9DD671A"
 				item: { count: 1, id: "fabcore:heat_output_hatch" }
@@ -999,11 +1440,18 @@
 			dependencies: ["408C5FD123CA8F4E"]
 			id: "478FBC3D541A6DF4"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "7A6AE3620EF5C75D"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "7A6AE3620EF5C75D"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 20L
+					id: "31ACD59C985198FE"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 8L
 				id: "3FB2638A80DB936A"
@@ -1020,11 +1468,18 @@
 			]
 			id: "5A909E68D75C613C"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "170CBCCC13075E41"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "170CBCCC13075E41"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 20L
+					id: "5B2E3DA939FF33FF"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 8L
 				id: "1ACB9467AED2F8AB"
@@ -1041,15 +1496,33 @@
 			]
 			id: "683D9CBB094AEB2B"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 32
-				id: "1C57A1CF73B3257E"
-				item: {
-					count: 1
-					id: "minecraft:light_gray_concrete"
+			rewards: [
+				{
+					count: 32
+					id: "1C57A1CF73B3257E"
+					item: {
+						count: 1
+						id: "minecraft:light_gray_concrete"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 80L
+					id: "79AB794B8FC1D6CB"
+					type: "currency"
+				}
+				{
+					id: "35C43CF89F435844"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "steel"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
@@ -1071,11 +1544,18 @@
 			}
 			id: "2DB16C292F47DB50"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "5D024417C8A30409"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "5D024417C8A30409"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 20L
+					id: "775AC96F6F74F487"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "fabcore:anchor/signal"
 				criterion: ""
@@ -1089,11 +1569,18 @@
 			dependencies: ["2DB16C292F47DB50"]
 			id: "21CDD9FC888A6BDE"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "194E419AD2D4522E"
-				type: "xp"
-				xp: 150
-			}]
+			rewards: [
+				{
+					id: "194E419AD2D4522E"
+					type: "xp"
+					xp: 150
+				}
+				{
+					amount: 20L
+					id: "768AC5CFA3B494B7"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "6BBA28F218A65791"
 				item: { count: 1, id: "fabcore:power_regulator" }
@@ -1109,11 +1596,18 @@
 			}
 			id: "1402E30D3DCE6296"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "3BEF80FC70D70567"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "3BEF80FC70D70567"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 20L
+					id: "361981D1D2964094"
+					type: "currency"
+				}
+			]
 			shape: "diamond"
 			size: 1.25d
 			tasks: [{
@@ -1131,11 +1625,18 @@
 			}
 			id: "728D28A4CE484978"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "1C3E8666DB5395B8"
-				type: "xp"
-				xp: 200
-			}]
+			rewards: [
+				{
+					id: "1C3E8666DB5395B8"
+					type: "xp"
+					xp: 200
+				}
+				{
+					amount: 20L
+					id: "74B73DAD5E9FB4D4"
+					type: "currency"
+				}
+			]
 			shape: "diamond"
 			size: 1.25d
 			tasks: [{

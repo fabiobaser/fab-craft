@@ -19,15 +19,22 @@
 			}
 			id: "7B42757AC8F6DA89"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 8
-				id: "214D63DA75C19CD8"
-				item: {
-					count: 1
-					id: "minecraft:bread"
+			rewards: [
+				{
+					count: 8
+					id: "214D63DA75C19CD8"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 10L
+					id: "7AFF19CB5CAE1BDF"
+					type: "currency"
+				}
+			]
 			shape: "circle"
 			size: 1.5d
 			tasks: [{
@@ -42,11 +49,18 @@
 			id: "325704FF040FB9C4"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "297C9B8639BF053E"
-				type: "xp"
-				xp: 15
-			}]
+			rewards: [
+				{
+					id: "297C9B8639BF053E"
+					type: "xp"
+					xp: 15
+				}
+				{
+					amount: 10L
+					id: "5B6B09806920F961"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "691E526EB70F7AC9"
 				item: { count: 1, id: "bookofdragons:viking_anvil" }
@@ -59,15 +73,33 @@
 			dependencies: ["7B42757AC8F6DA89"]
 			id: "2C015F63C05DD3C8"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 8
-				id: "2FA9944B4AE76CD5"
-				item: {
-					count: 1
-					id: "minecraft:cod"
+			rewards: [
+				{
+					count: 8
+					id: "2FA9944B4AE76CD5"
+					item: {
+						count: 1
+						id: "minecraft:cod"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 40L
+					id: "7F1708488003963F"
+					type: "currency"
+				}
+				{
+					id: "300483CF0D11D3B8"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
@@ -82,11 +114,18 @@
 			dependencies: ["2C015F63C05DD3C8"]
 			id: "73945BAF562A78D2"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "23599A606C33CC59"
-				type: "xp"
-				xp: 20
-			}]
+			rewards: [
+				{
+					id: "23599A606C33CC59"
+					type: "xp"
+					xp: 20
+				}
+				{
+					amount: 10L
+					id: "3D0F67BDD2642EF2"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "bookofdragons:we_have_dragons"
 				criterion: ""
@@ -100,11 +139,18 @@
 			dependencies: ["73945BAF562A78D2"]
 			id: "7E841533A5B1ED67"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "11CA079D680A0F2C"
-				type: "xp"
-				xp: 20
-			}]
+			rewards: [
+				{
+					id: "11CA079D680A0F2C"
+					type: "xp"
+					xp: 20
+				}
+				{
+					amount: 10L
+					id: "544BFC5403F59482"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "bookofdragons:everything_we_know"
 				criterion: ""
@@ -118,15 +164,22 @@
 			dependencies: ["7E841533A5B1ED67"]
 			id: "634CFF8E619F1B43"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 8
-				id: "1A78119246D51222"
-				item: {
-					count: 1
-					id: "minecraft:mutton"
+			rewards: [
+				{
+					count: 8
+					id: "1A78119246D51222"
+					item: {
+						count: 1
+						id: "minecraft:mutton"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 10L
+					id: "59B2CB71D0BFE397"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "bookofdragons:sworn_you_had_teeth"
 				criterion: ""
@@ -140,11 +193,18 @@
 			dependencies: ["634CFF8E619F1B43"]
 			id: "11F008054A4069D5"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "6EF4CA6D56510C42"
-				type: "xp"
-				xp: 40
-			}]
+			rewards: [
+				{
+					id: "6EF4CA6D56510C42"
+					type: "xp"
+					xp: 40
+				}
+				{
+					amount: 10L
+					id: "152963D6D1BA1FBE"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "bookofdragons:dragon_rider"
 				criterion: ""
@@ -158,14 +218,32 @@
 			dependencies: ["634CFF8E619F1B43"]
 			id: "23A979D909DC4809"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "5BD5FB6CB8FF908A"
-				item: {
-					count: 1
-					id: "minecraft:saddle"
+			rewards: [
+				{
+					id: "5BD5FB6CB8FF908A"
+					item: {
+						count: 1
+						id: "minecraft:saddle"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 40L
+					id: "3A49D97AFF62FC70"
+					type: "currency"
+				}
+				{
+					id: "7B8BC4C195C48A58"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
@@ -184,11 +262,18 @@
 			]
 			id: "1DA5A52D10838961"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "584ED64C197F36E2"
-				type: "xp"
-				xp: 40
-			}]
+			rewards: [
+				{
+					id: "584ED64C197F36E2"
+					type: "xp"
+					xp: 40
+				}
+				{
+					amount: 10L
+					id: "52EA94F94CEEB88D"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "bookofdragons:nice_and_slow"
 				criterion: ""
@@ -203,11 +288,18 @@
 			id: "449C4B71F67BC59C"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "795388B253C6600A"
-				type: "xp"
-				xp: 40
-			}]
+			rewards: [
+				{
+					id: "795388B253C6600A"
+					type: "xp"
+					xp: 40
+				}
+				{
+					amount: 10L
+					id: "1E10E9D8D58A336B"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "bookofdragons:not_so_fireproof"
 				criterion: ""
@@ -222,11 +314,18 @@
 			id: "3E99CDCB66A5F197"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "365F2EBA10F1FCCF"
-				type: "xp"
-				xp: 40
-			}]
+			rewards: [
+				{
+					id: "365F2EBA10F1FCCF"
+					type: "xp"
+					xp: 40
+				}
+				{
+					amount: 10L
+					id: "3ECE0619CE4CF8DC"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "bookofdragons:position_four"
 				criterion: ""
@@ -240,11 +339,18 @@
 			dependencies: ["23A979D909DC4809"]
 			id: "2BDA0C2A18A16681"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "73E7F7890B05311C"
-				type: "xp"
-				xp: 30
-			}]
+			rewards: [
+				{
+					id: "73E7F7890B05311C"
+					type: "xp"
+					xp: 30
+				}
+				{
+					amount: 10L
+					id: "13AA126EFA6B6E22"
+					type: "currency"
+				}
+			]
 			tasks: [
 				{
 					id: "1EC6C6150A7C8755"
@@ -266,11 +372,18 @@
 			id: "3D3EB6D9F1645EC9"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "5DCD752A1E070D3A"
-				type: "xp"
-				xp: 30
-			}]
+			rewards: [
+				{
+					id: "5DCD752A1E070D3A"
+					type: "xp"
+					xp: 30
+				}
+				{
+					amount: 10L
+					id: "59FCDC9D3080A576"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "469CC7B7876FB475"
 				item: { count: 1, id: "bookofdragons:rattlestaff" }
@@ -284,11 +397,18 @@
 			id: "40D692993224CBF9"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "6E462F33199CA857"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					id: "6E462F33199CA857"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 10L
+					id: "1B31A1E3D57346FD"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "5DFE2DE3618F261B"
 				item: { count: 1, id: "bookofdragons:fireproof_scalemail" }
@@ -302,11 +422,18 @@
 			id: "31B688AE8A0B59B7"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "438944C7FCFB1032"
-				type: "xp"
-				xp: 75
-			}]
+			rewards: [
+				{
+					id: "438944C7FCFB1032"
+					type: "xp"
+					xp: 75
+				}
+				{
+					amount: 10L
+					id: "5A33EF95EDA15615"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "445B2889E97A4997"
 				item: { count: 1, id: "bookofdragons:gronckle_iron" }
@@ -319,11 +446,18 @@
 			dependencies: ["1DA5A52D10838961"]
 			id: "44F6893FF06EE551"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "506D4F0C63E9D675"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "506D4F0C63E9D675"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 10L
+					id: "53017E90B3607F07"
+					type: "currency"
+				}
+			]
 			size: 1.25d
 			tasks: [{
 				advancement: "bookofdragons:true_bond"
@@ -338,11 +472,29 @@
 			dependencies: ["44F6893FF06EE551"]
 			id: "74280AA0E77B8C29"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "51556E9AFA75D3C9"
-				type: "xp"
-				xp: 200
-			}]
+			rewards: [
+				{
+					id: "51556E9AFA75D3C9"
+					type: "xp"
+					xp: 200
+				}
+				{
+					amount: 40L
+					id: "3F4B8D974351AF07"
+					type: "currency"
+				}
+				{
+					id: "3BF4A930F6D3D8A2"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
@@ -359,11 +511,18 @@
 			id: "2D6760C9431CA32A"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "1A9390241BDB8D60"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "1A9390241BDB8D60"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 10L
+					id: "1965600D012A57F2"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "484172543B729975"
 				item: { count: 1, id: "bookofdragons:cave_roost_map" }
@@ -377,11 +536,18 @@
 			id: "154EC0D96756C8CC"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "239177AE98FDC4A5"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "239177AE98FDC4A5"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 10L
+					id: "3948948DE472F2B1"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "bookofdragons:trail_tracker"
 				criterion: ""
@@ -396,11 +562,18 @@
 			id: "1AD5FEF8DAFBD9AD"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "1373E7A2983D2575"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					id: "1373E7A2983D2575"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 10L
+					id: "5E9FA6144405424F"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "bookofdragons:roost_discoverer"
 				criterion: ""
@@ -415,11 +588,18 @@
 			id: "4E31CF3D0923CD70"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "5A14C8D2CEFCAA78"
-				type: "xp"
-				xp: 75
-			}]
+			rewards: [
+				{
+					id: "5A14C8D2CEFCAA78"
+					type: "xp"
+					xp: 75
+				}
+				{
+					amount: 10L
+					id: "14BD18EA115715DE"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "bookofdragons:class_collector"
 				criterion: ""
@@ -433,11 +613,18 @@
 			dependencies: ["7E841533A5B1ED67"]
 			id: "4DDC6BAE3BB54EBD"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "122340A4B9490192"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					id: "122340A4B9490192"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 10L
+					id: "7CE102973AB1EDF1"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "bookofdragons:kill_on_sight"
 				criterion: ""
@@ -451,11 +638,18 @@
 			dependencies: ["4DDC6BAE3BB54EBD"]
 			id: "240E9E51FB5C7479"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "2FC1AE40ABA16B1E"
-				type: "xp"
-				xp: 200
-			}]
+			rewards: [
+				{
+					id: "2FC1AE40ABA16B1E"
+					type: "xp"
+					xp: 200
+				}
+				{
+					amount: 10L
+					id: "768F6BFF76FD59F6"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "bookofdragons:every_dragon_we_know_of"
 				criterion: ""
@@ -472,11 +666,29 @@
 			]
 			id: "42A7D480720F69DB"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "504A4853F920D70C"
-				type: "xp"
-				xp: 500
-			}]
+			rewards: [
+				{
+					id: "504A4853F920D70C"
+					type: "xp"
+					xp: 500
+				}
+				{
+					amount: 40L
+					id: "75636C6E88278707"
+					type: "currency"
+				}
+				{
+					id: "7C4C02394F485EDB"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 2.0d
 			tasks: [{
@@ -493,11 +705,18 @@
 			id: "3776887363382C5E"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "30DC0BAD2061EAC5"
-				type: "xp"
-				xp: 10
-			}]
+			rewards: [
+				{
+					id: "30DC0BAD2061EAC5"
+					type: "xp"
+					xp: 10
+				}
+				{
+					amount: 10L
+					id: "10ABDB2C4B3BF5A8"
+					type: "currency"
+				}
+			]
 			size: 1.25d
 			tasks: [{
 				id: "2A7560EC6482721B"
@@ -512,11 +731,18 @@
 			id: "7352468FC097E911"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "785E68A1CFB60C4F"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					id: "785E68A1CFB60C4F"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 10L
+					id: "15BE03BB0AF72D2A"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "alexsmobs:alexsmobs/tame_grizzly_bear"
 				criterion: ""
@@ -531,11 +757,18 @@
 			id: "236199A496A9B2FF"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "26EC46D2312997F9"
-				type: "xp"
-				xp: 40
-			}]
+			rewards: [
+				{
+					id: "26EC46D2312997F9"
+					type: "xp"
+					xp: 40
+				}
+				{
+					amount: 10L
+					id: "1C8E94833E9CB9D5"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "alexsmobs:alexsmobs/tame_gorilla"
 				criterion: ""
@@ -550,11 +783,18 @@
 			id: "1C2AD309B54512AE"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "28C630948E58421C"
-				type: "xp"
-				xp: 40
-			}]
+			rewards: [
+				{
+					id: "28C630948E58421C"
+					type: "xp"
+					xp: 40
+				}
+				{
+					amount: 10L
+					id: "15F0D4BA011D9A9A"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "43EA16C8BA8CAB33"
 				item: { count: 1, id: "alexsmobs:roadrunner_boots" }
@@ -568,11 +808,18 @@
 			id: "7B7DA1ECAD672AA1"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "2512BF00BAB46185"
-				type: "xp"
-				xp: 60
-			}]
+			rewards: [
+				{
+					id: "2512BF00BAB46185"
+					type: "xp"
+					xp: 60
+				}
+				{
+					amount: 10L
+					id: "55941C8C444749A5"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "195AEEB953818B04"
 				item: { count: 1, id: "alexsmobs:crocodile_chestplate" }
@@ -586,11 +833,18 @@
 			id: "1B2285115521062A"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "41891566ECB44B9B"
-				type: "xp"
-				xp: 75
-			}]
+			rewards: [
+				{
+					id: "41891566ECB44B9B"
+					type: "xp"
+					xp: 75
+				}
+				{
+					amount: 10L
+					id: "1321BB8AB606F7EB"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "alexsmobs:alexsmobs/save_cachalot_whale"
 				criterion: ""
@@ -605,11 +859,18 @@
 			id: "17806F0A868C22F7"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "4109B056CCF240E7"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					id: "4109B056CCF240E7"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 10L
+					id: "3824D235A95FC9C2"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "47981CA6C8BDC5A7"
 				item: { count: 1, id: "alexsmobs:echolocator" }
@@ -623,11 +884,29 @@
 			id: "54211DEA0DFAF553"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "6EF6EB66B30A0DCF"
-				type: "xp"
-				xp: 200
-			}]
+			rewards: [
+				{
+					id: "6EF6EB66B30A0DCF"
+					type: "xp"
+					xp: 200
+				}
+				{
+					amount: 40L
+					id: "74D653EEA70CE380"
+					type: "currency"
+				}
+				{
+					id: "117DCCFE21C703FA"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -651,11 +930,18 @@
 			id: "77DEFA0F15BFCA7F"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "138462D22CF9136A"
-				type: "xp"
-				xp: 10
-			}]
+			rewards: [
+				{
+					id: "138462D22CF9136A"
+					type: "xp"
+					xp: 10
+				}
+				{
+					amount: 10L
+					id: "59B4736D24DB9EF0"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "4A5379997257B997"
 				item: { count: 1, id: "naturalist:capture_net" }
@@ -669,15 +955,22 @@
 			id: "18B3F18644D2A699"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 8
-				id: "5F6E547C23ADECC3"
-				item: {
-					count: 1
-					id: "minecraft:poppy"
+			rewards: [
+				{
+					count: 8
+					id: "5F6E547C23ADECC3"
+					item: {
+						count: 1
+						id: "minecraft:poppy"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 10L
+					id: "1FE11F6EA27B74B4"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "1434403612F19B27"
 				item: { count: 1, id: "naturalist:butterfly" }
@@ -691,11 +984,18 @@
 			id: "6AD4D55EA8E5B037"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "18A6E61C1DB27866"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "18A6E61C1DB27866"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 10L
+					id: "3B5FB1A742E21B4B"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "naturalist:husbandry/feed_hippo_melon"
 				criterion: ""
@@ -710,11 +1010,18 @@
 			id: "63AE4E6E027E4730"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "59D0196B20CEAABE"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "59D0196B20CEAABE"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 10L
+					id: "1416C880DBBE6EC6"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "naturalist:husbandry/ride_giraffe_with_map"
 				criterion: ""
@@ -729,15 +1036,22 @@
 			id: "7AC71650A8B64B05"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 4
-				id: "1AAD09B9D24D1FE6"
-				item: {
-					count: 1
-					id: "minecraft:honeycomb"
+			rewards: [
+				{
+					count: 4
+					id: "1AAD09B9D24D1FE6"
+					item: {
+						count: 1
+						id: "minecraft:honeycomb"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 10L
+					id: "3F6D2D0B7D2496D1"
+					type: "currency"
+				}
+			]
 			size: 1.25d
 			tasks: [{
 				count: 4L
@@ -753,11 +1067,18 @@
 			id: "259FD0AAC49659CC"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "3A28371929870282"
-				type: "xp"
-				xp: 15
-			}]
+			rewards: [
+				{
+					id: "3A28371929870282"
+					type: "xp"
+					xp: 15
+				}
+				{
+					amount: 10L
+					id: "38942E75F3D32D86"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 4L
 				id: "66CBFE3A08C83064"
@@ -772,11 +1093,18 @@
 			id: "161C190F1F54CFA8"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "716B8974D944D3CF"
-				type: "xp"
-				xp: 20
-			}]
+			rewards: [
+				{
+					id: "716B8974D944D3CF"
+					type: "xp"
+					xp: 20
+				}
+				{
+					amount: 10L
+					id: "5ACC38E4006AD9DE"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "19809705F2EECEDE"
 				item: { count: 1, id: "productivebees:nest_locator" }
@@ -790,11 +1118,18 @@
 			id: "4DB7DA97BDB0A47A"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "612AC2D154A5C086"
-				type: "xp"
-				xp: 40
-			}]
+			rewards: [
+				{
+					id: "612AC2D154A5C086"
+					type: "xp"
+					xp: 40
+				}
+				{
+					amount: 10L
+					id: "539066139F4888E9"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "786BF9293472C13C"
 				item: { count: 1, id: "productivebees:advanced_oak_beehive" }
@@ -808,11 +1143,18 @@
 			id: "3B66992BB9446497"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "545928EC58EFD61D"
-				type: "xp"
-				xp: 40
-			}]
+			rewards: [
+				{
+					id: "545928EC58EFD61D"
+					type: "xp"
+					xp: 40
+				}
+				{
+					amount: 10L
+					id: "3E2EB5573A7E7CA2"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "35EBF15F7F63E65D"
 				item: { count: 1, id: "productivebees:centrifuge" }
@@ -826,11 +1168,18 @@
 			id: "1216328AD8C84B7A"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "1F862F88DA4F5435"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					id: "1F862F88DA4F5435"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 10L
+					id: "7EECD6CE0E1DB504"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "7BA160B30B4E66F3"
 				item: { count: 1, id: "productivebees:breeding_chamber" }
@@ -847,11 +1196,29 @@
 			id: "61A03013776FB815"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "14B6870DDF8E85F1"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "14B6870DDF8E85F1"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 40L
+					id: "7D219FFF2D55728D"
+					type: "currency"
+				}
+				{
+					id: "397F4EE1BD032858"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
@@ -866,15 +1233,22 @@
 			id: "1EDB9B11DB50BBBE"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 8
-				id: "6F5E0B5CD1B39E90"
-				item: {
-					count: 1
-					id: "starcatcher:worm"
+			rewards: [
+				{
+					count: 8
+					id: "6F5E0B5CD1B39E90"
+					item: {
+						count: 1
+						id: "starcatcher:worm"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 10L
+					id: "170862CF1D42B49D"
+					type: "currency"
+				}
+			]
 			size: 1.25d
 			tasks: [{
 				id: "2AF97571757A6EC4"
@@ -889,11 +1263,18 @@
 			id: "5B7A19E001898E06"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "7C73610FFC5BAFF1"
-				type: "xp"
-				xp: 20
-			}]
+			rewards: [
+				{
+					id: "7C73610FFC5BAFF1"
+					type: "xp"
+					xp: 20
+				}
+				{
+					amount: 10L
+					id: "1B59125DC1677A04"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "170A539BFC7A8FFC"
 				item: { count: 1, id: "starcatcher:starcatcher_guide" }
@@ -907,11 +1288,18 @@
 			id: "73BE7FED41A8F8B0"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "1F5BC2FA6794E96E"
-				type: "xp"
-				xp: 75
-			}]
+			rewards: [
+				{
+					id: "1F5BC2FA6794E96E"
+					type: "xp"
+					xp: 75
+				}
+				{
+					amount: 10L
+					id: "59FD01E2D6429E66"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "638BFCF666A650AE"
 				item: { count: 1, id: "starcatcher:fish_radar" }
@@ -925,11 +1313,18 @@
 			id: "476ADFBA205B9B6E"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "78E909F330DFA116"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "78E909F330DFA116"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 10L
+					id: "10E66BB7469FA39E"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "3F3B6076CBCECAE5"
 				item: { count: 1, id: "starcatcher:aquarium" }

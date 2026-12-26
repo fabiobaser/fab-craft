@@ -42,14 +42,21 @@
 			dependencies: ["6A24A4BA70C4CBB4"]
 			id: "698779655E3C48B5"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "1ABCE8F775F9CF25"
-				item: {
-					count: 1
-					id: "mekanism:basic_energy_cube"
+			rewards: [
+				{
+					id: "1ABCE8F775F9CF25"
+					item: {
+						count: 1
+						id: "mekanism:basic_energy_cube"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 25L
+					id: "136AE70BF788318F"
+					type: "currency"
+				}
+			]
 			shape: "circle"
 			tasks: [{
 				id: "440CE6039D5285AF"
@@ -63,11 +70,18 @@
 			dependencies: ["698779655E3C48B5"]
 			id: "0AA2CCFDB1FFEE50"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "56A8DE056F07F673"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "56A8DE056F07F673"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 25L
+					id: "14C430B1B42DC867"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "677AF5DCFBE42CBF"
 				item: { count: 1, id: "mekanismdieselgenerators:oil_pumpjack" }
@@ -80,15 +94,22 @@
 			dependencies: ["0AA2CCFDB1FFEE50"]
 			id: "295D2F73BFBA5A4E"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 2
-				id: "1289A92C96BB2F7B"
-				item: {
-					count: 1
-					id: "mekanism:upgrade_energy"
+			rewards: [
+				{
+					count: 2
+					id: "1289A92C96BB2F7B"
+					item: {
+						count: 1
+						id: "mekanism:upgrade_energy"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 25L
+					id: "1D02960F1C529DC0"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "65889BB9EA5629AF"
 				item: { count: 1, id: "mekanismdieselgenerators:refinery" }
@@ -104,15 +125,33 @@
 			}
 			id: "56CD9F7B6BC609F0"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 4
-				id: "151AD9C3F54B7C3E"
-				item: {
-					count: 1
-					id: "mekanismdieselgenerators:engine_oil"
+			rewards: [
+				{
+					count: 4
+					id: "151AD9C3F54B7C3E"
+					item: {
+						count: 1
+						id: "mekanismdieselgenerators:engine_oil"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 100L
+					id: "777F527ACD0A0478"
+					type: "currency"
+				}
+				{
+					id: "1FD724814F92FB01"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "steel"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.25d
 			tasks: [{
@@ -128,11 +167,18 @@
 			dependencies: ["56CD9F7B6BC609F0"]
 			id: "705D1148EC3A474A"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "4AA32A66BAE3E1F9"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "4AA32A66BAE3E1F9"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 25L
+					id: "17083F18496EEA9C"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "027339CEBBA2E78C"
 				item: { count: 1, id: "mekanismdieselgenerators:engine_oil" }
@@ -146,11 +192,18 @@
 			id: "3FA9B2168CFAE39D"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "70D4CA85C9016F92"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					id: "70D4CA85C9016F92"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 25L
+					id: "3F5F4CA217F9B0EA"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "2D315C589DAAA2AD"
 				item: { count: 1, id: "mekanismdieselgenerators:ear_defenders" }
@@ -169,11 +222,29 @@
 			}
 			id: "6D90BAF48B7C3518"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "2BF57327876D03CE"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "2BF57327876D03CE"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 100L
+					id: "3FF5CEE4DA146C02"
+					type: "currency"
+				}
+				{
+					id: "71CEA376C5022456"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "steel"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.25d
 			tasks: [{
@@ -193,11 +264,18 @@
 			id: "399B5E306BB8CCED"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "7AC95D3F00E181F1"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					id: "7AC95D3F00E181F1"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 25L
+					id: "13B4FD18AD1EA5F7"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "fabcore:power/gas_turbine"
 				criterion: ""
@@ -214,11 +292,18 @@
 			]
 			id: "1C03578334A0D291"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "516C2151982750B9"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "516C2151982750B9"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 25L
+					id: "13DC6BB1AFA9EED7"
+					type: "currency"
+				}
+			]
 			shape: "square"
 			tasks: [{
 				id: "0C4080A915BED627"
@@ -235,11 +320,18 @@
 			}
 			id: "1FCD18C83824AC86"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "35348138372E35CF"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "35348138372E35CF"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 25L
+					id: "75CC76F8A74CB32D"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "fabcore:power/desalter"
 				criterion: ""
@@ -256,11 +348,18 @@
 			}
 			id: "4C4F4A32F2C3DC7A"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "3136D4632B33138E"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "3136D4632B33138E"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 25L
+					id: "590107FBB463FCBB"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "fabcore:power/crude_furnace"
 				criterion: ""
@@ -277,11 +376,29 @@
 			}
 			id: "2B522738FB0B3D04"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "449A00CCC6F50533"
-				type: "xp"
-				xp: 250
-			}]
+			rewards: [
+				{
+					id: "449A00CCC6F50533"
+					type: "xp"
+					xp: 250
+				}
+				{
+					amount: 100L
+					id: "5E8A1700870E6C3E"
+					type: "currency"
+				}
+				{
+					id: "586DCA328A9A8260"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "steel"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.25d
 			tasks: [{
@@ -300,11 +417,18 @@
 			}
 			id: "448E93330ECF2D5B"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "055418B02F6D2ED0"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "055418B02F6D2ED0"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 25L
+					id: "5B344F1DD2AC6DE1"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "fabcore:power/vacuum_column"
 				criterion: ""
@@ -321,11 +445,18 @@
 			}
 			id: "250FF14F011ED830"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "20228978BE2527BA"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "20228978BE2527BA"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 25L
+					id: "53249FBE90AF1787"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "fabcore:power/vacuum_pump"
 				criterion: ""
@@ -339,11 +470,18 @@
 			dependencies: ["448E93330ECF2D5B"]
 			id: "31DAB7D51D9CC3F3"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "73A36CA7E22301CA"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "73A36CA7E22301CA"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 25L
+					id: "11636D83C57C0D85"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "55C45F3163329027"
 				item: { count: 1, id: "mekanismdieselgenerators:petroleum_coke" }
@@ -359,11 +497,18 @@
 			}
 			id: "4E693A8498515F52"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "638DDA88C8507AC2"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "638DDA88C8507AC2"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 25L
+					id: "140C4F93AEEF817B"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "fabcore:power/catalytic_cracker"
 				criterion: ""
@@ -380,11 +525,18 @@
 			}
 			id: "7468818B3DCADE56"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "69D41E5F7BB822DB"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "69D41E5F7BB822DB"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 25L
+					id: "79CECC76731843D8"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "fabcore:power/catalytic_reformer"
 				criterion: ""
@@ -401,11 +553,18 @@
 			}
 			id: "3C52A19639167CCC"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "3670FFF7EA342D74"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "3670FFF7EA342D74"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 25L
+					id: "529EEF413103FFC0"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "fabcore:power/blending_unit"
 				criterion: ""
@@ -422,11 +581,18 @@
 			}
 			id: "234D18FD47613E7D"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "34EEAFBEBCFA359D"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "34EEAFBEBCFA359D"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 25L
+					id: "121DC75C9A169574"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "fabcore:power/recycle_compressor"
 				criterion: ""
@@ -443,11 +609,29 @@
 			}
 			id: "3328C1847D2DCE96"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "2FDEFC5F3825040D"
-				type: "xp"
-				xp: 250
-			}]
+			rewards: [
+				{
+					id: "2FDEFC5F3825040D"
+					type: "xp"
+					xp: 250
+				}
+				{
+					amount: 100L
+					id: "71E310AE8D949E9B"
+					type: "currency"
+				}
+				{
+					id: "766E36380C8A1348"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "steel"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.25d
 			tasks: [{
@@ -463,11 +647,18 @@
 			dependencies: ["3328C1847D2DCE96"]
 			id: "1B0B843BEB7C8F75"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "149B3A63B75F2396"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "149B3A63B75F2396"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 25L
+					id: "760FECFB58ED7103"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "1D92927CA2B1ECF9"
 				item: { count: 1, id: "mekanismdieselgenerators:sulfur" }
@@ -484,11 +675,18 @@
 			id: "0D68500404A98254"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "7A4499679D6E0AC1"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					id: "7A4499679D6E0AC1"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 25L
+					id: "55DAF3770465E195"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "fabcore:power/flare"
 				criterion: ""
@@ -506,11 +704,18 @@
 			id: "7C4761A5808B4120"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "668E39A2DEE37C08"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					id: "668E39A2DEE37C08"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 25L
+					id: "740600DD82B94428"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "fabcore:power/air_cooler"
 				criterion: ""
@@ -528,11 +733,18 @@
 			id: "1EBC71322E51F726"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "3CCFD285216F0DEB"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					id: "3CCFD285216F0DEB"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 25L
+					id: "3F2411DA734D1843"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "fabcore:power/storage_tank"
 				criterion: ""
@@ -552,11 +764,29 @@
 			}
 			id: "27B82A24162B4FC4"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "72F6EB7953FB864E"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "72F6EB7953FB864E"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 100L
+					id: "1158DCB48EF140DC"
+					type: "currency"
+				}
+				{
+					id: "56FD925CC39817B2"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "steel"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.25d
 			tasks: [{
@@ -572,11 +802,29 @@
 			dependencies: ["27B82A24162B4FC4"]
 			id: "46D60510813792C6"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "4D00EF42B2B4A997"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "4D00EF42B2B4A997"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 100L
+					id: "36998E447B7AF600"
+					type: "currency"
+				}
+				{
+					id: "5585A07716692928"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "steel"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.25d
 			tasks: [
@@ -603,11 +851,18 @@
 			id: "1D6DCD605A3947CD"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "2399F7075AF1BC60"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					id: "2399F7075AF1BC60"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 25L
+					id: "3C721843368E45B9"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "fabcore:power/marine_two_stroke"
 				criterion: ""
@@ -621,11 +876,18 @@
 			dependencies: ["46D60510813792C6"]
 			id: "0B681F8A20ABAEA3"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "1B879C70069F59FB"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "1B879C70069F59FB"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 25L
+					id: "558F3FE540C244E6"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "41690B021BAC278C"
 				item: { count: 1, id: "mekanismgenerators:fission_reactor_casing" }
@@ -638,11 +900,18 @@
 			dependencies: ["0B681F8A20ABAEA3"]
 			id: "6057933FB7434ED2"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "7AD7C4C4B1FB0DCE"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "7AD7C4C4B1FB0DCE"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 25L
+					id: "11DBD1963C903F9C"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "64877DEEC1A24B3B"
 				item: { count: 1, id: "mekanismgenerators:turbine_rotor" }
@@ -655,11 +924,29 @@
 			dependencies: ["6057933FB7434ED2"]
 			id: "0A72EE84B057829B"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "654D2CF9191AA9C0"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "654D2CF9191AA9C0"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 100L
+					id: "3B84F0DBE9FA3513"
+					type: "currency"
+				}
+				{
+					id: "768E04B6D42F620B"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "steel"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.25d
 			tasks: [{

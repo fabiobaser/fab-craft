@@ -16,17 +16,24 @@
 		{
 			id: "02BB087250D731E4"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "68E34EC6766A71C8"
-				item: {
-					components: {
-						"guideme:guide_id": "fabcrops:guide"
+			rewards: [
+				{
+					id: "68E34EC6766A71C8"
+					item: {
+						components: {
+							"guideme:guide_id": "fabcrops:guide"
+						}
+						count: 1
+						id: "guideme:guide"
 					}
-					count: 1
-					id: "guideme:guide"
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 8L
+					id: "7C3D763F0AF7CAC8"
+					type: "currency"
+				}
+			]
 			shape: "circle"
 			size: 1.5d
 			tasks: [{
@@ -40,15 +47,22 @@
 			dependencies: ["02BB087250D731E4"]
 			id: "191765DA7AC6439B"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 8
-				id: "790B3A6F5BFD258C"
-				item: {
-					count: 1
-					id: "minecraft:bone_meal"
+			rewards: [
+				{
+					count: 8
+					id: "790B3A6F5BFD258C"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 8L
+					id: "52EABC018FD654C2"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 8L
 				id: "54BD3FED53C910E9"
@@ -62,15 +76,22 @@
 			dependencies: ["191765DA7AC6439B"]
 			id: "0894716A49321DAE"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 16
-				id: "376962FB29D92800"
-				item: {
-					count: 1
-					id: "minecraft:bone_meal"
+			rewards: [
+				{
+					count: 16
+					id: "376962FB29D92800"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 8L
+					id: "755C5224986D39A3"
+					type: "currency"
+				}
+			]
 			size: 1.25d
 			tasks: [{
 				id: "08090C2434E06EF3"
@@ -84,11 +105,18 @@
 			dependencies: ["191765DA7AC6439B"]
 			id: "4E2D0C5106F97023"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "30460E7D29C94A09"
-				type: "xp"
-				xp: 10
-			}]
+			rewards: [
+				{
+					id: "30460E7D29C94A09"
+					type: "xp"
+					xp: 10
+				}
+				{
+					amount: 8L
+					id: "145089F70DD56B30"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 16L
 				id: "7652672706D94D67"
@@ -102,11 +130,18 @@
 			dependencies: ["191765DA7AC6439B"]
 			id: "111373E64E210E3C"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "24906BAA576C3F3D"
-				type: "xp"
-				xp: 10
-			}]
+			rewards: [
+				{
+					id: "24906BAA576C3F3D"
+					type: "xp"
+					xp: 10
+				}
+				{
+					amount: 8L
+					id: "5CC7BC7DB0D90D2C"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 4L
 				id: "541F4D3050014785"
@@ -121,11 +156,18 @@
 			id: "01355D2073DB5DEB"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "2CCC6B7F105D4DFF"
-				type: "xp"
-				xp: 15
-			}]
+			rewards: [
+				{
+					id: "2CCC6B7F105D4DFF"
+					type: "xp"
+					xp: 15
+				}
+				{
+					amount: 8L
+					id: "582C46701C002C27"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 2L
 				id: "47873168352D7D59"
@@ -140,11 +182,18 @@
 			id: "63776A420E834FD0"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "251D30A77539721E"
-				type: "xp"
-				xp: 20
-			}]
+			rewards: [
+				{
+					id: "251D30A77539721E"
+					type: "xp"
+					xp: 20
+				}
+				{
+					amount: 8L
+					id: "34E4B64F39E416A9"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "25BE277D55725C06"
 				item: { count: 1, id: "fabcrops:spade" }
@@ -158,11 +207,18 @@
 			id: "2D4A35EB3E741781"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "226628DD4143189C"
-				type: "xp"
-				xp: 15
-			}]
+			rewards: [
+				{
+					id: "226628DD4143189C"
+					type: "xp"
+					xp: 15
+				}
+				{
+					amount: 8L
+					id: "5537ACE90EBD4D6C"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "3C350D9D07B0617B"
 				item: { count: 1, id: "fabcrops:seed_cabinet" }
@@ -190,6 +246,11 @@
 					type: "xp"
 					xp: 20
 				}
+				{
+					amount: 8L
+					id: "55EC91FA133927A2"
+					type: "currency"
+				}
 			]
 			tasks: [{
 				id: "63A4560B4C4E04E1"
@@ -203,11 +264,18 @@
 			dependencies: ["281B2F6E65B4519F"]
 			id: "641974C149112860"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "69EB095E7F85144D"
-				type: "xp"
-				xp: 10
-			}]
+			rewards: [
+				{
+					id: "69EB095E7F85144D"
+					type: "xp"
+					xp: 10
+				}
+				{
+					amount: 8L
+					id: "17ABF8F6C0071B5B"
+					type: "currency"
+				}
+			]
 			shape: "gear"
 			tasks: [{
 				id: "4CCE706A53A04ED5"
@@ -223,15 +291,33 @@
 			}
 			id: "35247F2599A76DD1"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 16
-				id: "1CEC11871DF2529C"
-				item: {
-					count: 1
-					id: "fabcrops:crop_sticks"
+			rewards: [
+				{
+					count: 16
+					id: "1CEC11871DF2529C"
+					item: {
+						count: 1
+						id: "fabcrops:crop_sticks"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 32L
+					id: "7492FC9D4088F0F7"
+					type: "currency"
+				}
+				{
+					id: "19C322F693AAFECE"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 2.0d
 			tasks: [{
@@ -248,11 +334,18 @@
 			id: "26F71C184A5975C7"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "17E83568135B1723"
-				type: "xp"
-				xp: 20
-			}]
+			rewards: [
+				{
+					id: "17E83568135B1723"
+					type: "xp"
+					xp: 20
+				}
+				{
+					amount: 8L
+					id: "3812A029EAA1B02E"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "026925854B9849F0"
 				item: { count: 1, id: "mysticalagriculture:inferium_farmland" }
@@ -266,11 +359,18 @@
 			id: "0E87701076EC5498"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "5B2D324A539B7302"
-				type: "xp"
-				xp: 30
-			}]
+			rewards: [
+				{
+					id: "5B2D324A539B7302"
+					type: "xp"
+					xp: 30
+				}
+				{
+					amount: 8L
+					id: "7DD6E61D9DDA9407"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "36F65BA719CE6069"
 				item: { count: 1, id: "mysticalagriculture:prudentium_farmland" }

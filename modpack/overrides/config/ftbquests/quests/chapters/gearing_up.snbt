@@ -19,15 +19,22 @@
 			}
 			id: "7F9DB02775230C88"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 8
-				id: "15E14C9F62FCEA70"
-				item: {
-					count: 1
-					id: "minecraft:oak_log"
+			rewards: [
+				{
+					count: 8
+					id: "15E14C9F62FCEA70"
+					item: {
+						count: 1
+						id: "minecraft:oak_log"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 8L
+					id: "5F1FBA28691B7C06"
+					type: "currency"
+				}
+			]
 			shape: "circle"
 			size: 1.5d
 			tasks: [{
@@ -41,11 +48,18 @@
 			dependencies: ["7F9DB02775230C88"]
 			id: "78D625FE46949746"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "18A2CC3A7DC21E19"
-				type: "xp"
-				xp: 5
-			}]
+			rewards: [
+				{
+					id: "18A2CC3A7DC21E19"
+					type: "xp"
+					xp: 5
+				}
+				{
+					amount: 8L
+					id: "1F329AF9CE13DA2D"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 4L
 				id: "117D30EFB054A312"
@@ -59,11 +73,18 @@
 			dependencies: ["78D625FE46949746"]
 			id: "19BFC5333C4D364E"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "4F1E47CA8BA7EB3B"
-				type: "xp"
-				xp: 10
-			}]
+			rewards: [
+				{
+					id: "4F1E47CA8BA7EB3B"
+					type: "xp"
+					xp: 10
+				}
+				{
+					amount: 8L
+					id: "13A54E41D6FACE68"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "1DDDF76D692F1CA2"
 				item: { count: 1, id: "forgeweave:stencil_table" }
@@ -76,11 +97,18 @@
 			dependencies: ["78D625FE46949746"]
 			id: "2BA0806E0CA5B6BC"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "39D862A272447891"
-				type: "xp"
-				xp: 10
-			}]
+			rewards: [
+				{
+					id: "39D862A272447891"
+					type: "xp"
+					xp: 10
+				}
+				{
+					amount: 8L
+					id: "12B3D2C7514A5934"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "3B8EF4BB0468912B"
 				item: { count: 1, id: "forgeweave:part_builder" }
@@ -93,11 +121,18 @@
 			dependencies: ["78D625FE46949746"]
 			id: "16331963ABB30ECB"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "18A6866AE7E25C60"
-				type: "xp"
-				xp: 10
-			}]
+			rewards: [
+				{
+					id: "18A6866AE7E25C60"
+					type: "xp"
+					xp: 10
+				}
+				{
+					amount: 8L
+					id: "7DAEE3ACFA7B38DE"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "2BDE2486482EE7D8"
 				item: { count: 1, id: "forgeweave:tool_station" }
@@ -114,15 +149,33 @@
 			]
 			id: "19987FA345850526"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 16
-				id: "17F372CDA77D7390"
-				item: {
-					count: 1
-					id: "minecraft:torch"
+			rewards: [
+				{
+					count: 16
+					id: "17F372CDA77D7390"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 32L
+					id: "5F2C2BB612185CCE"
+					type: "currency"
+				}
+				{
+					id: "101DB859B40A0F6C"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
@@ -138,11 +191,18 @@
 			id: "2BDF5FDA5DB7D775"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "764B68B5B73796AE"
-				type: "xp"
-				xp: 15
-			}]
+			rewards: [
+				{
+					id: "764B68B5B73796AE"
+					type: "xp"
+					xp: 15
+				}
+				{
+					amount: 8L
+					id: "729D60C19399BDF7"
+					type: "currency"
+				}
+			]
 			tasks: [
 				{
 					id: "74CDCBA4154B508E"
@@ -162,11 +222,18 @@
 			dependencies: ["19987FA345850526"]
 			id: "22C5432A895A95E2"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "56595A50A5DE81AF"
-				type: "xp"
-				xp: 20
-			}]
+			rewards: [
+				{
+					id: "56595A50A5DE81AF"
+					type: "xp"
+					xp: 20
+				}
+				{
+					amount: 8L
+					id: "5404FCD414CE25D6"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "5FBDFC44313427A1"
 				item: { count: 1, id: "forgeweave:broadsword" }
@@ -180,11 +247,18 @@
 			id: "2F35D34B89957279"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "39401A0D9852DE03"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "39401A0D9852DE03"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 8L
+					id: "56C96B63E13249E6"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "forgeweave:ranged/bow"
 				criterion: ""
@@ -199,11 +273,18 @@
 			id: "6B7C9D07AD4F90E1"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "1B89D7373F3D992B"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "1B89D7373F3D992B"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 8L
+					id: "50279A7A2B7AFAA0"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "forgeweave:armor/shield"
 				criterion: ""
@@ -217,11 +298,18 @@
 			dependencies: ["19987FA345850526"]
 			id: "72B4012E1F2661B7"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "1D343738BACB83BE"
-				type: "xp"
-				xp: 15
-			}]
+			rewards: [
+				{
+					id: "1D343738BACB83BE"
+					type: "xp"
+					xp: 15
+				}
+				{
+					amount: 8L
+					id: "5F9CCA6FE1704B23"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "forgeweave:tools/repair"
 				criterion: ""
@@ -235,11 +323,18 @@
 			dependencies: ["72B4012E1F2661B7"]
 			id: "532E05132B660CE6"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "1251699510D61B27"
-				type: "xp"
-				xp: 20
-			}]
+			rewards: [
+				{
+					id: "1251699510D61B27"
+					type: "xp"
+					xp: 20
+				}
+				{
+					amount: 8L
+					id: "5770E0230F928BA4"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "forgeweave:tools/part_exchange"
 				criterion: ""
@@ -253,11 +348,18 @@
 			dependencies: ["72B4012E1F2661B7"]
 			id: "12FB774DA5DF1659"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "222C2C8B316D4F5E"
-				type: "xp"
-				xp: 30
-			}]
+			rewards: [
+				{
+					id: "222C2C8B316D4F5E"
+					type: "xp"
+					xp: 30
+				}
+				{
+					amount: 8L
+					id: "146996A7936BE8E4"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "forgeweave:leveling/first_level"
 				criterion: ""
@@ -271,11 +373,18 @@
 			dependencies: ["12FB774DA5DF1659"]
 			id: "3C3A8AD538DDDFD6"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "4E6806A82ED315A4"
-				type: "xp"
-				xp: 30
-			}]
+			rewards: [
+				{
+					id: "4E6806A82ED315A4"
+					type: "xp"
+					xp: 30
+				}
+				{
+					amount: 8L
+					id: "1DE5A039D48B03BC"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "forgeweave:smeltery/first_modifier"
 				criterion: ""
@@ -290,11 +399,18 @@
 			id: "19DECBA30CB3FA63"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "15961586224C1C32"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "15961586224C1C32"
+					type: "xp"
+					xp: 25
+				}
+				{
+					amount: 8L
+					id: "3AACD707DB14FB5B"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "2A97C402BCCB8E44"
 				item: { count: 1, id: "forgeweave:modifier_worktable" }
@@ -307,15 +423,22 @@
 			dependencies: ["19987FA345850526"]
 			id: "1FC068E7FF6D31A6"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 16
-				id: "10959439395333FB"
-				item: {
-					count: 1
-					id: "minecraft:clay_ball"
+			rewards: [
+				{
+					count: 16
+					id: "10959439395333FB"
+					item: {
+						count: 1
+						id: "minecraft:clay_ball"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 8L
+					id: "5B4BD62E924877FC"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				count: 16L
 				id: "14B4DA09B51609FE"
@@ -329,11 +452,18 @@
 			dependencies: ["1FC068E7FF6D31A6"]
 			id: "6FC31BE229EAB882"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "7389D2DF148EA6A0"
-				type: "xp"
-				xp: 30
-			}]
+			rewards: [
+				{
+					id: "7389D2DF148EA6A0"
+					type: "xp"
+					xp: 30
+				}
+				{
+					amount: 8L
+					id: "5C06A5D227B49775"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "forgeweave:armor/first_piece"
 				criterion: ""
@@ -347,11 +477,18 @@
 			dependencies: ["6FC31BE229EAB882"]
 			id: "3461368D5109289E"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "65E4CEB4A8CEA873"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					id: "65E4CEB4A8CEA873"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 8L
+					id: "72C2DE1299D245B7"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "forgeweave:armor/full_set"
 				criterion: ""
@@ -365,11 +502,29 @@
 			dependencies: ["1FC068E7FF6D31A6"]
 			id: "474FF3818744CE3D"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "61E61533C8A5985F"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					id: "61E61533C8A5985F"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 32L
+					id: "1FC0360E0A86944D"
+					type: "currency"
+				}
+				{
+					id: "1B2827BFD124606F"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -397,11 +552,18 @@
 			dependencies: ["474FF3818744CE3D"]
 			id: "1A762859EBB00D66"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "33CB158AD2E2F1A9"
-				type: "xp"
-				xp: 20
-			}]
+			rewards: [
+				{
+					id: "33CB158AD2E2F1A9"
+					type: "xp"
+					xp: 20
+				}
+				{
+					amount: 8L
+					id: "71B3C5CE6684740F"
+					type: "currency"
+				}
+			]
 			tasks: [
 				{
 					id: "16C784CB1CBD687F"
@@ -421,15 +583,22 @@
 			dependencies: ["1A762859EBB00D66"]
 			id: "55EDDE8D622A2D7B"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				count: 2
-				id: "7A13383A622AAF86"
-				item: {
-					count: 1
-					id: "minecraft:gold_ingot"
+			rewards: [
+				{
+					count: 2
+					id: "7A13383A622AAF86"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
 				}
-				type: "item"
-			}]
+				{
+					amount: 8L
+					id: "757D717000D42C43"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "forgeweave:smeltery/cast"
 				criterion: ""
@@ -443,11 +612,18 @@
 			dependencies: ["55EDDE8D622A2D7B"]
 			id: "37E600EB5F9DC0EB"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "531A48C7191BD288"
-				type: "xp"
-				xp: 40
-			}]
+			rewards: [
+				{
+					id: "531A48C7191BD288"
+					type: "xp"
+					xp: 40
+				}
+				{
+					amount: 8L
+					id: "14969F2E09EB4C1D"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "forgeweave:smeltery/first_cast"
 				criterion: ""
@@ -461,11 +637,18 @@
 			dependencies: ["37E600EB5F9DC0EB"]
 			id: "4FAB09768F9528B5"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "5C819FE54B1914A4"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					id: "5C819FE54B1914A4"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 8L
+					id: "17636D0166CDC429"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "forgeweave:smeltery/first_alloy"
 				criterion: ""
@@ -479,11 +662,18 @@
 			dependencies: ["37E600EB5F9DC0EB"]
 			id: "39E089BAF700E10B"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "11B20A5EA0F41AA6"
-				type: "xp"
-				xp: 60
-			}]
+			rewards: [
+				{
+					id: "11B20A5EA0F41AA6"
+					type: "xp"
+					xp: 60
+				}
+				{
+					amount: 8L
+					id: "34F0D8217A76E266"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				id: "2ACECF9FBEE976BE"
 				item: { count: 1, id: "forgeweave:tool_forge" }
@@ -496,11 +686,18 @@
 			dependencies: ["39E089BAF700E10B"]
 			id: "279BA0C98127C859"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "6CBA2E1AB61D9844"
-				type: "xp"
-				xp: 75
-			}]
+			rewards: [
+				{
+					id: "6CBA2E1AB61D9844"
+					type: "xp"
+					xp: 75
+				}
+				{
+					amount: 8L
+					id: "3D34009C25C28081"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "forgeweave:smeltery/large_tool"
 				criterion: ""
@@ -515,11 +712,18 @@
 			id: "503FE8FA92DE0595"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "10A94F7FB8A0ECE0"
-				type: "xp"
-				xp: 75
-			}]
+			rewards: [
+				{
+					id: "10A94F7FB8A0ECE0"
+					type: "xp"
+					xp: 75
+				}
+				{
+					amount: 8L
+					id: "1E66BC2729AFE727"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "forgeweave:smeltery/emboss"
 				criterion: ""
@@ -533,11 +737,18 @@
 			dependencies: ["4FAB09768F9528B5"]
 			id: "7905136558C26C82"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "160CA89A5104D7F3"
-				type: "xp"
-				xp: 75
-			}]
+			rewards: [
+				{
+					id: "160CA89A5104D7F3"
+					type: "xp"
+					xp: 75
+				}
+				{
+					amount: 8L
+					id: "3580714909698B63"
+					type: "currency"
+				}
+			]
 			tasks: [
 				{
 					count: 2L
@@ -559,11 +770,29 @@
 			dependencies: ["7905136558C26C82"]
 			id: "6E2AD249DD2B0826"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "5BE623BC85CE7FD3"
-				type: "xp"
-				xp: 100
-			}]
+			rewards: [
+				{
+					id: "5BE623BC85CE7FD3"
+					type: "xp"
+					xp: 100
+				}
+				{
+					amount: 32L
+					id: "1B54E4385375449D"
+					type: "currency"
+				}
+				{
+					id: "1278AFC422E0B21D"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
@@ -579,11 +808,18 @@
 			dependencies: ["4FAB09768F9528B5"]
 			id: "4611212D67CD0C2E"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "12B0DF17500533DF"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					id: "12B0DF17500533DF"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 8L
+					id: "772E88C470E3B170"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "forgeweave:smeltery/hotter_fuel"
 				criterion: ""
@@ -598,11 +834,18 @@
 			id: "2577C0A77BB8ACD7"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "7D668118C7BE3F66"
-				type: "xp"
-				xp: 75
-			}]
+			rewards: [
+				{
+					id: "7D668118C7BE3F66"
+					type: "xp"
+					xp: 75
+				}
+				{
+					amount: 8L
+					id: "16BC51F59DB649B5"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "forgeweave:smeltery/core_tier"
 				criterion: ""
@@ -619,11 +862,18 @@
 			]
 			id: "203B472A93086CED"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "1F305DAD2B2E5950"
-				type: "xp"
-				xp: 150
-			}]
+			rewards: [
+				{
+					id: "1F305DAD2B2E5950"
+					type: "xp"
+					xp: 150
+				}
+				{
+					amount: 8L
+					id: "300DABF367A5DF82"
+					type: "currency"
+				}
+			]
 			tasks: [{
 				advancement: "forgeweave:alloys/deep"
 				criterion: ""
@@ -637,11 +887,29 @@
 			dependencies: ["203B472A93086CED"]
 			id: "68739A0B7930943C"
 			quest_enhance_disable_scroll_paging: false
-			rewards: [{
-				id: "6128A8E8225B2455"
-				type: "xp"
-				xp: 300
-			}]
+			rewards: [
+				{
+					id: "6128A8E8225B2455"
+					type: "xp"
+					xp: 300
+				}
+				{
+					amount: 32L
+					id: "7479C7DD9A65492F"
+					type: "currency"
+				}
+				{
+					id: "5E8AE20E61D82A08"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 2.0d
 			tasks: [{

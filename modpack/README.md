@@ -144,6 +144,16 @@ Spice of Life: Onion rewards a varied diet; hunger itself stays vanilla. `config
 - **Rewards:** a heart at 5, 15 and 32 points, 10% mining speed at 10, 5% movement speed at 20, 10% attack damage at 26.
   No Regeneration, which would refill the health that Neo Vitae takes as a resource. Death does not reset the diet.
 
+## Coins, crates and the shop
+
+- **Coins:** every quest has a reward of type `currency`, paid into the player's account of FTB Economy (Fab Core makes the
+  connection).
+- **Salvage crates:** the loot crates of FTB Quests, in `config/ftbquests/quests/reward_tables/`. A quest gives one as the
+  item `ftbquests:lootcrate` with the component `ftbquests:loot_crate`, which names the crate (`string_id` of the table).
+- **Shop:** `kubejs/data/fabcraft/vending_machine/*.json` is what the Vending Machine sells, one file per stage. The fields
+  are in Fab Core's `VendingOffers`. `/reload` applies a change. Do not edit the shop in the game: the files overwrite it.
+- **Stages:** the opening quests of the chapters 4 to 7 give the game stage `fabrica_stage_<n>`, which the offers ask for.
+
 ## Level rewards
 
 Remnants | RPG Stats, Skills & Progression gives an item at each level. `config/ras/levelup_rewards.json` gives only
