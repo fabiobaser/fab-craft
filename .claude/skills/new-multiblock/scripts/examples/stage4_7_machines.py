@@ -6,7 +6,8 @@ GeckoLib exports (geoexport.py), and the block names.
 
 Stage 4 is the steam stage (DESIGN.md): its machines run on steam from the Boiler (which burns solid fuel) or Compressed Air from the Blowing Engine, or need no energy at all. From stage 5 on every machine runs on electricity (an FE port). The traits (ports) are derived from the recipes: as many
 item slots, fluid tanks and chemical tanks as the largest recipe needs. Everything here is a first proposal (DESIGN.md:
-Open): recipes, durations, power, sizes. The structures are solid boxes of the stage's casing (hot furnaces partly of
+Open): recipes, durations, power, sizes. The power of a recipe follows its stage (docs/decisions/stages.md).
+The structures are solid boxes of the stage's casing (hot furnaces partly of
 Refractory Bricks) with the controller in the middle of the front bottom row and any block inside. The blocks stay
 visible when the machine is formed (DESIGN.md: way A), and the casings connect their textures.
 """
@@ -64,13 +65,15 @@ def g(ident, amount):
     return ('chemical', ident, amount)
 
 
-def fe(per_tick):
-    return ('energy', per_tick)
+def fe(per_tick, later=False):
+    """`later`: a recipe of a later stage than its machine, see traits_for."""
+    return ('energy', per_tick, later)
 
 
 def traits_for(recipes):
     """Ports from the recipes: item slots, fluid and chemical tanks as the largest recipe needs, and an FE storage
-    for 200 ticks of the hungriest recipe (at least 50 000 FE)."""
+    for 200 ticks of the hungriest recipe of the machine's own stage (at least 50 000 FE), but only 20 ticks of a recipe
+    of a later stage: a machine of stage 5 must not swallow millions of FE while Jumbo Dynamos are all there is."""
     def most(kind, side):
         return max([sum(1 for e in r.get(side, []) if e[0] == kind) for r in recipes] + [0])
 
@@ -90,9 +93,9 @@ def traits_for(recipes):
     if most('chemical', 'out'):
         out.append({'type': 'chemical', 'name': 'gas_out', 'io': 'OUT', 'tanks': most('chemical', 'out'),
                     'capacity': 16000})
-    peaks = [e[1] for r in recipes for e in r['in'] if e[0] == 'energy']
-    if peaks:
-        out.append({'type': 'energy', 'name': 'energy', 'io': 'IN', 'capacity': max(50000, max(peaks) * 200)})
+    stores = [e[1] * (20 if e[2] else 200) for r in recipes for e in r['in'] if e[0] == 'energy']
+    if stores:
+        out.append({'type': 'energy', 'name': 'energy', 'io': 'IN', 'capacity': max(50000, *stores)})
     made = [e[1] for r in recipes for e in r['out'] if e[0] == 'energy']
     if made:
         capacity = max(50000, max(made) * 200)
@@ -244,7 +247,7 @@ MACHINES = [
     machine('ball_mill', 'Ball Mill', 5, (5, 3, 3), [
         r('bauxite', 200, [i(f'{FTB}:bauxite_dust', 2), f('minecraft:water', 1000), fe(96)],
           [f('fabcore:bauxite_slurry', 1000)]),
-        r('platinum_chunk', 160, [i(f'{FTB}:platinum_chunk'), f('minecraft:water', 250), fe(96)],  # platinum, step 2
+        r('platinum_chunk', 160, [i(f'{FTB}:platinum_chunk'), f('minecraft:water', 250), fe(768, True)],  # step 2
           [i(f'{FTB}:platinum_dirty_dust', 2)]),
     ]),
     machine('leaching_plant', 'Leaching Plant', 5, (3, 4, 3), [
@@ -257,26 +260,26 @@ MACHINES = [
           [i('fabcore:boric_acid')], priority=1),
         # for the platinum route: the cresylic acid of the coal tar, washed out with lye, is the Frother of the
         # Flotation Cell; the ammonia of its gas liquor gives the Ammonium Chloride that precipitates the platinum
-        r('frother', 160, [f('fabcore:coal_tar', 250), g('mekanism:sodium', 100), fe(96)],
+        r('frother', 160, [f('fabcore:coal_tar', 250), g('mekanism:sodium', 100), fe(768, True)],
           [f('fabcore:frother', 250)]),
-        r('ammonium_chloride', 160, [f('fabcore:coal_tar', 250), g('mekanism:hydrogen_chloride', 200), fe(96)],
-          [i('fabcore:ammonium_chloride')]),
+        r('ammonium_chloride', 160, [f('fabcore:coal_tar', 250), g('mekanism:hydrogen_chloride', 200),
+                                     fe(768, True)], [i('fabcore:ammonium_chloride')]),
         # platinum, step 8
-        r('platinum_salt', 200, [f('fabcore:chloroplatinic_acid', 250), i('fabcore:ammonium_chloride'), fe(96)],
-          [i('fabcore:platinum_salt')]),
-        r('raw_uranium', 200, [i('#c:raw_materials/uranium'), g('mekanism:sulfuric_acid', 250), fe(96)],
+        r('platinum_salt', 200, [f('fabcore:chloroplatinic_acid', 250), i('fabcore:ammonium_chloride'),
+                                 fe(768, True)], [i('fabcore:platinum_salt')]),
+        r('raw_uranium', 200, [i('#c:raw_materials/uranium'), g('mekanism:sulfuric_acid', 250), fe(768, True)],
           [i('mekanism:yellow_cake_uranium')]),
     ]),
     machine('calciner', 'Calciner', 5, (3, 5, 3), [
         r('alumina_hydrate', 160, [i('fabcore:alumina_hydrate'), fe(128)], [i('fabcore:alumina')]),
-        r('n_doped_plate', 200, [i('fabcore:metallurgical_silicon'), i('fabcore:phosphorus'), fe(192)],
+        r('n_doped_plate', 200, [i('fabcore:metallurgical_silicon'), i('fabcore:phosphorus'), fe(1536, True)],
           [i('fabcore:n_doped_plate', 2)]),
-        r('p_doped_plate', 200, [i('fabcore:metallurgical_silicon'), i('fabcore:boron'), fe(192)],
+        r('p_doped_plate', 200, [i('fabcore:metallurgical_silicon'), i('fabcore:boron'), fe(1536, True)],
           [i('fabcore:p_doped_plate', 2)]),
-        r('ceramic_board', 200, [i('fabcore:alumina', 2), i('#c:plates/copper'), fe(192)],
+        r('ceramic_board', 200, [i('fabcore:alumina', 2), i('#c:plates/copper'), fe(1536, True)],
           [i('fabcore:ceramic_board', 2)]),
         # platinum, step 9: the chlorine goes back to step 7
-        r('platinum_salt', 200, [i('fabcore:platinum_salt'), fe(128)],
+        r('platinum_salt', 200, [i('fabcore:platinum_salt'), fe(1024, True)],
           [i('fabcore:platinum_sponge'), g('mekanism:chlorine', 100)]),
         # graphite for the anodes of the Electrolytic Cell, so it must not need anything that comes after it
         r('graphite', 200, [i(f'{FTB}:coal_coke_dust', 2), fe(192)], [i(f'{FTB}:graphite_ingot')]),
@@ -287,7 +290,7 @@ MACHINES = [
         r('magnesium_chloride', 160, [i('fabcore:magnesium_chloride'), fe(384)],
           [i('fabcore:magnesium_ingot'), g('mekanism:chlorine', 500)]),
         # the copper of the platinum route (Pressure Leach Vessel), the acid goes back to its step 6
-        r('copper_sulfate', 200, [f('fabcore:copper_sulfate', 1000), fe(256)],
+        r('copper_sulfate', 200, [f('fabcore:copper_sulfate', 1000), fe(2048, True)],
           [i('minecraft:copper_ingot'), g('mekanism:sulfuric_acid', 250)]),
     ], light=10),
     machine('extrusion_press', 'Extrusion Press', 5, (5, 3, 2), [
@@ -296,7 +299,7 @@ MACHINES = [
         r('iron_rod', 60, [i('minecraft:iron_ingot'), fe(128)], [i(f'{FTB}:iron_rod', 2)]),
         r('steel_rod', 80, [i(f'{FTB}:steel_ingot'), fe(128)], [i(f'{FTB}:steel_rod', 2)]),
         r('aluminum_rod', 60, [i(f'{FTB}:aluminum_ingot'), fe(128)], [i(f'{FTB}:aluminum_rod', 2)]),
-        r('titanium_rod', 120, [i(f'{FTB}:titanium_ingot'), fe(128)], [i(f'{FTB}:titanium_rod', 2)]),
+        r('titanium_rod', 120, [i(f'{FTB}:titanium_ingot'), fe(1024, True)], [i(f'{FTB}:titanium_rod', 2)]),
     ]),
     machine('cable_coater', 'Cable Coater', 5, (5, 2, 2), [
         r('copper_wire', 100, [i(f'{FTB}:copper_wire', 4), i('fabcore:vulcanized_rubber'), fe(64)],
@@ -304,87 +307,87 @@ MACHINES = [
     ]),
     # ------------------------------------------------------------ stage 6: titanium alloys
     machine('magnet_separator', 'Magnet Separator', 6, (3, 3, 3), [
-        r('sand', 80, [i('minecraft:sand'), fe(64)], [i('fabcore:ilmenite_sand', 1, 0.25)]),
+        r('sand', 80, [i('minecraft:sand'), fe(512)], [i('fabcore:ilmenite_sand', 1, 0.25)]),
     ]),
     machine('slag_furnace', 'Slag Furnace', 6, (3, 4, 3), [
-        r('ilmenite_sand', 240, [i('fabcore:ilmenite_sand', 2), i(COKE), fe(384)],
+        r('ilmenite_sand', 240, [i('fabcore:ilmenite_sand', 2), i(COKE), fe(3072)],
           [i('fabcore:titanium_slag'), i('fabcore:pig_iron', 1, 0.5)]),
-        r('titanium_raw_ore', 240, [i(f'{FTB}:titanium_raw_ore'), i(COKE), fe(384)], [i('fabcore:titanium_slag', 2)]),
+        r('titanium_raw_ore', 240, [i(f'{FTB}:titanium_raw_ore'), i(COKE), fe(3072)], [i('fabcore:titanium_slag', 2)]),
     ], refractory_below=2, light=15),
     machine('chlorinator', 'Chlorinator', 6, (3, 4, 3), [
-        r('titanium_slag', 200, [i('fabcore:titanium_slag'), i(COKE), g('mekanism:chlorine', 500), fe(192)],
+        r('titanium_slag', 200, [i('fabcore:titanium_slag'), i(COKE), g('mekanism:chlorine', 500), fe(1536)],
           [f('fabcore:titanium_tetrachloride', 500)]),
         # platinum, step 7
         r('pgm_residue', 300, [i('fabcore:pgm_residue'), g('mekanism:hydrogen_chloride', 200),
-                               g('mekanism:chlorine', 200), fe(256)],
+                               g('mekanism:chlorine', 200), fe(2048)],
           [f('fabcore:chloroplatinic_acid', 250), i(f'{FTB}:osmium_chunk', 1, 0.1)]),
     ]),
     # one Air Separator makes the argon of one Kroll Reactor
     machine('air_separator', 'Air Separator', 6, (3, 7, 3), [
-        r('compressed_air', 200, [AIR(1000), fe(256)], [g('mekanism:oxygen', 200), g('fabcore:argon', 50)]),
+        r('compressed_air', 200, [AIR(1000), fe(2048)], [g('mekanism:oxygen', 200), g('fabcore:argon', 50)]),
     ]),
     machine('kroll_reactor', 'Kroll Reactor', 6, (3, 4, 3), [
         r('titanium_tetrachloride', 400, [f('fabcore:titanium_tetrachloride', 500), i('fabcore:magnesium_ingot', 2),
-                                          g('fabcore:argon', 100), fe(256)],
+                                          g('fabcore:argon', 100), fe(2048)],
           [i('fabcore:titanium_sponge'), i('fabcore:magnesium_chloride', 2)]),
         # the Ames process: a closed vessel without argon; the magnesium is lost in the slag
-        r('yellow_cake_uranium', 400, [i('mekanism:yellow_cake_uranium'), i('fabcore:magnesium_ingot', 2), fe(256)],
+        r('yellow_cake_uranium', 400, [i('mekanism:yellow_cake_uranium'), i('fabcore:magnesium_ingot', 2), fe(2048)],
           [i(f'{FTB}:uranium_ingot')]),
     ], light=8),
     machine('vacuum_remelter', 'Vacuum Remelter', 6, (3, 5, 3), [
-        r('titanium_sponge', 300, [i('fabcore:titanium_sponge', 2), fe(512)], [i(f'{FTB}:titanium_ingot')]),
-        r('platinum_sponge', 300, [i('fabcore:platinum_sponge', 2), fe(512)], [i(f'{FTB}:platinum_ingot')]),  # step 10
+        r('titanium_sponge', 300, [i('fabcore:titanium_sponge', 2), fe(4096)], [i(f'{FTB}:titanium_ingot')]),
+        r('platinum_sponge', 300, [i('fabcore:platinum_sponge', 2), fe(4096)], [i(f'{FTB}:platinum_ingot')]),  # step 10
     ], light=12),
     machine('rolling_mill', 'Rolling Mill', 6, (5, 3, 2), [
-        r('steel_plate', 80, [i(f'{FTB}:steel_ingot'), fe(128)], [i(f'{FTB}:steel_plate')]),
-        r('aluminum_plate', 60, [i(f'{FTB}:aluminum_ingot'), fe(128)], [i(f'{FTB}:aluminum_plate')]),
-        r('titanium_plate', 120, [i(f'{FTB}:titanium_ingot'), fe(128)], [i(f'{FTB}:titanium_plate')]),
-        r('steel_wire', 80, [i(f'{FTB}:steel_rod'), fe(96)], [i(f'{FTB}:steel_wire', 2)]),
-        r('aluminum_wire', 60, [i(f'{FTB}:aluminum_rod'), fe(96)], [i(f'{FTB}:aluminum_wire', 2)]),
-        r('titanium_wire', 120, [i(f'{FTB}:titanium_rod'), fe(96)], [i(f'{FTB}:titanium_wire', 2)]),
+        r('steel_plate', 80, [i(f'{FTB}:steel_ingot'), fe(1024)], [i(f'{FTB}:steel_plate')]),
+        r('aluminum_plate', 60, [i(f'{FTB}:aluminum_ingot'), fe(1024)], [i(f'{FTB}:aluminum_plate')]),
+        r('titanium_plate', 120, [i(f'{FTB}:titanium_ingot'), fe(1024)], [i(f'{FTB}:titanium_plate')]),
+        r('steel_wire', 80, [i(f'{FTB}:steel_rod'), fe(768)], [i(f'{FTB}:steel_wire', 2)]),
+        r('aluminum_wire', 60, [i(f'{FTB}:aluminum_rod'), fe(768)], [i(f'{FTB}:aluminum_wire', 2)]),
+        r('titanium_wire', 120, [i(f'{FTB}:titanium_rod'), fe(768)], [i(f'{FTB}:titanium_wire', 2)]),
     ]),
     # synthetic rubber from ethene, which adds to the Rubber Dandelion late (DESIGN.md: Rubber)
     machine('polymerization_reactor', 'Polymerization Reactor', 6, (3, 4, 3), [
-        r('ethene', 200, [g('mekanism:ethene', 500), fe(256)], [i('fabcore:raw_rubber', 2)]),
+        r('ethene', 200, [g('mekanism:ethene', 500), fe(2048)], [i('fabcore:raw_rubber', 2)]),
     ]),
     # silicon starts in stage 6 (DESIGN.md: Technical components)
     machine('arc_furnace', 'Arc Furnace', 6, (3, 4, 3), [
-        r('quartz', 200, [i('minecraft:quartz', 2), i(COKE), fe(1024)], [i('fabcore:metallurgical_silicon')]),
+        r('quartz', 200, [i('minecraft:quartz', 2), i(COKE), fe(8192)], [i('fabcore:metallurgical_silicon')]),
         # bone meal first: the silicon recipe would take its quartz and coke too
-        r('phosphorus', 200, [i('minecraft:bone_meal', 4), i('minecraft:quartz'), i(COKE), fe(1024)],
+        r('phosphorus', 200, [i('minecraft:bone_meal', 4), i('minecraft:quartz'), i(COKE), fe(8192)],
           [i('fabcore:phosphorus', 2)], priority=-1),
-        r('boric_acid', 200, [i('fabcore:boric_acid', 2), i(COKE), fe(1024)], [i('fabcore:boron')]),
+        r('boric_acid', 200, [i('fabcore:boric_acid', 2), i(COKE), fe(8192)], [i('fabcore:boron')]),
         # metals without an ore in the world (essences, bees, meteors)
-        *(r(f'raw_{m}', 200, [i(f'#c:raw_materials/{m}'), i(COKE), fe(1024)], [i(f'{FTB}:{m}_ingot')])
+        *(r(f'raw_{m}', 200, [i(f'#c:raw_materials/{m}'), i(COKE), fe(8192)], [i(f'{FTB}:{m}_ingot')])
           for m in ('nickel', 'silver', 'antimony', 'tungsten', 'iridium')),
     ], refractory_below=2, light=15, exhaust=True),
     # ------------------------------------------------------------ stage 7: composites and chips
     machine('carbon_oven', 'Carbon Oven', 7, (5, 3, 3), [
-        r('precursor_fibre', 200, [i('fabcore:precursor_fibre'), g('fabcore:argon', 50), fe(256)],
+        r('precursor_fibre', 200, [i('fabcore:precursor_fibre'), g('fabcore:argon', 50), fe(8192)],
           [i('fabcore:carbon_fibre')]),
     ], light=10),
     machine('resin_reactor', 'Resin Reactor', 7, (3, 4, 3), [
-        r('epoxy_resin', 160, [g('mekanism:ethene', 200), g('mekanism:oxygen', 100), fe(128)],
+        r('epoxy_resin', 160, [g('mekanism:ethene', 200), g('mekanism:oxygen', 100), fe(4096)],
           [f('fabcore:epoxy_resin', 250)]),
-        r('precursor_fibre', 120, [g('mekanism:ethene', 200), i('minecraft:string'), fe(96)],
+        r('precursor_fibre', 120, [g('mekanism:ethene', 200), i('minecraft:string'), fe(3072)],
           [i('fabcore:precursor_fibre', 2)]),
         # SU-8, the epoxy photoresist; glowstone stands in for the light-sensitive compound
-        r('photoresist', 100, [f('fabcore:epoxy_resin', 100), i('minecraft:glowstone_dust'), fe(128)],
+        r('photoresist', 100, [f('fabcore:epoxy_resin', 100), i('minecraft:glowstone_dust'), fe(4096)],
           [f('fabcore:photoresist', 100)]),
     ]),
     machine('siemens_reactor', 'Siemens Reactor', 7, (3, 5, 3), [
         r('metallurgical_silicon', 300, [i('fabcore:metallurgical_silicon'), g('mekanism:hydrogen_chloride', 300),
-                                         g('mekanism:hydrogen', 200), fe(512)], [i('fabcore:polysilicon')]),
+                                         g('mekanism:hydrogen', 200), fe(16384)], [i('fabcore:polysilicon')]),
     ], light=12),
     machine('crystal_puller', 'Crystal Puller', 7, (3, 5, 3), [
-        r('polysilicon', 600, [i('fabcore:polysilicon', 4), g('fabcore:argon', 100), fe(512)],
+        r('polysilicon', 600, [i('fabcore:polysilicon', 4), g('fabcore:argon', 100), fe(16384)],
           [i('fabcore:silicon_boule')]),
     ], light=10),
     machine('autoclave', 'Autoclave', 7, (5, 3, 3), [
         # the copper foil decides: with it the board, without it the composite (MBD2 tries lower priorities first)
         r('epoxy_board', 200, [i('fabcore:carbon_fibre', 2), i('#c:plates/copper'), f('fabcore:epoxy_resin', 100),
-                               fe(256)], [i('fabcore:epoxy_board', 2)]),
-        r('carbon_composite', 400, [i('fabcore:carbon_fibre', 4), f('fabcore:epoxy_resin', 250), fe(256)],
+                               fe(8192)], [i('fabcore:epoxy_board', 2)]),
+        r('carbon_composite', 400, [i('fabcore:carbon_fibre', 4), f('fabcore:epoxy_resin', 250), fe(8192)],
           [i('fabcore:carbon_composite')], priority=1),
     ]),
 ]

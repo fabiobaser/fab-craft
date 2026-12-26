@@ -46,13 +46,13 @@ Formed, the machine keeps its blocks. The Titanium Casing blocks join into one f
 - 1 input slot
 - 1 input gas tank of 16000 mB
 - 1 output slot
-- FE storage of 102 400 FE
+- FE storage of 3 276 800 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| 4 <ItemLink id="fabcore:polished_wafer" /> + 100 mB Oxygen | 4 <ItemLink id="fabcore:oxidized_wafer" /> | 15 s | 512 FE/t |
+| 4 <ItemLink id="fabcore:polished_wafer" /> + 100 mB Oxygen | 4 <ItemLink id="fabcore:oxidized_wafer" /> | 15 s | 16384 FE/t |
 
 Before: [Lapping Machine](lapping_machine.md) · After: [Spin Coater](spin_coater.md)
 

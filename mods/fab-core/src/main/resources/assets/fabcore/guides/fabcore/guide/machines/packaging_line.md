@@ -46,16 +46,16 @@ Formed, the machine keeps its blocks. The Titanium Casing blocks join into one f
 - 2 input slots
 - 1 input tank of 8000 mB
 - 1 output slot
-- FE storage of 50 000 FE
+- FE storage of 819 200 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| <ItemLink id="fabcore:die" /> (Logic) + <ItemLink id="fabcore:lead_frame" /> + 50 mB Epoxy Resin | <ItemLink id="fabcore:logic_gates" /> | 6 s | 128 FE/t |
-| <ItemLink id="fabcore:die" /> (Memory) + <ItemLink id="fabcore:lead_frame" /> + 50 mB Epoxy Resin | <ItemLink id="fabcore:memory_chip" /> | 6 s | 128 FE/t |
-| <ItemLink id="fabcore:die" /> (Processor) + <ItemLink id="fabcore:lead_frame" /> + 50 mB Epoxy Resin | <ItemLink id="fabcore:processing_unit" /> | 6 s | 128 FE/t |
-| <ItemLink id="fabcore:die" /> (Quantum) + <ItemLink id="fabcore:lead_frame" /> + 50 mB Epoxy Resin | <ItemLink id="fabcore:quantum_chip" /> | 6 s | 128 FE/t |
+| <ItemLink id="fabcore:die" /> (Logic) + <ItemLink id="fabcore:lead_frame" /> + 50 mB Epoxy Resin | <ItemLink id="fabcore:logic_gates" /> | 6 s | 4096 FE/t |
+| <ItemLink id="fabcore:die" /> (Memory) + <ItemLink id="fabcore:lead_frame" /> + 50 mB Epoxy Resin | <ItemLink id="fabcore:memory_chip" /> | 6 s | 4096 FE/t |
+| <ItemLink id="fabcore:die" /> (Processor) + <ItemLink id="fabcore:lead_frame" /> + 50 mB Epoxy Resin | <ItemLink id="fabcore:processing_unit" /> | 6 s | 4096 FE/t |
+| <ItemLink id="fabcore:die" /> (Quantum) + <ItemLink id="fabcore:lead_frame" /> + 50 mB Epoxy Resin | <ItemLink id="fabcore:quantum_chip" /> | 6 s | 4096 FE/t |
 
 Before: [Wafer Saw](wafer_saw.md) · After: [Assembler](assembler.md)
 

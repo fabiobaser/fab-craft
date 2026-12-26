@@ -899,7 +899,7 @@
 				item: { count: 1, id: "fabcore:large_pump" }
 				type: "item"
 			}]
-			x: 26.5d
+			x: 29.5d
 			y: 0.0d
 		}
 		{
@@ -1031,6 +1031,42 @@
 			}]
 			x: 11.0d
 			y: 4.0d
+		}
+		{
+			dependencies: ["1A0DF0CB69A9832D"]
+			id: "5E2C7A90D3B1648F"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "27D5B4F08A6E931C"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "74A1C3E65D902B8F"
+				item: { count: 1, id: "fabcore:high_current_energy_input_hatch" }
+				type: "item"
+			}]
+			x: 26.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5E2C7A90D3B1648F"]
+			id: "12F8A6D47B3E05C9"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "6B90E13F5CD7A248"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "3C47D9B20E8F6A15"
+				item: { count: 1, id: "fabcore:high_current_energy_output_hatch" }
+				type: "item"
+			}]
+			x: 27.5d
+			y: 0.0d
 		}
 	]
 }

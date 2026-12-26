@@ -70,7 +70,7 @@ the outside, and each block keeps its own pattern. The controller in front shows
 | Input | Output | Time | Power |
 |---|---|---|---|
 | 2 <ItemLink id="ftbmaterials:bauxite_dust" /> + 1000 mB Water | 1000 mB Bauxite Slurry | 10 s | 96 FE/t |
-| <ItemLink id="ftbmaterials:platinum_chunk" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:platinum_dirty_dust" /> | 8 s | 96 FE/t |
+| <ItemLink id="ftbmaterials:platinum_chunk" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:platinum_dirty_dust" /> | 8 s | 768 FE/t |
 
 Next: [Leaching Plant](leaching_plant.md); for platinum: [Flotation Cell](flotation_cell.md)
 

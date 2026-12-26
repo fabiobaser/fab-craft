@@ -59,13 +59,13 @@ around the outside, and each block keeps its own pattern. The controller in fron
 - 1 input slot
 - 1 gas tank of 16 000 mB for argon, from the [Air Separator](air_separator.md)
 - 1 output slot
-- FE storage of 102 400 FE
+- FE storage of 3 276 800 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| 4 <ItemLink id="fabcore:polysilicon" /> + 100 mB Argon | <ItemLink id="fabcore:silicon_boule" /> | 30 s | 512 FE/t |
+| 4 <ItemLink id="fabcore:polysilicon" /> + 100 mB Argon | <ItemLink id="fabcore:silicon_boule" /> | 30 s | 16384 FE/t |
 
 Before: [Siemens Reactor](siemens_reactor.md)
 

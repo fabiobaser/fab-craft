@@ -80,10 +80,10 @@ def assembler_recipes():
         recipe = components.RECIPES[name]
         ins = [i(k, n) for k, n in counted(recipe).items()]
         tier = 7 if name in STAGE7 else 6 if name in STAGE6 else 5
-        out.append(r(name, {5: 100, 6: 160, 7: 240}[tier], ins + [fe({5: 64, 6: 128, 7: 256}[tier])],
+        out.append(r(name, {5: 100, 6: 160, 7: 240}[tier], ins + [fe({5: 64, 6: 1024, 7: 8192}[tier], tier > 5)],
                      [i(recipe['result']['id'], recipe['result']['count'] * 2)]))
     for name, ins in ASSEMBLER_ONLY.items():
-        out.append(r(name, 400, [i(k, n) for k, n in ins.items()] + [fe(512)], [i(F + name)]))
+        out.append(r(name, 400, [i(k, n) for k, n in ins.items()] + [fe(16384, True)], [i(F + name)]))
     return out
 
 
@@ -97,43 +97,43 @@ MACHINES = [
     machine('assembler', 'Assembler', 5, (5, 3, 4), assembler_recipes()),
     # ------------------------------------------------------------ stage 7: chip production
     machine('wafer_saw', 'Wafer Saw', 7, (5, 3, 3), [
-        r('silicon_boule', 200, [i(F + 'silicon_boule'), f('minecraft:water', 250), fe(256)],
+        r('silicon_boule', 200, [i(F + 'silicon_boule'), f('minecraft:water', 250), fe(8192)],
           [i(F + 'silicon_wafer', 8)]),
-        *[r(f'dicing_{t}', 160, [w('metallized_wafer', 1, t), f('minecraft:water', 100), fe(256)],
+        *[r(f'dicing_{t}', 160, [w('metallized_wafer', 1, t), f('minecraft:water', 100), fe(8192)],
             [w('die', 8, t)]) for t in TYPES],
     ]),
     machine('lapping_machine', 'Lapping Machine', 7, (5, 3, 4), [
-        r('silicon_wafer', 240, [i(F + 'silicon_wafer', 4), i(F + 'alumina'), f('minecraft:water', 200), fe(192)],
+        r('silicon_wafer', 240, [i(F + 'silicon_wafer', 4), i(F + 'alumina'), f('minecraft:water', 200), fe(6144)],
           [i(F + 'polished_wafer', 4)]),
     ]),
     machine('oxidation_furnace', 'Oxidation Furnace', 7, (7, 3, 3), [
-        r('polished_wafer', 300, [i(F + 'polished_wafer', 4), g('mekanism:oxygen', 100), fe(512)],
+        r('polished_wafer', 300, [i(F + 'polished_wafer', 4), g('mekanism:oxygen', 100), fe(16384)],
           [i(F + 'oxidized_wafer', 4)]),
     ], light=12),
     machine('spin_coater', 'Spin Coater', 7, (3, 4, 3), [
-        r('oxidized_wafer', 160, [i(F + 'oxidized_wafer', 4), f(F + 'photoresist', 50), fe(128)],
+        r('oxidized_wafer', 160, [i(F + 'oxidized_wafer', 4), f(F + 'photoresist', 50), fe(4096)],
           [i(F + 'coated_wafer', 4)]),
     ]),
     machine('lithography_stepper', 'Lithography Stepper', 7, (5, 5, 5), [
-        r(f'coated_wafer_{t}', 400, [i(F + 'coated_wafer', 4), ('item', f'{F}{t}_photomask', 1, 0.0), fe(1024)],
+        r(f'coated_wafer_{t}', 400, [i(F + 'coated_wafer', 4), ('item', f'{F}{t}_photomask', 1, 0.0), fe(32768)],
           [w('exposed_wafer', 4, t)]) for t in TYPES
     ], light=6),
     machine('wet_bench', 'Wet Bench', 7, (7, 3, 3), [
-        r(f'exposed_wafer_{t}', 200, [w('exposed_wafer', 4, t), g('mekanism:hydrofluoric_acid', 50), fe(128)],
+        r(f'exposed_wafer_{t}', 200, [w('exposed_wafer', 4, t), g('mekanism:hydrofluoric_acid', 50), fe(4096)],
           [w('etched_wafer', 4, t)]) for t in TYPES
     ]),
     machine('ion_implanter', 'Ion Implanter', 7, (7, 4, 4), [
         r(f'etched_wafer_{t}', 400 if t != 'quantum' else 600,
           [w('etched_wafer', 4, t), i(F + 'phosphorus'), i(F + 'boron')]
-          + ([i('#c:nuggets/platinum', 2)] if t == 'quantum' else []) + [fe(1024 if t != 'quantum' else 2048)],
+          + ([i('#c:nuggets/platinum', 2)] if t == 'quantum' else []) + [fe(32768 if t != 'quantum' else 65536)],
           [w('doped_wafer', 4, t)]) for t in TYPES
     ], light=8),
     machine('sputter_chamber', 'Sputter Chamber', 7, (5, 4, 5), [
-        r(f'doped_wafer_{t}', 300, [w('doped_wafer', 4, t), i('#c:nuggets/aluminum'), g(F + 'argon', 10), fe(768)],
+        r(f'doped_wafer_{t}', 300, [w('doped_wafer', 4, t), i('#c:nuggets/aluminum'), g(F + 'argon', 10), fe(24576)],
           [w('metallized_wafer', 4, t)]) for t in TYPES
     ], light=8),
     machine('packaging_line', 'Packaging Line', 7, (7, 3, 3), [
-        r(f'die_{t}', 120, [w('die', 1, t), i(F + 'lead_frame'), f(F + 'epoxy_resin', 50), fe(128)],
+        r(f'die_{t}', 120, [w('die', 1, t), i(F + 'lead_frame'), f(F + 'epoxy_resin', 50), fe(4096)],
           [i(F + CHIPS[t])]) for t in TYPES
     ]),
 ]

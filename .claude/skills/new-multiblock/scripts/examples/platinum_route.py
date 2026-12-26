@@ -276,23 +276,23 @@ MACHINES = [
     # step 3: the froth carries the PGM Concentrate away; the sand stays behind as tailings
     spec('flotation_cell', 'Flotation Cell', FLOTATION_CELL, [
         r('platinum_dirty_dust', 200, [i(f'{FTB}:platinum_dirty_dust', 4), f('minecraft:water', 1000),
-                                       f(F + 'frother', 50), AIR(200), fe(128)],
+                                       f(F + 'frother', 50), AIR(200), fe(1024)],
           [i(F + 'pgm_concentrate'), i('minecraft:sand', 2)]),
     ]),
     # step 4: an electric furnace; the Refractory Bricks take hatches too, the roof is the only casing
     spec('matte_smelter', 'Matte Smelter', MATTE_SMELTER, [
-        r('pgm_concentrate', 300, [i(F + 'pgm_concentrate', 2), i(F + 'quicklime'), fe(768)],
+        r('pgm_concentrate', 300, [i(F + 'pgm_concentrate', 2), i(F + 'quicklime'), fe(6144)],
           [i(F + 'furnace_matte'), i(F + 'slag')]),
     ], hatch_also=(REFRACTORY,), light=15),
     # step 5: air blown through the matte burns iron and sulfur away
     spec('peirce_smith_converter', 'Peirce-Smith Converter', PEIRCE_SMITH_CONVERTER, [
-        r('furnace_matte', 300, [i(F + 'furnace_matte'), AIR(1000), fe(256)],
+        r('furnace_matte', 300, [i(F + 'furnace_matte'), AIR(1000), fe(2048)],
           [i(F + 'converter_matte'), g('mekanism:sulfur_dioxide', 500)]),
     ], light=12),
     # step 6: the base metals go into solution under heat and pressure; the platinum metals stay behind
     spec('pressure_leach_vessel', 'Pressure Leach Vessel', PRESSURE_LEACH_VESSEL, [
         r('converter_matte', 400, [i(F + 'converter_matte'), g(SULFURIC_ACID, 250), g(OXYGEN, 100), g(STEAM, 250),
-                                   fe(256)],
+                                   fe(2048)],
           [i(F + 'pgm_residue'), f(F + 'copper_sulfate', 250)]),
     ], hatch_also=(TI,)),
 ]

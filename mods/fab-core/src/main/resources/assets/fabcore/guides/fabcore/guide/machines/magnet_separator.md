@@ -58,13 +58,13 @@ around the outside, and each block keeps its own pattern. The controller in fron
 
 - 1 input slot
 - 1 output slot
-- FE storage of 50 000 FE
+- FE storage of 102 400 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| <ItemLink id="minecraft:sand" /> | 25 % <ItemLink id="fabcore:ilmenite_sand" /> | 4 s | 64 FE/t |
+| <ItemLink id="minecraft:sand" /> | 25 % <ItemLink id="fabcore:ilmenite_sand" /> | 4 s | 512 FE/t |
 
 Next: [Slag Furnace](slag_furnace.md)
 

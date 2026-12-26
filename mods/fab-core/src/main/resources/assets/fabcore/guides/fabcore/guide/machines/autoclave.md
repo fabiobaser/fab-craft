@@ -57,14 +57,14 @@ around the outside, and each block keeps its own pattern. The controller in fron
 - 2 input slots
 - 1 input tank of 8000 mB for epoxy resin
 - 1 output slot
-- FE storage of 51 200 FE
+- FE storage of 1 638 400 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| 2 <ItemLink id="fabcore:carbon_fibre" /> + copper plate + 100 mB Epoxy Resin | 2 <ItemLink id="fabcore:epoxy_board" /> | 10 s | 256 FE/t |
-| 4 <ItemLink id="fabcore:carbon_fibre" /> + 250 mB Epoxy Resin | <ItemLink id="fabcore:carbon_composite" /> | 20 s | 256 FE/t |
+| 2 <ItemLink id="fabcore:carbon_fibre" /> + copper plate + 100 mB Epoxy Resin | 2 <ItemLink id="fabcore:epoxy_board" /> | 10 s | 8192 FE/t |
+| 4 <ItemLink id="fabcore:carbon_fibre" /> + 250 mB Epoxy Resin | <ItemLink id="fabcore:carbon_composite" /> | 20 s | 8192 FE/t |
 
 With a copper plate in it the Autoclave presses an Epoxy Board, the board of the Digital Circuits; without one it
 makes Carbon Composite.

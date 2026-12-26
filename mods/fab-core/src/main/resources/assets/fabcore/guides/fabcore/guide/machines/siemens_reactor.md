@@ -62,7 +62,7 @@ around the outside, and each block keeps its own pattern. The controller in fron
 - 1 input slot
 - 2 gas tanks of 16 000 mB each
 - 1 output slot
-- FE storage of 102 400 FE
+- FE storage of 3 276 800 FE
 
 Hydrogen comes from a Mekanism Electrolytic Separator, hydrogen chloride from a Mekanism Chemical Infuser.
 
@@ -70,7 +70,7 @@ Hydrogen comes from a Mekanism Electrolytic Separator, hydrogen chloride from a 
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| <ItemLink id="fabcore:metallurgical_silicon" /> + 300 mB Hydrogen Chloride + 200 mB Hydrogen | <ItemLink id="fabcore:polysilicon" /> | 15 s | 512 FE/t |
+| <ItemLink id="fabcore:metallurgical_silicon" /> + 300 mB Hydrogen Chloride + 200 mB Hydrogen | <ItemLink id="fabcore:polysilicon" /> | 15 s | 16384 FE/t |
 
 Before: [Arc Furnace](arc_furnace.md). Next: [Crystal Puller](crystal_puller.md)
 

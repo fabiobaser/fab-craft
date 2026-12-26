@@ -45,7 +45,7 @@ Formed, the machine keeps its blocks. The Steel Casing blocks join into one fram
 
 - 6 input slots
 - 1 output slot
-- FE storage of 102 400 FE
+- FE storage of 327 680 FE
 
 ## Recipes
 
@@ -61,23 +61,23 @@ Formed, the machine keeps its blocks. The Steel Casing blocks join into one fram
 | 4 steel plates + <ItemLink id="fabcore:insulated_copper_wire" /> + 2 <ItemLink id="fabcore:copper_coil" /> + <ItemLink id="fabcore:magnetic_steel_rod" /> + <ItemLink id="fabcore:gearbox" /> | 2 <ItemLink id="fabcore:motor" /> | 5 s | 64 FE/t |
 | 4 aluminium plates + <ItemLink id="fabcore:pressure_valve" /> + 2 <ItemLink id="fabcore:gasket" /> + aluminium blade + <ItemLink id="fabcore:motor" /> | 2 <ItemLink id="fabcore:pump" /> | 5 s | 64 FE/t |
 | 6 <ItemLink id="fabcore:vulcanized_rubber" /> + 2 <ItemLink id="fabcore:motor" /> + <ItemLink id="fabcore:insulated_copper_wire" /> | 2 <ItemLink id="fabcore:conveyor_module" /> | 5 s | 64 FE/t |
-| 3 <ItemLink id="fabcore:conductor" /> + 2 <ItemLink id="fabcore:n_doped_plate" /> + <ItemLink id="fabcore:p_doped_plate" /> | 8 <ItemLink id="fabcore:transistor" /> | 8 s | 128 FE/t |
-| 4 <ItemLink id="fabcore:transistor" /> + 2 <ItemLink id="fabcore:resistor" /> + 2 <ItemLink id="fabcore:capacitor" /> + <ItemLink id="fabcore:ceramic_board" /> | 2 <ItemLink id="fabcore:electronic_circuit" /> | 8 s | 128 FE/t |
-| quartz + 2 titanium plates + <ItemLink id="fabcore:transistor" /> + <ItemLink id="fabcore:insulated_copper_wire" /> | 2 <ItemLink id="fabcore:sensor" /> | 8 s | 128 FE/t |
-| 4 titanium blades + titanium rod | 2 <ItemLink id="fabcore:turbine_blade" /> | 8 s | 128 FE/t |
-| 4 titanium plates + 2 <ItemLink id="fabcore:motor" /> + 2 <ItemLink id="fabcore:insulated_copper_wire" /> + <ItemLink id="fabcore:gearbox" /> | 2 <ItemLink id="fabcore:large_motor" /> | 8 s | 128 FE/t |
-| 4 titanium plates + 2 <ItemLink id="fabcore:pressure_valve" /> + 2 <ItemLink id="fabcore:turbine_blade" /> + <ItemLink id="fabcore:large_motor" /> | 2 <ItemLink id="fabcore:large_pump" /> | 8 s | 128 FE/t |
-| 4 titanium plates + <ItemLink id="fabcore:electronic_circuit" /> + 2 <ItemLink id="fabcore:copper_coil" /> + <ItemLink id="fabcore:motor" /> | 2 <ItemLink id="fabcore:advanced_motor" /> | 8 s | 128 FE/t |
-| 4 titanium plates + <ItemLink id="fabcore:electronic_circuit" /> + 2 <ItemLink id="fabcore:gasket" /> + <ItemLink id="fabcore:pump" /> + <ItemLink id="fabcore:sensor" /> | 2 <ItemLink id="fabcore:advanced_pump" /> | 8 s | 128 FE/t |
-| 2 titanium rods + <ItemLink id="fabcore:sensor" /> + 2 <ItemLink id="fabcore:motor" /> + <ItemLink id="fabcore:electronic_circuit" /> + 2 <ItemLink id="fabcore:small_piston" /> + <ItemLink id="fabcore:conveyor_module" /> | 2 <ItemLink id="fabcore:robot_arm" /> | 8 s | 128 FE/t |
-| 6 titanium plates + 2 <ItemLink id="fabcore:small_heat_exchanger" /> + <ItemLink id="fabcore:turbine_blade" /> | 2 <ItemLink id="fabcore:medium_heat_exchanger" /> | 8 s | 128 FE/t |
-| 4 <ItemLink id="fabcore:carbon_composite" /> + 4 titanium rods | 4 <ItemLink id="fabcore:lightweight_frame" /> | 12 s | 256 FE/t |
-| 3 <ItemLink id="fabcore:carbon_composite" /> + titanium rod | 2 <ItemLink id="fabcore:rotor_blade" /> | 12 s | 256 FE/t |
-| glass pane + 2 glowstone dusts + <ItemLink id="fabcore:electronic_circuit" /> + 2 <ItemLink id="fabcore:conductor" /> | 2 <ItemLink id="fabcore:uv_emitter" /> | 12 s | 256 FE/t |
-| 6 titanium plates + 2 <ItemLink id="fabcore:medium_heat_exchanger" /> + <ItemLink id="fabcore:lightweight_frame" /> | 2 <ItemLink id="fabcore:large_heat_exchanger" /> | 12 s | 256 FE/t |
-| 3 titanium plates + <ItemLink id="fabcore:digital_circuit" /> + 2 <ItemLink id="fabcore:advanced_motor" /> + <ItemLink id="fabcore:lightweight_frame" /> + 2 <ItemLink id="fabcore:insulated_copper_wire" /> | 2 <ItemLink id="fabcore:large_advanced_motor" /> | 12 s | 256 FE/t |
-| 3 titanium plates + <ItemLink id="fabcore:digital_circuit" /> + 2 <ItemLink id="fabcore:advanced_pump" /> + <ItemLink id="fabcore:lightweight_frame" /> + 2 <ItemLink id="fabcore:rotor_blade" /> | 2 <ItemLink id="fabcore:large_advanced_pump" /> | 12 s | 256 FE/t |
-| copper plate + tin nugget | 8 <ItemLink id="fabcore:lead_frame" /> | 12 s | 256 FE/t |
-| <ItemLink id="fabcore:epoxy_board" /> + 2 <ItemLink id="fabcore:logic_gates" /> + <ItemLink id="fabcore:memory_chip" /> + 2 <ItemLink id="fabcore:transistor" /> + 2 <ItemLink id="fabcore:capacitor" /> | <ItemLink id="fabcore:digital_circuit" /> | 20 s | 512 FE/t |
-| <ItemLink id="fabcore:epoxy_board" /> + 2 <ItemLink id="fabcore:digital_circuit" /> + <ItemLink id="fabcore:processing_unit" /> + 4 <ItemLink id="fabcore:memory_chip" /> | <ItemLink id="fabcore:advanced_digital_circuit" /> | 20 s | 512 FE/t |
-| <ItemLink id="fabcore:epoxy_board" /> + 2 <ItemLink id="fabcore:quantum_chip" /> + <ItemLink id="fabcore:processing_unit" /> + <ItemLink id="fabcore:uv_emitter" /> + 2 <ItemLink id="fabcore:advanced_digital_circuit" /> | <ItemLink id="fabcore:quantum_circuit" /> | 20 s | 512 FE/t |
+| 3 <ItemLink id="fabcore:conductor" /> + 2 <ItemLink id="fabcore:n_doped_plate" /> + <ItemLink id="fabcore:p_doped_plate" /> | 8 <ItemLink id="fabcore:transistor" /> | 8 s | 1024 FE/t |
+| 4 <ItemLink id="fabcore:transistor" /> + 2 <ItemLink id="fabcore:resistor" /> + 2 <ItemLink id="fabcore:capacitor" /> + <ItemLink id="fabcore:ceramic_board" /> | 2 <ItemLink id="fabcore:electronic_circuit" /> | 8 s | 1024 FE/t |
+| quartz + 2 titanium plates + <ItemLink id="fabcore:transistor" /> + <ItemLink id="fabcore:insulated_copper_wire" /> | 2 <ItemLink id="fabcore:sensor" /> | 8 s | 1024 FE/t |
+| 4 titanium blades + titanium rod | 2 <ItemLink id="fabcore:turbine_blade" /> | 8 s | 1024 FE/t |
+| 4 titanium plates + 2 <ItemLink id="fabcore:motor" /> + 2 <ItemLink id="fabcore:insulated_copper_wire" /> + <ItemLink id="fabcore:gearbox" /> | 2 <ItemLink id="fabcore:large_motor" /> | 8 s | 1024 FE/t |
+| 4 titanium plates + 2 <ItemLink id="fabcore:pressure_valve" /> + 2 <ItemLink id="fabcore:turbine_blade" /> + <ItemLink id="fabcore:large_motor" /> | 2 <ItemLink id="fabcore:large_pump" /> | 8 s | 1024 FE/t |
+| 4 titanium plates + <ItemLink id="fabcore:electronic_circuit" /> + 2 <ItemLink id="fabcore:copper_coil" /> + <ItemLink id="fabcore:motor" /> | 2 <ItemLink id="fabcore:advanced_motor" /> | 8 s | 1024 FE/t |
+| 4 titanium plates + <ItemLink id="fabcore:electronic_circuit" /> + 2 <ItemLink id="fabcore:gasket" /> + <ItemLink id="fabcore:pump" /> + <ItemLink id="fabcore:sensor" /> | 2 <ItemLink id="fabcore:advanced_pump" /> | 8 s | 1024 FE/t |
+| 2 titanium rods + <ItemLink id="fabcore:sensor" /> + 2 <ItemLink id="fabcore:motor" /> + <ItemLink id="fabcore:electronic_circuit" /> + 2 <ItemLink id="fabcore:small_piston" /> + <ItemLink id="fabcore:conveyor_module" /> | 2 <ItemLink id="fabcore:robot_arm" /> | 8 s | 1024 FE/t |
+| 6 titanium plates + 2 <ItemLink id="fabcore:small_heat_exchanger" /> + <ItemLink id="fabcore:turbine_blade" /> | 2 <ItemLink id="fabcore:medium_heat_exchanger" /> | 8 s | 1024 FE/t |
+| 4 <ItemLink id="fabcore:carbon_composite" /> + 4 titanium rods | 4 <ItemLink id="fabcore:lightweight_frame" /> | 12 s | 8192 FE/t |
+| 3 <ItemLink id="fabcore:carbon_composite" /> + titanium rod | 2 <ItemLink id="fabcore:rotor_blade" /> | 12 s | 8192 FE/t |
+| glass pane + 2 glowstone dusts + <ItemLink id="fabcore:electronic_circuit" /> + 2 <ItemLink id="fabcore:conductor" /> | 2 <ItemLink id="fabcore:uv_emitter" /> | 12 s | 8192 FE/t |
+| 6 titanium plates + 2 <ItemLink id="fabcore:medium_heat_exchanger" /> + <ItemLink id="fabcore:lightweight_frame" /> | 2 <ItemLink id="fabcore:large_heat_exchanger" /> | 12 s | 8192 FE/t |
+| 3 titanium plates + <ItemLink id="fabcore:digital_circuit" /> + 2 <ItemLink id="fabcore:advanced_motor" /> + <ItemLink id="fabcore:lightweight_frame" /> + 2 <ItemLink id="fabcore:insulated_copper_wire" /> | 2 <ItemLink id="fabcore:large_advanced_motor" /> | 12 s | 8192 FE/t |
+| 3 titanium plates + <ItemLink id="fabcore:digital_circuit" /> + 2 <ItemLink id="fabcore:advanced_pump" /> + <ItemLink id="fabcore:lightweight_frame" /> + 2 <ItemLink id="fabcore:rotor_blade" /> | 2 <ItemLink id="fabcore:large_advanced_pump" /> | 12 s | 8192 FE/t |
+| copper plate + tin nugget | 8 <ItemLink id="fabcore:lead_frame" /> | 12 s | 8192 FE/t |
+| <ItemLink id="fabcore:epoxy_board" /> + 2 <ItemLink id="fabcore:logic_gates" /> + <ItemLink id="fabcore:memory_chip" /> + 2 <ItemLink id="fabcore:transistor" /> + 2 <ItemLink id="fabcore:capacitor" /> | <ItemLink id="fabcore:digital_circuit" /> | 20 s | 16384 FE/t |
+| <ItemLink id="fabcore:epoxy_board" /> + 2 <ItemLink id="fabcore:digital_circuit" /> + <ItemLink id="fabcore:processing_unit" /> + 4 <ItemLink id="fabcore:memory_chip" /> | <ItemLink id="fabcore:advanced_digital_circuit" /> | 20 s | 16384 FE/t |
+| <ItemLink id="fabcore:epoxy_board" /> + 2 <ItemLink id="fabcore:quantum_chip" /> + <ItemLink id="fabcore:processing_unit" /> + <ItemLink id="fabcore:uv_emitter" /> + 2 <ItemLink id="fabcore:advanced_digital_circuit" /> | <ItemLink id="fabcore:quantum_circuit" /> | 20 s | 16384 FE/t |

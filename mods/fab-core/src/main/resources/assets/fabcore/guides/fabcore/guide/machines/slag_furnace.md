@@ -59,14 +59,14 @@ around the outside, and each block keeps its own pattern. The controller in fron
 
 - 2 input slots
 - 2 output slots
-- FE storage of 76 800 FE
+- FE storage of 614 400 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| 2 <ItemLink id="fabcore:ilmenite_sand" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="fabcore:titanium_slag" />, 50 % <ItemLink id="fabcore:pig_iron" /> | 12 s | 384 FE/t |
-| <ItemLink id="ftbmaterials:titanium_raw_ore" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | 2 <ItemLink id="fabcore:titanium_slag" /> | 12 s | 384 FE/t |
+| 2 <ItemLink id="fabcore:ilmenite_sand" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="fabcore:titanium_slag" />, 50 % <ItemLink id="fabcore:pig_iron" /> | 12 s | 3072 FE/t |
+| <ItemLink id="ftbmaterials:titanium_raw_ore" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | 2 <ItemLink id="fabcore:titanium_slag" /> | 12 s | 3072 FE/t |
 
 The pig iron can go into the [Bessemer Converter](bessemer_converter.md).
 

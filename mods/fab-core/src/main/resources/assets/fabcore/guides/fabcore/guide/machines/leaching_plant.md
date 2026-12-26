@@ -88,10 +88,10 @@ and a Chemical Infuser makes hydrogen chloride from hydrogen and chlorine.
 | 1000 mB Bauxite Slurry + 200 mB Sodium | 2 <ItemLink id="fabcore:alumina_hydrate" />, <ItemLink id="fabcore:red_mud" /> | 10 s | 128 FE/t |
 | 1000 mB Brine + 200 mB Hydrogen Chloride + <ItemLink id="fabcore:quicklime" /> | <ItemLink id="fabcore:magnesium_chloride" /> | 8 s | 96 FE/t |
 | 1000 mB Brine + 200 mB Hydrogen Chloride | <ItemLink id="fabcore:boric_acid" /> | 8 s | 96 FE/t |
-| 250 mB Coal Tar + 100 mB Sodium | 250 mB Frother | 8 s | 96 FE/t |
-| 250 mB Coal Tar + 200 mB Hydrogen Chloride | <ItemLink id="fabcore:ammonium_chloride" /> | 8 s | 96 FE/t |
-| 250 mB Chloroplatinic Acid + <ItemLink id="fabcore:ammonium_chloride" /> | <ItemLink id="fabcore:platinum_salt" /> | 10 s | 96 FE/t |
-| <ItemLink id="ftbmaterials:uranium_raw_ore" /> + 250 mB Sulfuric Acid | <ItemLink id="mekanism:yellow_cake_uranium" /> | 10 s | 96 FE/t |
+| 250 mB Coal Tar + 100 mB Sodium | 250 mB Frother | 8 s | 768 FE/t |
+| 250 mB Coal Tar + 200 mB Hydrogen Chloride | <ItemLink id="fabcore:ammonium_chloride" /> | 8 s | 768 FE/t |
+| 250 mB Chloroplatinic Acid + <ItemLink id="fabcore:ammonium_chloride" /> | <ItemLink id="fabcore:platinum_salt" /> | 10 s | 768 FE/t |
+| <ItemLink id="ftbmaterials:uranium_raw_ore" /> + 250 mB Sulfuric Acid | <ItemLink id="mekanism:yellow_cake_uranium" /> | 10 s | 768 FE/t |
 
 With Quicklime the brine gives Magnesium Chloride, without it Boric Acid, which the [Arc Furnace](arc_furnace.md) turns into
 Boron.

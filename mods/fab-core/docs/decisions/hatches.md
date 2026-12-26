@@ -5,8 +5,9 @@ List, capacities and intervals: `data/fabcore/hatches/hatches.json` and the hatc
 ## Decided
 
 - From stage 4 on, every casing block that occurs more than once in a pattern may be a hatch; no rule says which layer takes inputs or outputs. In machines with Refractory Bricks only the casing takes hatches; the exceptions are the Coking Oven, which is built of bricks alone, and the Matte Smelter.
-- One hatch per type, crafted as such; no type buttons, no variant per stage. The material shows how advanced it is and is the one its recipe needs; every hatch fits every machine of stages 4–7. The old per-stage hatches were removed without a migration.
+- One hatch per type, crafted as such; no type buttons, no variant per stage, with the two exceptions below. The material shows how advanced it is and is the one its recipe needs; every hatch fits every machine of stages 4–7. The old per-stage hatches were removed without a migration.
 - The plain hatches are steel: their recipe part is Mekanism's basic transport block, which needs steel. They have no recipe without Mekanism.
+- **Two bigger hatches** are deliberate exceptions, because the later machines need them: the **Advanced Item Hatch** (`advanced_item`, aluminium, stage 5) for recipes with many ingredients, and the **High-Current Energy Hatch** (`high_current_energy`, titanium, stage 6) for the power of stage 7 and the later phases of the [Orbital Anchor](orbital-anchor.md). It must not need anything from behind the Anchor's gate at the end of stage 6. There are no bigger fluid, chemical or heat hatches.
 - **Crude Fluid** and **Crude Chemical Hatch** of riveted iron, for stage 4 before steel, since water, steam and air cannot be moved by hand. Items are moved by hand until then. Steam stays a Mekanism chemical. Fab Core makes no steam pipe: before steel, steam moves only between touching hatches through auto IO.
 - A hatch is an input by default; the player switches it with a button or any wrench (`c:tools/wrench`), contents stay. Fab Core makes no wrench. The texture shows type (ring colour) and direction (arrows); mockup: [design/hatches](../design/hatches/README.md).
 - Hatches may be shared by machines, with the same direction for all. A chain (output of A is input of B) is not built by sharing: A and B stand apart, connected by a pipe.
@@ -23,6 +24,7 @@ List, capacities and intervals: `data/fabcore/hatches/hatches.json` and the hatc
 
 ## Open
 
+- The recipe parts and capacities of the two bigger hatches are Claude's choice; their textures and screens are not yet seen in game.
 - Ring colours: item purple, fluid cyan, chemical yellow, energy green, heat orange.
 - A limit for the amount per auto IO move.
 - A hatch of another material than the casing around it does not join its connected texture.

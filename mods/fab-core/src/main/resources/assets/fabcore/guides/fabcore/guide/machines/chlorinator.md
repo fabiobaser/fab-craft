@@ -67,7 +67,7 @@ around the outside, and each block keeps its own pattern. The controller in fron
 - 2 gas tanks of 16 000 mB each, for chlorine and hydrogen chloride
 - 1 output tank of 8000 mB for titanium tetrachloride or Chloroplatinic Acid
 - 1 output slot for osmium chunks
-- FE storage of 51 200 FE
+- FE storage of 409 600 FE
 
 Chlorine comes from the [Electrolytic Cell](electrolytic_cell.md), or from Mekanism (an Electrolytic Separator splits
 brine into sodium and chlorine). The [Calciner](calciner.md) gives some of it back from Platinum Salt.
@@ -76,8 +76,8 @@ brine into sodium and chlorine). The [Calciner](calciner.md) gives some of it ba
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| <ItemLink id="fabcore:titanium_slag" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> + 500 mB Chlorine | 500 mB Titanium Tetrachloride | 10 s | 192 FE/t |
-| <ItemLink id="fabcore:pgm_residue" /> + 200 mB Hydrogen Chloride + 200 mB Chlorine | 250 mB Chloroplatinic Acid, 10 % <ItemLink id="ftbmaterials:osmium_chunk" /> | 15 s | 256 FE/t |
+| <ItemLink id="fabcore:titanium_slag" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> + 500 mB Chlorine | 500 mB Titanium Tetrachloride | 10 s | 1536 FE/t |
+| <ItemLink id="fabcore:pgm_residue" /> + 200 mB Hydrogen Chloride + 200 mB Chlorine | 250 mB Chloroplatinic Acid, 10 % <ItemLink id="ftbmaterials:osmium_chunk" /> | 15 s | 2048 FE/t |
 
 Before: [Slag Furnace](slag_furnace.md). Next: [Kroll Reactor](kroll_reactor.md)
 

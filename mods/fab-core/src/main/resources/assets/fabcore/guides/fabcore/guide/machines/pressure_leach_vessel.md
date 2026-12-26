@@ -59,13 +59,13 @@ stays only around the outside, and each block keeps its own pattern. The control
 - 3 input gas tanks of 16 000 mB (sulfuric acid, oxygen, steam)
 - 1 output slot
 - 1 output tank of 8000 mB for Copper Sulfate
-- FE storage of 51 200 FE
+- FE storage of 409 600 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| <ItemLink id="fabcore:converter_matte" /> + 250 mB Sulfuric Acid + 100 mB Oxygen + 250 mB Steam | <ItemLink id="fabcore:pgm_residue" /> + 250 mB Copper Sulfate | 20 s | 256 FE/t |
+| <ItemLink id="fabcore:converter_matte" /> + 250 mB Sulfuric Acid + 100 mB Oxygen + 250 mB Steam | <ItemLink id="fabcore:pgm_residue" /> + 250 mB Copper Sulfate | 20 s | 2048 FE/t |
 
 Before: [Peirce-Smith Converter](peirce_smith_converter.md). Next: [Chlorinator](chlorinator.md)
 

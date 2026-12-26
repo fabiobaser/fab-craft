@@ -60,7 +60,7 @@ around the outside, and each block keeps its own pattern. The controller in fron
 
 - 1 gas tank of 16 000 mB for ethene (Mekanism gas)
 - 1 output slot
-- FE storage of 51 200 FE
+- FE storage of 409 600 FE
 
 Ethene comes from a Mekanism Pressurized Reaction Chamber.
 
@@ -68,6 +68,6 @@ Ethene comes from a Mekanism Pressurized Reaction Chamber.
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| 500 mB Ethene | 2 <ItemLink id="fabcore:raw_rubber" /> | 10 s | 256 FE/t |
+| 500 mB Ethene | 2 <ItemLink id="fabcore:raw_rubber" /> | 10 s | 2048 FE/t |
 
 Production lines: [Rubber](../lines/rubber.md)

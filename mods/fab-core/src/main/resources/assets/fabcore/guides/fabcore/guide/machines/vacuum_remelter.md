@@ -59,14 +59,14 @@ around the outside, and each block keeps its own pattern. The controller in fron
 
 - 1 input slot
 - 1 output slot
-- FE storage of 102 400 FE
+- FE storage of 819 200 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| 2 <ItemLink id="fabcore:titanium_sponge" /> | <ItemLink id="ftbmaterials:titanium_ingot" /> | 15 s | 512 FE/t |
-| 2 <ItemLink id="fabcore:platinum_sponge" /> | <ItemLink id="ftbmaterials:platinum_ingot" /> | 15 s | 512 FE/t |
+| 2 <ItemLink id="fabcore:titanium_sponge" /> | <ItemLink id="ftbmaterials:titanium_ingot" /> | 15 s | 4096 FE/t |
+| 2 <ItemLink id="fabcore:platinum_sponge" /> | <ItemLink id="ftbmaterials:platinum_ingot" /> | 15 s | 4096 FE/t |
 
 Before: [Kroll Reactor](kroll_reactor.md). Next: [Rolling Mill](rolling_mill.md)
 

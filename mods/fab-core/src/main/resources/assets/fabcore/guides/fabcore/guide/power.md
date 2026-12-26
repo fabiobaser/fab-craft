@@ -6,6 +6,7 @@ navigation:
 since: "0.27.0"
 since_sections:
   Electricity from steam: "0.28.0"
+  How much power the machines need: "0.31.0"
   Components in the power machines: "0.27.0"
 ---
 
@@ -35,6 +36,24 @@ detail. The reactors belong to **Mekanism Generators**.
 
 The small generators of Mekanism Generators (solar, wind, heat, bio, gas-burning) are fine for start-up power and
 outposts, but never the main power of a base.
+
+## How much power the machines need
+
+The machines take more power with every stage. A recipe that needs materials of a later stage takes the power of that
+stage, even in an older machine.
+
+| Stage | One machine | One machine of each kind | Power it with |
+|---|---|---|---|
+| 5 | 64 to 512 FE/t | about 1,200 FE/t | Jumbo Dynamos, then the Inline-6 |
+| 6 | 512 to 8,192 FE/t | about 36,000 FE/t | V8 for the titanium line, V12 for more |
+| 7 | 3,072 to 65,536 FE/t | about 200,000 FE/t | V16, gas turbine, marine two-stroke |
+
+With too little power a machine works more slowly, but it loses nothing and finishes. So a machine of the next stage
+already runs on the generators you have.
+
+A <ItemLink id="mekanism:basic_universal_cable" /> carries 3,200 FE per tick, an
+<ItemLink id="mekanism:advanced_universal_cable" /> 51,200. The plain energy hatch takes 10,000 FE per tick; the machines
+of stage 7 want the [High-Current Energy Hatch](mechanics/hatches.md).
 
 ## Electricity from steam
 

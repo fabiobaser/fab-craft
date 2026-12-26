@@ -73,20 +73,20 @@ escape: everyone within 5 blocks gets Nausea and Weakness while the machine work
 
 - 3 input slots
 - 1 output slot
-- FE storage of 204 800 FE, filled with up to 20 480 FE per tick
+- FE storage of 1 638 400 FE, filled with up to 163 840 FE per tick
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| 2 <ItemLink id="minecraft:quartz" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="fabcore:metallurgical_silicon" /> | 10 s | 1024 FE/t |
-| 4 <ItemLink id="minecraft:bone_meal" /> + <ItemLink id="minecraft:quartz" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | 2 <ItemLink id="fabcore:phosphorus" /> | 10 s | 1024 FE/t |
-| 2 <ItemLink id="fabcore:boric_acid" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="fabcore:boron" /> | 10 s | 1024 FE/t |
-| <ItemLink id="ftbmaterials:nickel_raw_ore" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="ftbmaterials:nickel_ingot" /> | 10 s | 1024 FE/t |
-| <ItemLink id="ftbmaterials:silver_raw_ore" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="ftbmaterials:silver_ingot" /> | 10 s | 1024 FE/t |
-| <ItemLink id="ftbmaterials:antimony_raw_ore" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="ftbmaterials:antimony_ingot" /> | 10 s | 1024 FE/t |
-| <ItemLink id="ftbmaterials:tungsten_raw_ore" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="ftbmaterials:tungsten_ingot" /> | 10 s | 1024 FE/t |
-| <ItemLink id="ftbmaterials:iridium_raw_ore" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="ftbmaterials:iridium_ingot" /> | 10 s | 1024 FE/t |
+| 2 <ItemLink id="minecraft:quartz" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="fabcore:metallurgical_silicon" /> | 10 s | 8192 FE/t |
+| 4 <ItemLink id="minecraft:bone_meal" /> + <ItemLink id="minecraft:quartz" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | 2 <ItemLink id="fabcore:phosphorus" /> | 10 s | 8192 FE/t |
+| 2 <ItemLink id="fabcore:boric_acid" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="fabcore:boron" /> | 10 s | 8192 FE/t |
+| <ItemLink id="ftbmaterials:nickel_raw_ore" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="ftbmaterials:nickel_ingot" /> | 10 s | 8192 FE/t |
+| <ItemLink id="ftbmaterials:silver_raw_ore" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="ftbmaterials:silver_ingot" /> | 10 s | 8192 FE/t |
+| <ItemLink id="ftbmaterials:antimony_raw_ore" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="ftbmaterials:antimony_ingot" /> | 10 s | 8192 FE/t |
+| <ItemLink id="ftbmaterials:tungsten_raw_ore" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="ftbmaterials:tungsten_ingot" /> | 10 s | 8192 FE/t |
+| <ItemLink id="ftbmaterials:iridium_raw_ore" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="ftbmaterials:iridium_ingot" /> | 10 s | 8192 FE/t |
 
 The five raw metals at the end have no ore in the world: they come from essences, bees and meteors.
 

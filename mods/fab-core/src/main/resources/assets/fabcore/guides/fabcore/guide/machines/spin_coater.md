@@ -46,13 +46,13 @@ Formed, the machine keeps its blocks. The Titanium Casing blocks join into one f
 - 1 input slot
 - 1 input tank of 8000 mB
 - 1 output slot
-- FE storage of 50 000 FE
+- FE storage of 819 200 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| 4 <ItemLink id="fabcore:oxidized_wafer" /> + 50 mB Photoresist | 4 <ItemLink id="fabcore:coated_wafer" /> | 8 s | 128 FE/t |
+| 4 <ItemLink id="fabcore:oxidized_wafer" /> + 50 mB Photoresist | 4 <ItemLink id="fabcore:coated_wafer" /> | 8 s | 4096 FE/t |
 
 Before: [Oxidation Furnace](oxidation_furnace.md) · After: [Lithography Stepper](lithography_stepper.md)
 

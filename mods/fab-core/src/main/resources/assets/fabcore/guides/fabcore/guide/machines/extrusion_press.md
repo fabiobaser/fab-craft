@@ -66,6 +66,6 @@ the outside, and each block keeps its own pattern. The controller in front shows
 | <ItemLink id="minecraft:iron_ingot" /> | 2 <ItemLink id="ftbmaterials:iron_rod" /> | 3 s | 128 FE/t |
 | <ItemLink id="ftbmaterials:steel_ingot" /> | 2 <ItemLink id="ftbmaterials:steel_rod" /> | 4 s | 128 FE/t |
 | <ItemLink id="ftbmaterials:aluminum_ingot" /> | 2 <ItemLink id="ftbmaterials:aluminum_rod" /> | 3 s | 128 FE/t |
-| <ItemLink id="ftbmaterials:titanium_ingot" /> | 2 <ItemLink id="ftbmaterials:titanium_rod" /> | 6 s | 128 FE/t |
+| <ItemLink id="ftbmaterials:titanium_ingot" /> | 2 <ItemLink id="ftbmaterials:titanium_rod" /> | 6 s | 1024 FE/t |
 
 Before: [Electrolytic Cell](electrolytic_cell.md)

@@ -46,17 +46,17 @@ Formed, the machine keeps its blocks. The Titanium Casing blocks join into one f
 - 1 input slot
 - 1 input tank of 8000 mB
 - 1 output slot
-- FE storage of 51 200 FE
+- FE storage of 1 638 400 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| <ItemLink id="fabcore:silicon_boule" /> + 250 mB Water | 8 <ItemLink id="fabcore:silicon_wafer" /> | 10 s | 256 FE/t |
-| <ItemLink id="fabcore:metallized_wafer" /> (Logic) + 100 mB Water | 8 <ItemLink id="fabcore:die" /> (Logic) | 8 s | 256 FE/t |
-| <ItemLink id="fabcore:metallized_wafer" /> (Memory) + 100 mB Water | 8 <ItemLink id="fabcore:die" /> (Memory) | 8 s | 256 FE/t |
-| <ItemLink id="fabcore:metallized_wafer" /> (Processor) + 100 mB Water | 8 <ItemLink id="fabcore:die" /> (Processor) | 8 s | 256 FE/t |
-| <ItemLink id="fabcore:metallized_wafer" /> (Quantum) + 100 mB Water | 8 <ItemLink id="fabcore:die" /> (Quantum) | 8 s | 256 FE/t |
+| <ItemLink id="fabcore:silicon_boule" /> + 250 mB Water | 8 <ItemLink id="fabcore:silicon_wafer" /> | 10 s | 8192 FE/t |
+| <ItemLink id="fabcore:metallized_wafer" /> (Logic) + 100 mB Water | 8 <ItemLink id="fabcore:die" /> (Logic) | 8 s | 8192 FE/t |
+| <ItemLink id="fabcore:metallized_wafer" /> (Memory) + 100 mB Water | 8 <ItemLink id="fabcore:die" /> (Memory) | 8 s | 8192 FE/t |
+| <ItemLink id="fabcore:metallized_wafer" /> (Processor) + 100 mB Water | 8 <ItemLink id="fabcore:die" /> (Processor) | 8 s | 8192 FE/t |
+| <ItemLink id="fabcore:metallized_wafer" /> (Quantum) + 100 mB Water | 8 <ItemLink id="fabcore:die" /> (Quantum) | 8 s | 8192 FE/t |
 
 Before: [Crystal Puller](crystal_puller.md) · After: [Lapping Machine](lapping_machine.md), [Packaging Line](packaging_line.md)
 

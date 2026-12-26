@@ -60,13 +60,13 @@ stays only around the outside, and each block keeps its own pattern. The control
 - 1 input slot
 - 3 input tanks of 8000 mB (water, Frother, Compressed Air)
 - 2 output slots
-- FE storage of 50 000 FE
+- FE storage of 204 800 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| 4 <ItemLink id="ftbmaterials:platinum_dirty_dust" /> + 1000 mB Water + 50 mB Frother + 200 mB Compressed Air | <ItemLink id="fabcore:pgm_concentrate" /> + 2 <ItemLink id="minecraft:sand" /> | 10 s | 128 FE/t |
+| 4 <ItemLink id="ftbmaterials:platinum_dirty_dust" /> + 1000 mB Water + 50 mB Frother + 200 mB Compressed Air | <ItemLink id="fabcore:pgm_concentrate" /> + 2 <ItemLink id="minecraft:sand" /> | 10 s | 1024 FE/t |
 
 Before: [Ball Mill](ball_mill.md). Next: [Matte Smelter](matte_smelter.md)
 

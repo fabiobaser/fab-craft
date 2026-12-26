@@ -45,16 +45,16 @@ Formed, the machine keeps its blocks. The Titanium Casing blocks join into one f
 
 - 4 input slots
 - 1 output slot
-- FE storage of 409 600 FE
+- FE storage of 13 107 200 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| 4 <ItemLink id="fabcore:etched_wafer" /> (Logic) + <ItemLink id="fabcore:phosphorus" /> + <ItemLink id="fabcore:boron" /> | 4 <ItemLink id="fabcore:doped_wafer" /> (Logic) | 20 s | 1024 FE/t |
-| 4 <ItemLink id="fabcore:etched_wafer" /> (Memory) + <ItemLink id="fabcore:phosphorus" /> + <ItemLink id="fabcore:boron" /> | 4 <ItemLink id="fabcore:doped_wafer" /> (Memory) | 20 s | 1024 FE/t |
-| 4 <ItemLink id="fabcore:etched_wafer" /> (Processor) + <ItemLink id="fabcore:phosphorus" /> + <ItemLink id="fabcore:boron" /> | 4 <ItemLink id="fabcore:doped_wafer" /> (Processor) | 20 s | 1024 FE/t |
-| 4 <ItemLink id="fabcore:etched_wafer" /> (Quantum) + <ItemLink id="fabcore:phosphorus" /> + <ItemLink id="fabcore:boron" /> + 2 platinum nuggets | 4 <ItemLink id="fabcore:doped_wafer" /> (Quantum) | 30 s | 2048 FE/t |
+| 4 <ItemLink id="fabcore:etched_wafer" /> (Logic) + <ItemLink id="fabcore:phosphorus" /> + <ItemLink id="fabcore:boron" /> | 4 <ItemLink id="fabcore:doped_wafer" /> (Logic) | 20 s | 32768 FE/t |
+| 4 <ItemLink id="fabcore:etched_wafer" /> (Memory) + <ItemLink id="fabcore:phosphorus" /> + <ItemLink id="fabcore:boron" /> | 4 <ItemLink id="fabcore:doped_wafer" /> (Memory) | 20 s | 32768 FE/t |
+| 4 <ItemLink id="fabcore:etched_wafer" /> (Processor) + <ItemLink id="fabcore:phosphorus" /> + <ItemLink id="fabcore:boron" /> | 4 <ItemLink id="fabcore:doped_wafer" /> (Processor) | 20 s | 32768 FE/t |
+| 4 <ItemLink id="fabcore:etched_wafer" /> (Quantum) + <ItemLink id="fabcore:phosphorus" /> + <ItemLink id="fabcore:boron" /> + 2 platinum nuggets | 4 <ItemLink id="fabcore:doped_wafer" /> (Quantum) | 30 s | 65536 FE/t |
 
 Before: [Wet Bench](wet_bench.md) · After: [Sputter Chamber](sputter_chamber.md)
 

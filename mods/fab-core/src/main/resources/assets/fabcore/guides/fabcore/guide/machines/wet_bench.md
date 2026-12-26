@@ -46,16 +46,16 @@ Formed, the machine keeps its blocks. The Titanium Casing blocks join into one f
 - 1 input slot
 - 1 input gas tank of 16000 mB
 - 1 output slot
-- FE storage of 50 000 FE
+- FE storage of 819 200 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| 4 <ItemLink id="fabcore:exposed_wafer" /> (Logic) + 50 mB Hydrofluoric Acid | 4 <ItemLink id="fabcore:etched_wafer" /> (Logic) | 10 s | 128 FE/t |
-| 4 <ItemLink id="fabcore:exposed_wafer" /> (Memory) + 50 mB Hydrofluoric Acid | 4 <ItemLink id="fabcore:etched_wafer" /> (Memory) | 10 s | 128 FE/t |
-| 4 <ItemLink id="fabcore:exposed_wafer" /> (Processor) + 50 mB Hydrofluoric Acid | 4 <ItemLink id="fabcore:etched_wafer" /> (Processor) | 10 s | 128 FE/t |
-| 4 <ItemLink id="fabcore:exposed_wafer" /> (Quantum) + 50 mB Hydrofluoric Acid | 4 <ItemLink id="fabcore:etched_wafer" /> (Quantum) | 10 s | 128 FE/t |
+| 4 <ItemLink id="fabcore:exposed_wafer" /> (Logic) + 50 mB Hydrofluoric Acid | 4 <ItemLink id="fabcore:etched_wafer" /> (Logic) | 10 s | 4096 FE/t |
+| 4 <ItemLink id="fabcore:exposed_wafer" /> (Memory) + 50 mB Hydrofluoric Acid | 4 <ItemLink id="fabcore:etched_wafer" /> (Memory) | 10 s | 4096 FE/t |
+| 4 <ItemLink id="fabcore:exposed_wafer" /> (Processor) + 50 mB Hydrofluoric Acid | 4 <ItemLink id="fabcore:etched_wafer" /> (Processor) | 10 s | 4096 FE/t |
+| 4 <ItemLink id="fabcore:exposed_wafer" /> (Quantum) + 50 mB Hydrofluoric Acid | 4 <ItemLink id="fabcore:etched_wafer" /> (Quantum) | 10 s | 4096 FE/t |
 
 Before: [Lithography Stepper](lithography_stepper.md) · After: [Ion Implanter](ion_implanter.md)
 

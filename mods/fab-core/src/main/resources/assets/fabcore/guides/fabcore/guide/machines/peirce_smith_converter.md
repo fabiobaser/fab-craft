@@ -61,13 +61,13 @@ stays only around the outside, and each block keeps its own pattern. The control
 - 1 input tank of 8000 mB for Compressed Air
 - 1 output slot
 - 1 output gas tank of 16 000 mB for sulfur dioxide
-- FE storage of 51 200 FE
+- FE storage of 409 600 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| <ItemLink id="fabcore:furnace_matte" /> + 1000 mB Compressed Air | <ItemLink id="fabcore:converter_matte" /> + 500 mB Sulfur Dioxide | 15 s | 256 FE/t |
+| <ItemLink id="fabcore:furnace_matte" /> + 1000 mB Compressed Air | <ItemLink id="fabcore:converter_matte" /> + 500 mB Sulfur Dioxide | 15 s | 2048 FE/t |
 
 Before: [Matte Smelter](matte_smelter.md). Next: [Pressure Leach Vessel](pressure_leach_vessel.md)
 

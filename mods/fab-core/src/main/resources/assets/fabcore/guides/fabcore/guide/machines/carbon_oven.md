@@ -58,13 +58,13 @@ around the outside, and each block keeps its own pattern. The controller in fron
 - 1 input slot
 - 1 gas tank of 16 000 mB for argon, from the [Air Separator](air_separator.md)
 - 1 output slot
-- FE storage of 51 200 FE
+- FE storage of 1 638 400 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| <ItemLink id="fabcore:precursor_fibre" /> + 50 mB Argon | <ItemLink id="fabcore:carbon_fibre" /> | 10 s | 256 FE/t |
+| <ItemLink id="fabcore:precursor_fibre" /> + 50 mB Argon | <ItemLink id="fabcore:carbon_fibre" /> | 10 s | 8192 FE/t |
 
 Before: [Resin Reactor](resin_reactor.md). Next: [Autoclave](autoclave.md)
 

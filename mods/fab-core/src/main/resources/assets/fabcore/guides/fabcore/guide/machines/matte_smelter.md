@@ -56,13 +56,13 @@ stays only around the outside, and each block keeps its own pattern. The control
 
 - 2 input slots
 - 2 output slots
-- FE storage of 153 600 FE
+- FE storage of 1 228 800 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| 2 <ItemLink id="fabcore:pgm_concentrate" /> + <ItemLink id="fabcore:quicklime" /> | <ItemLink id="fabcore:furnace_matte" /> + <ItemLink id="fabcore:slag" /> | 15 s | 768 FE/t |
+| 2 <ItemLink id="fabcore:pgm_concentrate" /> + <ItemLink id="fabcore:quicklime" /> | <ItemLink id="fabcore:furnace_matte" /> + <ItemLink id="fabcore:slag" /> | 15 s | 6144 FE/t |
 
 Before: [Flotation Cell](flotation_cell.md). Next: [Peirce-Smith Converter](peirce_smith_converter.md)
 

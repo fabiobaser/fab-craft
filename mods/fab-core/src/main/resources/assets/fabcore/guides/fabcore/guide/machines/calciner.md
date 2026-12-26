@@ -77,10 +77,10 @@ the outside, and each block keeps its own pattern. The controller in front shows
 |---|---|---|---|
 | <ItemLink id="fabcore:alumina_hydrate" /> | <ItemLink id="fabcore:alumina" /> | 8 s | 128 FE/t |
 | 2 <ItemLink id="ftbmaterials:coal_coke_dust" /> | <ItemLink id="ftbmaterials:graphite_ingot" /> | 10 s | 192 FE/t |
-| <ItemLink id="fabcore:metallurgical_silicon" /> + <ItemLink id="fabcore:phosphorus" /> | 2 <ItemLink id="fabcore:n_doped_plate" /> | 10 s | 192 FE/t |
-| <ItemLink id="fabcore:metallurgical_silicon" /> + <ItemLink id="fabcore:boron" /> | 2 <ItemLink id="fabcore:p_doped_plate" /> | 10 s | 192 FE/t |
-| 2 <ItemLink id="fabcore:alumina" /> + copper plate | 2 <ItemLink id="fabcore:ceramic_board" /> | 10 s | 192 FE/t |
-| <ItemLink id="fabcore:platinum_salt" /> | <ItemLink id="fabcore:platinum_sponge" /> + 100 mB Chlorine | 10 s | 128 FE/t |
+| <ItemLink id="fabcore:metallurgical_silicon" /> + <ItemLink id="fabcore:phosphorus" /> | 2 <ItemLink id="fabcore:n_doped_plate" /> | 10 s | 1536 FE/t |
+| <ItemLink id="fabcore:metallurgical_silicon" /> + <ItemLink id="fabcore:boron" /> | 2 <ItemLink id="fabcore:p_doped_plate" /> | 10 s | 1536 FE/t |
+| 2 <ItemLink id="fabcore:alumina" /> + copper plate | 2 <ItemLink id="fabcore:ceramic_board" /> | 10 s | 1536 FE/t |
+| <ItemLink id="fabcore:platinum_salt" /> | <ItemLink id="fabcore:platinum_sponge" /> + 100 mB Chlorine | 10 s | 1024 FE/t |
 
 The coke dust comes from the [Jaw Crusher](jaw_crusher.md). The graphite is the anode of the Electrolytic Cell and part of
 its controller.

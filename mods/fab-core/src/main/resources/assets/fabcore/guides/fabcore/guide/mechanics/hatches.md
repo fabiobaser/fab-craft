@@ -7,6 +7,7 @@ navigation:
 since: "0.14.0"
 since_sections:
   Auto IO: "0.16.3"
+  The two bigger hatches: "0.31.0"
 ---
 
 # Hatches
@@ -23,6 +24,8 @@ Smelter. Each is crafted from a casing and a part:
 | <ItemLink id="fabcore:chemical_input_hatch" /> | <ItemLink id="fabcore:steel_casing" /> + <ItemLink id="mekanism:basic_pressurized_tube" /> | 4,000 mB |
 | <ItemLink id="fabcore:heat_input_hatch" /> | <ItemLink id="fabcore:steel_casing" /> + <ItemLink id="mekanism:basic_thermodynamic_conductor" /> | Mekanism's default |
 | <ItemLink id="fabcore:energy_input_hatch" /> | <ItemLink id="fabcore:steel_casing" /> + <ItemLink id="mekanism:basic_universal_cable" /> | 100,000 FE |
+| <ItemLink id="fabcore:advanced_item_input_hatch" /> | <ItemLink id="fabcore:aluminium_casing" /> + <ItemLink id="mekanism:advanced_logistical_transporter" /> | 9 slots |
+| <ItemLink id="fabcore:high_current_energy_input_hatch" /> | <ItemLink id="fabcore:titanium_casing" /> + <ItemLink id="mekanism:elite_universal_cable" /> | 50,000,000 FE |
 | <ItemLink id="fabcore:crude_fluid_input_hatch" /> | <ItemLink id="fabcore:riveted_iron_casing" /> + <ItemLink id="minecraft:bucket" /> | 1,000 mB |
 | <ItemLink id="fabcore:crude_chemical_input_hatch" /> | <ItemLink id="fabcore:riveted_iron_casing" /> + <ItemLink id="minecraft:glass" /> | 1,000 mB |
 
@@ -31,6 +34,18 @@ controller by hand; water, Compressed Air and steam go through the crude hatches
 steel. Chemical, heat and crude chemical hatches need Mekanism.
 
 The hatches that connect a machine to Applied Energistics 2 are on the page [ME Hatches](me_hatches.md).
+
+## The two bigger hatches
+
+- The <ItemLink id="fabcore:advanced_item_input_hatch" /> of stage 5 has nine slots, for machines with many ingredients
+  such as the [Assembler](../machines/assembler.md). A pipe can fill all nine slots with one ingredient, so limit what it
+  brings.
+- The <ItemLink id="fabcore:high_current_energy_input_hatch" /> of stage 6 takes 5,000,000 FE per tick; the plain
+  <ItemLink id="fabcore:energy_input_hatch" /> takes 10,000, less than the big machines of stage 7 draw. It fills its own store of
+  50,000,000 FE first, so keep the plain hatch where 10,000 FE per tick are enough. One
+  <ItemLink id="mekanism:ultimate_universal_cable" /> carries about 3,300,000 FE per tick: more needs a second cable.
+
+Fluids, chemicals and heat have one hatch size. If one hatch is not enough, use several.
 
 ## Input or output
 

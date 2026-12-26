@@ -45,16 +45,16 @@ Formed, the machine keeps its blocks. The Titanium Casing blocks join into one f
 
 - 2 input slots
 - 1 output slot
-- FE storage of 204 800 FE
+- FE storage of 6 553 600 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| 4 <ItemLink id="fabcore:coated_wafer" /> + <ItemLink id="fabcore:logic_photomask" /> (not used up) | 4 <ItemLink id="fabcore:exposed_wafer" /> (Logic) | 20 s | 1024 FE/t |
-| 4 <ItemLink id="fabcore:coated_wafer" /> + <ItemLink id="fabcore:memory_photomask" /> (not used up) | 4 <ItemLink id="fabcore:exposed_wafer" /> (Memory) | 20 s | 1024 FE/t |
-| 4 <ItemLink id="fabcore:coated_wafer" /> + <ItemLink id="fabcore:processor_photomask" /> (not used up) | 4 <ItemLink id="fabcore:exposed_wafer" /> (Processor) | 20 s | 1024 FE/t |
-| 4 <ItemLink id="fabcore:coated_wafer" /> + <ItemLink id="fabcore:quantum_photomask" /> (not used up) | 4 <ItemLink id="fabcore:exposed_wafer" /> (Quantum) | 20 s | 1024 FE/t |
+| 4 <ItemLink id="fabcore:coated_wafer" /> + <ItemLink id="fabcore:logic_photomask" /> (not used up) | 4 <ItemLink id="fabcore:exposed_wafer" /> (Logic) | 20 s | 32768 FE/t |
+| 4 <ItemLink id="fabcore:coated_wafer" /> + <ItemLink id="fabcore:memory_photomask" /> (not used up) | 4 <ItemLink id="fabcore:exposed_wafer" /> (Memory) | 20 s | 32768 FE/t |
+| 4 <ItemLink id="fabcore:coated_wafer" /> + <ItemLink id="fabcore:processor_photomask" /> (not used up) | 4 <ItemLink id="fabcore:exposed_wafer" /> (Processor) | 20 s | 32768 FE/t |
+| 4 <ItemLink id="fabcore:coated_wafer" /> + <ItemLink id="fabcore:quantum_photomask" /> (not used up) | 4 <ItemLink id="fabcore:exposed_wafer" /> (Quantum) | 20 s | 32768 FE/t |
 
 Before: [Spin Coater](spin_coater.md) · After: [Wet Bench](wet_bench.md)
 

@@ -46,16 +46,16 @@ Formed, the machine keeps its blocks. The Titanium Casing blocks join into one f
 - 2 input slots
 - 1 input gas tank of 16000 mB
 - 1 output slot
-- FE storage of 153 600 FE
+- FE storage of 4 915 200 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| 4 <ItemLink id="fabcore:doped_wafer" /> (Logic) + aluminium nugget + 10 mB Argon | 4 <ItemLink id="fabcore:metallized_wafer" /> (Logic) | 15 s | 768 FE/t |
-| 4 <ItemLink id="fabcore:doped_wafer" /> (Memory) + aluminium nugget + 10 mB Argon | 4 <ItemLink id="fabcore:metallized_wafer" /> (Memory) | 15 s | 768 FE/t |
-| 4 <ItemLink id="fabcore:doped_wafer" /> (Processor) + aluminium nugget + 10 mB Argon | 4 <ItemLink id="fabcore:metallized_wafer" /> (Processor) | 15 s | 768 FE/t |
-| 4 <ItemLink id="fabcore:doped_wafer" /> (Quantum) + aluminium nugget + 10 mB Argon | 4 <ItemLink id="fabcore:metallized_wafer" /> (Quantum) | 15 s | 768 FE/t |
+| 4 <ItemLink id="fabcore:doped_wafer" /> (Logic) + aluminium nugget + 10 mB Argon | 4 <ItemLink id="fabcore:metallized_wafer" /> (Logic) | 15 s | 24576 FE/t |
+| 4 <ItemLink id="fabcore:doped_wafer" /> (Memory) + aluminium nugget + 10 mB Argon | 4 <ItemLink id="fabcore:metallized_wafer" /> (Memory) | 15 s | 24576 FE/t |
+| 4 <ItemLink id="fabcore:doped_wafer" /> (Processor) + aluminium nugget + 10 mB Argon | 4 <ItemLink id="fabcore:metallized_wafer" /> (Processor) | 15 s | 24576 FE/t |
+| 4 <ItemLink id="fabcore:doped_wafer" /> (Quantum) + aluminium nugget + 10 mB Argon | 4 <ItemLink id="fabcore:metallized_wafer" /> (Quantum) | 15 s | 24576 FE/t |
 
 Before: [Ion Implanter](ion_implanter.md) · After: [Wafer Saw](wafer_saw.md)
 

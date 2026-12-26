@@ -70,14 +70,14 @@ around the outside, and each block keeps its own pattern. The controller in fron
 - 1 input tank of 8000 mB for titanium tetrachloride
 - 1 gas tank of 16 000 mB for argon
 - 2 output slots
-- FE storage of 51 200 FE
+- FE storage of 409 600 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| 500 mB Titanium Tetrachloride + 2 <ItemLink id="fabcore:magnesium_ingot" /> + 100 mB Argon | <ItemLink id="fabcore:titanium_sponge" />, 2 <ItemLink id="fabcore:magnesium_chloride" /> | 20 s | 256 FE/t |
-| <ItemLink id="mekanism:yellow_cake_uranium" /> + 2 <ItemLink id="fabcore:magnesium_ingot" /> | <ItemLink id="ftbmaterials:uranium_ingot" /> | 20 s | 256 FE/t |
+| 500 mB Titanium Tetrachloride + 2 <ItemLink id="fabcore:magnesium_ingot" /> + 100 mB Argon | <ItemLink id="fabcore:titanium_sponge" />, 2 <ItemLink id="fabcore:magnesium_chloride" /> | 20 s | 2048 FE/t |
+| <ItemLink id="mekanism:yellow_cake_uranium" /> + 2 <ItemLink id="fabcore:magnesium_ingot" /> | <ItemLink id="ftbmaterials:uranium_ingot" /> | 20 s | 2048 FE/t |
 
 Put the magnesium chloride back into the [Electrolytic Cell](electrolytic_cell.md) to get magnesium and chlorine again.
 

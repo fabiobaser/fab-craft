@@ -71,7 +71,8 @@ public class CoalTarGameTests {
             MBDMultiblockMachine machine = (MBDMultiblockMachine) IMachine.ofMachine(helper.getLevel(), pos).orElseThrow();
             helper.assertTrue(machine.isFormed(), "The Leaching Plant does not form");
             var energy = traits(machine, ForgeEnergyCapabilityTrait.class).findFirst().orElseThrow().storage;
-            energy.receiveEnergy(Integer.MAX_VALUE, false);
+            // the recipe needs more than the storage holds, so the power keeps coming like from a cable
+            MachineBatch.feed(helper, energy, Integer.MAX_VALUE, 20, 9);
             var gases = traits(machine, ChemicalTankCapabilityTrait.class).findFirst().orElseThrow().storages;
             gases[0].setStack(new ChemicalStack(MekanismAPI.CHEMICAL_REGISTRY.wrapAsHolder(
                     MekanismAPI.CHEMICAL_REGISTRY.get(ResourceLocation.parse(gas))), amount));

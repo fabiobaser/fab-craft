@@ -57,18 +57,18 @@ around the outside, and each block keeps its own pattern. The controller in fron
 
 - 1 input slot
 - 1 output slot
-- FE storage of 50 000 FE
+- FE storage of 204 800 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| <ItemLink id="ftbmaterials:steel_ingot" /> | <ItemLink id="ftbmaterials:steel_plate" /> | 4 s | 128 FE/t |
-| <ItemLink id="ftbmaterials:aluminum_ingot" /> | <ItemLink id="ftbmaterials:aluminum_plate" /> | 3 s | 128 FE/t |
-| <ItemLink id="ftbmaterials:titanium_ingot" /> | <ItemLink id="ftbmaterials:titanium_plate" /> | 6 s | 128 FE/t |
-| <ItemLink id="ftbmaterials:steel_rod" /> | 2 <ItemLink id="ftbmaterials:steel_wire" /> | 4 s | 96 FE/t |
-| <ItemLink id="ftbmaterials:aluminum_rod" /> | 2 <ItemLink id="ftbmaterials:aluminum_wire" /> | 3 s | 96 FE/t |
-| <ItemLink id="ftbmaterials:titanium_rod" /> | 2 <ItemLink id="ftbmaterials:titanium_wire" /> | 6 s | 96 FE/t |
+| <ItemLink id="ftbmaterials:steel_ingot" /> | <ItemLink id="ftbmaterials:steel_plate" /> | 4 s | 1024 FE/t |
+| <ItemLink id="ftbmaterials:aluminum_ingot" /> | <ItemLink id="ftbmaterials:aluminum_plate" /> | 3 s | 1024 FE/t |
+| <ItemLink id="ftbmaterials:titanium_ingot" /> | <ItemLink id="ftbmaterials:titanium_plate" /> | 6 s | 1024 FE/t |
+| <ItemLink id="ftbmaterials:steel_rod" /> | 2 <ItemLink id="ftbmaterials:steel_wire" /> | 4 s | 768 FE/t |
+| <ItemLink id="ftbmaterials:aluminum_rod" /> | 2 <ItemLink id="ftbmaterials:aluminum_wire" /> | 3 s | 768 FE/t |
+| <ItemLink id="ftbmaterials:titanium_rod" /> | 2 <ItemLink id="ftbmaterials:titanium_wire" /> | 6 s | 768 FE/t |
 
 Before: [Vacuum Remelter](vacuum_remelter.md), [Bessemer Converter](bessemer_converter.md), [Electrolytic Cell](electrolytic_cell.md)
 

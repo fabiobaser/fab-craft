@@ -19,6 +19,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
@@ -95,6 +96,17 @@ final class MachineBatch {
             helper.assertTrue(BuiltInRegistries.ITEM.containsKey(id), "No item " + id);
             traits(machine, ItemSlotCapabilityTrait.class).findFirst().orElseThrow().storage
                     .setStackInSlot(next[2]++, new ItemStack(BuiltInRegistries.ITEM.get(id), amount));
+        }
+    }
+
+    /**
+     * Gives the storage power every {@code interval} ticks from now on. Each step plans the next one: planning them all
+     * at once from inside a planned step can crash the game test, whose list of steps then grows while it is read.
+     */
+    static void feed(GameTestHelper helper, IEnergyStorage storage, int amount, int interval, int times) {
+        storage.receiveEnergy(amount, false);
+        if (times > 1) {
+            helper.runAfterDelay(interval, () -> feed(helper, storage, amount, interval, times - 1));
         }
     }
 

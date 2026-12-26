@@ -80,7 +80,7 @@ the outside, and each block keeps its own pattern. The controller in front shows
 |---|---|---|---|
 | 2 <ItemLink id="fabcore:alumina" /> + <ItemLink id="ftbmaterials:graphite_ingot" /> | 2 <ItemLink id="ftbmaterials:aluminum_ingot" /> | 10 s | 512 FE/t |
 | <ItemLink id="fabcore:magnesium_chloride" /> | <ItemLink id="fabcore:magnesium_ingot" />, 500 mB Chlorine | 8 s | 384 FE/t |
-| 1000 mB Copper Sulfate | <ItemLink id="minecraft:copper_ingot" />, 250 mB Sulfuric Acid | 10 s | 256 FE/t |
+| 1000 mB Copper Sulfate | <ItemLink id="minecraft:copper_ingot" />, 250 mB Sulfuric Acid | 10 s | 2048 FE/t |
 
 The magnesium goes to the [Kroll Reactor](kroll_reactor.md) and the chlorine to the [Chlorinator](chlorinator.md). The
 Kroll Reactor gives the magnesium chloride back.

@@ -58,13 +58,13 @@ around the outside, and each block keeps its own pattern. The controller in fron
 
 - 1 input tank of 8000 mB for Compressed Air
 - 2 output gas tanks of 16 000 mB for oxygen and argon
-- FE storage of 51 200 FE
+- FE storage of 409 600 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| 1000 mB Compressed Air | 200 mB Oxygen, 50 mB Argon | 10 s | 256 FE/t |
+| 1000 mB Compressed Air | 200 mB Oxygen, 50 mB Argon | 10 s | 2048 FE/t |
 
 One Air Separator makes as much argon as one Kroll Reactor uses, and takes half of the air of one Blowing Engine.
 
