@@ -24,6 +24,12 @@
 			x: 7.5d
 			y: 7.5d
 		}
+		{
+			id: "58A0EACB731019B2"
+			linked_quest: "2B9D04AEBED93EB2"
+			x: 31.0d
+			y: 0.5d
+		}
 	]
 	quests: [
 		{
@@ -857,6 +863,8 @@
 			dependencies: [
 				"18C591CB9222A5A5"
 				"6331A6E1BAC71E46"
+				"33187E310CE23EF8"
+				"2B9D04AEBED93EB2"
 			]
 			icon: {
 				id: "minecraft:copper_block"
@@ -895,6 +903,29 @@
 			}]
 			x: 33.5d
 			y: 3.0d
+		}
+		{
+			dependencies: ["18C591CB9222A5A5"]
+			icon: {
+				id: "twilightforest:hydra_trophy"
+			}
+			id: "33187E310CE23EF8"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "14A98D78A99F1BCC"
+				type: "xp"
+				xp: 300
+			}]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [{
+				advancement: "fabcraft:expedition/phase_2"
+				criterion: ""
+				id: "71A9687A3BE4B814"
+				type: "advancement"
+			}]
+			x: 31.0d
+			y: 5.5d
 		}
 	]
 }

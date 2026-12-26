@@ -36,6 +36,18 @@
 			x: 14.0d
 			y: 4.0d
 		}
+		{
+			id: "3CC9BB652158AFBE"
+			linked_quest: "3461368D5109289E"
+			x: 22.5d
+			y: -7.5d
+		}
+		{
+			id: "737D13AC89CD4E9E"
+			linked_quest: "7776F4C2DF082E55"
+			x: 37.5d
+			y: 0.0d
+		}
 	]
 	quests: [
 		{
@@ -387,7 +399,10 @@
 			y: -2.5d
 		}
 		{
-			dependencies: ["1684E3FD9F047175"]
+			dependencies: [
+				"1684E3FD9F047175"
+				"1402E30D3DCE6296"
+			]
 			id: "1FF22DD368C0C581"
 			quest_enhance_disable_scroll_paging: false
 			rewards: [{
@@ -1046,7 +1061,11 @@
 			y: -2.5d
 		}
 		{
-			dependencies: ["683D9CBB094AEB2B"]
+			dependencies: [
+				"683D9CBB094AEB2B"
+				"728D28A4CE484978"
+				"7776F4C2DF082E55"
+			]
 			icon: {
 				id: "minecraft:redstone_lamp"
 			}
@@ -1082,6 +1101,51 @@
 			}]
 			x: 40.0d
 			y: -2.5d
+		}
+		{
+			dependencies: ["3461368D5109289E"]
+			icon: {
+				id: "minecraft:breeze_rod"
+			}
+			id: "1402E30D3DCE6296"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "3BEF80FC70D70567"
+				type: "xp"
+				xp: 100
+			}]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [{
+				id: "1ACCDE72523A3A84"
+				item: { count: 1, id: "minecraft:breeze_rod" }
+				type: "item"
+			}]
+			x: 22.5d
+			y: -5.0d
+		}
+		{
+			dependencies: ["683D9CBB094AEB2B"]
+			icon: {
+				id: "twilightforest:naga_trophy"
+			}
+			id: "728D28A4CE484978"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "1C3E8666DB5395B8"
+				type: "xp"
+				xp: 200
+			}]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [{
+				advancement: "fabcraft:expedition/phase_1"
+				criterion: ""
+				id: "333BCDD08EEDC75B"
+				type: "advancement"
+			}]
+			x: 37.5d
+			y: -5.0d
 		}
 	]
 }

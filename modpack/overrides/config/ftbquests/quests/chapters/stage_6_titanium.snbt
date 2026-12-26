@@ -58,6 +58,12 @@
 			x: -3.0d
 			y: -14.0d
 		}
+		{
+			id: "6A7785D01D972EF7"
+			linked_quest: "2C7D9A6FB2630135"
+			x: 32.0d
+			y: -1.5d
+		}
 	]
 	quests: [
 		{
@@ -1168,6 +1174,8 @@
 			dependencies: [
 				"5E2C7A90D3B1648F"
 				"53F174A1BE9922FE"
+				"310518D9F4B4AFCB"
+				"2C7D9A6FB2630135"
 			]
 			icon: {
 				id: "fabcore:titanium_casing"
@@ -1206,6 +1214,29 @@
 			}]
 			x: 34.5d
 			y: -4.0d
+		}
+		{
+			dependencies: ["53F174A1BE9922FE"]
+			icon: {
+				id: "cataclysm:monstrous_horn"
+			}
+			id: "310518D9F4B4AFCB"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "2AC73D9BC44C0068"
+				type: "xp"
+				xp: 400
+			}]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [{
+				advancement: "fabcraft:expedition/phase_3"
+				criterion: ""
+				id: "10C26ADD143D0674"
+				type: "advancement"
+			}]
+			x: 32.0d
+			y: -6.5d
 		}
 	]
 }

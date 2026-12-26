@@ -48,6 +48,12 @@
 			x: 36.5d
 			y: -2.5d
 		}
+		{
+			id: "2E833EB70BB33DF8"
+			linked_quest: "5B48E77405BF9122"
+			x: 65.0d
+			y: 2.5d
+		}
 	]
 	quests: [
 		{
@@ -1092,6 +1098,8 @@
 			dependencies: [
 				"7BF128685580AF65"
 				"68C3A7195E0B2D4F"
+				"2993072891452B1B"
+				"5B48E77405BF9122"
 			]
 			icon: {
 				id: "fabcore:orbital_anchor"
@@ -1136,6 +1144,29 @@
 			}]
 			x: 68.0d
 			y: 0.0d
+		}
+		{
+			dependencies: ["68C3A7195E0B2D4F"]
+			icon: {
+				id: "remnant_bosses:crypt_sigil"
+			}
+			id: "2993072891452B1B"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [{
+				id: "4E963D18CCB80B7A"
+				type: "xp"
+				xp: 600
+			}]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [{
+				advancement: "fabcraft:expedition/phase_4"
+				criterion: ""
+				id: "5102DE4D46502D73"
+				type: "advancement"
+			}]
+			x: 65.0d
+			y: -2.5d
 		}
 	]
 }
