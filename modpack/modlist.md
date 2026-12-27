@@ -84,6 +84,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Entropy Lib/Cosmic Entropy](https://www.curseforge.com/minecraft/mc-mods/entropy-lib) | cosmicentropy-neoforge-1.21.1-0.0.4.jar |
 | [Epic Death Screen](https://www.curseforge.com/minecraft/mc-mods/epic-death-screen) | epicdeathscreen-neoforge-1.21.1-1.1.0-beta.2.jar |
 | [Explorer's Compass](https://www.curseforge.com/minecraft/mc-mods/explorers-compass) | ExplorersCompass-1.21.1-3.4.0-neoforge.jar |
+| [Exposure](https://www.curseforge.com/minecraft/mc-mods/exposure) | exposure-neoforge-1.21.1-1.9.21.jar |
 | [ExtendedAE](https://www.curseforge.com/minecraft/mc-mods/ex-pattern-provider) | ExtendedAE-1.21-2.2.44-neoforge.jar |
 | [FancyMenu](https://www.curseforge.com/minecraft/mc-mods/fancymenu) | fancymenu_neoforge_3.11.2_MC_1.21.1.jar |
 | [Farmer's Delight](https://www.curseforge.com/minecraft/mc-mods/farmers-delight) | FarmersDelight-1.21.1-1.3.4.jar |

@@ -1,0 +1,1056 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "survey"
+	group: "79022B624E8D35AB"
+	icon: {
+		id: "exposure:camera"
+	}
+	id: "67A07F21C336910F"
+	images: [ ]
+	order_index: 3
+	quest_enhance_decorative_lines: [ ]
+	quest_enhance_hidden_dependency_lines: [ ]
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "exposure:camera"
+			}
+			id: "583D9CBB094AEB2B"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					count: 8
+					id: "3D21395B0B77CA00"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+				}
+				{
+					amount: 10L
+					id: "6E13BF0FA451AD4C"
+					type: "currency"
+				}
+			]
+			shape: "circle"
+			size: 1.5d
+			tasks: [
+				{
+					id: "50027F869B9C6CD5"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["583D9CBB094AEB2B"]
+			id: "1DB16C292F47DB50"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					count: 4
+					id: "559CD7E81E4D2391"
+					item: {
+						count: 1
+						id: "minecraft:gunpowder"
+					}
+					type: "item"
+				}
+				{
+					amount: 10L
+					id: "30437C7BD23445BC"
+					type: "currency"
+				}
+			]
+			tasks: [
+				{
+					id: "2776C61ECB4CEAAE"
+					item: {
+						count: 1
+						id: "exposure:camera"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1DB16C292F47DB50"]
+			id: "11CDD9FC888A6BDE"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					count: 4
+					id: "7594ED29A4CF7990"
+					item: {
+						count: 1
+						id: "minecraft:dried_kelp"
+					}
+					type: "item"
+				}
+				{
+					amount: 10L
+					id: "4FF6593D2BC3CDF4"
+					type: "currency"
+				}
+			]
+			tasks: [
+				{
+					id: "784F32812570BB19"
+					item: {
+						count: 1
+						id: "exposure:black_and_white_film"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["11CDD9FC888A6BDE"]
+			icon: {
+				id: "exposure:camera"
+			}
+			id: "66574865D10402C4"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "182219F6C5CFFEA3"
+					item: {
+						count: 1
+						id: "exposure:black_and_white_film"
+					}
+					type: "item"
+				}
+				{
+					amount: 10L
+					id: "777E4C3762B92594"
+					type: "currency"
+				}
+			]
+			tasks: [
+				{
+					advancement: "exposure:adventure/exposure"
+					criterion: ""
+					id: "38179E85EBDA7D10"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["66574865D10402C4"]
+			id: "4D024417C8A30409"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					count: 8
+					id: "4297DE66D721FD30"
+					item: {
+						count: 1
+						id: "minecraft:paper"
+					}
+					type: "item"
+				}
+				{
+					amount: 10L
+					id: "18CCFE28961A4BC3"
+					type: "currency"
+				}
+			]
+			tasks: [
+				{
+					id: "693F874A1A3FA85B"
+					item: {
+						count: 1
+						id: "exposure:developed_black_and_white_film"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["4D024417C8A30409"]
+			id: "3B7A662507BCE6C7"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					count: 4
+					id: "500FB1032E92AAA2"
+					item: {
+						count: 1
+						id: "minecraft:cyan_dye"
+					}
+					type: "item"
+				}
+				{
+					amount: 10L
+					id: "5E037893A3AB1035"
+					type: "currency"
+				}
+			]
+			tasks: [
+				{
+					id: "564BF975E42FB696"
+					item: {
+						count: 1
+						id: "exposure:developed_color_film"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -8.5d
+		}
+		{
+			dependencies: ["4D024417C8A30409"]
+			id: "5BBA28F218A65791"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					count: 8
+					id: "7ABD80D47FBD1493"
+					item: {
+						count: 1
+						id: "minecraft:black_dye"
+					}
+					type: "item"
+				}
+				{
+					amount: 10L
+					id: "543B11A7533B7F73"
+					type: "currency"
+				}
+			]
+			tasks: [
+				{
+					id: "7A477DC870C4FFFE"
+					item: {
+						count: 1
+						id: "exposure:lightroom"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["5BBA28F218A65791"]
+			icon: {
+				id: "exposure:photograph"
+			}
+			id: "2FCFD1C3950B0B42"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "6A930CDE442EE369"
+					item: {
+						count: 1
+						id: "minecraft:phantom_membrane"
+					}
+					type: "item"
+				}
+				{
+					amount: 10L
+					id: "24889497B10E3D3B"
+					type: "currency"
+				}
+			]
+			tasks: [
+				{
+					advancement: "exposure:adventure/moment_in_time"
+					criterion: ""
+					id: "3972CA52E4549BE8"
+					type: "advancement"
+				}
+			]
+			x: 12.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["2FCFD1C3950B0B42"]
+			id: "6848910C6F33D8E1"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					count: 16
+					id: "740662D0D161F1FD"
+					item: {
+						count: 1
+						id: "minecraft:paper"
+					}
+					type: "item"
+				}
+				{
+					amount: 20L
+					id: "3A81E661921BC09A"
+					type: "currency"
+				}
+			]
+			tasks: [
+				{
+					id: "26FE464F4989AED9"
+					item: {
+						count: 1
+						id: "exposure:album"
+					}
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["66574865D10402C4"]
+			icon: {
+				id: "minecraft:bell"
+			}
+			id: "380078054254B2D9"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "6EF16FE1B41A6C88"
+					item: {
+						count: 1
+						id: "exposure:black_and_white_film"
+					}
+					type: "item"
+				}
+				{
+					amount: 20L
+					id: "38CE48B12A10F555"
+					type: "currency"
+				}
+				{
+					id: "4DDB32D42AB48109"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "fabcraft:survey/village"
+					criterion: ""
+					id: "391687F2E27EF932"
+					type: "advancement"
+				}
+			]
+			x: 8.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["380078054254B2D9"]
+			icon: {
+				id: "mekanismdieselgenerators:refinery"
+			}
+			id: "79DE979D574BF168"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "43AF427F622B76CA"
+					item: {
+						count: 1
+						id: "exposure:black_and_white_film"
+					}
+					type: "item"
+				}
+				{
+					amount: 20L
+					id: "46359AC7A654C1F8"
+					type: "currency"
+				}
+				{
+					id: "1F6C22946142422D"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "fabcraft:survey/refinery"
+					criterion: ""
+					id: "5A5792045A5C1B94"
+					type: "advancement"
+				}
+			]
+			x: 11.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["380078054254B2D9"]
+			icon: {
+				id: "minecraft:trial_spawner"
+			}
+			id: "6099F3002A4A1ACE"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "102E241F5D2117FD"
+					item: {
+						count: 1
+						id: "exposure:black_and_white_film"
+					}
+					type: "item"
+				}
+				{
+					amount: 20L
+					id: "75A47AD8FAE02686"
+					type: "currency"
+				}
+				{
+					id: "48156B50A001F4E2"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "fabcraft:survey/trial_chambers"
+					criterion: ""
+					id: "5722FA32407EF567"
+					type: "advancement"
+				}
+			]
+			x: 11.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["380078054254B2D9"]
+			icon: {
+				id: "cataclysm:desert_eye"
+			}
+			id: "4FEA1DD8A9A118DF"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "587FEF6CE0C8F8C1"
+					item: {
+						count: 1
+						id: "exposure:black_and_white_film"
+					}
+					type: "item"
+				}
+				{
+					amount: 20L
+					id: "28F43401340E69ED"
+					type: "currency"
+				}
+				{
+					id: "5707C06276B5001F"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "fabcraft:survey/cursed_pyramid"
+					criterion: ""
+					id: "4665B58076AAB25F"
+					type: "advancement"
+				}
+			]
+			x: 11.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["380078054254B2D9"]
+			icon: {
+				id: "cataclysm:cursed_eye"
+			}
+			id: "5613C7D3175D915F"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "42D193C881C32A58"
+					item: {
+						count: 1
+						id: "exposure:black_and_white_film"
+					}
+					type: "item"
+				}
+				{
+					amount: 20L
+					id: "378D581761036B1D"
+					type: "currency"
+				}
+				{
+					id: "4665DE60E8EE6DE5"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "fabcraft:survey/frosted_prison"
+					criterion: ""
+					id: "6CBB6EE6F1627FBB"
+					type: "advancement"
+				}
+			]
+			x: 11.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["380078054254B2D9"]
+			icon: {
+				id: "cataclysm:flame_eye"
+			}
+			id: "60810D622D7D2BD7"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "5C58973273A60E3C"
+					item: {
+						count: 1
+						id: "exposure:black_and_white_film"
+					}
+					type: "item"
+				}
+				{
+					amount: 20L
+					id: "3611AD237AAF9A2E"
+					type: "currency"
+				}
+				{
+					id: "5A2C252713269C37"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "fabcraft:survey/nether"
+					criterion: ""
+					id: "7C35781CD8064ADF"
+					type: "advancement"
+				}
+			]
+			x: 11.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["380078054254B2D9"]
+			icon: {
+				id: "twilightforest:naga_trophy"
+			}
+			id: "498AF87BAF9091FF"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "6C3851242DC4A888"
+					item: {
+						count: 1
+						id: "exposure:black_and_white_film"
+					}
+					type: "item"
+				}
+				{
+					amount: 20L
+					id: "57A8CCEFDB11D400"
+					type: "currency"
+				}
+				{
+					id: "70C24C04C917EC00"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "fabcraft:survey/naga_courtyard"
+					criterion: ""
+					id: "42890B1F8CC16068"
+					type: "advancement"
+				}
+			]
+			x: 11.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["498AF87BAF9091FF"]
+			icon: {
+				id: "twilightforest:lich_trophy"
+			}
+			id: "16CE2EDD81C80EDF"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "728D1A34181FB7EF"
+					item: {
+						count: 1
+						id: "exposure:black_and_white_film"
+					}
+					type: "item"
+				}
+				{
+					amount: 20L
+					id: "640649393B8FBABD"
+					type: "currency"
+				}
+				{
+					id: "18BA3440D86250ED"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "fabcraft:survey/lich_tower"
+					criterion: ""
+					id: "4AA26E52670DB266"
+					type: "advancement"
+				}
+			]
+			x: 13.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["16CE2EDD81C80EDF"]
+			icon: {
+				id: "twilightforest:ur_ghast_trophy"
+			}
+			id: "35595EC7C2352A60"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "3FD403F341822276"
+					item: {
+						count: 1
+						id: "exposure:black_and_white_film"
+					}
+					type: "item"
+				}
+				{
+					amount: 20L
+					id: "613BC4BB2122A801"
+					type: "currency"
+				}
+				{
+					id: "2416C65FB91988B2"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "fabcraft:survey/twilight_strongholds"
+					criterion: ""
+					id: "2C478B5F3C6AD63D"
+					type: "advancement"
+				}
+			]
+			x: 15.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["380078054254B2D9"]
+			icon: {
+				id: "remnant_bosses:eclipse_shard"
+			}
+			id: "376C25A989B02833"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "74ADF8A8920A23C3"
+					item: {
+						count: 1
+						id: "exposure:black_and_white_film"
+					}
+					type: "item"
+				}
+				{
+					amount: 20L
+					id: "35A4B032115D6EE1"
+					type: "currency"
+				}
+				{
+					id: "7D358822AE995A38"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "fabcraft:survey/eclipsed_realm"
+					criterion: ""
+					id: "4CF794316C0F6F37"
+					type: "advancement"
+				}
+			]
+			x: 11.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["66574865D10402C4"]
+			icon: {
+				id: "minecraft:acacia_sapling"
+			}
+			id: "49998D76ED9F6664"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "16DAE37932055156"
+					item: {
+						count: 1
+						id: "exposure:black_and_white_film"
+					}
+					type: "item"
+				}
+				{
+					amount: 20L
+					id: "4007951E521F3FBA"
+					type: "currency"
+				}
+			]
+			tasks: [
+				{
+					advancement: "fabcraft:survey/elephant"
+					criterion: ""
+					id: "58504C32F92461AE"
+					type: "advancement"
+				}
+				{
+					advancement: "fabcraft:survey/giraffe"
+					criterion: ""
+					id: "35ED7008E01DE7F6"
+					type: "advancement"
+				}
+			]
+			x: 8.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["49998D76ED9F6664"]
+			icon: {
+				id: "minecraft:bone"
+			}
+			id: "1500641EB2129148"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "46D7294B8B3303DC"
+					item: {
+						count: 1
+						id: "exposure:black_and_white_film"
+					}
+					type: "item"
+				}
+				{
+					amount: 20L
+					id: "3B37C6BBF82E8CBF"
+					type: "currency"
+				}
+			]
+			tasks: [
+				{
+					advancement: "fabcraft:survey/predator"
+					criterion: ""
+					id: "2ADC1C94CB186142"
+					type: "advancement"
+				}
+			]
+			x: 11.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["49998D76ED9F6664"]
+			icon: {
+				id: "minecraft:heart_of_the_sea"
+			}
+			id: "42195FB90C6E4BC8"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "1E485E756CC75B7A"
+					item: {
+						count: 1
+						id: "exposure:black_and_white_film"
+					}
+					type: "item"
+				}
+				{
+					amount: 20L
+					id: "225EED6877DF9F01"
+					type: "currency"
+				}
+			]
+			tasks: [
+				{
+					advancement: "fabcraft:survey/whale"
+					criterion: ""
+					id: "2F839CE265203FF0"
+					type: "advancement"
+				}
+			]
+			x: 11.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["49998D76ED9F6664"]
+			icon: {
+				id: "bookofdragons:book_of_dragons"
+			}
+			id: "7A703C2E6097A591"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "3983EDCE2D7E6352"
+					item: {
+						count: 1
+						id: "exposure:black_and_white_film"
+					}
+					type: "item"
+				}
+				{
+					amount: 20L
+					id: "1A3BD3D2F59FD511"
+					type: "currency"
+				}
+				{
+					id: "132C7D748B91A11B"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "fabcraft:survey/dragon"
+					criterion: ""
+					id: "4CE56ADEC97D0A79"
+					type: "advancement"
+				}
+			]
+			x: 11.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["7A703C2E6097A591"]
+			icon: {
+				id: "minecraft:ender_eye"
+			}
+			id: "72DF9F8107AE3F01"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "183EA7168F46D164"
+					item: {
+						count: 1
+						id: "exposure:black_and_white_film"
+					}
+					type: "item"
+				}
+				{
+					amount: 40L
+					id: "33B8D5A39D06142D"
+					type: "currency"
+				}
+				{
+					id: "5AABD90281343649"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "fabcraft:survey/night_fury"
+					criterion: ""
+					id: "336FDBA75D253F29"
+					type: "advancement"
+				}
+			]
+			x: 13.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["1500641EB2129148"]
+			icon: {
+				id: "minecraft:wither_skeleton_skull"
+			}
+			id: "24AB4315AA97D48D"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					count: 8
+					id: "157E7DA9D28E11AA"
+					item: {
+						count: 1
+						id: "minecraft:golden_carrot"
+					}
+					type: "item"
+				}
+				{
+					amount: 40L
+					id: "43BDC793BE4A8C2D"
+					type: "currency"
+				}
+				{
+					id: "2B272066D35C9F81"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "fabcraft:survey/boss"
+					criterion: ""
+					id: "17E069AB32840E7C"
+					type: "advancement"
+				}
+			]
+			x: 13.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"6848910C6F33D8E1"
+				"79DE979D574BF168"
+				"6099F3002A4A1ACE"
+				"4FEA1DD8A9A118DF"
+				"5613C7D3175D915F"
+				"60810D622D7D2BD7"
+				"35595EC7C2352A60"
+				"376C25A989B02833"
+				"1500641EB2129148"
+				"42195FB90C6E4BC8"
+				"7A703C2E6097A591"
+			]
+			hide_dependency_lines: true
+			icon: {
+				id: "exposure:signed_album"
+			}
+			id: "74E79771D3ED9C1A"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "4A7E8FDF8330BA44"
+					item: {
+						count: 1
+						id: "minecraft:spyglass"
+					}
+					type: "item"
+				}
+				{
+					amount: 40L
+					id: "3318A70229F9DDEC"
+					type: "currency"
+				}
+				{
+					id: "3095401E20981FEB"
+					item: {
+						components: {
+							"ftbquests:loot_crate": "expedition"
+						}
+						count: 1
+						id: "ftbquests:lootcrate"
+					}
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "78A918E0E0174B45"
+					item: {
+						count: 1
+						id: "exposure:signed_album"
+					}
+					type: "item"
+				}
+			]
+			x: 18.0d
+			y: 0.0d
+		}
+	]
+}

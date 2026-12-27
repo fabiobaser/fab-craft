@@ -36,6 +36,6 @@ open it; sneak and use it to open the whole stack. Each crate holds three random
 | Steel | stage 4, power | coal, coke, redstone, iron, rubber |
 | Aluminium | stage 5 | steel, quartz, wire, simple components, rarely a diamond |
 | Titanium | stages 6 and 7 | aluminium, motors, gearboxes, pumps |
-| Expedition | magic, animals, gear and crops | food, arrows, torches, Ender Pearls, rarely a Totem of Undying |
+| Expedition | magic, animals, gear, crops and the survey | food, arrows, torches, Ender Pearls, rarely a Totem of Undying |
 
 The Vending Machine sells crates too.

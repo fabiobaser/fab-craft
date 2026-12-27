@@ -26,6 +26,14 @@ The FTB Quests files are in `modpack/overrides/config/ftbquests/quests`, the con
   - Offers of the stages 4–7 appear with the opening quest of their chapter (game stage `fabrica_stage_<n>`).
   - Prices and amounts.
 
+## Survey
+
+- Exposure (cameras and film) is in the pack, with an optional chapter Survey in the side chapters: the player photographs places and creatures for the archive (the user's idea, 2026-12-27: quests to photograph structures). No stage depends on it.
+- Each picture is an advancement without a display in `modpack/overrides/kubejs/data/fabcraft/advancement/survey/`, with Exposure's trigger `exposure:frame_exposed`. It fires when the shutter closes, so film need not be developed. The fields are `location_in_frame` and `entities_in_frame` (the mod's wiki writes `entity_in_frame`, which is wrong: the unknown field is ignored and every picture would count).
+- Exposure looks at five points of the picture, up to 100 blocks away, and asks which structure they lie in.
+- Claude's choices, **Open** until the user has played it: the list of places (mostly those of the [expeditions](stages.md#expeditions-and-magic)) and creatures, coins and crates, and that Exposure keeps its own recipes, which need iron.
+- **Open:** the camera with shaders, and the chapter in the game.
+
 ## Advancements
 
 Fabio wants advancements, because they steer the quests better than items do. What no item shows (a formed machine, a phase of the Orbital Anchor, the landing) is an advancement of Fab Core (`data/fabcore/advancement`), and the quest has an advancement task. How it is done is Claude's choice:
