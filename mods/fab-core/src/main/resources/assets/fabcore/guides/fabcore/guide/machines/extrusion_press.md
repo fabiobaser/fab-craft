@@ -9,11 +9,13 @@ item_ids:
 since: "0.10.0"
 since_sections:
   Crafting: "0.22.0"
+  Gears and blades: "0.36.0"
 ---
 
 # Extrusion Press
 
-The Extrusion Press presses ingots into rods (iron, steel, aluminium, titanium), and blocks of aluminium into aluminium profiles.
+The Extrusion Press presses ingots into rods, and blocks of aluminium into aluminium profiles. With a mould in it, it
+presses gears or blades.
 Metal flows like dough if you push hard enough. You have to push very hard.
 
 ## How it works
@@ -54,7 +56,7 @@ the outside, and each block keeps its own pattern. The controller in front shows
 
 ## Inputs and outputs
 
-- 1 input slot
+- 2 input slots, one of them for a mould
 - 1 output slot
 - FE storage of 50 000 FE
 
@@ -67,5 +69,24 @@ the outside, and each block keeps its own pattern. The controller in front shows
 | <ItemLink id="ftbmaterials:steel_ingot" /> | 2 <ItemLink id="ftbmaterials:steel_rod" /> | 4 s | 128 FE/t |
 | <ItemLink id="ftbmaterials:aluminum_ingot" /> | 2 <ItemLink id="ftbmaterials:aluminum_rod" /> | 3 s | 128 FE/t |
 | <ItemLink id="ftbmaterials:titanium_ingot" /> | 2 <ItemLink id="ftbmaterials:titanium_rod" /> | 6 s | 1024 FE/t |
+| <ItemLink id="minecraft:copper_ingot" /> | 2 <ItemLink id="ftbmaterials:copper_rod" /> | 3 s | 128 FE/t |
+| <ItemLink id="ftbmaterials:bronze_ingot" /> | 2 <ItemLink id="ftbmaterials:bronze_rod" /> | 3 s | 128 FE/t |
+| 4 <ItemLink id="minecraft:copper_ingot" /> + <ItemLink id="fabcore:gear_mould" /> (not used up) | <ItemLink id="ftbmaterials:copper_gear" /> | 8 s | 128 FE/t |
+| 2 <ItemLink id="minecraft:copper_ingot" /> + <ItemLink id="fabcore:blade_mould" /> (not used up) | <ItemLink id="ftbmaterials:copper_blade" /> | 4 s | 128 FE/t |
+| 4 <ItemLink id="ftbmaterials:bronze_ingot" /> + <ItemLink id="fabcore:gear_mould" /> (not used up) | <ItemLink id="ftbmaterials:bronze_gear" /> | 8 s | 128 FE/t |
+| 2 <ItemLink id="ftbmaterials:bronze_ingot" /> + <ItemLink id="fabcore:blade_mould" /> (not used up) | <ItemLink id="ftbmaterials:bronze_blade" /> | 4 s | 128 FE/t |
+| 4 <ItemLink id="minecraft:iron_ingot" /> + <ItemLink id="fabcore:gear_mould" /> (not used up) | <ItemLink id="ftbmaterials:iron_gear" /> | 8 s | 128 FE/t |
+| 2 <ItemLink id="minecraft:iron_ingot" /> + <ItemLink id="fabcore:blade_mould" /> (not used up) | <ItemLink id="ftbmaterials:iron_blade" /> | 4 s | 128 FE/t |
+| 4 <ItemLink id="ftbmaterials:steel_ingot" /> + <ItemLink id="fabcore:gear_mould" /> (not used up) | <ItemLink id="ftbmaterials:steel_gear" /> | 8 s | 128 FE/t |
+| 4 <ItemLink id="ftbmaterials:aluminum_ingot" /> + <ItemLink id="fabcore:gear_mould" /> (not used up) | <ItemLink id="ftbmaterials:aluminum_gear" /> | 8 s | 128 FE/t |
+| 2 <ItemLink id="ftbmaterials:aluminum_ingot" /> + <ItemLink id="fabcore:blade_mould" /> (not used up) | <ItemLink id="ftbmaterials:aluminum_blade" /> | 4 s | 128 FE/t |
+| 4 <ItemLink id="ftbmaterials:titanium_ingot" /> + <ItemLink id="fabcore:gear_mould" /> (not used up) | <ItemLink id="ftbmaterials:titanium_gear" /> | 8 s | 1024 FE/t |
+| 2 <ItemLink id="ftbmaterials:titanium_ingot" /> + <ItemLink id="fabcore:blade_mould" /> (not used up) | <ItemLink id="ftbmaterials:titanium_blade" /> | 4 s | 1024 FE/t |
+
+## Gears and blades
+
+Put a <ItemLink id="fabcore:gear_mould" /> or a <ItemLink id="fabcore:blade_mould" /> into the press next to the ingots. The mould stays in
+the machine and does not wear out. While a mould is in it, the press makes only what the mould shapes: it waits for enough
+ingots and makes no rods or profiles. Take the mould out for those, or build a second press.
 
 Before: [Electrolytic Cell](electrolytic_cell.md)

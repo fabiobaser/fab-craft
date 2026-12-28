@@ -305,6 +305,8 @@ HATCHES = {'item': 'steel', 'fluid': 'steel', 'chemical': 'steel', 'heat': 'stee
            'advanced_item': 'aluminium', 'high_current_energy': 'titanium'}
 ME_HATCHES = {'me_interface': 'aluminium', 'me_pattern_provider': 'aluminium', 'me_output': 'aluminium',
               'me_stocking_input': 'aluminium'}
+# Fab Core's own hatches without a direction: circuits that make the machine faster (multiblock/Overclocking)
+OTHER_HATCHES = {'overclocking': 'aluminium'}
 HATCH_MATERIALS = ('riveted_iron', 'steel', 'aluminium', 'titanium')  # the casings of stages 4 to 7
 # The kind of trait of a hatch type whose trait is another type's
 TRAIT_KIND = {'crude_fluid': 'fluid', 'crude_chemical': 'chemical', 'advanced_item': 'item',
@@ -328,16 +330,28 @@ def hatch_name(kind, direction=None):
 
 
 def hatch_variants():
-    """(name, type, direction) of every hatch; direction None for the AE2 hatches."""
+    """(name, type, direction) of every hatch; direction None for the AE2 and the other hatches without one."""
     out = [(hatch_name(k, d), k, d) for k in HATCHES for d in ('input', 'output')]
-    return out + [(hatch_name(k), k, None) for k in ME_HATCHES]
+    return out + [(hatch_name(k), k, None) for k in (*ME_HATCHES, *OTHER_HATCHES)]
 
 
 def hatch_material(kind):
-    return HATCHES.get(kind) or ME_HATCHES[kind]
+    return {**HATCHES, **ME_HATCHES, **OTHER_HATCHES}[kind]
+
+
+def overclocking_trait():
+    """One slot for circuits, which takes no part in recipes."""
+    t = item_trait({'name': 'hatch', 'io': 'IN', 'slots': 1}, None)
+    t['recipeHandlerIO'] = S('NONE')
+    t['capabilityIO'] = io_sides('BOTH')
+    t['itemFilterSettings'] = C({'enable': B(True), '_enable': B(True), 'matchComponent': B(False), 'isWhitelist': B(True),
+                                 'filterItems': L(0, []), 'filterTags': L(8, [S('fabcore:overclocking_circuits')])})
+    return t
 
 
 def hatch_trait(kind, direction):
+    if kind == 'overclocking':
+        return overclocking_trait(), None
     trait = TRAIT_KIND.get(kind, kind)
     spec = dict(HATCH_TRAITS[kind], name='hatch', type=trait, io='IN' if direction != 'output' else 'OUT')
     if trait == 'energy' and direction == 'output':
@@ -408,8 +422,8 @@ class Generator:
         return resource('predicate', file)
 
     def hatch_predicates(self, stage=None):
-        """The predicates that let a casing position take a hatch: any hatch with a direction, and any AE2 hatch, as
-        many of each as the casings allow (decided). The same for every stage (stage is ignored). Hatches stay real blocks while formed (no proxy): they are
+        """The predicates that let a casing position take a hatch: any hatch with a direction, and any hatch without one
+        (in the file me_hatches: the AE2 hatches and the Overclocking Hatch), as many of each as the casings allow (decided). The same for every stage (stage is ignored). Hatches stay real blocks while formed (no proxy): they are
         parts with contents and a UI."""
         refs = []
         for file, names, max_count in (
@@ -440,7 +454,7 @@ class Generator:
         ps = d['partSettings']
         ps['recipeModifiers'] = C({'recipeModifiers': C({'uid': I(0), 'payload': L(10, [])})}) \
             if 'recipeModifiers' in ps['recipeModifiers'].v else C({'uid': I(0), 'payload': L(10, [])})
-        ps['canShare'] = B(True)
+        ps['canShare'] = B(kind != 'overclocking')  # its circuits serve one machine
         bp = d['blockProperties']
         bp['rotationState'] = S('NONE')
         bp['destroyTime'] = F(5.0)

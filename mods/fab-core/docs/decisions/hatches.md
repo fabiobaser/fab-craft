@@ -17,6 +17,7 @@ List, capacities and intervals: `data/fabcore/hatches/hatches.json` and the hatc
 - **ME Output Hatch** ([mockup](../design/me-output-hatch/README.md)): one storage cell slot; a recipe starts only if its outputs fit; everything the network takes moves every tick; the cell drops with its contents, also in creative mode. A machine with item and fluid products takes two.
 - **ME Stocking Input Hatch** ([mockup](../design/me-stocking-input-hatch/README.md)): 9 slots kept in stock from the network, input only, no ingredient in two slots, only the network fills it. Broken online everything returns; offline items drop and fluids are lost.
 - The ME Interface Hatch stays next to them.
+- **Overclocking Hatch** (Fabio's idea, numbers approved by Fabio on 2026-12-28): one slot for up to 64 circuits of one kind, which are not used up, each giving less than the one before. It replaces the thought of a hatch for parallel recipes. Only for machines that run on FE. Analog, Electronic, Digital and Quantum Circuit; full of them, a machine runs 2, 4, 8 and 16 times as fast. The power per tick triples with each doubling of the speed; ingredients and yield stay. One hatch per machine, not shared. All values are data (`overclocking/settings.json`).
 
 ## Planned
 
@@ -24,6 +25,7 @@ List, capacities and intervals: `data/fabcore/hatches/hatches.json` and the hatc
 
 ## Open
 
+- **Overclocking (Claude's choices, not yet played):** the recipe of the hatch; a second hatch in a machine does not stop it from forming, only the faster one counts; with too little power an overclocked machine may be slower than a plain one. Its texture and texts are not yet seen in game.
 - The recipe parts and capacities of the two bigger hatches are Claude's choice; their textures and screens are not yet seen in game.
 - Ring colours: item purple, fluid cyan, chemical yellow, energy green, heat orange.
 - A limit for the amount per auto IO move.

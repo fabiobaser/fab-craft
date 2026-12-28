@@ -24,7 +24,8 @@ Every machine's screen is laid out the same way:
   first, then the tanks for fluids and gases. Click the progress (0 % while the machine is idle) to see the machine's
   recipes in EMI. While a recipe runs, a lock button appears below the progress: click it and the machine runs only
   this recipe from then on; click it again to unlock.
-- **Below:** facts such as parallel recipes and columns, only for machines that have them; then your inventory.
+- **Below:** facts such as parallel recipes, columns and [overclocking](overclocking.md), only for machines that have
+  them; then your inventory.
 - **Right, top:** tabs beside the screen. The Hatches tab lists every hatch of the machine with its type, direction
   and contents; hover over a row to see where the hatch is. The Void tab has a switch each for items, fluids and
   chemicals: outputs of a checked kind that do not fit are destroyed, so they never stop the machine.

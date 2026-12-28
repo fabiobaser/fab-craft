@@ -82,6 +82,7 @@ neck. The controller is the fire mouth with an iron door. While working, the fir
 | <ItemLink id="fabcore:unfired_plate_mould" /> | <ItemLink id="fabcore:plate_mould" /> | 10 s |
 | <ItemLink id="fabcore:unfired_rod_mould" /> | <ItemLink id="fabcore:rod_mould" /> | 10 s |
 | <ItemLink id="fabcore:unfired_gear_mould" /> | <ItemLink id="fabcore:gear_mould" /> | 10 s |
+| <ItemLink id="fabcore:unfired_blade_mould" /> | <ItemLink id="fabcore:blade_mould" /> | 10 s |
 | <ItemLink id="ftbmaterials:copper_dust" /> | <ItemLink id="minecraft:copper_ingot" /> | 8 s |
 | <ItemLink id="ftbmaterials:copper_clump" /> | <ItemLink id="minecraft:copper_ingot" /> | 8 s |
 | <ItemLink id="ftbmaterials:zinc_dust" /> | <ItemLink id="ftbmaterials:zinc_ingot" /> | 8 s |

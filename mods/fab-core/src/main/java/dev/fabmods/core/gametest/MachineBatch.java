@@ -10,6 +10,7 @@ import dev.fabmods.core.FabCore;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.function.Consumer;
 import java.util.stream.Stream;
 import mekanism.api.MekanismAPI;
 import mekanism.api.chemical.ChemicalStack;
@@ -63,9 +64,7 @@ final class MachineBatch {
                     BuiltInRegistries.BLOCK.get(FabCore.id("exhaust_port")).defaultBlockState());
         }
         helper.getLevel().setBlockAndUpdate(pos, BuiltInRegistries.BLOCK.get(id).defaultBlockState());
-        helper.runAfterDelay(40, () -> {
-            MBDMultiblockMachine machine = (MBDMultiblockMachine) IMachine.ofMachine(helper.getLevel(), pos).orElseThrow();
-            helper.assertTrue(machine.isFormed(), spec.name + " does not form");
+        whenFormed(helper, pos, spec.name + " does not form", machine -> {
             // the long recipes need more than the storage holds, so the power keeps coming like from a cable
             for (int delay = 0; delay <= ticks; delay += 20) {
                 helper.runAfterDelay(delay, () -> charge(machine));
@@ -81,6 +80,23 @@ final class MachineBatch {
                 helper.assertTrue(found.equals(new TreeMap<>(out)), spec.name + " holds " + found + " instead of " + out);
                 helper.succeed();
             });
+        });
+    }
+
+    /** Runs the step once the machine has formed: MBD2 checks structures on another thread, which can take its time. */
+    static void whenFormed(GameTestHelper helper, BlockPos pos, String otherwise, Consumer<MBDMultiblockMachine> then) {
+        whenFormed(helper, pos, otherwise, then, 10);
+    }
+
+    private static void whenFormed(GameTestHelper helper, BlockPos pos, String otherwise, Consumer<MBDMultiblockMachine> then, int tries) {
+        helper.runAfterDelay(20, () -> {
+            MBDMultiblockMachine machine = (MBDMultiblockMachine) IMachine.ofMachine(helper.getLevel(), pos).orElseThrow();
+            if (machine.isFormed()) {
+                then.accept(machine);
+            } else {
+                helper.assertTrue(tries > 1, otherwise);
+                whenFormed(helper, pos, otherwise, then, tries - 1);
+            }
         });
     }
 

@@ -3,7 +3,7 @@ navigation:
   parent: mechanics.md
   title: Exhaust
   icon: fabcore:exhaust_port
-  position: 7
+  position: 8
 item_ids:
   - fabcore:exhaust_port
 since: "0.20.0"

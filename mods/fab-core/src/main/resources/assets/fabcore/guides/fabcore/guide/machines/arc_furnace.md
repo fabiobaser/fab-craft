@@ -15,7 +15,7 @@ since_sections:
 # Arc Furnace
 
 The Arc Furnace reduces quartz with coke to metallurgical silicon. It is the first machine of the silicon chain,
-and it smelts rare raw metals.
+and it smelts rare raw metals, steel, bronze and washed ores.
 It is loud, bright and greedy for current. There is no gentler way.
 
 ## How it works
@@ -94,9 +94,29 @@ escape: everyone within 5 blocks gets Nausea and Weakness while the machine work
 | <ItemLink id="ftbmaterials:silver_dirty_dust" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="ftbmaterials:silver_ingot" /> | 10 s | 8192 FE/t |
 | <ItemLink id="ftbmaterials:tungsten_dirty_dust" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="ftbmaterials:tungsten_ingot" /> | 10 s | 8192 FE/t |
 | <ItemLink id="ftbmaterials:iridium_dirty_dust" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | <ItemLink id="ftbmaterials:iridium_ingot" /> | 10 s | 8192 FE/t |
+| 4 <ItemLink id="minecraft:iron_ingot" /> + <ItemLink id="ftbmaterials:coal_coke_gem" /> | 4 <ItemLink id="ftbmaterials:steel_ingot" /> | 10 s | 8192 FE/t |
+| 3 <ItemLink id="minecraft:copper_ingot" /> + <ItemLink id="ftbmaterials:tin_ingot" /> | 4 <ItemLink id="ftbmaterials:bronze_ingot" /> | 10 s | 8192 FE/t |
+| <ItemLink id="ftbmaterials:iron_dust" /> | <ItemLink id="minecraft:iron_ingot" /> | 3 s | 8192 FE/t |
+| <ItemLink id="ftbmaterials:iron_clump" /> | <ItemLink id="minecraft:iron_ingot" /> | 3 s | 8192 FE/t |
+| <ItemLink id="ftbmaterials:copper_dust" /> | <ItemLink id="minecraft:copper_ingot" /> | 3 s | 8192 FE/t |
+| <ItemLink id="ftbmaterials:copper_clump" /> | <ItemLink id="minecraft:copper_ingot" /> | 3 s | 8192 FE/t |
+| <ItemLink id="ftbmaterials:gold_dust" /> | <ItemLink id="minecraft:gold_ingot" /> | 3 s | 8192 FE/t |
+| <ItemLink id="ftbmaterials:gold_clump" /> | <ItemLink id="minecraft:gold_ingot" /> | 3 s | 8192 FE/t |
+| <ItemLink id="ftbmaterials:tin_dust" /> | <ItemLink id="ftbmaterials:tin_ingot" /> | 3 s | 8192 FE/t |
+| <ItemLink id="ftbmaterials:tin_clump" /> | <ItemLink id="ftbmaterials:tin_ingot" /> | 3 s | 8192 FE/t |
+| <ItemLink id="ftbmaterials:zinc_dust" /> | <ItemLink id="ftbmaterials:zinc_ingot" /> | 3 s | 8192 FE/t |
+| <ItemLink id="ftbmaterials:zinc_clump" /> | <ItemLink id="ftbmaterials:zinc_ingot" /> | 3 s | 8192 FE/t |
+| <ItemLink id="ftbmaterials:lead_dust" /> | <ItemLink id="ftbmaterials:lead_ingot" /> | 3 s | 8192 FE/t |
+| <ItemLink id="ftbmaterials:lead_clump" /> | <ItemLink id="ftbmaterials:lead_ingot" /> | 3 s | 8192 FE/t |
+| <ItemLink id="ftbmaterials:osmium_dust" /> | <ItemLink id="ftbmaterials:osmium_ingot" /> | 3 s | 8192 FE/t |
+| <ItemLink id="ftbmaterials:osmium_clump" /> | <ItemLink id="ftbmaterials:osmium_ingot" /> | 3 s | 8192 FE/t |
 
 Nickel, silver, antimony, tungsten and iridium have no ore in the world: the raw ones come from essences, bees and
 meteors, the dirty dust is a by-product of the [Flotation Cell](flotation_cell.md).
+
+It also takes over from the furnaces of the early stages: steel straight from iron ingots, bronze from its two metals, and
+ingots from the washed dust and clumps of an ore. Only uranium needs its
+[Leaching Plant](leaching_plant.md) first.
 
 With bone meal in it the furnace makes Phosphorus, not silicon. Boric Acid comes from the
 [Leaching Plant](leaching_plant.md); Phosphorus and Boron dope silicon in the [Calciner](calciner.md) and the

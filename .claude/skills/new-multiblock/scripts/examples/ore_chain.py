@@ -10,7 +10,7 @@ platinum_route.py and editor_recipes.py add them to their machines.
 The shards are made of clumps and not of dust: other mods grind ingots to dust, which would be a loop.
 
 As a script it writes the changed machines into an instance: the recipe types, the FE storages, and the Flotation Cell
-anew because it has a third output slot. Close Minecraft first; running it again changes nothing.
+and the Extrusion Press anew because the one has a third output slot and the other a slot for moulds. Close Minecraft first; running it again changes nothing.
 
     python -I ore_chain.py <instance or run dir>...
 """
@@ -56,7 +56,9 @@ def jaw_crusher(done):
 
 def ball_mill():
     return [recipe(f'{m}_chunk', 160, [item(f'{FTB}:{m}_chunk'), ('fluid', WATER, 250), ('energy', 96, False)],
-                   [item(f'{FTB}:{m}_dirty_dust', 2)]) for m in METALS]
+                   [item(f'{FTB}:{m}_dirty_dust', 2)]) for m in METALS] + [
+        recipe(f'raw_{m}', 240, [item(METALS[m][0]), ('fluid', WATER, 250), ('energy', 96, False)],
+               [item(f'{FTB}:{m}_dirty_dust', 2)]) for m in METALS]  # without the Jaw Crusher
 
 
 def washing_trommel():
@@ -121,7 +123,10 @@ def smelting_pit():
 
 def arc_furnace():
     return [recipe(f'{m}_dirty_dust', 200, [item(f'{FTB}:{m}_dirty_dust'), item(f'{FTB}:coal_coke_gem'),
-                                            ('energy', 8192, False)], [item(f'{FTB}:{m}_ingot')]) for m in BY_PRODUCTS]
+                                            ('energy', 8192, False)], [item(f'{FTB}:{m}_ingot')]) for m in BY_PRODUCTS] + [
+        # the washed ore of every metal; uranium needs its yellowcake
+        recipe(f'washed_{m}', 60, [item(washed(m)), ('energy', 8192, False)], [item(METALS[m][1])])
+        for m in METALS if m != 'uranium']
 
 
 def main(instance):
@@ -139,6 +144,8 @@ def main(instance):
     editor_recipes.main(instance)
     flotation = next(m for m in platinum_route.MACHINES if m['name'] == 'flotation_cell')
     gen.machine(dict(flotation, machine_sound='fabcore:machine.flotation_cell'))
+    press = next(m for m in stage4_7_machines.MACHINES if m['name'] == 'extrusion_press')
+    gen.machine(dict(press, machine_sound='fabcore:machine.extrusion_press'))
     power_use.main(instance)
 
 

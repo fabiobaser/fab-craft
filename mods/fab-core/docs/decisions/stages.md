@@ -5,7 +5,10 @@ The modpack's technology follows a plan by material in seven stages, each opened
 ## All stages
 
 - Metals and their forms come from FTB Materials; Fab Core adds only what it lacks. Liquids are NeoForge fluids of Fab Core, gases are Mekanism chemicals (Mekanism's own where they exist). Compressed Air is a fluid.
-- Each machine makes one form, so that no recipes compete for one input (MBD2 runs the first match): Steam Hammer plates, Extrusion Press rods and profiles, Rolling Mill wire and faster plates.
+- Each machine makes one form, so that no recipes compete for one input (MBD2 runs the first match): Steam Hammer plates, Extrusion Press rods and profiles, Rolling Mill wire and faster plates. The Extrusion Press also makes gears and blades, but only with a mould in it, and then nothing else.
+- **Better machines also make what the machines before them make** (Fabio, 2026-12-28), so that nobody needs slow machines of an early stage in the endgame. Which machine takes over what was approved by Fabio on 2026-12-28; it is on the pages of Calciner, Ball Mill, Extrusion Press, Rolling Mill, Arc Furnace and Autoclave. The speed beyond that comes from the [Overclocking Hatch](hatches.md).
+  - The Calciner makes coke without tar and Carbon Black, so that the Coking Oven stays useful.
+  - **Open (Claude's choice, not yet played):** times and power of these recipes; that the Autoclave needs no steam.
 - Machines may be as large as they need, and larger than first planned if that makes their shape more distinctive.
 
 ## Primitive stages (1–3)

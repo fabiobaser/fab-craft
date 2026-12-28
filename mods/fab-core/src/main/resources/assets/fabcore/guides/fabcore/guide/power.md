@@ -53,7 +53,8 @@ already runs on the generators you have.
 
 A <ItemLink id="mekanism:basic_universal_cable" /> carries 3,200 FE per tick, an
 <ItemLink id="mekanism:advanced_universal_cable" /> 51,200. The plain energy hatch takes 10,000 FE per tick; the machines
-of stage 7 want the [High-Current Energy Hatch](mechanics/hatches.md).
+of stage 7 want the [High-Current Energy Hatch](mechanics/hatches.md). An [overclocked](mechanics/overclocking.md) machine
+takes up to 81 times its normal power.
 
 ## Electricity from steam
 

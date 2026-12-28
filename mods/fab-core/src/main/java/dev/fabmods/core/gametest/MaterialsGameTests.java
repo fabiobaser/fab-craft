@@ -51,6 +51,8 @@ public class MaterialsGameTests {
         expectCraft(helper, grid(1, 3, clay, clay, clay), ModContent.UNFIRED_ROD_MOULD.get());
         expectCraft(helper, grid(3, 3, null, clay, null, clay, null, clay, null, clay, null),
                 ModContent.UNFIRED_GEAR_MOULD.get());
+        expectCraft(helper, grid(3, 3, null, null, clay, null, clay, null, clay, null, null),
+                ModContent.UNFIRED_BLADE_MOULD.get());
         helper.succeed();
     }
 
@@ -60,6 +62,7 @@ public class MaterialsGameTests {
         expectSmelt(helper, ModContent.UNFIRED_PLATE_MOULD.get(), ModContent.PLATE_MOULD.get());
         expectSmelt(helper, ModContent.UNFIRED_ROD_MOULD.get(), ModContent.ROD_MOULD.get());
         expectSmelt(helper, ModContent.UNFIRED_GEAR_MOULD.get(), ModContent.GEAR_MOULD.get());
+        expectSmelt(helper, ModContent.UNFIRED_BLADE_MOULD.get(), ModContent.BLADE_MOULD.get());
         helper.succeed();
     }
 

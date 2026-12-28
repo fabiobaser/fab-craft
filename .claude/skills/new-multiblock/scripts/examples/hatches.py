@@ -32,7 +32,7 @@ TYPE_TITLES = {'item': 'Item', 'fluid': 'Fluid', 'chemical': 'Chemical', 'energy
                'crude_fluid': 'Crude Fluid', 'crude_chemical': 'Crude Chemical',
                'advanced_item': 'Advanced Item', 'high_current_energy': 'High-Current Energy',
                'me_interface': 'ME Interface', 'me_pattern_provider': 'ME Pattern Provider', 'me_output': 'ME Output',
-               'me_stocking_input': 'ME Stocking Input'}
+               'me_stocking_input': 'ME Stocking Input', 'overclocking': 'Overclocking'}
 AE2_TEXTURES = {'me_interface': 'ae2:block/interface', 'me_pattern_provider': 'ae2:block/pattern_provider',
                 'me_output': 'ae2:block/drive/drive_front', 'me_stocking_input': 'ae2:part/import_bus'}
 # The recipe part of each hatch (decided): Mekanism's basic transport blocks (a better one
@@ -45,6 +45,7 @@ RECIPE_PARTS = {
     'advanced_item': 'mekanism:advanced_logistical_transporter', 'high_current_energy': 'mekanism:elite_universal_cable',
     'me_interface': 'ae2:interface', 'me_pattern_provider': 'ae2:pattern_provider',
     'me_output': ['ae2:export_bus', 'ae2:chest'], 'me_stocking_input': ['ae2:import_bus', 'ae2:chest'],
+    'overclocking': ['fabcore:analog_circuit', 'fabcore:analog_circuit'],
 }
 # The plain hatches have no recipe without Mekanism (decided), though their blocks work without it. AE2 is required.
 RECIPE_MODS = {**HATCH_MODS, 'item': 'mekanism', 'fluid': 'mekanism', 'energy': 'mekanism',
@@ -137,7 +138,8 @@ def resources(res):
             model = ae2_model(material, kind)
         else:
             tex.write_png(os.path.join(a, 'textures', 'block', 'hatch', name + '.png'),
-                          tex.hatch(material, kind, direction == 'input'), 16, 16)
+                          tex.overclocking_hatch(material) if kind == 'overclocking'
+                          else tex.hatch(material, kind, direction == 'input'), 16, 16)
             model = {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'fabcore:block/hatch/{name}'}}
         write(os.path.join(a, 'models', 'block', 'hatch', name + '.json'), model)
         lang[f'block.fabcore.{name}'] = ' '.join(p for p in (TYPE_TITLES[kind], (direction or '').title(), 'Hatch') if p)

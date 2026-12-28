@@ -27,6 +27,8 @@ import dev.fabmods.core.multiblock.MachineSettings;
 import dev.fabmods.core.multiblock.MachinePower;
 import dev.fabmods.core.multiblock.TraitUIs;
 import dev.fabmods.core.multiblock.Mbd2Definitions;
+import dev.fabmods.core.multiblock.Moulds;
+import dev.fabmods.core.multiblock.Overclocking;
 import dev.fabmods.core.multiblock.RepeatedColumns;
 import dev.fabmods.core.projector.MachineBuilder;
 import dev.fabmods.core.sound.EarProtection;
@@ -64,6 +66,8 @@ public class FabCore {
         Hatches.register();
         HatchAutoIO.register();
         TraitUIs.register();
+        Overclocking.register();
+        Moulds.register();
         MachinePower.register();
         MachineScreens.register();
         MachineEnergy.register();

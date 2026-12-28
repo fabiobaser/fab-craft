@@ -151,6 +151,33 @@ def r(rid, duration, ins, outs, priority=0):
     return {'id': rid, 'duration': duration, 'in': ins, 'out': outs, 'priority': priority}
 
 
+def mould(shape):
+    """A mould that stays in the machine."""
+    return i(f'fabcore:{shape}_mould', 1, 0.0)
+
+
+# metal: ingot, whether it is of a later stage than the Extrusion Press, whether FTB Materials has a blade of it
+SHAPED = {'copper': ('minecraft:copper_ingot', False, True), 'bronze': (f'{FTB}:bronze_ingot', False, True),
+          'iron': ('minecraft:iron_ingot', False, True), 'steel': (f'{FTB}:steel_ingot', False, False),
+          'aluminum': (f'{FTB}:aluminum_ingot', False, True), 'titanium': (f'{FTB}:titanium_ingot', True, True)}
+
+
+EARLY_METALS = [(m, SHAPED[m][0]) for m in ('copper', 'iron', 'bronze')]
+
+
+def shaped_with_moulds():
+    """Gears and blades of the Extrusion Press, for the same ingots as at the Metalworking Bench. With a mould in it the
+    machine makes nothing without one (Fab Core's multiblock/Moulds), so the rods do not take the ingots."""
+    out = []
+    for metal, (ingot, later, blade) in SHAPED.items():
+        power = fe(1024, True) if later else fe(128)
+        out.append(r(f'{metal}_gear', 160, [i(ingot, 4), mould('gear'), power], [i(f'{FTB}:{metal}_gear')], priority=-1))
+        if blade:
+            out.append(r(f'{metal}_blade', 80, [i(ingot, 2), mould('blade'), power], [i(f'{FTB}:{metal}_blade')],
+                         priority=-1))
+    return out
+
+
 # what the Boiler burns, in ticks with one middle layer (Fab Core burns it once for each: repeated_columns/boiler.json);
 # coke burns twice as long as coal. One coal makes 16 000 mB of steam at any size
 BOILER_FUEL = [('minecraft:coal', 800), ('minecraft:charcoal', 800), (COKE, 1600), ('minecraft:coal_block', 8000)]
@@ -251,6 +278,9 @@ MACHINES = [
           [f('fabcore:bauxite_slurry', 1000)]),
         r('platinum_chunk', 160, [i(f'{FTB}:platinum_chunk'), f('minecraft:water', 250), fe(768, True)],  # step 2
           [i(f'{FTB}:platinum_dirty_dust', 2)]),
+        # raw ore without the Jaw Crusher, at the same yield; iron loses the fines the Jaw Crusher gives
+        r('raw_platinum', 240, [i('#c:raw_materials/platinum'), f('minecraft:water', 250), fe(768, True)],
+          [i(f'{FTB}:platinum_dirty_dust', 2)]),
         *ore_chain.ball_mill(),
     ]),
     machine('leaching_plant', 'Leaching Plant', 5, (3, 4, 3), [
@@ -287,6 +317,9 @@ MACHINES = [
           [i('fabcore:platinum_sponge'), g('mekanism:chlorine', 100)]),
         # graphite for the anodes of the Electrolytic Cell, so it must not need anything that comes after it
         r('graphite', 200, [i(f'{FTB}:coal_coke_dust', 2), fe(192)], [i(f'{FTB}:graphite_ingot')]),
+        # what the Lime Kiln and the Coking Oven make, faster; no tar and no Carbon Black, so the Coking Oven stays useful
+        r('quicklime', 100, [i('minecraft:calcite'), fe(128)], [i('fabcore:quicklime', 2)]),
+        r('coal', 150, [i('minecraft:coal'), fe(192)], [i(COKE)]),
     ], refractory_below=2, light=12),
     machine('electrolytic_cell', 'Electrolytic Cell', 5, (5, 3, 3), [
         r('alumina', 200, [i('fabcore:alumina', 2), i(f'{FTB}:graphite_ingot'), fe(512)],
@@ -305,6 +338,9 @@ MACHINES = [
         r('steel_rod', 80, [i(f'{FTB}:steel_ingot'), fe(128)], [i(f'{FTB}:steel_rod', 2)]),
         r('aluminum_rod', 60, [i(f'{FTB}:aluminum_ingot'), fe(128)], [i(f'{FTB}:aluminum_rod', 2)]),
         r('titanium_rod', 120, [i(f'{FTB}:titanium_ingot'), fe(1024, True)], [i(f'{FTB}:titanium_rod', 2)]),
+        r('copper_rod', 60, [i('minecraft:copper_ingot'), fe(128)], [i(f'{FTB}:copper_rod', 2)]),
+        r('bronze_rod', 60, [i(f'{FTB}:bronze_ingot'), fe(128)], [i(f'{FTB}:bronze_rod', 2)]),
+        *shaped_with_moulds(),
     ]),
     machine('cable_coater', 'Cable Coater', 5, (5, 2, 2), [
         r('copper_wire', 100, [i(f'{FTB}:copper_wire', 4), i('fabcore:vulcanized_rubber'), fe(64)],
@@ -350,6 +386,10 @@ MACHINES = [
         r('steel_wire', 80, [i(f'{FTB}:steel_rod'), fe(768)], [i(f'{FTB}:steel_wire', 2)]),
         r('aluminum_wire', 60, [i(f'{FTB}:aluminum_rod'), fe(768)], [i(f'{FTB}:aluminum_wire', 2)]),
         r('titanium_wire', 120, [i(f'{FTB}:titanium_rod'), fe(768)], [i(f'{FTB}:titanium_wire', 2)]),
+        # the metals of the stages before
+        *(r(f'{m}_plate', 60, [i(ingot), fe(1024)], [i(f'{FTB}:{m}_plate')]) for m, ingot in EARLY_METALS),
+        *(r(f'{m}_wire', 60, [i(f'{FTB}:{m}_rod'), fe(768)], [i(f'{FTB}:{m}_wire', 2)]) for m, _ in EARLY_METALS),
+        r('steel_beam', 100, [i(f'{FTB}:steel_plate', 2), fe(1024)], [i('fabcore:steel_beam')]),
     ]),
     # synthetic rubber from ethene, which adds to the Rubber Dandelion late (DESIGN.md: Rubber)
     machine('polymerization_reactor', 'Polymerization Reactor', 6, (3, 4, 3), [
@@ -366,6 +406,10 @@ MACHINES = [
         *(r(f'raw_{m}', 200, [i(f'#c:raw_materials/{m}'), i(COKE), fe(8192)], [i(f'{FTB}:{m}_ingot')])
           for m in ('nickel', 'silver', 'antimony', 'tungsten', 'iridium')),
         *ore_chain.arc_furnace(),
+        # steel without pig iron, and bronze without the Crucible Furnace, at the same yield
+        r('steel', 200, [i('minecraft:iron_ingot', 4), i(COKE), fe(8192)], [i(f'{FTB}:steel_ingot', 4)]),
+        r('bronze', 200, [i('minecraft:copper_ingot', 3), i(f'{FTB}:tin_ingot'), fe(8192)],
+          [i(f'{FTB}:bronze_ingot', 4)]),
     ], refractory_below=2, light=15, exhaust=True),
     # ------------------------------------------------------------ stage 7: composites and chips
     machine('carbon_oven', 'Carbon Oven', 7, (5, 3, 3), [
@@ -395,6 +439,10 @@ MACHINES = [
                                fe(8192)], [i('fabcore:epoxy_board', 2)]),
         r('carbon_composite', 400, [i('fabcore:carbon_fibre', 4), f('fabcore:epoxy_resin', 250), fe(8192)],
           [i('fabcore:carbon_composite')], priority=1),
+        # the work of the Vulcanizer, heated with electricity instead of steam
+        r('rubber_compound', 60, [i('fabcore:rubber_compound'), fe(4096)], [i('fabcore:vulcanized_rubber')]),
+        r('phenolic_board', 60, [i('minecraft:paper', 2), f('fabcore:coal_tar', 250), fe(4096)],
+          [i('fabcore:phenolic_board', 2)]),
     ]),
 ]
 

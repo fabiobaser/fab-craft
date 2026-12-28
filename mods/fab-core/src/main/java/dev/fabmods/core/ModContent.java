@@ -92,6 +92,8 @@ public final class ModContent {
     public static final DeferredItem<Item> ROD_MOULD = ITEMS.registerSimpleItem("rod_mould");
     public static final DeferredItem<Item> UNFIRED_GEAR_MOULD = ITEMS.registerSimpleItem("unfired_gear_mould");
     public static final DeferredItem<Item> GEAR_MOULD = ITEMS.registerSimpleItem("gear_mould");
+    public static final DeferredItem<Item> UNFIRED_BLADE_MOULD = ITEMS.registerSimpleItem("unfired_blade_mould");
+    public static final DeferredItem<Item> BLADE_MOULD = ITEMS.registerSimpleItem("blade_mould");
 
     // Stage 3 (iron): the bloomery chain. Ground ore is roasted, then reduced to a bloom that the Hammer Mill forges.
     public static final DeferredItem<Item> GROUND_IRON_ORE = ITEMS.registerSimpleItem("ground_iron_ore");

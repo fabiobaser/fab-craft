@@ -27,7 +27,8 @@ Ores in the world: Mekanism tin, osmium, lead, uranium, fluorite; Create zinc; M
 - **Decided (Fabio approved the proposal):** Mekanism's ore processing of these metals is removed. Neo Vitae gives 1.5 per ore or raw ore, and has no way for aluminium, platinum, titanium and uranium. `modpack/overrides/kubejs/server_scripts/ore_processing.js`.
 - Iron, copper and gold keep the vanilla furnace recipe: Andesite Alloy needs nuggets early.
 - Ruby, sapphire and apatite exist as items but no recipe needs them, so they are no by-products (Claude's choice). Diamond, emerald, lapis, quartz, fluorite and sulfur are.
-- **Decided (Fabio):** iron keeps its 0.75 ingots more in every way from stage 4 on, from the fines of the Jaw Crusher.
+- **Decided (Fabio):** iron keeps its 0.75 ingots more in every way from stage 4 on, from the fines of the Jaw Crusher. The Ball Mill also takes raw ore directly, at the same 1:2; iron that skips the Jaw Crusher this way gives no fines.
+- The Arc Furnace melts the washed ore of every metal but uranium, osmium included.
 - **Open:** all amounts, times, power and chances until played; a use for silver, nickel, tungsten and iridium.
 
 ## Platinum

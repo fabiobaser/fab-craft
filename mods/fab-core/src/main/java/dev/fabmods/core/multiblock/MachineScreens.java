@@ -276,6 +276,7 @@ public final class MachineScreens {
         });
         chip(info, shown, () -> machine instanceof MBDMultiblockMachine c && c.isFormed()
                 ? RepeatedColumns.columnsText(machine) : Component.empty());
+        chip(info, shown, () -> Overclocking.text(machine));
         return info;
     }
 

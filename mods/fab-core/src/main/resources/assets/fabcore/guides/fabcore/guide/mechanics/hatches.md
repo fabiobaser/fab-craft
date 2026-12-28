@@ -33,7 +33,8 @@ The plain hatches are of steel and need Mekanism. Before the first steel you mov
 controller by hand; water, Compressed Air and steam go through the crude hatches of riveted iron, which need no
 steel. Chemical, heat and crude chemical hatches need Mekanism.
 
-The hatches that connect a machine to Applied Energistics 2 are on the page [ME Hatches](me_hatches.md).
+The hatches that connect a machine to Applied Energistics 2 are on the page [ME Hatches](me_hatches.md). The hatch that
+makes a machine faster is on the page [Overclocking](overclocking.md).
 
 ## The two bigger hatches
 

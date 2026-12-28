@@ -23,6 +23,8 @@ item_ids:
   - fabcore:rod_mould
   - fabcore:unfired_gear_mould
   - fabcore:gear_mould
+  - fabcore:unfired_blade_mould
+  - fabcore:blade_mould
   - fabcore:ground_iron_ore
   - fabcore:roasted_iron_ore
   - fabcore:quicklime
@@ -93,7 +95,7 @@ The blocks the structures are built from. Each stage has its own casing; the hot
 
 ## Ceramics and moulds
 
-Fire Clay is shaped by crafting and fired in a furnace or, twice as fast, in the Clay Kiln. The moulds give molten metal its shape in the Foundry.
+Fire Clay is shaped by crafting and fired in a furnace or, twice as fast, in the Clay Kiln. The moulds give molten metal its shape in the Foundry; the Gear Mould and the Blade Mould also work in the [Extrusion Press](machines/extrusion_press.md).
 
 | | Item | Made by or used for |
 |---|---|---|
@@ -108,6 +110,8 @@ Fire Clay is shaped by crafting and fired in a furnace or, twice as fast, in the
 | <ItemImage id="fabcore:rod_mould" /> | Rod Mould | rods |
 | <ItemImage id="fabcore:unfired_gear_mould" /> | Unfired Gear Mould |  |
 | <ItemImage id="fabcore:gear_mould" /> | Gear Mould | gears |
+| <ItemImage id="fabcore:unfired_blade_mould" /> | Unfired Blade Mould |  |
+| <ItemImage id="fabcore:blade_mould" /> | Blade Mould | blades, only in the Extrusion Press |
 
 ## Iron and steel
 

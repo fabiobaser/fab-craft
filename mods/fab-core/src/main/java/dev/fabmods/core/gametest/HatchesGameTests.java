@@ -35,8 +35,8 @@ public class HatchesGameTests {
             Hatches.Entry entry = Hatches.get(FabCore.id(me + "_hatch"));
             helper.assertTrue(entry != null && entry.variant().direction().isEmpty(), "The " + me + " hatch should have no direction");
         }
-        helper.assertTrue(Hatches.get(FabCore.id("item_input_hatch")).settings().variants().size() == types.length * 2 + 4,
-                "expected 9 types x 2 directions + 4 AE2 hatches");
+        helper.assertTrue(Hatches.get(FabCore.id("item_input_hatch")).settings().variants().size() == types.length * 2 + 5,
+                "expected 9 types x 2 directions + 4 AE2 hatches + the Overclocking Hatch");
         for (String old : new String[] {"steel_hatch", "riveted_iron_item_input_hatch", "aluminium_me_interface_hatch"}) {
             helper.assertTrue(Hatches.get(FabCore.id(old)) == null, old + " should be gone");
         }

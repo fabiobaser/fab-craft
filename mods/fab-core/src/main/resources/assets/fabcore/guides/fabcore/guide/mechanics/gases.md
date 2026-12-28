@@ -3,7 +3,7 @@ navigation:
   parent: mechanics.md
   title: Gases and Chemicals
   icon: mekanism:basic_chemical_tank
-  position: 6
+  position: 7
 ---
 
 # Gases and Chemicals

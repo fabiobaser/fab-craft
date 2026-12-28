@@ -21,6 +21,7 @@ Who you are is recorded in your [User Profile](user_profile.md), and what all th
 | build a machine and see what goes where | [Building Multiblocks](mechanics/multiblocks.md) |
 | understand a machine's screen, or why it does not run | [The Machine Screen](mechanics/machine_screen.md) |
 | get items, fluids, gases and power into a machine | [Hatches](mechanics/hatches.md) |
+| make a machine faster | [Overclocking](mechanics/overclocking.md) |
 | connect a machine to an ME network | [ME Hatches](mechanics/me_hatches.md) |
 | know what a machine runs on | [What Machines Run On](mechanics/drives.md) |
 | make a gas or a chemical | [Gases and Chemicals](mechanics/gases.md) |

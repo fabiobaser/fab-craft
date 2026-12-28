@@ -55,7 +55,7 @@ around the outside, and each block keeps its own pattern. The controller in fron
 ## Inputs and outputs
 
 - 2 input slots
-- 1 input tank of 8000 mB for epoxy resin
+- 1 input tank of 8000 mB for epoxy resin or coal tar
 - 1 output slot
 - FE storage of 1 638 400 FE
 
@@ -65,9 +65,14 @@ around the outside, and each block keeps its own pattern. The controller in fron
 |---|---|---|---|
 | 2 <ItemLink id="fabcore:carbon_fibre" /> + copper plate + 100 mB Epoxy Resin | 2 <ItemLink id="fabcore:epoxy_board" /> | 10 s | 8192 FE/t |
 | 4 <ItemLink id="fabcore:carbon_fibre" /> + 250 mB Epoxy Resin | <ItemLink id="fabcore:carbon_composite" /> | 20 s | 8192 FE/t |
+| <ItemLink id="fabcore:rubber_compound" /> | <ItemLink id="fabcore:vulcanized_rubber" /> | 3 s | 4096 FE/t |
+| 2 <ItemLink id="minecraft:paper" /> + 250 mB Coal Tar | 2 <ItemLink id="fabcore:phenolic_board" /> | 3 s | 4096 FE/t |
 
 With a copper plate in it the Autoclave presses an Epoxy Board, the board of the Digital Circuits; without one it
 makes Carbon Composite.
+
+It also does the work of the [Vulcanizer](vulcanizer.md) in a fifth of the time and without steam: Vulcanized Rubber and
+Phenolic Board. The one tank holds one liquid, so do not send it Coal Tar and Epoxy Resin at once.
 
 Before: [Carbon Oven](carbon_oven.md), [Resin Reactor](resin_reactor.md)
 

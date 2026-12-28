@@ -13,7 +13,7 @@ since_sections:
 
 # Rolling Mill
 
-The Rolling Mill rolls steel, aluminium and titanium ingots into plates, and rods into wire.
+The Rolling Mill rolls ingots into plates and rods into wire, from copper to titanium, and steel plates into beams.
 It squeezes where a
 smith would strike.
 
@@ -69,6 +69,13 @@ around the outside, and each block keeps its own pattern. The controller in fron
 | <ItemLink id="ftbmaterials:steel_rod" /> | 2 <ItemLink id="ftbmaterials:steel_wire" /> | 4 s | 768 FE/t |
 | <ItemLink id="ftbmaterials:aluminum_rod" /> | 2 <ItemLink id="ftbmaterials:aluminum_wire" /> | 3 s | 768 FE/t |
 | <ItemLink id="ftbmaterials:titanium_rod" /> | 2 <ItemLink id="ftbmaterials:titanium_wire" /> | 6 s | 768 FE/t |
+| <ItemLink id="minecraft:copper_ingot" /> | <ItemLink id="ftbmaterials:copper_plate" /> | 3 s | 1024 FE/t |
+| <ItemLink id="minecraft:iron_ingot" /> | <ItemLink id="ftbmaterials:iron_plate" /> | 3 s | 1024 FE/t |
+| <ItemLink id="ftbmaterials:bronze_ingot" /> | <ItemLink id="ftbmaterials:bronze_plate" /> | 3 s | 1024 FE/t |
+| <ItemLink id="ftbmaterials:copper_rod" /> | 2 <ItemLink id="ftbmaterials:copper_wire" /> | 3 s | 768 FE/t |
+| <ItemLink id="ftbmaterials:iron_rod" /> | 2 <ItemLink id="ftbmaterials:iron_wire" /> | 3 s | 768 FE/t |
+| <ItemLink id="ftbmaterials:bronze_rod" /> | 2 <ItemLink id="ftbmaterials:bronze_wire" /> | 3 s | 768 FE/t |
+| 2 <ItemLink id="ftbmaterials:steel_plate" /> | <ItemLink id="fabcore:steel_beam" /> | 5 s | 1024 FE/t |
 
 Before: [Vacuum Remelter](vacuum_remelter.md), [Bessemer Converter](bessemer_converter.md), [Electrolytic Cell](electrolytic_cell.md)
 

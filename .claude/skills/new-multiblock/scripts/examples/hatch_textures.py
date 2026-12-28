@@ -93,6 +93,20 @@ def hatch(stage, kind, inward):
     return px
 
 
+def overclocking_hatch(stage):
+    """The Overclocking Hatch: no port, but a dark 8 x 8 plate with two chevrons that point up."""
+    c = hexc('#ff5f5f')
+    px = casing_pixels(stage, hatch=True)
+    for y in range(4, 12):
+        for x in range(4, 12):
+            put(px, x, y, shade(STAGES[stage][0], 0.72) if x in (4, 11) or y in (4, 11) else PORT)
+    for top, f in ((5, 1.0), (8, 0.7)):
+        for d in range(3):
+            put(px, 7 - d, top + d, shade(c, f))
+            put(px, 8 + d, top + d, shade(c, f))
+    return px
+
+
 def ae2_middles(jar):
     """The middle of each AE2 texture, without the frame: 10 x 10 pixel rows."""
     sys.path.insert(0, os.path.join(HERE, '..'))

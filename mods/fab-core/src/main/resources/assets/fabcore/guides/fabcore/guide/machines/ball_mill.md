@@ -80,6 +80,18 @@ the outside, and each block keeps its own pattern. The controller in front shows
 | <ItemLink id="ftbmaterials:lead_chunk" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:lead_dirty_dust" /> | 8 s | 96 FE/t |
 | <ItemLink id="ftbmaterials:osmium_chunk" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:osmium_dirty_dust" /> | 8 s | 96 FE/t |
 | <ItemLink id="ftbmaterials:uranium_chunk" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:uranium_dirty_dust" /> | 8 s | 96 FE/t |
+| <ItemLink id="minecraft:raw_iron" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:iron_dirty_dust" /> | 12 s | 96 FE/t |
+| <ItemLink id="minecraft:raw_copper" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:copper_dirty_dust" /> | 12 s | 96 FE/t |
+| <ItemLink id="minecraft:raw_gold" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:gold_dirty_dust" /> | 12 s | 96 FE/t |
+| <ItemLink id="ftbmaterials:tin_raw_ore" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:tin_dirty_dust" /> | 12 s | 96 FE/t |
+| <ItemLink id="ftbmaterials:zinc_raw_ore" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:zinc_dirty_dust" /> | 12 s | 96 FE/t |
+| <ItemLink id="ftbmaterials:lead_raw_ore" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:lead_dirty_dust" /> | 12 s | 96 FE/t |
+| <ItemLink id="ftbmaterials:osmium_raw_ore" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:osmium_dirty_dust" /> | 12 s | 96 FE/t |
+| <ItemLink id="ftbmaterials:uranium_raw_ore" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:uranium_dirty_dust" /> | 12 s | 96 FE/t |
+| <ItemLink id="ftbmaterials:platinum_raw_ore" /> + 250 mB Water | 2 <ItemLink id="ftbmaterials:platinum_dirty_dust" /> | 12 s | 768 FE/t |
+
+Raw ore can skip the [Jaw Crusher](jaw_crusher.md): it takes half as long again and gives the same dust. For iron the Jaw
+Crusher stays worth it, because only there you get the Iron Ore Fines.
 
 Next: [Leaching Plant](leaching_plant.md); for dirty dust: [Washing Trommel](washing_trommel.md) or [Flotation Cell](flotation_cell.md)
 

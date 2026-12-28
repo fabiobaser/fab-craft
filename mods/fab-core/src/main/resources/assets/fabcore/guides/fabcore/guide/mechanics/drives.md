@@ -3,7 +3,7 @@ navigation:
   parent: mechanics.md
   title: What Machines Run On
   icon: minecraft:coal
-  position: 5
+  position: 6
 ---
 
 # What Machines Run On

@@ -26,7 +26,7 @@ RECIPES = {
     # Unfired mould -> mould, in the time of a Fire Brick (half the vanilla furnace's 400 ticks).
     'clay_kiln': (False, [
         {'id': f'{m}_mould', 'duration': 200, 'in': [item(f'fabcore:unfired_{m}_mould')], 'out': [item(f'fabcore:{m}_mould')]}
-        for m in ('ingot', 'plate', 'rod', 'gear')] + [
+        for m in ('ingot', 'plate', 'rod', 'gear', 'blade')] + [
         # the kiln as a zinc retort; as long as the copper cluster
         {'id': 'zinc_cluster', 'duration': 160, 'in': [item(f'{FTB}:zinc_cluster')], 'out': [item(f'{FTB}:zinc_ingot')]}] + ore_chain.clay_kiln()),
     # Chunks -> clusters with water; driven by Create rotation (a Hand Crank early on, sluice_rotation.py).

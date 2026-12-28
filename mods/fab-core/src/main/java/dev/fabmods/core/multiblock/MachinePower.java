@@ -28,6 +28,7 @@ import net.neoforged.neoforge.common.NeoForge;
  */
 public final class MachinePower {
     public static final String NOT_ENOUGH_ENERGY = "fabcore.machine.not_enough_energy";
+    public static final String NOT_ENOUGH_STORAGE = "fabcore.machine.not_enough_energy_storage";
     public static final String ME_OUTPUT_FULL = "fabcore.machine.me_output_full";
 
     private MachinePower() {
@@ -108,13 +109,16 @@ public final class MachinePower {
         for (Object o : controller.getLevel().getRecipeManager().getAllRecipesFor((RecipeType) controller.getRecipeType())) {
             RecipeHolder<?> holder = (RecipeHolder<?>) o;
             if (holder.value() instanceof MBDRecipe recipe && recipe.matchRecipe(controller).isSuccess()) {
-                var tick = recipe.matchTickRecipe(controller);
+                MBDRecipe overclocked = Overclocking.apply(controller, recipe);
+                var tick = overclocked.matchTickRecipe(controller);
                 if (tick.isSuccess()) {
                     reason = null; // a recipe can start: MBD2 does it
                     break;
                 }
                 if (reason == null) {
-                    reason = Component.translatable(NOT_ENOUGH_ENERGY);
+                    int needed = Overclocking.neverEnough(controller, overclocked);
+                    reason = needed > 0 ? Component.translatable(NOT_ENOUGH_STORAGE, MachineEnergy.fe(needed))
+                            : Component.translatable(NOT_ENOUGH_ENERGY);
                 }
             } else if (meFull && reason == null && holder.value() instanceof MBDRecipe recipe
                     && recipe.matchRecipe(false, IO.IN, controller, recipe.inputs, false).isSuccess()) {
