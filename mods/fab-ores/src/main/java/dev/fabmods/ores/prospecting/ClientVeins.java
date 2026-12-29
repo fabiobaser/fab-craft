@@ -1,14 +1,16 @@
 package dev.fabmods.ores.prospecting;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.Level;
 
 /** The client's copy of the player's {@link KnownVeins}, for the map. */
 public final class ClientVeins {
     private static final Set<KnownVeins.Known> VEINS = new CopyOnWriteArraySet<>();
+
+    private static Runnable listener = () -> {
+    };
 
     private ClientVeins() {
     }
@@ -18,13 +20,19 @@ public final class ClientVeins {
             VEINS.clear();
         }
         VEINS.addAll(veins);
+        listener.run();
     }
 
     public static void clear() {
         VEINS.clear();
     }
 
-    public static List<KnownVeins.Known> in(ResourceKey<Level> dimension) {
-        return VEINS.stream().filter(vein -> vein.dimension() == dimension).toList();
+    public static Collection<KnownVeins.Known> all() {
+        return VEINS;
+    }
+
+    /** @param newListener called on the client's thread after veins arrived */
+    public static void listen(Runnable newListener) {
+        listener = newListener;
     }
 }

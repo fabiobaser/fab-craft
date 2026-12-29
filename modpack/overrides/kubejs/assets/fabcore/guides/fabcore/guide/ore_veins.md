@@ -51,8 +51,9 @@ Two tools tell which veins are near. Hold one and right-click.
 
 - **The hammer** gives no direction and rounds the distance to 16 blocks. Walk a little and use it again: if the number
   falls, the direction is right. The distance is measured to the middle of the vein, and its depth does not count.
-- **The electric one** marks the veins on Xaero's World Map. The marks stay, and the button with the
-  hammer at the bottom left of the map hides them. Any item charger fills it, such as an energy cube.
+- **The electric one** marks the veins on JourneyMap, on the large map and the minimap. The marks stay, and the
+  button with the hammer at the right edge of the large map hides them. Any item charger fills it, such as an energy
+  cube.
 - Both find only veins in land that has been explored before. The land around you always counts.
 
 <RecipeFor id="fabores:prospector_hammer" />

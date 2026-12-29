@@ -17,9 +17,10 @@
 ## Prospectors
 
 - They grow with the stages (Fabio, 2026-12-28): a hammer from stage 2, an electric one from stage 5. The recipe of the electric one needs Fab Core.
-- The hammer names the veins and a rough distance, but no direction, so the player has to walk. The electric one marks them on Xaero's World Map.
+- The hammer names the veins and a rough distance, but no direction, so the player has to walk. The electric one marks them on JourneyMap, on the large map and the minimap.
 - They ask a list of the veins that were really generated, not the grid. The grid would be wrong in chunks that are older than the mod or than a change of the veins.
 - The server saves the marks with the player, so they are the same on every computer.
 - **Planned:** a third one, the deep scanner (stage 7), that looks for one chosen ore in 33×33 chunks for a lot of FE. For land that does not exist yet it can ask the grid.
 - **Open:** ranges, costs and recipes are Claude's proposals.
 - **Open:** a mark stays after the vein is mined out. The button on the map only hides all marks.
+- JourneyMap and not Ember's Atlas (2026-12-29): Fabio wants a button on the map that hides the veins, and only JourneyMap has one in its API.

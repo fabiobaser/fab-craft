@@ -8,7 +8,7 @@ Large ore veins and prospectors for Minecraft 1.21.1, NeoForge 21.1 and Java 21.
 
 ## Rules
 
-- The mod needs no other mod. EMI and Xaero's World Map are optional; use their classes only in `compat/emi` and `compat/xaero`.
+- The mod needs no other mod. EMI and JourneyMap are optional; use their classes only in `compat/emi` and `compat/journeymap`.
 - The mod has layers but no veins. The veins of the pack are in `modpack/overrides/kubejs/data/fabcraft/fabores/vein` and come from `modpack/ore_veins/generate.py`.
 - A vein must follow from the world seed and the data files alone. Never read or write another chunk while a chunk generates.
 - The guide page is `ore_veins.md` in Fab Core's book, in `modpack/overrides/kubejs/assets/fabcore/guides`, because its tables are the pack's veins. Change it together with what players see.
@@ -34,8 +34,8 @@ Run these in the repository root:
 |---|---|
 | `./gradlew :fab-ores:deploy` | Build the mod and replace the old version in the playground instance. Close Minecraft first. |
 | `./gradlew :fab-ores:runGameTestServer` | Run the game tests without a window |
-| `./gradlew :fab-ores:runGameTestServer -Pwithout_optional_mods` | The same without EMI and Xaero's World Map |
-| `./gradlew :fab-ores:runClient` | Start a development client with EMI and Xaero's World Map |
+| `./gradlew :fab-ores:runGameTestServer -Pwithout_optional_mods` | The same without EMI and JourneyMap |
+| `./gradlew :fab-ores:runClient` | Start a development client with EMI and JourneyMap |
 
 ## Code
 

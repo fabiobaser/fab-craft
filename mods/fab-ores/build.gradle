@@ -2,15 +2,23 @@ plugins {
     id 'fabmods.neoforge-mod'
 }
 
+configurations {
+    journeymap
+}
+
 dependencies {
     // Optional for players: lists the veins with their ores.
     compileOnly "maven.modrinth:emi:${emi_version}"
     // Optional for players: shows the veins that prospectors found on the world map.
-    compileOnly "curse.maven:xaeros-world-map-317780:${xaeroworldmap_curse_file}"
+    // Its API is a jar inside its jar.
+    journeymap "curse.maven:journeymap-32274:${journeymap_curse_file}"
+    compileOnly files(provider {
+        zipTree(configurations.journeymap.singleFile).matching { include 'META-INF/jarjar/journeymap-api-*.jar' }
+    })
 
     // "-Pwithout_optional_mods" tests that the mod also runs without its optional mods.
     if (!project.hasProperty('without_optional_mods')) {
         localRuntime "maven.modrinth:emi:${emi_version}"
-        localRuntime "curse.maven:xaeros-world-map-317780:${xaeroworldmap_curse_file}"
+        localRuntime "curse.maven:journeymap-32274:${journeymap_curse_file}"
     }
 }

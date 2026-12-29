@@ -1,10 +1,8 @@
 package dev.fabmods.ores;
 
-import dev.fabmods.ores.compat.xaero.XaeroVeins;
 import dev.fabmods.ores.prospecting.ClientVeins;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
@@ -22,8 +20,5 @@ public class FabOresClient {
     public FabOresClient(ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.CLIENT, BUILDER.build());
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, event -> ClientVeins.clear());
-        if (ModList.get().isLoaded("xaeroworldmap")) {
-            XaeroVeins.register();
-        }
     }
 }
