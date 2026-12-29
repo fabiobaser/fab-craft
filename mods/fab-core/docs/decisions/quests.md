@@ -10,7 +10,7 @@ The quest book is one of Core RPG - Quests Engine, in `modpack/overrides/config/
 - Its book item is not given to new players, who start with the Bordarchiv only. The quest book opens with a key.
 - What the mod lacks is in Fab Core (`compat/corequests`, `mixin/corequests`, `compat/emi/QuestBookEmi`): the reward `fabcore:coins`, its team stages as game stages for the Vending Machine, item tasks called like their item, clickable guide links, dependency lines from and to quest links (Fabio missed them), and EMI's keys. A link is a description line that is a JSON text component. Without the mixins, for example after an update of the mod, the book still works; the links are then shown as raw text.
 - The mod's text images do not exist; the text "Platinum Line" in stage 6 is a picture (`fabcraft:textures/gui/quests/platinum_line.png`).
-- **Open:** clicks on links and EMI's keys in the game, and stages in a party.
+- **Open:** stages in a party.
 
 ## Quest book
 
@@ -20,7 +20,7 @@ The quest book is one of Core RPG - Quests Engine, in `modpack/overrides/config/
 - The [ore multiplication](ore-routes.md#ore-multiplication) has a chapter of its own from stage 4 to 7, like Power, because it takes machines of four stages. The quests count copper as the example (nickel for the by-products), because no installed mod connects the Smart Filter to quest tasks (looked up in the jars; the choice of Claude). It is optional: no stage depends on it. **Open:** not yet seen in game.
 - Rewards are helper items and some XP, never a controller.
 - The rubber of stage 2 and the Mixing Mill and Vulcanizer of stage 4 are required.
-- EMI's recipe keys work over the tasks and rewards of an open quest, not over the quests of the chapter map.
+- A click on an item task or item reward of an open quest shows its recipes in EMI, a right click its uses (Fabio), and so do EMI's keys. Closing EMI goes back to the quest. The quests of the chapter map have neither.
 - IDs of quests, tasks, rewards and links must be unique in the whole book.
 - **Open:** texts and rewards of stages 5–7 and the chip production; the reconstructed dependencies of stages 1–4; the remaining crossings (2 in stage 4, 1 in stage 7, one line past the Motor in stage 5), which the dependencies force.
 

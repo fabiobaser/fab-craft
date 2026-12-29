@@ -4,7 +4,9 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.fabmods.core.compat.corequests.QuestPanelText;
 import dev.nightbeam.corerpg.quests.client.screen.QuestBookScreen;
+import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -13,6 +15,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.fml.ModList;
 import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -56,7 +59,11 @@ abstract class QuestPanelMixin {
             target = "Lnet/minecraft/client/gui/screens/Screen;getTooltipFromItem(Lnet/minecraft/client/Minecraft;Lnet/minecraft/world/item/ItemStack;)Ljava/util/List;"))
     private List<Component> fabcore$noteItem(Minecraft minecraft, ItemStack stack, Operation<List<Component>> original) {
         QuestPanelText.hover(stack);
-        return original.call(minecraft, stack);
+        List<Component> lines = new ArrayList<>(original.call(minecraft, stack));
+        if (!screen.editing() && ModList.get().isLoaded("emi")) {
+            lines.add(Component.translatable("fabcore.quest_book.recipes").withStyle(ChatFormatting.DARK_GRAY));
+        }
+        return lines;
     }
 
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
