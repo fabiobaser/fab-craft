@@ -65,8 +65,8 @@ Crops do not grow fiery ingots or knightmetal here. Somebody has to go.
 ## What else a boss carries
 
 - 8 to 12 <ItemLink id="fargostalismans:abominable_energy" />, which the talismans need in great numbers. Otherwise it only
-  lies in the chests of Fargo's Dungeon in the Nether, two in each. The Wither, the Ender Dragon and the Knight Phantoms
-  carry none.
+  lies in the chests of Fargo's Dungeon in the Nether, three in each. The Wither, the Warden and the Ender Dragon
+  carry only one to four, the Knight Phantoms none.
 - A Relic Collector [Loot Bag](coins_and_salvage.md), about every second time.
 - Metal for Forgeweave: Fiery, Knightmetal, Ignitium and Cursium.
 

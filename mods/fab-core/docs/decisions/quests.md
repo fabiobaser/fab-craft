@@ -64,7 +64,7 @@ The quest book is one of Core RPG - Quests Engine, in `modpack/overrides/config/
 
 ## Fargo's Talismans
 
-- One chapter in the group Magic with every talisman of the mod: the bases, 57 talismans, 8 Forces, 4 Souls. It ends with the Soul of Dimensions, which every player has to make (the user, 2026-12-29). Where the progression asks for it is decided with the expeditions, not in this chapter.
+- One chapter in the group Magic with every talisman of the mod: the bases, 57 talismans, 8 Forces, 4 Souls. It ends with the Soul of Dimensions, which is required (the user, 2026-12-29): the phase Landing of the Orbital Anchor asks to see one and does not use it up, so one for each Anchor is enough, see [stages.md](stages.md).
 - Seven quests are optional because no Force needs their item or the item has a fault: Copper, Pickaxe, Apple, Mooshroom, Obsidian and Nether Star Talisman, and the pedestal. The guide book is optional too. The Nether Star Talisman makes its wearer take 50% more damage while falling, so its quest warns.
 - Forgeweave's recipe script replaces vanilla gear in the recipes of the mod with its material. The texts name the replaced parts.
 - **Open (Claude's findings, not answered yet):** a Talisman Pedestal with an Emerald Talisman grows a field from seed to ripe within seconds, and the mod's config does not switch that off, so the recipe of the pedestal should go. The bases need nothing from the factory, so they skip the stages; the higher ones could take components of stages 4 to 7. Iron Golem and Pickaxe Talisman triple their value where the tooltip says double.
