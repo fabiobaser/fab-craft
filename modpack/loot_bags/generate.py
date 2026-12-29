@@ -47,7 +47,7 @@ INSTANCE = Path(os.environ.get('FABCRAFT_INSTANCE',
 
 THEME_NAMES = {'magic': 'Magic', 'relics': 'Relics', 'monster_hunter': 'Monster Hunter', 'farmer': 'Farmer',
                'rancher': 'Rancher', 'gourmet': 'Gourmet', 'network': 'Network', 'gems': 'Gems',
-               'trash': 'Trash'}
+               'trash': 'Trash', 'prospector': 'Prospector', 'mechanic': 'Mechanic', 'builder': 'Builder'}
 # The colours the mod gives its tiers; the band of a themed bag shows them.
 TIER_COLOURS = {'common': '#b9a98c', 'uncommon': '#55c04a', 'rare': '#4a8cff', 'epic': '#b45cff', 'legendary': '#ffb627',
                 'mythic': '#ff4f8b'}
@@ -237,6 +237,9 @@ EMBLEMS = {
     'bowl': ('#fff0dc', [' # # ', '  #  ', '#####', '#+++#', ' ### ']),
     'chip': ('#d8fbff', ['# # #', ' ... ', '#.#.#', ' ... ', '# # #']),
     'fish_bone': ('#e6e3d2', ['#  # ', '# #  ', '#####', '# # #', '#  # ']),
+    'pickaxe': ('#e4e9ee', [' ### ', '#  +#', '  + #', ' +  #', '+    ']),
+    'cog': ('#e6eef2', ['# # #', ' ### ', '## ##', ' ### ', '# # #']),
+    'house': ('#ffe9d2', ['  #  ', ' ### ', '#####', '##.##', '##.##']),
     'gem': ('#c8fff4', [' ### ', '##+##', '#+++#', ' #+# ', '  #  ']),
 }
 

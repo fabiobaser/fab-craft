@@ -1,0 +1,71 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 3
+      },
+      "entries": [
+        {"type": "minecraft:item", "name": "minecraft:raw_iron", "weight": 6, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 6, "max": 12}}]},
+        {"type": "minecraft:item", "name": "minecraft:raw_copper", "weight": 5, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 8, "max": 16}}]},
+        {"type": "minecraft:item", "name": "minecraft:raw_gold", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 5}}]},
+        {"type": "minecraft:item", "name": "minecraft:coal", "weight": 5, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 12, "max": 24}}]},
+        {"type": "minecraft:item", "name": "ftbmaterials:tin_raw_ore", "weight": 5, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 6, "max": 12}}]},
+        {"type": "minecraft:item", "name": "ftbmaterials:zinc_raw_ore", "weight": 5, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 6, "max": 12}}]},
+        {"type": "minecraft:item", "name": "ftbmaterials:lead_raw_ore", "weight": 5, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 6, "max": 12}}]},
+        {"type": "minecraft:item", "name": "ftbmaterials:silver_raw_ore", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 5}}]},
+        {"type": "minecraft:item", "name": "ftbmaterials:nickel_raw_ore", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 5}}]},
+        {"type": "minecraft:item", "name": "ftbmaterials:fluorite_gem", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 6}}]},
+        {"type": "minecraft:item", "name": "ftbmaterials:cinnabar_gem", "weight": 2, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]},
+        {"type": "minecraft:item", "name": "minecraft:redstone", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 8, "max": 16}}]},
+        {"type": "minecraft:item", "name": "minecraft:lapis_lazuli", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 6, "max": 12}}]},
+        {"type": "minecraft:item", "name": "minecraft:amethyst_shard", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 4, "max": 8}}]},
+        {"type": "minecraft:item", "name": "minecraft:flint", "weight": 2, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 6, "max": 12}}]},
+        {"type": "minecraft:item", "name": "minecraft:torch", "weight": 5, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 24, "max": 48}}]},
+        {"type": "minecraft:item", "name": "minecraft:ladder", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 12, "max": 24}}]},
+        {"type": "minecraft:item", "name": "minecraft:rail", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 12, "max": 24}}]},
+        {"type": "minecraft:item", "name": "minecraft:cooked_beef", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 4, "max": 8}}]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {"condition": "minecraft:random_chance", "chance": 0.6}
+      ],
+      "entries": [
+        {"type": "minecraft:item", "name": "forgeweave:pickaxe_head", "weight": 4, "functions": [{"function": "minecraft:set_components", "components": {"forgeweave:material": "forgeweave:bronze"}}]},
+        {"type": "minecraft:item", "name": "forgeweave:pickaxe_head", "weight": 4, "functions": [{"function": "minecraft:set_components", "components": {"forgeweave:material": "forgeweave:iron"}}]},
+        {"type": "minecraft:item", "name": "forgeweave:shovel_head", "weight": 3, "functions": [{"function": "minecraft:set_components", "components": {"forgeweave:material": "forgeweave:bronze"}}]},
+        {"type": "minecraft:item", "name": "forgeweave:shovel_head", "weight": 3, "functions": [{"function": "minecraft:set_components", "components": {"forgeweave:material": "forgeweave:iron"}}]},
+        {"type": "minecraft:item", "name": "forgeweave:hammer_head", "weight": 3, "functions": [{"function": "minecraft:set_components", "components": {"forgeweave:material": "forgeweave:bronze"}}]},
+        {"type": "minecraft:item", "name": "forgeweave:hammer_head", "weight": 3, "functions": [{"function": "minecraft:set_components", "components": {"forgeweave:material": "forgeweave:iron"}}]},
+        {"type": "minecraft:item", "name": "forgeweave:excavator_head", "weight": 3, "functions": [{"function": "minecraft:set_components", "components": {"forgeweave:material": "forgeweave:bronze"}}]},
+        {"type": "minecraft:item", "name": "forgeweave:excavator_head", "weight": 3, "functions": [{"function": "minecraft:set_components", "components": {"forgeweave:material": "forgeweave:iron"}}]},
+        {"type": "minecraft:item", "name": "forgeweave:tough_tool_rod", "weight": 2, "functions": [{"function": "minecraft:set_components", "components": {"forgeweave:material": "forgeweave:bronze"}}]},
+        {"type": "minecraft:item", "name": "forgeweave:tough_tool_rod", "weight": 2, "functions": [{"function": "minecraft:set_components", "components": {"forgeweave:material": "forgeweave:iron"}}]},
+        {"type": "minecraft:item", "name": "forgeweave:sharpening_kit", "weight": 3, "functions": [{"function": "minecraft:set_components", "components": {"forgeweave:material": "forgeweave:bronze"}}]},
+        {"type": "minecraft:item", "name": "forgeweave:sharpening_kit", "weight": 3, "functions": [{"function": "minecraft:set_components", "components": {"forgeweave:material": "forgeweave:iron"}}]},
+        {"type": "minecraft:item", "name": "fabores:prospector_hammer", "weight": 6},
+        {"type": "minecraft:item", "name": "minecraft:tnt", "weight": 6, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]},
+        {"type": "minecraft:item", "name": "minecraft:minecart", "weight": 3},
+        {"type": "minecraft:item", "name": "minecraft:lantern", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]},
+        {"type": "minecraft:item", "name": "minecraft:potion", "weight": 4, "functions": [{"function": "minecraft:set_potion", "id": "minecraft:night_vision"}]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {"condition": "minecraft:random_chance", "chance": 0.08}
+      ],
+      "entries": [
+        {"type": "minecraft:item", "name": "minecraft:diamond", "weight": 5},
+        {"type": "minecraft:item", "name": "minecraft:emerald", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]},
+        {"type": "minecraft:item", "name": "ftbmaterials:ruby_gem", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "ftbmaterials:sapphire_gem", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "artifacts:pickaxe_heater", "weight": 1}
+      ]
+    }
+  ]
+}

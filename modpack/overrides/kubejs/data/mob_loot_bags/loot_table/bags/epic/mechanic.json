@@ -1,0 +1,60 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 4
+      },
+      "entries": [
+        {"type": "minecraft:item", "name": "ftbmaterials:brass_ingot", "weight": 6, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 6, "max": 12}}]},
+        {"type": "minecraft:item", "name": "create:brass_casing", "weight": 5, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 6}}]},
+        {"type": "minecraft:item", "name": "create:electron_tube", "weight": 5, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 3, "max": 6}}]},
+        {"type": "minecraft:item", "name": "create:andesite_alloy", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 24, "max": 48}}]},
+        {"type": "minecraft:item", "name": "create:brass_funnel", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]},
+        {"type": "minecraft:item", "name": "create:brass_tunnel", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]},
+        {"type": "minecraft:item", "name": "create:smart_chute", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "create:redstone_link", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]},
+        {"type": "minecraft:item", "name": "create:fluid_tank", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]},
+        {"type": "minecraft:item", "name": "create:item_vault", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]},
+        {"type": "minecraft:item", "name": "create:mechanical_pump", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]},
+        {"type": "minecraft:item", "name": "create:track", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 16, "max": 32}}]},
+        {"type": "minecraft:item", "name": "create:railway_casing", "weight": 2, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]},
+        {"type": "minecraft:item", "name": "aeronautics:white_envelope", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 16, "max": 32}}]},
+        {"type": "minecraft:item", "name": "aeronautics:orange_envelope", "weight": 2, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 16, "max": 32}}]},
+        {"type": "minecraft:item", "name": "aeronautics:red_envelope", "weight": 2, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 16, "max": 32}}]},
+        {"type": "minecraft:item", "name": "aeronautics:light_blue_envelope", "weight": 2, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 16, "max": 32}}]},
+        {"type": "minecraft:item", "name": "aeronautics:wooden_propeller", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "aeronautics:andesite_propeller", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "simulated:rope_coupling", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]},
+        {"type": "minecraft:item", "name": "simulated:white_symmetric_sail", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 6, "max": 12}}]},
+        {"type": "minecraft:item", "name": "simulated:spring", "weight": 2, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]},
+        {"type": "minecraft:item", "name": "offroad:tire", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {"condition": "minecraft:random_chance", "chance": 0.4}
+      ],
+      "entries": [
+        {"type": "minecraft:item", "name": "create:precision_mechanism", "weight": 4},
+        {"type": "minecraft:item", "name": "create:rotation_speed_controller", "weight": 2},
+        {"type": "minecraft:item", "name": "create:mechanical_arm", "weight": 2},
+        {"type": "minecraft:item", "name": "create:deployer", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "aeronautics:adjustable_burner", "weight": 4},
+        {"type": "minecraft:item", "name": "aeronautics:propeller_bearing", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "aeronautics:smart_propeller", "weight": 2},
+        {"type": "minecraft:item", "name": "aeronautics:aviators_goggles", "weight": 3},
+        {"type": "minecraft:item", "name": "aeronautics:mounted_potato_cannon", "weight": 2},
+        {"type": "minecraft:item", "name": "aeronautics:music_disc_cloud_skipper", "weight": 1},
+        {"type": "minecraft:item", "name": "simulated:steering_wheel", "weight": 3},
+        {"type": "minecraft:item", "name": "simulated:altitude_sensor", "weight": 3},
+        {"type": "minecraft:item", "name": "simulated:navigation_table", "weight": 2},
+        {"type": "minecraft:item", "name": "simulated:rope_winch", "weight": 3},
+        {"type": "minecraft:item", "name": "offroad:wheel_mount", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]}
+      ]
+    }
+  ]
+}

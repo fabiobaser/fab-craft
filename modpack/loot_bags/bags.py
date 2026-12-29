@@ -1052,6 +1052,239 @@ THEMED = {
                 advanced_ae:quantum_alloy 1-2 2
             '''),
         ]),
+    'prospector_basic': dict(
+        tier='uncommon', theme='prospector', title='Prospector Basic Bag', model=15, body='#8a6a4a', emblem='pickaxe', pools=[
+            ('2-3', 1, '''
+                minecraft:raw_iron 6-12 6
+                minecraft:raw_copper 8-16 5
+                minecraft:raw_gold 2-5 4
+                minecraft:coal 12-24 5
+                ftbmaterials:tin_raw_ore 6-12 5
+                ftbmaterials:zinc_raw_ore 6-12 5
+                ftbmaterials:lead_raw_ore 6-12 5
+                ftbmaterials:silver_raw_ore 2-5 3
+                ftbmaterials:nickel_raw_ore 2-5 3
+                ftbmaterials:fluorite_gem 2-6 3
+                ftbmaterials:cinnabar_gem 2-4 2
+                minecraft:redstone 8-16 4
+                minecraft:lapis_lazuli 6-12 3
+                minecraft:amethyst_shard 4-8 3
+                minecraft:flint 6-12 2
+                minecraft:torch 24-48 5
+                minecraft:ladder 12-24 3
+                minecraft:rail 12-24 3
+                minecraft:cooked_beef 4-8 3
+            '''),
+            (1, 0.6, '''
+                pickaxe_head@bronze,iron 1 4
+                shovel_head@bronze,iron 1 3
+                hammer_head@bronze,iron 1 3
+                excavator_head@bronze,iron 1 3
+                tough_tool_rod@bronze,iron 1 2
+                sharpening_kit@bronze,iron 1 3
+                fabores:prospector_hammer 1 6
+                minecraft:tnt 2-4 6
+                minecraft:minecart 1 3
+                minecraft:lantern 2-4 4
+                potion:night_vision 1 4
+            '''),
+            (1, 0.08, '''
+                minecraft:diamond 1 5
+                minecraft:emerald 1-3 4
+                ftbmaterials:ruby_gem 1-2 3
+                ftbmaterials:sapphire_gem 1-2 3
+                artifacts:pickaxe_heater 1 1
+            '''),
+        ]),
+    'prospector_expert': dict(
+        tier='epic', theme='prospector', title='Prospector Expert Bag', model=16, body='#8a6a4a', emblem='pickaxe',
+        upgrade='prospector_basic', pools=[
+            ('2-3', 1, '''
+                minecraft:raw_iron 24-48 5
+                minecraft:raw_copper 24-48 5
+                minecraft:raw_gold 8-16 5
+                ftbmaterials:tin_raw_ore 16-32 5
+                ftbmaterials:zinc_raw_ore 16-32 4
+                ftbmaterials:lead_raw_ore 16-32 4
+                ftbmaterials:silver_raw_ore 6-12 4
+                ftbmaterials:nickel_raw_ore 6-12 4
+                ftbmaterials:antimony_raw_ore 4-8 3
+                ftbmaterials:tungsten_raw_ore 2-5 3
+                ftbmaterials:osmium_raw_ore 8-16 5
+                ftbmaterials:uranium_raw_ore 4-8 3
+                ftbmaterials:fluorite_gem 8-16 3
+                ftbmaterials:cinnabar_gem 6-12 3
+                minecraft:quartz 16-32 4
+                minecraft:redstone 32-64 4
+                minecraft:lapis_lazuli 24-48 3
+                minecraft:tnt 8-16 4
+            '''),
+            (1, 0.6, '''
+                pickaxe_head@steel,cobalt 1 3
+                hammer_head@steel,cobalt 1 3
+                excavator_head@steel,cobalt 1 3
+                vein_hammer_head@steel,cobalt 1 3
+                sharpening_kit@steel,cobalt 1 2
+                minecraft:diamond 1-3 6
+                minecraft:emerald 3-6 4
+                ftbmaterials:ruby_gem 2-4 4
+                ftbmaterials:sapphire_gem 2-4 4
+                potion:long_night_vision 1 4
+                potion:long_fire_resistance 1 4
+                minecraft:experience_bottle 8-14 4
+            '''),
+            (1, 0.1, '''
+                forgeweave:raw_cobalt 2-4 4
+                forgeweave:expander_h 1 3
+                forgeweave:expander_w 1 3
+                forgeweave:silky_jewel 1 2
+                minecraft:diamond 4-6 3
+                artifacts:digging_claws 1 1
+            '''),
+        ]),
+    'mechanic_basic': dict(
+        tier='uncommon', theme='mechanic', title='Mechanic Basic Bag', model=17, body='#5f7382', emblem='cog', pools=[
+            ('3-4', 1, '''
+                create:andesite_alloy 8-16 7
+                create:shaft 8-16 6
+                create:cogwheel 4-8 6
+                create:large_cogwheel 2-4 5
+                create:belt_connector 1-3 5
+                create:andesite_casing 2-4 5
+                create:gearbox 1-2 4
+                create:encased_chain_drive 2-4 3
+                create:clutch 1-2 2
+                create:gearshift 1-2 2
+                create:chute 2-4 3
+                create:andesite_funnel 2-4 4
+                create:fluid_pipe 4-8 4
+                create:depot 1-2 3
+                create:metal_girder 4-8 3
+                create:white_sail 4-8 3
+                create:super_glue 1 3
+                ftbmaterials:iron_plate 4-8 3
+                ftbmaterials:zinc_ingot 4-8 4
+                minecraft:dried_kelp 8-16 2
+                bits_n_bobs:cogwheel_chain_carriage 1-2 1
+            '''),
+            (1, 0.3, '''
+                create:goggles 1 4
+                create:wrench 1 3
+                create:hand_crank 1 3
+                create:water_wheel 1 4
+                create:encased_fan 1 3
+                create:mechanical_saw 1 2
+                create:mechanical_drill 1 2
+                create:millstone 1 2
+                create:cuckoo_clock 1 2
+                create:desk_bell 1 2
+                create:clipboard 1-2 2
+                create:builders_tea 2-4 4
+            '''),
+        ]),
+    'mechanic_expert': dict(
+        tier='epic', theme='mechanic', title='Mechanic Expert Bag', model=18, body='#5f7382', emblem='cog',
+        upgrade='mechanic_basic', pools=[
+            ('3-4', 1, '''
+                ftbmaterials:brass_ingot 6-12 6
+                create:brass_casing 2-6 5
+                create:electron_tube 3-6 5
+                create:andesite_alloy 24-48 4
+                create:brass_funnel 2-4 4
+                create:brass_tunnel 1-3 3
+                create:smart_chute 1-2 3
+                create:redstone_link 2-4 3
+                create:fluid_tank 2-4 4
+                create:item_vault 2-4 3
+                create:mechanical_pump 1-3 3
+                create:track 16-32 3
+                create:railway_casing 1-3 2
+                aeronautics:white_envelope 16-32 4
+                aeronautics:orange_envelope 16-32 2
+                aeronautics:red_envelope 16-32 2
+                aeronautics:light_blue_envelope 16-32 2
+                aeronautics:wooden_propeller 1-2 4
+                aeronautics:andesite_propeller 1-2 4
+                simulated:rope_coupling 2-4 3
+                simulated:white_symmetric_sail 6-12 3
+                simulated:spring 2-4 2
+                offroad:tire 2-4 3
+            '''),
+            (1, 0.4, '''
+                create:precision_mechanism 1 4
+                create:rotation_speed_controller 1 2
+                create:mechanical_arm 1 2
+                create:deployer 1-2 3
+                aeronautics:adjustable_burner 1 4
+                aeronautics:propeller_bearing 1-2 4
+                aeronautics:smart_propeller 1 2
+                aeronautics:aviators_goggles 1 3
+                aeronautics:mounted_potato_cannon 1 2
+                aeronautics:music_disc_cloud_skipper 1 1
+                simulated:steering_wheel 1 3
+                simulated:altitude_sensor 1 3
+                simulated:navigation_table 1 2
+                simulated:rope_winch 1 3
+                offroad:wheel_mount 2-4 3
+            '''),
+        ]),
+    'builder': dict(
+        tier='common', theme='builder', title='Builder Bag', model=19, body='#c47a5a', emblem='house', pools=[
+            ('3-4', 1, '''
+                chipped:basket_woven_oak_planks 16-32 3
+                chipped:brick_bond_spruce_planks 16-32 3
+                chipped:boxed_dark_oak_planks 16-32 3
+                chipped:bordered_bricks 16-32 3
+                chipped:carved_bricks 16-32 3
+                chipped:cobbled_bricks 16-32 3
+                chipped:bordered_mossy_stone_bricks 16-32 3
+                chipped:carved_mud_bricks 16-32 2
+                chipped:bolted_light_gray_concrete 16-32 3
+                chipped:big_lantern 2-6 3
+                chipped:bulbed_sea_lantern 2-6 3
+                chipped:blocky_white_wool 8-16 2
+                chipped:ancient_oak_bookshelf 2-6 3
+                createdeco:blue_bricks 16-32 3
+                createdeco:dean_bricks 16-32 3
+                createdeco:dusk_bricks 16-32 3
+                createdeco:pearl_bricks 16-32 3
+                createdeco:scarlet_bricks 16-32 3
+                createdeco:umber_bricks 16-32 3
+                createdeco:andesite_catwalk 8-16 3
+                createdeco:andesite_catwalk_railing 8-16 3
+                createdeco:andesite_support 4-8 2
+                createdeco:andesite_window 8-16 3
+                createdeco:industrial_iron_bars 8-16 3
+                createdeco:blue_iron_lamp 2-6 2
+                createdeco:green_iron_lamp 2-6 2
+                createdeco:decal_warning 2-6 2
+                createdeco:decal_electrical 2-6 1
+                createdeco:decal_radioactive 2-6 1
+                framedblocks:framed_cube 8-16 4
+                framedblocks:framed_slope 8-16 4
+                framedblocks:framed_stairs 8-16 3
+                framedblocks:framed_panel 8-16 3
+                framedblocks:framed_slab 8-16 3
+                framedblocks:framed_glowing_cube 2-6 2
+                framedblocks:framed_lantern 2-6 2
+                minecraft:light_gray_concrete 24-48 3
+                minecraft:white_concrete 24-48 3
+                minecraft:terracotta 16-32 2
+                minecraft:glass 16-32 3
+                minecraft:flower_pot 2-4 2
+            '''),
+            (1, 0.15, '''
+                chipped:carpenters_table 1 3
+                chipped:mason_table 1 3
+                chipped:glassblower 1 3
+                framedblocks:framed_hammer 1 3
+                framedblocks:framed_wrench 1 2
+                framedblocks:framed_secret_storage 1 2
+                minecraft:painting 2-4 4
+                minecraft:pink_petals 4-8 3
+                minecraft:cherry_sapling 1-3 3
+            '''),
+        ]),
 }
 
 # ---------------------------------------------------------------------------------------------------- gem bags

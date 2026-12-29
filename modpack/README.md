@@ -192,6 +192,7 @@ theme (`minecraft:custom_data`), a name and a model number; the theme picks its 
   components must be the same everywhere, or the bags do not stack and do not craft.
 - **Tiers:** Common is stages 1 and 2, then one tier for each stage. Stage chapters give the stage bag, side chapters their
   themed bag, goal quests a gem bag too, and the quests of the gates a Relic Collector Bag.
+  Prospector, Mechanic and Builder Bags lie in the stage chapters, on quests that give no stage bag.
 - **Drops** are in `config/mob_loot_bags/drops.json`: 4%, only Common and Uncommon, none from spawners. The mod's own boss
   bags, pity and special bags are off, because they would give high tiers early.
 - **Trash Bag:** junk for fun, with a 6% chance of something good. Common night creatures drop it at 6% when a player kills

@@ -67,6 +67,9 @@ The color of the band is the tier.
 | Rancher Basic, Expert | Fauna | bee cages, treats, combs, eggs |
 | Gourmet | Fab Crops, the survey | dishes, good for a varied diet |
 | Network Engineer Basic, Expert | Applied Energistics | crystals, processors, cell components |
+| Prospector Basic, Expert | zinc, lead and osmium, Ore Multiplication | raw ores and gems, tool heads for mining, TNT |
+| Mechanic Basic, Expert | springs, gearboxes, motors, conveyors | parts for Create, in the Expert bag also for airships and wheels |
+| Builder | bound planks, the Machine Projector | blocks and lamps that look good and do nothing else |
 | Trash Bag | hostile creatures, the Slag, Weeds and Fish Radar quests | trash |
 | Gem Bags, Cracked to Perfect | goal quests of the stages | a gem of Apotheosis, gem dust, sigils |
 
