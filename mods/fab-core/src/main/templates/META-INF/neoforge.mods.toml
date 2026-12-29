@@ -14,6 +14,10 @@ Shared items, blocks and systems for the other fab mods.
 [[mixins]]
 config="${mod_id}.corequests.mixins.json"
 
+# Ultimine Addition on dedicated servers; does nothing without that mod.
+[[mixins]]
+config="${mod_id}.ultimineaddition.mixins.json"
+
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
