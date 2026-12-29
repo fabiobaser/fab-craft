@@ -71,6 +71,7 @@ Fabio's choices (2026-12-29):
 - RFTools and Tempad belong to the wider chapter Getting Around, about every way to travel.
 - Draconic Evolution has its own chapter in the group "Tech".
 - Create with Aeronautics is one large chapter and completely optional.
+- `/home` and `/rtp` of FTB Essentials are off (`config/ftbessentials.snbt`), because they undercut Getting Around. `/back`, `/spawn`, `/tpa` and `/warp` stay on.
 
 Claude's choices, **Open** until the user has played them:
 
@@ -80,7 +81,6 @@ Claude's choices, **Open** until the user has played them:
 - The doors to elsewhere follow the stages their recipes have (see `rftools.js`, `tempad.js`).
 - Draconic Evolution says in its first quest that the generator and the reactor are missing. The stabilized spawner has no recipe and no quest.
 - Create uses the advancements of Create, Aeronautics, Simulated, Gadgets & Gizmos, Let it Walk and Loconautics. Rock & Stone is left out, because the pack has its own ore veins.
-- FTB Essentials gives every player `/home`, `/back`, `/tpa` and `/rtp`. That undercuts Getting Around; the commands are unchanged.
 
 ## Fargo's Talismans
 
