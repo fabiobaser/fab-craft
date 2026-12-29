@@ -13,6 +13,7 @@ import net.minecraft.core.RegistryCodecs;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.RegistryFixedCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -32,9 +33,10 @@ import net.minecraft.world.level.block.Block;
  * @param thickness    height in blocks, at its middle
  * @param density      share of ore among its blocks, less towards its rim
  * @param ores         what it is made of
+ * @param color        its color on maps and in charts
  */
 public record Vein(Holder<Layer> layer, int weight, List<BiomeWeight> biomeWeights, Range middleY, Range diameter, int thickness,
-                   float density, Ores ores) {
+                   float density, Ores ores, int color) {
     public static final ResourceKey<Registry<Vein>> REGISTRY = ResourceKey.createRegistryKey(FabOres.id("vein"));
     /** The largest diameter. A chunk looks for veins in all cells this could reach from. */
     private static final int MAX_DIAMETER = 256;
@@ -47,7 +49,8 @@ public record Vein(Holder<Layer> layer, int weight, List<BiomeWeight> biomeWeigh
             Range.codec(1, MAX_DIAMETER).fieldOf("diameter").forGetter(Vein::diameter),
             Codec.intRange(1, 256).fieldOf("thickness").forGetter(Vein::thickness),
             Codec.floatRange(0, 1).fieldOf("density").forGetter(Vein::density),
-            Ores.CODEC.fieldOf("ores").forGetter(Vein::ores)
+            Ores.CODEC.fieldOf("ores").forGetter(Vein::ores),
+            TextColor.CODEC.xmap(TextColor::getValue, TextColor::fromRgb).optionalFieldOf("color", 0xE0E0E0).forGetter(Vein::color)
     ).apply(i, Vein::new));
 
     /** @param add the weight added in these biomes */

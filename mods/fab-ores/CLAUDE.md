@@ -18,7 +18,7 @@ Large ore veins and prospectors for Minecraft 1.21.1, NeoForge 21.1 and Java 21.
 | File | Content |
 |---|---|
 | `data/<namespace>/fabores/layer/<name>.json` | a kind of rock with a grid of its own: dimension, blocks to replace, size of a grid cell (`Layer`) |
-| `data/<namespace>/fabores/vein/<name>.json` | a vein: layer, weight, height, size, density, ores (`Vein`) |
+| `data/<namespace>/fabores/vein/<name>.json` | a vein: layer, weight, height, size, density, ores, color on maps (`Vein`) |
 | `data/fabores/fabores/settings/default.json` | whether Minecraft's own large veins generate (`Settings`) |
 | `data/<namespace>/data_maps/item/prospector.json` | range, display and costs of the prospectors, data map `fabores:prospector` (`Prospector`) |
 
@@ -43,7 +43,7 @@ All code is in `src/main/java/dev/fabmods/ores`; the Javadoc of each class says 
 
 | Package | Content |
 |---|---|
-| `vein` | the JSON formats, the grid that picks the veins (`VeinGrid`), their shape (`PlacedVein`), the world generation feature, the list of generated veins |
+| `vein` | the JSON formats, the grid that picks the veins (`VeinGrid`), their shape (`Shape`, `PlacedVein`), what a kind of vein is like (`VeinSample`), the world generation feature, the list of generated veins |
 | `prospecting` | the prospectors, and the veins a player knows |
 | `command` | `/fabores` |
 | `mixin` | switches off Minecraft's own large veins |

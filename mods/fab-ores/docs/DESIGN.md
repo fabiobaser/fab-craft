@@ -22,5 +22,8 @@
 - The server saves the marks with the player, so they are the same on every computer.
 - **Planned:** a third one, the deep scanner (stage 7), that looks for one chosen ore in 33×33 chunks for a lot of FE. For land that does not exist yet it can ask the grid.
 - **Open:** ranges, costs and recipes are Claude's proposals.
-- **Open:** a mark stays after the vein is mined out. The button on the map only hides all marks.
+- The player marks a vein as mined out by hand. The mod does not count the ore, because a vein is rarely emptied to the last block. Such a vein is gray on the large map and not on the minimap.
+- The large map shows the true area of a vein, so that the player sees how large it is. Worlds save the shape since 0.2.0; an older vein gets a circle of its mean size.
+- A right-click has all actions for a vein: waypoint, EMI page, mined out. They are entries in JourneyMap's own menu, so its entries stay.
+- The EMI page measures the shares and the heights on sample veins instead of computing them from the settings, so it is right after every change of the shape.
 - JourneyMap and not Ember's Atlas (2026-12-29): Fabio wants a button on the map that hides the veins, and only JourneyMap has one in its API.

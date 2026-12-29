@@ -1,14 +1,13 @@
 package dev.fabmods.ores.prospecting;
 
 import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Set;
-import java.util.concurrent.CopyOnWriteArraySet;
+import java.util.Map;
 
 /** The client's copy of the player's {@link KnownVeins}, for the map. */
 public final class ClientVeins {
-    private static final Set<KnownVeins.Known> VEINS = new CopyOnWriteArraySet<>();
-
+    private static final Map<KnownVeins.Place, KnownVeins.Known> VEINS = new LinkedHashMap<>();
     private static Runnable listener = () -> {
     };
 
@@ -19,8 +18,8 @@ public final class ClientVeins {
         if (replace) {
             VEINS.clear();
         }
-        VEINS.addAll(veins);
-        listener.run();
+        veins.forEach(vein -> VEINS.put(vein.place(), vein));
+        changed();
     }
 
     public static void clear() {
@@ -28,10 +27,15 @@ public final class ClientVeins {
     }
 
     public static Collection<KnownVeins.Known> all() {
-        return VEINS;
+        return VEINS.values();
     }
 
-    /** @param newListener called on the client's thread after veins arrived */
+    /** Veins or the settings of the map changed. */
+    public static void changed() {
+        listener.run();
+    }
+
+    /** @param newListener called on the client's thread after a change */
     public static void listen(Runnable newListener) {
         listener = newListener;
     }

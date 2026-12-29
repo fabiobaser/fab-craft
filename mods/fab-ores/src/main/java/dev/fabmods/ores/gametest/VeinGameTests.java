@@ -7,6 +7,7 @@ import dev.fabmods.ores.vein.PlacedVein;
 import dev.fabmods.ores.vein.Vein;
 import dev.fabmods.ores.vein.VeinFeature;
 import dev.fabmods.ores.vein.VeinGrid;
+import dev.fabmods.ores.vein.VeinSample;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -154,7 +155,37 @@ public class VeinGameTests {
     private static Vein values(Holder<Layer> layer, int weight, int diameter, int thickness, int y) {
         return new Vein(layer, weight, List.of(), new Vein.Range(y, y), new Vein.Range(diameter, diameter), thickness, 0.5F,
                 new Vein.Ores(Blocks.COPPER_ORE, Optional.of(Blocks.IRON_ORE), Optional.of(Blocks.COAL_ORE), Optional.of(Blocks.GOLD_ORE),
-                        0.35F, 0.25F, 0.03F));
+                        0.35F, 0.25F, 0.03F), 0xFFFFFF);
+    }
+
+    @GameTest(template = "gametest_empty")
+    public static void theOutlineIsTheRimOfTheVein(GameTestHelper helper) {
+        var vein = new VeinGameTests().placed(BlockPos.ZERO, 40, 9);
+        for (BlockPos point : vein.shape().outline(BlockPos.ZERO)) {
+            int x = Math.round(point.getX() * 0.9F);
+            int z = Math.round(point.getZ() * 0.9F);
+            helper.assertTrue(hasOre(vein, x - 2, z - 2, x + 2, z + 2), "No ore inside the outline at " + x + ", " + z);
+            x = Math.round(point.getX() * 1.2F);
+            z = Math.round(point.getZ() * 1.2F);
+            helper.assertFalse(hasOre(vein, x, z, x, z), "Ore outside the outline at " + x + ", " + z);
+        }
+        helper.succeed();
+    }
+
+    private static boolean hasOre(PlacedVein vein, int minX, int minZ, int maxX, int maxZ) {
+        return !blocks(vein, new BoundingBox(minX, -64, minZ, maxX, 320, maxZ)).isEmpty();
+    }
+
+    @GameTest(template = "gametest_empty")
+    public static void aSampleHasTheSharesOfTheOres(GameTestHelper helper) {
+        var sample = VeinSample.of(new VeinGameTests().placed(BlockPos.ZERO, 40, 15).vein());
+        var ores = List.copyOf(sample.shares().keySet());
+        helper.assertTrue(ores.equals(List.of(Blocks.COPPER_ORE, Blocks.IRON_ORE, Blocks.COAL_ORE, Blocks.GOLD_ORE)), "Largest first: " + ores);
+        double sum = sample.shares().values().stream().mapToDouble(share -> share).sum();
+        helper.assertTrue(Math.abs(sum - 1) < 1e-6, "The shares add up to " + sum);
+        double rare = sample.shares().get(Blocks.GOLD_ORE);
+        helper.assertTrue(rare > 0.02 && rare < 0.04, "The rare ore should be 3%, not " + rare);
+        helper.succeed();
     }
 
     private static Map<BlockPos, Block> blocks(PlacedVein vein, BoundingBox area) {

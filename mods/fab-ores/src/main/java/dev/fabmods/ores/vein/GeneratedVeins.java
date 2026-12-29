@@ -8,6 +8,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedQueue;
@@ -36,12 +37,18 @@ public final class GeneratedVeins extends SavedData {
     /**
      * @param vein   ID of the vein
      * @param middle its middle
+     * @param shape  its shape. Worlds from before Fab Ores 0.2.0 do not have it
      */
-    public record Entry(ResourceLocation vein, BlockPos middle) {
+    public record Entry(ResourceLocation vein, BlockPos middle, Optional<Shape> shape) {
         public static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ResourceLocation.CODEC.fieldOf("vein").forGetter(Entry::vein),
-                BlockPos.CODEC.fieldOf("middle").forGetter(Entry::middle)
+                BlockPos.CODEC.fieldOf("middle").forGetter(Entry::middle),
+                Shape.CODEC.optionalFieldOf("shape").forGetter(Entry::shape)
         ).apply(i, Entry::new));
+
+        private boolean isAt(Entry other) {
+            return vein.equals(other.vein) && middle.equals(other.middle);
+        }
     }
 
     private final Map<Long, List<Entry>> byChunk = new HashMap<>();
@@ -64,7 +71,7 @@ public final class GeneratedVeins extends SavedData {
         // compute, so that the queue is not taken between getting it and adding to it
         NEW.compute(level, (key, queue) -> {
             Queue<Entry> entries = queue == null ? new ConcurrentLinkedQueue<>() : queue;
-            entries.add(new Entry(vein.id(), vein.middle()));
+            entries.add(new Entry(vein.id(), vein.middle(), Optional.of(vein.shape())));
             return entries;
         });
     }
@@ -87,9 +94,11 @@ public final class GeneratedVeins extends SavedData {
         return found;
     }
 
+    /** Each chunk of a vein puts it again. */
     public void put(Entry vein) {
         List<Entry> veins = byChunk.computeIfAbsent(new ChunkPos(vein.middle).toLong(), key -> new ArrayList<>(1));
         if (!veins.contains(vein)) {
+            veins.removeIf(vein::isAt); // without its shape
             veins.add(vein);
             setDirty();
         }

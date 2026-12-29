@@ -6,7 +6,9 @@ import dev.fabmods.ores.prospecting.KnownVeins;
 import dev.fabmods.ores.prospecting.Prospector;
 import dev.fabmods.ores.prospecting.ProspectorItem;
 import dev.fabmods.ores.vein.GeneratedVeins;
+import dev.fabmods.ores.vein.Shape;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -76,7 +78,7 @@ public class ProspectorGameTests {
     public static void knownVeinsAreSavedWithThePlayer(GameTestHelper helper) {
         BlockPos pos = new BlockPos(300_008, 70, 300_008);
         ServerPlayer player = TestPlayers.create(helper.getLevel(), pos);
-        KnownVeins.add(player, List.of(new GeneratedVeins.Entry(FabOres.id("test"), pos)));
+        KnownVeins.add(player, List.of(new GeneratedVeins.Entry(FabOres.id("test"), pos, Optional.empty())));
         ServerPlayer loaded = TestPlayers.create(helper.getLevel(), pos);
         loaded.load(player.saveWithoutId(new CompoundTag()));
         helper.assertTrue(KnownVeins.of(loaded).equals(KnownVeins.of(player)) && KnownVeins.of(loaded).size() == 1,
@@ -84,7 +86,23 @@ public class ProspectorGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "gametest_empty")
+    public static void aMinedVeinStaysMarked(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(400_008, 70, 400_008);
+        ServerPlayer player = TestPlayers.create(helper.getLevel(), pos);
+        KnownVeins.add(player, List.of(new GeneratedVeins.Entry(FabOres.id("test"), pos, Optional.empty())));
+        KnownVeins.mark(player, KnownVeins.of(player).getFirst().place(), true);
+        helper.assertTrue(KnownVeins.of(player).getFirst().mined(), "Not marked");
+        // Found again, now with its shape
+        var shape = new Shape(10, 12, 0, 0, 0);
+        KnownVeins.add(player, List.of(new GeneratedVeins.Entry(FabOres.id("test"), pos, Optional.of(shape))));
+        helper.assertTrue(KnownVeins.of(player).size() == 1, "The vein is there twice: " + KnownVeins.of(player));
+        var vein = KnownVeins.of(player).getFirst();
+        helper.assertTrue(vein.mined() && vein.shape().equals(Optional.of(shape)), "Found again: " + vein);
+        helper.succeed();
+    }
+
     private static void add(GameTestHelper helper, BlockPos middle) {
-        GeneratedVeins.of(helper.getLevel()).put(new GeneratedVeins.Entry(FabOres.id("test"), middle));
+        GeneratedVeins.of(helper.getLevel()).put(new GeneratedVeins.Entry(FabOres.id("test"), middle, Optional.empty()));
     }
 }

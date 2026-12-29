@@ -64,6 +64,13 @@ VEINS = {
 }
 NAMES = {'lead_and_zinc': 'Lead and Zinc', 'cobalt_and_ardite': 'Cobalt and Ardite'}
 
+# The veins on the world map and in the charts of EMI.
+COLORS = {
+    'copper': '#E07A4F', 'tin': '#A9C4D6', 'coal': '#3A3A3A', 'iron': '#D8AF93', 'lead_and_zinc': '#6F7FB0', 'gold': '#FCDB4B',
+    'bauxite': '#C0603A', 'redstone': '#E02020', 'osmium': '#8FB4DC', 'diamond': '#4AEDD9', 'uranium': '#6BD13B',
+    'quartz': '#F0E6DC', 'titanium': '#B48CD8', 'cobalt_and_ardite': '#2F6FE0', 'platinum': '#BFEFF2',
+}
+
 KEEP = 0.1
 # Jar (None: Minecraft) and the ore features that get KEEP of their clumps. Ancient debris stays: it has no vein.
 SCATTERED = [
@@ -144,7 +151,7 @@ def write(path, content):
 def main():
     shutil.rmtree(VEIN_DIR, ignore_errors=True)
     for name, values in VEINS.items():
-        write(VEIN_DIR / f'{name}.json', vein(*values))
+        write(VEIN_DIR / f'{name}.json', {**vein(*values), 'color': COLORS[name]})
 
     lang = json.loads(LANG.read_text(encoding='utf-8')) if LANG.exists() else {}
     lang = {k: v for k, v in lang.items() if not k.startswith('ore_vein.fabcraft.')}

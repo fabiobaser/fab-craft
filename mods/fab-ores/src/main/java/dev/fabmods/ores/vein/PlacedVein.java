@@ -13,30 +13,19 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
  * A vein at its place. Its shape follows from a few numbers and its seed alone, so each chunk makes its own part of it,
  * and the parts fit together in whatever order the chunks generate.
  *
- * <p>From above it is a turned ellipse with an uneven rim, from the side a lens.
+ * <p>From above it is a {@link Shape}, from the side a lens.
  */
 public final class PlacedVein {
     private final Holder.Reference<Vein> vein;
     private final BlockPos middle;
-    private final double radiusX;
-    private final double radiusZ;
-    private final double cos;
-    private final double sin;
-    private final double phase3;
-    private final double phase5;
+    private final Shape shape;
     private final long seed;
 
     public PlacedVein(Holder.Reference<Vein> vein, int x, int z, RandomSource random) {
         this.vein = vein;
         Vein values = vein.value();
         middle = new BlockPos(x, random.nextIntBetweenInclusive(values.middleY().min(), values.middleY().max()), z);
-        radiusX = values.diameter().at(random.nextDouble()) / 2;
-        radiusZ = values.diameter().at(random.nextDouble()) / 2;
-        double angle = random.nextDouble() * Math.PI;
-        cos = Math.cos(angle);
-        sin = Math.sin(angle);
-        phase3 = random.nextDouble() * Mth.TWO_PI;
-        phase5 = random.nextDouble() * Mth.TWO_PI;
+        shape = Shape.random(values.diameter(), random);
         seed = random.nextLong();
     }
 
@@ -52,9 +41,13 @@ public final class PlacedVein {
         return middle;
     }
 
+    public Shape shape() {
+        return shape;
+    }
+
     /** A box around the vein. */
     public BoundingBox box() {
-        int radius = Mth.ceil(Math.max(radiusX, radiusZ));
+        int radius = Mth.ceil(Math.max(shape.radiusX(), shape.radiusZ()));
         int height = Mth.ceil(vein.value().thickness() / 2.0);
         return new BoundingBox(middle.getX() - radius, middle.getY() - height, middle.getZ() - radius,
                 middle.getX() + radius, middle.getY() + height, middle.getZ() + radius);
@@ -68,7 +61,7 @@ public final class PlacedVein {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int x = Math.max(area.minX(), box.minX()); x <= Math.min(area.maxX(), box.maxX()); x++) {
             for (int z = Math.max(area.minZ(), box.minZ()); z <= Math.min(area.maxZ(), box.maxZ()); z++) {
-                double rim = rim(x - middle.getX(), z - middle.getZ());
+                double rim = shape.rim(x - middle.getX(), z - middle.getZ());
                 if (rim >= 1) {
                     continue;
                 }
@@ -87,14 +80,6 @@ public final class PlacedVein {
                 }
             }
         }
-    }
-
-    /** How far out a column is: 0 in the middle, 1 at the rim. */
-    private double rim(int dx, int dz) {
-        double u = (dx * cos + dz * sin) / radiusX;
-        double v = (dz * cos - dx * sin) / radiusZ;
-        double angle = Math.atan2(v, u);
-        return Math.sqrt(u * u + v * v) / (0.86 + 0.08 * Math.sin(3 * angle + phase3) + 0.06 * Math.sin(5 * angle + phase5));
     }
 
     /** Spreads the bits of a number (the finalizer of SplitMix64). */

@@ -5,6 +5,7 @@ navigation:
   position: 7
 since_sections:
   Prospecting: "0.38.0"
+  The veins on the map: "0.38.0"
 item_ids:
   - fabores:prospector_hammer
   - fabores:electric_prospector
@@ -51,14 +52,25 @@ Two tools tell which veins are near. Hold one and right-click.
 
 - **The hammer** gives no direction and rounds the distance to 16 blocks. Walk a little and use it again: if the number
   falls, the direction is right. The distance is measured to the middle of the vein, and its depth does not count.
-- **The electric one** marks the veins on JourneyMap, on the large map and the minimap. The marks stay, and the
-  button with the hammer at the right edge of the large map hides them. Any item charger fills it, such as an energy
-  cube.
+- **The electric one** marks the veins on JourneyMap, on the large map and the minimap. The marks stay. Any item charger
+  fills it, such as an energy cube.
 - Both find only veins in land that has been explored before. The land around you always counts.
 
 <RecipeFor id="fabores:prospector_hammer" />
 
 <RecipeFor id="fabores:electric_prospector" />
+
+## The veins on the map
+
+The colored area is the vein from above, and the icon shows its main ore. Hold the mouse over it on the large map for its
+height and ores. **Right-click** it for a menu:
+
+- **Add waypoint to the vein** puts one in its middle, at the right height.
+- **Show the vein in EMI** opens its page, with the share of each ore, a cut through the vein and its heights.
+- **Mark the vein as mined out** makes it gray and takes it off the minimap. The same menu brings it back.
+
+The button with the hammer at the right edge of the large map hides all veins. The settings of the mod Fab Ores change the
+size of the icons on the minimap, where 0 turns them off, and can hide the veins that are mined out.
 
 ## What is in a vein
 
