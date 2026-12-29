@@ -58,6 +58,8 @@ So the smallest Boiler runs one of each except the Jumbo Dynamo. Steam is a gas:
 Mekanism's pressurized tubes. Before you have tubes, put a crude chemical output hatch of the Boiler right next to a
 crude chemical input hatch of the other machine: [Auto IO](hatches.md#auto-io) passes the steam on.
 
+The Boiler takes as much water as it makes steam. The pumps for it are on the page [Water](water.md).
+
 ## Compressed Air
 
 One Blowing Engine makes 10 mB of Compressed Air per tick. That is enough for a Bessemer Converter (5 mB), a Blast

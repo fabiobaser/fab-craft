@@ -63,6 +63,8 @@ makes 16,000 mB of steam. To make a Boiler bigger, take the top layer off, add l
 A hatch moves its contents once a second, so a crude hatch of 1,000 mB passes about 50 mB per tick. From 3 middle layers
 on, give the Boiler two crude hatches for water and two for steam, or hatches of steel, which hold 4,000 mB.
 
+Which pump brings that much water is on the page [Water](../mechanics/water.md).
+
 ## Formed
 
 <GameScene zoom="1.8" interactive={true}>

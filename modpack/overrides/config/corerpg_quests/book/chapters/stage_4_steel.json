@@ -188,6 +188,54 @@
       ]
     },
     {
+      "id": "1933879798799cda",
+      "title": "Water Supply",
+      "icon": "mekanismdieselgenerators:end_suction_pump",
+      "subtitle": "Pumps instead of buckets",
+      "description": [
+        "The planet has water in abundance. None of it is inside the Boiler.",
+        "",
+        "Until your first steel, a &eMechanical Pump&r of Create is enough: at 64 RPM it moves 32 mB every tick out of a pool that refills itself. The smallest Boiler takes 20.",
+        "",
+        "Then three steel ingots, a Mechanical Pump and a shaft make the &eEnd-Suction Pump&r. At 64 RPM it gives 250 mB every tick, more than three of the largest Boilers drink, and one water wheel can drive it.",
+        "",
+        "Place it with the water on the side facing you. The shaft goes into the far side, and the water leaves at the top. The water block beside it is never used up.",
+        "",
+        "{\"text\":\"» Guide: Water\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/water.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 6,
+      "y": 2,
+      "dependencies": [
+        "6de953fd2bd7824f"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1b38461ebad550e6",
+          "type": "item",
+          "item": "create:mechanical_pump"
+        },
+        {
+          "id": "037af0a375258e25",
+          "type": "item",
+          "item": "mekanismdieselgenerators:end_suction_pump"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "232fe847c48442a0",
+          "type": "item",
+          "item": "mekanismdieselgenerators:tiny_copper_fluid_pipe",
+          "count": 12
+        },
+        {
+          "id": "279e8d29e9358ee8",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
       "id": "408c5fd123ca8f4e",
       "subtitle": "Raw ore → chunks and fines",
       "description": [
