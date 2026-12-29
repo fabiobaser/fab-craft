@@ -127,6 +127,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Jade Addons (Neo/Forge)](https://www.curseforge.com/minecraft/mc-mods/jade-addons) | JadeAddons-1.21.1-NeoForge-6.1.2.jar |
 | [Jade 🔍](https://www.curseforge.com/minecraft/mc-mods/jade) | Jade-1.21.1-NeoForge-15.10.6.jar |
 | [Jauml](https://www.curseforge.com/minecraft/mc-mods/jauml) | jauml-neoforge-1.21.1-3.0.0.jar |
+| [JourneyMap](https://www.curseforge.com/minecraft/mc-mods/journeymap) | journeymap-neoforge-1.21.1-6.0.11.jar |
 | [Just Enough Structures - JES](https://www.curseforge.com/minecraft/mc-mods/just-enough-structures) | JustEnoughStructures-neoforge-1.21.1-1.4.1.jar |
 | [Keymap [Maintained]](https://www.curseforge.com/minecraft/mc-mods/keymap-maintained) | keymap-1.21.1-NeoForge-0.11.3.jar |
 | [KilaGraph](https://www.curseforge.com/minecraft/mc-mods/kilagraph) | kilagraph-neoforge-1.21.1-21.1.0.20.jar |
@@ -235,6 +236,5 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [wd's Selling Bin](https://www.curseforge.com/minecraft/mc-mods/wds-selling-bin) | selling_bin-1.6-NEOFORGE-1.21.1.jar |
 | [WE Assist](https://www.curseforge.com/minecraft/mc-mods/we-assist) | weassist-0.2.0-1.21.1-neoforge.jar |
 | [WorldEdit](https://www.curseforge.com/minecraft/mc-mods/worldedit) | worldedit-mod-7.3.8.jar |
-| [Xaero's World Map](https://www.curseforge.com/minecraft/mc-mods/xaeros-world-map) | xaeroworldmap-neoforge-1.21.1-1.47.0.jar |
 | [Yeetus Experimentus](https://www.curseforge.com/minecraft/mc-mods/yeetusexperimentus) | yeetusexperimentus-neoforge-87.0.0.jar |
 | [Yet Another Gravestone [YAGM]](https://www.curseforge.com/minecraft/mc-mods/yagm) | yagm-1.21.1-0.3.3-NEOFORGE.jar |
