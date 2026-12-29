@@ -232,6 +232,13 @@ The Builder still builds, copies and moves whole areas, but it does not mine the
 - <ItemLink id="rftoolsbuilder:shape_card_quarry_clear_silk" />
 - <ItemLink id="rftoolsbuilder:shape_card_quarry_clear_fortune" />
 
+## Talisman Pedestal
+
+A talisman on the Talisman Pedestal of Fargo's Talismans works for everyone around it. With an Emerald Talisman it also
+made a whole field ripe within seconds and slowed down the server, so nothing makes it.
+
+- <ItemLink id="fargostalismans:pedestal" />
+
 ## Tools, weapons and armor
 
 Tools, weapons and armor come from Forgeweave. The gear of the other mods that does the same job is switched off.

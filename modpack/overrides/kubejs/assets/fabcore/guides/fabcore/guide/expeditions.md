@@ -46,6 +46,26 @@ The Landing also wants to see the <ItemLink id="fargostalismans:soul_of_dimensio
 builds on the same Anchor. It is the longest piece of work in the pack, so start the talismans early; the quest chapter
 shows the way.
 
+## What the last talisman takes
+
+Every talisman grows from a base, and every base takes parts of the factory:
+
+| Base | Stage | Besides the parts of the factory |
+|---|---|---|
+| <ItemLink id="fargostalismans:talisman_base_normal" /> | 3 | one <ItemLink id="minecraft:totem_of_undying" /> for two bases |
+| <ItemLink id="fargostalismans:talisman_base_advanced" /> | 4 | |
+| <ItemLink id="fargostalismans:talisman_base_epic" /> | 5 | |
+| <ItemLink id="fargostalismans:talisman_base_legendary" /> | 6 | <ItemLink id="twilightforest:fiery_ingot" /> |
+| <ItemLink id="fargostalismans:talisman_base_ultimate" /> | 7 | one of the four things that Orbit Correction asks for |
+| <ItemLink id="fargostalismans:talisman_base_godly" /> | 7 | a second sigil from the Eclipsed Realm |
+
+The Forces and the halves of the Souls also take pieces of the Naga, the Twilight Lich, the Alpha Yeti, the Ur-Ghast, the
+goblin knights and all eight bosses of Cataclysm. In all, one <ItemLink id="fargostalismans:soul_of_dimensions" /> takes 37
+totems, 138 <ItemLink id="fargostalismans:abominable_energy" /> if you make every trinket yourself, and 15 elytras, which
+you can also make:
+
+<RecipeFor id="minecraft:elytra" />
+
 ## What the factory needs again and again
 
 These upgrades take a piece of a boss or of its place, each time you build one:
@@ -70,7 +90,8 @@ Crops do not grow fiery ingots or knightmetal here. Somebody has to go.
 - A Relic Collector [Loot Bag](coins_and_salvage.md), about every second time.
 - Metal for Forgeweave: Fiery, Knightmetal, Ignitium and Cursium.
 
-The quest chapter *The Hunt* leads from the first portal to the last of them. It is optional.
+The quest chapter *The Hunt* leads from the first portal to the last of them. The chapter is optional, most of its bosses
+are not: the last talisman needs them.
 
 ## Where they are
 

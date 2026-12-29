@@ -65,10 +65,17 @@ The quest book is one of Core RPG - Quests Engine, in `modpack/overrides/config/
 ## Fargo's Talismans
 
 - One chapter in the group Magic with every talisman of the mod: the bases, 57 talismans, 8 Forces, 4 Souls. It ends with the Soul of Dimensions, which is required (the user, 2026-12-29): the phase Landing of the Orbital Anchor asks to see one and does not use it up, so one for each Anchor is enough, see [stages.md](stages.md).
-- Seven quests are optional because no Force needs their item or the item has a fault: Copper, Pickaxe, Apple, Mooshroom, Obsidian and Nether Star Talisman, and the pedestal. The guide book is optional too. The Nether Star Talisman makes its wearer take 50% more damage while falling, so its quest warns.
+- Optional are the guide book and the six talismans that no Force needs: Copper, Pickaxe, Apple, Mooshroom, Obsidian and Nether Star. The Nether Star Talisman makes its wearer take 50% more damage while falling, so its quest warns.
 - Forgeweave's recipe script replaces vanilla gear in the recipes of the mod with its material. The texts name the replaced parts.
-- **Open (Claude's findings, not answered yet):** a Talisman Pedestal with an Emerald Talisman grows a field from seed to ripe within seconds, and the mod's config does not switch that off, so the recipe of the pedestal should go. The bases need nothing from the factory, so they skip the stages; the higher ones could take components of stages 4 to 7. Iron Golem and Pickaxe Talisman triple their value where the tooltip says double.
-- Checked on a dedicated server: the book and all 106 recipes load, the pedestal grows wheat as described. Not yet seen in game: the chapter itself.
+- The recipes are free for Claude to change (the user, 2026-12-29); they are in KubeJS `talismans.js`. All of the following is Claude's choice, **Open** until it is played:
+  - A base takes one base of the tier before it instead of two, and the parts of its stage: Normal 3, Advanced 4, Epic 5, Legendary 6, Ultimate 7, Godly Quantum Circuits. One totem makes two Normal Bases.
+  - Legendary, Ultimate and Godly Base, five Forces and the halves of the Souls take material of bosses. All eight bosses of Cataclysm are needed, of the Twilight Forest the Naga, the Lich, the Alpha Yeti, the Ur-Ghast and the goblin knights, and one boss of the Eclipsed Realm besides the one for the Landing.
+  - The 24 trinkets of the dungeon can be made in stage 7, so luck is only a shortcut. So can the elytra, because the wings need 14.
+  - What only chests give (enchanted golden apples) is gone, nether stars, dragon eggs and elytras are fewer. The Architect Talisman (64 blocks of reach) waits for the Robot Arm of stage 6.
+  - One Soul of Dimensions, with every trinket and elytra counted as one: 37 totems (before 281), 138 Abominable Energy (458), 1 dragon egg (5), 9 nether stars, two of them in beacons (18), 15 elytras (19), 2 netherite ingots (131 blocks); 132 Riveted Iron, 196 Steel, 132 Aluminium and 56 Titanium Casings, 49 Gearboxes, 98 Magnetic Steel Rods, 33 Motors, 66 Analog, 20 Electronic, 10 Advanced Digital and 4 Quantum Circuits, 24 Carbon Composites, 11 Lightweight Frames.
+  - The Talisman Pedestal has no recipe: with an Emerald Talisman it ripened a field within seconds, and the mod's config does not switch that off.
+  - Iron Golem and Pickaxe Talisman double their value instead of tripling it (`config/fargostalismans-server.toml`, 1.0 instead of 2.0).
+- Checked on a dedicated server: the book and the recipes load, no recipe has an empty ingredient, no circle leads back to a talisman. Not yet seen in game: the chapter itself.
 
 ## Advancements
 
