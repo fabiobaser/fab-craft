@@ -31,7 +31,6 @@ import dev.fabmods.core.multiblock.Moulds;
 import dev.fabmods.core.multiblock.Overclocking;
 import dev.fabmods.core.multiblock.RepeatedColumns;
 import dev.fabmods.core.projector.MachineBuilder;
-import dev.fabmods.core.prospecting.Prospector;
 import dev.fabmods.core.sound.EarProtection;
 import dev.fabmods.core.sound.ModSounds;
 import net.minecraft.resources.ResourceLocation;
@@ -53,7 +52,6 @@ public class FabCore {
         ModSounds.register(modEventBus, modContainer);
         EarProtection.register(modEventBus);
         HiddenItems.register(modEventBus);
-        Prospector.register(modEventBus);
         Mbd2Definitions.register(modEventBus, modContainer);
         MachineNamespaces.register(modEventBus);
         MachineBuilder.register(modEventBus);

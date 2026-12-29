@@ -1,0 +1,16 @@
+plugins {
+    id 'fabmods.neoforge-mod'
+}
+
+dependencies {
+    // Optional for players: lists the veins with their ores.
+    compileOnly "maven.modrinth:emi:${emi_version}"
+    // Optional for players: shows the veins that prospectors found on the world map.
+    compileOnly "curse.maven:xaeros-world-map-317780:${xaeroworldmap_curse_file}"
+
+    // "-Pwithout_optional_mods" tests that the mod also runs without its optional mods.
+    if (!project.hasProperty('without_optional_mods')) {
+        localRuntime "maven.modrinth:emi:${emi_version}"
+        localRuntime "curse.maven:xaeros-world-map-317780:${xaeroworldmap_curse_file}"
+    }
+}

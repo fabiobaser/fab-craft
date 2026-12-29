@@ -4,10 +4,10 @@ navigation:
   icon: minecraft:raw_iron
   position: 7
 since_sections:
-  Prospecting: "0.37.0"
+  Prospecting: "0.38.0"
 item_ids:
-  - fabcore:prospector_hammer
-  - fabcore:electric_prospector
+  - fabores:prospector_hammer
+  - fabores:electric_prospector
   - minecraft:coal_ore
   - minecraft:copper_ore
   - minecraft:iron_ore
@@ -46,18 +46,18 @@ Two tools tell which veins are near. Hold one and right-click.
 
 | Tool | Range | Shows | Each use takes |
 |---|---|---|---|
-| <ItemLink id="fabcore:prospector_hammer" /> | 5×5 chunks | the veins and how far away they are, in the chat | 1 durability of 64 |
-| <ItemLink id="fabcore:electric_prospector" /> | 11×11 chunks | the veins on the world map | 2,000 FE of 100,000 FE |
+| <ItemLink id="fabores:prospector_hammer" /> | 5×5 chunks | the veins and how far away they are, in the chat | 1 durability of 64 |
+| <ItemLink id="fabores:electric_prospector" /> | 11×11 chunks | the veins on the world map | 2,000 FE of 100,000 FE |
 
 - **The hammer** gives no direction and rounds the distance to 16 blocks. Walk a little and use it again: if the number
   falls, the direction is right. The distance is measured to the middle of the vein, and its depth does not count.
-- **The electric one** marks the veins on Xaero's World Map. Open the map and switch on "Show GT Ore Veins" at the bottom
-  left. Any item charger fills it, such as an energy cube.
+- **The electric one** marks the veins on Xaero's World Map. The marks stay, and the button with the
+  hammer at the bottom left of the map hides them. Any item charger fills it, such as an energy cube.
 - Both find only veins in land that has been explored before. The land around you always counts.
 
-<RecipeFor id="fabcore:prospector_hammer" />
+<RecipeFor id="fabores:prospector_hammer" />
 
-<RecipeFor id="fabcore:electric_prospector" />
+<RecipeFor id="fabores:electric_prospector" />
 
 ## What is in a vein
 

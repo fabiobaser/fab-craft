@@ -6,6 +6,7 @@ Monorepo for the mods of the modpack Fabrica: Minecraft 1.21.1, NeoForge 21.1 an
 |---|---|
 | [fab-core](mods/fab-core) | Fab Core: shared items, blocks and systems (such as multiblocks) for the other mods |
 | [fab-crops](mods/fab-crops) | Fab Crops: crop breeding with genomes |
+| [fab-ores](mods/fab-ores) | Fab Ores: large ore veins and prospectors |
 
 Apps that are not mods are in `apps/`:
 

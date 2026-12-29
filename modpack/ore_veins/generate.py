@@ -2,7 +2,7 @@
 
 Two outputs, both in overrides/kubejs/data/, which KubeJS loads as a datapack on top of the mods:
 
-- fabcraft/gtmogs/ore_vein/: one file per vein (VEINS below) for GTMOGS, plus their names in
+- fabcraft/fabores/vein/: one file per vein (VEINS below) for Fab Ores, plus their names in
   overrides/kubejs/assets/fabcraft/lang/en_us.json;
 - <mod>/worldgen/placed_feature/: copies of the ore features of Minecraft, Create and Mekanism Diesel Generators
   with a tenth of their clumps (SCATTERED), read from the jars of the playground instance.
@@ -25,46 +25,42 @@ from pathlib import Path
 MODPACK = Path(__file__).resolve().parent.parent
 ROOT = MODPACK.parent
 DATA = MODPACK / 'overrides' / 'kubejs' / 'data'
-VEIN_DIR = DATA / 'fabcraft' / 'gtmogs' / 'ore_vein'
+VEIN_DIR = DATA / 'fabcraft' / 'fabores' / 'vein'
 LANG = MODPACK / 'overrides' / 'kubejs' / 'assets' / 'fabcraft' / 'lang' / 'en_us.json'
 
-# Diameter in blocks, half the height, then the layers of the second ore (bottom) and of the ore in between.
+# Diameter and height in blocks.
 SIZES = {
-    'small': ((22, 28), 5, 4, 3),
-    'medium': ((31, 39), 7, 5, 4),
-    'large': ((45, 55), 9, 7, 5),
+    'small': ((22, 28), 11),
+    'medium': ((31, 39), 15),
+    'large': ((45, 55), 19),
 }
 
-LAYERS = {
-    'stone': ('minecraft:overworld', '#minecraft:is_overworld', 'minecraft:stone_ore_replaceables'),
-    'deepslate': ('minecraft:overworld', '#minecraft:is_overworld', 'minecraft:deepslate_ore_replaceables'),
-    'netherrack': ('minecraft:the_nether', '#minecraft:is_nether', 'minecraft:nether_carver_replaceables'),
-    'endstone': ('minecraft:the_end', '#minecraft:is_end', 'c:end_stones'),
-}
+# The layers of Fab Ores (mods/fab-ores/src/main/resources/data/fabores/fabores/layer).
+LAYERS = {'stone': 'stone', 'deepslate': 'deepslate', 'netherrack': 'netherrack', 'endstone': 'end_stone'}
 
 VANILLA = {'coal', 'copper', 'iron', 'gold', 'redstone', 'lapis', 'diamond', 'emerald'}
 FORGEWEAVE = {'cobalt', 'ardite', 'brimspar'}
 
 # name: layer, size, (lowest, highest center), weight, density, (main, second, between, rare), extra weight in biomes.
-# A vein is picked by weight among those of its layer, once per layer on each point of the grid in config/gtmogs.yaml.
+# Each cell of a layer's grid gets one of its veins, picked by weight.
 VEINS = {
-    'copper': ('stone', 'medium', (25, 70), 40, 0.35, ('copper', 'iron', 'zinc', 'gold'), {}),
-    'tin': ('stone', 'medium', (20, 60), 35, 0.35, ('tin', 'copper', 'zinc', 'tungsten'), {}),
-    'coal': ('stone', 'large', (25, 80), 30, 0.3, ('coal', 'coal', 'iron', 'sulfur'), {}),
-    'iron': ('stone', 'large', (15, 60), 40, 0.3, ('iron', 'iron', 'coal', 'nickel'), {}),
-    'lead_and_zinc': ('stone', 'medium', (15, 50), 25, 0.35, ('lead', 'zinc', 'fluorite', 'silver'), {}),
-    'gold': ('stone', 'small', (15, 60), 12, 0.3, ('gold', 'copper', 'silver', 'antimony'),
+    'copper': ('stone', 'medium', (25, 70), 40, 0.45, ('copper', 'iron', 'zinc', 'gold'), {}),
+    'tin': ('stone', 'medium', (20, 60), 35, 0.45, ('tin', 'copper', 'zinc', 'tungsten'), {}),
+    'coal': ('stone', 'large', (25, 80), 30, 0.5, ('coal', 'coal', 'iron', 'sulfur'), {}),
+    'iron': ('stone', 'large', (15, 60), 40, 0.5, ('iron', 'iron', 'coal', 'nickel'), {}),
+    'lead_and_zinc': ('stone', 'medium', (15, 50), 25, 0.5, ('lead', 'zinc', 'fluorite', 'silver'), {}),
+    'gold': ('stone', 'small', (15, 60), 12, 0.4, ('gold', 'copper', 'silver', 'antimony'),
              {'#minecraft:is_badlands': 40, '#minecraft:is_mountain': 25}),
-    'bauxite': ('stone', 'large', (35, 75), 20, 0.3, ('bauxite', 'bauxite', 'iron', 'iron'),
+    'bauxite': ('stone', 'large', (35, 75), 20, 0.48, ('bauxite', 'bauxite', 'iron', 'iron'),
                 {'#minecraft:is_jungle': 40, '#minecraft:is_savanna': 40}),
-    'redstone': ('deepslate', 'medium', (-48, -15), 35, 0.35, ('redstone', 'lapis', 'cinnabar', 'gold'), {}),
-    'osmium': ('deepslate', 'medium', (-40, -12), 40, 0.35, ('osmium', 'nickel', 'copper', 'platinum'), {}),
-    'diamond': ('deepslate', 'small', (-54, -42), 15, 0.15, ('coal', 'diamond', 'coal', 'emerald'), {}),
-    'uranium': ('deepslate', 'small', (-54, -36), 20, 0.3, ('uranium', 'lead', 'fluorite', 'fluorite'), {}),
-    'quartz': ('netherrack', 'medium', (35, 105), 40, 0.35, ('quartz', 'sulfur', 'quartz', 'gold'), {}),
-    'titanium': ('netherrack', 'large', (40, 100), 25, 0.3, ('titanium', 'iron', 'iron', 'tungsten'), {}),
-    'cobalt_and_ardite': ('netherrack', 'small', (15, 60), 30, 0.3, ('cobalt', 'ardite', 'cobalt', 'brimspar'), {}),
-    'platinum': ('endstone', 'small', (25, 55), 10, 0.25, ('platinum', 'nickel', 'copper', 'iridium'), {}),
+    'redstone': ('deepslate', 'medium', (-48, -15), 35, 0.5, ('redstone', 'lapis', 'cinnabar', 'gold'), {}),
+    'osmium': ('deepslate', 'medium', (-40, -12), 40, 0.55, ('osmium', 'nickel', 'copper', 'platinum'), {}),
+    'diamond': ('deepslate', 'small', (-54, -42), 15, 0.27, ('coal', 'diamond', 'coal', 'emerald'), {}),
+    'uranium': ('deepslate', 'small', (-54, -36), 20, 0.45, ('uranium', 'lead', 'fluorite', 'fluorite'), {}),
+    'quartz': ('netherrack', 'medium', (35, 105), 40, 0.6, ('quartz', 'sulfur', 'quartz', 'gold'), {}),
+    'titanium': ('netherrack', 'large', (40, 100), 25, 0.6, ('titanium', 'iron', 'iron', 'tungsten'), {}),
+    'cobalt_and_ardite': ('netherrack', 'small', (15, 60), 30, 0.55, ('cobalt', 'ardite', 'cobalt', 'brimspar'), {}),
+    'platinum': ('endstone', 'small', (25, 55), 10, 0.35, ('platinum', 'nickel', 'copper', 'iridium'), {}),
 }
 NAMES = {'lead_and_zinc': 'Lead and Zinc', 'cobalt_and_ardite': 'Cobalt and Ardite'}
 
@@ -91,36 +87,18 @@ def ore_block(ore, layer):
 
 
 def vein(layer, size, height, weight, density, ores, extra_weight):
-    dimension, biomes, replaceable = LAYERS[layer]
-    (low, high), y_radius, second_layers, between_layers = SIZES[size]
-
-    def part(ore, layers):
-        return {'targets': [{'target': {'predicate_type': 'minecraft:tag_match', 'tag': replaceable},
-                             'state': {'Name': ore_block(ore, layer)}}], 'layers': layers}
-
-    main, second, between, rare = ores
-    result = {
-        'cluster_size': {'type': 'minecraft:uniform', 'min_inclusive': low, 'max_inclusive': high},
-        'density': density,
-        'weight': weight,
-        'layer': layer,
-        'dimension_filter': [dimension],
-        'height_range': {'height': {'type': 'minecraft:uniform', 'min_inclusive': {'absolute': height[0]},
-                                    'max_inclusive': {'absolute': height[1]}}},
-        'discard_chance_on_air_exposure': 0.0,
-        'biomes': biomes,
-        'generator': {
-            'type': 'gtmogs:classic',
-            'primary': part(main, 2 * y_radius + 1 - second_layers),
-            'secondary': part(second, second_layers),
-            'between': part(between, between_layers),
-            'sporadic': part(rare, 1),
-            'y_radius': y_radius,
-        },
-    }
+    diameter, thickness = SIZES[size]
+    result = {'layer': f'fabores:{LAYERS[layer]}', 'weight': weight}
     if extra_weight:
-        result['weight_modifier'] = [{'biomes': b, 'added_weight': w} for b, w in extra_weight.items()]
-    return result
+        result['biome_weights'] = [{'biomes': b, 'add': w} for b, w in extra_weight.items()]
+    return {
+        **result,
+        'middle_y': {'min': height[0], 'max': height[1]},
+        'diameter': {'min': diameter[0], 'max': diameter[1]},
+        'thickness': thickness,
+        'density': density,
+        'ores': {part: ore_block(ore, layer) for part, ore in zip(('main', 'second', 'between', 'rare'), ores)},
+    }
 
 
 def thinned(feature):

@@ -115,7 +115,6 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Gateways to Eternity](https://www.curseforge.com/minecraft/mc-mods/gateways-to-eternity) | GatewaysToEternity-1.21.1-5.1.0.jar |
 | [GeckoLib](https://www.curseforge.com/minecraft/mc-mods/geckolib) | geckolib-neoforge-1.21.1-4.9.6.jar |
 | [Glodium](https://www.curseforge.com/minecraft/mc-mods/glodium) | Glodium-1.21-2.2-neoforge.jar |
-| [GregTech Modern Ore Generation: Standalone](https://www.curseforge.com/minecraft/mc-mods/gregtech-modern-ore-generation-standalone) | gtmogs-1.21.1-1.0.6.jar |
 | [GuideME](https://www.curseforge.com/minecraft/mc-mods/guideme) | guideme-21.1.22.jar |
 | [Holyhell](https://www.curseforge.com/minecraft/mc-mods/holyhell) | holyhell-2.0.2.jar |
 | [HPSlib](https://www.curseforge.com/minecraft/mc-mods/hpslib) | hpslib-1.21.1-neoforge-1.8.0.jar |

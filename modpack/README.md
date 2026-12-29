@@ -60,25 +60,26 @@ lead, uranium, fluorite; Create: zinc, brass and sheets; AE2: silicon). FTB Mate
 
 ## Ore veins
 
-Ores come in large veins of real ore blocks, made by GTMOGS (GregTech Modern Ore Generation: Standalone). What is left of
-the scattered ores is about a tenth, for the first tools. Both apply only to new chunks.
+Ores come in large veins of real ore blocks, made by our mod [Fab Ores](../mods/fab-ores). What is left of the scattered
+ores is about a tenth, for the first tools. Both apply only to new chunks.
 
 - **The veins** are the table `VEINS` in `ore_veins/generate.py`: layer, size, height, weight, density, four ores and
-  biomes where the vein is more likely. The script writes them to `kubejs/data/fabcraft/gtmogs/ore_vein/` and their
-  names to `kubejs/assets/fabcraft/lang/`. Run it after a change:
+  biomes where the vein is more likely. The script writes them to `kubejs/data/fabcraft/fabores/vein/` and their names to
+  `kubejs/assets/fabcraft/lang/`. Run it after a change:
   ```
   python modpack/ore_veins/generate.py
   ```
-- **How often:** `config/gtmogs.yaml` puts a point every 5 chunks (`oreVeinGridSize`). Each point gets one vein in stone
-  and one in deepslate, one in the Nether or one in the End, picked by weight. `removeVanillaOreGen` must stay `false`:
-  it would remove every scattered vanilla ore, also in features of other mods.
+- **How often:** Fab Ores lays a grid with cells of 5×5 chunks over each layer (stone, deepslate, netherrack, end stone),
+  and each cell gets one vein, picked by weight. To change a layer, put a copy of its file into
+  `kubejs/data/fabores/fabores/layer/`.
+- **Minecraft's own large veins** of copper and iron are off in `kubejs/data/fabores/fabores/settings/default.json`.
 - **Scattered ores:** the same script writes the ore features of Minecraft, Create and Mekanism Diesel Generators
   (platinum) with a tenth of their clumps to `kubejs/data/<mod>/worldgen/placed_feature/`. Mekanism's ores are lowered
   in `config/Mekanism/world.toml`, cobalt and ardite in `config/forgeweave/worldgen-server.toml`, bauxite in
   `kubejs/data/fabcraft/worldgen/placed_feature/ore_bauxite.json`.
 - **Unchanged** are ores without a vein: ancient debris, salt, Forgeweave's other ores, and the ores of Mystical
   Agriculture, Malum, Powah, Draconic Evolution and the Twilight Forest.
-- **Testing:** `/gtmogs place_vein fabcraft:<name>` places a vein. `debugWorldgen` in `config/gtmogs.yaml` logs each one.
+- **Testing:** `/fabores place fabcraft:<name>` places a vein, `/fabores locate fabcraft:<name>` finds the nearest one.
 
 ## Forgeweave
 

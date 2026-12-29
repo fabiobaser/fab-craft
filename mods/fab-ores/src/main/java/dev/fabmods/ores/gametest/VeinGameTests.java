@@ -1,0 +1,165 @@
+package dev.fabmods.ores.gametest;
+
+import com.mojang.serialization.Lifecycle;
+import dev.fabmods.ores.FabOres;
+import dev.fabmods.ores.vein.Layer;
+import dev.fabmods.ores.vein.PlacedVein;
+import dev.fabmods.ores.vein.Vein;
+import dev.fabmods.ores.vein.VeinFeature;
+import dev.fabmods.ores.vein.VeinGrid;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.MappedRegistry;
+import net.minecraft.core.RegistrationInfo;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Shape, place and choice of the veins, with layers and veins made here: the mod itself has no veins. */
+@GameTestHolder(FabOres.MOD_ID)
+@PrefixGameTestTemplate(false)
+public class VeinGameTests {
+    private final MappedRegistry<Layer> layers = new MappedRegistry<>(Layer.REGISTRY, Lifecycle.stable());
+    private final MappedRegistry<Vein> veins = new MappedRegistry<>(Vein.REGISTRY, Lifecycle.stable());
+
+    @GameTest(template = "gametest_empty")
+    public static void chunksMakeTheSameVeinAsTheWhole(GameTestHelper helper) {
+        PlacedVein vein = new VeinGameTests().placed(new BlockPos(-20, 0, 35), 48, 17);
+        Map<BlockPos, Block> whole = blocks(vein, vein.box());
+        Map<BlockPos, Block> parts = new HashMap<>();
+        BoundingBox box = vein.box();
+        for (int x = box.minX() >> 4; x <= box.maxX() >> 4; x++) {
+            for (int z = box.minZ() >> 4; z <= box.maxZ() >> 4; z++) {
+                parts.putAll(blocks(vein, new BoundingBox(x << 4, -64, z << 4, (x << 4) + 15, 319, (z << 4) + 15)));
+            }
+        }
+        helper.assertTrue(whole.size() > 1000, "Only " + whole.size() + " blocks");
+        helper.assertTrue(whole.equals(parts), "Whole: " + whole.size() + " blocks, by chunk: " + parts.size());
+        // The box may cut nothing off
+        helper.assertTrue(whole.equals(blocks(vein, box.inflatedBy(40))), "Blocks outside of the vein's box");
+        helper.succeed();
+    }
+
+    @GameTest(template = "gametest_empty")
+    public static void theOresHaveTheirPlaces(GameTestHelper helper) {
+        PlacedVein vein = new VeinGameTests().placed(BlockPos.ZERO, 48, 17);
+        Map<BlockPos, Block> blocks = blocks(vein, vein.box());
+        int bottom = vein.middle().getY() - 8;
+        int lowest = blocks.keySet().stream().mapToInt(BlockPos::getY).min().orElseThrow();
+        int highest = blocks.keySet().stream().mapToInt(BlockPos::getY).max().orElseThrow();
+        helper.assertTrue(lowest == bottom && highest == bottom + 16, "17 blocks high, but from " + lowest + " to " + highest);
+        long iron = blocks.entrySet().stream().filter(e -> e.getValue() == Blocks.IRON_ORE && e.getKey().getY() > bottom + 5).count();
+        helper.assertTrue(iron == 0, "Second ore in the upper part: " + iron);
+        long copper = blocks.entrySet().stream().filter(e -> e.getValue() == Blocks.COPPER_ORE && e.getKey().getY() < bottom + 5).count();
+        helper.assertTrue(copper == 0, "Main ore in the lower part: " + copper);
+        helper.assertTrue(blocks.containsValue(Blocks.COAL_ORE) && blocks.containsValue(Blocks.GOLD_ORE), "An ore is missing");
+        helper.succeed();
+    }
+
+    @GameTest(template = "gametest_empty")
+    public static void onlyTheRockOfTheLayerIsReplaced(GameTestHelper helper) {
+        VeinGameTests registries = new VeinGameTests();
+        BlockPos pos = helper.absolutePos(new BlockPos(1, 2, 1));
+        PlacedVein vein = registries.placed(pos, 3, 3);
+        BoundingBox box = vein.box();
+        try {
+            BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()).forEach(block ->
+                    helper.getLevel().setBlockAndUpdate(block, (block.getX() == pos.getX() ? Blocks.DIRT : Blocks.STONE).defaultBlockState()));
+            int placed = VeinFeature.place(helper.getLevel(), vein, box, registries.layer(0).value().replace());
+            long ores = BlockPos.betweenClosedStream(box).filter(block -> !helper.getLevel().getBlockState(block).is(Blocks.STONE)
+                    && !helper.getLevel().getBlockState(block).is(Blocks.DIRT)).count();
+            helper.assertTrue(placed > 0 && placed == ores, "Placed " + placed + ", but " + ores + " are there");
+            long dirt = BlockPos.betweenClosedStream(box).filter(block -> block.getX() == pos.getX()
+                    && !helper.getLevel().getBlockState(block).is(Blocks.DIRT)).count();
+            helper.assertTrue(dirt == 0, "Replaced dirt: " + dirt);
+        } finally {
+            BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())
+                    .forEach(block -> helper.getLevel().setBlockAndUpdate(block, Blocks.AIR.defaultBlockState()));
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "gametest_empty")
+    public static void theGridPicksByWeight(GameTestHelper helper) {
+        VeinGameTests registries = new VeinGameTests();
+        Holder.Reference<Layer> layer = registries.layer(20);
+        var common = registries.vein("common", layer, 60, 40, 15);
+        var rare = registries.vein("rare", layer, 20, 20, 15);
+        VeinGrid grid = new VeinGrid(helper.getLevel(), layer, List.of(common, rare));
+        int cells = 0;
+        int[] counts = new int[3];
+        for (int x = -30; x < 30; x++) {
+            for (int z = -30; z < 30; z++) {
+                PlacedVein vein = grid.vein(x, z);
+                cells++;
+                counts[vein == null ? 2 : vein.vein() == common ? 0 : 1]++;
+                if (vein != null) {
+                    int dx = vein.middle().getX() - (80 * x + 40);
+                    int dz = vein.middle().getZ() - (80 * z + 40);
+                    helper.assertTrue(Math.abs(dx) <= 12 && Math.abs(dz) <= 12, "Cell " + x + ", " + z + " is off by " + dx + ", " + dz);
+                    helper.assertTrue(grid.vein(x, z).box().equals(vein.box()), "Another vein the second time");
+                }
+            }
+        }
+        helper.assertTrue(Math.abs(counts[0] - 0.6 * cells) < 0.05 * cells && Math.abs(counts[1] - 0.2 * cells) < 0.05 * cells,
+                "60 to 20 to 20 empty, but " + List.of(counts[0], counts[1], counts[2]));
+        helper.succeed();
+    }
+
+    /** A vein in a cell far away may still reach into a chunk. */
+    @GameTest(template = "gametest_empty")
+    public static void noVeinIsMissedAtTheRim(GameTestHelper helper) {
+        VeinGameTests registries = new VeinGameTests();
+        Holder.Reference<Layer> layer = registries.layer(0);
+        VeinGrid grid = new VeinGrid(helper.getLevel(), layer, List.of(registries.vein("huge", layer, 1, 200, 15)));
+        PlacedVein vein = grid.vein(0, 0);
+        BoundingBox box = vein.box();
+        for (int x = box.minX() >> 4; x <= box.maxX() >> 4; x++) {
+            BoundingBox chunk = new BoundingBox(x << 4, -64, box.minZ(), (x << 4) + 15, 319, box.minZ() + 15);
+            helper.assertTrue(grid.touching(chunk).stream().anyMatch(other -> other.middle().equals(vein.middle())),
+                    "The vein at " + vein.middle() + " is missing in " + chunk);
+        }
+        helper.succeed();
+    }
+
+    private PlacedVein placed(BlockPos middle, int diameter, int thickness) {
+        Vein values = values(layer(0), 1, diameter, thickness, middle.getY());
+        var vein = veins.register(ResourceKey.create(Vein.REGISTRY, FabOres.id("test")), values, RegistrationInfo.BUILT_IN);
+        return new PlacedVein(vein, middle.getX(), middle.getZ(), RandomSource.create(42));
+    }
+
+    private Holder.Reference<Layer> layer(int emptyWeight) {
+        var key = ResourceKey.create(Layer.REGISTRY, FabOres.id("test"));
+        return layers.getHolder(key).orElseGet(() -> layers.register(key, new Layer(Level.OVERWORLD,
+                HolderSet.direct(Blocks.STONE.builtInRegistryHolder()), 5, 12, emptyWeight), RegistrationInfo.BUILT_IN));
+    }
+
+    private Holder.Reference<Vein> vein(String name, Holder<Layer> layer, int weight, int diameter, int thickness) {
+        return veins.register(ResourceKey.create(Vein.REGISTRY, FabOres.id(name)), values(layer, weight, diameter, thickness, 0),
+                RegistrationInfo.BUILT_IN);
+    }
+
+    private static Vein values(Holder<Layer> layer, int weight, int diameter, int thickness, int y) {
+        return new Vein(layer, weight, List.of(), new Vein.Range(y, y), new Vein.Range(diameter, diameter), thickness, 0.5F,
+                new Vein.Ores(Blocks.COPPER_ORE, Optional.of(Blocks.IRON_ORE), Optional.of(Blocks.COAL_ORE), Optional.of(Blocks.GOLD_ORE),
+                        0.35F, 0.25F, 0.03F));
+    }
+
+    private static Map<BlockPos, Block> blocks(PlacedVein vein, BoundingBox area) {
+        Map<BlockPos, Block> blocks = new HashMap<>();
+        vein.forEachOre(area, (pos, ore) -> blocks.put(pos.immutable(), ore));
+        return blocks;
+    }
+}

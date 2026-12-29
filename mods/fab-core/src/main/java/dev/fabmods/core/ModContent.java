@@ -20,8 +20,6 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.SoundType;
 import dev.fabmods.core.multiblock.ConnectedCasingBlock;
 import dev.fabmods.core.projector.ProjectorItem;
-import dev.fabmods.core.prospecting.ProspectorItem;
-import net.minecraft.util.ExtraCodecs;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -71,9 +69,6 @@ public final class ModContent {
     /** The type of a wafer of the chip production, from the Lithography Stepper on: "logic", "memory", "processor", "quantum" (see WaferItem). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> WAFER_TYPE = DATA_COMPONENTS.registerComponentType(
             "wafer_type", builder -> builder.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
-    /** The FE an item holds (see ProspectorItem). */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> ENERGY = DATA_COMPONENTS.registerComponentType(
-            "energy", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     public static final DeferredRegister<IngredientType<?>> INGREDIENT_TYPES =
             DeferredRegister.create(NeoForgeRegistries.Keys.INGREDIENT_TYPES, FabCore.MOD_ID);
     /** The ingredient fabcore:wafer: an item with one wafer type (see WaferIngredient). */
@@ -271,11 +266,6 @@ public final class ModContent {
     // Helps building multiblocks: lists the machines and shows a hologram of one in the world (see projector).
     public static final DeferredItem<ProjectorItem> MACHINE_PROJECTOR = ITEMS.registerItem("machine_projector", ProjectorItem::new);
 
-    // Find the ore veins of GTMOGS (see prospecting): the hammer from stage 2, the electric one from stage 5.
-    public static final DeferredItem<ProspectorItem> PROSPECTOR_HAMMER = ITEMS.registerItem("prospector_hammer", ProspectorItem::new,
-            new Item.Properties().durability(64));
-    public static final DeferredItem<ProspectorItem> ELECTRIC_PROSPECTOR = ITEMS.registerItem("electric_prospector", ProspectorItem::new);
-
     // Metal parts by hand (see metalworking): the bench, its copper tools and its recipe type. Not automatable.
     public static final DeferredBlock<MetalworkingBenchBlock> METALWORKING_BENCH = BLOCKS.registerBlock("metalworking_bench",
             MetalworkingBenchBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE).strength(2.5F).sound(SoundType.WOOD));
@@ -306,7 +296,6 @@ public final class ModContent {
                         }
                         BuiltInRegistries.ITEM.stream()
                                 .filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(FabCore.MOD_ID))
-                                .filter(item -> !(item instanceof ProspectorItem) || ProspectorItem.hasVeins())
                                 .forEach(item -> {
                                     if (item instanceof WaferItem wafer && wafer.typed()) {
                                         WaferItem.TYPES.forEach(type -> output.accept(wafer.withType(type)));
@@ -339,7 +328,6 @@ public final class ModContent {
         // pipes empty a capsule too, so the landing pad can be automated
         modEventBus.addListener(RegisterCapabilitiesEvent.class, e -> e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
                 SUPPLY_CAPSULE_ENTITY.get(), (capsule, side) -> new InvWrapper(capsule)));
-        modEventBus.addListener(RegisterCapabilitiesEvent.class, ProspectorItem::registerCapabilities);
         MENUS.register(modEventBus);
         DATA_COMPONENTS.register(modEventBus);
         INGREDIENT_TYPES.register(modEventBus);

@@ -18,6 +18,8 @@ const mods: ModConfig[] = [
   {id: 'fab-core', folder: 'fab-core'},
   // After Components, before Applied Energistics 2
   {id: 'fab-crops', folder: 'fab-crops', chapter: 10},
+  // No guide book of its own: its page is in Fab Core's, among what the modpack adds
+  {id: 'fab-ores', folder: 'fab-ores', chapter: 11},
 ];
 
 export default mods;

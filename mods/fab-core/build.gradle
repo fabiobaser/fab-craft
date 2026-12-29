@@ -57,10 +57,6 @@ dependencies {
     compileOnly "curse.maven:ftb-economy-1860700:${ftbeconomy_curse_file}"
     localRuntime "curse.maven:ftb-economy-1860700:${ftbeconomy_curse_file}"
 
-    // Optional: GregTech Modern Ore Generation: Standalone (GTMOGS), whose ore veins the prospectors find (compat/gtmogs).
-    compileOnly "curse.maven:gtmogs-1340111:${gtmogs_curse_file}"
-    localRuntime "curse.maven:gtmogs-1340111:${gtmogs_curse_file}"
-
     // Unit tests of the recipe dump's writer (plain JUnit, no game)
     testImplementation 'com.google.code.gson:gson:2.10.1'
     testImplementation platform('org.junit:junit-bom:5.11.4')
