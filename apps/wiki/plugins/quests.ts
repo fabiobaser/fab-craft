@@ -61,15 +61,15 @@ export function readQuestBook(dir: string): QuestBook {
   const groups = groupIds.map((id) => ({id, title: text(`chapter_group.${id}.title`) ?? id}));
   const defaultShape: string = data.default_quest_shape || 'circle';
 
-  // Names of the loot crates by the ID their items carry
-  const tablesDir = path.join(dir, 'reward_tables');
-  const crates = new Map<string, string>(
-    (fs.existsSync(tablesDir) ? fs.readdirSync(tablesDir) : [])
-      .filter((f) => f.endsWith('.snbt'))
-      .map((f) => parseSnbt(fs.readFileSync(path.join(tablesDir, f), 'utf8')).loot_crate)
-      .filter(Boolean)
-      .map((crate: any) => [crate.string_id, crate.item_name || crate.string_id]),
-  );
+  // Loot bags: a themed bag is a bag of a tier with a name of its own, whose text is in the pack's language file
+  const packLang = path.join(dir, '../../../kubejs/assets/fabcraft/lang/en_us.json');
+  const packTexts: Record<string, string> = fs.existsSync(packLang) ? JSON.parse(fs.readFileSync(packLang, 'utf8')) : {};
+  const bagName = (item: any): string | undefined => {
+    const tier = String(item?.id ?? '').match(/^mob_loot_bags:(\w+)lootbag$/)?.[1];
+    if (!tier) return undefined;
+    const name = item.components?.['minecraft:item_name'];
+    return (name && packTexts[JSON.parse(name).translate]) ?? `${tier[0].toUpperCase()}${tier.slice(1)} Loot Bag`;
+  };
 
   const chaptersDir = path.join(dir, 'chapters');
   const chapters: (Chapter & {order: number})[] = fs.existsSync(chaptersDir)
@@ -92,7 +92,7 @@ export function readQuestBook(dir: string): QuestBook {
               stack: stackOf(r, r.count),
               xp: r.xp ?? r.xp_levels,
               coins: r.type === 'currency' ? Number(r.amount) : undefined,
-              title: text(`reward.${r.id}.title`) ?? crates.get(r.item?.components?.['ftbquests:loot_crate']),
+              title: text(`reward.${r.id}.title`) ?? bagName(r.item),
             }));
             return {
               id: q.id,

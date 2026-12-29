@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {"condition": "minecraft:random_chance", "chance": 0.5}
+      ],
+      "entries": [
+        {"type": "minecraft:item", "name": "mob_loot_bags:epiclootbag", "weight": 1, "functions": [{"function": "minecraft:set_components", "components": {"minecraft:custom_data": {"mob_loot_bags": {"theme": "relics"}}, "minecraft:custom_model_data": 4, "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"}}]}
+      ]
+    }
+  ]
+}

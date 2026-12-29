@@ -162,6 +162,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Mekanism Generators](https://www.curseforge.com/minecraft/mc-mods/mekanism-generators) | MekanismGenerators-1.21.1-10.7.20.86.jar |
 | [Melody](https://www.curseforge.com/minecraft/mc-mods/melody) | melody_neoforge_1.0.10_MC_1.21.jar |
 | [MmmMmmMmmMmm (Target Dummy)](https://www.curseforge.com/minecraft/mc-mods/mmmmmmmmmmmm) | dummmmmmy-1.21-2.1.2-neoforge.jar |
+| [Mob Lootbags](https://www.curseforge.com/minecraft/mc-mods/mob-loot-bags) | mob_loot_bags-neoforge-1.21.1-2.1.0.jar |
 | [Model Gap Fix](https://www.curseforge.com/minecraft/mc-mods/model-gap-fix) | modelfix-1.21-1.10.jar |
 | [ModernFix](https://www.curseforge.com/minecraft/mc-mods/modernfix) | modernfix-neoforge-5.29.0-mc1.21.1.jar |
 | [Modonomicon](https://www.curseforge.com/minecraft/mc-mods/modonomicon) | modonomicon-1.21.1-neoforge-1.123.3.jar |

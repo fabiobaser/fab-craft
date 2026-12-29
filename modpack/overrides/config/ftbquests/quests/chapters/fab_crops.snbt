@@ -91,6 +91,23 @@
 					id: "755C5224986D39A3"
 					type: "currency"
 				}
+				{
+					id: "7DBEDDD76AFBC138"
+					item: {
+						components: {
+							"minecraft:custom_data": {
+								mob_loot_bags: {
+									theme: "farmer"
+								}
+							}
+							"minecraft:custom_model_data": 7
+							"minecraft:item_name": "{\"color\":\"#b9a98c\",\"translate\":\"item.fabcraft.loot_bag.farmer_basic\"}"
+						}
+						count: 1
+						id: "mob_loot_bags:commonlootbag"
+					}
+					type: "item"
+				}
 			]
 			size: 1.25d
 			tasks: [{
@@ -275,6 +292,23 @@
 					id: "17ABF8F6C0071B5B"
 					type: "currency"
 				}
+				{
+					id: "16E41C128E43A4F2"
+					item: {
+						components: {
+							"minecraft:custom_data": {
+								mob_loot_bags: {
+									theme: "gourmet"
+								}
+							}
+							"minecraft:custom_model_data": 11
+							"minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.gourmet\"}"
+						}
+						count: 1
+						id: "mob_loot_bags:uncommonlootbag"
+					}
+					type: "item"
+				}
 			]
 			shape: "gear"
 			tasks: [{
@@ -310,10 +344,16 @@
 					id: "19C322F693AAFECE"
 					item: {
 						components: {
-							"ftbquests:loot_crate": "expedition"
+							"minecraft:custom_data": {
+								mob_loot_bags: {
+									theme: "farmer"
+								}
+							}
+							"minecraft:custom_model_data": 8
+							"minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.farmer_expert\"}"
 						}
 						count: 1
-						id: "ftbquests:lootcrate"
+						id: "mob_loot_bags:rarelootbag"
 					}
 					type: "item"
 				}

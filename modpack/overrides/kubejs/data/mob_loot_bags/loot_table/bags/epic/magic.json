@@ -1,0 +1,74 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 3
+      },
+      "entries": [
+        {"type": "minecraft:item", "name": "botania:elementium_ingot", "weight": 6, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 3, "max": 6}}]},
+        {"type": "minecraft:item", "name": "botania:dragonstone", "weight": 5, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]},
+        {"type": "minecraft:item", "name": "botania:pixie_dust", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 3, "max": 6}}]},
+        {"type": "minecraft:item", "name": "botania:life_essence", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]},
+        {"type": "minecraft:item", "name": "botania:rune_lust", "weight": 2},
+        {"type": "minecraft:item", "name": "botania:rune_gluttony", "weight": 2},
+        {"type": "minecraft:item", "name": "botania:rune_greed", "weight": 2},
+        {"type": "minecraft:item", "name": "botania:rune_sloth", "weight": 2},
+        {"type": "minecraft:item", "name": "botania:rune_wrath", "weight": 2},
+        {"type": "minecraft:item", "name": "botania:rune_envy", "weight": 2},
+        {"type": "minecraft:item", "name": "botania:rune_pride", "weight": 2},
+        {"type": "minecraft:item", "name": "malum:hallowed_gold_ingot", "weight": 5, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 4, "max": 8}}]},
+        {"type": "minecraft:item", "name": "malum:malignant_lead", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]},
+        {"type": "minecraft:item", "name": "malum:null_slate", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]},
+        {"type": "minecraft:item", "name": "malum:mnemonic_fragment", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]},
+        {"type": "minecraft:item", "name": "malum:auric_embers", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]},
+        {"type": "minecraft:item", "name": "malum:umbral_spirit", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "neovitae:rune_2_speed", "weight": 3},
+        {"type": "minecraft:item", "name": "neovitae:rune_2_capacity", "weight": 3},
+        {"type": "minecraft:item", "name": "neovitae:rune_acceleration", "weight": 4},
+        {"type": "minecraft:item", "name": "neovitae:rune_orb", "weight": 3},
+        {"type": "minecraft:item", "name": "neovitae:raw_demonite", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]},
+        {"type": "minecraft:item", "name": "neovitae:hellforged_dust", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]},
+        {"type": "minecraft:item", "name": "thaumaturge:ingot_thaumium", "weight": 5, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 6, "max": 12}}]},
+        {"type": "minecraft:item", "name": "thaumaturge:mechanism_complex", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "thaumaturge:morphic_resonator", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "thaumaturge:curio_eldritch", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "thaumaturge:eldritch_eye", "weight": 2},
+        {"type": "minecraft:item", "name": "ars_nouveau:source_gem_block", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 3, "max": 6}}]},
+        {"type": "minecraft:item", "name": "ars_nouveau:wilden_horn", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "ars_nouveau:wilden_wing", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "ars_nouveau:wilden_spike", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "minecraft:experience_bottle", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 12, "max": 20}}]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {"condition": "minecraft:random_chance", "chance": 0.35}
+      ],
+      "entries": [
+        {"type": "minecraft:item", "name": "botania:mana_ring_greater", "weight": 2},
+        {"type": "minecraft:item", "name": "botania:aura_ring_greater", "weight": 2},
+        {"type": "minecraft:item", "name": "botania:cloud_pendant", "weight": 2},
+        {"type": "minecraft:item", "name": "botania:cosmetic_devil_horns", "weight": 1},
+        {"type": "minecraft:item", "name": "botania:cosmetic_wicked_eyepatch", "weight": 1},
+        {"type": "minecraft:item", "name": "malum:rune_of_culling", "weight": 2},
+        {"type": "minecraft:item", "name": "malum:rune_of_heresy", "weight": 2},
+        {"type": "minecraft:item", "name": "malum:rune_of_spell_mastery", "weight": 2},
+        {"type": "minecraft:item", "name": "malum:ring_of_curative_talent", "weight": 2},
+        {"type": "minecraft:item", "name": "malum:ring_of_manaweaving", "weight": 2},
+        {"type": "minecraft:item", "name": "thaumaturge:focus_3", "weight": 2},
+        {"type": "minecraft:item", "name": "thaumaturge:cloud_ring", "weight": 2},
+        {"type": "minecraft:item", "name": "thaumaturge:curiosity_band", "weight": 2},
+        {"type": "minecraft:item", "name": "ars_nouveau:ring_of_greater_discount", "weight": 2},
+        {"type": "minecraft:item", "name": "ars_nouveau:thread_spellpower", "weight": 2},
+        {"type": "minecraft:item", "name": "ars_nouveau:thread_undying", "weight": 1},
+        {"type": "minecraft:item", "name": "ars_nouveau:enchanters_mirror", "weight": 2},
+        {"type": "minecraft:item", "name": "neovitae:fortune_anointment_3", "weight": 2},
+        {"type": "minecraft:item", "name": "neovitae:looting_anointment_3", "weight": 2}
+      ]
+    }
+  ]
+}

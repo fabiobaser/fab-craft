@@ -14,24 +14,37 @@ The FTB Quests files are in `modpack/overrides/config/ftbquests/quests`, the con
 - Quest IDs must fit a signed 64-bit number (first hex digit 0–7): FTB Quests replaces larger ones and drops the dependencies on them.
 - **Open:** texts and rewards of stages 5–7 and the chip production; the reconstructed dependencies of stages 1–4; the remaining crossings (2 in stage 4, 1 in stage 7, one line past the Motor in stage 5), which the dependencies force.
 
-## Coins, crates and the Vending Machine
+## Coins, loot bags and the Vending Machine
 
 - The user wants loot bags (or the like) as quest rewards, and FTB Economy's shop to sell items for its coins in the game. The Vending Machine was meant for that from the start.
 - The Vending Machine opens a server shop of FTB Economy instead of having a shop of its own. FTB Economy keeps shops in the world, not in the pack, so Fab Core writes the offers from data files (`data/<namespace>/vending_machine`) into the shop at every start. What is sold and for how much belongs to the modpack.
 - Fab Core also connects FTB Economy's coins to the currency reward of FTB Quests, which gives nothing otherwise.
 - Claude's choices, **Open** until the user has played with them:
-  - The loot bags are FTB Quests' loot crates, because they need no further mod; five of them, by stage and one for the side chapters. Every quest pays coins on top of its old reward; machines and goal quests also give a crate.
-  - Shop and crates give supplies, metals and components the player can already make, never a controller, a boss item or an item of the magic mods, so that no [expedition](stages.md#expeditions-and-magic) can be bought.
+  - Every quest pays coins on top of its old reward.
+  - Shop and bags give supplies, metals and components of the player's stage, never a controller, a boss item or what a gate asks for, so that no [expedition](stages.md#expeditions-and-magic) can be bought.
   - The shop only sells. If it bought items, a farm would print coins.
   - Offers of the stages 4–7 appear with the opening quest of their chapter (game stage `fabrica_stage_<n>`).
   - Prices and amounts.
+
+### Loot bags
+
+- The bags are those of Mob Lootbags instead of the loot crates of FTB Quests (the user, 2026-12-28/29), like in GregTech: New Horizons: stage bags, and themed bags such as Magic Novice or Relic Collector.
+- Weapons in bags are Forgeweave parts, not finished weapons (the user). Apotheosis gems have bags of their own, one for each stage (the user).
+- Each tier is a stage: Common is 1 and 2, Mythic is 7. Four bags make one of the next tier, within the same theme.
+- Claude's choices, **Open** until the user has played with them:
+  - Contents, amounts and weights (`modpack/loot_bags/bags.py`), and which quest gives which bag.
+  - The upgrade also costs a component of the target stage, so that bags skip no stage.
+  - Creatures drop bags seldom (4%) and only the two lowest tiers; bosses drop a Relic Collector Bag half the time. The Loot Recycler has no recipe, because a farm would print bags; the Bag Opener stays.
+  - Gem purity goes with the stage, Cracked to Perfect. A gem may be one step better or worse.
+  - The shop sells every bag except the Relic Collector Bag, magic bags included.
+- **Open:** textures and tooltips have not been seen in the game.
 
 ## Survey
 
 - Exposure (cameras and film) is in the pack, with an optional chapter Survey in the side chapters: the player photographs places and creatures for the archive (the user's idea, 2026-12-27: quests to photograph structures). No stage depends on it.
 - Each picture is an advancement without a display in `modpack/overrides/kubejs/data/fabcraft/advancement/survey/`, with Exposure's trigger `exposure:frame_exposed`. It fires when the shutter closes, so film need not be developed. The fields are `location_in_frame` and `entities_in_frame` (the mod's wiki writes `entity_in_frame`, which is wrong: the unknown field is ignored and every picture would count).
 - Exposure looks at five points of the picture, up to 100 blocks away, and asks which structure they lie in.
-- Claude's choices, **Open** until the user has played it: the list of places (mostly those of the [expeditions](stages.md#expeditions-and-magic)) and creatures, coins and crates, and that Exposure keeps its own recipes, which need iron.
+- Claude's choices, **Open** until the user has played it: the list of places (mostly those of the [expeditions](stages.md#expeditions-and-magic)) and creatures, coins and bags, and that Exposure keeps its own recipes, which need iron.
 - **Open:** the camera with shaders, and the chapter in the game.
 
 ## Advancements

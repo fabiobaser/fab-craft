@@ -1,10 +1,16 @@
 ---
 navigation:
   title: Coins and Salvage
-  icon: ftbquests:lootcrate
+  icon: mob_loot_bags:rarelootbag
   position: 12
 item_ids:
-  - ftbquests:lootcrate
+  - mob_loot_bags:commonlootbag
+  - mob_loot_bags:uncommonlootbag
+  - mob_loot_bags:rarelootbag
+  - mob_loot_bags:epiclootbag
+  - mob_loot_bags:legendarylootbag
+  - mob_loot_bags:mythiclootbag
+  - mob_loot_bags:loot_bag_opener_block
 ---
 
 # Coins and Salvage
@@ -22,20 +28,54 @@ only name left on the list.
 ## What the Vending Machine sells
 
 It sells supplies: food, arrows, building material, and metals and components you can already make. It offers more when
-you open the quest chapters of the stages 4, 5, 6 and 7. It sells no machines, nothing from a boss and nothing from the magic mods.
-Those you still have to build or fetch: see [Expeditions](expeditions.md).
+you open the quest chapters of the stages 4, 5, 6 and 7. It sells no machines and nothing that a gate
+asks for. Those you still have to build or fetch: see [Expeditions](expeditions.md).
 
-## Salvage crates
+## Loot bags
 
-A quest that builds a machine, and every large goal quest, also gives a <ItemLink id="ftbquests:lootcrate" />. Use it to
-open it; sneak and use it to open the whole stack. Each crate holds three random finds, sometimes coins.
+The landers carried more than the manifest admits. It was packed in bags, and the bags are labelled. The labels are
+mostly right.
 
-| Crate | From | What is in it |
+Hold *Use* to open a bag; sneak as well to open the whole stack. Hold *Shift* over a bag to see what can be in it, and how
+likely. A <ItemLink id="mob_loot_bags:loot_bag_opener_block" /> opens bags without you.
+
+### Stage bags
+
+Every quest that builds a machine gives one, and so does every large goal quest. A bag holds two or three supplies and one
+better find, such as a component or the head of a tool. About one bag in ten holds something rare on top.
+
+| Bag | Stage |
+|---|---|
+| <ItemLink id="mob_loot_bags:commonlootbag" /> | 1 and 2 |
+| <ItemLink id="mob_loot_bags:uncommonlootbag" /> | 3 |
+| <ItemLink id="mob_loot_bags:rarelootbag" /> | 4 |
+| <ItemLink id="mob_loot_bags:epiclootbag" /> | 5 |
+| <ItemLink id="mob_loot_bags:legendarylootbag" /> | 6 |
+| <ItemLink id="mob_loot_bags:mythiclootbag" /> | 7 |
+
+### Themed bags
+
+The color of the band is the tier.
+
+| Bag | From | What is in it |
 |---|---|---|
-| Iron | stages 1 to 3 | charcoal, clay, food, copper |
-| Steel | stage 4, power | coal, coke, redstone, iron, rubber |
-| Aluminium | stage 5 | steel, quartz, wire, simple components, rarely a diamond |
-| Titanium | stages 6 and 7 | aluminium, motors, gearboxes, pumps |
-| Expedition | magic, animals, gear, crops and the survey | food, arrows, torches, Ender Pearls, rarely a Totem of Undying |
+| Magic Novice, Adept, Master | the magic chapters | runes, essences and ingredients of all five magic mods |
+| Relic Collector | bosses, gates, far places of the survey | an artifact or a relic, enchanted books |
+| Monster Hunter Basic, Expert | Gearing Up, the survey | weapon and armor parts for Forgeweave, arrows, potions |
+| Farmer Basic, Expert | Fab Crops | seeds, mulch, essences |
+| Rancher Basic, Expert | Fauna | bee cages, treats, combs, eggs |
+| Gourmet | Fab Crops, the survey | dishes, good for a varied diet |
+| Network Engineer Basic, Expert | Applied Energistics | crystals, processors, cell components |
+| Gem Bags, Cracked to Perfect | goal quests of the stages | a gem of Apotheosis, gem dust, sigils |
 
-The Vending Machine sells crates too.
+The weapons come in parts. You put them together yourself, which is also how you know they hold.
+
+### Where else they come from
+
+- **The Vending Machine** sells all of them except the Relic Collector Bag.
+- **Hostile creatures** you kill sometimes carry a Common or an Uncommon bag. Creatures from a spawner do not.
+- **Bosses** drop a Relic Collector Bag about every second time.
+- **Four bags** of one kind and a component of the next stage make one bag of the next tier. Magic Novice becomes Magic
+  Adept, never something else.
+
+No bag holds what a gate asks for. The archive has looked.

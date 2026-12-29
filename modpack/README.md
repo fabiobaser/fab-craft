@@ -167,15 +167,35 @@ Spice of Life: Onion rewards a varied diet; hunger itself stays vanilla. `config
 - **Rewards:** a heart at 5, 15 and 32 points, 10% mining speed at 10, 5% movement speed at 20, 10% attack damage at 26.
   No Regeneration, which would refill the health that Neo Vitae takes as a resource. Death does not reset the diet.
 
-## Coins, crates and the shop
+## Coins, loot bags and the shop
 
 - **Coins:** every quest has a reward of type `currency`, paid into the player's account of FTB Economy (Fab Core makes the
   connection).
-- **Salvage crates:** the loot crates of FTB Quests, in `config/ftbquests/quests/reward_tables/`. A quest gives one as the
-  item `ftbquests:lootcrate` with the component `ftbquests:loot_crate`, which names the crate (`string_id` of the table).
+- **Loot bags:** quests and the shop give them, see below.
 - **Shop:** `kubejs/data/fabcraft/vending_machine/*.json` is what the Vending Machine sells, one file per stage. The fields
   are in Fab Core's `VendingOffers`. `/reload` applies a change. Do not edit the shop in the game: the files overwrite it.
 - **Stages:** the opening quests of the chapters 4 to 7 give the game stage `fabrica_stage_<n>`, which the offers ask for.
+
+### Loot bags
+
+The bags are items of Mob Lootbags. The mod has six tiers and no way to add more, so a themed bag is a bag of a tier with a
+theme (`minecraft:custom_data`), a name and a model number; the theme picks its loot table `bags/<tier>/<theme>`.
+
+- **Contents** are the tables in `loot_bags/bags.py`. After a change, and after an update of the mod, run
+  ```bash
+  python modpack/loot_bags/generate.py
+  ```
+  It writes the loot tables, the 4 to 1 recipes, names, models, textures (drawn on the bag of the mod, Apache License 2.0,
+  read from its jar in the playground instance), the list for the Shift tooltip and the boss drops. It stops at an item
+  that a gate asks for (`GATE_ITEMS`).
+- **A bag in a quest or in the shop** is the item that `python modpack/loot_bags/generate.py --item magic_adept` prints. The
+  components must be the same everywhere, or the bags do not stack and do not craft.
+- **Tiers:** Common is stages 1 and 2, then one tier for each stage. Stage chapters give the stage bag, side chapters their
+  themed bag, goal quests a gem bag too, and the quests of the gates a Relic Collector Bag.
+- **Drops** are in `config/mob_loot_bags/drops.json`: 4%, only Common and Uncommon, none from spawners. The mod's own boss
+  bags, pity and special bags are off, because they would give high tiers early.
+- **Recipes:** `kubejs/server_scripts/loot_bags.js` removes those of the mod, among them the Loot Recycler, with which a
+  farm would print bags. The same script sends the tooltip list to the players, since the mod only knows its own tables.
 
 ## Level rewards
 

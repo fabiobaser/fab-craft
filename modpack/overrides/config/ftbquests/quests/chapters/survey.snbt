@@ -37,12 +37,10 @@
 			]
 			shape: "circle"
 			size: 1.5d
-			tasks: [
-				{
-					id: "50027F869B9C6CD5"
-					type: "checkmark"
-				}
-			]
+			tasks: [{
+				id: "50027F869B9C6CD5"
+				type: "checkmark"
+			}]
 			x: 0.0d
 			y: 0.0d
 		}
@@ -66,16 +64,11 @@
 					type: "currency"
 				}
 			]
-			tasks: [
-				{
-					id: "2776C61ECB4CEAAE"
-					item: {
-						count: 1
-						id: "exposure:camera"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "2776C61ECB4CEAAE"
+				item: { count: 1, id: "exposure:camera" }
+				type: "item"
+			}]
 			x: 2.0d
 			y: 0.0d
 		}
@@ -99,16 +92,11 @@
 					type: "currency"
 				}
 			]
-			tasks: [
-				{
-					id: "784F32812570BB19"
-					item: {
-						count: 1
-						id: "exposure:black_and_white_film"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "784F32812570BB19"
+				item: { count: 1, id: "exposure:black_and_white_film" }
+				type: "item"
+			}]
 			x: 4.0d
 			y: 0.0d
 		}
@@ -134,14 +122,12 @@
 					type: "currency"
 				}
 			]
-			tasks: [
-				{
-					advancement: "exposure:adventure/exposure"
-					criterion: ""
-					id: "38179E85EBDA7D10"
-					type: "advancement"
-				}
-			]
+			tasks: [{
+				advancement: "exposure:adventure/exposure"
+				criterion: ""
+				id: "38179E85EBDA7D10"
+				type: "advancement"
+			}]
 			x: 6.0d
 			y: 0.0d
 		}
@@ -165,16 +151,11 @@
 					type: "currency"
 				}
 			]
-			tasks: [
-				{
-					id: "693F874A1A3FA85B"
-					item: {
-						count: 1
-						id: "exposure:developed_black_and_white_film"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "693F874A1A3FA85B"
+				item: { count: 1, id: "exposure:developed_black_and_white_film" }
+				type: "item"
+			}]
 			x: 8.0d
 			y: -7.0d
 		}
@@ -199,16 +180,11 @@
 					type: "currency"
 				}
 			]
-			tasks: [
-				{
-					id: "564BF975E42FB696"
-					item: {
-						count: 1
-						id: "exposure:developed_color_film"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "564BF975E42FB696"
+				item: { count: 1, id: "exposure:developed_color_film" }
+				type: "item"
+			}]
 			x: 10.0d
 			y: -8.5d
 		}
@@ -232,16 +208,11 @@
 					type: "currency"
 				}
 			]
-			tasks: [
-				{
-					id: "7A477DC870C4FFFE"
-					item: {
-						count: 1
-						id: "exposure:lightroom"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "7A477DC870C4FFFE"
+				item: { count: 1, id: "exposure:lightroom" }
+				type: "item"
+			}]
 			x: 10.0d
 			y: -7.0d
 		}
@@ -267,14 +238,12 @@
 					type: "currency"
 				}
 			]
-			tasks: [
-				{
-					advancement: "exposure:adventure/moment_in_time"
-					criterion: ""
-					id: "3972CA52E4549BE8"
-					type: "advancement"
-				}
-			]
+			tasks: [{
+				advancement: "exposure:adventure/moment_in_time"
+				criterion: ""
+				id: "3972CA52E4549BE8"
+				type: "advancement"
+			}]
 			x: 12.0d
 			y: -7.0d
 		}
@@ -298,16 +267,11 @@
 					type: "currency"
 				}
 			]
-			tasks: [
-				{
-					id: "26FE464F4989AED9"
-					item: {
-						count: 1
-						id: "exposure:album"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "26FE464F4989AED9"
+				item: { count: 1, id: "exposure:album" }
+				type: "item"
+			}]
 			x: 14.0d
 			y: -7.0d
 		}
@@ -336,22 +300,26 @@
 					id: "4DDB32D42AB48109"
 					item: {
 						components: {
-							"ftbquests:loot_crate": "expedition"
+							"minecraft:custom_data": {
+								mob_loot_bags: {
+									theme: "gourmet"
+								}
+							}
+							"minecraft:custom_model_data": 11
+							"minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.gourmet\"}"
 						}
 						count: 1
-						id: "ftbquests:lootcrate"
+						id: "mob_loot_bags:uncommonlootbag"
 					}
 					type: "item"
 				}
 			]
-			tasks: [
-				{
-					advancement: "fabcraft:survey/village"
-					criterion: ""
-					id: "391687F2E27EF932"
-					type: "advancement"
-				}
-			]
+			tasks: [{
+				advancement: "fabcraft:survey/village"
+				criterion: ""
+				id: "391687F2E27EF932"
+				type: "advancement"
+			}]
 			x: 8.5d
 			y: -2.0d
 		}
@@ -379,23 +347,18 @@
 				{
 					id: "1F6C22946142422D"
 					item: {
-						components: {
-							"ftbquests:loot_crate": "expedition"
-						}
 						count: 1
-						id: "ftbquests:lootcrate"
+						id: "mob_loot_bags:uncommonlootbag"
 					}
 					type: "item"
 				}
 			]
-			tasks: [
-				{
-					advancement: "fabcraft:survey/refinery"
-					criterion: ""
-					id: "5A5792045A5C1B94"
-					type: "advancement"
-				}
-			]
+			tasks: [{
+				advancement: "fabcraft:survey/refinery"
+				criterion: ""
+				id: "5A5792045A5C1B94"
+				type: "advancement"
+			}]
 			x: 11.0d
 			y: -5.0d
 		}
@@ -424,22 +387,26 @@
 					id: "48156B50A001F4E2"
 					item: {
 						components: {
-							"ftbquests:loot_crate": "expedition"
+							"minecraft:custom_data": {
+								mob_loot_bags: {
+									theme: "monster_hunter"
+								}
+							}
+							"minecraft:custom_model_data": 5
+							"minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
 						}
 						count: 1
-						id: "ftbquests:lootcrate"
+						id: "mob_loot_bags:uncommonlootbag"
 					}
 					type: "item"
 				}
 			]
-			tasks: [
-				{
-					advancement: "fabcraft:survey/trial_chambers"
-					criterion: ""
-					id: "5722FA32407EF567"
-					type: "advancement"
-				}
-			]
+			tasks: [{
+				advancement: "fabcraft:survey/trial_chambers"
+				criterion: ""
+				id: "5722FA32407EF567"
+				type: "advancement"
+			}]
 			x: 11.0d
 			y: -4.0d
 		}
@@ -468,22 +435,26 @@
 					id: "5707C06276B5001F"
 					item: {
 						components: {
-							"ftbquests:loot_crate": "expedition"
+							"minecraft:custom_data": {
+								mob_loot_bags: {
+									theme: "relics"
+								}
+							}
+							"minecraft:custom_model_data": 4
+							"minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
 						}
 						count: 1
-						id: "ftbquests:lootcrate"
+						id: "mob_loot_bags:epiclootbag"
 					}
 					type: "item"
 				}
 			]
-			tasks: [
-				{
-					advancement: "fabcraft:survey/cursed_pyramid"
-					criterion: ""
-					id: "4665B58076AAB25F"
-					type: "advancement"
-				}
-			]
+			tasks: [{
+				advancement: "fabcraft:survey/cursed_pyramid"
+				criterion: ""
+				id: "4665B58076AAB25F"
+				type: "advancement"
+			}]
 			x: 11.0d
 			y: -3.0d
 		}
@@ -512,22 +483,26 @@
 					id: "4665DE60E8EE6DE5"
 					item: {
 						components: {
-							"ftbquests:loot_crate": "expedition"
+							"minecraft:custom_data": {
+								mob_loot_bags: {
+									theme: "relics"
+								}
+							}
+							"minecraft:custom_model_data": 4
+							"minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
 						}
 						count: 1
-						id: "ftbquests:lootcrate"
+						id: "mob_loot_bags:epiclootbag"
 					}
 					type: "item"
 				}
 			]
-			tasks: [
-				{
-					advancement: "fabcraft:survey/frosted_prison"
-					criterion: ""
-					id: "6CBB6EE6F1627FBB"
-					type: "advancement"
-				}
-			]
+			tasks: [{
+				advancement: "fabcraft:survey/frosted_prison"
+				criterion: ""
+				id: "6CBB6EE6F1627FBB"
+				type: "advancement"
+			}]
 			x: 11.0d
 			y: -2.0d
 		}
@@ -556,22 +531,26 @@
 					id: "5A2C252713269C37"
 					item: {
 						components: {
-							"ftbquests:loot_crate": "expedition"
+							"minecraft:custom_data": {
+								mob_loot_bags: {
+									theme: "monster_hunter"
+								}
+							}
+							"minecraft:custom_model_data": 5
+							"minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
 						}
 						count: 1
-						id: "ftbquests:lootcrate"
+						id: "mob_loot_bags:uncommonlootbag"
 					}
 					type: "item"
 				}
 			]
-			tasks: [
-				{
-					advancement: "fabcraft:survey/nether"
-					criterion: ""
-					id: "7C35781CD8064ADF"
-					type: "advancement"
-				}
-			]
+			tasks: [{
+				advancement: "fabcraft:survey/nether"
+				criterion: ""
+				id: "7C35781CD8064ADF"
+				type: "advancement"
+			}]
 			x: 11.0d
 			y: -1.0d
 		}
@@ -600,22 +579,26 @@
 					id: "70C24C04C917EC00"
 					item: {
 						components: {
-							"ftbquests:loot_crate": "expedition"
+							"minecraft:custom_data": {
+								mob_loot_bags: {
+									theme: "monster_hunter"
+								}
+							}
+							"minecraft:custom_model_data": 5
+							"minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
 						}
 						count: 1
-						id: "ftbquests:lootcrate"
+						id: "mob_loot_bags:uncommonlootbag"
 					}
 					type: "item"
 				}
 			]
-			tasks: [
-				{
-					advancement: "fabcraft:survey/naga_courtyard"
-					criterion: ""
-					id: "42890B1F8CC16068"
-					type: "advancement"
-				}
-			]
+			tasks: [{
+				advancement: "fabcraft:survey/naga_courtyard"
+				criterion: ""
+				id: "42890B1F8CC16068"
+				type: "advancement"
+			}]
 			x: 11.0d
 			y: 0.0d
 		}
@@ -644,22 +627,26 @@
 					id: "18BA3440D86250ED"
 					item: {
 						components: {
-							"ftbquests:loot_crate": "expedition"
+							"minecraft:custom_data": {
+								mob_loot_bags: {
+									theme: "monster_hunter"
+								}
+							}
+							"minecraft:custom_model_data": 5
+							"minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
 						}
 						count: 1
-						id: "ftbquests:lootcrate"
+						id: "mob_loot_bags:uncommonlootbag"
 					}
 					type: "item"
 				}
 			]
-			tasks: [
-				{
-					advancement: "fabcraft:survey/lich_tower"
-					criterion: ""
-					id: "4AA26E52670DB266"
-					type: "advancement"
-				}
-			]
+			tasks: [{
+				advancement: "fabcraft:survey/lich_tower"
+				criterion: ""
+				id: "4AA26E52670DB266"
+				type: "advancement"
+			}]
 			x: 13.0d
 			y: 0.0d
 		}
@@ -688,22 +675,26 @@
 					id: "2416C65FB91988B2"
 					item: {
 						components: {
-							"ftbquests:loot_crate": "expedition"
+							"minecraft:custom_data": {
+								mob_loot_bags: {
+									theme: "monster_hunter"
+								}
+							}
+							"minecraft:custom_model_data": 6
+							"minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
 						}
 						count: 1
-						id: "ftbquests:lootcrate"
+						id: "mob_loot_bags:epiclootbag"
 					}
 					type: "item"
 				}
 			]
-			tasks: [
-				{
-					advancement: "fabcraft:survey/twilight_strongholds"
-					criterion: ""
-					id: "2C478B5F3C6AD63D"
-					type: "advancement"
-				}
-			]
+			tasks: [{
+				advancement: "fabcraft:survey/twilight_strongholds"
+				criterion: ""
+				id: "2C478B5F3C6AD63D"
+				type: "advancement"
+			}]
 			x: 15.0d
 			y: 0.0d
 		}
@@ -732,22 +723,26 @@
 					id: "7D358822AE995A38"
 					item: {
 						components: {
-							"ftbquests:loot_crate": "expedition"
+							"minecraft:custom_data": {
+								mob_loot_bags: {
+									theme: "relics"
+								}
+							}
+							"minecraft:custom_model_data": 4
+							"minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
 						}
 						count: 1
-						id: "ftbquests:lootcrate"
+						id: "mob_loot_bags:epiclootbag"
 					}
 					type: "item"
 				}
 			]
-			tasks: [
-				{
-					advancement: "fabcraft:survey/eclipsed_realm"
-					criterion: ""
-					id: "4CF794316C0F6F37"
-					type: "advancement"
-				}
-			]
+			tasks: [{
+				advancement: "fabcraft:survey/eclipsed_realm"
+				criterion: ""
+				id: "4CF794316C0F6F37"
+				type: "advancement"
+			}]
 			x: 11.0d
 			y: 1.0d
 		}
@@ -812,14 +807,12 @@
 					type: "currency"
 				}
 			]
-			tasks: [
-				{
-					advancement: "fabcraft:survey/predator"
-					criterion: ""
-					id: "2ADC1C94CB186142"
-					type: "advancement"
-				}
-			]
+			tasks: [{
+				advancement: "fabcraft:survey/predator"
+				criterion: ""
+				id: "2ADC1C94CB186142"
+				type: "advancement"
+			}]
 			x: 11.0d
 			y: 3.0d
 		}
@@ -845,14 +838,12 @@
 					type: "currency"
 				}
 			]
-			tasks: [
-				{
-					advancement: "fabcraft:survey/whale"
-					criterion: ""
-					id: "2F839CE265203FF0"
-					type: "advancement"
-				}
-			]
+			tasks: [{
+				advancement: "fabcraft:survey/whale"
+				criterion: ""
+				id: "2F839CE265203FF0"
+				type: "advancement"
+			}]
 			x: 11.0d
 			y: 4.0d
 		}
@@ -881,22 +872,26 @@
 					id: "132C7D748B91A11B"
 					item: {
 						components: {
-							"ftbquests:loot_crate": "expedition"
+							"minecraft:custom_data": {
+								mob_loot_bags: {
+									theme: "rancher"
+								}
+							}
+							"minecraft:custom_model_data": 9
+							"minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.rancher_basic\"}"
 						}
 						count: 1
-						id: "ftbquests:lootcrate"
+						id: "mob_loot_bags:uncommonlootbag"
 					}
 					type: "item"
 				}
 			]
-			tasks: [
-				{
-					advancement: "fabcraft:survey/dragon"
-					criterion: ""
-					id: "4CE56ADEC97D0A79"
-					type: "advancement"
-				}
-			]
+			tasks: [{
+				advancement: "fabcraft:survey/dragon"
+				criterion: ""
+				id: "4CE56ADEC97D0A79"
+				type: "advancement"
+			}]
 			x: 11.0d
 			y: 5.0d
 		}
@@ -926,22 +921,26 @@
 					id: "5AABD90281343649"
 					item: {
 						components: {
-							"ftbquests:loot_crate": "expedition"
+							"minecraft:custom_data": {
+								mob_loot_bags: {
+									theme: "rancher"
+								}
+							}
+							"minecraft:custom_model_data": 10
+							"minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.rancher_expert\"}"
 						}
 						count: 1
-						id: "ftbquests:lootcrate"
+						id: "mob_loot_bags:rarelootbag"
 					}
 					type: "item"
 				}
 			]
-			tasks: [
-				{
-					advancement: "fabcraft:survey/night_fury"
-					criterion: ""
-					id: "336FDBA75D253F29"
-					type: "advancement"
-				}
-			]
+			tasks: [{
+				advancement: "fabcraft:survey/night_fury"
+				criterion: ""
+				id: "336FDBA75D253F29"
+				type: "advancement"
+			}]
 			x: 13.0d
 			y: 5.0d
 		}
@@ -972,22 +971,26 @@
 					id: "2B272066D35C9F81"
 					item: {
 						components: {
-							"ftbquests:loot_crate": "expedition"
+							"minecraft:custom_data": {
+								mob_loot_bags: {
+									theme: "monster_hunter"
+								}
+							}
+							"minecraft:custom_model_data": 5
+							"minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
 						}
 						count: 1
-						id: "ftbquests:lootcrate"
+						id: "mob_loot_bags:uncommonlootbag"
 					}
 					type: "item"
 				}
 			]
-			tasks: [
-				{
-					advancement: "fabcraft:survey/boss"
-					criterion: ""
-					id: "17E069AB32840E7C"
-					type: "advancement"
-				}
-			]
+			tasks: [{
+				advancement: "fabcraft:survey/boss"
+				criterion: ""
+				id: "17E069AB32840E7C"
+				type: "advancement"
+			}]
 			x: 13.0d
 			y: 3.0d
 		}
@@ -1029,26 +1032,27 @@
 					id: "3095401E20981FEB"
 					item: {
 						components: {
-							"ftbquests:loot_crate": "expedition"
+							"minecraft:custom_data": {
+								mob_loot_bags: {
+									theme: "relics"
+								}
+							}
+							"minecraft:custom_model_data": 4
+							"minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
 						}
 						count: 1
-						id: "ftbquests:lootcrate"
+						id: "mob_loot_bags:epiclootbag"
 					}
 					type: "item"
 				}
 			]
 			shape: "hexagon"
 			size: 1.5d
-			tasks: [
-				{
-					id: "78A918E0E0174B45"
-					item: {
-						count: 1
-						id: "exposure:signed_album"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "78A918E0E0174B45"
+				item: { count: 1, id: "exposure:signed_album" }
+				type: "item"
+			}]
 			x: 18.0d
 			y: 0.0d
 		}
