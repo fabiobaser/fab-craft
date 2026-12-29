@@ -53,7 +53,7 @@ outside, and each block keeps its own pattern. The controller in front shows whi
 
 ## Inputs and outputs
 
-- 1 input tank of 8000 mB for water or brine
+- 1 input tank of 16 000 mB for water or brine
 - 2 output gas tanks of 16 000 mB each
 - FE storage of 76 800 FE
 

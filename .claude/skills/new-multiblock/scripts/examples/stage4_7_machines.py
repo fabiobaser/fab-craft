@@ -74,7 +74,8 @@ def fe(per_tick, later=False):
 def traits_for(recipes):
     """Ports from the recipes: item slots, fluid and chemical tanks as the largest recipe needs, and an FE storage
     for 200 ticks of the hungriest recipe of the machine's own stage (at least 50 000 FE), but only 20 ticks of a recipe
-    of a later stage: a machine of stage 5 must not swallow millions of FE while Jumbo Dynamos are all there is."""
+    of a later stage: a machine of stage 5 must not swallow millions of FE while Jumbo Dynamos are all there is. The
+    machines run up to 8 recipes at once (data/fabcore/repeated_columns), so an input tank holds 8 of each recipe."""
     def most(kind, side):
         return max([sum(1 for e in r.get(side, []) if e[0] == kind) for r in recipes] + [0])
 
@@ -82,7 +83,8 @@ def traits_for(recipes):
     if most('item', 'in'):
         out.append({'type': 'item', 'name': 'in', 'io': 'IN', 'slots': most('item', 'in')})
     if most('fluid', 'in'):
-        out.append({'type': 'fluid', 'name': 'fluid_in', 'io': 'IN', 'tanks': most('fluid', 'in'), 'capacity': 8000})
+        capacity = max(8000, *[e[2] * 8 for r in recipes for e in r['in'] if e[0] == 'fluid'])
+        out.append({'type': 'fluid', 'name': 'fluid_in', 'io': 'IN', 'tanks': most('fluid', 'in'), 'capacity': capacity})
     if most('chemical', 'in'):
         out.append({'type': 'chemical', 'name': 'gas_in', 'io': 'IN', 'tanks': most('chemical', 'in'),
                     'capacity': 16000})

@@ -3,7 +3,7 @@ navigation:
   parent: mechanics.md
   title: Overclocking
   icon: fabcore:overclocking_hatch
-  position: 4
+  position: 5
 item_ids:
   - fabcore:overclocking_hatch
 since: "0.36.0"
@@ -54,5 +54,7 @@ The power grows faster than the speed. The machine's screen shows both.
 ## Rules
 
 - It works on the machines of stages 5 to 7. Machines that run on steam, fire or rotation have no use for circuits.
+- It multiplies with the [recipes a machine runs at once](parallel_recipes.md). If the power is not enough for all of
+  them, the machine runs fewer.
 - Only one Overclocking Hatch counts for a machine, the fastest. It cannot be shared by two machines.
 - A change of the circuits takes effect with the next recipe.

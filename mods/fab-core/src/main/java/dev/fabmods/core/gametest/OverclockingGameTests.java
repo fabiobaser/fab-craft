@@ -9,6 +9,7 @@ import dev.fabmods.core.FabCore;
 import dev.fabmods.core.ModContent;
 import dev.fabmods.core.multiblock.MachinePower;
 import dev.fabmods.core.multiblock.Overclocking;
+import dev.fabmods.core.multiblock.RepeatedColumns;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -71,22 +72,23 @@ public class OverclockingGameTests {
         helper.succeed();
     }
 
-    /** Three steel plates take 240 ticks at 1,024 FE/t; at 8 times the speed 30, for 27 times the power. */
+    /** A steel plate takes 80 ticks at 1,024 FE/t; at 8 times the speed 10, for 27 times the power. */
     @GameTest(template = "gametest_empty", batch = "overclock_1", timeoutTicks = 300)
     public static void digitalCircuitsMakeEightTimesAsFast(GameTestHelper helper) {
         rollingMill(helper, ModContent.DIGITAL_CIRCUIT.get(), 64, true, mill -> {
             energy(mill).receiveEnergy(Integer.MAX_VALUE, false);
-            insert(mill, "ftbmaterials:steel_ingot", 3);
+            insert(mill, "ftbmaterials:steel_ingot", 64);
             powered(helper, mill, 60);
             helper.runAfterDelay(12, () -> {
                 MBDRecipe running = mill.getRecipeLogic().getLastRecipe();
                 helper.assertTrue(running != null && running.duration == 10, "The recipe takes "
                         + (running == null ? "nothing" : running.duration + " ticks"));
                 int fe = ForgeEnergyRecipeCapability.CAP.of(running.inputs.get(ForgeEnergyRecipeCapability.CAP).getFirst().content);
-                helper.assertTrue(Math.abs(fe - 27 * 1024) < 100, "The recipe takes " + fe + " FE/t");
+                helper.assertTrue(Math.abs(fe / RepeatedColumns.running(mill) - 27 * 1024) < 100,
+                        RepeatedColumns.running(mill) + " recipes take " + fe + " FE/t");
             });
             helper.runAfterDelay(50, () -> {
-                helper.assertTrue(plates(mill) == 3, "After 50 ticks there are " + plates(mill) + " plates");
+                helper.assertTrue(plates(mill) >= 21, "After 50 ticks there are " + plates(mill) + " plates");
                 helper.assertTrue(circuits(mill) == 64, "The circuits are used up: " + circuits(mill));
                 helper.succeed();
             });
@@ -97,7 +99,7 @@ public class OverclockingGameTests {
     @GameTest(template = "gametest_empty", batch = "overclock_2", timeoutTicks = 300)
     public static void withoutTheCircuitsTheMachineIsSlowAgain(GameTestHelper helper) {
         rollingMill(helper, ModContent.DIGITAL_CIRCUIT.get(), 64, true, mill -> {
-            insert(mill, "ftbmaterials:steel_ingot", 10);
+            insert(mill, "ftbmaterials:steel_ingot", 64);
             powered(helper, mill, 80);
             helper.runAfterDelay(16, () -> hatchItems(mill).setStackInSlot(0, ItemStack.EMPTY));
             helper.runAfterDelay(60, () -> {
@@ -138,7 +140,7 @@ public class OverclockingGameTests {
         });
     }
 
-    private static void rollingMill(GameTestHelper helper, Item circuit, int count, boolean charged, Consumer<MBDMultiblockMachine> then) {
+    static void rollingMill(GameTestHelper helper, Item circuit, int count, boolean charged, Consumer<MBDMultiblockMachine> then) {
         ResourceLocation id = FabCore.id("rolling_mill");
         if (!BuiltInRegistries.BLOCK.containsKey(id) || !BuiltInRegistries.BLOCK.containsKey(FabCore.id(HATCH))) {
             helper.succeed();
@@ -165,7 +167,7 @@ public class OverclockingGameTests {
         });
     }
 
-    private static void powered(GameTestHelper helper, MBDMultiblockMachine mill, int ticks) {
+    static void powered(GameTestHelper helper, MBDMultiblockMachine mill, int ticks) {
         fill(mill);
         if (ticks > 0) {
             helper.runAfterDelay(1, () -> powered(helper, mill, ticks - 1));
@@ -187,7 +189,7 @@ public class OverclockingGameTests {
                 ItemSlotCapabilityTrait.class).storage;
     }
 
-    private static void insert(MBDMultiblockMachine mill, String item, int count) {
+    static void insert(MBDMultiblockMachine mill, String item, int count) {
         HatchAutoIOGameTests.trait(mill, ItemSlotCapabilityTrait.class).storage
                 .setStackInSlot(0, new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(item)), count));
     }

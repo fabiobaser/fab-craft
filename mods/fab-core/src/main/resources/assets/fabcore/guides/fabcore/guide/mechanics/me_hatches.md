@@ -3,7 +3,7 @@ navigation:
   parent: mechanics.md
   title: ME Hatches
   icon: fabcore:me_pattern_provider_hatch
-  position: 5
+  position: 6
 since_sections:
   ME Output Hatch: "0.17.1"
   ME Stocking Input Hatch: "0.17.1"

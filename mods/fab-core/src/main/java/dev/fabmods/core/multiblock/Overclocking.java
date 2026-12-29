@@ -36,6 +36,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 
@@ -84,7 +85,8 @@ public final class Overclocking {
 
     public static void register() {
         NeoForge.EVENT_BUS.addListener(AddReloadListenerEvent.class, e -> e.addListener(new Loader()));
-        NeoForge.EVENT_BUS.addListener(MachineRecipeModifyEvent.After.class, Overclocking::onRecipeModified);
+        // Before RepeatedColumns, so that it runs only as many recipes at once as the power of the faster ones allows.
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, MachineRecipeModifyEvent.After.class, Overclocking::onRecipeModified);
         NeoForge.EVENT_BUS.addListener(MachineOnRecipeFinishEvent.class, Overclocking::onRecipeFinished);
         // After Hatches, which puts the slot under the title.
         NeoForge.EVENT_BUS.addListener(MachineUIEvent.class, Overclocking::onUI);

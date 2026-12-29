@@ -69,7 +69,7 @@ escape: everyone within 6 blocks gets Nausea and Weakness while the machine work
 ## Inputs and outputs
 
 - 1 input slot
-- 1 fluid tank of 8000 mB for Compressed Air
+- 1 fluid tank of 16 000 mB for Compressed Air
 - 2 output slots
 
 ## Recipes

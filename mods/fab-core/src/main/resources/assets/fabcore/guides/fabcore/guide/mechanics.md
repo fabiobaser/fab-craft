@@ -15,6 +15,7 @@ crew would know this. The archive assumes nothing.
 | [Building Multiblocks](mechanics/multiblocks.md) | the structure, the controller, the Machine Projector |
 | [The Machine Screen](mechanics/machine_screen.md) | status, tabs, redstone, locking a recipe, sounds |
 | [Hatches](mechanics/hatches.md) | getting items, fluids, gases and power in and out, Auto IO |
+| [Several Recipes at Once](mechanics/parallel_recipes.md) | why a full machine makes 8 times as much |
 | [Overclocking](mechanics/overclocking.md) | making a machine faster with circuits |
 | [ME Hatches](mechanics/me_hatches.md) | machines in the network of Applied Energistics 2 |
 | [What Machines Run On](mechanics/drives.md) | fuel, rotation, steam, Compressed Air and electricity |

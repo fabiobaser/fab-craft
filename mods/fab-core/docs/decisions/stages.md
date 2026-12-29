@@ -9,6 +9,8 @@ The modpack's technology follows a plan by material in seven stages, each opened
 - **Better machines also make what the machines before them make** (Fabio, 2026-12-28), so that nobody needs slow machines of an early stage in the endgame. Which machine takes over what was approved by Fabio on 2026-12-28; it is on the pages of Calciner, Ball Mill, Extrusion Press, Rolling Mill, Arc Furnace and Autoclave. The speed beyond that comes from the [Overclocking Hatch](hatches.md).
   - The Calciner makes coke without tar and Carbon Black, so that the Coking Oven stays useful.
   - **Open (Claude's choice, not yet played):** times and power of these recipes; that the Autoclave needs no steam.
+- **Bulk machines run up to 8 recipes at once** (approved by Fabio on 2026-12-29), from the first stage on and without a block for it, so that nobody has to build the same machine many times. Ingredients, fuel, steam and power grow with the number; with less of them fewer run. The Assembler and the chip machines stay at one and get faster by overclocking only, the Stamp Mill keeps its stamps. Overclocking multiplies on top. There are no mega machines for now. The number is data for each machine (`repeated_columns/<machine>.json`).
+  - **Open (Claude's choice, not yet played):** rotation does not grow with the number, neither speed nor stress; the Blowing Engine counts as a bulk machine, the Siemens Reactor as a chip machine.
 - Machines may be as large as they need, and larger than first planned if that makes their shape more distinctive.
 
 ## Primitive stages (1–3)

@@ -3,7 +3,7 @@ navigation:
   parent: mechanics.md
   title: Water
   icon: mekanismdieselgenerators:end_suction_pump
-  position: 9
+  position: 10
 since: "0.43.3"
 ---
 

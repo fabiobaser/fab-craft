@@ -7,6 +7,7 @@ import com.lowdragmc.mbd2.common.machine.MBDMachine;
 import com.lowdragmc.mbd2.common.machine.MBDMultiblockMachine;
 import com.lowdragmc.lowdraglib2.gui.sync.bindings.impl.DataBindingBuilder;
 import com.lowdragmc.lowdraglib2.gui.ui.elements.Label;
+import com.lowdragmc.mbd2.api.capability.recipe.RecipeCapability;
 import com.lowdragmc.mbd2.api.recipe.MBDRecipe;
 import com.lowdragmc.mbd2.api.recipe.content.ContentModifier;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineOnRecipeFinishEvent;
@@ -37,7 +38,8 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
 
 /**
  * Multiblocks whose middle column (the Stamp Mill) or middle layer (the Boiler) is a repeated aisle of the MBD2
- * pattern, and machines that run several recipes at once without one (the Jumbo Dynamo).
+ * pattern, and machines that run several recipes at once without one (axis {@code none}): every machine that makes bulk
+ * materials.
  *
  * <p>MBD2 does not store how often an aisle matched. After forming, this measures the structure along the settings'
  * {@link Axis}, and writes the number of repeated columns into the controller's custom data, which MBD2 saves and syncs
@@ -234,10 +236,11 @@ public final class RepeatedColumns {
         Settings s = get(controller.getDefinition().id());
         int parallel = s == null ? 0 : maxParallel(s, columns(controller));
         if (parallel > 1) {
-            int count = MBDRecipe.accurateParallel(controller.getRecipeLogic(),
-                    MachineSettings.withoutVoided(controller, recipe), parallel, false).getSecond();
+            MBDRecipe counted = MachineSettings.withoutVoided(controller, recipe);
+            counted.inputs.keySet().removeIf(RepeatedColumns::isRotation);
+            int count = MBDRecipe.accurateParallel(controller.getRecipeLogic(), counted, parallel, false).getSecond();
             if (count > 1) {
-                recipe = recipe.copy(ContentModifier.multiplier(count), false);
+                recipe = times(recipe, count);
             }
             RUNNING.put(controller, count);
         }
@@ -247,6 +250,34 @@ public final class RepeatedColumns {
             recipe.duration = strokeDuration(s, recipe.duration);
         }
         event.setRecipe(recipe);
+    }
+
+    /** The recipe run {@code count} times at once. Rotation is a speed, so it stays: more recipes do not turn faster. */
+    public static MBDRecipe times(MBDRecipe recipe, int count) {
+        MBDRecipe copy = recipe.copy(ContentModifier.multiplier(count), false);
+        recipe.inputs.forEach((cap, contents) -> {
+            if (isRotation(cap)) {
+                copy.inputs.put(cap, contents);
+            }
+        });
+        return copy;
+    }
+
+    private static boolean isRotation(RecipeCapability<?> cap) {
+        return cap.name.equals("create_rotation");
+    }
+
+    /** How many recipes the machine runs at once now; 0 while it runs none, or if that is not known (after a restart). */
+    public static int running(MBDMachine machine) {
+        return machine.getRecipeLogic().isWorking() ? RUNNING.getOrDefault(machine, 0) : 0;
+    }
+
+    /** "Parallel: 8", or "Parallel: 3 / 8" while it runs 3; empty for a machine that runs one recipe at a time. */
+    public static Component parallelText(MBDMachine machine) {
+        int max = maxParallel(machine);
+        int running = running(machine);
+        return max <= 1 ? Component.empty() : running == 0 ? Component.translatable("fabcore.machine.parallel", max)
+                : Component.translatable("fabcore.machine.parallel.running", running, max);
     }
 
     /** How many recipes the machines run at once now (server only; empty after a restart until the next recipe). */

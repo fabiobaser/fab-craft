@@ -270,10 +270,7 @@ public final class MachineScreens {
         UIElement info = element("fab-info");
         Set<Label> shown = new java.util.HashSet<>();
         show(info, false);
-        chip(info, shown, () -> {
-            int parallel = RepeatedColumns.maxParallel(machine);
-            return parallel > 1 ? Component.translatable("fabcore.machine.parallel", parallel) : Component.empty();
-        });
+        chip(info, shown, () -> RepeatedColumns.parallelText(machine));
         chip(info, shown, () -> machine instanceof MBDMultiblockMachine c && c.isFormed()
                 ? RepeatedColumns.columnsText(machine) : Component.empty());
         chip(info, shown, () -> Overclocking.text(machine));
