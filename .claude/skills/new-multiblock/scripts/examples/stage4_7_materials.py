@@ -353,7 +353,8 @@ def resources(res):
     for n, metal in (('riveted_iron_casing', 'iron'), ('steel_casing', 'steel'), ('aluminium_casing', 'aluminum'),
                      ('titanium_casing', 'titanium')):
         write(os.path.join(rec, f'{n}.json'),
-              shaped(['PRP', 'R R', 'PRP'], {'P': f'#c:plates/{metal}', 'R': f'#c:rods/{metal}'}, f'fabcore:{n}', 4))
+              shaped(['PRP', 'R R', 'PRP'], {'P': f'#c:plates/{metal}', 'R': f'#c:rods/{metal}'}, f'fabcore:{n}',
+                     4 if metal == 'iron' else 1))
     write(os.path.join(rec, 'refractory_bricks.json'),
           shaped(['BQB', 'QBQ', 'BQB'], {'B': 'fabcore:fire_brick', 'Q': 'fabcore:quicklime'},
                  'fabcore:refractory_bricks', 4))

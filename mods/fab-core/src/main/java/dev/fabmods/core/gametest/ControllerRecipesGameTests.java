@@ -158,6 +158,31 @@ public class ControllerRecipesGameTests {
         helper.succeed();
     }
 
+    /** From the Assembler on, every controller takes at least two circuits of its stage. */
+    private static final List<String> WITH_CIRCUITS = List.of(
+            "assembler", "magnet_separator", "slag_furnace", "chlorinator", "kroll_reactor", "air_separator",
+            "rolling_mill", "polymerization_reactor", "vacuum_remelter", "arc_furnace", "flotation_cell",
+            "matte_smelter", "peirce_smith_converter", "pressure_leach_vessel",
+            "carbon_oven", "autoclave", "resin_reactor", "siemens_reactor", "crystal_puller", "wafer_saw",
+            "lapping_machine", "oxidation_furnace", "spin_coater", "lithography_stepper", "wet_bench",
+            "ion_implanter", "sputter_chamber", "packaging_line");
+
+    @GameTest(template = "gametest_empty")
+    public static void laterControllersNeedCircuits(GameTestHelper helper) {
+        var without = new ArrayList<String>();
+        for (String name : WITH_CIRCUITS) {
+            var recipe = helper.getLevel().getRecipeManager().byKey(FabCore.id("controller/" + name));
+            long circuits = recipe.map(holder -> holder.value().getIngredients().stream()
+                    .filter(ingredient -> ingredient.test(item("fabcore:analog_circuit"))
+                            || ingredient.test(item("fabcore:electronic_circuit"))).count()).orElse(0L);
+            if (circuits < 2) {
+                without.add(name + " (" + circuits + ")");
+            }
+        }
+        helper.assertTrue(without.isEmpty(), "Controllers with fewer than two circuits: " + without);
+        helper.succeed();
+    }
+
     private static ItemStack item(String id) {
         return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)));
     }

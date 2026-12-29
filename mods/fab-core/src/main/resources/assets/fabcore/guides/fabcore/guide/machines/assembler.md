@@ -11,7 +11,7 @@ since: "0.24.0"
 
 # Assembler
 
-The Assembler puts components together: everything from a Conductor to the Quantum Circuit. It makes twice as much as the hand recipe of most parts; the Analog Circuit, the Electronic Circuit and the UV Emitter come out one at a time. The three digital circuits come only from it. It does the work of a bench full of people, which is convenient, as there is one of you.
+The Assembler puts components together: everything from a Conductor to the Quantum Circuit. It makes twice as much as the hand recipe of most parts; the Pump, the Conveyor Module, the Analog Circuit, the Electronic Circuit and the UV Emitter come out one at a time. The three digital circuits come only from it. It does the work of a bench full of people, which is convenient, as there is one of you.
 
 ## How it works
 
@@ -59,8 +59,8 @@ Formed, the machine keeps its blocks. The Steel Casing blocks join into one fram
 | 8 copper wires + iron rod | 2 <ItemLink id="fabcore:copper_coil" /> | 5 s | 64 FE/t |
 | steel rod + 4 redstone dusts | 2 <ItemLink id="fabcore:magnetic_steel_rod" /> | 5 s | 64 FE/t |
 | 4 steel plates + <ItemLink id="fabcore:insulated_copper_wire" /> + 2 <ItemLink id="fabcore:copper_coil" /> + <ItemLink id="fabcore:magnetic_steel_rod" /> + <ItemLink id="fabcore:gearbox" /> | 2 <ItemLink id="fabcore:motor" /> | 5 s | 64 FE/t |
-| 4 aluminium plates + <ItemLink id="fabcore:pressure_valve" /> + 2 <ItemLink id="fabcore:gasket" /> + aluminium blade + <ItemLink id="fabcore:motor" /> | 2 <ItemLink id="fabcore:pump" /> | 5 s | 64 FE/t |
-| 6 <ItemLink id="fabcore:vulcanized_rubber" /> + 2 <ItemLink id="fabcore:motor" /> + <ItemLink id="fabcore:insulated_copper_wire" /> | 2 <ItemLink id="fabcore:conveyor_module" /> | 5 s | 64 FE/t |
+| 4 aluminium plates + <ItemLink id="fabcore:pressure_valve" /> + 2 <ItemLink id="fabcore:gasket" /> + aluminium blade + <ItemLink id="fabcore:motor" /> | <ItemLink id="fabcore:pump" /> | 5 s | 64 FE/t |
+| 6 <ItemLink id="fabcore:vulcanized_rubber" /> + 2 <ItemLink id="fabcore:motor" /> + <ItemLink id="fabcore:insulated_copper_wire" /> | <ItemLink id="fabcore:conveyor_module" /> | 5 s | 64 FE/t |
 | 3 <ItemLink id="fabcore:conductor" /> + 2 <ItemLink id="fabcore:n_doped_plate" /> + <ItemLink id="fabcore:p_doped_plate" /> | 4 <ItemLink id="fabcore:transistor" /> | 8 s | 1024 FE/t |
 | 4 <ItemLink id="fabcore:transistor" /> + 2 <ItemLink id="fabcore:analog_circuit" /> + 2 <ItemLink id="fabcore:capacitor" /> + <ItemLink id="fabcore:ceramic_board" /> | <ItemLink id="fabcore:electronic_circuit" /> | 8 s | 1024 FE/t |
 | quartz + 2 titanium plates + <ItemLink id="fabcore:transistor" /> + <ItemLink id="fabcore:insulated_copper_wire" /> | 2 <ItemLink id="fabcore:sensor" /> | 8 s | 1024 FE/t |
@@ -69,7 +69,7 @@ Formed, the machine keeps its blocks. The Steel Casing blocks join into one fram
 | 4 titanium plates + 2 <ItemLink id="fabcore:pressure_valve" /> + 2 <ItemLink id="fabcore:turbine_blade" /> + <ItemLink id="fabcore:large_motor" /> | 2 <ItemLink id="fabcore:large_pump" /> | 8 s | 1024 FE/t |
 | 4 titanium plates + <ItemLink id="fabcore:electronic_circuit" /> + 2 <ItemLink id="fabcore:copper_coil" /> + <ItemLink id="fabcore:motor" /> | 2 <ItemLink id="fabcore:advanced_motor" /> | 8 s | 1024 FE/t |
 | 4 titanium plates + <ItemLink id="fabcore:electronic_circuit" /> + 2 <ItemLink id="fabcore:gasket" /> + <ItemLink id="fabcore:pump" /> + <ItemLink id="fabcore:sensor" /> | 2 <ItemLink id="fabcore:advanced_pump" /> | 8 s | 1024 FE/t |
-| 2 titanium rods + <ItemLink id="fabcore:sensor" /> + 2 <ItemLink id="fabcore:motor" /> + <ItemLink id="fabcore:electronic_circuit" /> + 2 <ItemLink id="fabcore:small_piston" /> + <ItemLink id="fabcore:conveyor_module" /> | 2 <ItemLink id="fabcore:robot_arm" /> | 8 s | 1024 FE/t |
+| 2 titanium gears + <ItemLink id="fabcore:sensor" /> + 2 <ItemLink id="fabcore:motor" /> + <ItemLink id="fabcore:electronic_circuit" /> + 2 <ItemLink id="fabcore:small_piston" /> + <ItemLink id="fabcore:conveyor_module" /> | 2 <ItemLink id="fabcore:robot_arm" /> | 8 s | 1024 FE/t |
 | 6 titanium plates + 2 <ItemLink id="fabcore:small_heat_exchanger" /> + <ItemLink id="fabcore:turbine_blade" /> | 2 <ItemLink id="fabcore:medium_heat_exchanger" /> | 8 s | 1024 FE/t |
 | 4 <ItemLink id="fabcore:carbon_composite" /> + 4 titanium rods | 4 <ItemLink id="fabcore:lightweight_frame" /> | 12 s | 8192 FE/t |
 | 3 <ItemLink id="fabcore:carbon_composite" /> + titanium rod | 2 <ItemLink id="fabcore:rotor_blade" /> | 12 s | 8192 FE/t |

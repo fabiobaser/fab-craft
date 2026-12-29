@@ -140,7 +140,7 @@ RECIPES = {
     'advanced_pump': shaped(['PEP', 'GXG', 'PSP'], {'P': '#c:plates/titanium', 'E': F + 'electronic_circuit',
                                                     'G': F + 'gasket', 'X': F + 'pump', 'S': F + 'sensor'},
                             'advanced_pump'),
-    'robot_arm': shaped(['RSR', 'MEM', 'PKP'], {'R': '#c:rods/titanium', 'S': F + 'sensor', 'M': F + 'motor',
+    'robot_arm': shaped(['GSG', 'MEM', 'PKP'], {'G': '#c:gears/titanium', 'S': F + 'sensor', 'M': F + 'motor',
                                                 'E': F + 'electronic_circuit', 'P': F + 'small_piston',
                                                 'K': F + 'conveyor_module'}, 'robot_arm'),
     'medium_heat_exchanger': shaped(['PHP', 'PBP', 'PHP'], {'P': '#c:plates/titanium', 'H': F + 'small_heat_exchanger',

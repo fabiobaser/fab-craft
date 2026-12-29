@@ -58,8 +58,8 @@ ASSEMBLED = ['conductor', 'resistor', 'capacitor', 'vacuum_tube', 'analog_circui
              'advanced_motor', 'advanced_pump', 'robot_arm', 'medium_heat_exchanger',
              'lightweight_frame', 'rotor_blade', 'uv_emitter', 'large_heat_exchanger', 'large_advanced_motor',
              'large_advanced_pump', 'lead_frame']
-# made at the hand yield, so that a circuit costs as much as in GregTech: New Horizons (DESIGN.md: Component recipes)
-HAND_YIELD = {'analog_circuit', 'electronic_circuit', 'uv_emitter'}
+# made at the hand yield, so that they cost about as much as in GregTech: New Horizons (DESIGN.md: Component recipes)
+HAND_YIELD = {'analog_circuit', 'electronic_circuit', 'uv_emitter', 'pump', 'conveyor_module'}
 # the circuits only the Assembler makes, at the yield of the table
 ASSEMBLER_ONLY = {
     'digital_circuit': {F + 'epoxy_board': 1, F + 'logic_gates': 2, F + 'memory_chip': 1, F + 'transistor': 2,

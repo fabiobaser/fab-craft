@@ -49,9 +49,9 @@ Fabio wants advancements, because they steer the quests better than items do. Wh
 ## Controller recipes
 
 - Only materials of the machine's stage or an earlier one, and only components that come before it in the quest order. Gate machines cost a bit more. Nothing before the Hammer Mill needs iron.
-- Boiler and Blowing Engine take Raw Rubber as seals. Every electric controller takes two Insulated Copper Wire, except the Cable Coater, which makes it. The controllers of stages 4–6 take the components of their stage, with the Gearbox in stage 5.
+- Boiler and Blowing Engine take Raw Rubber as seals. Every electric controller takes two Insulated Copper Wire, except the Cable Coater, which makes it. The controllers of stages 4–6 take the components of their stage, with the Gearbox in stage 5. From the Assembler on every controller takes circuits of its stage, later machines more of them, because the pack is meant to eat material; the machines before it cannot, since the Analog Circuit needs aluminium.
 - Nether quartz for the Redstone Control Module in stage 4 is accepted.
-- **Open:** patterns and choice of parts of stages 4–6; stage 7 takes no components yet.
+- **Open:** patterns and choice of parts of stages 4–6; the number of circuits.
 - **Open (for the modpack):** a plain furnace still smelts raw iron, and Create, Mekanism and FTB Materials have own ways to iron ingots, which skip the Bloomery chain.
 
 ## Power

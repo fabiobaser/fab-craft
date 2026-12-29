@@ -87,10 +87,10 @@ The blocks the structures are built from. Each stage has its own casing; the hot
 | <ItemImage id="fabcore:fire_bricks" /> | Fire Bricks | 4 Fire Bricks; the hot machines of stages 1 to 3 |
 | <ItemImage id="fabcore:copper_bound_planks" /> | Copper-Bound Planks | planks with copper bands; the wooden machines of stage 2 |
 | <ItemImage id="fabcore:bronze_bound_planks" /> | Bronze-Bound Planks | planks with bronze bands; the wooden machines of stage 3 |
-| <ItemImage id="fabcore:riveted_iron_casing" /> | Riveted Iron Casing | stage 4, from iron plates and rods |
-| <ItemImage id="fabcore:steel_casing" /> | Steel Casing | stage 5, from steel plates and rods |
-| <ItemImage id="fabcore:aluminium_casing" /> | Aluminium Casing | stage 6, from aluminium plates and rods |
-| <ItemImage id="fabcore:titanium_casing" /> | Titanium Casing | stage 7, from titanium plates and rods |
+| <ItemImage id="fabcore:riveted_iron_casing" /> | Riveted Iron Casing | stage 4, from 4 iron plates and 4 iron rods; gives 4 |
+| <ItemImage id="fabcore:steel_casing" /> | Steel Casing | stage 5, from 4 steel plates and 4 steel rods |
+| <ItemImage id="fabcore:aluminium_casing" /> | Aluminium Casing | stage 6, from 4 aluminium plates and 4 aluminium rods |
+| <ItemImage id="fabcore:titanium_casing" /> | Titanium Casing | stage 7, from 4 titanium plates and 4 titanium rods |
 | <ItemImage id="fabcore:refractory_bricks" /> | Refractory Bricks | 5 Fire Bricks and 4 Quicklime; lines the hot furnaces from stage 4 on |
 
 ## Ceramics and moulds

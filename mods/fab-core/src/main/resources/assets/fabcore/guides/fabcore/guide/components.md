@@ -84,8 +84,8 @@ own.
 ## By hand or in the Assembler?
 
 From stage 5 on almost every component has two recipes. By hand it is dear: the [Assembler](machines/assembler.md) makes
-twice as many from the same parts. Only the Analog Circuit, the Electronic Circuit and the UV Emitter come out one at a
-time there too. The amounts in the tables are those of the hand recipe. Some components are made only
+twice as many from the same parts. Only the Pump, the Conveyor Module, the Analog Circuit, the Electronic
+Circuit and the UV Emitter come out one at a time there too. The amounts in the tables are those of the hand recipe. Some components are made only
 in machines; the tables name the machine. The chips come only from the
 [chip production](lines/chips.md).
 
@@ -131,7 +131,7 @@ A motor is a coil around a magnet; a pump is a motor with blades. The bigger one
 | <ItemImage id="fabcore:advanced_pump" /> | Advanced Pump | Pump, Electronic Circuit, Sensor, 2 Gaskets, 4 titanium plates | 6 |
 | <ItemImage id="fabcore:large_advanced_pump" /> | Large Advanced Pump | 2 Advanced Pumps, 2 Rotor Blades, Lightweight Frame, Digital Circuit, 3 titanium plates | 7 |
 | <ItemImage id="fabcore:conveyor_module" /> | Conveyor Module | 2 Motors, 6 Vulcanized Rubber, Insulated Copper Wire | 5 |
-| <ItemImage id="fabcore:robot_arm" /> | Robot Arm | 2 Motors, 2 Small Pistons, Electronic Circuit, Sensor, Conveyor Module, 2 titanium rods | 6 |
+| <ItemImage id="fabcore:robot_arm" /> | Robot Arm | 2 Motors, 2 Small Pistons, Electronic Circuit, Sensor, Conveyor Module, 2 titanium gears | 6 |
 
 ## Electronic parts
 
@@ -218,13 +218,15 @@ The controllers of the machines from stage 4 on take these components. Each mach
 | Cable Coater | Power Regulator, Gearbox | 5 |
 | Ball Mill, Leaching Plant, Calciner, Extrusion Press | Gearbox, Pressure Valve, Small Piston, Small Heat Exchanger, Redstone Control Module, Motor | 5 |
 | Electrolytic Cell | Power Regulator, Vacuum Tubes as rectifiers | 5 |
-| Assembler | Analog Circuit, Motors, Conveyor Module | 5 |
-| Magnet Separator, Slag Furnace, Chlorinator, Rolling Mill, Polymerization Reactor, Flotation Cell | Analog Circuit, with Motors, Pumps, Pressure Valves, Small Heat Exchangers, Copper Coils or a Conveyor Module | 6 |
-| Kroll Reactor | Heat Regulator, Analog Circuit | 6 |
-| Arc Furnace | Heat Regulator, 2 Copper Coils | 6 |
-| Vacuum Remelter | Analog Circuit, 2 Pumps | 6 |
-| Matte Smelter, Peirce-Smith Converter | Electronic Circuit | 6 |
-| Pressure Leach Vessel | Advanced Motor, 2 Sensors | 6 |
-| Resin Reactor | Process Computer | 7 |
-| Lithography Stepper | Process Computer, Robot Arm, UV Emitter | 7 |
-| the other machines of the chip production | Electronic Circuits, Robot Arms, Large and Advanced Motors and Pumps, Medium Heat Exchangers, UV Emitter | 7 |
+| Assembler | 2 Analog Circuits, Motors, Conveyor Module | 5 |
+| Magnet Separator, Slag Furnace, Chlorinator, Rolling Mill, Polymerization Reactor, Flotation Cell | 2 Analog Circuits, with Motors, Pumps, Pressure Valves, Small Heat Exchangers, Copper Coils or a Conveyor Module | 6 |
+| Kroll Reactor | Heat Regulator, 2 Analog Circuits | 6 |
+| Arc Furnace | Heat Regulator, 2 Analog Circuits, 2 Copper Coils | 6 |
+| Air Separator | 2 Analog Circuits, Pump, 2 Small Heat Exchangers | 6 |
+| Vacuum Remelter | 2 Analog Circuits, Pump | 6 |
+| Matte Smelter, Peirce-Smith Converter | 2 Electronic Circuits | 6 |
+| Pressure Leach Vessel | 2 Electronic Circuits, Advanced Motor, 2 Sensors | 6 |
+| Carbon Oven, Autoclave, Siemens Reactor, Crystal Puller | 2 Electronic Circuits | 7 |
+| Resin Reactor | Process Computer, 2 Electronic Circuits | 7 |
+| Lithography Stepper | Process Computer, 2 Electronic Circuits, Robot Arm, UV Emitter | 7 |
+| the other machines of the chip production | 3 or 4 Electronic Circuits, Robot Arms, Large and Advanced Motors and Pumps, Medium Heat Exchangers, UV Emitter | 7 |
