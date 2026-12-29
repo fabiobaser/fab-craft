@@ -196,8 +196,10 @@ theme (`minecraft:custom_data`), a name and a model number; the theme picks its 
   bags, pity and special bags are off, because they would give high tiers early.
 - **Trash Bag:** junk for fun, with a 6% chance of something good. Common night creatures drop it at 6% when a player kills
   them, through a loot modifier, because the mod can only drop its tiers. No recipe uses it.
-- **Recipes:** `kubejs/server_scripts/loot_bags.js` removes those of the mod, among them the Loot Recycler, with which a
-  farm would print bags. The same script sends the tooltip list to the players, since the mod only knows its own tables.
+- **Loot Recycler:** 64 points of mob drops make a Common bag (`config/mob_loot_bags/machines.json`). Wheat seeds count
+  nothing, so that it takes creatures and not a field.
+- **Recipes:** `kubejs/server_scripts/loot_bags.js` removes those of the mod, except the two machines. The same
+  script sends the tooltip list to the players, since the mod only knows its own tables.
 
 ## Level rewards
 

@@ -11,6 +11,7 @@ item_ids:
   - mob_loot_bags:legendarylootbag
   - mob_loot_bags:mythiclootbag
   - mob_loot_bags:loot_bag_opener_block
+  - mob_loot_bags:loot_bag_recycle_block
 ---
 
 # Coins and Salvage
@@ -78,6 +79,9 @@ The weapons come in parts. You put them together yourself, which is also how you
 - **Creatures of the night**, zombies to pillagers, now and then carry a Trash Bag. The archive has classified the contents.
   The class is "trash". About one bag in seventeen was packed by somebody who did not look.
 - **Bosses** drop a Relic Collector Bag about every second time.
+- **A <ItemLink id="mob_loot_bags:loot_bag_recycle_block" />** grinds what creatures leave behind, such as bones, rotten flesh,
+  string or gunpowder. 64 points make a Common bag; most drops are worth one point, rarer ones up to six. A bag put into
+  it becomes experience instead. If you own a farm for creatures, this is its purpose.
 - **Four bags** of one kind and a component of the next stage make one bag of the next tier. Magic Novice becomes Magic
   Adept, never something else.
 

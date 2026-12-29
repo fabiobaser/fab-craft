@@ -34,9 +34,10 @@ The FTB Quests files are in `modpack/overrides/config/ftbquests/quests`, the con
 - Claude's choices, **Open** until the user has played with them:
   - Contents, amounts and weights (`modpack/loot_bags/bags.py`), and which quest gives which bag.
   - The upgrade also costs a component of the target stage, so that bags skip no stage.
-  - Creatures drop bags seldom (4%) and only the two lowest tiers; bosses drop a Relic Collector Bag half the time. The Loot Recycler has no recipe, because a farm would print bags; the Bag Opener stays.
+  - Creatures drop bags seldom (4%) and only the two lowest tiers; bosses drop a Relic Collector Bag half the time.
   - Gem purity goes with the stage, Cracked to Perfect. A gem may be one step better or worse.
   - The shop sells every bag except the Relic Collector Bag, magic bags included.
+- The Loot Recycler stays: a good mob farm may make bags (the user, 2026-12-29). It makes only Common bags; each step up still costs a component of that stage. Claude's choice, **Open**: wheat seeds give no points.
 - A Trash Bag full of junk (the user, 2026-12-29, after GTNH, where the trash pool is mixed into every bag). Claude's choice, **Open**: here it is a bag of its own, so that the other bags stay worth opening. It comes from night creatures (6%, also from spawners), three quests and the shop (15 coins), and cannot be upgraded.
 - **Open:** textures and tooltips have not been seen in the game.
 

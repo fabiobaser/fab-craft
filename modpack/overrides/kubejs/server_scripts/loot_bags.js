@@ -1,13 +1,13 @@
 // Loot bags of Mob Lootbags. What they hold is written by modpack/loot_bags/generate.py; see modpack/README.md, "Loot bags".
 
 // The recipes of the mod: four bags into one of the next tier (ours also cost a component of the stage, and keep the theme),
-// one bag back into four, the recycler (a farm would print bags), and the items for bags that never drop here.
+// one bag back into four, and the items for bags that never drop here.
 ServerEvents.recipes(event => {
   const TIERS = ['uncommon', 'rare', 'epic', 'legendary', 'mythic']
   const ids = [].concat(
     TIERS.map(tier => `mob_loot_bags:${tier}_loot_bag_recipe`),
     TIERS.map(tier => `mob_loot_bags:${tier}_loot_bag_downgrade_recipe`),
-    ['mob_loot_bags:recycle_block_recipe', 'mob_loot_bags:diamond_key_recipe', 'mob_loot_bags:fortune_talisman_recipe']
+    ['mob_loot_bags:diamond_key_recipe', 'mob_loot_bags:fortune_talisman_recipe']
   )
   ids.forEach(id => {
     if (!event.containsRecipe({ id: id })) console.warn(`Loot bags: no recipe ${id}, look for its new name`)
