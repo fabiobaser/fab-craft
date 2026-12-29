@@ -1,0 +1,96 @@
+{
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 45,
+    "max_inclusive": 55
+  },
+  "density": 0.3,
+  "weight": 20,
+  "layer": "stone",
+  "dimension_filter": [
+    "minecraft:overworld"
+  ],
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {
+        "absolute": 35
+      },
+      "max_inclusive": {
+        "absolute": 75
+      }
+    }
+  },
+  "discard_chance_on_air_exposure": 0.0,
+  "biomes": "#minecraft:is_overworld",
+  "generator": {
+    "type": "gtmogs:classic",
+    "primary": {
+      "targets": [
+        {
+          "target": {
+            "predicate_type": "minecraft:tag_match",
+            "tag": "minecraft:stone_ore_replaceables"
+          },
+          "state": {
+            "Name": "ftbmaterials:bauxite_stone_ore"
+          }
+        }
+      ],
+      "layers": 12
+    },
+    "secondary": {
+      "targets": [
+        {
+          "target": {
+            "predicate_type": "minecraft:tag_match",
+            "tag": "minecraft:stone_ore_replaceables"
+          },
+          "state": {
+            "Name": "ftbmaterials:bauxite_stone_ore"
+          }
+        }
+      ],
+      "layers": 7
+    },
+    "between": {
+      "targets": [
+        {
+          "target": {
+            "predicate_type": "minecraft:tag_match",
+            "tag": "minecraft:stone_ore_replaceables"
+          },
+          "state": {
+            "Name": "minecraft:iron_ore"
+          }
+        }
+      ],
+      "layers": 5
+    },
+    "sporadic": {
+      "targets": [
+        {
+          "target": {
+            "predicate_type": "minecraft:tag_match",
+            "tag": "minecraft:stone_ore_replaceables"
+          },
+          "state": {
+            "Name": "minecraft:iron_ore"
+          }
+        }
+      ],
+      "layers": 1
+    },
+    "y_radius": 9
+  },
+  "weight_modifier": [
+    {
+      "biomes": "#minecraft:is_jungle",
+      "added_weight": 40
+    },
+    {
+      "biomes": "#minecraft:is_savanna",
+      "added_weight": 40
+    }
+  ]
+}

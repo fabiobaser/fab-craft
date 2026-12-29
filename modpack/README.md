@@ -53,10 +53,32 @@ lead, uranium, fluorite; Create: zinc, brass and sheets; AE2: silicon). FTB Mate
 - **Ore multiplication:** only Fab Core's machines get more than one ingot out of a raw ore (up to 5).
   `kubejs/server_scripts/ore_processing.js` removes Mekanism's ore processing of the same metals, lowers Neo Vitae's
   Athanor to 1.5 fragments per ore or raw ore, and closes Neo Vitae for aluminium, platinum, titanium and uranium.
-- **Bauxite ore:** FTB Materials has a bauxite ore but generates none. `kubejs/data/fabcraft/` adds it to every
-  Overworld biome (`neoforge/biome_modifier/ore_bauxite.json`, with the vein size, count and height of Mekanism Diesel
+- **Bauxite ore:** FTB Materials has a bauxite ore but generates none. `kubejs/data/fabcraft/` adds small clumps to every
+  Overworld biome (`neoforge/biome_modifier/ore_bauxite.json`, with the vein size and height of Mekanism Diesel
   Generators' aluminium ore). That aluminium ore is switched off (`generate_aluminum = false` in
-  `config/mekanismdieselgenerators-server.toml`): aluminium comes from bauxite. Both apply only to new chunks.
+  `config/mekanismdieselgenerators-server.toml`): aluminium comes from bauxite. Most of it is in veins, see below.
+
+## Ore veins
+
+Ores come in large veins of real ore blocks, made by GTMOGS (GregTech Modern Ore Generation: Standalone). What is left of
+the scattered ores is about a tenth, for the first tools. Both apply only to new chunks.
+
+- **The veins** are the table `VEINS` in `ore_veins/generate.py`: layer, size, height, weight, density, four ores and
+  biomes where the vein is more likely. The script writes them to `kubejs/data/fabcraft/gtmogs/ore_vein/` and their
+  names to `kubejs/assets/fabcraft/lang/`. Run it after a change:
+  ```
+  python modpack/ore_veins/generate.py
+  ```
+- **How often:** `config/gtmogs.yaml` puts a point every 5 chunks (`oreVeinGridSize`). Each point gets one vein in stone
+  and one in deepslate, one in the Nether or one in the End, picked by weight. `removeVanillaOreGen` must stay `false`:
+  it would remove every scattered vanilla ore, also in features of other mods.
+- **Scattered ores:** the same script writes the ore features of Minecraft, Create and Mekanism Diesel Generators
+  (platinum) with a tenth of their clumps to `kubejs/data/<mod>/worldgen/placed_feature/`. Mekanism's ores are lowered
+  in `config/Mekanism/world.toml`, cobalt and ardite in `config/forgeweave/worldgen-server.toml`, bauxite in
+  `kubejs/data/fabcraft/worldgen/placed_feature/ore_bauxite.json`.
+- **Unchanged** are ores without a vein: ancient debris, salt, Forgeweave's other ores, and the ores of Mystical
+  Agriculture, Malum, Powah, Draconic Evolution and the Twilight Forest.
+- **Testing:** `/gtmogs place_vein fabcraft:<name>` places a vein. `debugWorldgen` in `config/gtmogs.yaml` logs each one.
 
 ## Forgeweave
 

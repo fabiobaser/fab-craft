@@ -54,6 +54,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Collapsible Groups (JEI/EMI)](https://www.curseforge.com/minecraft/mc-mods/collapsible-groups) | collapsible_groups-neoforge-1.21.1-2.1.0.jar |
 | [Colorwheel](https://www.curseforge.com/minecraft/mc-mods/colorwheel) | colorwheel-neoforge-1.3.3-mc1.21.1.jar |
 | [Complementary Shaders - Unbound](https://www.curseforge.com/minecraft/shaders/complementary-unbound) | ComplementaryUnbound_r5.10.1.zip |
+| [Configuration](https://www.curseforge.com/minecraft/mc-mods/configuration) | configuration-neoforge-1.21.1-3.1.1.jar |
 | [Configured](https://www.curseforge.com/minecraft/mc-mods/configured) | configured-neoforge-1.21.1-2.6.3.jar |
 | [Controlling](https://www.curseforge.com/minecraft/mc-mods/controlling) | Controlling-neoforge-1.21.1-19.0.7.jar |
 | [CoolCatLib](https://www.curseforge.com/minecraft/mc-mods/coolcatlib) | coolcatlib-neoforge-9.0.1-1.21.1.jar |
@@ -114,6 +115,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Gateways to Eternity](https://www.curseforge.com/minecraft/mc-mods/gateways-to-eternity) | GatewaysToEternity-1.21.1-5.1.0.jar |
 | [GeckoLib](https://www.curseforge.com/minecraft/mc-mods/geckolib) | geckolib-neoforge-1.21.1-4.9.6.jar |
 | [Glodium](https://www.curseforge.com/minecraft/mc-mods/glodium) | Glodium-1.21-2.2-neoforge.jar |
+| [GregTech Modern Ore Generation: Standalone](https://www.curseforge.com/minecraft/mc-mods/gregtech-modern-ore-generation-standalone) | gtmogs-1.21.1-1.0.6.jar |
 | [GuideME](https://www.curseforge.com/minecraft/mc-mods/guideme) | guideme-21.1.22.jar |
 | [Holyhell](https://www.curseforge.com/minecraft/mc-mods/holyhell) | holyhell-2.0.2.jar |
 | [HPSlib](https://www.curseforge.com/minecraft/mc-mods/hpslib) | hpslib-1.21.1-neoforge-1.8.0.jar |
@@ -153,6 +155,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Malum](https://www.curseforge.com/minecraft/mc-mods/malum) | malum-1.21.1-1.8.2.jar |
 | [McJtyLib](https://www.curseforge.com/minecraft/mc-mods/mcjtylib) | mcjtylib-1.21-9.0.23.jar |
 | [ME Requester](https://www.curseforge.com/minecraft/mc-mods/merequester) | merequester-neoforge-1.21.1-1.5.1.jar |
+| [Measurements](https://www.curseforge.com/minecraft/mc-mods/measurements) | Measurements-neoforge-1.21.1-3.0.3.jar |
 | [MekaJadeUpgrades (Mekanism addon)](https://www.curseforge.com/minecraft/mc-mods/mekajadeupgrades) | mekajadeupgrade-1.5-21.1.jar |
 | [Mekanism](https://www.curseforge.com/minecraft/mc-mods/mekanism) | Mekanism-1.21.1-10.7.20.86.jar |
 | [Mekanism Diesel Generator](https://www.curseforge.com/minecraft/mc-mods/mekanism-diesel-generator) | mekanismdieselgenerators-1.5.0.jar |
@@ -176,10 +179,12 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Not Enough Glyphs](https://www.curseforge.com/minecraft/mc-mods/not-enough-glyphs) | not_enough_glyphs-1.21.1-4.6.4.jar |
 | [Obscure Tooltips](https://www.curseforge.com/minecraft/mc-mods/obscure-tooltips) | obscure_tooltips-neoforge-1.21.1-4.2.5.jar |
 | [Ok Zoomer - It's Zoom!](https://www.curseforge.com/minecraft/mc-mods/ok-zoomer) | ok_zoomer-neo-10.0.0-beta.15.jar |
+| [Papyrus Config Library](https://www.curseforge.com/minecraft/mc-mods/papyrus-config-lib) | supermartijn642configlib-1.1.8-neoforge-mc1.21.jar |
 | [Patchouli](https://www.curseforge.com/minecraft/mc-mods/patchouli) | Patchouli-1.21.1-93-NEOFORGE.jar |
 | [Photon](https://www.curseforge.com/minecraft/mc-mods/photon) | photon-neoforge-1.21.1-2.2.14-all.jar |
 | [Placebo](https://www.curseforge.com/minecraft/mc-mods/placebo) | Placebo-1.21.1-9.9.4.jar |
 | [playerAnimator](https://www.curseforge.com/minecraft/mc-mods/playeranimator) | player-animation-lib-forge-2.0.4+1.21.1.jar |
+| [Ponder for KubeJS](https://www.curseforge.com/minecraft/mc-mods/ponder-kjs) | ponderjs-neoforge-1.21.1-2.4.0.jar |
 | [Powah! (Rearchitected)](https://www.curseforge.com/minecraft/mc-mods/powah-rearchitected) | Powah-6.2.10.jar |
 | [Prickle](https://www.curseforge.com/minecraft/mc-mods/prickle) | prickle-neoforge-1.21.1-21.1.11.jar |
 | [Productive Bees](https://www.curseforge.com/minecraft/mc-mods/productivebees) | productivebees-1.21.1-13.14.0.jar |
@@ -218,13 +223,13 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Starcatcher](https://www.curseforge.com/minecraft/mc-mods/starcatcher) | starcatcher-4.4-NEOFORGE-1.21.1.jar |
 | [Structure Layout Optimizer](https://www.curseforge.com/minecraft/mc-mods/structure-layout-optimizer) | structure_layout_optimizer-neoforge-1.0.14.jar |
 | [Strut Your Stuff (Struts)](https://www.curseforge.com/minecraft/mc-mods/strut-your-stuff) | struts-1.3.1.jar |
-| [SuperMartijn642's Config Lib](https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-config-lib) | supermartijn642configlib-1.1.8-neoforge-mc1.21.jar |
 | [SuperMartijn642's Core Lib](https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-core-lib) | supermartijn642corelib-1.1.29.1-neoforge-mc1.21.jar |
 | [Tempad](https://www.curseforge.com/minecraft/mc-mods/tempad) | tempad-1.21.1-3.0.4-all.jar |
 | [Thaumaturge](https://www.curseforge.com/minecraft/mc-mods/thaumaturge) | thaumaturge-1.21.1-NeoForge-1.1.1.jar |
 | [The Illusioner](https://www.curseforge.com/minecraft/mc-mods/the-illusioner) | the-illusioner-1.4.0-1.21.1-neoforge.jar |
 | [The Twilight Forest](https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest) | twilightforest-1.21.1-4.8.3345-universal.jar |
 | [Thunderbolt Core](https://www.curseforge.com/minecraft/mc-mods/thunderbolt-core) | thunderbolt-2.0.4.jar |
+| [Time in a Bottle](https://www.curseforge.com/minecraft/mc-mods/time-in-a-bottle) | tiab-neoforge-6.5.4.jar |
 | [Traveler's Lantern](https://www.curseforge.com/minecraft/mc-mods/travelers-lantern) | travelers_lantern-0.4.34-1.21.1-neoforge.jar |
 | [True Borderless](https://www.curseforge.com/minecraft/mc-mods/true-borderless) | True-Borderless-1.0.jar |
 | [TxniLib](https://www.curseforge.com/minecraft/mc-mods/txnilib) | txnilib-2.1.0-1.21.1-neoforge.jar |

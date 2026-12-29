@@ -1,0 +1,96 @@
+{
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 22,
+    "max_inclusive": 28
+  },
+  "density": 0.3,
+  "weight": 12,
+  "layer": "stone",
+  "dimension_filter": [
+    "minecraft:overworld"
+  ],
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {
+        "absolute": 15
+      },
+      "max_inclusive": {
+        "absolute": 60
+      }
+    }
+  },
+  "discard_chance_on_air_exposure": 0.0,
+  "biomes": "#minecraft:is_overworld",
+  "generator": {
+    "type": "gtmogs:classic",
+    "primary": {
+      "targets": [
+        {
+          "target": {
+            "predicate_type": "minecraft:tag_match",
+            "tag": "minecraft:stone_ore_replaceables"
+          },
+          "state": {
+            "Name": "minecraft:gold_ore"
+          }
+        }
+      ],
+      "layers": 7
+    },
+    "secondary": {
+      "targets": [
+        {
+          "target": {
+            "predicate_type": "minecraft:tag_match",
+            "tag": "minecraft:stone_ore_replaceables"
+          },
+          "state": {
+            "Name": "minecraft:copper_ore"
+          }
+        }
+      ],
+      "layers": 4
+    },
+    "between": {
+      "targets": [
+        {
+          "target": {
+            "predicate_type": "minecraft:tag_match",
+            "tag": "minecraft:stone_ore_replaceables"
+          },
+          "state": {
+            "Name": "ftbmaterials:silver_stone_ore"
+          }
+        }
+      ],
+      "layers": 3
+    },
+    "sporadic": {
+      "targets": [
+        {
+          "target": {
+            "predicate_type": "minecraft:tag_match",
+            "tag": "minecraft:stone_ore_replaceables"
+          },
+          "state": {
+            "Name": "ftbmaterials:antimony_stone_ore"
+          }
+        }
+      ],
+      "layers": 1
+    },
+    "y_radius": 5
+  },
+  "weight_modifier": [
+    {
+      "biomes": "#minecraft:is_badlands",
+      "added_weight": 40
+    },
+    {
+      "biomes": "#minecraft:is_mountain",
+      "added_weight": 25
+    }
+  ]
+}

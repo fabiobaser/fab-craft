@@ -1,0 +1,86 @@
+{
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 22,
+    "max_inclusive": 28
+  },
+  "density": 0.3,
+  "weight": 20,
+  "layer": "deepslate",
+  "dimension_filter": [
+    "minecraft:overworld"
+  ],
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {
+        "absolute": -54
+      },
+      "max_inclusive": {
+        "absolute": -36
+      }
+    }
+  },
+  "discard_chance_on_air_exposure": 0.0,
+  "biomes": "#minecraft:is_overworld",
+  "generator": {
+    "type": "gtmogs:classic",
+    "primary": {
+      "targets": [
+        {
+          "target": {
+            "predicate_type": "minecraft:tag_match",
+            "tag": "minecraft:deepslate_ore_replaceables"
+          },
+          "state": {
+            "Name": "ftbmaterials:uranium_deepslate_ore"
+          }
+        }
+      ],
+      "layers": 7
+    },
+    "secondary": {
+      "targets": [
+        {
+          "target": {
+            "predicate_type": "minecraft:tag_match",
+            "tag": "minecraft:deepslate_ore_replaceables"
+          },
+          "state": {
+            "Name": "ftbmaterials:lead_deepslate_ore"
+          }
+        }
+      ],
+      "layers": 4
+    },
+    "between": {
+      "targets": [
+        {
+          "target": {
+            "predicate_type": "minecraft:tag_match",
+            "tag": "minecraft:deepslate_ore_replaceables"
+          },
+          "state": {
+            "Name": "ftbmaterials:fluorite_deepslate_ore"
+          }
+        }
+      ],
+      "layers": 3
+    },
+    "sporadic": {
+      "targets": [
+        {
+          "target": {
+            "predicate_type": "minecraft:tag_match",
+            "tag": "minecraft:deepslate_ore_replaceables"
+          },
+          "state": {
+            "Name": "ftbmaterials:fluorite_deepslate_ore"
+          }
+        }
+      ],
+      "layers": 1
+    },
+    "y_radius": 5
+  }
+}

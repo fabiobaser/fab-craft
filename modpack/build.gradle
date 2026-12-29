@@ -30,7 +30,8 @@ tasks.register('syncModpack') {
             throw new GradleException("No minecraftinstance.json next to playground_mods_dir from local.properties (is: ${playgroundModsDir})")
         }
         def instance = new JsonSlurper().parse(instanceFile, 'UTF-8')
-        def addons = instance.installedAddons.sort { it.name.toLowerCase() }
+        // The CurseForge app lists jars it does not know, such as our own mods, with the project ID -1.
+        def addons = instance.installedAddons.findAll { it.addonID > 0 }.sort { it.name.toLowerCase() }
         def manifest = [
                 minecraft      : [version: instance.gameVersion, modLoaders: [[id: instance.baseModLoader.name, primary: true]]],
                 manifestType   : 'minecraftModpack',

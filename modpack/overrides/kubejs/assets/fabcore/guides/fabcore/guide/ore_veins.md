@@ -1,0 +1,82 @@
+---
+navigation:
+  title: Ore Veins
+  icon: minecraft:raw_iron
+  position: 7
+item_ids:
+  - minecraft:coal_ore
+  - minecraft:copper_ore
+  - minecraft:iron_ore
+  - minecraft:gold_ore
+  - minecraft:deepslate_redstone_ore
+  - minecraft:deepslate_lapis_ore
+  - minecraft:deepslate_diamond_ore
+  - minecraft:nether_quartz_ore
+  - ftbmaterials:tin_stone_ore
+  - ftbmaterials:lead_stone_ore
+  - ftbmaterials:zinc_stone_ore
+  - ftbmaterials:bauxite_stone_ore
+  - ftbmaterials:osmium_deepslate_ore
+  - ftbmaterials:uranium_deepslate_ore
+  - ftbmaterials:titanium_nether_ore
+  - ftbmaterials:platinum_end_ore
+  - forgeweave:cobalt_ore
+  - forgeweave:ardite_ore
+---
+
+# Ore Veins
+
+Ore lies in large veins: hundreds to thousands of ore blocks in one place. The small clumps elsewhere are rare. They are
+enough for the first tools, not for a factory.
+
+## Finding one
+
+- **Distance:** there is a vein about every 80 blocks in each direction, and in the Overworld one in the stone and
+  another one below it in the deepslate. Which one it is, is chance.
+- **Caves** cut through veins. A wall full of ore is the edge of one, so dig in.
+- **Without a cave,** dig a straight tunnel at the height of the vein that is needed.
+
+## What is in a vein
+
+Every vein has four ores: the main ore in its upper part, the second one at the bottom, one where the two meet, and
+single blocks of a rare one. The height is that of the middle of a vein.
+
+### Overworld, stone
+
+| Vein | Main | Second | Between | Rare | Height | Size |
+|---|---|---|---|---|---|---|
+| Copper | copper | iron | zinc | gold | 25 to 70 | medium |
+| Tin | tin | copper | zinc | tungsten | 20 to 60 | medium |
+| Coal | coal | coal | iron | sulfur | 25 to 80 | large |
+| Iron | iron | iron | coal | nickel | 15 to 60 | large |
+| Lead and Zinc | lead | zinc | fluorite | silver | 15 to 50 | medium |
+| Gold | gold | copper | silver | antimony | 15 to 60 | small |
+| Bauxite | bauxite | bauxite | iron | iron | 35 to 75 | large |
+
+Gold is more common in badlands and mountains, bauxite in jungles and savannas.
+
+### Overworld, deepslate
+
+| Vein | Main | Second | Between | Rare | Height | Size |
+|---|---|---|---|---|---|---|
+| Redstone | redstone | lapis lazuli | cinnabar | gold | -48 to -15 | medium |
+| Osmium | osmium | nickel | copper | platinum | -40 to -12 | medium |
+| Diamond | coal | diamond | coal | emerald | -54 to -42 | small |
+| Uranium | uranium | lead | fluorite | fluorite | -54 to -36 | small |
+
+### Nether and End
+
+| Vein | Main | Second | Between | Rare | Height | Size |
+|---|---|---|---|---|---|---|
+| Quartz | quartz | sulfur | quartz | gold | 35 to 105 | medium |
+| Titanium | titanium | iron | iron | tungsten | 40 to 100 | large |
+| Cobalt and Ardite | cobalt | ardite | cobalt | brimspar | 15 to 60 | small |
+| Platinum (End) | platinum | nickel | copper | iridium | 25 to 55 | small |
+
+A small vein is about 25 blocks wide, a medium one 35 and a large one 50.
+
+## What to do with the ore
+
+The page [Ore Processing](machine_groups/ore_processing.md) has the machines, and
+[Ore Multiplication](lines/ore_multiplication.md) says how to get more out of each raw ore. Raw titanium goes into the
+[Slag Furnace](machines/slag_furnace.md) of stage 6.
