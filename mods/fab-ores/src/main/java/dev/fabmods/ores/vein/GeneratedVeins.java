@@ -59,6 +59,13 @@ public final class GeneratedVeins extends SavedData {
                 of(level);
             }
         });
+        // A stopping server finishes chunks after its last level tick, and saves the data of a level before this event.
+        NeoForge.EVENT_BUS.addListener(LevelEvent.Save.class, event -> {
+            if (event.getLevel() instanceof ServerLevel level && NEW.containsKey(level)) {
+                of(level);
+                level.getDataStorage().save();
+            }
+        });
         NeoForge.EVENT_BUS.addListener(LevelEvent.Unload.class, event -> {
             if (event.getLevel() instanceof ServerLevel level) {
                 NEW.remove(level);
