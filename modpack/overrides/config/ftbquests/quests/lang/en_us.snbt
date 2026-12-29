@@ -1050,13 +1050,45 @@
 		""
 		"The &eLeaching Plant&r dissolves the alumina out of the slurry: 1,000 mB of Bauxite Slurry and 200 mB of sodium give two Alumina Hydrate and Red Mud in 10 seconds."
 		""
-		"Sodium comes from Mekanism: an Electrolytic Separator splits brine into sodium and chlorine."
+		"The sodium comes from the Electrolyzer."
 		""
 		"It is 3 × 4 × 3 blocks of Steel Casing; the centre blocks of the second and third layer may be anything."
 		""
 		"{\"text\":\"» Guide: Leaching Plant\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/leaching_plant.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
 	task.201EF0283EDA47A0.title: "Build the Leaching Plant"
+
+	quest.112C10B33721A562.quest_desc: [
+		"Humphry Davy put a current through molten salts in 1807 and found sodium within a week. It is said that he danced around the laboratory."
+		""
+		"The &eElectrolyzer&r splits brine: 2,000 mB give 200 mB of &esodium&r and 200 mB of &echlorine&r in 10 seconds, at 256 FE/t. Water gives hydrogen and oxygen, at 384 FE/t."
+		""
+		"It is 5 × 3 × 3 blocks of Steel Casing; the blocks in the middle may be anything. The brine comes from Mekanism's Thermal Evaporation Plant."
+		""
+		"The Leaching Plant needs the sodium. Pipe the chlorine into a tank and keep it, because a full machine stops."
+		""
+		"{\"text\":\"» Guide: Electrolyzer\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/electrolyzer.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+	]
+
+	quest.112C10B33721A562.quest_subtitle: "Brine → sodium + chlorine"
+
+	task.3EE296B6FB5BE2CB.title: "Build the Electrolyzer"
+
+	quest.121FB707C9683E27.quest_desc: [
+		"Most of chemistry is putting the right things into one pot and staying polite while they react."
+		""
+		"The &eChemical Reactor&r makes &ehydrogen chloride&r from hydrogen and chlorine: 500 mB of each give 500 mB in 5 seconds, at 128 FE/t. It also burns sulfur dust to sulfur dioxide, and turns that with oxygen and water into sulfuric acid."
+		""
+		"It is 3 × 5 × 3 blocks of Steel Casing; the blocks in the middle may be anything."
+		""
+		"The Leaching Plant needs the hydrogen chloride next. Stage 6 comes back to this machine, for more acid and for fertilizer."
+		""
+		"{\"text\":\"» Guide: Chemical Reactor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/chemical_reactor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+	]
+
+	quest.121FB707C9683E27.quest_subtitle: "Gases → acids"
+
+	task.1D44BC8C2061D604.title: "Build the Chemical Reactor"
 	quest.239CBE233955FC16.quest_desc: [
 		"White, light, and not yet a metal. The red mud is the part our ancestors never knew what to do with."
 		""
@@ -1170,7 +1202,7 @@
 		""
 		"The Leaching Plant also makes &eMagnesium Chloride&r: 1,000 mB of brine, 200 mB of hydrogen chloride and a Quicklime, in 8 seconds."
 		""
-		"Brine comes from Mekanism's Thermal Evaporation Plant; hydrogen chloride from its Chemical Infuser, out of hydrogen and chlorine."
+		"Brine comes from Mekanism's Thermal Evaporation Plant, and a Rotary Condensentrator makes the gas of it that this machine takes. The hydrogen chloride comes from the Chemical Reactor."
 		""
 		"Collect a stock now. It becomes metal in the Electrolytic Cell."
 		""
@@ -1286,7 +1318,7 @@
 		""
 		"The &eChlorinator&r burns titanium slag in chlorine: a Titanium Slag, a Coal Coke and 500 mB of chlorine give 500 mB of liquid Titanium Tetrachloride in 10 seconds, at 1,536 FE/t."
 		""
-		"Chlorine comes from the Electrolytic Cell, or from a Mekanism Electrolytic Separator."
+		"Chlorine comes from the Electrolytic Cell, or from the Electrolyzer."
 		""
 		"It is 3 × 4 × 3 blocks of Aluminium Casing; the centre blocks of the second and third layer may be anything."
 		""
@@ -1388,7 +1420,7 @@
 		""
 		"The &ePolymerization Reactor&r makes rubber without the Rubber Dandelion: 500 mB of ethene give two Raw Rubber in 10 seconds, at 2,048 FE/t. It still goes through the Rubber Mixing Mill and the Vulcanizer."
 		""
-		"Ethene comes from a Mekanism Pressurized Reaction Chamber."
+		"Ethene comes from the Steam Cracker."
 		""
 		"It is 3 × 4 × 3 blocks of Aluminium Casing."
 		""
@@ -1397,6 +1429,22 @@
 		"{\"text\":\"» Guide: Polymerization Reactor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/polymerization_reactor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
 	task.11E3A9FF287B73BE.title: "Build the Polymerization Reactor"
+
+	quest.5DAD7A1A69757222.quest_desc: [
+		"Take something long, heat it until it falls apart, and sweep up the pieces. The archive does not always recommend this. Here it does."
+		""
+		"The &eSteam Cracker&r breaks oil products into &eethene&r: with 500 mB of steam, 1,000 mB of kerosene give 250 mB, gasoline 350 mB and naphtha 500 mB, in 15 seconds at 2,048 FE/t."
+		""
+		"It is 5 × 5 × 3 blocks: two layers of Refractory Bricks, Aluminium Casing above, and an Exhaust Port in the middle of the roof. The blocks in the middle may be anything."
+		""
+		"Gasoline and kerosene pile up in the small Oil Refinery anyway. The Polymerization Reactor and the Resin Reactor wait for the ethene."
+		""
+		"{\"text\":\"» Guide: Steam Cracker\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/steam_cracker.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+	]
+
+	quest.5DAD7A1A69757222.quest_subtitle: "Oil → ethene"
+
+	task.7ED5D8CB8B09A8F2.title: "Build the Steam Cracker"
 	chapter.4CF1FC5AA714F66B.title: "Stage 7: Composites \\& Chips"
 	chapter.4CF1FC5AA714F66B.chapter_subtitle: ["Silicon and carbon fibre"]
 	quest.0516CA6A44FF7943.title: "Composites \\& Chips"
@@ -1410,7 +1458,7 @@
 		""
 		"&eChips&r: nine machines turn the boule into wafers and the wafers into Logic Gates, Memory Chips, Processing Units and Quantum Chips. The Assembler builds them into circuits."
 		""
-		"The machines are built from &eTitanium Casing&r. Many of them need gases from Mekanism (hydrogen, hydrogen chloride, oxygen, ethene) and argon."
+		"The machines are built from &eTitanium Casing&r. Many of them need gases: hydrogen, hydrogen chloride, oxygen, ethene and argon."
 		""
 		"{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
@@ -1453,7 +1501,7 @@
 		""
 		"The &eSiemens Reactor&r purifies silicon: a Metallurgical Silicon, 300 mB of hydrogen chloride and 200 mB of hydrogen give Polysilicon in 15 seconds, at 16,384 FE/t."
 		""
-		"Hydrogen comes from a Mekanism Electrolytic Separator, hydrogen chloride from a Chemical Infuser."
+		"Hydrogen comes from the Electrolyzer, hydrogen chloride from the Chemical Reactor."
 		""
 		"It is 3 × 5 × 3 blocks of Titanium Casing; the centre blocks of the second, third and fourth layer may be anything."
 		""
@@ -1497,7 +1545,7 @@
 		""
 		"The &eResin Reactor&r makes two things from ethene: with 100 mB of oxygen, 200 mB of ethene give 250 mB of Epoxy Resin; with a string, two Precursor Fibre."
 		""
-		"Ethene comes from a Mekanism Pressurized Reaction Chamber, oxygen from an Electrolytic Separator."
+		"Ethene comes from the Steam Cracker, oxygen from the Air Separator or the Electrolyzer."
 		""
 		"Its controller takes the &eProcess Computer&r from the third capsule."
 		""
@@ -2013,7 +2061,7 @@
 	quest.553E82822C624163.quest_desc: [
 		"The same idea as the Bessemer Converter, lying on its side and with a much worse smell."
 		""
-		"The &ePeirce-Smith Converter&r blows 1,000 mB of Compressed Air through Furnace Matte. You get Converter Matte and 500 mB of sulfur dioxide, which Mekanism's Chemical Infuser turns into the sulfuric acid of the next step."
+		"The &ePeirce-Smith Converter&r blows 1,000 mB of Compressed Air through Furnace Matte. You get Converter Matte and 500 mB of sulfur dioxide, which the Chemical Reactor turns into the sulfuric acid of the next step."
 		""
 		"Its fumes leave through the Exhaust Port in its hood. Lead them away with an exhaust system, or they make the players around it sick."
 		""
@@ -5001,7 +5049,7 @@
 		""
 		"The Flotation Cell needs &eFrother&r, 50 mB for each batch, to lift the platinum minerals out of the mud. The Leaching Plant makes it: 250 mB of Coal Tar and 100 mB of sodium give 250 mB."
 		""
-		"The sodium comes from Mekanism's Electrolytic Separator, which splits brine. Put a Fluid Output Hatch into the wall of the plant for the Frother."
+		"The sodium comes from the Electrolyzer, which splits brine. Put a Fluid Output Hatch into the wall of the plant for the Frother."
 		""
 		"{\"text\":\"» Guide: Leaching Plant\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/leaching_plant.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
@@ -5864,16 +5912,46 @@
 	quest.667407C61ACCE0B7.quest_desc: [
 		"One part in a hundred of every breath you take is argon. It reacts with nothing, which makes it dull company and an excellent guard."
 		""
-		"The &eAir Separator&r cools Compressed Air until it turns liquid and takes it apart: 1,000 mB give 200 mB of oxygen and 50 mB of &eargon&r in 10 seconds, at 2,048 FE/t. The air comes from the Blowing Engine of stage 4."
+		"The &eAir Separator&r cools Compressed Air until it turns liquid and takes it apart: 1,000 mB give 750 mB of nitrogen, 200 mB of oxygen and 50 mB of &eargon&r in 10 seconds, at 2,048 FE/t. The air comes from the Blowing Engine of stage 4."
 		""
 		"It is 3 × 7 × 3 blocks of Aluminium Casing; the centre blocks of the second to the sixth layer may be anything. It needs no titanium."
 		""
-		"Pipe the oxygen away as well, or the machine stops when its tank is full. The argon goes to the Kroll Reactor. Without it, hot titanium burns itself brittle."
+		"What does not fit into its tanks goes back into the air, so only take what you need. The argon goes to the Kroll Reactor. Without it, hot titanium burns itself brittle."
 		""
 		"{\"text\":\"» Guide: Air Separator\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/air_separator.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
 	]
 	quest.667407C61ACCE0B7.quest_subtitle: "Compressed Air → argon"
 	task.14220FD620D662F7.title: "Build the Air Separator"
+
+	quest.57C96E98564B063E.quest_desc: [
+		"Four out of five parts of the air are nitrogen, and no plant can use a breath of it. Fritz Haber and Carl Bosch changed that."
+		""
+		"The &eHaber-Bosch Converter&r makes &eammonia&r: 500 mB of nitrogen and 1,500 mB of hydrogen give 1,000 mB in 10 seconds, at 4,096 FE/t."
+		""
+		"It is 3 × 6 × 3 blocks of Aluminium Casing; the blocks in the middle may be anything. The nitrogen comes from the Air Separator, the hydrogen from up to three Electrolyzers."
+		""
+		"Lead the ammonia to a Chemical Reactor. It makes a fertilizer of it that your fields will notice."
+		""
+		"{\"text\":\"» Guide: Haber-Bosch Converter\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/haber_bosch_converter.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+	]
+
+	quest.57C96E98564B063E.quest_subtitle: "Nitrogen + hydrogen → ammonia"
+
+	task.62BB54941525D0CD.title: "Build the Haber-Bosch Converter"
+
+	quest.432B420A89700ECC.quest_desc: [
+		"Nitrogen, phosphorus, potassium. Everything green on the ship ran on these three letters."
+		""
+		"The &eChemical Reactor&r turns ammonia and sulfuric acid into &eAmmonium Sulfate&r, and that with phosphorus and two Niter Dust into four &eNPK Fertilizer&r."
+		""
+		"On crop sticks it gives 100 Nutrients at once, Ammonium Sulfate 50, bone meal only 25. The Managed Greenhouse takes it too."
+		""
+		"The phosphorus comes from the Arc Furnace. Niter lies in veins under deserts and badlands, and the Jaw Crusher grinds it."
+		""
+		"{\"text\":\"» Guide: Chemical Reactor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/chemical_reactor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+	]
+
+	quest.432B420A89700ECC.quest_subtitle: "Better than bone meal"
 	quest.683D9CBB094AEB2B.quest_subtitle: "Gate machine of stage 4"
 	quest.683D9CBB094AEB2B.quest_desc: [
 		"The archive has kept these plans under lock until now. There is current on the ground, so there is somebody to call."

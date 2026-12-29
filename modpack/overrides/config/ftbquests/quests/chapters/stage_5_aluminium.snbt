@@ -226,6 +226,48 @@
 			dependencies: [
 				"741E092F0B9F4D3C"
 				"6E1C47364E22EC31"
+			]
+			id: "112C10B33721A562"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "4F0B61D529C7C624"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 60L
+					id: "51835C0C6C77C100"
+					type: "currency"
+				}
+				{
+					id: "358A706FFAB77A6A"
+					item: {
+						count: 1
+						id: "mob_loot_bags:epiclootbag"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "2DF6F72E4ADCA67A"
+					item: { count: 1, id: "fabcore:electrolyzer" }
+					type: "item"
+				}
+				{
+					advancement: "fabcore:machine/electrolyzer"
+					criterion: ""
+					id: "3EE296B6FB5BE2CB"
+					type: "advancement"
+				}
+			]
+			x: 4.5d
+			y: -1.3d
+		}
+		{
+			dependencies: [
+				"112C10B33721A562"
 				"7C6361FB198F7DD3"
 			]
 			id: "4B44925F1D388AAE"
@@ -265,6 +307,46 @@
 			]
 			x: 7.5d
 			y: 0.0d
+		}
+		{
+			dependencies: ["4B44925F1D388AAE"]
+			id: "121FB707C9683E27"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "2F5321B2504FF72B"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 60L
+					id: "4CF88389FCB47F3A"
+					type: "currency"
+				}
+				{
+					id: "21F5B25B14B83234"
+					item: {
+						count: 1
+						id: "mob_loot_bags:epiclootbag"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "75C04DAEA7DF62BF"
+					item: { count: 1, id: "fabcore:chemical_reactor" }
+					type: "item"
+				}
+				{
+					advancement: "fabcore:machine/chemical_reactor"
+					criterion: ""
+					id: "1D44BC8C2061D604"
+					type: "advancement"
+				}
+			]
+			x: 8.75d
+			y: 1.6d
 		}
 		{
 			dependencies: ["4B44925F1D388AAE"]
@@ -593,7 +675,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["4B44925F1D388AAE"]
+			dependencies: ["121FB707C9683E27"]
 			id: "58E926E727D9901E"
 			quest_enhance_disable_scroll_paging: false
 			rewards: [

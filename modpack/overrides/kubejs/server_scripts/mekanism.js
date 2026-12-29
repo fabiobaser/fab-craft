@@ -2,11 +2,11 @@
 // Vacuum Tube, Analog, Electronic and Digital Circuit. The Metallurgic Infuser takes a single item, so its recipes for
 // the Control Circuits are removed.
 //
-// Two machines get a cheaper circuit, or the pack would lock itself:
-// - Thermal Evaporation Plant: Basic instead of Advanced. It makes the brine for sodium, sodium makes the first
-//   aluminium, and the Analog Circuit of the Advanced Control Circuit needs aluminium.
-// - Chemical Dissolution Chamber: Elite instead of Ultimate. It makes the hydrofluoric acid of the Wet Bench, and
-//   without that there are no chips for the Digital Circuit of the Ultimate Control Circuit.
+// The Thermal Evaporation Plant gets a cheaper circuit, or the pack would lock itself: Basic instead of Advanced. It
+// makes the brine for sodium, sodium makes the first aluminium, and the Analog Circuit of the Advanced Control Circuit
+// needs aluminium.
+//
+// The machines the multiblocks of Fab Core replaced are in chemistry.js.
 
 ServerEvents.recipes(event => {
   const upgrade = (tier, alloy, before, circuit) => {
@@ -37,5 +37,4 @@ ServerEvents.recipes(event => {
 
   swapCircuit('mekanism:thermal_evaporation/controller', 'advanced', 'basic')
   swapCircuit('mekanism:thermal_evaporation/valve', 'advanced', 'basic')
-  swapCircuit('mekanism:chemical_dissolution_chamber', 'ultimate', 'elite')
 })

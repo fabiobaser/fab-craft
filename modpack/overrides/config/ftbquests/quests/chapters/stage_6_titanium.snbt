@@ -105,6 +105,46 @@
 		}
 		{
 			dependencies: ["77DCA9D591B009F1"]
+			id: "5DAD7A1A69757222"
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "7549B99D1FAD0077"
+					type: "xp"
+					xp: 75
+				}
+				{
+					amount: 80L
+					id: "53EA17BBFA2C4070"
+					type: "currency"
+				}
+				{
+					id: "246B2F8ECEB499C1"
+					item: {
+						count: 1
+						id: "mob_loot_bags:legendarylootbag"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "495E31DFB0AA0DE4"
+					item: { count: 1, id: "fabcore:steam_cracker" }
+					type: "item"
+				}
+				{
+					advancement: "fabcore:machine/steam_cracker"
+					criterion: ""
+					id: "7ED5D8CB8B09A8F2"
+					type: "advancement"
+				}
+			]
+			x: 0.0d
+			y: 2.75d
+		}
+		{
+			dependencies: ["77DCA9D591B009F1"]
 			id: "630432DA932775B1"
 			quest_enhance_disable_scroll_paging: false
 			rewards: [
@@ -548,7 +588,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["77DCA9D591B009F1"]
+			dependencies: ["5DAD7A1A69757222"]
 			id: "2EA7B3038F2177F4"
 			optional: true
 			quest_enhance_disable_scroll_paging: false
@@ -1645,6 +1685,73 @@
 			]
 			x: 11.0d
 			y: 4.0d
+		}
+		{
+			dependencies: ["667407C61ACCE0B7"]
+			id: "57C96E98564B063E"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "220E4B75D090687A"
+					type: "xp"
+					xp: 75
+				}
+				{
+					amount: 80L
+					id: "6989B346A7B1DFA7"
+					type: "currency"
+				}
+				{
+					id: "41CB1B3F7EBE8FEA"
+					item: {
+						count: 1
+						id: "mob_loot_bags:legendarylootbag"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "55CEEF70744EB577"
+					item: { count: 1, id: "fabcore:haber_bosch_converter" }
+					type: "item"
+				}
+				{
+					advancement: "fabcore:machine/haber_bosch_converter"
+					criterion: ""
+					id: "62BB54941525D0CD"
+					type: "advancement"
+				}
+			]
+			x: 9.0d
+			y: 4.8d
+		}
+		{
+			dependencies: ["57C96E98564B063E"]
+			id: "432B420A89700ECC"
+			optional: true
+			quest_enhance_disable_scroll_paging: false
+			rewards: [
+				{
+					id: "23CE2312870CFCDB"
+					type: "xp"
+					xp: 50
+				}
+				{
+					amount: 60L
+					id: "49B55CF03EADC0F7"
+					type: "currency"
+				}
+			]
+			tasks: [{
+				count: 16L
+				id: "7F710AACBC2BB0C9"
+				item: { count: 1, id: "fabcore:npk_fertilizer" }
+				type: "item"
+			}]
+			x: 7.0d
+			y: 5.0d
 		}
 		{
 			dependencies: ["1A0DF0CB69A9832D"]
