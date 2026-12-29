@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.fabmods.ores.FabOres;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
@@ -102,6 +103,11 @@ public record Vein(Holder<Layer> layer, int weight, List<BiomeWeight> biomeWeigh
                 SHARE.optionalFieldOf("between_share", 0.25F).forGetter(Ores::betweenShare),
                 SHARE.optionalFieldOf("rare_chance", 0.03F).forGetter(Ores::rareChance)
         ).apply(i, Ores::new));
+
+        /** All of them, each once. */
+        public Stream<Block> blocks() {
+            return Stream.concat(Stream.of(main), Stream.of(second, between, rare).flatMap(Optional::stream)).distinct();
+        }
 
         /**
          * The ore of a block.

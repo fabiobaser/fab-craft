@@ -41,7 +41,7 @@ public class ProspectorItem extends Item {
             // takes energy only: a use takes it out of the component itself
             return settings == null || settings.capacity() == 0 ? null
                     : new ComponentEnergyStorage(stack, ModContent.ENERGY.get(), settings.capacity(), settings.capacity(), 0);
-        }, ModContent.PROSPECTOR_HAMMER.get(), ModContent.ELECTRIC_PROSPECTOR.get());
+        }, ModContent.PROSPECTOR_HAMMER.get(), ModContent.ELECTRIC_PROSPECTOR.get(), ModContent.DEEP_SCANNER.get());
     }
 
     public static int energy(ItemStack stack) {
@@ -61,8 +61,7 @@ public class ProspectorItem extends Item {
                     .withStyle(ChatFormatting.RED), true);
             return InteractionResultHolder.fail(stack);
         }
-        if (player instanceof ServerPlayer serverPlayer) {
-            prospect(serverPlayer, settings);
+        if (player instanceof ServerPlayer serverPlayer && prospect(serverPlayer, stack, settings)) {
             if (!free && settings.energy() > 0) {
                 stack.set(ModContent.ENERGY.get(), energy(stack) - settings.energy());
             }
@@ -73,7 +72,8 @@ public class ProspectorItem extends Item {
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 
-    private static void prospect(ServerPlayer player, Prospector settings) {
+    /** Searches, and returns whether that takes energy and durability. */
+    protected boolean prospect(ServerPlayer player, ItemStack stack, Prospector settings) {
         boolean map = settings.show() == Prospector.Show.MAP;
         player.level().playSound(null, player.blockPosition(), map ? SoundEvents.NOTE_BLOCK_BIT.value() : SoundEvents.STONE_BREAK,
                 SoundSource.PLAYERS, 0.8F, map ? 1.6F : 0.8F);
@@ -87,6 +87,7 @@ public class ProspectorItem extends Item {
             player.sendSystemMessage(Component.translatable("fabores.prospector.found").withStyle(ChatFormatting.GOLD));
             veins.forEach(vein -> player.sendSystemMessage(line(vein, player, settings)));
         }
+        return true;
     }
 
     /** The veins whose middle is at most {@code radius} chunks from the player's chunk, the nearest first. */
@@ -97,7 +98,7 @@ public class ProspectorItem extends Item {
     }
 
     /** Blocks from the player to the middle of the vein, height left out. */
-    private static double distance(GeneratedVeins.Entry vein, Player player) {
+    static double distance(GeneratedVeins.Entry vein, Player player) {
         return Math.hypot(vein.middle().getX() - player.getBlockX(), vein.middle().getZ() - player.getBlockZ());
     }
 
@@ -116,6 +117,10 @@ public class ProspectorItem extends Item {
         }
         tooltip.add(Component.translatable("fabores.prospector.tooltip." + settings.show().getSerializedName(),
                 settings.side(), settings.side()).withStyle(ChatFormatting.GRAY));
+        appendEnergy(stack, settings, tooltip);
+    }
+
+    static void appendEnergy(ItemStack stack, Prospector settings, List<Component> tooltip) {
         if (settings.capacity() > 0) {
             tooltip.add(Component.translatable("fabores.prospector.energy", String.format("%,d", energy(stack)),
                     String.format("%,d", settings.capacity()), String.format("%,d", settings.energy())).withStyle(ChatFormatting.GRAY));

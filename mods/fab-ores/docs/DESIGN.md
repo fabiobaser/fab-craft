@@ -16,11 +16,13 @@
 
 ## Prospectors
 
-- They grow with the stages (Fabio, 2026-12-28): a hammer from stage 2, an electric one from stage 5. The recipe of the electric one needs Fab Core.
+- They grow with the stages (Fabio, 2026-12-28): a hammer from stage 2, an electric one from stage 5, the Deep Scanner from stage 7. The recipes of the last two need Fab Core.
 - The hammer names the veins and a rough distance, but no direction, so the player has to walk. The electric one marks them on JourneyMap, on the large map and the minimap.
-- They ask a list of the veins that were really generated, not the grid. The grid would be wrong in chunks that are older than the mod or than a change of the veins.
+- Hammer and Electric Prospector ask a list of the veins that were really generated, not the grid. The grid would be wrong in chunks that are older than the mod or than a change of the veins.
 - The server saves the marks with the player, so they are the same on every computer.
-- **Planned:** a third one, the deep scanner (stage 7), that looks for one chosen ore in 33×33 chunks for a lot of FE. For land that does not exist yet it can ask the grid.
+- The Deep Scanner looks for one chosen ore in 33×33 chunks for a lot of FE. For land that does not exist yet it asks the grid, elsewhere the list. It reads from the disk whether a chunk exists, so it loads and generates none.
+- It leaves out veins that will lie in the void of the End or in a cave. It looks for rock at up to nine places around the middle, so it rather misses a vein than shows one that is not there: in a test world none was wrong, 5 of 34 were missing in the Nether and 2 of 20 in the End.
+- Ores are the same if they share a tag `c:ores/<name>`. It marks only veins with at least a quarter (`min_share`) of the share that the best vein for this ore has. Without that, a search for copper would mark almost every vein.
 - **Open:** ranges, costs and recipes are Claude's proposals.
 - The player marks a vein as mined out by hand. The mod does not count the ore, because a vein is rarely emptied to the last block. Such a vein is gray on the large map and not on the minimap.
 - The large map shows the true area of a vein, so that the player sees how large it is. Worlds save the shape since 0.2.0; an older vein gets a circle of its mean size.

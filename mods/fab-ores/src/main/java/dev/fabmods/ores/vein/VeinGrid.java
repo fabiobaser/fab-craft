@@ -109,6 +109,21 @@ public final class VeinGrid {
         return found;
     }
 
+    /** The veins whose middle is at most {@code radius} chunks from this one. */
+    public List<PlacedVein> around(ChunkPos chunk, int radius) {
+        int reach = 16 * radius + layer.value().offset();
+        List<PlacedVein> found = new ArrayList<>();
+        for (int x = cell(chunk.getMinBlockX() - reach); x <= cell(chunk.getMaxBlockX() + reach); x++) {
+            for (int z = cell(chunk.getMinBlockZ() - reach); z <= cell(chunk.getMaxBlockZ() + reach); z++) {
+                PlacedVein vein = vein(x, z);
+                if (vein != null && chunk.getChessboardDistance(new ChunkPos(vein.middle())) <= radius) {
+                    found.add(vein);
+                }
+            }
+        }
+        return found;
+    }
+
     private Holder<Biome> biome(int x, int z) {
         var chunks = level.getChunkSource();
         return chunks.getGenerator().getBiomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(BIOME_Y),

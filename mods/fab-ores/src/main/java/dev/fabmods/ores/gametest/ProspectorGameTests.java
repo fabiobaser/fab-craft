@@ -2,6 +2,7 @@ package dev.fabmods.ores.gametest;
 
 import dev.fabmods.ores.FabOres;
 import dev.fabmods.ores.ModContent;
+import dev.fabmods.ores.prospecting.DeepScannerItem;
 import dev.fabmods.ores.prospecting.KnownVeins;
 import dev.fabmods.ores.prospecting.Prospector;
 import dev.fabmods.ores.prospecting.ProspectorItem;
@@ -17,6 +18,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -99,6 +101,23 @@ public class ProspectorGameTests {
         helper.assertTrue(KnownVeins.of(player).size() == 1, "The vein is there twice: " + KnownVeins.of(player));
         var vein = KnownVeins.of(player).getFirst();
         helper.assertTrue(vein.mined() && vein.shape().equals(Optional.of(shape)), "Found again: " + vein);
+        helper.succeed();
+    }
+
+    @GameTest(template = "gametest_empty")
+    public static void theDeepScannerNeedsAnOreOfTheDimension(GameTestHelper helper) {
+        ServerPlayer player = TestPlayers.create(helper.getLevel(), new BlockPos(500_008, 70, 500_008));
+        ItemStack stack = new ItemStack(ModContent.DEEP_SCANNER.get());
+        Prospector settings = Prospector.of(stack);
+        helper.assertTrue(settings.side() == 33 && settings.minShare() > 0, "Settings: " + settings);
+        stack.getCapability(Capabilities.EnergyStorage.ITEM).receiveEnergy(Integer.MAX_VALUE, false);
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        stack.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        stack.set(ModContent.ORE.get(), Blocks.COPPER_ORE); // the mod itself has no veins
+        stack.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        helper.assertTrue(ProspectorItem.energy(stack) == settings.capacity(), "A scan for nothing took energy");
+        ItemStack loaded = ItemStack.parse(helper.getLevel().registryAccess(), stack.save(helper.getLevel().registryAccess())).orElseThrow();
+        helper.assertTrue(DeepScannerItem.ore(loaded) == Blocks.COPPER_ORE, "The ore is not saved");
         helper.succeed();
     }
 

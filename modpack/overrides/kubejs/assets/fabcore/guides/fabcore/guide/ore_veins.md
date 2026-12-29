@@ -5,10 +5,12 @@ navigation:
   position: 7
 since_sections:
   Prospecting: "0.38.0"
+  Searching for one ore: "0.41.0"
   The veins on the map: "0.38.0"
 item_ids:
   - fabores:prospector_hammer
   - fabores:electric_prospector
+  - fabores:deep_scanner
   - minecraft:coal_ore
   - minecraft:copper_ore
   - minecraft:iron_ore
@@ -44,22 +46,39 @@ enough for the first tools, not for a factory.
 
 ## Prospecting
 
-Two tools tell which veins are near. Hold one and right-click.
+Three tools tell which veins are near. Hold one and right-click.
 
 | Tool | Range | Shows | Each use takes |
 |---|---|---|---|
 | <ItemLink id="fabores:prospector_hammer" /> | 5×5 chunks | the veins and how far away they are, in the chat | 1 durability of 64 |
 | <ItemLink id="fabores:electric_prospector" /> | 11×11 chunks | the veins on the world map | 2,000 FE of 100,000 FE |
+| <ItemLink id="fabores:deep_scanner" /> | 33×33 chunks | the veins with one ore on the world map | 1,000,000 FE of 10,000,000 FE |
 
 - **The hammer** gives no direction and rounds the distance to 16 blocks. Walk a little and use it again: if the number
   falls, the direction is right. The distance is measured to the middle of the vein, and its depth does not count.
 - **The electric one** marks the veins on JourneyMap, on the large map and the minimap. The marks stay. Any item charger
   fills it, such as an energy cube.
-- Both find only veins in land that has been explored before. The land around you always counts.
+- These two find only veins in land that has been explored before. The land around you always counts.
 
 <RecipeFor id="fabores:prospector_hammer" />
 
 <RecipeFor id="fabores:electric_prospector" />
+
+## Searching for one ore
+
+The <ItemLink id="fabores:deep_scanner" /> looks for a single ore, up to about 260 blocks away in each direction, and also
+in land that nobody has explored.
+
+1. **Sneak and right-click** to choose the ore. The list has all ores of the veins in this dimension. Hold the mouse over
+   one to see which veins the scan will mark.
+2. **Right-click** to scan. The veins appear on JourneyMap and stay there.
+
+It marks only veins that are worth the way. Osmium veins, for example, hold a little copper, and a scan for copper leaves
+them out.
+
+In the caves of the Nether it misses a few veins that nobody has seen yet.
+
+<RecipeFor id="fabores:deep_scanner" />
 
 ## The veins on the map
 

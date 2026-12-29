@@ -2,16 +2,22 @@ package dev.fabmods.ores.gametest;
 
 import com.mojang.serialization.Lifecycle;
 import dev.fabmods.ores.FabOres;
+import dev.fabmods.ores.vein.GeneratedVeins;
 import dev.fabmods.ores.vein.Layer;
+import dev.fabmods.ores.vein.OreTypes;
 import dev.fabmods.ores.vein.PlacedVein;
 import dev.fabmods.ores.vein.Vein;
 import dev.fabmods.ores.vein.VeinFeature;
 import dev.fabmods.ores.vein.VeinGrid;
 import dev.fabmods.ores.vein.VeinSample;
+import dev.fabmods.ores.vein.VeinSearch;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -21,6 +27,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -186,6 +193,57 @@ public class VeinGameTests {
         double rare = sample.shares().get(Blocks.GOLD_ORE);
         helper.assertTrue(rare > 0.02 && rare < 0.04, "The rare ore should be 3%, not " + rare);
         helper.succeed();
+    }
+
+    @GameTest(template = "gametest_empty")
+    public static void theSameOreInTwoRocksIsOne(GameTestHelper helper) {
+        helper.assertTrue(OreTypes.same(Blocks.COPPER_ORE, Blocks.DEEPSLATE_COPPER_ORE), "Two copper ores");
+        helper.assertFalse(OreTypes.same(Blocks.COPPER_ORE, Blocks.IRON_ORE), "Copper is iron");
+        VeinGameTests registries = new VeinGameTests();
+        var layer = registries.layer(0);
+        var copper = registries.vein("copper", layer, 1, 30, 15);
+        var gold = registries.veins.register(ResourceKey.create(Vein.REGISTRY, FabOres.id("gold")), new Vein(layer, 1, List.of(),
+                new Vein.Range(0, 0), new Vein.Range(30, 30), 15, 0.5F, new Vein.Ores(Blocks.DEEPSLATE_GOLD_ORE, Optional.empty(),
+                Optional.empty(), Optional.of(Blocks.DEEPSLATE_COPPER_ORE), 0.35F, 0.25F, 0.03F), 0xFFFFFF), RegistrationInfo.BUILT_IN);
+        var ores = OreTypes.of(List.of(copper, gold));
+        helper.assertTrue(ores.equals(List.of(Blocks.COPPER_ORE, Blocks.DEEPSLATE_GOLD_ORE, Blocks.IRON_ORE, Blocks.COAL_ORE)), "Ores: " + ores);
+        // Gold is in the copper vein too, and copper in the gold vein, but only as single blocks.
+        helper.assertTrue(OreTypes.richIn(Blocks.GOLD_ORE, List.of(copper, gold), 0.25).equals(Set.of(gold.key().location())), "Gold");
+        helper.assertTrue(OreTypes.richIn(Blocks.COPPER_ORE, List.of(copper, gold), 0.25).equals(Set.of(copper.key().location())), "Copper");
+        helper.assertTrue(OreTypes.richIn(Blocks.COPPER_ORE, List.of(copper, gold), 0).size() == 2, "Copper anywhere");
+        helper.assertTrue(OreTypes.richIn(Blocks.EMERALD_ORE, List.of(copper, gold), 0.25).isEmpty(), "Emerald");
+        helper.succeed();
+    }
+
+    /** The test world is flat, with rock only at its very bottom. */
+    @GameTest(template = "gametest_empty", timeoutTicks = 400)
+    public static void theSearchKnowsLandThatDoesNotExist(GameTestHelper helper) {
+        var level = helper.getLevel();
+        VeinGameTests registries = new VeinGameTests();
+        var layer = registries.layer(0);
+        int bottom = level.getMinBuildHeight();
+        var inRock = registries.veins.register(ResourceKey.create(Vein.REGISTRY, FabOres.id("rock")), values(layer, 1, 20, 9, bottom), RegistrationInfo.BUILT_IN);
+        var inAir = registries.veins.register(ResourceKey.create(Vein.REGISTRY, FabOres.id("air")), values(layer, 1, 20, 9, 200), RegistrationInfo.BUILT_IN);
+        List<VeinGrid> grids = List.of(new VeinGrid(level, layer, List.of(inAir, inRock)));
+        ChunkPos middle = new ChunkPos(40_000, 40_000);
+        var expected = grids.getFirst().around(middle, 16).stream().filter(vein -> vein.vein() == inRock).map(PlacedVein::middle).toList();
+        helper.assertTrue(expected.size() > 10, "Only " + expected.size() + " veins to find");
+        // A chunk that is there but has no vein in the list: it is older than the veins.
+        BlockPos old = expected.getFirst();
+        level.getChunk(old);
+        BlockPos listed = middle.getMiddleBlockPosition(7);
+        GeneratedVeins.of(level).put(new GeneratedVeins.Entry(FabOres.id("rock"), listed, Optional.empty()));
+        GeneratedVeins.of(level).put(new GeneratedVeins.Entry(FabOres.id("other"), listed.above(), Optional.empty()));
+
+        var search = VeinSearch.find(level, grids, middle, 16, Set.of(FabOres.id("rock"), FabOres.id("air")));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(search.isDone(), "The search did not end");
+            Set<BlockPos> found = search.join().stream().map(GeneratedVeins.Entry::middle).collect(Collectors.toSet());
+            Set<BlockPos> right = new HashSet<>(expected);
+            right.remove(old);
+            right.add(listed);
+            helper.assertTrue(found.equals(right), "Found " + found.size() + " veins instead of " + right.size());
+        });
     }
 
     private static Map<BlockPos, Block> blocks(PlacedVein vein, BoundingBox area) {

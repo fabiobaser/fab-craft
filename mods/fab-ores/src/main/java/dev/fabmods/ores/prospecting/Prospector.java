@@ -22,8 +22,10 @@ import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
  * @param energy   FE per use, 0 for a prospector without energy
  * @param capacity FE it holds
  * @param cooldown ticks between two uses
+ * @param minShare for one that searches a single ore: how much of it a vein needs to count, against the vein with the
+ *                 largest share of it
  */
-public record Prospector(int radius, Show show, int step, int energy, int capacity, int cooldown) {
+public record Prospector(int radius, Show show, int step, int energy, int capacity, int cooldown, float minShare) {
     public enum Show implements StringRepresentable {
         LIST("list"), MAP("map");
 
@@ -46,7 +48,8 @@ public record Prospector(int radius, Show show, int step, int energy, int capaci
             ExtraCodecs.POSITIVE_INT.optionalFieldOf("step", 1).forGetter(Prospector::step),
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("energy", 0).forGetter(Prospector::energy),
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("capacity", 0).forGetter(Prospector::capacity),
-            ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("cooldown", 20).forGetter(Prospector::cooldown)
+            ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("cooldown", 20).forGetter(Prospector::cooldown),
+            Codec.floatRange(0, 1).optionalFieldOf("min_share", 0F).forGetter(Prospector::minShare)
     ).apply(i, Prospector::new));
 
     public static final DataMapType<Item, Prospector> DATA_MAP = DataMapType

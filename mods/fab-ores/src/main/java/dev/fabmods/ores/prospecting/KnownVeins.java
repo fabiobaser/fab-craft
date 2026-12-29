@@ -127,9 +127,13 @@ public final class KnownVeins {
 
     /** Adds veins of the player's dimension. One the player knows already keeps its mark. */
     public static void add(ServerPlayer player, List<GeneratedVeins.Entry> veins) {
+        add(player, player.level().dimension(), veins);
+    }
+
+    public static void add(ServerPlayer player, ResourceKey<Level> dimension, List<GeneratedVeins.Entry> veins) {
         Map<Place, Known> known = byPlace(player);
         change(player, veins.stream().map(vein -> {
-            Place place = new Place(player.level().dimension(), vein.vein(), vein.middle());
+            Place place = new Place(dimension, vein.vein(), vein.middle());
             Known old = known.get(place);
             return new Known(place, vein.shape(), old != null && old.mined());
         }).toList());

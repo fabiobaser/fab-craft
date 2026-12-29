@@ -16,7 +16,6 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-import java.util.stream.Stream;
 import journeymap.api.v2.client.IClientAPI;
 import journeymap.api.v2.client.IClientPlugin;
 import journeymap.api.v2.client.display.Context;
@@ -208,9 +207,8 @@ public class JourneyMapVeins implements IClientPlugin {
         lines.add(vein.mined() ? name.append(" ").append(Component.translatable("fabores.map.is_mined")).withStyle(ChatFormatting.GRAY)
                 : name.withColor(type(vein).map(Vein::color).orElse(MINED_COLOR)));
         lines.add(Component.translatable("fabores.map.height", vein.place().middle().getY()).withStyle(ChatFormatting.GRAY));
-        type(vein).map(Vein::ores).ifPresent(ores -> lines.add(ComponentUtils.formatList(Stream
-                .concat(Stream.of(ores.main()), Stream.of(ores.second(), ores.between(), ores.rare()).flatMap(Optional::stream))
-                .distinct().map(ore -> (Component) ore.getName()).toList(), Component.literal(", ")).copy().withStyle(ChatFormatting.GRAY)));
+        type(vein).map(Vein::ores).ifPresent(ores -> lines.add(ComponentUtils.formatList(ores.blocks()
+                .map(ore -> (Component) ore.getName()).toList(), Component.literal(", ")).copy().withStyle(ChatFormatting.GRAY)));
         return lines;
     }
 

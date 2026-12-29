@@ -43,8 +43,9 @@ All code is in `src/main/java/dev/fabmods/ores`; the Javadoc of each class says 
 
 | Package | Content |
 |---|---|
-| `vein` | the JSON formats, the grid that picks the veins (`VeinGrid`), their shape (`Shape`, `PlacedVein`), what a kind of vein is like (`VeinSample`), the world generation feature, the list of generated veins |
+| `vein` | the JSON formats, the grid that picks the veins (`VeinGrid`), their shape (`Shape`, `PlacedVein`), what a kind of vein is like (`VeinSample`), which ores are the same (`OreTypes`), the search in unexplored land (`VeinSearch`), the world generation feature, the list of generated veins |
 | `prospecting` | the prospectors, and the veins a player knows |
+| `client` | the screen of the Deep Scanner |
 | `command` | `/fabores` |
 | `mixin` | switches off Minecraft's own large veins |
 | `compat/<mod>` | classes of optional mods are used only here |
