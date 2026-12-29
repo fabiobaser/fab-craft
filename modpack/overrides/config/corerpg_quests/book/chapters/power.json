@@ -357,6 +357,81 @@
       ]
     },
     {
+      "id": "5e03a93b7da9b531",
+      "title": "Waste Heat",
+      "icon": "mekanismgenerators:turbine_valve",
+      "subtitle": "Gas turbine → steam → a little more power",
+      "description": [
+        "The gas turbine blows most of its heat into the sky. The archive has watched people do this for a very long time.",
+        "",
+        "Lead water into the cold port of the Gas Turbine, and its heat recovery boiler makes steam: about 1,970 mB per tick at full load. An &eIndustrial Turbine&r of Mekanism Generators turns it into power, and its condensers give the water back.",
+        "",
+        "With all 28 blades and 7 coils that is about &e7,900 FE/t&r more from the same fuel. With fewer blades it is less.",
+        "",
+        "It does not replace an engine. But the Fission Reactor will need a turbine like this, only fed with far more steam.",
+        "",
+        "{\"text\":\"» Guide: Reactors\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:reactors.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 12.5,
+      "y": 2.5,
+      "dependencies": [
+        "399b5e306bb8cced"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5e03a95ab3815ef4",
+          "type": "item",
+          "item": "mekanismgenerators:turbine_rotor"
+        },
+        {
+          "id": "5e03a979e95908b7",
+          "type": "item",
+          "item": "mekanismgenerators:turbine_blade",
+          "count": 2
+        },
+        {
+          "id": "5e03a9991f30b27a",
+          "type": "item",
+          "item": "mekanismgenerators:rotational_complex"
+        },
+        {
+          "id": "5e03a9b855085c3d",
+          "type": "item",
+          "item": "mekanismgenerators:electromagnetic_coil"
+        },
+        {
+          "id": "5e03a9d78ae00600",
+          "type": "item",
+          "item": "mekanism:pressure_disperser",
+          "count": 8
+        },
+        {
+          "id": "5e03a9f6c0b7afc3",
+          "type": "item",
+          "item": "mekanismgenerators:saturating_condenser"
+        },
+        {
+          "id": "5e03aa15f68f5986",
+          "type": "item",
+          "item": "mekanismgenerators:turbine_valve",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5e03aa352c670349",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "5e03aa54623ead0c",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
       "id": "1c03578334a0d291",
       "title": "Process Controller",
       "subtitle": "The oil refinery line",

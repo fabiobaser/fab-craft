@@ -61,6 +61,12 @@ A mB of steam gives 4 FE with 28 blades and 7 coils, and less with fewer blades:
 The Boiler of stage 4 is too small for it: its 80 mB/t give 320 FE/t here and 2,048 FE/t in two
 [Jumbo Dynamos](machines/jumbo_dynamo.md).
 
+### Before the reactor: waste heat
+
+The gas turbine of the page [Power](power.md) makes steam from its waste heat when water flows into its cold port: about
+1,970 mB/t at full load. A full Industrial Turbine makes about 7,900 FE/t of it, 6 % more power from the same fuel. Lead the
+water from the condensers back into the cold port.
+
 ## Polonium from nuclear waste
 
 The reactor makes as much nuclear waste as it burns fuel. A <ItemLink id="mekanism:solar_neutron_activator" /> under the open
