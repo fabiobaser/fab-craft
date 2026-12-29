@@ -1,0 +1,292 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = title_screen
+  render_custom_elements_behind_vanilla = true
+  last_edited_time = 0
+  is_enabled = true
+  widget_identifier_revision = 2
+  randommode = false
+  randomgroup = 1
+  randomonlyfirsttime = false
+  layout_index = 0
+}
+
+menu_background {
+  instance_identifier = fabrica_space
+  background_type = color_fancymenu
+  show_background = true
+  color = #090B14
+}
+
+element {
+  element_type = image
+  instance_identifier = fabrica_background
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 20
+  height = 20
+  advanced_posx = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-({"placeholder":"guiheight"}*5689/1600)"}}
+  advanced_posy = 0
+  advanced_width = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*5689/1600"}}
+  advanced_height = {"placeholder":"guiheight"}
+  stay_on_screen = false
+  source = [source:local]/config/fancymenu/assets/fabrica/background.jpg
+}
+
+element {
+  element_type = image
+  instance_identifier = fabrica_logo
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 20
+  height = 20
+  advanced_posx = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}
+  advanced_posy = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.09"}}
+  advanced_width = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5"}}
+  advanced_height = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5*650/1700"}}
+  stay_on_screen = false
+  source = [source:local]/config/fancymenu/assets/fabrica/logo.png
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_singleplayer_button
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 20
+  height = 20
+  advanced_posx = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}
+  advanced_posy = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.38+0"}}
+  advanced_width = {"placeholder":"minnum","values":{"first":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5"}}","second":"280"}}
+  advanced_height = 20
+  stay_on_screen = false
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/fabrica/button.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/fabrica/button_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/fabrica/button_inactive.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 4
+  nine_slice_border_y = 4
+  label_base_color = #DCE4F2
+  label_hover_color = #FFFFFF
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_multiplayer_button
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 20
+  height = 20
+  advanced_posx = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}
+  advanced_posy = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.38+24"}}
+  advanced_width = {"placeholder":"minnum","values":{"first":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5"}}","second":"280"}}
+  advanced_height = 20
+  stay_on_screen = false
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/fabrica/button.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/fabrica/button_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/fabrica/button_inactive.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 4
+  nine_slice_border_y = 4
+  label_base_color = #DCE4F2
+  label_hover_color = #FFFFFF
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = titlescreen_mods_button
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 20
+  height = 20
+  advanced_posx = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}
+  advanced_posy = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.38+48"}}
+  advanced_width = {"placeholder":"minnum","values":{"first":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5"}}","second":"280"}}
+  advanced_height = 20
+  stay_on_screen = false
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/fabrica/button.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/fabrica/button_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/fabrica/button_inactive.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 4
+  nine_slice_border_y = 4
+  label_base_color = #DCE4F2
+  label_hover_color = #FFFFFF
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_options_button
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 20
+  height = 20
+  advanced_posx = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}
+  advanced_posy = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.38+72"}}
+  advanced_width = {"placeholder":"calc","values":{"decimal":"false","expression":"({"placeholder":"minnum","values":{"first":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5"}}","second":"280"}}-4)/2"}}
+  advanced_height = 20
+  stay_on_screen = false
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/fabrica/button.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/fabrica/button_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/fabrica/button_inactive.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 4
+  nine_slice_border_y = 4
+  label_base_color = #DCE4F2
+  label_hover_color = #FFFFFF
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_quit_button
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 20
+  height = 20
+  advanced_posx = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}+{"placeholder":"minnum","values":{"first":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5"}}","second":"280"}}-{"placeholder":"calc","values":{"decimal":"false","expression":"({"placeholder":"minnum","values":{"first":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5"}}","second":"280"}}-4)/2"}}"}}
+  advanced_posy = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.38+72"}}
+  advanced_width = {"placeholder":"calc","values":{"decimal":"false","expression":"({"placeholder":"minnum","values":{"first":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5"}}","second":"280"}}-4)/2"}}
+  advanced_height = 20
+  stay_on_screen = false
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/fabrica/button.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/fabrica/button_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/fabrica/button_inactive.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 4
+  nine_slice_border_y = 4
+  label_base_color = #DCE4F2
+  label_hover_color = #FFFFFF
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_language_button
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 20
+  height = 20
+  advanced_posx = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-46"}}
+  advanced_posy = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}-34"}}
+  advanced_width = 20
+  advanced_height = 20
+  stay_on_screen = false
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/fabrica/button.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/fabrica/button_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/fabrica/button_inactive.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 4
+  nine_slice_border_y = 4
+  label_base_color = #DCE4F2
+  label_hover_color = #FFFFFF
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_accessibility_button
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 20
+  height = 20
+  advanced_posx = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-23"}}
+  advanced_posy = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}-34"}}
+  advanced_width = 20
+  advanced_height = 20
+  stay_on_screen = false
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/fabrica/button.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/fabrica/button_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/fabrica/button_inactive.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 4
+  nine_slice_border_y = 4
+  label_base_color = #DCE4F2
+  label_hover_color = #FFFFFF
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_realms_button
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_logo_widget
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_splash_widget
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_branding_widget
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_realms_notification_icons_widget
+  is_hidden = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = fabrica_archive_line
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 20
+  height = 20
+  advanced_posx = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}
+  advanced_posy = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}-46"}}
+  advanced_width = {"placeholder":"maxnum","values":{"first":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}-{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}+{"placeholder":"guiheight"}*0.03"}}","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5"}}"}}
+  advanced_height = 32
+  stay_on_screen = false
+  source = {"placeholder":"randomtext","values":{"interval":"12","source":"[source:local]/config/fancymenu/assets/fabrica/archive_lines.txt"}}
+  source_mode = direct
+  interactable = false
+  enable_scrolling = false
+  auto_line_wrapping = true
+  base_opacity = 1.0
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = fabrica_version
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 20
+  height = 20
+  advanced_posx = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}
+  advanced_posy = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}-13"}}
+  advanced_width = {"placeholder":"maxnum","values":{"first":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}-{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}+{"placeholder":"guiheight"}*0.03"}}","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5"}}"}}
+  advanced_height = 11
+  stay_on_screen = false
+  source = Minecraft {"placeholder":"mcversion"}
+  source_mode = direct
+  interactable = false
+  enable_scrolling = false
+  auto_line_wrapping = true
+  base_opacity = 0.6
+}

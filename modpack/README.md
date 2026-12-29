@@ -23,6 +23,13 @@ Its `config`, `defaultconfigs` and `kubejs` folders are links (Windows: junction
    `manifest.json` and `modlist.md`.
 3. Commit both files.
 
+## Main menu
+
+FancyMenu draws the main menu: the layout is `overrides/config/fancymenu/customization/fabrica_title_screen.txt`, its pictures and
+the lines of the ship's archive (`archive_lines.txt`, one is shown at random) are in `overrides/config/fancymenu/assets/fabrica/`.
+Ctrl+Alt+C in the game shows FancyMenu's editor bar, which is off for players. The menu buttons of Create and Dungeon Config are
+switched off in their configs, because they would lie on top of the layout.
+
 ## Duplicate materials
 
 Several mods add the same metals and ores (Mekanism and Mekanism Diesel Generators: tin, aluminum, platinum, osmium,
