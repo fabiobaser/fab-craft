@@ -1172,17 +1172,19 @@
     {
       "id": "0b681f8a20abaea3",
       "title": "Fission Reactor",
-      "subtitle": "The endgame",
+      "subtitle": "Uranium → steam",
       "description": [
         "A stone that stays warm by itself. Our ancestors needed only a few years to find out how useful that is, and how dangerous.",
         "",
-        "After stage 7 the engines give way to the reactors of &eMekanism Generators&r. The &6Fission Reactor&r burns fissile fuel made from uranium and heats its coolant: water into steam, or sodium for a Thermoelectric Boiler. Its casing takes Titanium Casing in this pack.",
+        "After stage 7 the engines give way to the reactors of &eMekanism Generators&r. The &6Fission Reactor&r splits uranium and boils water with the heat: every mB of fuel per tick makes 20,000 mB of steam.",
         "",
-        "It must stay cool: a reactor that overheats melts down.",
+        "The smallest one is 3 × 4 × 3 blocks: edges of &eFission Reactor Casing&r, one &eFission Fuel Assembly&r inside with a &eControl Rod Assembly&r on top, and four ports for fuel, water, steam and waste. The casing takes Titanium Casing in this pack.",
         "",
-        "Do not start it before the cooling runs.",
+        "It must stay cool: a reactor that overheats melts down. Do not start it before the water runs and the steam has somewhere to go.",
         "",
-        "{\"text\":\"» Guide: Power\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:power.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+        "Next: the fuel, and a turbine for the steam.",
+        "",
+        "{\"text\":\"» Guide: Reactors\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:reactors.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
       ],
       "x": 25,
       "y": 15,
@@ -1193,7 +1195,24 @@
         {
           "id": "41690b021bac278c",
           "type": "item",
-          "item": "mekanismgenerators:fission_reactor_casing"
+          "item": "mekanismgenerators:fission_reactor_casing",
+          "count": 24
+        },
+        {
+          "id": "54bdd97aae30ce76",
+          "type": "item",
+          "item": "mekanismgenerators:fission_fuel_assembly"
+        },
+        {
+          "id": "1ce1d4e7ccecb198",
+          "type": "item",
+          "item": "mekanismgenerators:control_rod_assembly"
+        },
+        {
+          "id": "7be309d7ebb92ccc",
+          "type": "item",
+          "item": "mekanismgenerators:fission_reactor_port",
+          "count": 4
         }
       ],
       "rewards": [
@@ -1221,9 +1240,13 @@
       "description": [
         "Even after splitting the atom, our ancestors used it to boil water. The archive has never found a better idea either.",
         "",
-        "The &eIndustrial Turbine&r turns the reactor's steam into power, and its condensers give the water back. Rotor blades, coils and vents decide how much.",
+        "The &eIndustrial Turbine&r turns the reactor's steam into power, and its &eSaturating Condensers&r give the water back to the reactor. The smallest one is 5 × 5 × 5 blocks.",
         "",
-        "{\"text\":\"» Guide: Power\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:power.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+        "The blades decide what the steam is worth: with 28 blades on 14 rotors and 7 coils, a mB of steam gives 4 FE. A mB of fuel per tick is then about &e80,000 FE/t&r. With fewer blades you waste uranium.",
+        "",
+        "Next: the waste of the reactor, which is worth more than it looks.",
+        "",
+        "{\"text\":\"» Guide: Reactors\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:reactors.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
       ],
       "x": 27.5,
       "y": 15,
@@ -1235,6 +1258,39 @@
           "id": "64877deec1a24b3b",
           "type": "item",
           "item": "mekanismgenerators:turbine_rotor"
+        },
+        {
+          "id": "17e789a65bd5d495",
+          "type": "item",
+          "item": "mekanismgenerators:turbine_blade",
+          "count": 2
+        },
+        {
+          "id": "3c989411a92bd82c",
+          "type": "item",
+          "item": "mekanismgenerators:rotational_complex"
+        },
+        {
+          "id": "5718a0fa308510e2",
+          "type": "item",
+          "item": "mekanismgenerators:electromagnetic_coil"
+        },
+        {
+          "id": "51629cf4e5a47a41",
+          "type": "item",
+          "item": "mekanism:pressure_disperser",
+          "count": 8
+        },
+        {
+          "id": "7e01eda09095ce9e",
+          "type": "item",
+          "item": "mekanismgenerators:saturating_condenser"
+        },
+        {
+          "id": "7a33fbe01f396b90",
+          "type": "item",
+          "item": "mekanismgenerators:turbine_valve",
+          "count": 2
         }
       ],
       "rewards": [
@@ -1251,30 +1307,140 @@
       ]
     },
     {
+      "id": "7e3d176f137c354e",
+      "title": "Fissile Fuel",
+      "icon": "mekanism:yellow_cake_uranium",
+      "subtitle": "Yellowcake → fuel",
+      "description": [
+        "It is still yellow, and it is still not a cake. This time the reactor eats it.",
+        "",
+        "A &eChemical Oxidizer&r turns the yellowcake of the Leaching Plant into uranium oxide. A &eChemical Infuser&r joins it with hydrofluoric acid from the Chemical Reactor, and an &eIsotopic Centrifuge&r spins the result into fissile fuel.",
+        "",
+        "One yellowcake gives 500 mB of fuel. At 1 mB per tick that lasts 25 seconds, so build this line large enough before you raise the burn rate.",
+        "",
+        "{\"text\":\"» Guide: Reactors\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:reactors.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 25,
+      "y": 12.5,
+      "dependencies": [
+        "0b681f8a20abaea3"
+      ],
+      "tasks": [
+        {
+          "id": "3ee80134862d4f67",
+          "type": "item",
+          "item": "mekanism:chemical_oxidizer"
+        },
+        {
+          "id": "4967049d2d94184e",
+          "type": "item",
+          "item": "mekanism:chemical_infuser"
+        },
+        {
+          "id": "56630daa0dc81bef",
+          "type": "item",
+          "item": "mekanism:isotopic_centrifuge"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2f4ffebf9c83cb57",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "5b075e9dca6fc18f",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "2451fb7f6c27d985",
+      "title": "Polonium",
+      "icon": "mekanism:pellet_polonium",
+      "subtitle": "Nuclear waste → pellets",
+      "description": [
+        "Our ancestors buried it and put up signs. The signs were meant to last ten thousand years. The archive has a picture of one.",
+        "",
+        "The reactor leaves as much nuclear waste as it burns fuel. A &eSolar Neutron Activator&r under the open sky turns 10 mB of it into 1 mB of polonium, and a &ePressurized Reaction Chamber&r presses 1,000 mB of that with fluorite dust into a &ePolonium Pellet&r.",
+        "",
+        "What you do not use goes into a &eRadioactive Waste Barrel&r. If the waste tank of the reactor is full, the rest escapes as radiation. The same happens when you break a tank that holds waste.",
+        "",
+        "Four pellets make the first four frames of the Fusion Reactor.",
+        "",
+        "{\"text\":\"» Guide: Reactors\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:reactors.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 27.5,
+      "y": 12.5,
+      "dependencies": [
+        "7e3d176f137c354e"
+      ],
+      "tasks": [
+        {
+          "id": "5657bd5d760113ca",
+          "type": "item",
+          "item": "mekanism:radioactive_waste_barrel"
+        },
+        {
+          "id": "5626c5722e364a35",
+          "type": "item",
+          "item": "mekanism:solar_neutron_activator"
+        },
+        {
+          "id": "6651ce1e60a0f58d",
+          "type": "item",
+          "item": "mekanism:pellet_polonium",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "48c237c989eb7ae5",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "5203e2a916c7df33",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
       "id": "0a72ee84b057829b",
       "title": "Fusion Reactor",
-      "subtitle": "The end of the line",
+      "subtitle": "A small sun",
       "description": [
         "The archive recommended this for the Anchor. It is a small sun, and you are going to switch it on.",
         "",
-        "The &6Fusion Reactor&r fuses deuterium and tritium, ignited by a Mekanism laser through a Hohlraum. It gives more power than any engine and leaves no waste. Its controller takes two &eQuantum Circuits&r in this pack.",
+        "The &6Fusion Reactor&r fuses deuterium and tritium. At its lowest injection rate it gives 400,000 FE/t; with water and a turbine for the steam, 1.3 million. It leaves no waste.",
         "",
-        "EMI shows where deuterium and tritium come from.",
+        "Every &eFusion Reactor Frame&r takes a Polonium Pellet, so the Fission Reactor has to run for a while first. The controller takes two &eQuantum Circuits&r in this pack.",
         "",
-        "{\"text\":\"» Guide: Power\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:power.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+        "Next: the fuel, and a very bright light.",
+        "",
+        "{\"text\":\"» Guide: Reactors\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:reactors.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
       ],
       "x": 30,
       "y": 15,
       "shape": "hexagon",
       "size": 1.25,
       "dependencies": [
-        "6057933fb7434ed2"
+        "6057933fb7434ed2",
+        "2451fb7f6c27d985"
       ],
       "tasks": [
         {
           "id": "1f463be1a71d6d0a",
           "type": "item",
           "item": "mekanismgenerators:fusion_reactor_controller"
+        },
+        {
+          "id": "03ead88cb5931e22",
+          "type": "item",
+          "item": "mekanismgenerators:fusion_reactor_port",
+          "count": 2
         }
       ],
       "rewards": [
@@ -1294,6 +1460,121 @@
           "item": "mob_loot_bags:mythiclootbag"
         }
       ]
+    },
+    {
+      "id": "08e73674717073aa",
+      "title": "Deuterium and Tritium",
+      "icon": "mekanism:upgrade_filter",
+      "subtitle": "Water and brine → fusion fuel",
+      "description": [
+        "The fuel of the stars, out of sea water. The archive finds this almost unfair.",
+        "",
+        "&eDeuterium&r: an Electric Pump with a &eFilter Upgrade&r draws heavy water, and an &eElectrolytic Separator&r splits it.",
+        "",
+        "&eTritium&r: a Thermal Evaporation Plant makes liquid lithium from brine, a &eRotary Condensentrator&r turns it into a gas, and a Solar Neutron Activator does the rest.",
+        "",
+        "The reactor takes both gases through its ports.",
+        "",
+        "{\"text\":\"» Guide: Reactors\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:reactors.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 30,
+      "y": 12.5,
+      "dependencies": [
+        "0a72ee84b057829b"
+      ],
+      "tasks": [
+        {
+          "id": "2c9a7272131fd6f1",
+          "type": "item",
+          "item": "mekanism:upgrade_filter"
+        },
+        {
+          "id": "39a19c2b9b8f7c9c",
+          "type": "item",
+          "item": "mekanism:electrolytic_separator"
+        },
+        {
+          "id": "42baa8e26480acc4",
+          "type": "item",
+          "item": "mekanism:rotary_condensentrator"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3900394f8e19abcc",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "766b75341332693b",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "5367b4b78904a5fc",
+      "title": "Ignition",
+      "icon": "mekanism:laser",
+      "subtitle": "The end of the line",
+      "description": [
+        "The archive has lit many fires with you. A pit, a kiln, a furnace. This is the last one.",
+        "",
+        "Fill a &eHohlraum&r with D-T fuel, which a Chemical Infuser mixes from both gases, and put it into the controller. Then a laser must hit the &eLaser Focus Matrix&r in the wall of the reactor with about &e400 million FE&r at once.",
+        "",
+        "One laser is far too weak. A &eLaser Amplifier&r collects its light until there is enough, and lets it go on a redstone signal.",
+        "",
+        "Stand somewhere else.",
+        "",
+        "{\"text\":\"» Guide: Reactors\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:reactors.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 32.5,
+      "y": 15,
+      "dependencies": [
+        "0a72ee84b057829b",
+        "08e73674717073aa"
+      ],
+      "tasks": [
+        {
+          "id": "4c9994c933af5801",
+          "type": "item",
+          "item": "mekanismgenerators:laser_focus_matrix"
+        },
+        {
+          "id": "52724617b91b60a3",
+          "type": "item",
+          "item": "mekanism:laser"
+        },
+        {
+          "id": "23205f25cd082da9",
+          "type": "item",
+          "item": "mekanism:laser_amplifier"
+        },
+        {
+          "id": "5415d2a61c3234aa",
+          "type": "item",
+          "item": "mekanismgenerators:hohlraum"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7d5cf70961cb559b",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "7b9439fe58870d9a",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "3ffb042095fbe02b",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.25
     },
     {
       "id": "387401acda15b905",
