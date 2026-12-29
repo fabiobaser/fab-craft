@@ -17,6 +17,15 @@ Mockup: [design/machine-projector](../design/machine-projector/README.md).
 - No "Pin Materials" button for now (the blocks as a goal in EMI's recipe tree). EMI has no API for it; the way would be `dev.emi.emi.bom.BoM.setGoal` with a synthetic recipe, guarded in `compat/emi`. **Open:** whether it replaces the goal or adds favorites.
 - **Open:** whether Creative Build respects the layer mode and can be undone; the hologram's position rules and when it goes; the recipe; the ghosts' look in JSON.
 
+## Prospectors
+
+- They find the ore veins of GTMOGS and grow with the stages (Fabio, 2026-12-28): a hammer from stage 2, an electric one from stage 5. They are in Fab Core, not in the pack.
+- The hammer names the veins and a rough distance, but no direction, so the player has to walk. The electric one marks them on the world map through GTMOGS's own packet, which works for every map GTMOGS supports.
+- They know only veins in chunks that exist already, because GTMOGS stores a vein when it makes it. Within these ranges the chunks around the player exist.
+- Settings are a synced data map, because the client shows range and energy. Without GTMOGS the items have no recipe and are in no tab.
+- **Planned:** a third one, the deep scanner (stage 7), that looks for one chosen ore in 33×33 chunks for a lot of FE. Its range goes beyond the chunks around the player, so it has to compute veins that are not generated yet.
+- **Open:** ranges, costs and recipes are Claude's proposals.
+
 ## Guide book
 
 - The guide answers "How does X work? How do I make Y?", the quest book "What do I have to do next?". So the guide explains mechanics and production lines and has no pages per stage; a stage is only named as a fact about a machine. Quests link to the page that explains their subject.

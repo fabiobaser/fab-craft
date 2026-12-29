@@ -13,7 +13,7 @@ Fab Core holds what more than one mod of the modpack could use. This file is the
 | Ore routes of the unified metals, platinum route | [decisions/ore-routes.md](decisions/ore-routes.md) |
 | Orbital Anchor, supply capsules, the gate between the stages | [decisions/orbital-anchor.md](decisions/orbital-anchor.md) |
 | Quest book and controller recipes, power | [decisions/quests.md](decisions/quests.md) |
-| Metalworking Bench, Machine Projector, Guide book, Effects, Sounds, Recipe dump | [decisions/tools.md](decisions/tools.md) |
+| Metalworking Bench, Machine Projector, Prospectors, Guide book, Effects, Sounds, Recipe dump | [decisions/tools.md](decisions/tools.md) |
 | Questions set aside on purpose | [LATER.md](LATER.md) |
 
 ## What belongs here
