@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 4
+      },
+      "entries": [
+        {"type": "minecraft:item", "name": "minecraft:ender_pearl", "weight": 5, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]},
+        {"type": "minecraft:item", "name": "minecraft:torch", "weight": 6, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 32, "max": 64}}]},
+        {"type": "minecraft:item", "name": "minecraft:map", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "minecraft:scaffolding", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 16, "max": 32}}]},
+        {"type": "minecraft:item", "name": "minecraft:ladder", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 16, "max": 32}}]},
+        {"type": "minecraft:item", "name": "minecraft:firework_rocket", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 4, "max": 8}}]},
+        {"type": "minecraft:item", "name": "minecraft:glow_berries", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 8, "max": 16}}]},
+        {"type": "minecraft:item", "name": "minecraft:golden_carrot", "weight": 5, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 4, "max": 8}}]},
+        {"type": "minecraft:item", "name": "minecraft:cooked_beef", "weight": 5, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 6, "max": 12}}]},
+        {"type": "minecraft:item", "name": "minecraft:honey_bottle", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]},
+        {"type": "minecraft:item", "name": "minecraft:pumpkin_pie", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 4, "max": 8}}]},
+        {"type": "minecraft:item", "name": "minecraft:milk_bucket", "weight": 2},
+        {"type": "minecraft:item", "name": "minecraft:lead", "weight": 2, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "minecraft:arrow", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 16, "max": 32}}]},
+        {"type": "minecraft:item", "name": "farmersdelight:rope", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 8, "max": 16}}]},
+        {"type": "minecraft:item", "name": "farmersdelight:steak_and_potatoes", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "exposure:black_and_white_film", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "exposure:color_film", "weight": 3},
+        {"type": "minecraft:item", "name": "minecraft:potion", "weight": 5, "functions": [{"function": "minecraft:set_potion", "id": "minecraft:night_vision"}, {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "minecraft:potion", "weight": 5, "functions": [{"function": "minecraft:set_potion", "id": "minecraft:water_breathing"}, {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "minecraft:potion", "weight": 5, "functions": [{"function": "minecraft:set_potion", "id": "minecraft:slow_falling"}, {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "minecraft:potion", "weight": 5, "functions": [{"function": "minecraft:set_potion", "id": "minecraft:swiftness"}, {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "minecraft:potion", "weight": 5, "functions": [{"function": "minecraft:set_potion", "id": "minecraft:fire_resistance"}, {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "minecraft:potion", "weight": 3, "functions": [{"function": "minecraft:set_potion", "id": "minecraft:leaping"}]},
+        {"type": "minecraft:item", "name": "minecraft:potion", "weight": 3, "functions": [{"function": "minecraft:set_potion", "id": "minecraft:invisibility"}]},
+        {"type": "minecraft:item", "name": "minecraft:potion", "weight": 5, "functions": [{"function": "minecraft:set_potion", "id": "minecraft:healing"}, {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {"condition": "minecraft:random_chance", "chance": 0.25}
+      ],
+      "entries": [
+        {"type": "minecraft:item", "name": "minecraft:compass", "weight": 4},
+        {"type": "minecraft:item", "name": "minecraft:spyglass", "weight": 4},
+        {"type": "minecraft:item", "name": "minecraft:recovery_compass", "weight": 2},
+        {"type": "minecraft:item", "name": "minecraft:golden_apple", "weight": 5, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+        {"type": "minecraft:item", "name": "minecraft:saddle", "weight": 2},
+        {"type": "minecraft:item", "name": "minecraft:name_tag", "weight": 2},
+        {"type": "minecraft:item", "name": "exposure:high_sensitivity_color_film", "weight": 3},
+        {"type": "minecraft:item", "name": "exposure:camera_stand", "weight": 2},
+        {"type": "minecraft:item", "name": "explorerscompass:explorerscompass", "weight": 2},
+        {"type": "minecraft:item", "name": "naturescompass:naturescompass", "weight": 2},
+        {"type": "minecraft:item", "name": "sophisticatedbackpacks:backpack", "weight": 2},
+        {"type": "minecraft:item", "name": "sophisticatedbackpacks:pickup_upgrade", "weight": 2},
+        {"type": "minecraft:item", "name": "sophisticatedbackpacks:feeding_upgrade", "weight": 2}
+      ]
+    }
+  ]
+}

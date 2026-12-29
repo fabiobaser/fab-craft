@@ -1285,6 +1285,53 @@ THEMED = {
                 minecraft:cherry_sapling 1-3 3
             '''),
         ]),
+    # Model 26: the gem bags have 20 to 25.
+    'explorer': dict(
+        tier='uncommon', theme='explorer', title='Explorer Bag', model=26, body='#3f7fae', emblem='compass', pools=[
+            ('3-4', 1, '''
+                minecraft:ender_pearl 2-4 5
+                minecraft:torch 32-64 6
+                minecraft:map 1-2 3
+                minecraft:scaffolding 16-32 4
+                minecraft:ladder 16-32 3
+                minecraft:firework_rocket 4-8 3
+                minecraft:glow_berries 8-16 3
+                minecraft:golden_carrot 4-8 5
+                minecraft:cooked_beef 6-12 5
+                minecraft:honey_bottle 2-4 3
+                minecraft:pumpkin_pie 4-8 4
+                minecraft:milk_bucket 1 2
+                minecraft:lead 1-2 2
+                minecraft:arrow 16-32 4
+                farmersdelight:rope 8-16 3
+                farmersdelight:steak_and_potatoes 1-2 4
+                exposure:black_and_white_film 1-2 4
+                exposure:color_film 1 3
+                potion:night_vision 1-2 5
+                potion:water_breathing 1-2 5
+                potion:slow_falling 1-2 5
+                potion:swiftness 1-2 5
+                potion:fire_resistance 1-2 5
+                potion:leaping 1 3
+                potion:invisibility 1 3
+                potion:healing 1-2 5
+            '''),
+            (1, 0.25, '''
+                minecraft:compass 1 4
+                minecraft:spyglass 1 4
+                minecraft:recovery_compass 1 2
+                minecraft:golden_apple 1-2 5
+                minecraft:saddle 1 2
+                minecraft:name_tag 1 2
+                exposure:high_sensitivity_color_film 1 3
+                exposure:camera_stand 1 2
+                explorerscompass:explorerscompass 1 2
+                naturescompass:naturescompass 1 2
+                sophisticatedbackpacks:backpack 1 2
+                sophisticatedbackpacks:pickup_upgrade 1 2
+                sophisticatedbackpacks:feeding_upgrade 1 2
+            '''),
+        ]),
 }
 
 # ---------------------------------------------------------------------------------------------------- gem bags

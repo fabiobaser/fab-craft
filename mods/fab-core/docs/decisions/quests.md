@@ -51,6 +51,7 @@ The quest book is one of Core RPG - Quests Engine, in `modpack/overrides/config/
 - The Loot Recycler stays: a good mob farm may make bags (the user, 2026-12-29). It makes only Common bags; each step up still costs a component of that stage. Claude's choice, **Open**: wheat seeds give no points.
 - A Trash Bag full of junk (the user, 2026-12-29, after GTNH, where the trash pool is mixed into every bag). Claude's choice, **Open**: here it is a bag of its own, so that the other bags stay worth opening. It comes from night creatures (6%, also from spawners), three quests and the shop (15 coins), and cannot be upgraded.
 - Prospector (ores), Mechanic (Create and Aeronautics) and Builder (decoration) bags (the user agreed, 2026-12-29). There is no bag for chemistry or reactors, because it would skip steps of the factory. Claude's choices, **Open**: which quest gives which, prices (Builder 40, Basic 100, Expert 260 to 280), and that the Prospector Expert Bag has no raw titanium or platinum, whose stages come later.
+- An Explorer Bag (supplies for a trip away from the factory), and themed bags on more quests where they fit (the user, 2026-12-29). Claude's choices, **Open**: contents, price (80), one tier only, and the quests, 60 in all chapters except the first two stages. The three expedition bosses of the Anchor and the last one give a Monster Hunter Expert Bag, because the bosses themselves already drop relics.
 - **Open:** textures and tooltips have not been seen in the game.
 
 ## Survey

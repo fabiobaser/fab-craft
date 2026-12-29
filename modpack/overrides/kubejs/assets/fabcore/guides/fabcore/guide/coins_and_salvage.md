@@ -62,14 +62,15 @@ The color of the band is the tier.
 |---|---|---|
 | Magic Novice, Adept, Master | the magic chapters | runes, essences and ingredients of all five magic mods |
 | Relic Collector | bosses, gates, far places of the survey | an artifact or a relic, enchanted books |
-| Monster Hunter Basic, Expert | Gearing Up, the survey | weapon and armor parts for Forgeweave, arrows, potions |
-| Farmer Basic, Expert | Fab Crops | seeds, mulch, essences |
+| Explorer | animals of the survey, dragon flights, the Signal | pearls, potions, food and film for the next trip, seldom a compass or a backpack |
+| Monster Hunter Basic, Expert | Gearing Up, the survey, expeditions and trophies | weapon and armor parts for Forgeweave, arrows, potions |
+| Farmer Basic, Expert | Fab Crops, NPK Fertilizer | seeds, mulch, essences |
 | Rancher Basic, Expert | Fauna | bee cages, treats, combs, eggs |
-| Gourmet | Fab Crops, the survey | dishes, good for a varied diet |
-| Network Engineer Basic, Expert | Applied Energistics | crystals, processors, cell components |
-| Prospector Basic, Expert | zinc, lead and osmium, Ore Multiplication | raw ores and gems, tool heads for mining, TNT |
-| Mechanic Basic, Expert | springs, gearboxes, motors, conveyors | parts for Create, in the Expert bag also for airships and wheels |
-| Builder | bound planks, the Machine Projector | blocks and lamps that look good and do nothing else |
+| Gourmet | Fab Crops, fishing, the survey | dishes, good for a varied diet |
+| Network Engineer Basic, Expert | Applied Energistics, Wireless Power | crystals, processors, cell components |
+| Prospector Basic, Expert | zinc, lead and osmium, Ore Multiplication, big tools | raw ores and gems, tool heads for mining, TNT |
+| Mechanic Basic, Expert | springs, gearboxes, motors, conveyors, the Oil Pumpjack | parts for Create, in the Expert bag also for airships and wheels |
+| Builder | the casing of each stage, the Machine Projector | blocks and lamps that look good and do nothing else |
 | Trash Bag | hostile creatures, the Slag, Weeds and Fish Radar quests | trash |
 | Gem Bags, Cracked to Perfect | goal quests of the stages | a gem of Apotheosis, gem dust, sigils |
 
