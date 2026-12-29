@@ -8,7 +8,7 @@ The quest book is one of Core RPG - Quests Engine, in `modpack/overrides/config/
 - All 687 quests were converted with their texts, places, dependencies, tasks and rewards. IDs are the old ones in lower case. The FTB Quests files are in Git: `git checkout 709ac73 -- modpack/overrides/config/ftbquests`. The progress in worlds was not carried over (hardly any world had some).
 - Its vein mining is off (`config/corerpg_quests/server.toml`), because FTB Ultimine does the same (Fabio).
 - Its book item is not given to new players, who start with the Bordarchiv only. The quest book opens with a key.
-- What the mod lacks is in Fab Core (`compat/corequests`, `mixin/corequests`, `compat/emi/QuestBookEmi`): the reward `fabcore:coins`, its team stages as game stages for the Vending Machine, item tasks called like their item, clickable guide links, and EMI's keys. A link is a description line that is a JSON text component. Without the mixins, for example after an update of the mod, the book still works; the links are then shown as raw text.
+- What the mod lacks is in Fab Core (`compat/corequests`, `mixin/corequests`, `compat/emi/QuestBookEmi`): the reward `fabcore:coins`, its team stages as game stages for the Vending Machine, item tasks called like their item, clickable guide links, dependency lines from and to quest links (Fabio missed them), and EMI's keys. A link is a description line that is a JSON text component. Without the mixins, for example after an update of the mod, the book still works; the links are then shown as raw text.
 - The mod's text images do not exist; the text "Platinum Line" in stage 6 is a picture (`fabcraft:textures/gui/quests/platinum_line.png`).
 - **Open:** clicks on links and EMI's keys in the game, and stages in a party.
 
