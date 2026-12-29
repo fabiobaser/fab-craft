@@ -21,6 +21,7 @@ item_ids:
   - ftbmaterials:lead_stone_ore
   - ftbmaterials:zinc_stone_ore
   - ftbmaterials:bauxite_stone_ore
+  - ftbmaterials:niter_stone_ore
   - ftbmaterials:osmium_deepslate_ore
   - ftbmaterials:uranium_deepslate_ore
   - ftbmaterials:titanium_nether_ore
@@ -88,8 +89,10 @@ single blocks of a rare one. The height is that of the middle of a vein.
 | Lead and Zinc | lead | zinc | fluorite | silver | 15 to 50 | medium |
 | Gold | gold | copper | silver | antimony | 15 to 60 | small |
 | Bauxite | bauxite | bauxite | iron | iron | 35 to 75 | large |
+| Niter | niter | niter | sulfur | sulfur | 35 to 70 | medium |
 
-Gold is more common in badlands and mountains, bauxite in jungles and savannas.
+Gold is more common in badlands and mountains, bauxite in jungles and savannas. Niter lies only in deserts and
+badlands.
 
 ### Overworld, deepslate
 

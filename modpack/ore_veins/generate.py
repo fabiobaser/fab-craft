@@ -53,6 +53,9 @@ VEINS = {
              {'#minecraft:is_badlands': 40, '#minecraft:is_mountain': 25}),
     'bauxite': ('stone', 'large', (35, 75), 20, 0.48, ('bauxite', 'bauxite', 'iron', 'iron'),
                 {'#minecraft:is_jungle': 40, '#minecraft:is_savanna': 40}),
+    # Weight 0: only in these biomes, so the veins of all other places stay as they were in worlds from before it.
+    'niter': ('stone', 'medium', (35, 70), 0, 0.45, ('niter', 'niter', 'sulfur', 'sulfur'),
+              {'minecraft:desert': 40, '#minecraft:is_badlands': 40}),
     'redstone': ('deepslate', 'medium', (-48, -15), 35, 0.5, ('redstone', 'lapis', 'cinnabar', 'gold'), {}),
     'osmium': ('deepslate', 'medium', (-40, -12), 40, 0.55, ('osmium', 'nickel', 'copper', 'platinum'), {}),
     'diamond': ('deepslate', 'small', (-54, -42), 15, 0.27, ('coal', 'diamond', 'coal', 'emerald'), {}),
@@ -67,7 +70,7 @@ NAMES = {'lead_and_zinc': 'Lead and Zinc', 'cobalt_and_ardite': 'Cobalt and Ardi
 # The veins on the world map and in the charts of EMI.
 COLORS = {
     'copper': '#E07A4F', 'tin': '#A9C4D6', 'coal': '#3A3A3A', 'iron': '#D8AF93', 'lead_and_zinc': '#6F7FB0', 'gold': '#FCDB4B',
-    'bauxite': '#C0603A', 'redstone': '#E02020', 'osmium': '#8FB4DC', 'diamond': '#4AEDD9', 'uranium': '#6BD13B',
+    'bauxite': '#C0603A', 'niter': '#E8E4C9', 'redstone': '#E02020', 'osmium': '#8FB4DC', 'diamond': '#4AEDD9', 'uranium': '#6BD13B',
     'quartz': '#F0E6DC', 'titanium': '#B48CD8', 'cobalt_and_ardite': '#2F6FE0', 'platinum': '#BFEFF2',
 }
 
