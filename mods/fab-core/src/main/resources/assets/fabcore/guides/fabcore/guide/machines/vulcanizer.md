@@ -55,7 +55,7 @@ around the outside, and each block keeps its own pattern. The controller in fron
 
 ## Inputs and outputs
 
-- 1 input slot
+- 2 input slots
 - 1 input tank of 8000 mB for coal tar
 - 1 gas tank of 16 000 mB for steam (Mekanism gas)
 - 1 output slot
@@ -65,7 +65,7 @@ around the outside, and each block keeps its own pattern. The controller in fron
 | Input | Output | Time |
 |---|---|---|
 | <ItemLink id="fabcore:rubber_compound" /> + 500 mB Steam | <ItemLink id="fabcore:vulcanized_rubber" /> | 15 s |
-| 2 <ItemLink id="minecraft:paper" /> + 250 mB Coal Tar + 500 mB Steam | 2 <ItemLink id="fabcore:phenolic_board" /> | 15 s |
+| 3 copper plates + 2 <ItemLink id="minecraft:paper" /> + 250 mB Coal Tar + 500 mB Steam | 2 <ItemLink id="fabcore:phenolic_board" /> | 15 s |
 
 The coal tar comes from the [Coking Oven](coking_oven.md). The Phenolic Board is the board of the Analog Circuit.
 

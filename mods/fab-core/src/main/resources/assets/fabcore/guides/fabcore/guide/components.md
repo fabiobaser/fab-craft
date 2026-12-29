@@ -84,7 +84,8 @@ own.
 ## By hand or in the Assembler?
 
 From stage 5 on almost every component has two recipes. By hand it is dear: the [Assembler](machines/assembler.md) makes
-twice as many from the same parts. The amounts in the tables are those of the hand recipe. Some components are made only
+twice as many from the same parts. Only the Analog Circuit, the Electronic Circuit and the UV Emitter come out one at a
+time there too. The amounts in the tables are those of the hand recipe. Some components are made only
 in machines; the tables name the machine. The chips come only from the
 [chip production](lines/chips.md).
 
@@ -138,32 +139,33 @@ The small parts of the circuits. The Transistor needs silicon plates that are do
 
 | | Item | Made from | Stage |
 |---|---|---|---|
-| <ItemImage id="fabcore:conductor" /> | Conductor | 2 copper wires, tin nugget; gives 4 | 5 |
-| <ItemImage id="fabcore:resistor" /> | Resistor | Carbon Black, Fire Clay, 2 Conductors; gives 4 | 5 |
-| <ItemImage id="fabcore:capacitor" /> | Capacitor | aluminium plate, paper, 2 Conductors; gives 4 | 5 |
-| <ItemImage id="fabcore:vacuum_tube" /> | Vacuum Tube | glass pane, iron wire, 2 Conductors; gives 2 | 5 |
+| <ItemImage id="fabcore:conductor" /> | Conductor | 4 copper wires, tin nugget; gives 2 | 5 |
+| <ItemImage id="fabcore:resistor" /> | Resistor | Carbon Black, Fire Clay, 2 Conductors | 5 |
+| <ItemImage id="fabcore:capacitor" /> | Capacitor | aluminium plate, paper, 3 Conductors | 5 |
+| <ItemImage id="fabcore:vacuum_tube" /> | Vacuum Tube | glass pane, 2 steel rods, redstone, 5 Conductors | 5 |
 | <ItemImage id="fabcore:redstone_control_module" /> | Redstone Control Module | comparator, 2 redstone, Pressure Gauge, 3 iron plates | 4 |
 | <ItemImage id="fabcore:boric_acid" /> | Boric Acid | Leaching Plant: brine and hydrogen chloride, without Quicklime | 5 |
 | <ItemImage id="fabcore:phosphorus" /> | Phosphorus | Arc Furnace: bone meal, quartz, coal coke | 6 |
 | <ItemImage id="fabcore:boron" /> | Boron | Arc Furnace: Boric Acid | 6 |
 | <ItemImage id="fabcore:n_doped_plate" /> | N-Doped Plate | Calciner: Metallurgical Silicon, Phosphorus; gives 2 | 6 |
 | <ItemImage id="fabcore:p_doped_plate" /> | P-Doped Plate | Calciner: Metallurgical Silicon, Boron; gives 2 | 6 |
-| <ItemImage id="fabcore:transistor" /> | Transistor | 2 N-Doped Plates, 1 P-Doped Plate, 3 Conductors; gives 4 | 6 |
+| <ItemImage id="fabcore:transistor" /> | Transistor | 2 N-Doped Plates, 1 P-Doped Plate, 3 Conductors; gives 2 | 6 |
 | <ItemImage id="fabcore:sensor" /> | Sensor | quartz, Transistor, Insulated Copper Wire, 2 titanium plates | 6 |
 | <ItemImage id="fabcore:uv_emitter" /> | UV Emitter | glass pane, Electronic Circuit, 2 Conductors, 2 glowstone dust | 7 |
 
 ## Boards and circuits
 
-Every circuit is a board with parts on it. The digital circuits also need chips.
+Every circuit is a board with parts on it, and from the Electronic Circuit on each one also holds the circuit before it.
+The digital circuits also need chips.
 
 | | Item | Made from | Stage |
 |---|---|---|---|
-| <ItemImage id="fabcore:phenolic_board" /> | Phenolic Board | Vulcanizer: 2 paper, 250 mB Coal Tar, 500 mB steam; gives 2 | 5 |
+| <ItemImage id="fabcore:phenolic_board" /> | Phenolic Board | Vulcanizer: 3 copper plates, 2 paper, 250 mB Coal Tar, 500 mB steam; gives 2 | 5 |
 | <ItemImage id="fabcore:analog_circuit" /> | Analog Circuit | Phenolic Board, 2 Vacuum Tubes, 4 Resistors, 2 Capacitors | 5 |
 | <ItemImage id="fabcore:ceramic_board" /> | Ceramic Board | Calciner: 2 Alumina, copper plate; gives 2 | 6 |
-| <ItemImage id="fabcore:electronic_circuit" /> | Electronic Circuit | Ceramic Board, 4 Transistors, 2 Resistors, 2 Capacitors | 6 |
-| <ItemImage id="fabcore:epoxy_board" /> | Epoxy Board | Autoclave: 2 Carbon Fibre, copper plate, 100 mB Epoxy Resin; gives 2 | 7 |
-| <ItemImage id="fabcore:digital_circuit" /> | Digital Circuit | Assembler: Epoxy Board, 2 Logic Gates, Memory Chip, 2 Transistors, 2 Capacitors | 7 |
+| <ItemImage id="fabcore:electronic_circuit" /> | Electronic Circuit | Ceramic Board, 2 Analog Circuits, 4 Transistors, 2 Capacitors | 6 |
+| <ItemImage id="fabcore:epoxy_board" /> | Epoxy Board | Autoclave: 2 Carbon Fibre, 4 copper plates, 100 mB Epoxy Resin; gives 2 | 7 |
+| <ItemImage id="fabcore:digital_circuit" /> | Digital Circuit | Assembler: Epoxy Board, Electronic Circuit, 2 Logic Gates, Memory Chip, 2 Transistors, 2 Capacitors | 7 |
 | <ItemImage id="fabcore:advanced_digital_circuit" /> | Advanced Digital Circuit | Assembler: Epoxy Board, 2 Digital Circuits, Processing Unit, 4 Memory Chips | 7 |
 | <ItemImage id="fabcore:quantum_circuit" /> | Quantum Circuit | Assembler: Epoxy Board, 2 Quantum Chips, Processing Unit, UV Emitter, 2 Advanced Digital Circuits | 7 |
 
@@ -182,7 +184,7 @@ in each supply capsule. They have no recipe.
 
 | | Item | Made from | Stage |
 |---|---|---|---|
-| <ItemImage id="fabcore:lead_frame" /> | Lead Frame | copper plate, tin nugget; gives 4 | 7 |
+| <ItemImage id="fabcore:lead_frame" /> | Lead Frame | 2 copper plates, tin nugget; gives 4 | 7 |
 | <ItemImage id="fabcore:logic_photomask" /> | Logic Photomask | 4 glass panes, 4 quartz, Electronic Circuit | 7 |
 | <ItemImage id="fabcore:memory_photomask" /> | Memory Photomask | 4 glass panes, 4 quartz, Logic Gates | 7 |
 | <ItemImage id="fabcore:processor_photomask" /> | Processor Photomask | 4 glass panes, 2 quartz, 2 Logic Gates, Memory Chip | 7 |

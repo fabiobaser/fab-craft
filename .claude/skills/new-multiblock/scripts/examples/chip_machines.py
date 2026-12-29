@@ -58,10 +58,12 @@ ASSEMBLED = ['conductor', 'resistor', 'capacitor', 'vacuum_tube', 'analog_circui
              'advanced_motor', 'advanced_pump', 'robot_arm', 'medium_heat_exchanger',
              'lightweight_frame', 'rotor_blade', 'uv_emitter', 'large_heat_exchanger', 'large_advanced_motor',
              'large_advanced_pump', 'lead_frame']
+# made at the hand yield, so that a circuit costs as much as in GregTech: New Horizons (DESIGN.md: Component recipes)
+HAND_YIELD = {'analog_circuit', 'electronic_circuit', 'uv_emitter'}
 # the circuits only the Assembler makes, at the yield of the table
 ASSEMBLER_ONLY = {
     'digital_circuit': {F + 'epoxy_board': 1, F + 'logic_gates': 2, F + 'memory_chip': 1, F + 'transistor': 2,
-                        F + 'capacitor': 2},
+                        F + 'capacitor': 2, F + 'electronic_circuit': 1},
     'advanced_digital_circuit': {F + 'epoxy_board': 1, F + 'digital_circuit': 2, F + 'processing_unit': 1,
                                  F + 'memory_chip': 4},
     'quantum_circuit': {F + 'epoxy_board': 1, F + 'quantum_chip': 2, F + 'processing_unit': 1, F + 'uv_emitter': 1,
@@ -81,7 +83,7 @@ def assembler_recipes():
         ins = [i(k, n) for k, n in counted(recipe).items()]
         tier = 7 if name in STAGE7 else 6 if name in STAGE6 else 5
         out.append(r(name, {5: 100, 6: 160, 7: 240}[tier], ins + [fe({5: 64, 6: 1024, 7: 8192}[tier], tier > 5)],
-                     [i(recipe['result']['id'], recipe['result']['count'] * 2)]))
+                     [i(recipe['result']['id'], recipe['result']['count'] * (1 if name in HAND_YIELD else 2))]))
     for name, ins in ASSEMBLER_ONLY.items():
         out.append(r(name, 400, [i(k, n) for k, n in ins.items()] + [fe(16384, True)], [i(F + name)]))
     return out

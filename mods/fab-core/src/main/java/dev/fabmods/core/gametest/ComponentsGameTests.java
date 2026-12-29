@@ -70,21 +70,35 @@ public class ComponentsGameTests {
         helper.succeed();
     }
 
-    /** Stage 6: two N-Doped Plates around a P-Doped Plate under three Conductors make four Transistors. */
+    /** Stage 6: two N-Doped Plates around a P-Doped Plate under three Conductors make two Transistors. */
     @GameTest(template = "gametest_empty")
     public static void dopedPlatesMakeTransistors(GameTestHelper helper) {
         var parts = Map.of('C', new ItemStack(ModContent.CONDUCTOR.get()), 'N', new ItemStack(ModContent.N_DOPED_PLATE.get()),
                 'P', new ItemStack(ModContent.P_DOPED_PLATE.get()));
         ItemStack result = craft(helper, List.of("CCC", "NPN"), parts);
-        helper.assertTrue(result.is(ModContent.TRANSISTOR.get()) && result.getCount() == 4, "Doped plates gave " + result);
+        helper.assertTrue(result.is(ModContent.TRANSISTOR.get()) && result.getCount() == 2, "Doped plates gave " + result);
         helper.succeed();
     }
 
-    /** Stage 7: a copper plate and a tin nugget make four Lead Frames; an Electronic Circuit in glass and quartz a Logic Photomask. */
+    /** A circuit holds the one before it: two Analog Circuits go into an Electronic Circuit, and it comes out alone. */
+    @GameTest(template = "gametest_empty")
+    public static void analogCircuitsGoIntoTheElectronicCircuit(GameTestHelper helper) {
+        ItemStack tube = craft(helper, List.of("CGC", "SRS", "CCC"), Map.of('C', new ItemStack(ModContent.CONDUCTOR.get()),
+                'G', new ItemStack(net.minecraft.world.item.Items.GLASS_PANE), 'S', item("ftbmaterials:steel_rod"),
+                'R', new ItemStack(net.minecraft.world.item.Items.REDSTONE)));
+        helper.assertTrue(tube.is(ModContent.VACUUM_TUBE.get()) && tube.getCount() == 1, "Tube parts gave " + tube);
+        ItemStack circuit = craft(helper, List.of("TAT", "CBC", "TAT"), Map.of('T', new ItemStack(ModContent.TRANSISTOR.get()),
+                'A', new ItemStack(ModContent.ANALOG_CIRCUIT.get()), 'C', new ItemStack(ModContent.CAPACITOR.get()),
+                'B', new ItemStack(ModContent.CERAMIC_BOARD.get())));
+        helper.assertTrue(circuit.is(ModContent.ELECTRONIC_CIRCUIT.get()) && circuit.getCount() == 1, "Circuit parts gave " + circuit);
+        helper.succeed();
+    }
+
+    /** Stage 7: two copper plates and a tin nugget make four Lead Frames; an Electronic Circuit in glass and quartz a Logic Photomask. */
     @GameTest(template = "gametest_empty")
     public static void leadFramesAndPhotomasksAreCrafted(GameTestHelper helper) {
-        ItemStack frames = craft(helper, List.of("PN"), Map.of('P', item("ftbmaterials:copper_plate"), 'N', item("ftbmaterials:tin_nugget")));
-        helper.assertTrue(frames.is(ModContent.LEAD_FRAME.get()) && frames.getCount() == 4, "Copper plate and tin nugget gave " + frames);
+        ItemStack frames = craft(helper, List.of("PNP"), Map.of('P', item("ftbmaterials:copper_plate"), 'N', item("ftbmaterials:tin_nugget")));
+        helper.assertTrue(frames.is(ModContent.LEAD_FRAME.get()) && frames.getCount() == 4, "Copper plates and tin nugget gave " + frames);
         var parts = Map.of('G', new ItemStack(net.minecraft.world.item.Items.GLASS_PANE), 'q', new ItemStack(net.minecraft.world.item.Items.QUARTZ),
                 'X', new ItemStack(ModContent.ELECTRONIC_CIRCUIT.get()));
         ItemStack mask = craft(helper, List.of("GqG", "qXq", "GqG"), parts);

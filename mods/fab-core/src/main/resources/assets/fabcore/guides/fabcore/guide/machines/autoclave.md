@@ -63,10 +63,10 @@ around the outside, and each block keeps its own pattern. The controller in fron
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| 2 <ItemLink id="fabcore:carbon_fibre" /> + copper plate + 100 mB Epoxy Resin | 2 <ItemLink id="fabcore:epoxy_board" /> | 10 s | 8192 FE/t |
+| 2 <ItemLink id="fabcore:carbon_fibre" /> + 4 copper plates + 100 mB Epoxy Resin | 2 <ItemLink id="fabcore:epoxy_board" /> | 10 s | 8192 FE/t |
 | 4 <ItemLink id="fabcore:carbon_fibre" /> + 250 mB Epoxy Resin | <ItemLink id="fabcore:carbon_composite" /> | 20 s | 8192 FE/t |
 | <ItemLink id="fabcore:rubber_compound" /> | <ItemLink id="fabcore:vulcanized_rubber" /> | 3 s | 4096 FE/t |
-| 2 <ItemLink id="minecraft:paper" /> + 250 mB Coal Tar | 2 <ItemLink id="fabcore:phenolic_board" /> | 3 s | 4096 FE/t |
+| 3 copper plates + 2 <ItemLink id="minecraft:paper" /> + 250 mB Coal Tar | 2 <ItemLink id="fabcore:phenolic_board" /> | 3 s | 4096 FE/t |
 
 With a copper plate in it the Autoclave presses an Epoxy Board, the board of the Digital Circuits; without one it
 makes Carbon Composite.

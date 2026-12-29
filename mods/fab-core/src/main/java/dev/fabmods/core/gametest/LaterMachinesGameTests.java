@@ -100,7 +100,7 @@ public class LaterMachinesGameTests {
 
     @GameTest(template = "gametest_empty", batch = "later_14", timeoutTicks = 500)
     public static void autoclavePressesPhenolicBoard(GameTestHelper helper) {
-        MachineBatch.run(helper, AUTOCLAVE, 60, Map.of("minecraft:paper", 2, FAB + "coal_tar", 250),
+        MachineBatch.run(helper, AUTOCLAVE, 60, Map.of(FTB + "copper_plate", 3, "minecraft:paper", 2, FAB + "coal_tar", 250),
                 Map.of(FAB + "phenolic_board", 2));
     }
 

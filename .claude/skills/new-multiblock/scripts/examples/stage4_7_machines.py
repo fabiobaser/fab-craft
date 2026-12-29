@@ -269,7 +269,8 @@ MACHINES = [
     machine('vulcanizer', 'Vulcanizer', 4, (3, 3, 3), [
         r('rubber_compound', 300, [i('fabcore:rubber_compound'), g('mekanism:steam', 500)],
           [i('fabcore:vulcanized_rubber')]),
-        r('phenolic_board', 300, [i('minecraft:paper', 2), f('fabcore:coal_tar', 250), g('mekanism:steam', 500)],
+        r('phenolic_board', 300, [i('#c:plates/copper', 3), i('minecraft:paper', 2), f('fabcore:coal_tar', 250),
+                                  g('mekanism:steam', 500)],
           [i('fabcore:phenolic_board', 2)]),
     ]),
     # ------------------------------------------------------------ stage 5: aluminium
@@ -435,13 +436,13 @@ MACHINES = [
     ], light=10),
     machine('autoclave', 'Autoclave', 7, (5, 3, 3), [
         # the copper foil decides: with it the board, without it the composite (MBD2 tries lower priorities first)
-        r('epoxy_board', 200, [i('fabcore:carbon_fibre', 2), i('#c:plates/copper'), f('fabcore:epoxy_resin', 100),
+        r('epoxy_board', 200, [i('fabcore:carbon_fibre', 2), i('#c:plates/copper', 4), f('fabcore:epoxy_resin', 100),
                                fe(8192)], [i('fabcore:epoxy_board', 2)]),
         r('carbon_composite', 400, [i('fabcore:carbon_fibre', 4), f('fabcore:epoxy_resin', 250), fe(8192)],
           [i('fabcore:carbon_composite')], priority=1),
         # the work of the Vulcanizer, heated with electricity instead of steam
         r('rubber_compound', 60, [i('fabcore:rubber_compound'), fe(4096)], [i('fabcore:vulcanized_rubber')]),
-        r('phenolic_board', 60, [i('minecraft:paper', 2), f('fabcore:coal_tar', 250), fe(4096)],
+        r('phenolic_board', 60, [i('#c:plates/copper', 3), i('minecraft:paper', 2), f('fabcore:coal_tar', 250), fe(4096)],
           [i('fabcore:phenolic_board', 2)]),
     ]),
 ]
