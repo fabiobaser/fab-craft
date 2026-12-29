@@ -106,6 +106,12 @@ async function readPages(dirs: string[], root: string): Promise<Map<string, Guid
   return pages;
 }
 
+/** The wiki page of every page of a mod's guide book: machines/ball_mill.md -> /guide/machines/ore-processing/ball-mill */
+export async function guideRoutes(dirs: string[], mod: ModConfig): Promise<Map<string, string>> {
+  const pages = await readPages(dirs, mod.chapter === undefined ? '' : `${mod.id}/`);
+  return new Map([...pages].map(([id, page]) => [id, `/guide/${page.target.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')}`]));
+}
+
 function withNamespace(id: string, namespace: string): string {
   return id.includes(':') ? id : `${namespace}:${id}`;
 }

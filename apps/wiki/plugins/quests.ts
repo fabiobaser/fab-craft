@@ -1,27 +1,29 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type {LoadContext, Plugin} from '@docusaurus/types';
+import type {ModConfig} from '../mods.config';
 import type {Chapter, ChapterLabel, Quest, QuestBook, QuestReward, QuestStack, QuestTask} from '../src/lib/quests';
-import {parseSnbt} from './snbt';
+import {guideDirs, guideRoutes} from './guide-pages';
 
-/** The quest book of the modpack, in the repository */
+/** The quest book of the modpack (Core RPG - Quests Engine), in the repository */
 export function questsDir(repoRoot: string): string {
-  return path.join(repoRoot, 'modpack/overrides/config/ftbquests/quests');
+  return path.join(repoRoot, 'modpack/overrides/config/corerpg_quests/book');
 }
 
 /**
- * Reads the FTB Quests book of the modpack (chapters, groups, texts of lang/en_us.snbt) for the Quest Book page
- * (/quests). The development server reloads it when a file of the book changes.
+ * Reads the quest book of the modpack for the Quest Book page (/quests): book.json with the groups and the order of the
+ * chapters, and one file per chapter. The development server reloads it when a file of the book changes.
  */
 export default function questsPlugin(context: LoadContext, options: unknown): Plugin {
-  const dir = questsDir((options as {repoRoot: string}).repoRoot);
+  const {repoRoot, mods} = options as {repoRoot: string; mods: ModConfig[]};
+  const dir = questsDir(repoRoot);
   return {
     name: 'quests',
     getPathsToWatch() {
-      return [path.join(dir, '**/*.snbt')];
+      return [path.join(dir, '**/*.json')];
     },
     async loadContent() {
-      return readQuestBook(dir);
+      return readQuestBook(dir, await guideLinks(repoRoot, mods));
     },
     async contentLoaded({content, actions}) {
       actions.setGlobalData(content as QuestBook);
@@ -42,99 +44,96 @@ export function questItemIds(book: QuestBook): string[] {
   return [...ids];
 }
 
-export function readQuestBook(dir: string): QuestBook {
-  const empty: QuestBook = {title: 'Quest Book', groups: [], chapters: []};
-  if (!fs.existsSync(dir)) return empty;
-  const read = (file: string) => (fs.existsSync(file) ? parseSnbt(fs.readFileSync(file, 'utf8')) : undefined);
-  const data = read(path.join(dir, 'data.snbt')) ?? {};
-  const lang: Record<string, unknown> = read(path.join(dir, 'lang/en_us.snbt')) ?? {};
-  const text = (key: string): string | undefined => {
-    const value = lang[key];
-    return typeof value === 'string' ? value : Array.isArray(value) ? value.join('\n') : undefined;
-  };
-  const lines = (key: string): string[] => {
-    const value = lang[key];
-    return Array.isArray(value) ? value.map(String) : typeof value === 'string' ? [value] : [];
-  };
+/** The wiki page of every page of our guide books, by the id GuideME opens it with (fabcore:machines/ball_mill.md) */
+async function guideLinks(repoRoot: string, mods: ModConfig[]): Promise<Map<string, string>> {
+  const links = new Map<string, string>();
+  for (const mod of mods) {
+    const properties = fs.readFileSync(path.join(repoRoot, 'mods', mod.folder, 'gradle.properties'), 'utf8');
+    const namespace = properties.match(/^mod_id=(.*)$/m)![1].trim();
+    for (const [id, route] of await guideRoutes(guideDirs(repoRoot, mod.folder, namespace), mod)) links.set(`${namespace}:${id}`, route);
+  }
+  return links;
+}
 
-  const groupIds: string[] = (read(path.join(dir, 'chapter_groups.snbt'))?.chapter_groups ?? []).map((g: any) => g.id);
-  const groups = groupIds.map((id) => ({id, title: text(`chapter_group.${id}.title`) ?? id}));
-  const defaultShape: string = data.default_quest_shape || 'circle';
+export function readQuestBook(dir: string, guide: Map<string, string> = new Map()): QuestBook {
+  const read = (file: string) => JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+  if (!fs.existsSync(path.join(dir, 'book.json'))) return {title: 'Quest Book', groups: [], chapters: []};
+  const book = read('book.json');
 
   // Loot bags: a themed bag is a bag of a tier with a name of its own, whose text is in the pack's language file
   const packLang = path.join(dir, '../../../kubejs/assets/fabcraft/lang/en_us.json');
   const packTexts: Record<string, string> = fs.existsSync(packLang) ? JSON.parse(fs.readFileSync(packLang, 'utf8')) : {};
   const bagName = (item: any): string | undefined => {
-    const tier = String(item?.id ?? '').match(/^mob_loot_bags:(\w+)lootbag$/)?.[1];
+    const tier = String(itemId(item) ?? '').match(/^mob_loot_bags:(\w+)lootbag$/)?.[1];
     if (!tier) return undefined;
     const name = item.components?.['minecraft:item_name'];
     return (name && packTexts[JSON.parse(name).translate]) ?? `${tier[0].toUpperCase()}${tier.slice(1)} Loot Bag`;
   };
 
-  const chaptersDir = path.join(dir, 'chapters');
-  const chapters: (Chapter & {order: number})[] = fs.existsSync(chaptersDir)
-    ? fs
-        .readdirSync(chaptersDir)
-        .filter((f) => f.endsWith('.snbt'))
-        .map((f) => {
-          const raw = parseSnbt(fs.readFileSync(path.join(chaptersDir, f), 'utf8'));
-          const chapterShape: string = raw.default_quest_shape || defaultShape;
-          const quests: Quest[] = (raw.quests ?? []).map((q: any): Quest => {
-            const tasks: QuestTask[] = (q.tasks ?? []).map((t: any): QuestTask => ({
-              id: t.id,
-              type: t.type,
-              stack: stackOf(t, t.count),
-              title: text(`task.${t.id}.title`),
-            }));
-            const rewards = (q.rewards ?? []).map((r: any): QuestReward => ({
-              id: r.id,
-              type: r.type,
-              stack: stackOf(r, r.count),
-              xp: r.xp ?? r.xp_levels,
-              coins: r.type === 'currency' ? Number(r.amount) : undefined,
-              title: text(`reward.${r.id}.title`) ?? bagName(r.item),
-            }));
-            return {
-              id: q.id,
-              x: q.x ?? 0,
-              y: q.y ?? 0,
-              shape: q.shape || chapterShape,
-              size: q.size ?? 1,
-              title: text(`quest.${q.id}.title`),
-              subtitle: text(`quest.${q.id}.quest_subtitle`),
-              description: lines(`quest.${q.id}.quest_desc`),
-              icon: itemId(q.icon) ?? tasks.find((t) => t.stack?.kind === 'item')?.stack?.id,
-              tasks,
-              rewards,
-              dependencies: q.dependencies ?? [],
-              optional: q.optional === true,
-            };
-          });
-          const labels: ChapterLabel[] = (raw.images ?? []).flatMap((image: any) => {
-            const label = String(image.click_action ?? '').match(/quest_enhance:text_v\d+:.*?:minecraft:default(.*)$/);
-            return label ? [{x: image.x, y: image.y, width: image.width, height: image.height, text: label[1]}] : [];
-          });
-          return {
-            id: raw.id,
-            filename: raw.filename ?? f.replace(/\.snbt$/, ''),
-            title: text(`chapter.${raw.id}.title`) ?? raw.filename,
-            subtitle: lines(`chapter.${raw.id}.chapter_subtitle`),
-            group: raw.group || undefined,
-            icon: itemId(raw.icon),
-            quests,
-            links: (raw.quest_links ?? []).map((l: any) => ({id: l.id, quest: l.linked_quest, x: l.x ?? 0, y: l.y ?? 0})),
-            labels,
-            order: raw.order_index ?? 0,
-          };
-        })
-    : [];
-  const groupIndex = (group?: string) => (group ? groupIds.indexOf(group) : -1);
-  chapters.sort((a, b) => groupIndex(a.group) - groupIndex(b.group) || a.order - b.order);
-  return {
-    title: text('file.0000000000000001.title') ?? 'Quest Book',
-    groups,
-    chapters: chapters.map(({order, ...chapter}) => chapter),
+  /** A line that is a JSON text component is a link into the guide book, which Fab Core makes clickable. */
+  const line = (text: string): Quest['description'][number] => {
+    if (!text.startsWith('{"')) return text;
+    const component = JSON.parse(text);
+    const page = String(component.clickEvent?.value ?? '').match(/ open (\S+)$/)?.[1];
+    return {text: component.text, to: page && guide.get(page)};
   };
+
+  const chapter = (id: string): Chapter => {
+    const raw = read(`chapters/${id.replace(/\//g, '~')}.json`);
+    const chapterShape: string = raw.default_quest_shape || book.default_quest_shape || 'circle';
+    const quests: Quest[] = (raw.quests ?? []).map((q: any): Quest => {
+      const tasks: QuestTask[] = (q.tasks ?? []).map((t: any): QuestTask => ({
+        id: t.id,
+        type: t.type,
+        stack: stackOf(t),
+        title: t.title,
+      }));
+      const rewards = (q.rewards ?? []).map((r: any): QuestReward => ({
+        id: r.id,
+        type: r.type,
+        stack: stackOf(r),
+        xp: r.xp ?? r.levels,
+        coins: r.coins,
+        title: r.title ?? bagName(r.item),
+      }));
+      return {
+        id: q.id,
+        x: q.x ?? 0,
+        y: q.y ?? 0,
+        shape: q.shape || chapterShape,
+        size: q.size || raw.default_quest_size || book.default_quest_size || 1,
+        title: q.title,
+        subtitle: q.subtitle,
+        description: (q.description ?? []).map(line),
+        icon: itemId(q.icon) ?? tasks.find((t) => t.stack?.kind === 'item')?.stack?.id,
+        tasks,
+        rewards,
+        dependencies: q.dependencies ?? [],
+        optional: q.optional === true,
+      };
+    });
+    // The images of the book are texts, which are also their tooltips
+    const labels: ChapterLabel[] = (raw.images ?? []).flatMap((image: any) =>
+      image.hover?.length ? [{x: image.x ?? 0, y: image.y ?? 0, width: image.width ?? 1, height: image.height ?? 1, text: image.hover[0]}] : [],
+    );
+    return {
+      id,
+      filename: id,
+      title: raw.title ?? id,
+      subtitle: raw.subtitle ?? [],
+      group: raw.group || undefined,
+      icon: itemId(raw.icon),
+      quests,
+      links: (raw.links ?? []).map((l: any) => ({id: l.id, quest: l.quest, x: l.x ?? 0, y: l.y ?? 0})),
+      labels,
+    };
+  };
+
+  const groups: QuestBook['groups'] = (book.groups ?? []).map((g: any) => ({id: g.id, title: g.title ?? g.id}));
+  // The game lists the chapters without a group first, then group by group
+  const groupIndex = (c: Chapter) => groups.findIndex((g) => g.id === c.group);
+  const chapters = (book.chapter_order as string[]).map(chapter).sort((a, b) => groupIndex(a) - groupIndex(b));
+  return {title: book.title ?? 'Quest Book', groups, chapters};
 }
 
 /** The item of an icon or stack: `{id: "..."}` or the id alone */
@@ -144,17 +143,9 @@ function itemId(value: unknown): string | undefined {
   return undefined;
 }
 
-function stackOf(entry: any, count: unknown): QuestStack | undefined {
-  if (entry.item !== undefined) {
-    const id = itemId(entry.item);
-    if (!id) return undefined;
-    const n = Number(count ?? entry.item?.count ?? 1);
-    return {kind: 'item', id, count: n};
-  }
-  if (entry.fluid !== undefined) {
-    const id = itemId(entry.fluid);
-    if (!id) return undefined;
-    return {kind: 'fluid', id, count: Number(entry.fluid?.amount ?? entry.amount ?? 1000)};
-  }
+function stackOf(entry: any): QuestStack | undefined {
+  const item = itemId(entry.item);
+  if (item) return {kind: 'item', id: item, count: entry.count ?? 1};
+  if (entry.fluid) return {kind: 'fluid', id: entry.fluid, count: entry.amount ?? 1000};
   return undefined;
 }

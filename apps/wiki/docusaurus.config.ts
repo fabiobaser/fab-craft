@@ -43,7 +43,7 @@ const config: Config = {
 
   plugins: [
     [modDataPlugin, {repoRoot, mods, generatedStaticDir}],
-    [questsPlugin, {repoRoot}],
+    [questsPlugin, {repoRoot, mods}],
     [
       '@docusaurus/plugin-content-docs',
       {

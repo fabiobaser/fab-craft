@@ -49,7 +49,7 @@ export default function modDataPlugin(context: LoadContext, rawOptions: unknown)
         path.join(assetsDir(mod), '*/models/**/*.json'),
         path.join(modDir(mod), 'src/main/mbd2/*/*.{json,bbmodel,png}'),
         path.join(modDir(mod), 'src/main/resources/data/*/fabcrops/crop/*.json'),
-      ]).concat(path.join(context.siteDir, 'item-names.json'), ...mods.flatMap((mod) => guideDirs(repoRoot, mod.folder, readProperties(path.join(modDir(mod), 'gradle.properties')).mod_id)).map((dir) => path.join(dir, '**/*')), path.join(context.siteDir, 'static/recipes/dump.json'), path.join(questsDir(repoRoot), '**/*.snbt'));
+      ]).concat(path.join(context.siteDir, 'item-names.json'), ...mods.flatMap((mod) => guideDirs(repoRoot, mod.folder, readProperties(path.join(modDir(mod), 'gradle.properties')).mod_id)).map((dir) => path.join(dir, '**/*')), path.join(context.siteDir, 'static/recipes/dump.json'), path.join(questsDir(repoRoot), '**/*.json'));
     },
 
     async loadContent() {

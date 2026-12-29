@@ -25,7 +25,7 @@ const MAX_OPTIONS = 24;
 const wikiDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = path.resolve(wikiDir, '../..');
 const outDir = path.join(wikiDir, 'static/recipes');
-const questsDir = path.join(repoRoot, 'modpack/overrides/config/ftbquests/quests/chapters');
+const questsDir = path.join(repoRoot, 'modpack/overrides/config/corerpg_quests/book/chapters');
 
 function readProperties(file) {
   if (!fs.existsSync(file)) return {};
@@ -158,7 +158,7 @@ function iconsOf(recipes, categories) {
 /** All ids in the chapters of the quest book: items, and a few others (advancements) that match no item */
 function questIds() {
   if (!fs.existsSync(questsDir)) return new Set();
-  const files = fs.readdirSync(questsDir).filter((file) => file.endsWith('.snbt'));
+  const files = fs.readdirSync(questsDir).filter((file) => file.endsWith('.json'));
   return new Set(
     files.flatMap((file) =>
       Array.from(fs.readFileSync(path.join(questsDir, file), 'utf8').matchAll(/"([a-z0-9_.-]+:[a-z0-9_./-]+)"/g), (m) => m[1]),

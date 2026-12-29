@@ -1,13 +1,14 @@
 import React, {Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode} from 'react';
+import Link from '@docusaurus/Link';
 import {useHistory, useLocation} from '@docusaurus/router';
 import clsx from 'clsx';
 import Item from '@site/src/components/Item';
 import {fallbackItemName, useModData, type ItemInfo} from '@site/src/lib/modData';
 import {useModelIcon} from '@site/src/lib/useModelIcon';
-import {useQuestBook, type Chapter, type Quest, type QuestStack} from '@site/src/lib/quests';
+import {useQuestBook, type Chapter, type GuideLink, type Quest, type QuestStack} from '@site/src/lib/quests';
 import styles from './styles.module.css';
 
-/** Pixels of one grid unit of FTB Quests at zoom 1 */
+/** Pixels of one grid unit of the quest book at zoom 1 */
 const UNIT = 64;
 /** Empty grid units around the quests of a chapter */
 const MARGIN = 1.25;
@@ -41,7 +42,7 @@ export default function QuestBookViewer(): ReactNode {
   const itemName = useCallback((id: string) => nameOf(items, id), [items]);
   const title = useCallback((quest: Quest) => questTitle(quest, itemName), [itemName]);
 
-  const selected = byId.get(params.get('quest') ?? '');
+  const selected = byId.get(params.get('quest')?.toLowerCase() ?? '');
   const chapter =
     book.chapters.find((c) => c.filename === params.get('chapter')) ?? selected?.chapter ?? book.chapters[0];
 
@@ -57,7 +58,7 @@ export default function QuestBookViewer(): ReactNode {
   const open = useCallback((id: string) => go(byId.get(id)?.chapter.filename, id), [byId, go]);
 
   if (!chapter) {
-    return <p className={styles.empty}>The modpack has no quest book (modpack/overrides/config/ftbquests/quests).</p>;
+    return <p className={styles.empty}>The modpack has no quest book (modpack/overrides/config/corerpg_quests/book).</p>;
   }
 
   const results = query.trim() ? search(book.chapters, query, title, itemName) : undefined;
@@ -409,7 +410,7 @@ function QuestDetails({
   onOpen: (id: string) => void;
   onClose: () => void;
 }) {
-  const paragraphs = quest.description.reduce<string[][]>(
+  const paragraphs = quest.description.reduce<(string | GuideLink)[][]>(
     (all, line) => (line === '' ? [...all, []] : [...all.slice(0, -1), [...(all.at(-1) ?? []), line]]),
     [[]],
   );
@@ -460,7 +461,7 @@ function QuestDetails({
                 {p.map((line, j) => (
                   <Fragment key={j}>
                     {j > 0 && <br />}
-                    <Formatted text={line} />
+                    {typeof line === 'string' ? <Formatted text={line} /> : line.to ? <Link to={line.to}>{line.text}</Link> : line.text}
                   </Fragment>
                 ))}
               </p>
@@ -489,13 +490,13 @@ function QuestDetails({
         <>
           <h3>Rewards</h3>
           <ul className={styles.stacks}>
-            {quest.rewards.filter((reward) => reward.type !== 'gamestage').map((reward) => (
+            {quest.rewards.filter((reward) => reward.type !== 'stage').map((reward) => (
               <li key={reward.id}>
                 {reward.title ? (
                   <Formatted text={reward.title} />
                 ) : reward.stack ? (
                   <StackView stack={reward.stack} itemName={itemName} />
-                ) : reward.type === 'currency' ? (
+                ) : reward.type === 'fabcore:coins' ? (
                   <span>{reward.coins} coins</span>
                 ) : reward.type === 'xp' ? (
                   <span>{reward.xp} XP</span>
@@ -570,7 +571,7 @@ const COLORS: Record<string, string> = {
   e: 'yellow', f: 'white',
 };
 
-/** Text with FTB Quests' formatting codes: &e colour, &l bold, &o italic, &n underlined, &m struck, &r reset; \& is an & */
+/** Text with the quest book's formatting codes: &e colour, &l bold, &o italic, &n underlined, &m struck, &r reset; \& is an & */
 function Formatted({text}: {text: ReactNode}) {
   if (typeof text !== 'string') return <>{text}</>;
   const parts: ReactNode[] = [];
@@ -652,7 +653,7 @@ function search(chapters: Chapter[], query: string, title: (q: Quest) => ReactNo
       const haystack = [
         plain(title(quest)),
         quest.subtitle ?? '',
-        ...quest.description,
+        ...quest.description.map((line) => (typeof line === 'string' ? line : line.text)),
         quest.id,
         ...[...quest.tasks, ...quest.rewards].flatMap((e) => (e.stack ? [itemName(e.stack.id), e.stack.id] : [])),
       ]

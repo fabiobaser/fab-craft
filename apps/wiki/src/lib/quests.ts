@@ -5,22 +5,25 @@ export type QuestStack = {kind: 'item' | 'fluid'; id: string; count: number};
 
 export type QuestTask = {
   id: string;
-  /** FTB Quests task type: item, fluid, checkmark, ... */
+  /** Task type: item, fluid, checkmark, advancement, ... */
   type: string;
   stack?: QuestStack;
-  /** Title from the lang file, if the task has its own */
+  /** Title, if the task has its own */
   title?: string;
 };
 
 export type QuestReward = {
   id: string;
-  /** FTB Quests reward type: item, xp, xp_levels, ... */
+  /** Reward type: item, xp, xp_levels, fabcore:coins, stage, ... */
   type: string;
   stack?: QuestStack;
   xp?: number;
   coins?: number;
   title?: string;
 };
+
+/** A link to a page of the guide book; without `to`, the page is not in the wiki (guide books of other mods) */
+export type GuideLink = {text: string; to?: string};
 
 export type Quest = {
   id: string;
@@ -29,11 +32,11 @@ export type Quest = {
   /** circle, square, hexagon, gear, ... */
   shape: string;
   size: number;
-  /** Title from the lang file; without one, the book shows the first task's name */
+  /** Title; without one, the book shows the first task's name */
   title?: string;
   subtitle?: string;
-  /** Lines of the description, with FTB Quests' & colour codes; an empty line starts a new paragraph */
-  description: string[];
+  /** Lines of the description, with & colour codes or as a link to a guide page; an empty line starts a new paragraph */
+  description: (string | GuideLink)[];
   /** Item id of the icon: the quest's own, else the first task's */
   icon?: string;
   tasks: QuestTask[];
@@ -45,7 +48,7 @@ export type Quest = {
 /** A link to a quest of another chapter, shown in this chapter */
 export type QuestLink = {id: string; quest: string; x: number; y: number};
 
-/** A text of the chapter (Quest Enhance text image) */
+/** A text of the chapter (an image in the game) */
 export type ChapterLabel = {x: number; y: number; width: number; height: number; text: string};
 
 export type Chapter = {
