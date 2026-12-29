@@ -1,0 +1,995 @@
+{
+  "id": "getting_around",
+  "title": "Getting Around",
+  "icon": "tempad:tempad",
+  "subtitle": [
+    "Compasses, wings and doors to elsewhere"
+  ],
+  "group": "79022b624e8d35ab",
+  "quests": [
+    {
+      "id": "7cde7275c0b66d90",
+      "title": "Getting Around",
+      "icon": "minecraft:compass",
+      "subtitle": "You are here. Most things are not",
+      "description": [
+        "The planet has a circumference of which the archive disapproves. Everything you need lies somewhere else.",
+        "",
+        "This chapter collects the ways to get there: on foot, through the air and through &edoors that lead to other places&r. Nothing here is required, and you can start in any row.",
+        "",
+        "The map is already with you: &eJ&r opens it. Set a waypoint at home before you leave.",
+        "",
+        "{\"text\": \"» Guide: Getting Around\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/guidemec fabcore:guide open fabcore:getting_around.md\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Opens this page of the Fab Core guide\"}}"
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "tasks": [
+        {
+          "id": "7bbd5e664b31156d",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2e7937bd1725fab6",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 16
+        },
+        {
+          "id": "44fd10b5de9d9814",
+          "type": "item",
+          "item": "minecraft:torch",
+          "count": 16
+        },
+        {
+          "id": "566dba37197207bd",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "2df1b976d67ad63d",
+      "title": "Nature's Compass",
+      "subtitle": "It knows every landscape",
+      "description": [
+        "The needle does not point north. It points to where you would rather be.",
+        "",
+        "Craft &6Nature's Compass&r from a compass, saplings and logs. Pick a biome from the list, and it leads there and shows the distance."
+      ],
+      "x": 2,
+      "y": -4,
+      "dependencies": [
+        "7cde7275c0b66d90"
+      ],
+      "tasks": [
+        {
+          "id": "73caa50227365d44",
+          "type": "item",
+          "item": "naturescompass:naturescompass"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7b07362c563cb3fd",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 8
+        },
+        {
+          "id": "32b4e74f97b1a6d2",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "18b1c93ef7ac8499",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "7610df6527be8da1",
+      "title": "Explorer's Compass",
+      "subtitle": "It knows every ruin",
+      "description": [
+        "The same idea, for people who prefer walls. Built from cobwebs and cracked stone, so that it recognises its own.",
+        "",
+        "Craft the &6Explorer's Compass&r. It finds structures by name: villages, strongholds, the places from the chapter &6The Hunt&r. It only searches the dimension you stand in."
+      ],
+      "x": 4,
+      "y": -4,
+      "shape": "diamond",
+      "dependencies": [
+        "2df1b976d67ad63d"
+      ],
+      "tasks": [
+        {
+          "id": "1fc3ef5df6dcc8ff",
+          "type": "item",
+          "item": "explorerscompass:explorerscompass"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7cc910330ffb6096",
+          "type": "item",
+          "item": "minecraft:golden_carrot",
+          "count": 4
+        },
+        {
+          "id": "2cbfe977e24ad069",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "2b9e6a86d22a4418",
+          "type": "fabcore:coins",
+          "coins": 30
+        },
+        {
+          "id": "1573873c7380cac3",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "explorer"
+                }
+              },
+              "minecraft:custom_model_data": 26,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.explorer\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "25970e3b30a8f2e7",
+      "title": "Backpack",
+      "subtitle": "Half the way is carrying",
+      "description": [
+        "Every expedition report has a chapter on what they had to leave behind. This makes the chapter shorter.",
+        "",
+        "Craft a &6Backpack&r and wear it on your back. Upgrades let it collect, feed you or stack higher, and copper, iron and gold make it bigger."
+      ],
+      "x": 2,
+      "y": -2,
+      "dependencies": [
+        "7cde7275c0b66d90"
+      ],
+      "tasks": [
+        {
+          "id": "75df8d30c3f5eea4",
+          "type": "item",
+          "item": "sophisticatedbackpacks:backpack"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "10a4abc7b383edff",
+          "type": "item",
+          "item": "minecraft:leather",
+          "count": 4
+        },
+        {
+          "id": "673109fd1827159e",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "14148a6a82bfe9be",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "2a21f09a9e87b370",
+      "title": "Adventurer's Harness",
+      "subtitle": "Four more arms",
+      "description": [
+        "Two arms have been the standard for some million years. The archive has no objection to an update.",
+        "",
+        "The &6Iron Adventurer's Harness&r needs &6Stage 3: Iron&r. Wear it, load it with coal and choose what the arms do: &eclimb&r walls, mine, build or fight. In climbing mode no cliff is a detour."
+      ],
+      "x": 4,
+      "y": -2,
+      "dependencies": [
+        "25970e3b30a8f2e7"
+      ],
+      "tasks": [
+        {
+          "id": "4f8d3c86b6c728f9",
+          "type": "item",
+          "item": "adventurers_harness:iron_harness"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "32d89dffca0d8df1",
+          "type": "item",
+          "item": "minecraft:coal",
+          "count": 32
+        },
+        {
+          "id": "4055dab733b27b01",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "1508e2963b5129aa",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "2fb7efa7d158b77c",
+      "title": "Better Arms",
+      "subtitle": "Five, and they reach further",
+      "description": [
+        "The new model has five arms. Nobody knows what the fifth one is for, but it is always busy.",
+        "",
+        "The &6Diamond Adventurer's Harness&r reaches further and digs a larger piece at once."
+      ],
+      "x": 6,
+      "y": -2,
+      "optional": true,
+      "dependencies": [
+        "2a21f09a9e87b370"
+      ],
+      "tasks": [
+        {
+          "id": "146e7d919b5f6c62",
+          "type": "item",
+          "item": "adventurers_harness:diamond_harness"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "271b41b94e4cf272",
+          "type": "item",
+          "item": "minecraft:coal_block",
+          "count": 8
+        },
+        {
+          "id": "671f6f0c422d1a8d",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "13b1c7c5c3eb12bc",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "3a2a5ec67e5a74c2",
+      "title": "Jetpack",
+      "subtitle": "Up is also a direction",
+      "description": [
+        "A tank on your back with a hole at the bottom. Put like that, it is surprising how well it works.",
+        "",
+        "The &6Jetpack&r of Mekanism burns &ehydrogen&r and needs a Basic Control Circuit, so it belongs to &6Stage 5: Aluminium&r. Wear it as a chestplate and fill it in a Chemical Tank or at an Electrolytic Separator. The mode key changes between flying and hovering."
+      ],
+      "x": 2,
+      "dependencies": [
+        "7cde7275c0b66d90"
+      ],
+      "tasks": [
+        {
+          "id": "1d9553130c134a83",
+          "type": "item",
+          "item": "mekanism:jetpack"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1cfb3be0b4dbbfad",
+          "type": "item",
+          "item": "mekanism:energy_tablet",
+          "count": 2
+        },
+        {
+          "id": "4230427833a07f18",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "70d257dcc217314c",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "622e3f1adb027703",
+      "title": "Free Runners",
+      "subtitle": "For the way down",
+      "description": [
+        "The jetpack takes care of going up. These take care of the other half.",
+        "",
+        "&6Free Runners&r take the damage of a fall as long as they have power, and walk up one block without a jump."
+      ],
+      "x": 4,
+      "dependencies": [
+        "3a2a5ec67e5a74c2"
+      ],
+      "tasks": [
+        {
+          "id": "311d08da9681bb57",
+          "type": "item",
+          "item": "mekanism:free_runners"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4d82c4f0d5577e63",
+          "type": "item",
+          "item": "mekanism:energy_tablet",
+          "count": 2
+        },
+        {
+          "id": "5dec2c22e3694513",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "23c02c12f93e63ea",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "46b1b3e243ebe786",
+      "title": "Elytra",
+      "subtitle": "Wings without a cage",
+      "description": [
+        "Found in a ship at the end of the world, or sewn at home. The archive prefers sewn at home.",
+        "",
+        "End Ships carry &6Elytra&r. In &6Stage 7: Composites \\& Chips&r you can also make them from phantom membranes, dragon's breath, Carbon Composite and a Lightweight Frame. Rockets push you along."
+      ],
+      "x": 6,
+      "shape": "diamond",
+      "dependencies": [
+        "622e3f1adb027703"
+      ],
+      "tasks": [
+        {
+          "id": "29c489cccb254527",
+          "type": "item",
+          "item": "minecraft:elytra"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2cbb52f48e2d6e8c",
+          "type": "item",
+          "item": "minecraft:firework_rocket",
+          "count": 32
+        },
+        {
+          "id": "10e5ea70e0b03a8d",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "5e06562526e2d8b3",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "3e248622a171d3ff",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "explorer"
+                }
+              },
+              "minecraft:custom_model_data": 26,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.explorer\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "64edacb7f90002ef",
+      "title": "Matter Transmitter",
+      "subtitle": "A door in two halves",
+      "description": [
+        "You go in here and come out there. The archive has asked several times whether it is still you. You said yes each time.",
+        "",
+        "In &6Stage 5: Aluminium&r Vacuum Tubes make it possible: a &6Matter Transmitter&r at home, a &6Matter Receiver&r at the goal. Both are blocks that stay where they are, and &eboth need power&r.",
+        "",
+        "Without power at the receiver the journey is unpleasant."
+      ],
+      "x": 6,
+      "y": 2.5,
+      "size": 1.25,
+      "dependencies": [
+        "1d9e83cb6ce4b234"
+      ],
+      "tasks": [
+        {
+          "id": "59437e7c548b5d78",
+          "type": "item",
+          "item": "rftoolsutility:matter_transmitter"
+        },
+        {
+          "id": "4534c434300bd19e",
+          "type": "item",
+          "item": "rftoolsutility:matter_receiver"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "72aaebd07b2553c2",
+          "type": "item",
+          "item": "minecraft:ender_pearl",
+          "count": 4
+        },
+        {
+          "id": "1c75afa4c59522a1",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "1d79420c153fc374",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "5ec21a0c50fb6d57",
+      "title": "Dialing Device",
+      "subtitle": "One door, many places",
+      "description": [
+        "Our ancestors dialled numbers to hear somebody. You dial, and you are there.",
+        "",
+        "Put the &6Dialing Device&r beside the transmitter. It lists every receiver in every dimension that has a name, and connects the transmitter with the one you pick."
+      ],
+      "x": 8,
+      "y": 2.5,
+      "dependencies": [
+        "64edacb7f90002ef"
+      ],
+      "tasks": [
+        {
+          "id": "3e1660a94a7f921b",
+          "type": "item",
+          "item": "rftoolsutility:dialing_device"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6e11c7b507e35626",
+          "type": "item",
+          "item": "minecraft:redstone",
+          "count": 32
+        },
+        {
+          "id": "192bb501cf9adf49",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "374077cc9fce924c",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "4586065c7e7df53a",
+      "title": "Charged Porter",
+      "subtitle": "The door comes along",
+      "description": [
+        "Now you only need the far half. The near half is in your pocket.",
+        "",
+        "The &6Charged Porter&r takes an Electronic Circuit from &6Stage 6: Titanium Alloys&r. Sneak and use it on a receiver to set the goal, charge it, and use it from anywhere."
+      ],
+      "x": 10,
+      "y": 2.5,
+      "shape": "diamond",
+      "dependencies": [
+        "5ec21a0c50fb6d57",
+        "2eb59dbb52d79a64"
+      ],
+      "tasks": [
+        {
+          "id": "4f5b1dd34d81fd22",
+          "type": "item",
+          "item": "rftoolsutility:charged_porter"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "530e347d0acb2b4d",
+          "type": "item",
+          "item": "minecraft:ender_pearl",
+          "count": 8
+        },
+        {
+          "id": "316510f37920e893",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "5de65e5f85ab6c0a",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "2b6f96403f1c914b",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "explorer"
+                }
+              },
+              "minecraft:custom_model_data": 26,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.explorer\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "6ba15b61fab26bc3",
+      "title": "Chronons",
+      "subtitle": "Time, bottled",
+      "description": [
+        "A small box that collects time from the surroundings. The archive has not noticed any missing, but then it would not.",
+        "",
+        "Doors of the Tempad burn &6Chronons&r. A &eChronon Generator&r in your inventory makes them, a &eChronon Cell&r beside it keeps them. One door costs 1000."
+      ],
+      "x": 4,
+      "y": 5.5,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "7cde7275c0b66d90"
+      ],
+      "tasks": [
+        {
+          "id": "6cb69ade1193c964",
+          "type": "item",
+          "item": "tempad:chronon_cell"
+        },
+        {
+          "id": "2259f913c8fa28ea",
+          "type": "item",
+          "item": "tempad:chronon_generator"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "61b836b23b22d6c7",
+          "type": "item",
+          "item": "minecraft:amethyst_shard",
+          "count": 4
+        },
+        {
+          "id": "1f0c9f7f1a9e6391",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "13523f1aaad180b6",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "7cfa0c3184cffc0d",
+      "title": "Timedoor Projector",
+      "icon": "tempad:timedoor_projector",
+      "subtitle": "A door made of light",
+      "description": [
+        "The door glows, stands for ten seconds and leads to exactly one place. It does not say goodbye.",
+        "",
+        "The &6Timedoor Projector&r takes Vacuum Tubes as well. Write a place on a &eLocation Card&r with a &eTimedoor Marker&r, put the card into the projector and open the door. You can come back through it while it stands."
+      ],
+      "x": 6,
+      "y": 5.5,
+      "dependencies": [
+        "6ba15b61fab26bc3",
+        "1d9e83cb6ce4b234"
+      ],
+      "tasks": [
+        {
+          "id": "3f8da77e7ead9694",
+          "type": "item",
+          "item": "tempad:timedoor_projector"
+        },
+        {
+          "id": "1a144f03aadc668f",
+          "type": "item",
+          "item": "tempad:timedoor_marker"
+        },
+        {
+          "id": "76d09607f7c306ad",
+          "type": "item",
+          "item": "tempad:location_card"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "21954d4710986dcb",
+          "type": "item",
+          "item": "minecraft:ender_pearl",
+          "count": 4
+        },
+        {
+          "id": "1507600357a4deb5",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "4fded3f6363ba93b",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "1e8cd298ef682551",
+      "title": "Tempad",
+      "subtitle": "Every door in one hand",
+      "description": [
+        "The archive wanted to add a warning here. Then it read the list of places you go to on foot.",
+        "",
+        "The &6Tempad&r takes an Electronic Circuit and &eTime Steel&r, which is iron with netherite scrap. It saves the place you stand in and opens a door there from anywhere, in any dimension.",
+        "",
+        "It is the best way to travel in the pack. Everything before it was practice."
+      ],
+      "x": 10,
+      "y": 5.5,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "7cfa0c3184cffc0d",
+        "2eb59dbb52d79a64"
+      ],
+      "tasks": [
+        {
+          "id": "16f4d6db3026debd",
+          "type": "item",
+          "item": "tempad:tempad"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "69f9ea9f08886a18",
+          "type": "item",
+          "item": "tempad:location_card",
+          "count": 8
+        },
+        {
+          "id": "717c27d0d9f8b804",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "6c499f56ef007fe8",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "44491a95b4a3a2a2",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "explorer"
+                }
+              },
+              "minecraft:custom_model_data": 26,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.explorer\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "37281de4be7d52a3",
+      "title": "Time Twister",
+      "subtitle": "Back to a minute ago",
+      "description": [
+        "For everybody who has ever said \"I was just there\". Now you can be.",
+        "",
+        "The &6Time Twister&r keeps a history of where you have been and takes you back along it. Put it into the Tempad, and you can choose the point more exactly."
+      ],
+      "x": 12,
+      "y": 5.5,
+      "optional": true,
+      "dependencies": [
+        "1e8cd298ef682551"
+      ],
+      "tasks": [
+        {
+          "id": "37928aaea0eda653",
+          "type": "item",
+          "item": "tempad:time_twister"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "52a858e371d07ad9",
+          "type": "item",
+          "item": "minecraft:ender_pearl",
+          "count": 8
+        },
+        {
+          "id": "7ea57713a5ea45f2",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "1b7cf9c3ae077ebf",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "26d22eb2bf31380b",
+      "title": "Chronometer",
+      "subtitle": "A faster clock",
+      "description": [
+        "It does the work of the small box, only with better manners.",
+        "",
+        "The &6Chronometer&r replaces the generator and fits into a Curios slot. A &eChronon Battery&r holds more than the cells."
+      ],
+      "x": 12,
+      "y": 7,
+      "optional": true,
+      "dependencies": [
+        "1e8cd298ef682551"
+      ],
+      "tasks": [
+        {
+          "id": "76c0115ec565f58d",
+          "type": "item",
+          "item": "tempad:chronometer"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "58d18ff78491e890",
+          "type": "item",
+          "item": "minecraft:clock"
+        },
+        {
+          "id": "17513a51a2fa709c",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "1c360bbcdd8fbfc4",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "1289c134c5cab9a2",
+      "title": "Teleportation Core",
+      "subtitle": "The expensive part",
+      "description": [
+        "Four pearls, two alloys, gold and a diamond. The archive has seen simpler ways to say \"over there\".",
+        "",
+        "The &6Teleportation Core&r takes &eAtomic Alloy&r. That needs refined obsidian, so your Mekanism line has to stand first."
+      ],
+      "x": 4,
+      "y": 8.5,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "7cde7275c0b66d90"
+      ],
+      "tasks": [
+        {
+          "id": "1027c1af1d3175a9",
+          "type": "item",
+          "item": "mekanism:teleportation_core"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "512c042aa51fa70d",
+          "type": "item",
+          "item": "minecraft:ender_pearl",
+          "count": 4
+        },
+        {
+          "id": "2b72347695017d7a",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "4bab497b6830184d",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "223a9f4ec508aed8",
+      "title": "Teleporter",
+      "icon": "mekanism:teleporter",
+      "subtitle": "A gate for the whole crew",
+      "description": [
+        "A frame you walk through, large enough for two who do not want to wait for each other.",
+        "",
+        "Nine &6Teleporter Frames&r and the &6Teleporter&r make the smallest gate, three blocks wide and four high. Two gates on the &esame frequency&r are connected. Both need power, and far journeys need more."
+      ],
+      "x": 6,
+      "y": 8.5,
+      "size": 1.25,
+      "dependencies": [
+        "1289c134c5cab9a2"
+      ],
+      "tasks": [
+        {
+          "id": "1d315a84d5a3b0c4",
+          "type": "item",
+          "item": "mekanism:teleporter"
+        },
+        {
+          "id": "6f44f66ed1fad9e7",
+          "type": "item",
+          "item": "mekanism:teleporter_frame",
+          "count": 9
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5c1446ba955bf76b",
+          "type": "item",
+          "item": "mekanism:energy_tablet",
+          "count": 4
+        },
+        {
+          "id": "21f3e2e81027e9cd",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "57ad3216b7b39f4b",
+          "type": "fabcore:coins",
+          "coins": 60
+        }
+      ]
+    },
+    {
+      "id": "2729cb45e1f40730",
+      "title": "Portable Teleporter",
+      "subtitle": "To every gate you own",
+      "description": [
+        "Smaller than the gate, and only for the way there. Take something along for the way back, such as this.",
+        "",
+        "The &6Portable Teleporter&r takes you to any Teleporter whose frequency you know. Charge it before you leave."
+      ],
+      "x": 8,
+      "y": 8.5,
+      "shape": "diamond",
+      "dependencies": [
+        "223a9f4ec508aed8"
+      ],
+      "tasks": [
+        {
+          "id": "59c78699719ddb9d",
+          "type": "item",
+          "item": "mekanism:portable_teleporter"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3bbebff04c580a8c",
+          "type": "item",
+          "item": "mekanism:energy_tablet",
+          "count": 4
+        },
+        {
+          "id": "53131aeb2b964abb",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "2829a92038a629b4",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "1a9a32d91cd2472c",
+      "title": "Dislocator",
+      "subtitle": "One place, as often as you like",
+      "description": [
+        "It remembers a single place and takes it seriously.",
+        "",
+        "Sneak and use the &6Dislocator&r to save where you stand, use it again to return. It is made from &eDraconium Dust&r; the chapter &6Draconic Evolution&r has a better one with a list of places."
+      ],
+      "x": 4,
+      "y": 10.5,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "7cde7275c0b66d90"
+      ],
+      "tasks": [
+        {
+          "id": "2eaf0eeb17a37c50",
+          "type": "item",
+          "item": "draconicevolution:dislocator"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "388de49ce80b5990",
+          "type": "item",
+          "item": "minecraft:blaze_powder",
+          "count": 4
+        },
+        {
+          "id": "1c1b8e20813cb051",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "545a3ffab29187f1",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "6244a545bc690efd",
+      "quest": "1da5a52d10838961",
+      "x": 2,
+      "y": 1.25
+    },
+    {
+      "id": "47fc617ab22621f1",
+      "quest": "3cdef1d29f81a9cb",
+      "x": 8,
+      "y": -1
+    },
+    {
+      "id": "279a246daf32c763",
+      "quest": "12eb7b870bb7feb1",
+      "x": 8,
+      "y": 0.75
+    },
+    {
+      "id": "78b4fc00fcb0b024",
+      "quest": "1d9e83cb6ce4b234",
+      "x": 4,
+      "y": 4
+    },
+    {
+      "id": "674c07ab863dc905",
+      "quest": "2eb59dbb52d79a64",
+      "x": 10,
+      "y": 4
+    }
+  ],
+  "images": []
+}

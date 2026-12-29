@@ -62,6 +62,26 @@ The quest book is one of Core RPG - Quests Engine, in `modpack/overrides/config/
 - Claude's choices, **Open** until the user has played it: the list of places (mostly those of the [expeditions](stages.md#expeditions-and-magic)) and creatures, coins and bags, and that Exposure keeps its own recipes, which need iron.
 - **Open:** the camera with shaders, and the chapter in the game.
 
+## Chapters for the larger mods
+
+Fabio's choices (2026-12-29):
+
+- Cult of Azazel, Wrath of Paimon, Holyhell and Remnants: Roguelite Dungeons have no chapters. They are branches of The Hunt.
+- Farmer's Delight and Spice of Life: Onion share the chapter Cooking.
+- RFTools and Tempad belong to the wider chapter Getting Around, about every way to travel.
+- Draconic Evolution has its own chapter in the group "Tech".
+- Create with Aeronautics is one large chapter and completely optional.
+
+Claude's choices, **Open** until the user has played them:
+
+- The new branches of The Hunt are on the left. "List Complete" does not need them, so no gate and no talisman waits for them.
+- Paimon counts whether he is killed or spared. The kill comes from `kubejs/server_scripts/hunt.js`, because his death scene is longer than the time in which the game remembers who hit him. Riftglass needs his death, so its quest is optional.
+- Cooking counts dishes the way Onion does: 1, 4, 8 and 14 different dishes for 3, 12, 24 and 42 points.
+- The doors to elsewhere follow the stages their recipes have (see `rftools.js`, `tempad.js`).
+- Draconic Evolution says in its first quest that the generator and the reactor are missing. The stabilized spawner has no recipe and no quest.
+- Create uses the advancements of Create, Aeronautics, Simulated, Gadgets & Gizmos, Let it Walk and Loconautics. Rock & Stone is left out, because the pack has its own ore veins.
+- FTB Essentials gives every player `/home`, `/back`, `/tpa` and `/rtp`. That undercuts Getting Around; the commands are unchanged.
+
 ## Fargo's Talismans
 
 - One chapter in the group Magic with every talisman of the mod: the bases, 57 talismans, 8 Forces, 4 Souls. It ends with the Soul of Dimensions, which is required (the user, 2026-12-29): the phase Landing of the Orbital Anchor asks to see one and does not use it up, so one for each Anchor is enough, see [stages.md](stages.md).

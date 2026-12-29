@@ -1,0 +1,3181 @@
+{
+  "id": "create",
+  "title": "Create",
+  "icon": "create:cogwheel",
+  "subtitle": [
+    "It turns, it drives, it flies"
+  ],
+  "group": "79022b624e8d35ab",
+  "quests": [
+    {
+      "id": "743ef8500eefdef4",
+      "title": "Create",
+      "icon": "create:cogwheel",
+      "subtitle": "It turns",
+      "description": [
+        "Before there was power in cables, there was a shaft, and somebody who turned it. The archive keeps a warm place for this technology.",
+        "",
+        "Everything here is &eoptional&r. No stage of the factory waits for it. Whoever begins usually does not stop, so this is also a warning.",
+        "",
+        "The middle line leads through the three ages: andesite, brass, clockwork. Above it run the &6trains&r. Below it are the &6packages&r, then things that &6drive and fly&r, and at the bottom machines that &6walk&r. Hold &eW&r over an item to see it work."
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "tasks": [
+        {
+          "id": "77a7e448682c714a",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4bad9da5c9254070",
+          "type": "item",
+          "item": "minecraft:andesite",
+          "count": 32
+        },
+        {
+          "id": "6ca0495ced91be38",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "25c9681575c358bd",
+      "title": "Andesite Alloy",
+      "icon": "create:andesite_alloy",
+      "subtitle": "Stone with a little metal",
+      "description": [
+        "The cheapest alloy on the list and the one that holds everything together. The crew list had somebody like this.",
+        "",
+        "Andesite and iron nuggets, or zinc nuggets, make &6Andesite Alloy&r. Make more than you think."
+      ],
+      "x": 2,
+      "dependencies": [
+        "743ef8500eefdef4"
+      ],
+      "tasks": [
+        {
+          "id": "5eee76606ac076e2",
+          "type": "advancement",
+          "icon": "create:andesite_alloy",
+          "title": "Obtain Andesite Alloy",
+          "advancement": "create:andesite_alloy"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "207fd46de498eac8",
+          "type": "item",
+          "item": "minecraft:iron_nugget",
+          "count": 16
+        },
+        {
+          "id": "36614f538232adac",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "20cb2a1e4b17dc56",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "61fa68678e7f3209",
+      "title": "Kitted Out",
+      "icon": "create:goggles",
+      "subtitle": "See what is wrong",
+      "description": [
+        "Two glasses on a strap, and suddenly the machine talks. It mostly complains.",
+        "",
+        "Wear the &6Engineer's Goggles&r and hold a &6Wrench&r. With the goggles you read speed and &estress&r on any part. The wrench turns parts, and sneaking with it picks them up."
+      ],
+      "x": 2,
+      "y": -1.75,
+      "optional": true,
+      "dependencies": [
+        "25c9681575c358bd"
+      ],
+      "tasks": [
+        {
+          "id": "316af2c9efa0868a",
+          "type": "advancement",
+          "icon": "create:goggles",
+          "title": "Equip goggles and wrench",
+          "advancement": "create:wrench_goggles"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2c7d430eb8db1819",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "3dac3731163f3d04",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "3c1a0e414853ab0a",
+      "title": "Water Wheel",
+      "icon": "create:water_wheel",
+      "subtitle": "The river pays",
+      "description": [
+        "It works day and night and has never asked for a holiday. Your ancestors built cities beside it.",
+        "",
+        "Put a &6Water Wheel&r into flowing water. It gives a slow, steady turn. A bigger one gives more."
+      ],
+      "x": 2,
+      "y": 1.75,
+      "dependencies": [
+        "25c9681575c358bd"
+      ],
+      "tasks": [
+        {
+          "id": "21e43a9a66f9957a",
+          "type": "advancement",
+          "icon": "create:water_wheel",
+          "title": "Turn a Water Wheel",
+          "advancement": "create:water_wheel"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7d38a96743bab0f7",
+          "type": "item",
+          "item": "create:shaft",
+          "count": 8
+        },
+        {
+          "id": "76c0bf594370c1aa",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "59868c1bee53863b",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "276bfc7c9a111e4f",
+      "title": "Andesite Casing",
+      "icon": "create:andesite_casing",
+      "subtitle": "The first age",
+      "description": [
+        "Alloy pressed onto wood without bark. The archive has several thousand pages on machine housings, and this is the first line.",
+        "",
+        "Use Andesite Alloy on a &estripped log&r to make &6Andesite Casing&r. Most machines of this age begin with it."
+      ],
+      "x": 4,
+      "shape": "diamond",
+      "dependencies": [
+        "25c9681575c358bd"
+      ],
+      "tasks": [
+        {
+          "id": "3f0320f4b71e3797",
+          "type": "advancement",
+          "icon": "create:andesite_casing",
+          "title": "Make Andesite Casing",
+          "advancement": "create:andesite_casing"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "53d93a78cf51a40f",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "4a46511a1c475a79",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "1b6fd9be7ecb362b",
+      "title": "Shifting Gears",
+      "icon": "create:large_cogwheel",
+      "subtitle": "Large on small",
+      "description": [
+        "A large wheel turns a small one twice as fast. From this sentence follows roughly half of history.",
+        "",
+        "Connect a &elarge cogwheel&r with a &esmall one&r. Speed doubles and so does the stress. Too much stress, and everything stands still."
+      ],
+      "x": 4,
+      "y": 1.75,
+      "dependencies": [
+        "3c1a0e414853ab0a"
+      ],
+      "tasks": [
+        {
+          "id": "55bb02eae5dfa40f",
+          "type": "advancement",
+          "icon": "create:large_cogwheel",
+          "title": "Connect large and small",
+          "advancement": "create:shifting_gears"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7a44066347c37e64",
+          "type": "item",
+          "item": "create:cogwheel",
+          "count": 8
+        },
+        {
+          "id": "551b5df3aa6090b2",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "7da3b3dd5a9d15da",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "26f2386322dade0b",
+      "title": "A Mild Breeze",
+      "icon": "create:windmill_bearing",
+      "subtitle": "Sails on a bearing",
+      "description": [
+        "The higher part of the landscape finally does something.",
+        "",
+        "Glue sails or wool to a &6Windmill Bearing&r and start it. Eight sails are the least, 128 are the best."
+      ],
+      "x": 6,
+      "y": 1.75,
+      "dependencies": [
+        "1b6fd9be7ecb362b"
+      ],
+      "tasks": [
+        {
+          "id": "5bff9c2b403b7873",
+          "type": "advancement",
+          "icon": "create:windmill_bearing",
+          "title": "Turn a windmill",
+          "advancement": "create:windmill"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4319e873a7cf2d90",
+          "type": "item",
+          "item": "create:white_sail",
+          "count": 8
+        },
+        {
+          "id": "389bea0172244ec8",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "372d67a1176f8c2b",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "193516dfedd58eca",
+      "title": "Millstone",
+      "icon": "create:millstone",
+      "subtitle": "It grinds slowly",
+      "description": [
+        "Grain, bones, gravel, ore. The stone does not ask.",
+        "",
+        "Drive a &6Millstone&r from below or from the side and throw something in. It is the first machine that works while you are away."
+      ],
+      "x": 6,
+      "dependencies": [
+        "276bfc7c9a111e4f"
+      ],
+      "tasks": [
+        {
+          "id": "5235726f0edd2710",
+          "type": "advancement",
+          "icon": "create:millstone",
+          "title": "Grind something",
+          "advancement": "create:millstone"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2fc06482fab0a5a1",
+          "type": "item",
+          "item": "minecraft:wheat",
+          "count": 16
+        },
+        {
+          "id": "6e77958ffb71b0f1",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "4fbff3bc90101493",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "79c837e01a2310ea",
+      "title": "Kelp Drive",
+      "icon": "create:belt_connector",
+      "subtitle": "Things that move along",
+      "description": [
+        "The first conveyor belt on this planet. The archive had expected a small ceremony.",
+        "",
+        "Use a &6Mechanical Belt&r on two shafts. It carries items, animals and careless people."
+      ],
+      "x": 6,
+      "y": -1.75,
+      "dependencies": [
+        "276bfc7c9a111e4f"
+      ],
+      "tasks": [
+        {
+          "id": "2cb46352b0a5bf43",
+          "type": "advancement",
+          "icon": "create:belt_connector",
+          "title": "Connect two shafts with a belt",
+          "advancement": "create:belt"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "76d4951d9a8834c3",
+          "type": "item",
+          "item": "minecraft:dried_kelp",
+          "count": 16
+        },
+        {
+          "id": "644add823acefa5e",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "1558bf8974bb036f",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "242474d6636eea38",
+      "title": "Funnel",
+      "icon": "create:andesite_funnel",
+      "subtitle": "In here, out there",
+      "description": [
+        "Flaps like at the airport. Your ancestors stood beside such flaps and waited for their trousers.",
+        "",
+        "Put a &6Funnel&r on a chest or a machine beside the belt. It takes items out or puts them in, and the wrench turns it around."
+      ],
+      "x": 8,
+      "y": -1.75,
+      "dependencies": [
+        "79c837e01a2310ea"
+      ],
+      "tasks": [
+        {
+          "id": "27dc63f39d8eabf2",
+          "type": "advancement",
+          "icon": "create:andesite_funnel",
+          "title": "Move items with a funnel",
+          "advancement": "create:funnel"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6b2e1d69244f5e06",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "62b309ce78b9508b",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "4b1c652b9b764acb",
+      "title": "Mechanical Press",
+      "icon": "create:mechanical_press",
+      "subtitle": "Flat is also a shape",
+      "description": [
+        "The advancement for this is called \"Bonk\". The archive has nothing to add.",
+        "",
+        "The &6Mechanical Press&r stamps ingots into sheets, on a belt or a depot. Over a &6Basin&r it packs many items into one."
+      ],
+      "x": 8,
+      "dependencies": [
+        "193516dfedd58eca"
+      ],
+      "tasks": [
+        {
+          "id": "40f381f144b1bbfa",
+          "type": "advancement",
+          "icon": "create:mechanical_press",
+          "title": "Press a sheet",
+          "advancement": "create:mechanical_press"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "766aa2e0f05cf369",
+          "type": "item",
+          "item": "minecraft:iron_ingot",
+          "count": 8
+        },
+        {
+          "id": "1ee48ccc75b9cc73",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "26b8af20a242c7bc",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "5709ad676fa91cf4",
+      "title": "Mechanical Mixer",
+      "icon": "create:mechanical_mixer",
+      "subtitle": "Round and round",
+      "description": [
+        "Somebody has to stir. It has been agreed that it will not be you.",
+        "",
+        "Set a &6Mechanical Mixer&r above a Basin, with one block of space between them. It mixes what the basin holds, and the wheel on it wants speed."
+      ],
+      "x": 10,
+      "dependencies": [
+        "4b1c652b9b764acb"
+      ],
+      "tasks": [
+        {
+          "id": "34ae48482d5f8386",
+          "type": "advancement",
+          "icon": "create:mechanical_mixer",
+          "title": "Mix something",
+          "advancement": "create:mechanical_mixer"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "369418f601950e2f",
+          "type": "item",
+          "item": "create:basin"
+        },
+        {
+          "id": "2be8d62029fb781f",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "4f3cb0a315df82fe",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "7447be5ef7ea9c30",
+      "title": "Encased Fan",
+      "icon": "create:encased_fan",
+      "subtitle": "Wind, with a direction",
+      "description": [
+        "It blows, or it sucks. Everything else depends on what stands in front of it.",
+        "",
+        "An &6Encased Fan&r with rotation moves items and people. A second quest shows what the wind is good for."
+      ],
+      "x": 10,
+      "y": -1.75,
+      "dependencies": [
+        "4b1c652b9b764acb"
+      ],
+      "tasks": [
+        {
+          "id": "452c80f88b8c64bd",
+          "type": "advancement",
+          "icon": "create:encased_fan",
+          "title": "Power a fan",
+          "advancement": "create:encased_fan"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "507623e00c1cc8f0",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "393dde783f1595d6",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "7dd40209568b3d8c",
+      "title": "Wind with a Purpose",
+      "icon": "create:encased_fan",
+      "subtitle": "Water, fire, lava, souls",
+      "description": [
+        "A stream of air through lava is an oven. Safety regulations do not mention it, which was taken as permission.",
+        "",
+        "Place something in front of the fan: &ewater&r washes, &efire&r smokes, &elava&r smelts, &esoul fire&r haunts. Whatever lies in the wind is changed, whole stacks of it."
+      ],
+      "x": 12,
+      "y": -1.75,
+      "dependencies": [
+        "7447be5ef7ea9c30"
+      ],
+      "tasks": [
+        {
+          "id": "257804bf2bf68939",
+          "type": "advancement",
+          "icon": "create:encased_fan",
+          "title": "Process items with a fan",
+          "advancement": "create:fan_processing"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "43ec5a9b4f9e9615",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "218fb6e57fe678a7",
+          "type": "fabcore:coins",
+          "coins": 30
+        },
+        {
+          "id": "1b6c82d8371831d8",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "mechanic"
+                }
+              },
+              "minecraft:custom_model_data": 17,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.mechanic_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "546d812944d10e3d",
+      "title": "Blaze Burner",
+      "icon": "create:blaze_burner",
+      "subtitle": "It has a face",
+      "description": [
+        "A Blaze in a cage. It looks content as long as it is fed. The archive has known captains like this.",
+        "",
+        "Catch a &eBlaze&r with an empty &6Blaze Burner&r. Under a Basin it heats the mixer when you give it fuel."
+      ],
+      "x": 12,
+      "dependencies": [
+        "5709ad676fa91cf4"
+      ],
+      "tasks": [
+        {
+          "id": "173969f01526a41b",
+          "type": "advancement",
+          "icon": "create:blaze_burner",
+          "title": "Obtain a Blaze Burner",
+          "advancement": "create:burner"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2eeb56cb115154e3",
+          "type": "item",
+          "item": "minecraft:coal",
+          "count": 32
+        },
+        {
+          "id": "4d08e3417953386e",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "27594c9fedf5c0a4",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "5a4fe86b0bd068c9",
+      "title": "Brass",
+      "icon": "create:brass_ingot",
+      "subtitle": "Copper that got serious",
+      "description": [
+        "Copper and zinc, heated and stirred. The alloy of bells, trumpets and door handles of important people.",
+        "",
+        "Mix &ecopper&r and &ezinc&r in a heated Basin. The factory's own line makes brass as well, but this one has a face underneath it."
+      ],
+      "x": 14,
+      "dependencies": [
+        "546d812944d10e3d",
+        "1e78fb1f1e433831"
+      ],
+      "tasks": [
+        {
+          "id": "10cbd27738149908",
+          "type": "advancement",
+          "icon": "create:brass_ingot",
+          "title": "Mix brass",
+          "advancement": "create:brass"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "121a8ca886aaa316",
+          "type": "item",
+          "item": "minecraft:copper_ingot",
+          "count": 16
+        },
+        {
+          "id": "285ed08485bc605e",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "148e117a282b766b",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "5a14e08757c897c4",
+      "title": "Brass Casing",
+      "icon": "create:brass_casing",
+      "subtitle": "The second age",
+      "description": [
+        "The wood is the same as before. It only feels more expensive.",
+        "",
+        "Use brass on a stripped log for &6Brass Casing&r. From here on machines can count, sort and wait."
+      ],
+      "x": 16,
+      "shape": "diamond",
+      "dependencies": [
+        "5a4fe86b0bd068c9"
+      ],
+      "tasks": [
+        {
+          "id": "30b56b88237baffa",
+          "type": "advancement",
+          "icon": "create:brass_casing",
+          "title": "Make Brass Casing",
+          "advancement": "create:brass_casing"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3566265d98a5abeb",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "1f8060b34d4825c8",
+          "type": "fabcore:coins",
+          "coins": 30
+        },
+        {
+          "id": "71e35fc5b27d4f70",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "mechanic"
+                }
+              },
+              "minecraft:custom_model_data": 17,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.mechanic_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "5b22d11662b59610",
+      "title": "Rose Quartz",
+      "icon": "create:polished_rose_quartz",
+      "subtitle": "It wants to be polished",
+      "description": [
+        "Redstone in quartz, rubbed until it glows. The archive has checked: it is not magic, it only looks pleased.",
+        "",
+        "Craft &6Rose Quartz&r and polish it with sandpaper. With an iron sheet it becomes an &eElectron Tube&r, which every clever machine of this age asks for."
+      ],
+      "x": 18,
+      "dependencies": [
+        "5a14e08757c897c4"
+      ],
+      "tasks": [
+        {
+          "id": "47a6602c204d10d9",
+          "type": "advancement",
+          "icon": "create:polished_rose_quartz",
+          "title": "Polish Rose Quartz",
+          "advancement": "create:rose_quartz"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "20f8308b297c4140",
+          "type": "item",
+          "item": "create:sand_paper"
+        },
+        {
+          "id": "41a694cdba055bfc",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "676b1437d01fcd59",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "60ff63c0890a5a4d",
+      "title": "Deployer",
+      "icon": "create:deployer",
+      "subtitle": "A hand without a person",
+      "description": [
+        "It does what a hand does: places, uses, hits. It has your patience and none of your opinions.",
+        "",
+        "Power a &6Deployer&r and give it an item. It uses it on whatever lies in front of it."
+      ],
+      "x": 20,
+      "dependencies": [
+        "5b22d11662b59610"
+      ],
+      "tasks": [
+        {
+          "id": "112a7acd76b5b030",
+          "type": "advancement",
+          "icon": "create:deployer",
+          "title": "Power a Deployer",
+          "advancement": "create:deployer"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "29989aed81de3231",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "4ec577953c33cba9",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "5c58105759f6cf2e",
+      "title": "Precision Mechanism",
+      "icon": "create:precision_mechanism",
+      "subtitle": "Five times around",
+      "description": [
+        "Gold, cogwheels, nuggets, five rounds. Sometimes something else comes out at the end, and then the line did it on purpose, says the line.",
+        "",
+        "Send a golden sheet past &ethree Deployers&r, five times: cogwheel, large cogwheel, iron nugget. The &6Precision Mechanism&r belongs in the best machines. A loop of belts does the walking."
+      ],
+      "x": 22,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "60ff63c0890a5a4d"
+      ],
+      "tasks": [
+        {
+          "id": "2a6147dfb10d5022",
+          "type": "advancement",
+          "icon": "create:precision_mechanism",
+          "title": "Assemble a Precision Mechanism",
+          "advancement": "create:precision_mechanism"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "10fe998a5a9e06e0",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "1968d42dddcca618",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "234c07e0aaef4139",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "mechanic"
+                }
+              },
+              "minecraft:custom_model_data": 18,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.mechanic_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "1ba6f6283d9598a2",
+      "title": "Mechanical Arm",
+      "icon": "create:mechanical_arm",
+      "subtitle": "It never misses",
+      "description": [
+        "It takes from here, puts there, and looks busy in between. The perfect employee, except at parties.",
+        "",
+        "Choose inputs and outputs with the &6Mechanical Arm&r in your hand, then place it. It also feeds Blaze Burners."
+      ],
+      "x": 24,
+      "dependencies": [
+        "5c58105759f6cf2e"
+      ],
+      "tasks": [
+        {
+          "id": "62e608cc6a0e2a5d",
+          "type": "advancement",
+          "icon": "create:mechanical_arm",
+          "title": "Move an item with an arm",
+          "advancement": "create:mechanical_arm"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "11cf87f492d934da",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "6fe2900d63c38b77",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "11faf0f9ede84cf8",
+      "title": "Mechanical Crafters",
+      "icon": "create:mechanical_crafter",
+      "subtitle": "A workbench of any size",
+      "description": [
+        "A recipe with 25 fields does not fit on a table. This is not the table's fault.",
+        "",
+        "Place &6Mechanical Crafters&r as a wall, one for each field, and point their arrows with the wrench to one exit."
+      ],
+      "x": 24,
+      "y": -1.75,
+      "dependencies": [
+        "5c58105759f6cf2e"
+      ],
+      "tasks": [
+        {
+          "id": "5149260f3285fb43",
+          "type": "advancement",
+          "icon": "create:mechanical_crafter",
+          "title": "Power Mechanical Crafters",
+          "advancement": "create:mechanical_crafter"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "11d495b7deec3878",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "4d4ac532b0d60245",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "2a47df763d0b9350",
+      "title": "Crushing Wheels",
+      "icon": "create:crushing_wheel",
+      "subtitle": "Keep your hands away",
+      "description": [
+        "Two wheels that turn towards each other. The archive will not describe the test with the melon.",
+        "",
+        "Built in Mechanical Crafters. Place a pair of &6Crushing Wheels&r with one block between them, turning inwards. They crush ore with a bonus and do the same with everything that falls in."
+      ],
+      "x": 26,
+      "y": -1.75,
+      "dependencies": [
+        "11faf0f9ede84cf8"
+      ],
+      "tasks": [
+        {
+          "id": "60c5f13cdd4bbaed",
+          "type": "advancement",
+          "icon": "create:crushing_wheel",
+          "title": "Power Crushing Wheels",
+          "advancement": "create:crushing_wheel"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "104753224b3cf402",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "39b5c675c70ec7d8",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "45eea15aaa7be641",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "mechanic"
+                }
+              },
+              "minecraft:custom_model_data": 18,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.mechanic_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "651223baeabcf8a4",
+      "title": "Contraption o'Clock",
+      "icon": "create:clockwork_bearing",
+      "subtitle": "It is always on time",
+      "description": [
+        "A tower, two hands and a bearing that knows the hour. Somebody will be late anyway.",
+        "",
+        "Build two hands on a &6Clockwork Bearing&r and start it. It shows the real time of the day."
+      ],
+      "x": 24,
+      "y": 1.75,
+      "optional": true,
+      "dependencies": [
+        "5c58105759f6cf2e"
+      ],
+      "tasks": [
+        {
+          "id": "72413ad21b3498ea",
+          "type": "advancement",
+          "icon": "create:clockwork_bearing",
+          "title": "Start a clock",
+          "advancement": "create:clockwork_bearing"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1a43959f07740183",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "145820b8a9da63c7",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "7631928fd915ad61",
+      "title": "Super Glue",
+      "icon": "create:super_glue",
+      "subtitle": "Now it is one thing",
+      "description": [
+        "The label says that it holds everything. The archive has tested this on a door and a colleague.",
+        "",
+        "Mark an area with &6Super Glue&r, and its blocks move together."
+      ],
+      "x": 8,
+      "y": 1.75,
+      "dependencies": [
+        "276bfc7c9a111e4f"
+      ],
+      "tasks": [
+        {
+          "id": "278230780fb5e5ff",
+          "type": "advancement",
+          "icon": "create:super_glue",
+          "title": "Glue blocks together",
+          "advancement": "create:super_glue"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "16fc52559bd7ad99",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "4c5752e9900ec235",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "6704f2633ce4e5c6",
+      "title": "Moving with Purpose",
+      "icon": "create:mechanical_drill",
+      "subtitle": "A drill that goes to work",
+      "description": [
+        "Drills, saws and harvesters work while they move. You can walk behind and call it supervision.",
+        "",
+        "Glue &6drills, saws or harvesters&r to something that moves, such as a piston, a bearing or a minecart, and start it."
+      ],
+      "x": 10,
+      "y": 1.75,
+      "dependencies": [
+        "7631928fd915ad61"
+      ],
+      "tasks": [
+        {
+          "id": "766f55017685e528",
+          "type": "advancement",
+          "icon": "create:mechanical_drill",
+          "title": "Start a contraption with tools",
+          "advancement": "create:contraption_actors"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2556d2b6ff064b13",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "2d4a93f4a6590d44",
+          "type": "fabcore:coins",
+          "coins": 30
+        },
+        {
+          "id": "51070d2bec3c3690",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:commonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "builder"
+                }
+              },
+              "minecraft:custom_model_data": 19,
+              "minecraft:item_name": "{\"color\":\"#b9a98c\",\"translate\":\"item.fabcraft.loot_bag.builder\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "5a45a873b330c553",
+      "title": "Copper Casing",
+      "icon": "create:copper_casing",
+      "subtitle": "The wet age",
+      "description": [
+        "Between the first age and the second there is a side door, and it leaks.",
+        "",
+        "Use copper on a stripped log for &6Copper Casing&r. Pumps, pipes and everything else for fluids starts here."
+      ],
+      "x": 12,
+      "y": 3,
+      "dependencies": [
+        "5709ad676fa91cf4"
+      ],
+      "tasks": [
+        {
+          "id": "3e7b59e142ac37e8",
+          "type": "advancement",
+          "icon": "create:copper_casing",
+          "title": "Make Copper Casing",
+          "advancement": "create:copper_casing"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4296dd66642bfea3",
+          "type": "item",
+          "item": "create:fluid_pipe",
+          "count": 8
+        },
+        {
+          "id": "23fd013400d16624",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "6bace18d64a715d3",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "5ff273d6603106ad",
+      "title": "Spout",
+      "icon": "create:spout",
+      "subtitle": "It fills",
+      "description": [
+        "A precise machine that pours honey on things. Progress has many faces.",
+        "",
+        "A &6Spout&r fills what passes below it: buckets, bottles, burners, bread."
+      ],
+      "x": 14,
+      "y": 2.25,
+      "dependencies": [
+        "5a45a873b330c553"
+      ],
+      "tasks": [
+        {
+          "id": "1fcb410865a1efe0",
+          "type": "advancement",
+          "icon": "create:spout",
+          "title": "Fill an item",
+          "advancement": "create:spout"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1b421cd8679c43de",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "5c9295a54b68ab3b",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "213b7e815ba39424",
+      "title": "Item Drain",
+      "icon": "create:item_drain",
+      "subtitle": "It empties",
+      "description": [
+        "The opposite of the Spout. Side by side they can keep each other busy forever.",
+        "",
+        "Let a filled bucket roll over an &6Item Drain&r. The fluid stays, the bucket goes on."
+      ],
+      "x": 14,
+      "y": 3.75,
+      "dependencies": [
+        "5a45a873b330c553"
+      ],
+      "tasks": [
+        {
+          "id": "4702a6b7cc9666c1",
+          "type": "advancement",
+          "icon": "create:item_drain",
+          "title": "Empty an item",
+          "advancement": "create:drain"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "380d76d66b2cedc4",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "2d78ee6ca67a5525",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "1c2b6d1c782ed1f7",
+      "title": "Hose Pulley",
+      "icon": "create:hose_pulley",
+      "subtitle": "The sea on a rope",
+      "description": [
+        "It drinks lakes. For very large lakes it stops counting, and so did the archive.",
+        "",
+        "Lower a &6Hose Pulley&r into water or lava and connect a pump. From &e10,000 blocks&r on, the source never runs dry."
+      ],
+      "x": 16,
+      "y": 3.75,
+      "dependencies": [
+        "213b7e815ba39424"
+      ],
+      "tasks": [
+        {
+          "id": "619ec5235874be16",
+          "type": "advancement",
+          "icon": "create:hose_pulley",
+          "title": "Pump with a Hose Pulley",
+          "advancement": "create:hose_pulley"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4e0d3a282c8d9a59",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "20019eaedce0b522",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "1bb21947d08a3eb0",
+      "title": "Steam Engine",
+      "icon": "create:steam_engine",
+      "subtitle": "Full steam",
+      "description": [
+        "Water, fire and a tank under pressure. Your ancestors changed the world with it and coughed for a hundred years.",
+        "",
+        "Build a boiler from &6Fluid Tanks&r, heat it with Blaze Burners, give it water and put &6Steam Engines&r on its sides. It is the strongest drive in this chapter."
+      ],
+      "x": 16,
+      "y": 2.25,
+      "size": 1.25,
+      "dependencies": [
+        "5ff273d6603106ad"
+      ],
+      "tasks": [
+        {
+          "id": "15c9ced8b6ab38af",
+          "type": "advancement",
+          "icon": "create:steam_engine",
+          "title": "Turn a shaft with steam",
+          "advancement": "create:steam_engine"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "374afa573f7da431",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "4d8b449725290fd7",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "3f12d1758d499e24",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "mechanic"
+                }
+              },
+              "minecraft:custom_model_data": 18,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.mechanic_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "409de7ea433b4777",
+      "title": "Diving Gear",
+      "icon": "create:copper_diving_helmet",
+      "subtitle": "Ready for the depths",
+      "description": [
+        "A copper helmet and a tank of air on your back. It is heavy, and under water that is the idea.",
+        "",
+        "Wear the &6Diving Helmet&r and a filled &6Copper Backtank&r in water. The backtank fills itself when a shaft turns it."
+      ],
+      "x": 18,
+      "y": 2.25,
+      "optional": true,
+      "dependencies": [
+        "1bb21947d08a3eb0"
+      ],
+      "tasks": [
+        {
+          "id": "4e5d26dc225b9319",
+          "type": "advancement",
+          "icon": "create:copper_diving_helmet",
+          "title": "Dive with the equipment",
+          "advancement": "create:diving_suit"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5b774622b55593b6",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "330c52fb7baac00b",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "1616f3a9ea4a5ccb",
+      "title": "Cardboard",
+      "icon": "create:cardboard",
+      "subtitle": "The third great invention",
+      "description": [
+        "After fire and the wheel. The archive will not discuss the order.",
+        "",
+        "Press pulp of paper, bamboo or plants into &6Cardboard&r. Packages are made of it."
+      ],
+      "x": 18,
+      "y": 5.5,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "5a14e08757c897c4"
+      ],
+      "tasks": [
+        {
+          "id": "4df9cd5b6bd93404",
+          "type": "advancement",
+          "icon": "create:cardboard",
+          "title": "Obtain Cardboard",
+          "advancement": "create:cardboard"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3669d0f99d69dbeb",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "1243ce473cab100b",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "4acaa405e5b208bb",
+      "title": "Packager",
+      "icon": "create:packager",
+      "subtitle": "Everything in a box",
+      "description": [
+        "It puts things into boxes, and it takes them out again. Whole industries were built on this.",
+        "",
+        "Place a &6Packager&r on a chest. With a signal it packs what is inside, and an address sends the box where it belongs."
+      ],
+      "x": 20,
+      "y": 5.5,
+      "dependencies": [
+        "1616f3a9ea4a5ccb"
+      ],
+      "tasks": [
+        {
+          "id": "1783c0762b0ae41a",
+          "type": "advancement",
+          "icon": "create:packager",
+          "title": "Pack a package",
+          "advancement": "create:packager"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4bedc24a65ccba18",
+          "type": "item",
+          "item": "create:cardboard",
+          "count": 16
+        },
+        {
+          "id": "45c1a1a61fb3ef20",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "57a977bf96470bc9",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "185f9047475855b9",
+      "title": "Frogport",
+      "icon": "create:package_frogport",
+      "subtitle": "The hungry kind",
+      "description": [
+        "A frog that eats parcels off a chain. The archive has read the report twice and it says the same both times.",
+        "",
+        "Connect &6Chain Conveyors&r and give each place a &6Frogport&r with an address. It catches the packages that carry it."
+      ],
+      "x": 22,
+      "y": 5.5,
+      "dependencies": [
+        "4acaa405e5b208bb"
+      ],
+      "tasks": [
+        {
+          "id": "3dda06836fd0ecbc",
+          "type": "advancement",
+          "icon": "create:package_frogport",
+          "title": "Catch a package",
+          "advancement": "create:frogport"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "184d4d066938ee57",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "76af84f278b6a742",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "34f30c5d007aa009",
+      "title": "Stock Ticker",
+      "icon": "create:stock_ticker",
+      "subtitle": "Order up",
+      "description": [
+        "Somebody has to sit at the counter. Anybody who does not run away will do.",
+        "",
+        "Link your stock with &6Stock Links&r, seat a creature or a Blaze Burner behind the &6Stock Ticker&r and order from everything you own."
+      ],
+      "x": 24,
+      "y": 5.5,
+      "dependencies": [
+        "185f9047475855b9"
+      ],
+      "tasks": [
+        {
+          "id": "4f4902adcad00866",
+          "type": "advancement",
+          "icon": "create:stock_ticker",
+          "title": "Make an order",
+          "advancement": "create:stock_ticker"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "27ba58515c404170",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "2c09085b60dd8b15",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "4c8abdbbb0918db9",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "network"
+                }
+              },
+              "minecraft:custom_model_data": 12,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.network_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "56b3a844d33e3fb1",
+      "title": "Factory Gauge",
+      "icon": "create:factory_gauge",
+      "subtitle": "It orders for you",
+      "description": [
+        "The gauge notices that something is missing and has it made. The archive sees itself in this device.",
+        "",
+        "Put a &6Factory Gauge&r on the wall, choose an item and a number, and connect the gauges of its ingredients."
+      ],
+      "x": 26,
+      "y": 5.5,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "34f30c5d007aa009"
+      ],
+      "tasks": [
+        {
+          "id": "62222410eca40aab",
+          "type": "advancement",
+          "icon": "create:factory_gauge",
+          "title": "Request a package with gauges",
+          "advancement": "create:factory_gauge"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5c9cc41a9560e280",
+          "type": "xp",
+          "xp": 120
+        },
+        {
+          "id": "19cd7447e725f86a",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "66d1568d1f2eae69",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:legendarylootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "network"
+                }
+              },
+              "minecraft:custom_model_data": 13,
+              "minecraft:item_name": "{\"color\":\"#ffb627\",\"translate\":\"item.fabcraft.loot_bag.network_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "3cc39b35339dd56b",
+      "title": "Sturdy Sheet",
+      "icon": "create:sturdy_sheet",
+      "subtitle": "Obsidian, twice pressed",
+      "description": [
+        "Obsidian to dust, dust with lava, then the press, two times. It is called sturdy, and for once a name says it.",
+        "",
+        "Assemble a &6Sturdy Sheet&r from Powdered Obsidian with a Spout and a press."
+      ],
+      "x": 14,
+      "y": -4.5,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "5a14e08757c897c4"
+      ],
+      "tasks": [
+        {
+          "id": "46cd064fbd08b065",
+          "type": "advancement",
+          "icon": "create:sturdy_sheet",
+          "title": "Assemble a Sturdy Sheet",
+          "advancement": "create:sturdy_sheet"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4c79df27d0e8a92c",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "5a305e618a35f31a",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "62668980dace9fa8",
+      "title": "Train Casing",
+      "icon": "create:railway_casing",
+      "subtitle": "The age of the railway",
+      "description": [
+        "Our ancestors measured their greatness in rails for a while. The archive has the timetables. They were optimistic.",
+        "",
+        "Use a Sturdy Sheet on Brass Casing to make &6Train Casing&r."
+      ],
+      "x": 16,
+      "y": -4.5,
+      "shape": "diamond",
+      "dependencies": [
+        "3cc39b35339dd56b"
+      ],
+      "tasks": [
+        {
+          "id": "5d8ca9ced860ea7c",
+          "type": "advancement",
+          "icon": "create:railway_casing",
+          "title": "Make Train Casing",
+          "advancement": "create:train_casing_00"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7c7615524d88b6ea",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "2887bde03f020734",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "1bfc1f961c2ab0f9",
+      "title": "Train Tracks",
+      "icon": "create:track",
+      "subtitle": "The way itself",
+      "description": [
+        "The train is the easy part. This is the other one.",
+        "",
+        "Assemble &6Train Tracks&r from stone slabs and nuggets. Click one end and then the other: curves and slopes lay themselves, as long as you carry enough."
+      ],
+      "x": 18,
+      "y": -4.5,
+      "dependencies": [
+        "62668980dace9fa8"
+      ],
+      "tasks": [
+        {
+          "id": "7f341ac47e403d6d",
+          "type": "advancement",
+          "icon": "create:track",
+          "title": "Obtain Train Tracks",
+          "advancement": "create:track_0"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3234519182e56ce0",
+          "type": "item",
+          "item": "create:track",
+          "count": 32
+        },
+        {
+          "id": "2fb9207c35453ac9",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "7e3943d283e18369",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "3cdef1d29f81a9cb",
+      "title": "All Aboard",
+      "icon": "create:controls",
+      "subtitle": "Your first train",
+      "description": [
+        "It has a front, a back and a schedule that nobody has written yet.",
+        "",
+        "Place a &6Station&r on the track, enter assembly mode, set bogeys, build on them and glue it. &6Train Controls&r go to the driver's place."
+      ],
+      "x": 20,
+      "y": -4.5,
+      "size": 1.5,
+      "dependencies": [
+        "1bfc1f961c2ab0f9"
+      ],
+      "tasks": [
+        {
+          "id": "6b5fe4b15959f076",
+          "type": "advancement",
+          "icon": "create:controls",
+          "title": "Assemble a train",
+          "advancement": "create:train"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1e5c3fd31b1691bd",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "2f599000aa7606d3",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "5b8d3ef15ba2037d",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "explorer"
+                }
+              },
+              "minecraft:custom_model_data": 26,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.explorer\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "21f4a4748f64ff9e",
+      "title": "Conductor",
+      "icon": "create:schedule",
+      "subtitle": "It drives without you",
+      "description": [
+        "A Blaze or any other creature in the driver's seat, with a paper in its hand. Your ancestors had stricter rules, but not by much.",
+        "",
+        "Give a &6Train Schedule&r to a driver. The train goes on its own from then on."
+      ],
+      "x": 22,
+      "y": -4.5,
+      "dependencies": [
+        "3cdef1d29f81a9cb"
+      ],
+      "tasks": [
+        {
+          "id": "455676e90f8544c0",
+          "type": "advancement",
+          "icon": "create:schedule",
+          "title": "Instruct a conductor",
+          "advancement": "create:conductor"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "174ad793e07c9c30",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "4c68257e52adfba9",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "782077823903e533",
+      "title": "Train Signals",
+      "icon": "create:track_signal",
+      "subtitle": "One at a time, please",
+      "description": [
+        "Two trains, one track. The archive has the pictures from before this was invented.",
+        "",
+        "Set &6Train Signals&r at the entry of every section. Only one train is let in."
+      ],
+      "x": 24,
+      "y": -4.5,
+      "dependencies": [
+        "21f4a4748f64ff9e"
+      ],
+      "tasks": [
+        {
+          "id": "29469ed31bf77dfd",
+          "type": "advancement",
+          "icon": "create:track_signal",
+          "title": "Place a signal",
+          "advancement": "create:track_signal"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "246922b3987def9d",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "7ec21e25da299c88",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "43bb31e2e53d57d5",
+      "title": "Timetable",
+      "icon": "create:display_board",
+      "subtitle": "Expected in two minutes",
+      "description": [
+        "The flaps turn, everybody looks up, and it is late. A complete cultural experience.",
+        "",
+        "Connect a station to a &6Display Board&r with a &6Display Link&r."
+      ],
+      "x": 26,
+      "y": -4.5,
+      "optional": true,
+      "dependencies": [
+        "782077823903e533"
+      ],
+      "tasks": [
+        {
+          "id": "443b5ae69cc6d6a8",
+          "type": "advancement",
+          "icon": "create:display_board",
+          "title": "Show an arrival",
+          "advancement": "create:display_board_0"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1221cefa676389c7",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "4a7e3b6a089e178f",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "3182062f6965345c",
+      "title": "Choo Choo",
+      "icon": "create:steam_whistle",
+      "subtitle": "Required by tradition",
+      "description": [
+        "There is no technical reason for it. The archive has been told not to ask again.",
+        "",
+        "Build a &6Steam Whistle&r onto your train and use it while driving."
+      ],
+      "x": 20,
+      "y": -6.25,
+      "optional": true,
+      "dependencies": [
+        "3cdef1d29f81a9cb"
+      ],
+      "tasks": [
+        {
+          "id": "7f72206c6488e2c6",
+          "type": "advancement",
+          "icon": "create:steam_whistle",
+          "title": "Whistle while driving",
+          "advancement": "create:train_whistle"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4e76aaac8511aafe",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "2f6d6e28b18493f2",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "46063e24143afdeb",
+      "title": "Dimensional Commuter",
+      "icon": "create:track",
+      "subtitle": "The Nether line",
+      "description": [
+        "Rails that end in a portal and go on behind it. The ticket price has not been settled.",
+        "",
+        "Lead the track straight into a &eNether portal&r. It continues on the other side."
+      ],
+      "x": 22,
+      "y": -6.25,
+      "optional": true,
+      "dependencies": [
+        "3cdef1d29f81a9cb"
+      ],
+      "tasks": [
+        {
+          "id": "621247b904606bec",
+          "type": "advancement",
+          "icon": "create:track",
+          "title": "Ride through a portal",
+          "advancement": "create:train_portal"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4e6e6b1ee0d7a4ec",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "1bdd0cd649051cb2",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "387d8c8dede7b0e6",
+      "title": "Field Trip",
+      "icon": "create:red_seat",
+      "subtitle": "5000 blocks by rail",
+      "description": [
+        "Look out of the window. That is what it is for.",
+        "",
+        "Leave your seat more than &e5000 blocks&r away from where you sat down."
+      ],
+      "x": 24,
+      "y": -6.25,
+      "optional": true,
+      "dependencies": [
+        "3cdef1d29f81a9cb"
+      ],
+      "tasks": [
+        {
+          "id": "6f1b3d2ab3d00cd7",
+          "type": "advancement",
+          "icon": "create:red_seat",
+          "title": "Travel 5000 blocks",
+          "advancement": "create:long_travel"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "20f7cc385719330e",
+          "type": "xp",
+          "xp": 120
+        },
+        {
+          "id": "645ac9f891281187",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "2fd6b2837207428d",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "explorer"
+                }
+              },
+              "minecraft:custom_model_data": 26,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.explorer\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4c8a6407f12291f1",
+      "title": "Trains with Weight",
+      "icon": "create:railway_casing",
+      "subtitle": "They can also fall over",
+      "description": [
+        "The trains so far were polite. These have mass, brakes and an opinion about curves.",
+        "",
+        "&6Create: Loconautics&r builds trains that follow real physics: engines, boilers and couplings, block by block. Assemble one on its bogeys."
+      ],
+      "x": 18,
+      "y": -6.25,
+      "optional": true,
+      "dependencies": [
+        "62668980dace9fa8"
+      ],
+      "tasks": [
+        {
+          "id": "27bdac74501316e4",
+          "type": "advancement",
+          "icon": "create:railway_casing",
+          "title": "Assemble a physics train",
+          "advancement": "loconautics:sable_train"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "702c2ee425cdf88d",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "1cd491565b472055",
+          "type": "fabcore:coins",
+          "coins": 60
+        }
+      ]
+    },
+    {
+      "id": "44bfffcc66a3ba90",
+      "title": "Speed Limit",
+      "icon": "create:controls",
+      "subtitle": "Faster than allowed",
+      "description": [
+        "The limit was set for good reasons. They are listed in the accident report.",
+        "",
+        "Drive a physics train faster than an ordinary train can go."
+      ],
+      "x": 18,
+      "y": -8,
+      "optional": true,
+      "dependencies": [
+        "4c8a6407f12291f1"
+      ],
+      "tasks": [
+        {
+          "id": "3ff802a87fea420b",
+          "type": "advancement",
+          "icon": "create:controls",
+          "title": "Go past the speed limit",
+          "advancement": "loconautics:speed_limit"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7121e7bf8b95c89e",
+          "type": "xp",
+          "xp": 120
+        },
+        {
+          "id": "5bcb369b24d58dae",
+          "type": "fabcore:coins",
+          "coins": 80
+        }
+      ]
+    },
+    {
+      "id": "1a2e9ef60d673625",
+      "title": "Physics Assembler",
+      "icon": "simulated:physics_assembler",
+      "subtitle": "From now on it falls",
+      "description": [
+        "Until now your buildings have ignored gravity. This device ends the arrangement.",
+        "",
+        "The &6Physics Assembler&r turns blocks into a machine that rolls, swims, falls and flies. Everything below needs it."
+      ],
+      "x": 4,
+      "y": 8,
+      "shape": "diamond",
+      "size": 1.25,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "276bfc7c9a111e4f"
+      ],
+      "tasks": [
+        {
+          "id": "2bab7d19deb9f3b4",
+          "type": "advancement",
+          "icon": "simulated:physics_assembler",
+          "title": "Obtain a Physics Assembler",
+          "advancement": "simulated:applied_kinematics"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5916dbbc3b6149a0",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "78bc9bb889d6b6f6",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "3b1f43e074fd6ff0",
+      "title": "Honey Glue",
+      "icon": "simulated:honey_glue",
+      "subtitle": "It holds, and it smells good",
+      "description": [
+        "Super Glue is for things that move on rails. Honey is for everything with ambitions.",
+        "",
+        "Mark the parts of your machine with &6Honey Glue&r before you assemble it."
+      ],
+      "x": 6,
+      "y": 8,
+      "dependencies": [
+        "1a2e9ef60d673625"
+      ],
+      "tasks": [
+        {
+          "id": "7ede5a4a816d4c19",
+          "type": "advancement",
+          "icon": "simulated:honey_glue",
+          "title": "Connect blocks with Honey Glue",
+          "advancement": "simulated:not_gonna_sugarcoat_it"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1b9cd8caa0df6ed5",
+          "type": "item",
+          "item": "minecraft:honeycomb",
+          "count": 4
+        },
+        {
+          "id": "7bff2adc2081d763",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "11601a2f91e3c03c",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "734cb958cd7e5699",
+      "title": "Wheels",
+      "icon": "offroad:tire",
+      "subtitle": "Round, at last",
+      "description": [
+        "All the wheels in this chapter turned on the spot. These ones leave.",
+        "",
+        "Put tires on &6Wheel Mounts&r and drive them with a shaft. Four are the usual number. Three are an experience."
+      ],
+      "x": 8,
+      "y": 8,
+      "dependencies": [
+        "3b1f43e074fd6ff0"
+      ],
+      "tasks": [
+        {
+          "id": "67880e85ec25657c",
+          "type": "item",
+          "item": "offroad:wheel_mount",
+          "count": 4
+        },
+        {
+          "id": "22a1caa503a0477f",
+          "type": "item",
+          "item": "offroad:tire",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "174d8b15df20af5e",
+          "type": "item",
+          "item": "minecraft:dried_kelp",
+          "count": 16
+        },
+        {
+          "id": "3f4c0da3753965d0",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "5fb30841b1c26c7f",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "3b55d2e9751b4b37",
+      "title": "Steering Wheel",
+      "icon": "simulated:steering_wheel",
+      "subtitle": "Left is left",
+      "description": [
+        "Somebody has to hold it. The archive offers to comment on the driving.",
+        "",
+        "Grab the &6Steering Wheel&r and spin it. Connect it to the front wheels."
+      ],
+      "x": 10,
+      "y": 8,
+      "dependencies": [
+        "734cb958cd7e5699"
+      ],
+      "tasks": [
+        {
+          "id": "5e877f33613bd94f",
+          "type": "advancement",
+          "icon": "simulated:steering_wheel",
+          "title": "Spin a Steering Wheel",
+          "advancement": "simulated:unpowered_steering"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "300fd135aa0b0538",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "337e1f7c4e95b652",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "1aab3c978f681670",
+      "title": "Portable Engine",
+      "icon": "simulated:engine_assembly",
+      "subtitle": "Coal in, turning out",
+      "description": [
+        "Small, loud and independent of rivers.",
+        "",
+        "The &6Portable Engine&r burns fuel and turns a shaft, on wheels as well as in the air. With it you have a car."
+      ],
+      "x": 12,
+      "y": 8,
+      "size": 1.25,
+      "dependencies": [
+        "3b55d2e9751b4b37"
+      ],
+      "tasks": [
+        {
+          "id": "750473b47884687a",
+          "type": "advancement",
+          "icon": "simulated:engine_assembly",
+          "title": "Power a Portable Engine",
+          "advancement": "simulated:steamless_engine"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "41be3d151a73064e",
+          "type": "item",
+          "item": "minecraft:coal_block",
+          "count": 4
+        },
+        {
+          "id": "1f2438f07f1c7744",
+          "type": "xp",
+          "xp": 60
+        },
+        {
+          "id": "7380f3dda5dd59f7",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "2206957288b2d585",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "mechanic"
+                }
+              },
+              "minecraft:custom_model_data": 17,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.mechanic_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "55a399f73b83855f",
+      "title": "Borehead",
+      "icon": "offroad:borehead_bearing",
+      "subtitle": "A car that eats mountains",
+      "description": [
+        "The road ends at the rock. Then it goes on.",
+        "",
+        "Fix &6Rockcutting Wheels&r to a &6Borehead Bearing&r at the front of your vehicle and give it rotation. It digs as wide as you build it."
+      ],
+      "x": 14,
+      "y": 8,
+      "optional": true,
+      "dependencies": [
+        "1aab3c978f681670"
+      ],
+      "tasks": [
+        {
+          "id": "7d7c2bb00679a85d",
+          "type": "item",
+          "item": "offroad:borehead_bearing"
+        },
+        {
+          "id": "6200724d0c6b56c0",
+          "type": "item",
+          "item": "offroad:rockcutting_wheel",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1c78161fad130d82",
+          "type": "item",
+          "item": "minecraft:coal_block",
+          "count": 4
+        },
+        {
+          "id": "4621ef54dd383f54",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "292f9f86b60aec32",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "67d7ef23bfdf9c8e",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "prospector"
+                }
+              },
+              "minecraft:custom_model_data": 15,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.prospector_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "12eb7b870bb7feb1",
+      "title": "Hot Air",
+      "icon": "aeronautics:adjustable_burner",
+      "subtitle": "Lighter than you",
+      "description": [
+        "A bag, a fire and trust. Two of them can be crafted.",
+        "",
+        "Build a closed cover of &6Envelope&r blocks, open at the bottom, and light an &6Adjustable Burner&r under it. When enough hot air is inside, the whole thing rises."
+      ],
+      "x": 6,
+      "y": 10,
+      "size": 1.25,
+      "dependencies": [
+        "3b1f43e074fd6ff0"
+      ],
+      "tasks": [
+        {
+          "id": "182b441f760c391a",
+          "type": "advancement",
+          "icon": "aeronautics:adjustable_burner",
+          "title": "Fill an envelope with hot air",
+          "advancement": "aeronautics:head_in_the_clouds"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1374dde109965e46",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "1f0cf40fd1dd812a",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "1d407c413ad3d75e",
+      "title": "For Every Action",
+      "icon": "aeronautics:andesite_propeller",
+      "subtitle": "And a reaction",
+      "description": [
+        "Air goes back, you go forward. The archive has verified this with a colleague on an office chair.",
+        "",
+        "Place a &6Propeller&r and turn it. It pushes everything it is built on."
+      ],
+      "x": 8,
+      "y": 10,
+      "dependencies": [
+        "12eb7b870bb7feb1"
+      ],
+      "tasks": [
+        {
+          "id": "72011081848759f6",
+          "type": "advancement",
+          "icon": "aeronautics:andesite_propeller",
+          "title": "Power a Propeller",
+          "advancement": "aeronautics:for_every_action"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6fdd840bcc138944",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "2d0fcd90e27cf5ce",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "29d1876c13f8c880",
+      "title": "In Thrust We Trust",
+      "icon": "aeronautics:propeller_bearing",
+      "subtitle": "Bigger blades",
+      "description": [
+        "The small propeller is for finding out. This one is for leaving.",
+        "",
+        "Build sails onto a &6Propeller Bearing&r and assemble it. More blades, more thrust, more stress."
+      ],
+      "x": 10,
+      "y": 10,
+      "dependencies": [
+        "1d407c413ad3d75e"
+      ],
+      "tasks": [
+        {
+          "id": "1a9eeae1293a173c",
+          "type": "advancement",
+          "icon": "aeronautics:propeller_bearing",
+          "title": "Assemble a Propeller Bearing",
+          "advancement": "aeronautics:in_thrust_we_trust"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2af718c712fe45df",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "7b49b5c710ac2e7e",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "30f6e2e8c234f29b",
+      "title": "Navigation Table",
+      "icon": "simulated:navigation_table",
+      "subtitle": "Thataway",
+      "description": [
+        "In the air every direction looks the same. The archive speaks from long experience.",
+        "",
+        "The &6Navigation Table&r takes a map or a compass and gives a signal towards the goal. Your ship can follow it."
+      ],
+      "x": 12,
+      "y": 10,
+      "dependencies": [
+        "29d1876c13f8c880"
+      ],
+      "tasks": [
+        {
+          "id": "1c9537d82c4c0ce8",
+          "type": "advancement",
+          "icon": "simulated:navigation_table",
+          "title": "Place a Navigation Table",
+          "advancement": "simulated:thataway"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3e4fa9745749e593",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "21838d32db93816d",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "2647048fa6f2a480",
+      "title": "A Calculated Connection",
+      "icon": "simulated:docking_connector",
+      "subtitle": "Slowly, slowly",
+      "description": [
+        "The most careful moment of every flight. The crew used to hold its breath, all of it.",
+        "",
+        "Bring two &6Docking Connectors&r together. They hold the ship and pass items, fluids and power."
+      ],
+      "x": 14,
+      "y": 10,
+      "dependencies": [
+        "30f6e2e8c234f29b"
+      ],
+      "tasks": [
+        {
+          "id": "307db0744b218e27",
+          "type": "advancement",
+          "icon": "simulated:docking_connector",
+          "title": "Connect two Docking Connectors",
+          "advancement": "simulated:a_calculated_connection"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6c3e51244ab3eddf",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "15af5f5481eadcaf",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "22e2b6722230596f",
+      "title": "I Declare Thee",
+      "icon": "create:white_sail",
+      "subtitle": "She needs a name",
+      "description": [
+        "There was a ship before this one. It had a name as well, and somebody painted it on by hand.",
+        "",
+        "Put a &6Nameplate&r on what you have built and give it a name. The archive will write it down, beside the other one."
+      ],
+      "x": 16,
+      "y": 10,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "2647048fa6f2a480"
+      ],
+      "tasks": [
+        {
+          "id": "3bf106b3adfa6740",
+          "type": "advancement",
+          "icon": "create:white_sail",
+          "title": "Name your ship",
+          "advancement": "simulated:i_declare_thee"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1c5c4984682e19e1",
+          "type": "xp",
+          "xp": 250
+        },
+        {
+          "id": "61bab2d828b2e248",
+          "type": "fabcore:coins",
+          "coins": 150
+        },
+        {
+          "id": "3cf950356872fe5a",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "mechanic"
+                }
+              },
+              "minecraft:custom_model_data": 18,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.mechanic_expert\"}"
+            }
+          }
+        },
+        {
+          "id": "536bedd0d9988ef5",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "explorer"
+                }
+              },
+              "minecraft:custom_model_data": 26,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.explorer\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "3ac3fbdd9ba18088",
+      "title": "Learning the Ropes",
+      "icon": "simulated:rope_winch",
+      "subtitle": "It hangs",
+      "description": [
+        "A line between two things that would otherwise go different ways.",
+        "",
+        "Connect a &6Rope Connector&r or a &6Rope Winch&r with rope. It pulls, carries and tows."
+      ],
+      "x": 6,
+      "y": 12,
+      "dependencies": [
+        "1a2e9ef60d673625"
+      ],
+      "tasks": [
+        {
+          "id": "75ad713fe7ba8396",
+          "type": "advancement",
+          "icon": "simulated:rope_winch",
+          "title": "Connect a rope",
+          "advancement": "simulated:learning_the_ropes"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5e7868a669960530",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "13fc4eda2d61a284",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "4ce53e8e089c5066",
+      "title": "Swivel Bearing",
+      "icon": "simulated:swivel_bearing",
+      "subtitle": "It turns on you",
+      "description": [
+        "Cranes, turrets, doors: everything that turns while the rest stays where it is.",
+        "",
+        "Assemble something on a &6Swivel Bearing&r."
+      ],
+      "x": 8,
+      "y": 12,
+      "dependencies": [
+        "3ac3fbdd9ba18088"
+      ],
+      "tasks": [
+        {
+          "id": "634600f712a68d12",
+          "type": "advancement",
+          "icon": "simulated:swivel_bearing",
+          "title": "Use a Swivel Bearing",
+          "advancement": "simulated:you_spin_me_right_round"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1917844cb8354eb3",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "7cf84714b55c3e42",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "68426983a6184588",
+      "title": "Gyroscope",
+      "icon": "simulated:gyroscopic_mechanism",
+      "subtitle": "It knows where up is",
+      "description": [
+        "A small wheel that refuses to be tilted. Very few on board could say this of themselves.",
+        "",
+        "Assemble a &6Gyroscopic Mechanism&r. It goes into bearings that keep a ship level."
+      ],
+      "x": 10,
+      "y": 12,
+      "dependencies": [
+        "4ce53e8e089c5066"
+      ],
+      "tasks": [
+        {
+          "id": "2366e99236b32c7e",
+          "type": "advancement",
+          "icon": "simulated:gyroscopic_mechanism",
+          "title": "Obtain a Gyroscopic Mechanism",
+          "advancement": "simulated:convoluted_circumvolutions"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "42c6588b2b956974",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "1665a176c153e2ed",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "417fece7dff4c225",
+      "title": "Levitite",
+      "icon": "aeronautics:levitite",
+      "subtitle": "Stone that forgot to fall",
+      "description": [
+        "The archive has dropped it three times. It is still up there.",
+        "",
+        "Mix &6End Stone Powder&r, zinc nuggets and water into Levitite Blend in a heated Basin, pour it out and heat it until it turns to crystal. &6Levitite&r holds its height. It does not lift you, so bring a propeller."
+      ],
+      "x": 12,
+      "y": 12,
+      "dependencies": [
+        "68426983a6184588"
+      ],
+      "tasks": [
+        {
+          "id": "29a62d5e2fcd80b8",
+          "type": "advancement",
+          "icon": "aeronautics:levitite",
+          "title": "Crystallize Levitite",
+          "advancement": "aeronautics:unidentified_floating_object"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7a18a6e69f4afab6",
+          "type": "item",
+          "item": "minecraft:end_stone",
+          "count": 16
+        },
+        {
+          "id": "733e4df2e306989d",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "6624aff96a9fa260",
+          "type": "fabcore:coins",
+          "coins": 60
+        }
+      ]
+    },
+    {
+      "id": "6cfcffe0590666e9",
+      "title": "Thruster",
+      "icon": "createthrusters:thruster",
+      "subtitle": "Fire at the back",
+      "description": [
+        "The propeller asks the air for help. This one does not ask.",
+        "",
+        "The &6Thruster&r of Gadgets \\& Gizmos burns fuel and pushes hard. High up, where the air is thin, it needs oxidized fuel."
+      ],
+      "x": 14,
+      "y": 12,
+      "dependencies": [
+        "417fece7dff4c225"
+      ],
+      "tasks": [
+        {
+          "id": "4fb8864468557a61",
+          "type": "advancement",
+          "icon": "createthrusters:thruster",
+          "title": "Obtain a Thruster",
+          "advancement": "createthrusters:thruster"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "69f5357bff6562bc",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "4fac2a01ae2043ae",
+          "type": "fabcore:coins",
+          "coins": 60
+        }
+      ]
+    },
+    {
+      "id": "74a4e0a297095a99",
+      "title": "Ion Thruster",
+      "icon": "createthrusters:thruster_lense",
+      "subtitle": "No fuel, no smoke",
+      "description": [
+        "Our own ship had four of them. The archive would like you to be careful with it.",
+        "",
+        "Put a lens into a Thruster, and it becomes an &6ION Thruster&r. It burns nothing and runs on power alone."
+      ],
+      "x": 16,
+      "y": 12,
+      "shape": "diamond",
+      "dependencies": [
+        "6cfcffe0590666e9"
+      ],
+      "tasks": [
+        {
+          "id": "480183f908705a28",
+          "type": "advancement",
+          "icon": "createthrusters:thruster_lense",
+          "title": "Obtain an Ion Thruster",
+          "advancement": "createthrusters:ion_thruster"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "57a8a8dceb25029a",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "2b750605bc79ac1d",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "24aa708b7e962e22",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "mechanic"
+                }
+              },
+              "minecraft:custom_model_data": 18,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.mechanic_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "1b095073ebea368b",
+      "title": "Heavier Artillery",
+      "icon": "aeronautics:mounted_potato_cannon",
+      "subtitle": "Vegetables",
+      "description": [
+        "A cannon that fires potatoes from an airship. The archive has searched the laws of war and found nothing.",
+        "",
+        "Load a &6Mounted Potato Cannon&r with vegetables, turn it and fire."
+      ],
+      "x": 8,
+      "y": 13.75,
+      "optional": true,
+      "dependencies": [
+        "4ce53e8e089c5066"
+      ],
+      "tasks": [
+        {
+          "id": "59e40fe204c274b7",
+          "type": "advancement",
+          "icon": "aeronautics:mounted_potato_cannon",
+          "title": "Fire a vegetable",
+          "advancement": "aeronautics:heavier_artillery"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5699f056979d8662",
+          "type": "item",
+          "item": "minecraft:potato",
+          "count": 32
+        },
+        {
+          "id": "4fe287d8ad43f61f",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "756829cf0a7f656a",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "1b41154b8da1f217",
+      "title": "Plunger Launcher",
+      "icon": "simulated:plunger_launcher",
+      "subtitle": "For distant drains",
+      "description": [
+        "It shoots a plunger on a rope. Every crew has one person who built this first.",
+        "",
+        "Craft a &6Plunger Launcher&r. Two plungers pull together what they hit."
+      ],
+      "x": 6,
+      "y": 13.75,
+      "optional": true,
+      "dependencies": [
+        "3ac3fbdd9ba18088"
+      ],
+      "tasks": [
+        {
+          "id": "3e8d2c25859da340",
+          "type": "advancement",
+          "icon": "simulated:plunger_launcher",
+          "title": "Craft a Plunger Launcher",
+          "advancement": "simulated:stuck_together"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "695d1edcd41c878f",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "2d2743b8f628aaed",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "2d8f228e919ad6bd",
+      "title": "Walker Core",
+      "icon": "let_it_walk:walker_core",
+      "subtitle": "A house with legs",
+      "description": [
+        "Wheels need a road and wings need a sky. Legs need only confidence.",
+        "",
+        "Klaxium is iron, copper, soul sand and lava, mixed. With it you build a &6Walker Core&r. Put a hull around it and hang legs on it with &6Leg Hinges&r and &6Leg Swivels&r. It walks while a shaft turns its front."
+      ],
+      "x": 6,
+      "y": 16,
+      "size": 1.25,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "1a2e9ef60d673625"
+      ],
+      "tasks": [
+        {
+          "id": "185972fb0f364398",
+          "type": "advancement",
+          "icon": "let_it_walk:walker_core",
+          "title": "Get a Walker Core",
+          "advancement": "let_it_walk:root"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "57c9f98891ca2840",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "121546fb73895ceb",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "3497b648652815a2",
+      "title": "First Step",
+      "icon": "let_it_walk:pilot_controls",
+      "subtitle": "Left, then the other left",
+      "description": [
+        "The archive has watched the first steps of several species. They all looked like this.",
+        "",
+        "Assemble the walker and steer it from the &6Pilot Controls&r. It needs 16 turns a minute for the first gear, and 128 for the fifth."
+      ],
+      "x": 8,
+      "y": 16,
+      "dependencies": [
+        "2d8f228e919ad6bd"
+      ],
+      "tasks": [
+        {
+          "id": "4043083bf0fa9a4e",
+          "type": "advancement",
+          "icon": "let_it_walk:pilot_controls",
+          "title": "Walk your walker",
+          "advancement": "let_it_walk:first_step"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7e55570c2ef25839",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "3c6f8da44d693277",
+          "type": "fabcore:coins",
+          "coins": 60
+        }
+      ]
+    },
+    {
+      "id": "1ed3634f6b352bf1",
+      "title": "Up the Wall",
+      "icon": "let_it_walk:climbing_foot",
+      "subtitle": "Spikes help",
+      "description": [
+        "A building climbs a cliff. Whoever lives below should be told.",
+        "",
+        "Give it &6Spiked Feet&r and walk against a wall."
+      ],
+      "x": 10,
+      "y": 16,
+      "optional": true,
+      "dependencies": [
+        "3497b648652815a2"
+      ],
+      "tasks": [
+        {
+          "id": "271fa6e8c2157803",
+          "type": "advancement",
+          "icon": "let_it_walk:climbing_foot",
+          "title": "Walk up a wall",
+          "advancement": "let_it_walk:up_the_wall"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "247a31254a2dac9b",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "7c0411c9e0c04b7f",
+          "type": "fabcore:coins",
+          "coins": 60
+        }
+      ]
+    },
+    {
+      "id": "434fd6db2046e7d9",
+      "title": "Liftoff",
+      "icon": "let_it_walk:jet_foot",
+      "subtitle": "It was not made for this",
+      "description": [
+        "Somebody was asked to choose between legs and flying and said \"yes\".",
+        "",
+        "With &6Jet Feet&r the walker leaves the ground."
+      ],
+      "x": 12,
+      "y": 16,
+      "optional": true,
+      "dependencies": [
+        "1ed3634f6b352bf1"
+      ],
+      "tasks": [
+        {
+          "id": "1cdce9f9419b28c6",
+          "type": "advancement",
+          "icon": "let_it_walk:jet_foot",
+          "title": "Fly a walker",
+          "advancement": "let_it_walk:liftoff"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "31e2799af1ac1821",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "2c4ae164be4cd7c1",
+          "type": "fabcore:coins",
+          "coins": 80
+        }
+      ]
+    },
+    {
+      "id": "522dcbc24a8a5534",
+      "title": "Colossus",
+      "icon": "let_it_walk:klaxium_casing",
+      "subtitle": "One thousand blocks",
+      "description": [
+        "It has rooms. It has a shadow with its own weather. The archive asks for a cabin with a view.",
+        "",
+        "Assemble a walker of at least &e1000 blocks&r."
+      ],
+      "x": 14,
+      "y": 16,
+      "shape": "hexagon",
+      "size": 1.5,
+      "optional": true,
+      "dependencies": [
+        "434fd6db2046e7d9"
+      ],
+      "tasks": [
+        {
+          "id": "43f0236ac8628da3",
+          "type": "advancement",
+          "icon": "let_it_walk:klaxium_casing",
+          "title": "Assemble 1000 blocks",
+          "advancement": "let_it_walk:colossus"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5724b9132f3d6c79",
+          "type": "xp",
+          "xp": 500
+        },
+        {
+          "id": "19193850c29dabc6",
+          "type": "fabcore:coins",
+          "coins": 300
+        },
+        {
+          "id": "5aeb53bde21c3675",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "mechanic"
+                }
+              },
+              "minecraft:custom_model_data": 18,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.mechanic_expert\"}"
+            }
+          }
+        },
+        {
+          "id": "23a285e6c990ec74",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:commonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "builder"
+                }
+              },
+              "minecraft:custom_model_data": 19,
+              "minecraft:item_name": "{\"color\":\"#b9a98c\",\"translate\":\"item.fabcraft.loot_bag.builder\"}"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "1deff87598e8669f",
+      "quest": "1e78fb1f1e433831",
+      "x": 14,
+      "y": -1.75
+    }
+  ],
+  "images": []
+}

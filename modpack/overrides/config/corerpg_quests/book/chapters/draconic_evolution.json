@@ -1,0 +1,1170 @@
+{
+  "id": "draconic_evolution",
+  "title": "Draconic Evolution",
+  "icon": "draconicevolution:draconium_core",
+  "subtitle": [
+    "A metal with plans of its own"
+  ],
+  "group": "tech",
+  "quests": [
+    {
+      "id": "2b9fe5d51416a8b4",
+      "title": "A Purple Ore",
+      "icon": "draconicevolution:draconium_ingot",
+      "subtitle": "Draconium",
+      "description": [
+        "The table of elements has no free place for this one. The archive has written it on the back.",
+        "",
+        "&6Draconium&r lies at the bottom of the Overworld, seldom in the Nether, and in every corner of the &eEnd&r. Go to the End for it. The dragon there leaves some of its dust as well.",
+        "",
+        "With it you build &estorage for energy without measure&r, tools that take modules, and armor with a shield. Its generator and its reactor have no recipe here: the power has to come from your own plants."
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "tasks": [
+        {
+          "id": "7c7741c664e3d6e8",
+          "type": "item",
+          "item": "draconicevolution:draconium_ingot",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "262c03f315d156a9",
+          "type": "item",
+          "item": "minecraft:ender_pearl",
+          "count": 8
+        },
+        {
+          "id": "4aa7453317aa8664",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "59f959c843497587",
+          "type": "fabcore:coins",
+          "coins": 30
+        },
+        {
+          "id": "72f53561fe08a2f8",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "prospector"
+                }
+              },
+              "minecraft:custom_model_data": 15,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.prospector_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "5e2c80b313459c54",
+      "title": "Draconium Core",
+      "subtitle": "The first of four",
+      "description": [
+        "Every device that follows has one of these inside. The archive suggests to make them by the stack.",
+        "",
+        "A diamond, four gold ingots and four Draconium Ingots make a &6Draconium Core&r. You need about 20 for the way to the next metal."
+      ],
+      "x": 2,
+      "shape": "diamond",
+      "dependencies": [
+        "2b9fe5d51416a8b4"
+      ],
+      "tasks": [
+        {
+          "id": "2ab62b5bf4b441c7",
+          "type": "item",
+          "item": "draconicevolution:draconium_core",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1d116d29f2809093",
+          "type": "item",
+          "item": "minecraft:gold_ingot",
+          "count": 16
+        },
+        {
+          "id": "739cc905d7db63bf",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "2f65f576cbebb0df",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "2f87f25b747f488d",
+      "title": "Fusion Crafting",
+      "icon": "draconicevolution:crafting_core",
+      "subtitle": "A table that needs distance",
+      "description": [
+        "The parts stand in a circle and throw themselves into the middle. The safety officer would have wanted a line on the floor.",
+        "",
+        "Place the &6Fusion Crafting Core&r and point &6Fusion Crafting Injectors&r at it, at least two blocks away. The main part goes into the core, every other ingredient into an injector of its own, and the injectors take the power.",
+        "",
+        "Eight injectors are enough for almost everything in this chapter."
+      ],
+      "x": 4,
+      "size": 1.25,
+      "dependencies": [
+        "5e2c80b313459c54"
+      ],
+      "tasks": [
+        {
+          "id": "28e469d666c5d674",
+          "type": "item",
+          "item": "draconicevolution:crafting_core"
+        },
+        {
+          "id": "59b3ba571988cea3",
+          "type": "item",
+          "item": "draconicevolution:basic_crafting_injector",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "494715f2e6bac19c",
+          "type": "item",
+          "item": "minecraft:diamond",
+          "count": 4
+        },
+        {
+          "id": "2e92b41c29ef4bd5",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "2b5838dd624432fd",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "5d172d8dab83cb5f",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "mechanic"
+                }
+              },
+              "minecraft:custom_model_data": 17,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.mechanic_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "25abcac51582ed69",
+      "title": "Wyvern Core",
+      "subtitle": "It takes a star",
+      "description": [
+        "The star belonged to a creature with three heads. It has not asked for it back.",
+        "",
+        "Four Draconium Cores, four ingots and a &eNether Star&r make a &6Wyvern Core&r. The Wither is the only one who carries stars, so plan more than one visit."
+      ],
+      "x": 6,
+      "y": -2,
+      "shape": "diamond",
+      "dependencies": [
+        "5e2c80b313459c54",
+        "2cf34b4cd47afa9a"
+      ],
+      "tasks": [
+        {
+          "id": "31eef5af0be28e9d",
+          "type": "item",
+          "item": "draconicevolution:wyvern_core"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "417eab6724ad4c37",
+          "type": "item",
+          "item": "minecraft:wither_skeleton_skull"
+        },
+        {
+          "id": "1668b797046f2a8b",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "240bb68caf36b763",
+          "type": "fabcore:coins",
+          "coins": 60
+        }
+      ]
+    },
+    {
+      "id": "1608a0ed7ca3462d",
+      "title": "Wyvern Injectors",
+      "subtitle": "The same circle, faster",
+      "description": [
+        "The first circle builds the second. Our ancestors made their tools in the same way, only with more shouting.",
+        "",
+        "Upgrade the injectors one by one in the fusion crafting. A recipe looks at the &eworst injector&r in the circle, so all eight have to be &6Wyvern Fusion Crafting Injectors&r before the next metal works. That takes eight Wyvern Cores."
+      ],
+      "x": 7,
+      "size": 1.25,
+      "dependencies": [
+        "2f87f25b747f488d",
+        "25abcac51582ed69"
+      ],
+      "tasks": [
+        {
+          "id": "29bfe58d52fdd034",
+          "type": "item",
+          "item": "draconicevolution:wyvern_crafting_injector",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "37ed4867747fe6ea",
+          "type": "item",
+          "item": "minecraft:diamond",
+          "count": 8
+        },
+        {
+          "id": "2be9e743f4df13c1",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "4abbc03cbee415db",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "6f47155324b02051",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "mechanic"
+                }
+              },
+              "minecraft:custom_model_data": 18,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.mechanic_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "450bc25be30d1855",
+      "title": "Dragon Heart",
+      "subtitle": "She has more than one",
+      "description": [
+        "It is still warm. The archive has set the temperature sensor to \"do not report\".",
+        "",
+        "The &6Ender Dragon&r leaves a &6Dragon Heart&r each time she falls. Four End Crystals around the portal call her again."
+      ],
+      "x": 9,
+      "y": -1,
+      "dependencies": [
+        "2e7f15be62dd77db"
+      ],
+      "tasks": [
+        {
+          "id": "4d52b230250d0bd9",
+          "type": "item",
+          "item": "draconicevolution:dragon_heart"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "12f3f5715dbafaad",
+          "type": "item",
+          "item": "minecraft:end_crystal",
+          "count": 4
+        },
+        {
+          "id": "79c77b404e3fc6d6",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "54bdb93d35f9d39a",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "796d99d202139a6b",
+      "title": "Awakened Draconium",
+      "subtitle": "It was only asleep",
+      "description": [
+        "The metal changes its color from purple to orange and begins to move when nobody looks. This is recorded as a success.",
+        "",
+        "Put &efour blocks&r of Draconium into the core, a Dragon Heart and six Draconium Cores into the injectors. It takes &e50 million units&r of energy. Out come four blocks of &6Awakened Draconium&r."
+      ],
+      "x": 10,
+      "y": 0.5,
+      "size": 1.25,
+      "dependencies": [
+        "1608a0ed7ca3462d",
+        "450bc25be30d1855"
+      ],
+      "tasks": [
+        {
+          "id": "2db91fd292555300",
+          "type": "item",
+          "item": "draconicevolution:awakened_draconium_block"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "67297374fe537620",
+          "type": "item",
+          "item": "minecraft:dragon_breath",
+          "count": 4
+        },
+        {
+          "id": "168fa19e32090368",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "14188ec16b0c0eeb",
+          "type": "fabcore:coins",
+          "coins": 120
+        },
+        {
+          "id": "3daa3f32a239fbd2",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "prospector"
+                }
+              },
+              "minecraft:custom_model_data": 16,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.prospector_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4ba71820a149bd4a",
+      "title": "Draconic Core",
+      "subtitle": "The third of four",
+      "description": [
+        "The archive has stopped to ask what this metal could do. It has started to ask what it wants.",
+        "",
+        "A Nether Star, Wyvern Cores and Awakened Draconium make the &6Draconic Core&r. Upgrade your injectors with it when the recipes ask for it."
+      ],
+      "x": 12,
+      "y": 0.5,
+      "shape": "diamond",
+      "dependencies": [
+        "796d99d202139a6b"
+      ],
+      "tasks": [
+        {
+          "id": "6ec92dda5b379cb2",
+          "type": "item",
+          "item": "draconicevolution:awakened_core"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5f453128ce98f2dd",
+          "type": "item",
+          "item": "minecraft:diamond",
+          "count": 8
+        },
+        {
+          "id": "34eb0f57017a7d90",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "1ebda4eaec2d8e3b",
+          "type": "fabcore:coins",
+          "coins": 100
+        }
+      ]
+    },
+    {
+      "id": "131511c1259fbcc4",
+      "title": "The Chaos Guardian",
+      "subtitle": "Ten thousand blocks from here",
+      "description": [
+        "The dragon at the portal was the caretaker. This is the owner.",
+        "",
+        "&eChaos islands&r float in the End, 10,000 blocks apart. The first lies 10,000 blocks from the middle in every direction. Its crystals carry shields, and only &ethe Guardian's own attacks&r weaken them: lead the fire onto them, then break them.",
+        "",
+        "Then there are still a shield of 16,000 and 1000 health. Mine the big crystal afterwards. It gives five &6Chaos Shards&r and explodes. &cRun, or better, fly.&r"
+      ],
+      "x": 14,
+      "y": 0.5,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "4ba71820a149bd4a"
+      ],
+      "tasks": [
+        {
+          "id": "7605b60b501c00bc",
+          "type": "item",
+          "item": "draconicevolution:chaos_shard"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "19947baece25877b",
+          "type": "item",
+          "item": "minecraft:totem_of_undying"
+        },
+        {
+          "id": "32b615fbf2112dd9",
+          "type": "item",
+          "item": "minecraft:golden_apple",
+          "count": 4
+        },
+        {
+          "id": "289d46d0d7734134",
+          "type": "xp",
+          "xp": 400
+        },
+        {
+          "id": "289d9381b8aa967f",
+          "type": "fabcore:coins",
+          "coins": 250
+        },
+        {
+          "id": "458829113e3a8898",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "5434d0cfa018064c",
+      "title": "Chaotic Core",
+      "icon": "draconicevolution:chaotic_core",
+      "subtitle": "The fourth of four",
+      "description": [
+        "Nothing in here is in order, and yet it always does the same. The archive has a word for that, and it is \"crew\".",
+        "",
+        "Make &6Draconic Injectors&r first, then fuse the shards with Draconic Cores and Awakened Draconium into a &6Chaotic Core&r."
+      ],
+      "x": 16,
+      "y": 0.5,
+      "shape": "diamond",
+      "dependencies": [
+        "131511c1259fbcc4"
+      ],
+      "tasks": [
+        {
+          "id": "162288f19f6e06ef",
+          "type": "item",
+          "item": "draconicevolution:awakened_crafting_injector"
+        },
+        {
+          "id": "767656b09a3537a3",
+          "type": "item",
+          "item": "draconicevolution:chaotic_core"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "507c1dbd8519f8b5",
+          "type": "item",
+          "item": "minecraft:diamond_block",
+          "count": 2
+        },
+        {
+          "id": "5f9953d5b9467e4c",
+          "type": "xp",
+          "xp": 250
+        },
+        {
+          "id": "396c8c0bfdd93571",
+          "type": "fabcore:coins",
+          "coins": 150
+        },
+        {
+          "id": "32b0eb3cec520024",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:legendarylootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 24,
+              "minecraft:item_name": "{\"color\":\"#ffb627\",\"translate\":\"item.fabcraft.loot_bag.gems_flawless\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "3b522533cc7254f6",
+      "title": "Wyvern Energy Core",
+      "subtitle": "A battery the size of a fist",
+      "description": [
+        "Small, warm and full. The archive has seen power plants with less in them.",
+        "",
+        "Redstone blocks, Draconium and a core make the &6Wyvern Energy Core&r. The tools of this chapter need it, the big storage as well."
+      ],
+      "x": 2,
+      "y": 2,
+      "dependencies": [
+        "5e2c80b313459c54"
+      ],
+      "tasks": [
+        {
+          "id": "43d69d9ea63b830d",
+          "type": "item",
+          "item": "draconicevolution:wyvern_energy_core"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "34b536411a5369e7",
+          "type": "item",
+          "item": "minecraft:redstone_block",
+          "count": 8
+        },
+        {
+          "id": "776bf9449d0974e3",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "57861f1f1897926e",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "526749889a197816",
+      "title": "Energy Crystals",
+      "icon": "draconicevolution:basic_relay_crystal",
+      "subtitle": "Power without cables",
+      "description": [
+        "Beams of energy across the hall, at head height. The archive recommends to walk along the wall.",
+        "",
+        "Bind &6Energy Relay Crystals&r and &6I/O Crystals&r to each other with the &6Crystal Binder&r. An I/O Crystal sits on a machine, a relay carries the beam on."
+      ],
+      "x": 4,
+      "y": 2,
+      "dependencies": [
+        "3b522533cc7254f6"
+      ],
+      "tasks": [
+        {
+          "id": "23640acedca839c0",
+          "type": "item",
+          "item": "draconicevolution:basic_relay_crystal",
+          "count": 4
+        },
+        {
+          "id": "6ae44aebeab0c0f8",
+          "type": "item",
+          "item": "draconicevolution:crystal_binder"
+        },
+        {
+          "id": "3189dee6277043e2",
+          "type": "item",
+          "item": "draconicevolution:basic_io_crystal",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "733dbf6e4579e55e",
+          "type": "item",
+          "item": "minecraft:diamond",
+          "count": 4
+        },
+        {
+          "id": "3abc3a00f5c9eb84",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "10e42a6e961f9835",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "11a727e9a1a752cd",
+      "title": "Energy Core",
+      "icon": "draconicevolution:energy_core",
+      "subtitle": "More than you can use",
+      "description": [
+        "The number on the display has more digits than the display. This is what our ancestors called an investment.",
+        "",
+        "One &6Energy Core&r, four &6Stabilizers&r around it in a line of sight, and an &6Energy Pylon&r with glass on it for in and out. Its menu shows every step and builds the ball for you, if you have the blocks. Every tier holds more, the last one without limit.",
+        "",
+        "Fill it before you start the great fusions: they drink millions."
+      ],
+      "x": 2,
+      "y": 4,
+      "shape": "hexagon",
+      "size": 1.5,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "3b522533cc7254f6",
+        "25abcac51582ed69"
+      ],
+      "tasks": [
+        {
+          "id": "551d832c5d870373",
+          "type": "item",
+          "item": "draconicevolution:energy_core"
+        },
+        {
+          "id": "2708873a949f7135",
+          "type": "item",
+          "item": "draconicevolution:energy_core_stabilizer",
+          "count": 4
+        },
+        {
+          "id": "4be621f1868eb49f",
+          "type": "item",
+          "item": "draconicevolution:energy_pylon"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "66ab90791d351ff0",
+          "type": "item",
+          "item": "draconicevolution:draconium_ingot",
+          "count": 9
+        },
+        {
+          "id": "36dc6027e0fa6d31",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "7215343e0925ec0c",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "20474ea915a7f7b8",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "mechanic"
+                }
+              },
+              "minecraft:custom_model_data": 18,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.mechanic_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2ea3b73454b393e3",
+      "title": "Wyvern Tools",
+      "subtitle": "They start with a part from your forge",
+      "description": [
+        "Your workshop makes the head, the circle makes the rest. The archive likes it when people work together.",
+        "",
+        "A Forgeweave &epickaxe head&r, two Quantum Circuits of &6Stage 7&r, a Wyvern Energy Core and Relay Crystals become a &6Wyvern Pickaxe&r. Sword, axe, shovel, hoe and bow go the same way, each from its own part.",
+        "",
+        "They run on energy and dig a wider hole if you let them."
+      ],
+      "x": 8,
+      "y": 2,
+      "dependencies": [
+        "1608a0ed7ca3462d",
+        "526749889a197816",
+        "7bf128685580af65"
+      ],
+      "tasks": [
+        {
+          "id": "253bda9e0efd5b55",
+          "type": "item",
+          "item": "draconicevolution:wyvern_pickaxe"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "285b6c32c0122c03",
+          "type": "item",
+          "item": "minecraft:diamond",
+          "count": 4
+        },
+        {
+          "id": "345e4b5465c9dc02",
+          "type": "xp",
+          "xp": 120
+        },
+        {
+          "id": "159e634dae1c9349",
+          "type": "fabcore:coins",
+          "coins": 80
+        }
+      ]
+    },
+    {
+      "id": "1752e8bbd0378ec4",
+      "title": "Wyvern Chestpiece",
+      "subtitle": "Armor with sockets",
+      "description": [
+        "It protects the chest and has room for ideas.",
+        "",
+        "The &6Wyvern Chestpiece&r begins as a Forgeweave chest plating. On its own it does little. The modules make it worth wearing."
+      ],
+      "x": 10,
+      "y": 2,
+      "dependencies": [
+        "2ea3b73454b393e3"
+      ],
+      "tasks": [
+        {
+          "id": "75a281a8f2b2e338",
+          "type": "item",
+          "item": "draconicevolution:wyvern_chestpiece"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1bba28fa93816ed6",
+          "type": "item",
+          "item": "minecraft:golden_apple",
+          "count": 2
+        },
+        {
+          "id": "62f32dc52b290d67",
+          "type": "xp",
+          "xp": 120
+        },
+        {
+          "id": "2ff39d37e3c9eb74",
+          "type": "fabcore:coins",
+          "coins": 80
+        }
+      ]
+    },
+    {
+      "id": "3e51df479a609d6b",
+      "title": "Module Core",
+      "icon": "draconicevolution:item_wyvern_shield_control",
+      "subtitle": "Small parts, large effect",
+      "description": [
+        "A game with blocks in a box: everything fits, if you turn it often enough. The crew lost a week to it.",
+        "",
+        "Modules start with a &6Module Core&r. Put them into tools and armor with the module menu. For a shield you need the &6Shield Control Module&r, which takes a Dragon Heart, and Shield Capacity beside it. Energy modules feed both."
+      ],
+      "x": 10,
+      "y": 4,
+      "shape": "diamond",
+      "dependencies": [
+        "1752e8bbd0378ec4"
+      ],
+      "tasks": [
+        {
+          "id": "5ce85c6bccb6bf0a",
+          "type": "item",
+          "item": "draconicevolution:module_core"
+        },
+        {
+          "id": "1b29fd0fc91e85d8",
+          "type": "item",
+          "item": "draconicevolution:item_wyvern_shield_control"
+        },
+        {
+          "id": "661cc0f03e75797f",
+          "type": "item",
+          "item": "draconicevolution:item_wyvern_shield_capacity"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "36929b1a23b35941",
+          "type": "item",
+          "item": "minecraft:diamond",
+          "count": 8
+        },
+        {
+          "id": "5d70677c612a2af0",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "1dd26fd1de2405db",
+          "type": "fabcore:coins",
+          "coins": 80
+        }
+      ]
+    },
+    {
+      "id": "1f4160482e62549a",
+      "title": "Draconic Gear",
+      "subtitle": "More sockets",
+      "description": [
+        "The same tools, now in orange. The archive was told that this matters.",
+        "",
+        "Wyvern gear, netherite and Awakened Draconium become &6Draconic&r gear. It takes &eDraconic Injectors&r, all of them. With a flight module the chestpiece carries you."
+      ],
+      "x": 12,
+      "y": 2.5,
+      "dependencies": [
+        "4ba71820a149bd4a",
+        "1752e8bbd0378ec4"
+      ],
+      "tasks": [
+        {
+          "id": "1252090849ec8de6",
+          "type": "item",
+          "item": "draconicevolution:draconic_chestpiece"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "708d704fd51dd6b0",
+          "type": "item",
+          "item": "minecraft:dragon_breath",
+          "count": 4
+        },
+        {
+          "id": "1cdbd17c3847307a",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "1073fb7d7be25e38",
+          "type": "fabcore:coins",
+          "coins": 120
+        },
+        {
+          "id": "18d865593afaa868",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 23,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.gems_normal\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "17a2859d55d2a102",
+      "title": "Chaotic Gear",
+      "subtitle": "The end of the list",
+      "description": [
+        "Above this there is nothing. The archive has asked the metal, and the metal agrees.",
+        "",
+        "The &6Chaotic Chestpiece&r is the best armor this chapter knows. It takes a Chaotic Core, more shards and &eChaotic Injectors&r. Nobody needs it. That has not stopped anybody so far."
+      ],
+      "x": 16,
+      "y": 2.5,
+      "shape": "hexagon",
+      "size": 1.5,
+      "optional": true,
+      "dependencies": [
+        "5434d0cfa018064c",
+        "1f4160482e62549a"
+      ],
+      "tasks": [
+        {
+          "id": "6bcd20d9d90e4fde",
+          "type": "item",
+          "item": "draconicevolution:chaotic_chestpiece"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "173e8600528b8c78",
+          "type": "xp",
+          "xp": 500
+        },
+        {
+          "id": "14d8b630de3c38f5",
+          "type": "fabcore:coins",
+          "coins": 300
+        },
+        {
+          "id": "3da29d20d2187ba1",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        },
+        {
+          "id": "7af61cd0ee2b296e",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:mythiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 25,
+              "minecraft:item_name": "{\"color\":\"#ff4f8b\",\"translate\":\"item.fabcraft.loot_bag.gems_perfect\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "3a79109345602562",
+      "title": "Advanced Dislocator",
+      "subtitle": "A list of places",
+      "description": [
+        "The small one remembers a place. This one has a memory for places, which is a different thing.",
+        "",
+        "Fuse a Dislocator with a Wyvern Core, pearls and Draconium. The &6Advanced Dislocator&r keeps a list, runs on ender pearls and also jumps short distances."
+      ],
+      "x": 8,
+      "y": -4,
+      "optional": true,
+      "dependencies": [
+        "25abcac51582ed69"
+      ],
+      "tasks": [
+        {
+          "id": "14af9f4563814e52",
+          "type": "item",
+          "item": "draconicevolution:advanced_dislocator"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "12d0b7172d39b478",
+          "type": "item",
+          "item": "minecraft:ender_pearl",
+          "count": 16
+        },
+        {
+          "id": "42e9d28c458fca05",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "3109dddb8038a834",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "7fdc8eb26b213ae7",
+      "title": "Item Dislocator",
+      "subtitle": "It picks up after you",
+      "description": [
+        "Everything within reach comes to you. The archive has moved its loose papers.",
+        "",
+        "The &6Item Dislocator&r pulls items from the ground into your inventory. It is made with a Dislocator."
+      ],
+      "y": 2,
+      "optional": true,
+      "dependencies": [
+        "2b9fe5d51416a8b4"
+      ],
+      "tasks": [
+        {
+          "id": "5982706ec155bf57",
+          "type": "item",
+          "item": "draconicevolution:magnet"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "772183235760e87a",
+          "type": "item",
+          "item": "minecraft:redstone",
+          "count": 16
+        },
+        {
+          "id": "54e8d360ba6e6f64",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "7f7f3f816746630e",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "4b0dc6627dc1c571",
+      "title": "Mob Grinder",
+      "subtitle": "It does not get tired",
+      "description": [
+        "A box with two swords in it. The report on its inventor ends in the middle of a sentence.",
+        "",
+        "The &6Mob Grinder&r kills everything in an area in front of it and collects the experience. It uses 80 units of energy for each point of health."
+      ],
+      "y": 4,
+      "optional": true,
+      "dependencies": [
+        "3b522533cc7254f6"
+      ],
+      "tasks": [
+        {
+          "id": "791b5484070c6a90",
+          "type": "item",
+          "item": "draconicevolution:grinder"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7d62d7040b715095",
+          "type": "item",
+          "item": "minecraft:experience_bottle",
+          "count": 8
+        },
+        {
+          "id": "42ebd74b47991c76",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "1b704079953666e6",
+          "type": "fabcore:coins",
+          "coins": 50
+        },
+        {
+          "id": "5d0a999556a79a10",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 5,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "6e91511d3c7f146d",
+      "title": "Draconium Chest",
+      "subtitle": "A chest with ambitions",
+      "description": [
+        "It stores, smelts and crafts. The archive feels observed.",
+        "",
+        "The &6Draconium Chest&r holds 260 stacks, has furnaces and a crafting table inside, and keeps its contents when you break it."
+      ],
+      "x": 4,
+      "y": -3.5,
+      "optional": true,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "2f87f25b747f488d"
+      ],
+      "tasks": [
+        {
+          "id": "44260a46908f7970",
+          "type": "item",
+          "item": "draconicevolution:draconium_chest"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "32231f12b57fbc3f",
+          "type": "item",
+          "item": "minecraft:chest",
+          "count": 4
+        },
+        {
+          "id": "5be6c53bdf7d206d",
+          "type": "xp",
+          "xp": 60
+        },
+        {
+          "id": "620e653e394404a4",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "35116f42b0e84236",
+      "quest": "2cf34b4cd47afa9a",
+      "x": 4,
+      "y": -2
+    },
+    {
+      "id": "47bff2a57b9fbb3f",
+      "quest": "2e7f15be62dd77db",
+      "x": 9,
+      "y": -2.5
+    },
+    {
+      "id": "1eca3d3723c47df0",
+      "quest": "7bf128685580af65",
+      "x": 8,
+      "y": 4
+    }
+  ],
+  "images": []
+}

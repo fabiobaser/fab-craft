@@ -1,0 +1,20 @@
+{
+  "criteria": {
+    "castle": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "wrathofpaimon:paimons_castle"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

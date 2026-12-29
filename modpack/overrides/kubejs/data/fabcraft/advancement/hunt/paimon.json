@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "killed": {
+      "trigger": "minecraft:impossible"
+    },
+    "spared": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "wrathofpaimon:paimon",
+              "nbt": "{PaimonState:8}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "killed",
+      "spared"
+    ]
+  ]
+}

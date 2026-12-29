@@ -17,6 +17,8 @@
         "",
         "This chapter is optional. But the last talisman, which the Landing asks for, takes something from most of the names on this list. And every boss carries something: materials for weapons no machine makes, parts for &eupgrades of the factory&r, and &6Abominable Energy&r for the talismans. Half of them also carry a &6Relic Collector Bag&r.",
         "",
+        "The four branches on the left are a &esecond list&r: a cult, a king, a church and a ruin that rebuilds itself. No machine asks for them. They are there because somebody will go anyway.",
+        "",
         "Bring weapons and armor of Forgeweave, food and a way home.",
         "",
         "{\"text\":\"» Guide: Expeditions\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:expeditions.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
@@ -1241,6 +1243,1490 @@
               },
               "minecraft:custom_model_data": 25,
               "minecraft:item_name": "{\"color\":\"#ff4f8b\",\"translate\":\"item.fabcraft.loot_bag.gems_perfect\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "43bce6922f27f86d",
+      "title": "A House in the Nether",
+      "icon": "netherman:blackstone_column",
+      "subtitle": "Whoever built it meant to stay",
+      "description": [
+        "Somebody chose the Nether to live in. They then built a very large house and invited others. The archive has no form for this.",
+        "",
+        "The &6mansion&r stands in the Nether Wastes and the Soul Sand Valley. Its people belong to the &eCult of Azazel&r. Under the house lie the quarries, behind them the Sacred City, and at the end Azazel's Lair.",
+        "",
+        "The Preacher sells the cult's own guide book for 10 bread. In the Lair a barrel holds a note: it explains the altar of the next quest."
+      ],
+      "x": -2,
+      "y": -4,
+      "dependencies": [
+        "29b43ab43b3d8768"
+      ],
+      "tasks": [
+        {
+          "id": "28c38ea9ae7ba564",
+          "type": "advancement",
+          "icon": "netherman:blackstone_column",
+          "title": "Enter the mansion",
+          "advancement": "netherman:enter_mansion"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5ea7a238c12705a4",
+          "type": "item",
+          "item": "minecraft:golden_carrot",
+          "count": 8
+        },
+        {
+          "id": "19f09e6b6cf927d7",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "593e473cdf06e4c4",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "1b41578be81e886f",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "explorer"
+                }
+              },
+              "minecraft:custom_model_data": 26,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.explorer\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "69bce60c5408a080",
+      "title": "Ghastly",
+      "icon": "netherman:crimson_honey_bottle",
+      "subtitle": "It knows the way",
+      "description": [
+        "A small one, far from the others. It does not cry fire. It would like something sweet.",
+        "",
+        "Tame a &6Ghastly&r with &eCrimson Honey&r. It shows you the way to the mansion, which saves days in the Nether."
+      ],
+      "x": -2,
+      "y": -6,
+      "optional": true,
+      "dependencies": [
+        "29b43ab43b3d8768"
+      ],
+      "tasks": [
+        {
+          "id": "3703b3f992e261d8",
+          "type": "advancement",
+          "icon": "netherman:crimson_honey_bottle",
+          "title": "Tame a Ghastly",
+          "advancement": "netherman:tame_ghastly"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "24046d50fae2b210",
+          "type": "item",
+          "item": "minecraft:honey_bottle",
+          "count": 4
+        },
+        {
+          "id": "10df5c2784a1c4fa",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "415cf8f38178e485",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "20409c95bfb28048",
+      "title": "Nine Blocks",
+      "icon": "netherman:nether_spawner",
+      "subtitle": "An invitation",
+      "description": [
+        "Three by three blocks, and none of them is there for decoration. The archive has read the note twice. It is an invitation.",
+        "",
+        "Put a &6Nether Spawner&r down, four &egold blocks&r on its sides and four &eancient debris&r on its corners, all on the same level. The last block calls Azazel, and the altar is gone afterwards.",
+        "",
+        "The Nether Spawner comes from the chests of the mansion, or from your workbench: a Respawn Anchor, blackstone columns, nether wart and blaze powder.",
+        "",
+        "Eat before you place the ninth block."
+      ],
+      "x": -4,
+      "y": -4,
+      "shape": "diamond",
+      "dependencies": [
+        "43bce6922f27f86d"
+      ],
+      "tasks": [
+        {
+          "id": "3e14f57be064109d",
+          "type": "item",
+          "item": "netherman:nether_spawner"
+        },
+        {
+          "id": "413e14da11f7a284",
+          "type": "item",
+          "item": "minecraft:gold_block",
+          "count": 4
+        },
+        {
+          "id": "2cc28fb696dff9b0",
+          "type": "item",
+          "item": "minecraft:ancient_debris",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4da090b968abcaae",
+          "type": "item",
+          "item": "minecraft:golden_apple",
+          "count": 2
+        },
+        {
+          "id": "64c4ce698a9a67b7",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "40884ee67a5d0aa6",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "1c2fe46fada0ce6a",
+      "title": "Azazel",
+      "icon": "netherman:azazel_trophy",
+      "subtitle": "The Divine Chariot",
+      "description": [
+        "He has a title, a following and a barrel ready for the time after. Few opponents plan that far.",
+        "",
+        "&6Azazel&r has 800 health. His &eStaff of Manipulation&r and his mask lie in the barrel he leaves behind.",
+        "",
+        "&cTake care:&r during the fight he asks for your weapon. Whoever hands it over joins the cult and gets quotas, three tasks in three days each time. A missed quota costs six health for a day."
+      ],
+      "x": -6,
+      "y": -4,
+      "size": 1.25,
+      "dependencies": [
+        "20409c95bfb28048"
+      ],
+      "tasks": [
+        {
+          "id": "24318417199ee5e2",
+          "type": "advancement",
+          "icon": "netherman:azazel_trophy",
+          "title": "Take the Staff of Manipulation",
+          "advancement": "netherman:kill_azazel"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "50267d483b4e65b8",
+          "type": "item",
+          "item": "minecraft:experience_bottle",
+          "count": 16
+        },
+        {
+          "id": "185416c37c8d2492",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "6f58ff62280d62fc",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "6c6c2101b06d70db",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "64708cb9764cc207",
+      "title": "Below the Cracked Pipes",
+      "icon": "netherman:chiseled_samsonit",
+      "subtitle": "Someone writes on the walls",
+      "description": [
+        "Pipes come out of the ground where nobody ever laid any. They are cracked. The archive recommends to look at what they are cracked by.",
+        "",
+        "The pipes stand in the Overworld. Follow the cracks down three times and search the lockers for the &eAltar Compass-Key&r. It leads to an altar in the taiga that wants a name spelled out. You already know the name.",
+        "",
+        "That way, or with a shovel and luck, you reach the &6maze&r deep below the ground."
+      ],
+      "x": -8,
+      "y": -4,
+      "dependencies": [
+        "1c2fe46fada0ce6a"
+      ],
+      "tasks": [
+        {
+          "id": "5627f07404c4e042",
+          "type": "advancement",
+          "icon": "netherman:chiseled_samsonit",
+          "title": "Enter the maze",
+          "advancement": "netherman:enter_maze"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "348169f4a7d67b36",
+          "type": "item",
+          "item": "minecraft:torch",
+          "count": 32
+        },
+        {
+          "id": "5683fdd9cdd8e631",
+          "type": "item",
+          "item": "minecraft:ender_pearl",
+          "count": 4
+        },
+        {
+          "id": "5c3e7328d6aec1ed",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "3a90687286008ff0",
+          "type": "fabcore:coins",
+          "coins": 50
+        },
+        {
+          "id": "12db9cea3f15639a",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "explorer"
+                }
+              },
+              "minecraft:custom_model_data": 26,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.explorer\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "25d4d739fb0d984e",
+      "title": "The True Azazel",
+      "icon": "netherman:azazel_spear",
+      "subtitle": "The mask was his",
+      "description": [
+        "It turns out that the first one was the polite version.",
+        "",
+        "The &6True Azazel&r (1000 health) sits in the maze. Use the &eAzazel Mask&r on him to wake him.",
+        "",
+        "What he guarded lies in a barrel afterwards: the spear &eLonginus&r, two shields and his armor."
+      ],
+      "x": -10,
+      "y": -4,
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "64708cb9764cc207"
+      ],
+      "tasks": [
+        {
+          "id": "6c7df9b525e193ed",
+          "type": "item",
+          "item": "netherman:azazel_spear"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "260b6230b0653ed6",
+          "type": "item",
+          "item": "minecraft:golden_apple",
+          "count": 4
+        },
+        {
+          "id": "1d263182d02452ce",
+          "type": "xp",
+          "xp": 250
+        },
+        {
+          "id": "7c59b8a192e49719",
+          "type": "fabcore:coins",
+          "coins": 150
+        },
+        {
+          "id": "4889ec77ae4878ed",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "6a351012a2a052a6",
+      "title": "The King's Castle",
+      "icon": "minecraft:chiseled_nether_bricks",
+      "subtitle": "Knock, or do not",
+      "description": [
+        "A castle in the Nether, in good repair, with staff. The archive takes this as a sign that the king is at home.",
+        "",
+        "&6Paimon's Castle&r is rare. It stands in the Nether Wastes and the Soul Sand Valley, like the mansion of the cult.",
+        "",
+        "Talk to the people before you talk to the king. The &eCastle Blacksmith&r has work and pays with better weapons. The &eCastle Attendant&r has a different kind of work."
+      ],
+      "x": -2,
+      "y": -1.5,
+      "dependencies": [
+        "29b43ab43b3d8768"
+      ],
+      "tasks": [
+        {
+          "id": "13300ab50c813d42",
+          "type": "advancement",
+          "icon": "minecraft:chiseled_nether_bricks",
+          "title": "Enter the castle",
+          "advancement": "fabcraft:hunt/paimons_castle"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4ee42ecbcf52280f",
+          "type": "item",
+          "item": "minecraft:cooked_beef",
+          "count": 16
+        },
+        {
+          "id": "6a4705d0600d14de",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "407ffd3ff0936394",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "5d582b7b023dd666",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "explorer"
+                }
+              },
+              "minecraft:custom_model_data": 26,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.explorer\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "35ee25916fd930eb",
+      "title": "Paimon",
+      "icon": "minecraft:golden_helmet",
+      "subtitle": "Demon of the West",
+      "description": [
+        "He says that a king decides when his story ends. Then he falls over and asks you.",
+        "",
+        "&6Paimon&r has 400 health. When he lies on the ground, you choose. &eSpare him&r, and he stays in his castle as a friend who likes to fence. &eLeave him to die&r, and he gets up again with 500 health.",
+        "",
+        "Both count here. If you spared him, talk to him once afterwards. If you did not, a Nether Star and some gold are left of him."
+      ],
+      "x": -4,
+      "y": -1.5,
+      "size": 1.25,
+      "dependencies": [
+        "6a351012a2a052a6"
+      ],
+      "tasks": [
+        {
+          "id": "22c614ba0c4d6b8d",
+          "type": "advancement",
+          "icon": "minecraft:golden_helmet",
+          "title": "Settle it with Paimon",
+          "advancement": "fabcraft:hunt/paimon"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4341c1f9e067f78f",
+          "type": "item",
+          "item": "minecraft:gold_ingot",
+          "count": 16
+        },
+        {
+          "id": "7579ceff371fedef",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "360879c28cf8d774",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "1bb40d5e6ee0ab50",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "57bbfe793bf5da41",
+      "title": "A Glass for the Attendant",
+      "icon": "wrathofpaimon:ashen_signet",
+      "subtitle": "The other kind of work",
+      "description": [
+        "The Attendant wants the king dead and prefers that somebody else does it. The archive knows this arrangement from several centuries.",
+        "",
+        "Accept his contract &ebefore&r the fight and leave Paimon to die when he asks. Finish him, then go back to the Attendant. He pays with &6Paimon's Riftglass&r: it takes you to the point you look at.",
+        "",
+        "Whoever spares Paimon never gets it. This quest is optional for that reason."
+      ],
+      "x": -4,
+      "y": -2.75,
+      "shape": "diamond",
+      "optional": true,
+      "dependencies": [
+        "6a351012a2a052a6"
+      ],
+      "tasks": [
+        {
+          "id": "3352d0da31d2f9fd",
+          "type": "item",
+          "item": "wrathofpaimon:ashen_signet"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5556652aaf978d2c",
+          "type": "item",
+          "item": "minecraft:ender_pearl",
+          "count": 8
+        },
+        {
+          "id": "77654591dd2286f9",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "37fff00d8b2dde32",
+          "type": "fabcore:coins",
+          "coins": 60
+        }
+      ]
+    },
+    {
+      "id": "6e9287d7aadd9675",
+      "title": "Grace",
+      "icon": "holyhell:divining_table",
+      "subtitle": "A church without a parish",
+      "description": [
+        "The building is a church. Every sensor agrees. They disagree about what comes out of it.",
+        "",
+        "&6Churches&r stand on the surface, small chapels as well. In the middle of a church is a &eDivining Table&r. Do not break it, it is the reason to come."
+      ],
+      "x": -2,
+      "y": 1,
+      "dependencies": [
+        "29b43ab43b3d8768"
+      ],
+      "tasks": [
+        {
+          "id": "1da26dda2f019e6c",
+          "type": "advancement",
+          "icon": "holyhell:divining_table",
+          "title": "Enter a church",
+          "advancement": "holyhell:find_church"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "229dcc9fea7822c1",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 16
+        },
+        {
+          "id": "204f7def58805623",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "13c889358aa2a508",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "23942f5718bde04c",
+      "title": "The Smallest One",
+      "icon": "holyhell:holy_tear",
+      "subtitle": "Do not be fooled by the size",
+      "description": [
+        "It is small, it has wings, and it was asleep. The archive notes the order of events.",
+        "",
+        "Use a &eDivining Table&r that is ready, and a &6Cherub&r comes out. Hit it once for this quest. It hits back.",
+        "",
+        "The table needs about a minute and a quarter until the next one."
+      ],
+      "x": -4,
+      "y": 1,
+      "dependencies": [
+        "6e9287d7aadd9675"
+      ],
+      "tasks": [
+        {
+          "id": "244fd364042b7078",
+          "type": "advancement",
+          "icon": "holyhell:holy_tear",
+          "title": "Hit a Cherub",
+          "advancement": "holyhell:cherub"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "23a50f1d0922a6b6",
+          "type": "item",
+          "item": "minecraft:golden_carrot",
+          "count": 4
+        },
+        {
+          "id": "2cc1554de1f77746",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "302869e1dc1e5586",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "2cf17c60586bedc7",
+      "title": "The Louder Prayer",
+      "icon": "holyhell:saint_eye",
+      "subtitle": "Redstone counts as faith",
+      "description": [
+        "The table answers to redstone. The stronger the signal, the more of them listen.",
+        "",
+        "Lead a &eredstone signal&r into the front of the Divining Table. Angels, Kamikazes and Heretics come: six at the weakest signal, up to 24 at the strongest. The rewards grow with them.",
+        "",
+        "The Angels drop &6Saint Eyes&r. Start with a weak signal and a strong door."
+      ],
+      "x": -6,
+      "y": 1,
+      "size": 1.25,
+      "dependencies": [
+        "23942f5718bde04c"
+      ],
+      "tasks": [
+        {
+          "id": "495841fea72cf5d3",
+          "type": "item",
+          "item": "holyhell:saint_eye",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "45b8d504f1696a9e",
+          "type": "item",
+          "item": "minecraft:redstone_block",
+          "count": 2
+        },
+        {
+          "id": "41c8aaaacf70d4c0",
+          "type": "item",
+          "item": "minecraft:arrow",
+          "count": 32
+        },
+        {
+          "id": "45b422587606af01",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "11c40cd05c0fd888",
+          "type": "fabcore:coins",
+          "coins": 50
+        },
+        {
+          "id": "18581284d3d7e413",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 5,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "5656e837545e6d78",
+      "title": "Baptized Plate",
+      "icon": "holyhell:baptized_plate",
+      "subtitle": "Metal with a certificate",
+      "description": [
+        "Chemically it is iron with gold on it. The archive has measured again. It is still iron with gold on it, and it hums.",
+        "",
+        "A Saint Eye becomes a &eHoly Tear&r, a tear and a gold ingot become &eHoly Gold&r, and four of them around an iron ingot make a &6Baptized Plate&r. One plate takes four Angels."
+      ],
+      "x": -8,
+      "y": 1,
+      "shape": "diamond",
+      "dependencies": [
+        "2cf17c60586bedc7"
+      ],
+      "tasks": [
+        {
+          "id": "606dee08f1d11db7",
+          "type": "item",
+          "item": "holyhell:baptized_plate"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5dbbc7b8bccf78d2",
+          "type": "item",
+          "item": "minecraft:gold_ingot",
+          "count": 8
+        },
+        {
+          "id": "101e33d52448a40f",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "2318f3dd3b0b635f",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "772d75ecbc86e9a2",
+      "title": "Sacrificial Katar",
+      "icon": "holyhell:sacrificial_katar",
+      "subtitle": "It asks for a contribution",
+      "description": [
+        "A weapon that takes health from both sides. The manual calls this fairness.",
+        "",
+        "Craft the &6Sacrificial Katar&r from a Baptized Plate, Enhanced Silk and two sticks. Enhanced Silk is a Holy Tear with four strings."
+      ],
+      "x": -10,
+      "y": 0.25,
+      "optional": true,
+      "dependencies": [
+        "5656e837545e6d78"
+      ],
+      "tasks": [
+        {
+          "id": "378621b2c6a80a28",
+          "type": "item",
+          "item": "holyhell:sacrificial_katar"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4493fbfdaec24bcf",
+          "type": "item",
+          "item": "minecraft:golden_apple",
+          "count": 2
+        },
+        {
+          "id": "21daa443a8acd3ac",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "235519405e017309",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "3934265a9105b5c7",
+      "title": "Garments of God",
+      "icon": "holyhell:evangelist_helmet",
+      "subtitle": "For those who mean it",
+      "description": [
+        "Twenty-one plates and three rolls of silk. The archive has done the sum in angels and then stopped.",
+        "",
+        "The full &6Evangelist armor&r takes 87 Holy Tears. It is here for those who like the church, not because you need it."
+      ],
+      "x": -10,
+      "y": 1.75,
+      "optional": true,
+      "dependencies": [
+        "5656e837545e6d78"
+      ],
+      "tasks": [
+        {
+          "id": "591fa84e8e40748f",
+          "type": "advancement",
+          "icon": "holyhell:evangelist_helmet",
+          "title": "Own the full Evangelist armor",
+          "advancement": "holyhell:evangelist_armor"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6cc204f799dd0648",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "2ae62b480a766b43",
+          "type": "fabcore:coins",
+          "coins": 120
+        },
+        {
+          "id": "18546dfd2009ad68",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 22,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.gems_flawed\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2af8f3d5e26e1fbd",
+      "title": "Every Ruin Has a Before",
+      "icon": "tbos:cracked_yesterglass_lens",
+      "subtitle": "A shrine that remembers",
+      "description": [
+        "The shrine shows the room as it was. Then it shows the room as it is. The archive would like to know who is keeping the older version.",
+        "",
+        "Three &6Fracture Shrines&r stand between 200 and 650 blocks from the place where you started. The coffer in a shrine holds a &eCracked Yesterglass Lens&r, an &eArchive Survey Map&r and material to repair the lens.",
+        "",
+        "The &eArchivist's Journal&r in the reward explains the rest. This Archive is a different one. There is no connection that the archive knows of."
+      ],
+      "x": -2,
+      "y": 3.5,
+      "dependencies": [
+        "29b43ab43b3d8768"
+      ],
+      "tasks": [
+        {
+          "id": "67873ba4268d15fe",
+          "type": "advancement",
+          "icon": "tbos:cracked_yesterglass_lens",
+          "title": "Find a Cracked Yesterglass Lens",
+          "advancement": "tbos:story/obtain_cracked_lens"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7496160ea92d8c25",
+          "type": "item",
+          "item": "tbos:archivists_journal"
+        },
+        {
+          "id": "1b8b50a2de89aca1",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "75ca376ef82fa465",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "4fbe1c0919442a9e",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "explorer"
+                }
+              },
+              "minecraft:custom_model_data": 26,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.explorer\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "112a34c30fde5b0d",
+      "title": "Through Yesterglass",
+      "icon": "tbos:yesterglass_lens",
+      "subtitle": "Repair the lens",
+      "description": [
+        "Glass that shows yesterday. The archive has the same function, but it needs more shelves.",
+        "",
+        "Craft the cracked lens with a &eLenswork Crystal&r, two &eYesterglass&r and a &eChronicle Shard&r. All of it lies in the same coffer.",
+        "",
+        "The Journal writes of copper, glass and amethyst. The Journal is wrong; look into EMI."
+      ],
+      "x": -4,
+      "y": 3.5,
+      "dependencies": [
+        "2af8f3d5e26e1fbd"
+      ],
+      "tasks": [
+        {
+          "id": "407aa2bdccb5a3b7",
+          "type": "advancement",
+          "icon": "tbos:yesterglass_lens",
+          "title": "Repair the lens",
+          "advancement": "tbos:story/repair_lens"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "47964cc228daaea3",
+          "type": "item",
+          "item": "minecraft:amethyst_shard",
+          "count": 8
+        },
+        {
+          "id": "2963a388538ba85b",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "6a7258657b14627e",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "110105fa8db2ddbd",
+      "title": "The Meridian Archive",
+      "icon": "tbos:archive_survey_map",
+      "subtitle": "Follow the Survey Map",
+      "description": [
+        "A colleague, in a manner of speaking. Nobody has asked it anything for a long time.",
+        "",
+        "Use the &eArchive Survey Map&r to reveal the place, and use it again for the direction. The &6Meridian Archive&r waits there.",
+        "",
+        "With the lens you see what is missing in a room, and put it back."
+      ],
+      "x": -6,
+      "y": 3.5,
+      "dependencies": [
+        "112a34c30fde5b0d"
+      ],
+      "tasks": [
+        {
+          "id": "755e64d97705a464",
+          "type": "advancement",
+          "icon": "tbos:archive_survey_map",
+          "title": "Enter the Meridian Archive",
+          "advancement": "tbos:story/enter_archive"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6d6c27288a397eb9",
+          "type": "item",
+          "item": "minecraft:golden_carrot",
+          "count": 8
+        },
+        {
+          "id": "224a70523ce97b44",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "4b4d21091095a294",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "38fba0baf36fca72",
+      "title": "Four Rooms",
+      "icon": "tbos:yesterglass",
+      "subtitle": "Put them back in order",
+      "description": [
+        "Each room is a question about the order of things. The archive answered all four at once and was asked to wait outside.",
+        "",
+        "Rebuild the &eParallax Atrium&r. Align the three dials in the &eHall of Alignment&r. Repeat the four symbols of the &eChoir of Hours&r. Set the relay and cross the &eBroken Meridian&r."
+      ],
+      "x": -8,
+      "y": 3.5,
+      "dependencies": [
+        "110105fa8db2ddbd"
+      ],
+      "tasks": [
+        {
+          "id": "79ed543d26e27b6c",
+          "type": "advancement",
+          "icon": "tbos:yesterglass",
+          "title": "Rebuild the Atrium",
+          "advancement": "tbos:story/reconstruct_first_room"
+        },
+        {
+          "id": "503fcdfb17d98ed5",
+          "type": "advancement",
+          "icon": "tbos:lenswork_crystal",
+          "title": "Align the Hall",
+          "advancement": "tbos:story/solve_hall_of_alignment"
+        },
+        {
+          "id": "1068920d180a8774",
+          "type": "advancement",
+          "icon": "tbos:chronicle_shard",
+          "title": "Answer the Choir",
+          "advancement": "tbos:story/complete_choir_of_hours"
+        },
+        {
+          "id": "283dd4c8620bff11",
+          "type": "advancement",
+          "icon": "tbos:chronicle_bronze",
+          "title": "Cross the Meridian",
+          "advancement": "tbos:story/cross_broken_meridian"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "55d65149c1bb37dd",
+          "type": "item",
+          "item": "minecraft:golden_apple",
+          "count": 2
+        },
+        {
+          "id": "51eb7e1801377d03",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "1cc07ec58b709d78",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "63c6f3ebb9a22f49",
+      "title": "The Last Curator",
+      "icon": "tbos:curator_core",
+      "subtitle": "He kept everything",
+      "description": [
+        "He stayed when the others left, so that nothing would be lost. The archive has no joke for this one.",
+        "",
+        "The &6Last Curator&r fights in the middle of his Grand Orrery. Change the room around him with the lens; blows alone do not finish him.",
+        "",
+        "He leaves the &eCurator Core&r."
+      ],
+      "x": -10,
+      "y": 3.5,
+      "size": 1.25,
+      "dependencies": [
+        "38fba0baf36fca72"
+      ],
+      "tasks": [
+        {
+          "id": "1bbf4d7618df1cba",
+          "type": "advancement",
+          "icon": "tbos:curator_core",
+          "title": "Defeat the Last Curator",
+          "advancement": "tbos:story/defeat_last_curator"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "45550d89cf6049ae",
+          "type": "item",
+          "item": "minecraft:experience_bottle",
+          "count": 16
+        },
+        {
+          "id": "2b45fbb93ea57a45",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "728a7d3343055d39",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "215ce97229fa8926",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "775e57e1064aa486",
+      "title": "Beyond the Curator's Gate",
+      "icon": "tbos:curator_core",
+      "subtitle": "It goes on",
+      "description": [
+        "Behind the last room is a door that is on no plan. It opens to someone who has his core and a whole lens.",
+        "",
+        "Carry the &eCurator Core&r and the repaired lens to the &eCurator Gateway&r and step into the &6Fractured Archive&r. The Gateway also takes Memory Keys later."
+      ],
+      "x": -12,
+      "y": 3.5,
+      "optional": true,
+      "dependencies": [
+        "63c6f3ebb9a22f49"
+      ],
+      "tasks": [
+        {
+          "id": "3098de32aadb66f0",
+          "type": "advancement",
+          "icon": "tbos:yesterglass_lens",
+          "title": "Enter the Fractured Archive",
+          "advancement": "tbos:story/enter_fractured_archive"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4066eabe14a00cd7",
+          "type": "item",
+          "item": "minecraft:ender_pearl",
+          "count": 8
+        },
+        {
+          "id": "74463817b0632500",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "6fb5301b333f9d26",
+          "type": "fabcore:coins",
+          "coins": 60
+        }
+      ]
+    },
+    {
+      "id": "3b63b66d85deb60d",
+      "title": "Six Ways to Remember",
+      "icon": "tbos:memory_lantern",
+      "subtitle": "Two from each shrine",
+      "description": [
+        "Somebody pressed six moments into metal. None of them is important. That is probably why they were kept.",
+        "",
+        "Each Fracture Shrine holds two &6Memory Plates&r. Carry all six at once. A &eMemory Lantern&r, made with a Curator Core, plays them."
+      ],
+      "x": -2,
+      "y": 5.25,
+      "optional": true,
+      "dependencies": [
+        "2af8f3d5e26e1fbd"
+      ],
+      "tasks": [
+        {
+          "id": "1d6080b2d61ab5f3",
+          "type": "advancement",
+          "icon": "tbos:memory_lantern",
+          "title": "Carry all six Memory Plates",
+          "advancement": "tbos:story/collect_all_memory_plates"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6e0b16623e6b6657",
+          "type": "item",
+          "item": "minecraft:amethyst_shard",
+          "count": 16
+        },
+        {
+          "id": "11a7e79199b83f53",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "715038583b6ebb9e",
+          "type": "fabcore:coins",
+          "coins": 50
+        },
+        {
+          "id": "2e2fc75e48714b59",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "explorer"
+                }
+              },
+              "minecraft:custom_model_data": 26,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.explorer\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "5329759d86a6f56e",
+      "title": "Memory Key",
+      "icon": "tbos:memory_key",
+      "subtitle": "A dungeon to go",
+      "description": [
+        "Four amethyst shards, four gold ingots, one ender pearl. Rarely has so much trouble been so cheap.",
+        "",
+        "Craft a &6Memory Key&r and use it on a &eWaystone&r, at the Curator Gateway or inside &eany structure&r. The place opens as a &eRecollection&r: floors that are new each time, alone or with up to four people.",
+        "",
+        "A structure works only once. A Waystone can be crafted and works always."
+      ],
+      "x": -4,
+      "y": 5.25,
+      "shape": "diamond",
+      "dependencies": [
+        "2af8f3d5e26e1fbd"
+      ],
+      "tasks": [
+        {
+          "id": "2e841288d95fb45d",
+          "type": "item",
+          "item": "tbos:memory_key"
+        },
+        {
+          "id": "67a65fc283479c6f",
+          "type": "advancement",
+          "icon": "tbos:waystone",
+          "title": "Open a Recollection",
+          "advancement": "tbos:expedition/root"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2113f80a1c20902e",
+          "type": "item",
+          "item": "minecraft:amethyst_shard",
+          "count": 8
+        },
+        {
+          "id": "77c9a1b35d790801",
+          "type": "item",
+          "item": "minecraft:gold_ingot",
+          "count": 8
+        },
+        {
+          "id": "19fd5babc0247e05",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "37d349a3ae3e9cf4",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "4c81d93a7622b6c1",
+      "title": "Remember",
+      "icon": "tbos:cantor_sigil",
+      "subtitle": "Go home with it",
+      "description": [
+        "The archive approves of the word. It would approve of any word that ends in you coming back.",
+        "",
+        "The &6Hour Cantor&r waits at the end of a floor. When he is beaten, you choose: &eRemember&r takes everything home, &eForget&r leads deeper and puts all you have found at stake."
+      ],
+      "x": -6,
+      "y": 5.25,
+      "dependencies": [
+        "5329759d86a6f56e"
+      ],
+      "tasks": [
+        {
+          "id": "1f2b0481013ca302",
+          "type": "advancement",
+          "icon": "tbos:cantor_sigil",
+          "title": "Remember an expedition",
+          "advancement": "tbos:expedition/remember"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7fd528de568c257d",
+          "type": "item",
+          "item": "minecraft:golden_apple",
+          "count": 2
+        },
+        {
+          "id": "726c6fa1af1ac058",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "26aef4848377bdae",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "7585f24e659a9447",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 5,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "1c73517005089010",
+      "title": "Forget",
+      "icon": "tbos:recalled_hour",
+      "subtitle": "One more floor",
+      "description": [
+        "The statistics on \"one more\" are clear, and nobody has ever asked for them.",
+        "",
+        "Choose &6Forget&r at least once. The momentum multiplies the reward of every further floor, and a failed expedition loses it."
+      ],
+      "x": -8,
+      "y": 6.75,
+      "optional": true,
+      "dependencies": [
+        "4c81d93a7622b6c1"
+      ],
+      "tasks": [
+        {
+          "id": "19506318dbde2dc9",
+          "type": "advancement",
+          "icon": "tbos:chronicle_shard",
+          "title": "Choose to Forget",
+          "advancement": "tbos:expedition/forget"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "25b117f2aaafb6fb",
+          "type": "item",
+          "item": "minecraft:totem_of_undying"
+        },
+        {
+          "id": "2e28fed5c97fb812",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "6ac310eb514c8eb6",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "3babbcf827ba95a6",
+      "title": "Storied",
+      "icon": "tbos:archivists_journal",
+      "subtitle": "Codex level 10",
+      "description": [
+        "Someone is writing down what you do in there. The archive has asked for a copy.",
+        "",
+        "Every expedition fills the &eCodex&r, and the Codex makes you stronger inside. Reach &6level 10&r. Remembered keys climb in tier, and the floors with them."
+      ],
+      "x": -8,
+      "y": 5.25,
+      "dependencies": [
+        "4c81d93a7622b6c1"
+      ],
+      "tasks": [
+        {
+          "id": "200b2999144e9ef4",
+          "type": "advancement",
+          "icon": "tbos:archivists_journal",
+          "title": "Reach Codex level 10",
+          "advancement": "tbos:expedition/storied"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "15e2b78fd4cee6db",
+          "type": "item",
+          "item": "minecraft:experience_bottle",
+          "count": 16
+        },
+        {
+          "id": "2e00d46b9e49cb14",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "567e0da5a22b96d8",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "401343e59d45325f",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 22,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.gems_flawed\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "38dde3089a21a027",
+      "title": "The Last Key",
+      "icon": "tbos:memory_key",
+      "subtitle": "Tier 20",
+      "description": [
+        "There is no tier above it. The archive has checked behind it as well.",
+        "",
+        "Remember an expedition with a Memory Key of &6tier 20&r. This is the longest road in this chapter. Nothing waits for it, so take your time."
+      ],
+      "x": -10,
+      "y": 5.25,
+      "shape": "hexagon",
+      "size": 1.5,
+      "optional": true,
+      "dependencies": [
+        "3babbcf827ba95a6"
+      ],
+      "tasks": [
+        {
+          "id": "2dd8887b22669d6d",
+          "type": "advancement",
+          "icon": "tbos:memory_key",
+          "title": "Remember a tier 20 expedition",
+          "advancement": "tbos:expedition/last_key"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7a46bc586f97cba6",
+          "type": "xp",
+          "xp": 500
+        },
+        {
+          "id": "6692121fd1e9947b",
+          "type": "fabcore:coins",
+          "coins": 300
+        },
+        {
+          "id": "5c28f519b43fe8a9",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        },
+        {
+          "id": "2758baf1ff1d8b63",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:legendarylootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 24,
+              "minecraft:item_name": "{\"color\":\"#ffb627\",\"translate\":\"item.fabcraft.loot_bag.gems_flawless\"}"
             }
           }
         }

@@ -3,6 +3,8 @@ navigation:
   title: Expeditions
   icon: twilightforest:naga_trophy
   position: 11
+since_sections:
+  The second list: "0.45.2"
 item_ids:
   - minecraft:breeze_rod
   - twilightforest:naga_trophy
@@ -126,6 +128,25 @@ Health is without the bonus of a higher difficulty.
 - **The other four of Cataclysm:** <ItemLink id="cataclysm:mech_eye" /> for the Harbinger, <ItemLink id="cataclysm:storm_eye" /> for Scylla,
   <ItemLink id="cataclysm:void_eye" /> for the Ender Guardian and <ItemLink id="cataclysm:abyss_eye" /> for the Leviathan.
 - **Eclipsed Realm:** build a <ItemLink id="remnant_bosses:eclipse_waygate" /> and use an <ItemLink id="remnant_bosses:eclipse_shard" /> on it.
+
+## The second list
+
+Nothing in the factory asks for these. They have their own branches in *The Hunt*, on the left.
+
+| Creature | Health | Place |
+|---|---|---|
+| Azazel | 800 | Mansion of the cult, Nether Wastes and Soul Sand Valley, called at an altar |
+| The True Azazel | 1000 | Maze deep below the Overworld |
+| Paimon | 400, then 500 if you do not spare him | Paimon's Castle, Nether Wastes and Soul Sand Valley |
+| Angels, Heretics and Kamikazes | 5 to 30 | Churches on the surface, called with redstone at the <ItemLink id="holyhell:divining_table" /> |
+| The Last Curator | | Meridian Archive, Overworld |
+
+- **The altar of Azazel:** a <ItemLink id="netherman:nether_spawner" /> in the middle, four gold blocks on its sides and four
+  <ItemLink id="minecraft:ancient_debris" /> on its corners, all on the same level. The last block calls him.
+- **The Meridian Archive:** three Fracture Shrines stand 200 to 650 blocks from the world's starting point. The
+  <ItemLink id="tbos:archive_survey_map" /> from their coffers leads there.
+- **Memory Keys:** a <ItemLink id="tbos:memory_key" /> opens a dungeon with new floors each time, at a
+  <ItemLink id="tbos:waystone" /> or inside any structure, there only once.
 
 ## What to wear
 

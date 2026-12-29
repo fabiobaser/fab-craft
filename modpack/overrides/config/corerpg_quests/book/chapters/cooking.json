@@ -1,0 +1,1214 @@
+{
+  "id": "cooking",
+  "title": "Cooking",
+  "icon": "farmersdelight:cooking_pot",
+  "subtitle": [
+    "A kitchen, and why it is worth it"
+  ],
+  "group": "79022b624e8d35ab",
+  "quests": [
+    {
+      "id": "762b04413bd61e1e",
+      "title": "Cooking",
+      "icon": "farmersdelight:cooking_pot",
+      "subtitle": "Bread keeps you alive, and that is all it does",
+      "description": [
+        "The archive holds ten thousand recipes and no sense of taste. Somebody else has to do the last step.",
+        "",
+        "A varied diet makes you stronger here: up to &ethree more hearts&r, faster mining, faster steps, harder hits. The last &e32 meals&r count, and a cooked dish counts three times as much as bread.",
+        "",
+        "The way right leads to the kitchen, the way up to the field, the way down to the seeds, the way left to a lunch box. All of it is optional, and nothing gets worse if you live on bread.",
+        "",
+        "{\"text\": \"» Guide: Food and Diet\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/guidemec fabcore:guide open fabcore:food.md\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Opens this page of the Fab Core guide\"}}"
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "tasks": [
+        {
+          "id": "27e859c837217d1d",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "306a5b6ba9325a3a",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 8
+        },
+        {
+          "id": "29fc3cdacf40128a",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "16fc094309115924",
+      "title": "The Food Book",
+      "subtitle": "What you ate, in order",
+      "description": [
+        "It writes down everything you eat. The archive finds this thorough and slightly intrusive.",
+        "",
+        "The &6Food Book&r shows your points, your effects and the meals that still count. The button &eSOL&r in your inventory shows the same."
+      ],
+      "y": -2,
+      "optional": true,
+      "dependencies": [
+        "762b04413bd61e1e"
+      ],
+      "tasks": [
+        {
+          "id": "14601eb68d7038a1",
+          "type": "item",
+          "item": "solonion:food_book"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4e61d03460a38ccb",
+          "type": "item",
+          "item": "minecraft:apple",
+          "count": 4
+        },
+        {
+          "id": "1c99b3a7cb7930b4",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "4b5328841d0ba28e",
+      "title": "Lunchbag",
+      "subtitle": "Five different things in one bag",
+      "description": [
+        "Invented for people who walk to work. You walk to work through a Dark Forest, but the principle holds.",
+        "",
+        "Use the &6Lunchbag&r like food: it picks what brings you the most points. Sneak and use it to open it, or use it on a chest to fill it."
+      ],
+      "x": -2,
+      "dependencies": [
+        "762b04413bd61e1e"
+      ],
+      "tasks": [
+        {
+          "id": "61f82e7d3d94a2c5",
+          "type": "item",
+          "item": "solonion:lunchbag"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7236c6b8aa975fe6",
+          "type": "item",
+          "item": "minecraft:baked_potato",
+          "count": 8
+        },
+        {
+          "id": "2acec3592b6ea8cf",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "557e241de2f43c30",
+      "title": "Lunchbox",
+      "subtitle": "Nine slots, one lid",
+      "description": [
+        "The iron does nothing for the food. It is for the lid, which stays closed when you fall.",
+        "",
+        "A Lunchbag and an iron block make a &6Lunchbox&r with nine slots."
+      ],
+      "x": -4,
+      "dependencies": [
+        "4b5328841d0ba28e"
+      ],
+      "tasks": [
+        {
+          "id": "20a9e412771d0d27",
+          "type": "item",
+          "item": "solonion:lunchbox"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "76c4163b5fa92d9f",
+          "type": "item",
+          "item": "minecraft:cooked_beef",
+          "count": 8
+        },
+        {
+          "id": "2402758cfe535a4c",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "23e70268a29a2767",
+      "title": "Golden Lunchbox",
+      "subtitle": "Fourteen slots",
+      "description": [
+        "Fourteen slots for fourteen dishes. For once somebody has done the sum before building the box.",
+        "",
+        "A Lunchbox and a gold block make the &6Golden Lunchbox&r. Filled with fourteen different dishes it carries every effect there is."
+      ],
+      "x": -6,
+      "shape": "diamond",
+      "dependencies": [
+        "557e241de2f43c30"
+      ],
+      "tasks": [
+        {
+          "id": "3414165d7a2d44fe",
+          "type": "item",
+          "item": "solonion:golden_lunchbox"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4411ea1b2e8c1bb1",
+          "type": "item",
+          "item": "minecraft:golden_carrot",
+          "count": 8
+        },
+        {
+          "id": "275d5a1d4c5bdaff",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "17b4a7ae7e71c414",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "5ab001f2e862d39e",
+      "title": "A Knife",
+      "icon": "farmersdelight:flint_knife",
+      "subtitle": "Flint is enough",
+      "description": [
+        "Not a weapon. The archive says this to everybody and has the statistics for why.",
+        "",
+        "A piece of flint on a stick is a &6Flint Knife&r. It cuts straw out of grass and more meat out of animals."
+      ],
+      "x": 2,
+      "dependencies": [
+        "762b04413bd61e1e"
+      ],
+      "tasks": [
+        {
+          "id": "79fd0c845cfdada0",
+          "type": "advancement",
+          "icon": "farmersdelight:flint_knife",
+          "title": "Make a knife",
+          "advancement": "farmersdelight:main/craft_knife"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "154c76f5574ca833",
+          "type": "item",
+          "item": "minecraft:apple",
+          "count": 4
+        },
+        {
+          "id": "409a70ebd3eabe7c",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "252f2886423f1658",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "69f2760fd8c1894b",
+      "title": "Cutting Board",
+      "icon": "farmersdelight:cutting_board",
+      "subtitle": "A clean surface",
+      "description": [
+        "The step from eating to cooking is a piece of wood that you wipe afterwards.",
+        "",
+        "Put food on the &6Cutting Board&r and use the knife on it: cabbage becomes leaves, beef becomes mince, a pumpkin becomes slices. An axe or pickaxe on the board takes other things apart."
+      ],
+      "x": 4,
+      "dependencies": [
+        "5ab001f2e862d39e"
+      ],
+      "tasks": [
+        {
+          "id": "77b7b032d05c2dec",
+          "type": "advancement",
+          "icon": "farmersdelight:cutting_board",
+          "title": "Cut something on the board",
+          "advancement": "farmersdelight:main/use_cutting_board"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "378a388d0111da24",
+          "type": "item",
+          "item": "minecraft:beef",
+          "count": 4
+        },
+        {
+          "id": "31ccd3635bcfb541",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "325793cd08aa29c0",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "4503bb4eca778d3a",
+      "title": "Cooking Pot",
+      "icon": "farmersdelight:cooking_pot",
+      "subtitle": "Six ingredients and patience",
+      "description": [
+        "Our ancestors invented the pot and then had something to sit around. Some call this the beginning of everything.",
+        "",
+        "The &6Cooking Pot&r needs iron, so it waits for &6Stage 3: Iron&r. Put it on a campfire or a stove. Dishes are served in bowls; put a stack of them beside it.",
+        "",
+        "{\"text\": \"» Guide: Food and Diet\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/guidemec fabcore:guide open fabcore:food.md\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 6,
+      "size": 1.25,
+      "dependencies": [
+        "69f2760fd8c1894b",
+        "051f009adcbc075d"
+      ],
+      "tasks": [
+        {
+          "id": "506c6ccbedc42a35",
+          "type": "advancement",
+          "icon": "farmersdelight:cooking_pot",
+          "title": "Put the pot in its place",
+          "advancement": "farmersdelight:main/place_cooking_pot"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "72a5fa3295e1cb88",
+          "type": "item",
+          "item": "minecraft:bowl",
+          "count": 16
+        },
+        {
+          "id": "13788bc28b6b3bbc",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "2357bdd1c46cc8cd",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "1036cec1c64b323b",
+      "title": "The First Soup",
+      "subtitle": "Three points in a bowl",
+      "description": [
+        "Carrot, potato, beetroot and something green. The archive has compared it with bread and will not mention the result again.",
+        "",
+        "Cook a &6Vegetable Soup&r. Each different dish brings &e3 points&r. Two of them already give you a heart."
+      ],
+      "x": 8,
+      "dependencies": [
+        "4503bb4eca778d3a"
+      ],
+      "tasks": [
+        {
+          "id": "14843df76cfe7323",
+          "type": "item",
+          "item": "farmersdelight:vegetable_soup"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6c43e4b999808c67",
+          "type": "item",
+          "item": "minecraft:carrot",
+          "count": 4
+        },
+        {
+          "id": "1be8f3d9101fe162",
+          "type": "item",
+          "item": "minecraft:potato",
+          "count": 4
+        },
+        {
+          "id": "7fcef8596d324c6a",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "5fd366de3c5048a7",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "21f1d70d4bdbe172",
+      "title": "Four Dishes",
+      "icon": "farmersdelight:beef_stew",
+      "subtitle": "10 points: faster mining",
+      "description": [
+        "The ship's cook was the second best liked member of the crew. The best liked one had the coffee.",
+        "",
+        "With the soup these make &efour dishes&r, enough for the second effect: 10% faster mining. The points come from eating, not from looking at them."
+      ],
+      "x": 10,
+      "dependencies": [
+        "1036cec1c64b323b"
+      ],
+      "tasks": [
+        {
+          "id": "1e157c93920ed13f",
+          "type": "item",
+          "item": "farmersdelight:beef_stew"
+        },
+        {
+          "id": "2da99e75943e570e",
+          "type": "item",
+          "item": "farmersdelight:fried_rice"
+        },
+        {
+          "id": "497ec709fbcae2f3",
+          "type": "item",
+          "item": "farmersdelight:bacon_sandwich"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2d0e76b15e68ea43",
+          "type": "item",
+          "item": "minecraft:egg",
+          "count": 8
+        },
+        {
+          "id": "33dbc47b5f130487",
+          "type": "item",
+          "item": "farmersdelight:milk_bottle",
+          "count": 4
+        },
+        {
+          "id": "17373093607ebba8",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "71a563d885576f3d",
+          "type": "fabcore:coins",
+          "coins": 30
+        },
+        {
+          "id": "3b99db169a14836c",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gourmet"
+                }
+              },
+              "minecraft:custom_model_data": 11,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.gourmet\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "55938e87cb7fc203",
+      "title": "Eight Dishes",
+      "icon": "farmersdelight:pasta_with_meatballs",
+      "subtitle": "20 points: faster steps",
+      "description": [
+        "From here on somebody will ask you what there is for dinner. That is normal.",
+        "",
+        "Four more, and you hold &etwo more hearts&r, 10% faster mining and 5% faster steps. Pasta is wheat with an egg or with water; the board cuts the dough."
+      ],
+      "x": 12,
+      "dependencies": [
+        "21f1d70d4bdbe172"
+      ],
+      "tasks": [
+        {
+          "id": "79ef0684b3423e01",
+          "type": "item",
+          "item": "farmersdelight:pasta_with_meatballs"
+        },
+        {
+          "id": "2cf2aef749a20c23",
+          "type": "item",
+          "item": "farmersdelight:chicken_soup"
+        },
+        {
+          "id": "1103f28b9d073562",
+          "type": "item",
+          "item": "farmersdelight:mixed_salad"
+        },
+        {
+          "id": "7f1e6941eb7e8e78",
+          "type": "item",
+          "item": "farmersdelight:onion_soup"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7da81a8b39c2602a",
+          "type": "item",
+          "item": "minecraft:golden_carrot",
+          "count": 4
+        },
+        {
+          "id": "3a785cc0dc68f617",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "2554588abadd3bdf",
+          "type": "fabcore:coins",
+          "coins": 50
+        },
+        {
+          "id": "414df5d6fb0ff65e",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gourmet"
+                }
+              },
+              "minecraft:custom_model_data": 11,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.gourmet\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "71f3818c6784b076",
+      "title": "Fourteen Dishes",
+      "icon": "farmersdelight:steak_and_potatoes",
+      "subtitle": "32 points: everything",
+      "description": [
+        "The complete menu for a person at full strength. The medical officer would have cried, quietly and with professional pride.",
+        "",
+        "Six more dishes, and all &esix effects&r are yours. A meal loses points with everything you eat after it, so keep the round going. The Golden Lunchbox does that by itself.",
+        "",
+        "{\"text\": \"» Guide: Food and Diet\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/guidemec fabcore:guide open fabcore:food.md\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 14,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "55938e87cb7fc203"
+      ],
+      "tasks": [
+        {
+          "id": "678419d246ef52aa",
+          "type": "item",
+          "item": "farmersdelight:ratatouille"
+        },
+        {
+          "id": "1c9b44dda8ede2a6",
+          "type": "item",
+          "item": "farmersdelight:fish_stew"
+        },
+        {
+          "id": "661956aa41a5fd9d",
+          "type": "item",
+          "item": "farmersdelight:roasted_mutton_chops"
+        },
+        {
+          "id": "27490949cc0c3821",
+          "type": "item",
+          "item": "farmersdelight:steak_and_potatoes"
+        },
+        {
+          "id": "438494ddbf6985dc",
+          "type": "item",
+          "item": "farmersdelight:dumplings"
+        },
+        {
+          "id": "3a0e7f9ed392cb5f",
+          "type": "item",
+          "item": "farmersdelight:squid_ink_pasta"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "280093902bac7248",
+          "type": "item",
+          "item": "minecraft:golden_apple",
+          "count": 4
+        },
+        {
+          "id": "1207ea6a6345e3ce",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "59ae1c9689233db2",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "4e91b69de0fef9df",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gourmet"
+                }
+              },
+              "minecraft:custom_model_data": 11,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.gourmet\"}"
+            }
+          }
+        },
+        {
+          "id": "11473e1a75d4837e",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "farmer"
+                }
+              },
+              "minecraft:custom_model_data": 8,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.farmer_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2994d35b28d7eae6",
+      "title": "A Feast",
+      "icon": "farmersdelight:roast_chicken_block",
+      "subtitle": "Too big for one bowl",
+      "description": [
+        "A dish that you put on the table like a block. The archive approves of any meal that needs a building permit.",
+        "",
+        "Craft one of the &6feasts&r, such as Roast Chicken, Stuffed Pumpkin or Shepherd's Pie, and place it. Everybody takes a portion with a bowl."
+      ],
+      "x": 14,
+      "y": -2,
+      "optional": true,
+      "dependencies": [
+        "55938e87cb7fc203"
+      ],
+      "tasks": [
+        {
+          "id": "59dc97378c02a252",
+          "type": "advancement",
+          "icon": "farmersdelight:roast_chicken_block",
+          "title": "Place a feast",
+          "advancement": "farmersdelight:main/place_feast"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1448678fcc2120fc",
+          "type": "item",
+          "item": "minecraft:bowl",
+          "count": 16
+        },
+        {
+          "id": "69dc8abe4de98e23",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "15d819c2329fe453",
+          "type": "fabcore:coins",
+          "coins": 50
+        },
+        {
+          "id": "39af35dbd302c948",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gourmet"
+                }
+              },
+              "minecraft:custom_model_data": 11,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.gourmet\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2f1cfaa74fd751ea",
+      "title": "Master Chef",
+      "icon": "farmersdelight:honey_glazed_ham_block",
+      "subtitle": "Every dish there is",
+      "description": [
+        "Every single one. The archive did not think that anybody would ask.",
+        "",
+        "Eat a portion of &6every meal&r of the kitchen. The advancement &eMaster Chef&r shows which ones are missing."
+      ],
+      "x": 16,
+      "optional": true,
+      "dependencies": [
+        "71f3818c6784b076"
+      ],
+      "tasks": [
+        {
+          "id": "756744020e4b976c",
+          "type": "advancement",
+          "icon": "farmersdelight:honey_glazed_ham_block",
+          "title": "Eat every meal",
+          "advancement": "farmersdelight:main/master_chef"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6ce06f43b20ab971",
+          "type": "xp",
+          "xp": 300
+        },
+        {
+          "id": "2e4a0bd013553cbb",
+          "type": "fabcore:coins",
+          "coins": 200
+        },
+        {
+          "id": "201dde69e55b61c6",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gourmet"
+                }
+              },
+              "minecraft:custom_model_data": 11,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.gourmet\"}"
+            }
+          }
+        },
+        {
+          "id": "26fd67c4a12e1719",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gourmet"
+                }
+              },
+              "minecraft:custom_model_data": 11,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.gourmet\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "213fe4510e642f45",
+      "title": "Skillet",
+      "icon": "farmersdelight:skillet",
+      "subtitle": "Fry it where you stand",
+      "description": [
+        "Also usable as an argument. The archive has seen the footage.",
+        "",
+        "Hold the &6Skillet&r near a campfire or stove with raw food in the other hand and use it. It fries on the way."
+      ],
+      "x": 8,
+      "y": -2,
+      "optional": true,
+      "dependencies": [
+        "4503bb4eca778d3a"
+      ],
+      "tasks": [
+        {
+          "id": "5675cae9f9b240d6",
+          "type": "advancement",
+          "icon": "farmersdelight:skillet",
+          "title": "Fry something in the skillet",
+          "advancement": "farmersdelight:main/use_skillet"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "363ce3f7381aa26f",
+          "type": "item",
+          "item": "minecraft:porkchop",
+          "count": 8
+        },
+        {
+          "id": "1ec4be851b30d828",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "7458e3a252d838da",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "45c96734d42fe186",
+      "title": "Stove",
+      "subtitle": "Six at once",
+      "description": [
+        "Bricks around a fire. It took our ancestors a long time to have this idea and no time at all to burn something on it.",
+        "",
+        "The &6Stove&r heats a pot or skillet and roasts six pieces of food on its top. Water puts it out, flint and steel lights it."
+      ],
+      "x": 10,
+      "y": -2,
+      "optional": true,
+      "dependencies": [
+        "4503bb4eca778d3a"
+      ],
+      "tasks": [
+        {
+          "id": "703d5e8aa927239f",
+          "type": "item",
+          "item": "farmersdelight:stove"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "27a5cdc25c7689e1",
+          "type": "item",
+          "item": "minecraft:charcoal",
+          "count": 16
+        },
+        {
+          "id": "42abf6600f388548",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "4c6635eaff9dec87",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "20314c3b7ae4ecc0",
+      "title": "Nourished",
+      "icon": "farmersdelight:steak_and_potatoes",
+      "subtitle": "Food that lasts",
+      "description": [
+        "A state that the crew list called \"content\". It was a rare entry.",
+        "",
+        "Rich meals give &6Nourishment&r: as long as it lasts you do not get hungry, unless you heal. Steak with potatoes, stews on rice and all portions of a feast do it."
+      ],
+      "x": 12,
+      "y": -2,
+      "optional": true,
+      "dependencies": [
+        "21f1d70d4bdbe172"
+      ],
+      "tasks": [
+        {
+          "id": "6c12ce4006d2f800",
+          "type": "advancement",
+          "icon": "farmersdelight:steak_and_potatoes",
+          "title": "Eat a nourishing meal",
+          "advancement": "farmersdelight:main/eat_nourishing_food"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1a6521e51bf6a903",
+          "type": "item",
+          "item": "minecraft:sweet_berries",
+          "count": 16
+        },
+        {
+          "id": "102d7bdc1a86fd28",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "5d37867cf79ea829",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "1a3397cea992b399",
+      "title": "Straw",
+      "subtitle": "What grass is for",
+      "description": [
+        "The first building material that could also be eaten by the neighbours.",
+        "",
+        "Cut grass or ripe wheat with the knife: it drops &6Straw&r. Two make rope, four make canvas, and the compost needs it as well."
+      ],
+      "x": 2,
+      "y": -2,
+      "dependencies": [
+        "5ab001f2e862d39e"
+      ],
+      "tasks": [
+        {
+          "id": "4c60cc74a9fc7077",
+          "type": "item",
+          "item": "farmersdelight:straw",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "10804f089dc8897c",
+          "type": "item",
+          "item": "minecraft:wheat",
+          "count": 8
+        },
+        {
+          "id": "2390518864ac417a",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "5d384ce57b0b5113",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "346bb6cf94779cd8",
+      "title": "Organic Compost",
+      "icon": "farmersdelight:organic_compost",
+      "subtitle": "It needs time and no company",
+      "description": [
+        "The archive's sensors can smell. This was not known until now.",
+        "",
+        "Mix dirt, straw, bone meal and either rotten flesh or bark into &6Organic Compost&r and place it. In time it turns into &eRich Soil&r, faster with water, light, or mushrooms beside it."
+      ],
+      "x": 4,
+      "y": -2,
+      "dependencies": [
+        "1a3397cea992b399"
+      ],
+      "tasks": [
+        {
+          "id": "10ecbaca616e4350",
+          "type": "advancement",
+          "icon": "farmersdelight:organic_compost",
+          "title": "Place Organic Compost",
+          "advancement": "farmersdelight:main/place_organic_compost"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "793aca1f4f9e6fe2",
+          "type": "item",
+          "item": "minecraft:bone_meal",
+          "count": 16
+        },
+        {
+          "id": "30a5d005fbb387c9",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "13ff528d8be5e6fe",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "7876da009ddbbc51",
+      "title": "Rich Soil",
+      "subtitle": "Plants like it here",
+      "description": [
+        "Decay, organised well. Several civilisations were built on less.",
+        "",
+        "&6Rich Soil&r makes the plants on it grow faster, and mushrooms on it become whole colonies. Use a hoe on it for a field."
+      ],
+      "x": 6,
+      "y": -2,
+      "shape": "diamond",
+      "dependencies": [
+        "346bb6cf94779cd8"
+      ],
+      "tasks": [
+        {
+          "id": "5a44e188621612ac",
+          "type": "item",
+          "item": "farmersdelight:rich_soil"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3e7f069aa87734dc",
+          "type": "item",
+          "item": "minecraft:brown_mushroom",
+          "count": 4
+        },
+        {
+          "id": "4cdd2d5fd1745804",
+          "type": "item",
+          "item": "minecraft:red_mushroom",
+          "count": 4
+        },
+        {
+          "id": "1202a2f1bd292ebd",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "11cc57286c6c7cde",
+          "type": "fabcore:coins",
+          "coins": 30
+        },
+        {
+          "id": "1f0e7ae167318320",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:commonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "farmer"
+                }
+              },
+              "minecraft:custom_model_data": 7,
+              "minecraft:item_name": "{\"color\":\"#b9a98c\",\"translate\":\"item.fabcraft.loot_bag.farmer_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2fb54e51de1f244d",
+      "title": "Wild Vegetables",
+      "icon": "farmersdelight:wild_tomatoes",
+      "subtitle": "They grew without us",
+      "description": [
+        "Cabbage, onions, tomatoes and rice, all of them wild, all of them edible. The archive has stopped asking how they got here.",
+        "",
+        "Wild crops grow in patches: &6cabbages&r on beaches, &6onions&r in mild land, &6tomatoes&r in savannas and deserts, &6rice&r in swamps and jungles. Break them for seeds. Farmers in villages trade them too."
+      ],
+      "x": 2,
+      "y": 2,
+      "dependencies": [
+        "762b04413bd61e1e"
+      ],
+      "tasks": [
+        {
+          "id": "555b5b0ddccb89c1",
+          "type": "advancement",
+          "icon": "farmersdelight:wild_onions",
+          "title": "Find a wild vegetable",
+          "advancement": "farmersdelight:main/get_fd_seed"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1b6db9732ba09447",
+          "type": "item",
+          "item": "minecraft:bone_meal",
+          "count": 8
+        },
+        {
+          "id": "4f350a075f77a796",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "476bb37437793be7",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "2c0f128c26f60e67",
+      "title": "Rice",
+      "icon": "farmersdelight:rice_panicle",
+      "subtitle": "It wants wet feet",
+      "description": [
+        "The only field on the list that is supposed to be flooded.",
+        "",
+        "Plant &6Rice&r in water one block deep, on dirt or farmland. Cut the ripe plants with a knife and you get the straw as well."
+      ],
+      "x": 4,
+      "y": 2,
+      "dependencies": [
+        "2fb54e51de1f244d"
+      ],
+      "tasks": [
+        {
+          "id": "56f7b2b0ac04da4c",
+          "type": "advancement",
+          "icon": "farmersdelight:rice",
+          "title": "Plant rice",
+          "advancement": "farmersdelight:main/plant_rice"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3d74aefc7a520600",
+          "type": "item",
+          "item": "farmersdelight:rice",
+          "count": 8
+        },
+        {
+          "id": "11b3fc29889bc022",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "12ab859335f09ac9",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "46fbb8f862153b32",
+      "title": "Tall Tomatoes",
+      "icon": "farmersdelight:tomato",
+      "subtitle": "Give them something to hold",
+      "description": [
+        "Tomatoes climb if you let them. The archive would like to see the same ambition elsewhere.",
+        "",
+        "Hang &6rope&r above a tomato plant. It grows up along it, and every level bears fruit."
+      ],
+      "x": 4,
+      "y": 3.5,
+      "optional": true,
+      "dependencies": [
+        "2fb54e51de1f244d"
+      ],
+      "tasks": [
+        {
+          "id": "32e30efd00da495b",
+          "type": "advancement",
+          "icon": "farmersdelight:tomato",
+          "title": "Harvest a tomato from a rope",
+          "advancement": "farmersdelight:main/harvest_ropelogged_tomato"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1c54aedf5ec1271a",
+          "type": "item",
+          "item": "farmersdelight:rope",
+          "count": 8
+        },
+        {
+          "id": "2119ab372169e86d",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "481927aacb125027",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "5eacb7ed6182f7dc",
+      "title": "Crop Rotation",
+      "icon": "farmersdelight:cabbage",
+      "subtitle": "One of each",
+      "description": [
+        "A field with everything on it. Pests hate variety; so do people who write labels.",
+        "",
+        "Plant &6every food plant&r once: vegetables, melons, berries, cocoa, mushrooms. The advancement &eCrop Rotation&r shows what is missing."
+      ],
+      "x": 6,
+      "y": 3.5,
+      "optional": true,
+      "dependencies": [
+        "2c0f128c26f60e67",
+        "46fbb8f862153b32"
+      ],
+      "tasks": [
+        {
+          "id": "290c33cb8663589e",
+          "type": "advancement",
+          "icon": "farmersdelight:cabbage",
+          "title": "Plant every food plant",
+          "advancement": "farmersdelight:main/plant_all_crops"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2f4d43792a747a76",
+          "type": "item",
+          "item": "minecraft:bone_meal",
+          "count": 32
+        },
+        {
+          "id": "5d6246a99f06da5a",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "2766c6d05521c7cf",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "6bbfe0a6cc363bd3",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:commonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "farmer"
+                }
+              },
+              "minecraft:custom_model_data": 7,
+              "minecraft:item_name": "{\"color\":\"#b9a98c\",\"translate\":\"item.fabcraft.loot_bag.farmer_basic\"}"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "344300ab6c9cbbe8",
+      "quest": "051f009adcbc075d",
+      "x": 6,
+      "y": 1.75
+    }
+  ],
+  "images": []
+}
