@@ -79,6 +79,8 @@ ores is about a tenth, for the first tools. Both apply only to new chunks.
   `kubejs/data/fabcraft/worldgen/placed_feature/ore_bauxite.json`.
 - **Unchanged** are ores without a vein: ancient debris, salt, Forgeweave's other ores, and the ores of Mystical
   Agriculture, Malum, Powah, Draconic Evolution and the Twilight Forest.
+- **Deposits of Create: Rock & Stone** are listed in `kubejs/startup_scripts/rock_and_stone.js`. Platinum is left out,
+  because a deposit never runs out and the platinum veins are in the End. An ore missing from the list has no deposit.
 - **Testing:** `/fabores place fabcraft:<name>` places a vein, `/fabores locate fabcraft:<name>` finds the nearest one.
 
 ## Forgeweave
