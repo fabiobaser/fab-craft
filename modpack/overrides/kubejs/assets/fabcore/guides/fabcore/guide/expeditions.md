@@ -5,6 +5,7 @@ navigation:
   position: 11
 since_sections:
   The second list: "0.45.2"
+  Gateways: "0.45.2"
 item_ids:
   - minecraft:breeze_rod
   - twilightforest:naga_trophy
@@ -147,6 +148,25 @@ Nothing in the factory asks for these. They have their own branches in *The Hunt
   <ItemLink id="tbos:archive_survey_map" /> from their coffers leads there.
 - **Memory Keys:** a <ItemLink id="tbos:memory_key" /> opens a dungeon with new floors each time, at a
   <ItemLink id="tbos:waystone" /> or inside any structure, there only once.
+
+## Gateways
+
+Use a <ItemLink id="gateways:gate_pearl" /> on open ground, and a gate sends waves of creatures. Every wave has a time limit and
+pays a reward, and the end of the gate pays the most. They also have a branch in *The Hunt*, and nothing in the factory asks for them.
+
+| Gateway | Waves | Last guest | Pays at the end |
+|---|---|---|---|
+| Slime, Blaze, Enderman | 5 | larger ones of their kind | loot of 75 to 100 of them |
+| Emerald Grove | 4 | Necrotic Farmer | six each of cows, chickens, sheep and pigs |
+| Overworldian Nights | 4 | Undead Legionnaires | loot of ten dungeons |
+| Hellish Fortress | 4 | Butcher | loot of ten fortress chests, a spawner |
+| First Frontier | 3 | two Invaders | uncommon and rare gear, gems |
+| Sunlit Ascent | 3 | three Invaders | rare and epic gear, gems |
+| Thundering Summit | 3 | three Invaders | epic and mythic gear, a netherite upgrade template |
+| Apothic Pinnacle | 4 | Craig | mythic gear, perfect gems, the pearl of the endless gate |
+
+The last four belong to the World Tiers of Apotheosis. Each opens only while its own tier is active, which you choose with
+Ctrl+T, and gives you three lives. EMI shows how to make each pearl.
 
 ## What to wear
 

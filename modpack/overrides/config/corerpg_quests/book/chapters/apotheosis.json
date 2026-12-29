@@ -1,0 +1,1845 @@
+{
+  "id": "apotheosis",
+  "title": "Apotheosis",
+  "icon": "apotheosis:godforged_pearl",
+  "subtitle": [
+    "Gear with names, gems and level 100"
+  ],
+  "group": "79022b624e8d35ab",
+  "quests": [
+    {
+      "id": "32e1590d4b21c698",
+      "title": "Apotheosis",
+      "icon": "apotheosis:godforged_pearl",
+      "subtitle": "Things with a name",
+      "description": [
+        "Some creatures here carry gear that has a name of its own, and the name is not a promise but a warning. The archive has begun a list.",
+        "",
+        "The middle line follows this gear through &efive World Tiers&r: the world gets harder, and what it leaves behind gets better. Above it are the &6gems&r, below it is the art of &6enchanting&r up to level 100, and at the bottom are &6spawners&r you can carry home.",
+        "",
+        "A book and a gold ingot make the &eChronicle of Shadows&r, which explains every detail. Nothing in this chapter is required."
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "tasks": [
+        {
+          "id": "15dcd2e7715e7929",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1586e3083c3006fe",
+          "type": "item",
+          "item": "minecraft:book",
+          "count": 2
+        },
+        {
+          "id": "46db49d1c9959a3d",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "2c26909fbb19c3b7",
+      "title": "A Name of Its Own",
+      "icon": "minecraft:oak_sapling",
+      "subtitle": "World Tier: Haven",
+      "description": [
+        "It is an old helmet with an opinion. The archive has decided to call this an \"affix\", because somebody else already did.",
+        "",
+        "Pick up an item with an &6affix&r: monsters wear them, chests hold them, wandering traders sell them. Then press &eCtrl+T&r and activate &6Haven&r. Until then the item keeps its power to itself."
+      ],
+      "x": 2,
+      "dependencies": [
+        "32e1590d4b21c698"
+      ],
+      "tasks": [
+        {
+          "id": "31233e543b835a07",
+          "type": "advancement",
+          "icon": "minecraft:oak_sapling",
+          "title": "Pick up an affix item",
+          "advancement": "apotheosis:progression/haven"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5229f0fe83f9e439",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "58a68d5d94c3105e",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "6d14af25925620d8",
+      "title": "Salvaging Table",
+      "subtitle": "Taking names apart",
+      "description": [
+        "What you do not wear can still be useful. The archive wishes this were true of more things.",
+        "",
+        "The &6Salvaging Table&r turns affix items into &erarity materials&r: scrap metal from common ones, fabric from uncommon ones, crystal shards from rare ones, sand from epic ones, pearls from mythic ones. Gems become Gem Dust."
+      ],
+      "x": 4,
+      "shape": "diamond",
+      "dependencies": [
+        "2c26909fbb19c3b7",
+        "2bca0aeca5a172d4"
+      ],
+      "tasks": [
+        {
+          "id": "649e5a36b74e13cc",
+          "type": "item",
+          "item": "apotheosis:salvaging_table"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2a1cb120fa22cfef",
+          "type": "item",
+          "item": "minecraft:lava_bucket"
+        },
+        {
+          "id": "378e0780e9db3f3e",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "7fe8cfde3f8432ed",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "616bf8e1a713678d",
+      "title": "Simple Reforging Table",
+      "icon": "apotheosis:simple_reforging_table",
+      "subtitle": "A name on request",
+      "description": [
+        "Up to now you had to find such gear. From here on you make it, and it only costs experience, patience and the parts of others.",
+        "",
+        "The &6Simple Reforging Table&r puts affixes on ordinary gear, and &eyour Forgeweave gear&r counts. It takes a rarity material, &eSigils of Rebirth&r and levels, shows three results and goes up to rare."
+      ],
+      "x": 6,
+      "size": 1.25,
+      "dependencies": [
+        "6d14af25925620d8"
+      ],
+      "tasks": [
+        {
+          "id": "271baff8ce38024d",
+          "type": "item",
+          "item": "apotheosis:simple_reforging_table"
+        },
+        {
+          "id": "2edeac332a96b81f",
+          "type": "item",
+          "item": "apotheosis:sigil_of_rebirth",
+          "count": 6
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3af35f7a268e1088",
+          "type": "item",
+          "item": "apotheosis:gem_dust",
+          "count": 4
+        },
+        {
+          "id": "15131f2b2fd346d8",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "4c6a7d3dcf3919b4",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "7dffa5eabce4a2c4",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "mechanic"
+                }
+              },
+              "minecraft:custom_model_data": 17,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.mechanic_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "23980e6272731f21",
+      "title": "Leave the Garden",
+      "icon": "minecraft:iron_sword",
+      "subtitle": "World Tier: Frontier",
+      "description": [
+        "Haven is a friendly word for \"not yet\". The archive would understand if you stayed.",
+        "",
+        "Wear affix gear in &efour armor slots&r and hold an affix weapon. This unlocks the &6Frontier&r. Activate it with Ctrl+T, or nothing changes.",
+        "",
+        "From this tier on &eApothic Invaders&r come to visit."
+      ],
+      "x": 8,
+      "shape": "diamond",
+      "dependencies": [
+        "616bf8e1a713678d"
+      ],
+      "tasks": [
+        {
+          "id": "160943a2c56083da",
+          "type": "advancement",
+          "icon": "minecraft:iron_sword",
+          "title": "Unlock the Frontier",
+          "advancement": "apotheosis:progression/frontier"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "383b888f81773300",
+          "type": "item",
+          "item": "minecraft:golden_apple",
+          "count": 2
+        },
+        {
+          "id": "1326b15a6bd6ece6",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "111d2fefa19032ad",
+          "type": "fabcore:coins",
+          "coins": 50
+        },
+        {
+          "id": "18d8c10e25459de0",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 5,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "1e8a2872ff00e626",
+      "title": "An Invader",
+      "icon": "apotheosis:boss_summoner",
+      "subtitle": "With a beam of light",
+      "description": [
+        "A noise, a message, a pillar of light. It has practised this entrance, and it would be impolite not to look.",
+        "",
+        "Kill an &6Apothic Invader&r. It always drops one item with affixes of its own rarity. If none comes to you, go to them: below the ground, dungeons keep &eCaged Invaders&r that wake when you come near."
+      ],
+      "x": 10,
+      "size": 1.25,
+      "dependencies": [
+        "23980e6272731f21"
+      ],
+      "tasks": [
+        {
+          "id": "2ec0c05645f52ccf",
+          "type": "advancement",
+          "icon": "apotheosis:boss_summoner",
+          "title": "Kill an Apothic Invader",
+          "advancement": "fabcraft:apotheosis/invader"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2943dfcd725fb62a",
+          "type": "item",
+          "item": "minecraft:golden_apple",
+          "count": 2
+        },
+        {
+          "id": "1b1eeb9b5495e5c7",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "4f27f107a979da14",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "7c36be48d04206d5",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 5,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "3543ccbd3daa6e64",
+      "title": "Higher Up",
+      "icon": "minecraft:blaze_powder",
+      "subtitle": "World Tier: Ascent",
+      "description": [
+        "The view gets better. So does the aim of everybody who lives there.",
+        "",
+        "Wear &euncommon&r gear in every slot and have killed an Invader. This unlocks the &6Ascent&r."
+      ],
+      "x": 12,
+      "shape": "diamond",
+      "dependencies": [
+        "1e8a2872ff00e626"
+      ],
+      "tasks": [
+        {
+          "id": "18857af0a646e834",
+          "type": "advancement",
+          "icon": "minecraft:blaze_powder",
+          "title": "Unlock the Ascent",
+          "advancement": "apotheosis:progression/ascent"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6fc6ce963ad0d07c",
+          "type": "item",
+          "item": "apotheosis:timeworn_fabric",
+          "count": 4
+        },
+        {
+          "id": "361d4cbcafb87e3f",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "16eb84b27f011a6c",
+          "type": "fabcore:coins",
+          "coins": 70
+        },
+        {
+          "id": "6800cca06847d1f7",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 21,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.gems_chipped\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "395ef84f608ffe0a",
+      "title": "Reforging Table",
+      "subtitle": "No upper limit",
+      "description": [
+        "The simple table stops at rare. This one does not know the word.",
+        "",
+        "The &6Reforging Table&r takes a netherite ingot and two &eArcane Sands&r, which come from epic gear. With it you make epic and mythic affixes."
+      ],
+      "x": 14,
+      "size": 1.25,
+      "dependencies": [
+        "3543ccbd3daa6e64"
+      ],
+      "tasks": [
+        {
+          "id": "1fd48c6e6a1b91e0",
+          "type": "item",
+          "item": "apotheosis:reforging_table"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "208bc8eb3225a941",
+          "type": "item",
+          "item": "apotheosis:sigil_of_rebirth",
+          "count": 6
+        },
+        {
+          "id": "7c102082f468433f",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "7d1b88c910659e4f",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "5dfcef4f1cacc6f9",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "mechanic"
+                }
+              },
+              "minecraft:custom_model_data": 18,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.mechanic_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "1233e3ec07212923",
+      "title": "Thin Air",
+      "icon": "minecraft:wither_skeleton_skull",
+      "subtitle": "World Tier: Summit",
+      "description": [
+        "Three heads have already been defeated on the way here. The archive asks you to keep count of your own.",
+        "",
+        "Defeat &ethe Wither&r and wear &erare&r gear in every slot. This unlocks the &6Summit&r. Monsters up here take less damage."
+      ],
+      "x": 16,
+      "shape": "diamond",
+      "dependencies": [
+        "395ef84f608ffe0a",
+        "2cf34b4cd47afa9a"
+      ],
+      "tasks": [
+        {
+          "id": "255de21101e3f133",
+          "type": "advancement",
+          "icon": "minecraft:wither_skeleton_skull",
+          "title": "Unlock the Summit",
+          "advancement": "apotheosis:progression/summit"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5e4b565d74ecd7ec",
+          "type": "item",
+          "item": "minecraft:golden_apple",
+          "count": 4
+        },
+        {
+          "id": "257b5a269bb9623f",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "3a1c41254527a3cb",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "6e50d508216ef44b",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2ea0c16ad151374a",
+      "title": "The Last Step",
+      "icon": "minecraft:dragon_head",
+      "subtitle": "World Tier: Pinnacle",
+      "description": [
+        "There is nothing above it except weather. Everything that lives here has a name.",
+        "",
+        "Free the &eEnd&r and wear &eepic&r gear in every slot. This unlocks the &6Pinnacle&r, the highest tier. You may go back down at any time, with the same keys."
+      ],
+      "x": 18,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "1233e3ec07212923",
+        "2e7f15be62dd77db"
+      ],
+      "tasks": [
+        {
+          "id": "376257fa9923481f",
+          "type": "advancement",
+          "icon": "minecraft:dragon_head",
+          "title": "Unlock the Pinnacle",
+          "advancement": "apotheosis:progression/pinnacle"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7eef1848222aa747",
+          "type": "item",
+          "item": "minecraft:golden_apple",
+          "count": 8
+        },
+        {
+          "id": "28cb1b41cafe5263",
+          "type": "xp",
+          "xp": 400
+        },
+        {
+          "id": "70de7fa5df3c13ac",
+          "type": "fabcore:coins",
+          "coins": 250
+        },
+        {
+          "id": "5f59050ca4e85eb1",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "1b69064d6ae1d034",
+      "title": "Augmenting Table",
+      "subtitle": "One affix at a time",
+      "description": [
+        "The other tables roll the dice for everything. This one lets you argue about a single word.",
+        "",
+        "A Nether Star and two &eGodforged Pearls&r from mythic gear make the &6Augmenting Table&r. It improves or replaces one affix and leaves the rest alone. It is fuelled with &eSigils of Enhancement&r."
+      ],
+      "x": 20,
+      "optional": true,
+      "dependencies": [
+        "2ea0c16ad151374a"
+      ],
+      "tasks": [
+        {
+          "id": "1df8391c26fd9aa5",
+          "type": "item",
+          "item": "apotheosis:augmenting_table"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "170adae94dd0f03d",
+          "type": "item",
+          "item": "apotheosis:sigil_of_enhancement",
+          "count": 4
+        },
+        {
+          "id": "1c3f386f00728f6b",
+          "type": "xp",
+          "xp": 250
+        },
+        {
+          "id": "32bec44b87f7524c",
+          "type": "fabcore:coins",
+          "coins": 150
+        },
+        {
+          "id": "46ae7fe81a8dd392",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:legendarylootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 24,
+              "minecraft:item_name": "{\"color\":\"#ffb627\",\"translate\":\"item.fabcraft.loot_bag.gems_flawless\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2bca0aeca5a172d4",
+      "title": "Gem Dust",
+      "subtitle": "An anvil from above",
+      "description": [
+        "A crystal full of condensed strength lies in front of you. The first step is to drop something heavy on it.",
+        "",
+        "&6Gems&r come from chests and sometimes from monsters. Throw one you do not need on the ground and let an &eanvil&r fall on it: that is &6Gem Dust&r. Later the Salvaging Table does it more quietly."
+      ],
+      "x": 2,
+      "y": -2,
+      "dependencies": [
+        "32e1590d4b21c698"
+      ],
+      "tasks": [
+        {
+          "id": "6b5b38ceecb528b1",
+          "type": "item",
+          "item": "apotheosis:gem_dust",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "655c7f2b6d172cd3",
+          "type": "item",
+          "item": "minecraft:amethyst_shard",
+          "count": 4
+        },
+        {
+          "id": "3909cb622fb3daba",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "565dfb2ad47ee82d",
+          "type": "fabcore:coins",
+          "coins": 20
+        },
+        {
+          "id": "5ce055b213eeb1cb",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:commonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 20,
+              "minecraft:item_name": "{\"color\":\"#b9a98c\",\"translate\":\"item.fabcraft.loot_bag.gems_cracked\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "499431aa0a61ba28",
+      "title": "Gem Cutting Table",
+      "subtitle": "From cracked to perfect",
+      "description": [
+        "Two of a kind, some dust, and one of them is better afterwards. The archive has seen worse careers.",
+        "",
+        "The &6Gem Cutting Table&r joins two gems of the same kind and purity into a better one. There are six steps: cracked, chipped, flawed, normal, flawless, perfect."
+      ],
+      "x": 4,
+      "y": -2,
+      "dependencies": [
+        "2bca0aeca5a172d4"
+      ],
+      "tasks": [
+        {
+          "id": "30bdc3c64d8ddafe",
+          "type": "item",
+          "item": "apotheosis:gem_cutting_table"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1cb832b057dd24ba",
+          "type": "item",
+          "item": "apotheosis:gem_dust",
+          "count": 4
+        },
+        {
+          "id": "3b8e6f32ea95c275",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "6e483c3d562cfdf8",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "464021f8976029f0",
+      "title": "Sockets",
+      "subtitle": "A place for a stone",
+      "description": [
+        "Every good tool has a hole somewhere. Now you may choose what goes in.",
+        "",
+        "A &6Sigil of Socketing&r adds a socket in the Smithing Table, up to two that way. The gem goes in there as well. Forgeweave gear takes sockets. The same gem does something else in a sword than in a boot."
+      ],
+      "x": 6,
+      "y": -2,
+      "shape": "diamond",
+      "dependencies": [
+        "499431aa0a61ba28"
+      ],
+      "tasks": [
+        {
+          "id": "3c4f93aeee43d29f",
+          "type": "item",
+          "item": "apotheosis:sigil_of_socketing",
+          "count": 3
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4535e6a5edd4e2e4",
+          "type": "item",
+          "item": "apotheosis:gem_fused_slate",
+          "count": 8
+        },
+        {
+          "id": "43481fe9956d2dc4",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "2b986b6191d74fc7",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "62265d584271d27b",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:commonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 20,
+              "minecraft:item_name": "{\"color\":\"#b9a98c\",\"translate\":\"item.fabcraft.loot_bag.gems_cracked\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "30bfe0b5622e1020",
+      "title": "Sigil of Withdrawal",
+      "subtitle": "For second thoughts",
+      "description": [
+        "The stone comes out again. The tool does not survive the conversation.",
+        "",
+        "The &6Sigil of Withdrawal&r takes the gems out of an item. &cThe item is destroyed.&r"
+      ],
+      "x": 6,
+      "y": -3.75,
+      "optional": true,
+      "dependencies": [
+        "464021f8976029f0"
+      ],
+      "tasks": [
+        {
+          "id": "21ec8b01f340c7de",
+          "type": "item",
+          "item": "apotheosis:sigil_of_withdrawal"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3bfeafdc1ddad7c6",
+          "type": "item",
+          "item": "minecraft:ender_pearl",
+          "count": 2
+        },
+        {
+          "id": "1ceef1938b94a904",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "1ca6ade6f6f86a00",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "1eaf0429834ddfeb",
+      "title": "Gem Case",
+      "subtitle": "For the collection",
+      "description": [
+        "At some point it stops being equipment and becomes a collection. The archive recognises the symptoms.",
+        "",
+        "The &6Gem Case&r keeps up to 32,000 gems of each kind and purity, and upgrades them on the spot."
+      ],
+      "x": 8,
+      "y": -2,
+      "optional": true,
+      "dependencies": [
+        "464021f8976029f0"
+      ],
+      "tasks": [
+        {
+          "id": "5debd44d724fbb5e",
+          "type": "item",
+          "item": "apotheosis:gem_case"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1fc7d1414b021242",
+          "type": "item",
+          "item": "apotheosis:gem_dust",
+          "count": 8
+        },
+        {
+          "id": "3d74abf35c0d899c",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "10bea645b7777faa",
+          "type": "fabcore:coins",
+          "coins": 50
+        },
+        {
+          "id": "1143862abc0e1857",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 21,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.gems_chipped\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "6feff50cc8250aec",
+      "title": "Enchanting, Again",
+      "icon": "minecraft:enchanting_table",
+      "subtitle": "Eterna, Quanta, Arcana",
+      "description": [
+        "Our ancestors wrote runes on swords and hoped. There are numbers for it now, and hope is one of them.",
+        "",
+        "Enchant an item at &elevel 30&r, with fifteen bookshelves as always. Three values matter from now on: &6Eterna&r is the level, &6Quanta&r the luck, &6Arcana&r the quality. The question mark in the table shows what is possible.",
+        "",
+        "&eYour World Tier sets the limit:&r level 30 in Haven, 45 in the Frontier, 60 in the Ascent, 75 at the Summit and 100 in the Pinnacle."
+      ],
+      "x": 2,
+      "y": 3.5,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "32e1590d4b21c698"
+      ],
+      "tasks": [
+        {
+          "id": "119c1e02e9ade298",
+          "type": "advancement",
+          "icon": "minecraft:enchanting_table",
+          "title": "Enchant at level 30",
+          "advancement": "apothic_enchanting:30ench"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2d4d40c0d03c1447",
+          "type": "item",
+          "item": "minecraft:lapis_lazuli",
+          "count": 16
+        },
+        {
+          "id": "6d32aa45a779ea38",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "59c44bc92f620a6a",
+          "type": "fabcore:coins",
+          "coins": 30
+        },
+        {
+          "id": "23144120bfe3db58",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 1,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.magic_novice\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "7a187fc006b7ba29",
+      "title": "Tome of Scrapping",
+      "subtitle": "Half of it, at least",
+      "description": [
+        "The sword is bad and the enchantment is good. This tome takes a side.",
+        "",
+        "Join the &6Tome of Scrapping&r with an item in an anvil. The item is gone, and a book holds half of its enchantments."
+      ],
+      "x": 2,
+      "y": 5.25,
+      "optional": true,
+      "dependencies": [
+        "6feff50cc8250aec"
+      ],
+      "tasks": [
+        {
+          "id": "73c4588a74a4f1ef",
+          "type": "item",
+          "item": "apothic_enchanting:scrap_tome"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "238c95b177478c9c",
+          "type": "item",
+          "item": "minecraft:book",
+          "count": 4
+        },
+        {
+          "id": "76003cf4ec6c77a4",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "3c58c8764ba7a740",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "21a6a27b02b563ec",
+      "title": "Hellshelf",
+      "icon": "apothic_enchanting:hellshelf",
+      "subtitle": "Books in warm surroundings",
+      "description": [
+        "The shelf comes from the Nether and the books do not like it. That is where the power comes from.",
+        "",
+        "Build &6Hellshelves&r from nether bricks, blaze rods, a bookshelf and a potion of regeneration, and put them among your bookshelves. With them the table reaches level 45, as soon as you are in the &6Frontier&r."
+      ],
+      "x": 4,
+      "y": 2.75,
+      "dependencies": [
+        "6feff50cc8250aec"
+      ],
+      "tasks": [
+        {
+          "id": "30be47e710d57939",
+          "type": "advancement",
+          "icon": "apothic_enchanting:hellshelf",
+          "title": "Make a Hellshelf",
+          "advancement": "apothic_enchanting:hellshelf"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1d96f51be7355d34",
+          "type": "item",
+          "item": "minecraft:nether_bricks",
+          "count": 12
+        },
+        {
+          "id": "7cb04cbd1ea8c941",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "73e38ceb05873b62",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "3f2e52db493ea0b2",
+      "title": "Seashelf",
+      "icon": "apothic_enchanting:seashelf",
+      "subtitle": "Books in wet surroundings",
+      "description": [
+        "For readers who do not mind the damp. The archive minds.",
+        "",
+        "&6Seashelves&r do the same as Hellshelves, but come from the ocean: prismarine bricks, a pufferfish, water and a bookshelf. One of the two kinds is enough."
+      ],
+      "x": 4,
+      "y": 4.25,
+      "optional": true,
+      "dependencies": [
+        "6feff50cc8250aec"
+      ],
+      "tasks": [
+        {
+          "id": "5e7d762a14ddce7b",
+          "type": "advancement",
+          "icon": "apothic_enchanting:seashelf",
+          "title": "Make a Seashelf",
+          "advancement": "apothic_enchanting:seashelf"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "59342d95f65d9266",
+          "type": "item",
+          "item": "minecraft:prismarine_shard",
+          "count": 16
+        },
+        {
+          "id": "1d6a31dad073bd57",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "31c8cd2006a10f9c",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "3d6442708179ad3c",
+      "title": "Infusion",
+      "icon": "apothic_enchanting:infused_hellshelf",
+      "subtitle": "The table makes things",
+      "description": [
+        "The table was made for swords. Somebody put a shelf into it, and it worked. The archive would like to meet this person.",
+        "",
+        "&6Infusion&r changes an item in the third slot if the values are right; EMI shows them. Infuse a &eHellshelf&r at 45 Eterna and 30 Quanta, or a &eSeashelf&r at 45 Eterna, 15 Quanta and 10 Arcana. Skulls raise Quanta, candles raise Arcana."
+      ],
+      "x": 6,
+      "y": 3.5,
+      "size": 1.25,
+      "dependencies": [
+        "21a6a27b02b563ec"
+      ],
+      "tasks": [
+        {
+          "id": "77e59de63b82ab36",
+          "type": "advancement",
+          "icon": "apothic_enchanting:infused_hellshelf",
+          "title": "Infuse a shelf",
+          "advancement": "fabcraft:apotheosis/infused_shelf"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2b476437af307a09",
+          "type": "item",
+          "item": "minecraft:candle",
+          "count": 4
+        },
+        {
+          "id": "63ddc9fd08cff41d",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "2b2e56b65d98bd99",
+          "type": "fabcore:coins",
+          "coins": 50
+        },
+        {
+          "id": "36e69b1418d37017",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 2,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.magic_adept\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "27e9c26c7bcd1346",
+      "title": "Enchantment Library",
+      "subtitle": "All books in one",
+      "description": [
+        "A library that lends the content and keeps the book. The archive sees no difference to itself.",
+        "",
+        "The &6Enchantment Library&r takes enchanted books, adds up their levels and writes new ones from them."
+      ],
+      "x": 6,
+      "y": 5.25,
+      "shape": "diamond",
+      "dependencies": [
+        "3d6442708179ad3c"
+      ],
+      "tasks": [
+        {
+          "id": "44dd05908362020d",
+          "type": "item",
+          "item": "apothic_enchanting:library"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1fe1b4e793500306",
+          "type": "item",
+          "item": "minecraft:book",
+          "count": 8
+        },
+        {
+          "id": "4a885527ecaed1b0",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "1c65dd9df881f123",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "20b003e21f405e2a",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 2,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.magic_adept\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2189aeb5c46c33b8",
+      "title": "Level 60",
+      "icon": "apothic_enchanting:blazing_hellshelf",
+      "subtitle": "Hell and sea",
+      "description": [
+        "The number on the button was not planned by those who built the button.",
+        "",
+        "Upgrade the infused shelves, for example to &6Blazing&r or &6Glowing Hellshelves&r, and enchant at &elevel 60&r. The table allows it from the &6Ascent&r on."
+      ],
+      "x": 8,
+      "y": 3.5,
+      "dependencies": [
+        "3d6442708179ad3c"
+      ],
+      "tasks": [
+        {
+          "id": "4305a265797d8b3e",
+          "type": "advancement",
+          "icon": "apothic_enchanting:blazing_hellshelf",
+          "title": "Enchant at level 60",
+          "advancement": "apothic_enchanting:60ench"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6a6798e8f8d1778f",
+          "type": "item",
+          "item": "minecraft:experience_bottle",
+          "count": 16
+        },
+        {
+          "id": "5ab85990688d5a77",
+          "type": "xp",
+          "xp": 120
+        },
+        {
+          "id": "3b1c8154585cb752",
+          "type": "fabcore:coins",
+          "coins": 70
+        },
+        {
+          "id": "5476c10ea433c799",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 2,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.magic_adept\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "7f1a25341292ffc9",
+      "title": "Deepshelf",
+      "icon": "apothic_enchanting:deepshelf",
+      "subtitle": "It was asleep",
+      "description": [
+        "Deepslate, books and silence. When you infuse it, something in it turns a page.",
+        "",
+        "Craft a &6Dormant Deepshelf&r and infuse it at 60 Eterna, 40 Quanta and 40 Arcana."
+      ],
+      "x": 10,
+      "y": 3.5,
+      "dependencies": [
+        "2189aeb5c46c33b8"
+      ],
+      "tasks": [
+        {
+          "id": "2842180a3c5615a3",
+          "type": "advancement",
+          "icon": "apothic_enchanting:deepshelf",
+          "title": "Wake a Deepshelf",
+          "advancement": "apothic_enchanting:deepshelf"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7b4dd4816ffbbff5",
+          "type": "item",
+          "item": "minecraft:deepslate",
+          "count": 32
+        },
+        {
+          "id": "62b5cef672dd3aba",
+          "type": "xp",
+          "xp": 120
+        },
+        {
+          "id": "72957fc65eb31f87",
+          "type": "fabcore:coins",
+          "coins": 70
+        }
+      ]
+    },
+    {
+      "id": "5398fad328ec3e00",
+      "title": "Sculkshelf",
+      "icon": "apothic_enchanting:echoing_sculkshelf",
+      "subtitle": "It hears you read",
+      "description": [
+        "The Warden has to give something for it, and it does not give freely. The archive suggests to read quietly afterwards.",
+        "",
+        "Improve a Deepshelf with an echo shard or a soul lantern, then with a &eWarden Tendril&r. The tendril is what the &eWarden&r leaves behind."
+      ],
+      "x": 12,
+      "y": 3.5,
+      "dependencies": [
+        "7f1a25341292ffc9"
+      ],
+      "tasks": [
+        {
+          "id": "2e91f03559fec12b",
+          "type": "advancement",
+          "icon": "apothic_enchanting:echoing_sculkshelf",
+          "title": "Make a Sculkshelf",
+          "advancement": "apothic_enchanting:sculkshelf"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "756b5b9ebf2a5bd4",
+          "type": "item",
+          "item": "minecraft:echo_shard",
+          "count": 2
+        },
+        {
+          "id": "5eda1a0866d51c00",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "72fa703241794d2d",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "1b53194de7d8bc5e",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4b25dacaf7db308e",
+      "title": "What the Table Hides",
+      "icon": "apothic_enchanting:treasure_shelf",
+      "subtitle": "Treasure enchantments",
+      "description": [
+        "Some enchantments are never on offer. The table knows them and says nothing. The archive respects that, professionally.",
+        "",
+        "Enchant at &elevel 80&r. That is only possible in the &6Pinnacle&r. The &6Deepshelf of Arcane Treasures&r also brings treasure enchantments to the table. Most curses are among them."
+      ],
+      "x": 14,
+      "y": 3.5,
+      "dependencies": [
+        "5398fad328ec3e00"
+      ],
+      "tasks": [
+        {
+          "id": "7f577023efe03ea8",
+          "type": "advancement",
+          "icon": "apothic_enchanting:treasure_shelf",
+          "title": "Enchant at level 80",
+          "advancement": "apothic_enchanting:80ench"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1b43d453a012c895",
+          "type": "item",
+          "item": "minecraft:experience_bottle",
+          "count": 32
+        },
+        {
+          "id": "6d52b6c7acb11894",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "1227bc6d094bac8f",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "6734471929d0de29",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 3,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.magic_master\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "1f359be4b0523b63",
+      "title": "Endshelf",
+      "icon": "apothic_enchanting:endshelf",
+      "subtitle": "Breath between the pages",
+      "description": [
+        "Dragon's breath in a bottle, infused, on a shelf. Smoking near the books is not recommended.",
+        "",
+        "Infuse &eDragon's Breath&r at 80 Eterna and 60 Arcana, with 15 to 30 Quanta, and build an &6Endshelf&r with it."
+      ],
+      "x": 16,
+      "y": 3.5,
+      "dependencies": [
+        "4b25dacaf7db308e"
+      ],
+      "tasks": [
+        {
+          "id": "409465c4bda95db2",
+          "type": "advancement",
+          "icon": "apothic_enchanting:endshelf",
+          "title": "Make an Endshelf",
+          "advancement": "apothic_enchanting:endshelf"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7024ab61cf8b6ad2",
+          "type": "item",
+          "item": "minecraft:dragon_breath",
+          "count": 4
+        },
+        {
+          "id": "14b1ba824b168848",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "10afe715c52e3743",
+          "type": "fabcore:coins",
+          "coins": 120
+        }
+      ]
+    },
+    {
+      "id": "55c35114cefb189b",
+      "title": "Level 100",
+      "icon": "apothic_enchanting:draconic_endshelf",
+      "subtitle": "The highest number",
+      "description": [
+        "The table goes no further. It has been asked, by several people, in several tones.",
+        "",
+        "A single &6Draconic Endshelf&r, made with a &eDragon Head&r from an End Ship, lifts the table from 90 to &elevel 100&r. Enchant something that deserves it."
+      ],
+      "x": 18,
+      "y": 3.5,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "1f359be4b0523b63"
+      ],
+      "tasks": [
+        {
+          "id": "742122336f0e444d",
+          "type": "advancement",
+          "icon": "apothic_enchanting:draconic_endshelf",
+          "title": "Enchant at level 100",
+          "advancement": "apothic_enchanting:100ench"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "55be7545d32e43e5",
+          "type": "item",
+          "item": "minecraft:experience_bottle",
+          "count": 64
+        },
+        {
+          "id": "3292d5ab6edc2780",
+          "type": "xp",
+          "xp": 500
+        },
+        {
+          "id": "48d2f64dc6444a46",
+          "type": "fabcore:coins",
+          "coins": 300
+        },
+        {
+          "id": "103d29f96ea65681",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 3,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.magic_master\"}"
+            }
+          }
+        },
+        {
+          "id": "51970de4a094e0a3",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "5e9d8eb267f02126",
+      "title": "Library of Alexandria",
+      "subtitle": "This one did not burn",
+      "description": [
+        "The archive has been waiting for this for a very long time and asks for a moment.",
+        "",
+        "Infuse an Enchantment Library at 100 Eterna, 45 to 50 Quanta and 100 Arcana. The &6Library of Alexandria&r holds what no other shelf can."
+      ],
+      "x": 20,
+      "y": 3.5,
+      "optional": true,
+      "dependencies": [
+        "55c35114cefb189b"
+      ],
+      "tasks": [
+        {
+          "id": "1e816727b97ac3b6",
+          "type": "item",
+          "item": "apothic_enchanting:ender_library"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6c453f6f93a0bfd4",
+          "type": "xp",
+          "xp": 300
+        },
+        {
+          "id": "3896b9cce3c02641",
+          "type": "fabcore:coins",
+          "coins": 200
+        },
+        {
+          "id": "76c773cc6707c693",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 3,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.magic_master\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "1cc43f3f24f851a7",
+      "title": "A Cage to Go",
+      "icon": "minecraft:spawner",
+      "subtitle": "Silk Touch is enough",
+      "description": [
+        "The cage holds something that never stops arriving. Naturally you want it at home.",
+        "",
+        "Break a &6Mob Spawner&r with &eSilk Touch&r, and it comes along with everything in it."
+      ],
+      "x": 2,
+      "y": 7.25,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "32e1590d4b21c698"
+      ],
+      "tasks": [
+        {
+          "id": "46f1be5b9017c475",
+          "type": "advancement",
+          "icon": "minecraft:spawner",
+          "title": "Carry a spawner home",
+          "advancement": "apothic_spawners:root"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1a5724597f1eef67",
+          "type": "item",
+          "item": "minecraft:torch",
+          "count": 32
+        },
+        {
+          "id": "57fb4e6d2d145710",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "34e5bfbd1117cd45",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "2761429e089d61de",
+      "title": "Spawner Runes",
+      "icon": "apotheosis:spawner_rune",
+      "subtitle": "Blow one up",
+      "description": [
+        "You have to destroy one to improve the others. The archive has filed it under \"research\".",
+        "",
+        "Blow up a spawner. A few seconds later it bursts a second time, so &ckeep your distance&r. The &6Spawner Chains&r it throws around become blank &6Spawner Runes&r."
+      ],
+      "x": 4,
+      "y": 7.25,
+      "dependencies": [
+        "1cc43f3f24f851a7"
+      ],
+      "tasks": [
+        {
+          "id": "5b43fd449cf5b322",
+          "type": "item",
+          "item": "apotheosis:spawner_chain",
+          "count": 5
+        },
+        {
+          "id": "7f841671073b4fa5",
+          "type": "item",
+          "item": "apotheosis:spawner_rune",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "47525304b4278dd2",
+          "type": "item",
+          "item": "minecraft:tnt",
+          "count": 4
+        },
+        {
+          "id": "69b08a0b375474f3",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "33a3d972fe098c1d",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "1f1c02916ea8f9da",
+      "title": "Just a Few Tweaks",
+      "icon": "apotheosis:redstone_control_spawner_rune",
+      "subtitle": "More, faster, quieter",
+      "description": [
+        "The spawner had settings all along. Nobody had asked.",
+        "",
+        "Use a rune on a spawner. The four &eupgrade runes&r, one for each World Tier from the Frontier on, make it faster and larger. Others give it a redstone switch or let it work in the light."
+      ],
+      "x": 6,
+      "y": 7.25,
+      "shape": "diamond",
+      "dependencies": [
+        "2761429e089d61de"
+      ],
+      "tasks": [
+        {
+          "id": "7c0ba5c1c3309410",
+          "type": "advancement",
+          "icon": "apotheosis:redstone_control_spawner_rune",
+          "title": "Use a rune on a spawner",
+          "advancement": "apothic_spawners:modifier"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "57f8d23ea4a74f0f",
+          "type": "item",
+          "item": "apotheosis:spawner_rune"
+        },
+        {
+          "id": "55f37c5b8ce52862",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "3d6e8b79d62d8b13",
+          "type": "fabcore:coins",
+          "coins": 50
+        },
+        {
+          "id": "38d60a75daa943e1",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "mechanic"
+                }
+              },
+              "minecraft:custom_model_data": 17,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.mechanic_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "5bcda0880a6c6da8",
+      "title": "Captured",
+      "icon": "minecraft:egg",
+      "subtitle": "What is in the cage",
+      "description": [
+        "An egg from a creature that never laid one. The archive has stopped a longer discussion about this.",
+        "",
+        "A weapon with &6Capturing&r sometimes makes a creature drop its spawn egg. Use the egg on a spawner to change what comes out."
+      ],
+      "x": 6,
+      "y": 9,
+      "optional": true,
+      "dependencies": [
+        "1cc43f3f24f851a7"
+      ],
+      "tasks": [
+        {
+          "id": "6bf2b148fda8638a",
+          "type": "advancement",
+          "icon": "minecraft:egg",
+          "title": "Get a spawn egg",
+          "advancement": "apothic_spawners:capturing"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3a30b1765e3db922",
+          "type": "item",
+          "item": "minecraft:experience_bottle",
+          "count": 8
+        },
+        {
+          "id": "74f195f54ab42c9c",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "1cc8109a2ca85e6b",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "7f3b0da5cf24ad80",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "rancher"
+                }
+              },
+              "minecraft:custom_model_data": 10,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.rancher_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "39bf7465160145df",
+      "title": "The Ultimate Spawner",
+      "icon": "apotheosis:pinnacle_spawner_upgrade_rune",
+      "subtitle": "It needs nobody",
+      "description": [
+        "It works without you, without darkness and without thinking about it. The crew list once had a position like this.",
+        "",
+        "Give one spawner the shortest delays, &eControl&r, &eStupor&r, &eDefiance&r and &eSolitude&r. The last one takes a Nether Star, and the shortest delays take the rune of the Pinnacle."
+      ],
+      "x": 8,
+      "y": 7.25,
+      "shape": "hexagon",
+      "size": 1.5,
+      "optional": true,
+      "dependencies": [
+        "1f1c02916ea8f9da"
+      ],
+      "tasks": [
+        {
+          "id": "217095490fe848f0",
+          "type": "advancement",
+          "icon": "apotheosis:pinnacle_spawner_upgrade_rune",
+          "title": "Build the ultimate spawner",
+          "advancement": "apothic_spawners:ultimate_spawner"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "62b38f8321be3eab",
+          "type": "xp",
+          "xp": 400
+        },
+        {
+          "id": "2bcc124602eac7c3",
+          "type": "fabcore:coins",
+          "coins": 250
+        },
+        {
+          "id": "2e8361496928d30c",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        },
+        {
+          "id": "7380f35e7a697408",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "5dfed1fd76e52ed5",
+      "quest": "2cf34b4cd47afa9a",
+      "x": 16,
+      "y": 1.75
+    },
+    {
+      "id": "1968d95b107e9e6a",
+      "quest": "2e7f15be62dd77db",
+      "x": 18,
+      "y": 1.75
+    }
+  ],
+  "images": []
+}

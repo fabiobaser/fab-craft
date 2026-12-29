@@ -1,0 +1,29 @@
+{
+  "criteria": {
+    "slime": {
+      "trigger": "gateways:finish_gateway",
+      "conditions": {
+        "gateway": "gateways:basic/slime"
+      }
+    },
+    "blaze": {
+      "trigger": "gateways:finish_gateway",
+      "conditions": {
+        "gateway": "gateways:basic/blaze"
+      }
+    },
+    "enderman": {
+      "trigger": "gateways:finish_gateway",
+      "conditions": {
+        "gateway": "gateways:basic/enderman"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "slime",
+      "blaze",
+      "enderman"
+    ]
+  ]
+}

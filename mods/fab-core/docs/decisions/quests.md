@@ -71,6 +71,7 @@ Fabio's choices (2026-12-29):
 - RFTools and Tempad belong to the wider chapter Getting Around, about every way to travel.
 - Draconic Evolution has its own chapter in the group "Tech".
 - Create with Aeronautics is one large chapter and completely optional.
+- Apotheosis has its own chapter. Gateways to Eternity is a branch of The Hunt.
 - `/home` and `/rtp` of FTB Essentials are off (`config/ftbessentials.snbt`), because they undercut Getting Around. `/back`, `/spawn`, `/tpa` and `/warp` stay on.
 
 Claude's choices, **Open** until the user has played them:
@@ -80,6 +81,9 @@ Claude's choices, **Open** until the user has played them:
 - Cooking counts dishes the way Onion does: 1, 4, 8 and 14 different dishes for 3, 12, 24 and 42 points.
 - The doors to elsewhere follow the stages their recipes have (see `rftools.js`, `tempad.js`).
 - Draconic Evolution says in its first quest that the generator and the reactor are missing. The stabilized spawner has no recipe and no quest.
+- Apotheosis is optional and stands in the group "Side Chapters", after The Hunt. The middle line is the World Tiers, above it gems, below it enchanting and spawners. The Summit waits for the pack's Wither quest, the Pinnacle for the Ender Dragon.
+- The tier limits enchanting (level 30, 45, 60, 75, 100), so the quests from level 60 on name the tier they need.
+- The four tiered gates and the endless gate of Apotheosis are in The Hunt with the other gates, and wait for the matching World Tier quest. "List Complete" does not need any gate.
 - Create uses the advancements of Create, Aeronautics, Simulated, Gadgets & Gizmos, Let it Walk and Loconautics. Rock & Stone is left out, because the pack has its own ore veins.
 
 ## Fargo's Talismans

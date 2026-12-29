@@ -19,6 +19,8 @@
         "",
         "The four branches on the left are a &esecond list&r: a cult, a king, a church and a ruin that rebuilds itself. No machine asks for them. They are there because somebody will go anyway.",
         "",
+        "Below them stand the &egateways&r, doors that send their own visitors.",
+        "",
         "Bring weapons and armor of Forgeweave, food and a way home.",
         "",
         "{\"text\":\"» Guide: Expeditions\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:expeditions.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
@@ -2731,8 +2733,605 @@
           }
         }
       ]
+    },
+    {
+      "id": "5cb5f6f10763742b",
+      "title": "A Door You Throw",
+      "icon": "gateways:gate_pearl",
+      "subtitle": "Gate Pearls",
+      "description": [
+        "A pearl with a door in it. The door opens in one direction, and not in yours.",
+        "",
+        "Craft a &6Gate Pearl&r for slimes, Blazes or Endermen and use it on open ground. Five waves come out, and each wave has a &etime limit&r. If it runs out, the gate closes and keeps what is left.",
+        "",
+        "Every wave pays for itself. A gate that you finish gives far more than its creatures would drop. Finish one of the three."
+      ],
+      "x": -2,
+      "y": 8.5,
+      "size": 1.25,
+      "dependencies": [
+        "29b43ab43b3d8768"
+      ],
+      "tasks": [
+        {
+          "id": "1778e5a26d16f00e",
+          "type": "advancement",
+          "icon": "gateways:gate_pearl",
+          "title": "Finish a small gateway",
+          "advancement": "fabcraft:hunt/small_gateway"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7f7d5c071700e904",
+          "type": "item",
+          "item": "minecraft:ender_pearl",
+          "count": 4
+        },
+        {
+          "id": "1fca1df3ea00871c",
+          "type": "xp",
+          "xp": 80
+        },
+        {
+          "id": "7571c895f998e4a6",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "7d442b49f0a89b8c",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 5,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "3f03d5923828b622",
+      "title": "Gateway of the Emerald Grove",
+      "icon": "minecraft:poppy",
+      "subtitle": "Flowers on the outside",
+      "description": [
+        "Eight flowers and an Eye of Ender. It looks like a gift. The archive has read the small print.",
+        "",
+        "Four waves come, and at the end a &6Necrotic Farmer&r in iron. After that the gate gives back his animals: cows, chickens, sheep and pigs, six of each."
+      ],
+      "x": -4,
+      "y": 8.5,
+      "dependencies": [
+        "5cb5f6f10763742b"
+      ],
+      "tasks": [
+        {
+          "id": "2310be18205ac153",
+          "type": "advancement",
+          "icon": "minecraft:poppy",
+          "title": "Finish the Emerald Grove",
+          "advancement": "fabcraft:hunt/emerald_grove"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7ada99739d451779",
+          "type": "item",
+          "item": "minecraft:golden_carrot",
+          "count": 8
+        },
+        {
+          "id": "2004487e16dffe9f",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "29f76da8b029651c",
+          "type": "fabcore:coins",
+          "coins": 50
+        },
+        {
+          "id": "36a2a954ee2b681d",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:commonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "farmer"
+                }
+              },
+              "minecraft:custom_model_data": 7,
+              "minecraft:item_name": "{\"color\":\"#b9a98c\",\"translate\":\"item.fabcraft.loot_bag.farmer_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "655d1c1cf6eb177f",
+      "title": "Gateway of Overworldian Nights",
+      "icon": "minecraft:rotten_flesh",
+      "subtitle": "Every night at once",
+      "description": [
+        "Zombies, skeletons, spiders, creepers. You know them all. You do not know them all at the same time.",
+        "",
+        "At the end five &6Undead Legionnaires&r in iron and diamond come out. The gate pays with the loot of ten dungeons."
+      ],
+      "x": -6,
+      "y": 8.5,
+      "dependencies": [
+        "3f03d5923828b622"
+      ],
+      "tasks": [
+        {
+          "id": "6d5bc956ee17f991",
+          "type": "advancement",
+          "icon": "minecraft:rotten_flesh",
+          "title": "Finish the Overworldian Nights",
+          "advancement": "fabcraft:hunt/overworldian_nights"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "194947eadb898e4a",
+          "type": "item",
+          "item": "minecraft:golden_apple",
+          "count": 2
+        },
+        {
+          "id": "7be6e4b38365bb09",
+          "type": "xp",
+          "xp": 120
+        },
+        {
+          "id": "67b0c079d9691ff7",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "6685bfb4d3881165",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 5,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4bf5a2f1e3f3fb32",
+      "title": "Gateway of the Hellish Fortress",
+      "icon": "minecraft:nether_brick",
+      "subtitle": "The Nether pays a visit",
+      "description": [
+        "A wither skull, two gold blocks, blaze rods. The archive finds the price high and the guests rude.",
+        "",
+        "Four waves from a Nether Fortress, with the &6Butcher&r at the end. He ignores a good part of your armor, so bring a shield or somebody with one. The gate pays with the loot of ten fortress chests and a &espawner&r."
+      ],
+      "x": -8,
+      "y": 8.5,
+      "size": 1.25,
+      "dependencies": [
+        "655d1c1cf6eb177f"
+      ],
+      "tasks": [
+        {
+          "id": "57af1efaa8518436",
+          "type": "advancement",
+          "icon": "minecraft:nether_brick",
+          "title": "Finish the Hellish Fortress",
+          "advancement": "fabcraft:hunt/hellish_fortress"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6ac179f38da33e18",
+          "type": "item",
+          "item": "minecraft:golden_apple",
+          "count": 4
+        },
+        {
+          "id": "7f0d9569a15305db",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "2e65c7a8f2391b36",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "229685bc70e06257",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2d8c98b797668e76",
+      "title": "Gateway of the First Frontier",
+      "icon": "minecraft:spider_eye",
+      "subtitle": "Out of Haven",
+      "description": [
+        "The next four doors belong to the chapter &6Apotheosis&r. Behind them everybody has a name.",
+        "",
+        "Three waves of the undead with affix gear, and two &eApothic Invaders&r in the last one. You have &ethree lives&r, and somebody has to stay near the gate. It pays with uncommon and rare gear, gems and dust.",
+        "",
+        "Each of these four gates only opens while &eits own World Tier&r is active: this one in the &6Frontier&r."
+      ],
+      "x": -4,
+      "y": 10.25,
+      "dependencies": [
+        "5cb5f6f10763742b",
+        "23980e6272731f21"
+      ],
+      "tasks": [
+        {
+          "id": "5bac16acba4a3567",
+          "type": "advancement",
+          "icon": "minecraft:spider_eye",
+          "title": "Finish the First Frontier",
+          "advancement": "apotheosis:gateways/frontier"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "20368729319c7f11",
+          "type": "item",
+          "item": "minecraft:golden_apple",
+          "count": 2
+        },
+        {
+          "id": "52e9187a726d7575",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "55409db4fff9fd6f",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "6dcd2463b91a8dd7",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "3baa8421ea653d3b",
+      "title": "Gateway of the Sunlit Ascent",
+      "icon": "apotheosis:luminous_crystal_shard",
+      "subtitle": "Bears are included",
+      "description": [
+        "The archive has counted a polar bear in the second wave. It has counted again. It is a polar bear.",
+        "",
+        "The pearl takes &eLuminous Crystal Shards&r from rare gear. In the last wave three Invaders come with five wither skeletons."
+      ],
+      "x": -6,
+      "y": 10.25,
+      "dependencies": [
+        "2d8c98b797668e76",
+        "3543ccbd3daa6e64"
+      ],
+      "tasks": [
+        {
+          "id": "26486d7b5523f42f",
+          "type": "advancement",
+          "icon": "apotheosis:luminous_crystal_shard",
+          "title": "Finish the Sunlit Ascent",
+          "advancement": "apotheosis:gateways/ascent"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "379a1e3e28f99f4a",
+          "type": "item",
+          "item": "minecraft:golden_apple",
+          "count": 4
+        },
+        {
+          "id": "4a8dc2bdfb1d9bd6",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "6c78e32bc051aea1",
+          "type": "fabcore:coins",
+          "coins": 120
+        },
+        {
+          "id": "6da689d15924102f",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 22,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.gems_flawed\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "49aeb548e53848cd",
+      "title": "Gateway of the Thundering Summit",
+      "icon": "apotheosis:arcane_sands",
+      "subtitle": "Ghasts at close range",
+      "description": [
+        "The weather forecast says ghasts. For the evening it says more ghasts.",
+        "",
+        "The pearl takes &eArcane Sands&r from epic gear and a ghast tear. Fight it under the open sky, but not beside your factory. It pays with epic and mythic gear and a &enetherite upgrade template&r."
+      ],
+      "x": -8,
+      "y": 10.25,
+      "size": 1.25,
+      "dependencies": [
+        "3baa8421ea653d3b",
+        "1233e3ec07212923"
+      ],
+      "tasks": [
+        {
+          "id": "6971f25460f8e40a",
+          "type": "advancement",
+          "icon": "apotheosis:arcane_sands",
+          "title": "Finish the Thundering Summit",
+          "advancement": "apotheosis:gateways/summit"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7cd2aa59bd0649cc",
+          "type": "item",
+          "item": "minecraft:totem_of_undying"
+        },
+        {
+          "id": "52483299836792be",
+          "type": "xp",
+          "xp": 300
+        },
+        {
+          "id": "28c0614bc656ff7a",
+          "type": "fabcore:coins",
+          "coins": 200
+        },
+        {
+          "id": "6514e42bfb1f1fb1",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 23,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.gems_normal\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2dacf3aeb61cf0d3",
+      "title": "Gateway of the Apothic Pinnacle",
+      "icon": "apotheosis:godforged_pearl",
+      "subtitle": "His name is Craig",
+      "description": [
+        "Giants, illusionists, rabbits. The archive advises not to laugh about the rabbits.",
+        "",
+        "The pearl takes two &eSigils of Malice&r from Invaders, a Warden Tendril, infused Dragon's Breath and a Godforged Pearl. In the fourth wave a single goat waits. &6Craig&r has earned the wave for himself.",
+        "",
+        "Five mythic items, ten perfect gems, 64 Godforged Pearls and one more Gate Pearl are the reward."
+      ],
+      "x": -10,
+      "y": 10.25,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "49aeb548e53848cd",
+        "2ea0c16ad151374a"
+      ],
+      "tasks": [
+        {
+          "id": "4475134767cbd851",
+          "type": "advancement",
+          "icon": "apotheosis:godforged_pearl",
+          "title": "Finish the Apothic Pinnacle",
+          "advancement": "apotheosis:gateways/pinnacle"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "213dace45fe1cfca",
+          "type": "item",
+          "item": "minecraft:totem_of_undying"
+        },
+        {
+          "id": "57f41900ca9de2d8",
+          "type": "xp",
+          "xp": 500
+        },
+        {
+          "id": "1ced8e413dca1120",
+          "type": "fabcore:coins",
+          "coins": 300
+        },
+        {
+          "id": "2e9a647847d83274",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        },
+        {
+          "id": "405fc6342628b09b",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:mythiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 25,
+              "minecraft:item_name": "{\"color\":\"#ff4f8b\",\"translate\":\"item.fabcraft.loot_bag.gems_perfect\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "58d87374f9e04679",
+      "title": "Supremacy",
+      "icon": "apotheosis:sigil_of_supremacy",
+      "subtitle": "Wave 100",
+      "description": [
+        "This door has no last wave. That is why the archive has chosen a number for you.",
+        "",
+        "The pearl from the Pinnacle opens the &6Endless Gateway&r of Apothic Invaders. Every third wave adds one more and takes some of the time. &eWave 100&r gives a &6Sigil of Supremacy&r, which overcharges every affix of an item. You may stop at any wave before that."
+      ],
+      "x": -12,
+      "y": 10.25,
+      "shape": "diamond",
+      "optional": true,
+      "dependencies": [
+        "2dacf3aeb61cf0d3"
+      ],
+      "tasks": [
+        {
+          "id": "2bfd751f74b96033",
+          "type": "advancement",
+          "icon": "apotheosis:sigil_of_supremacy",
+          "title": "Get the Sigil of Supremacy",
+          "advancement": "apotheosis:gateways/sigil_of_supremacy"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "50db734b419cfce5",
+          "type": "xp",
+          "xp": 1000
+        },
+        {
+          "id": "695a1e79d255b38a",
+          "type": "fabcore:coins",
+          "coins": 500
+        },
+        {
+          "id": "261ba651fe9e17ed",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        },
+        {
+          "id": "36b13a4aed134c2f",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
     }
   ],
-  "links": [],
+  "links": [
+    {
+      "id": "17f85e7ce5dcc627",
+      "quest": "23980e6272731f21",
+      "x": -4,
+      "y": 11.75
+    },
+    {
+      "id": "781d141400838d34",
+      "quest": "3543ccbd3daa6e64",
+      "x": -6,
+      "y": 11.75
+    },
+    {
+      "id": "17eaf670c3e945cd",
+      "quest": "1233e3ec07212923",
+      "x": -8,
+      "y": 11.75
+    },
+    {
+      "id": "3c8946574c92456d",
+      "quest": "2ea0c16ad151374a",
+      "x": -10,
+      "y": 11.75
+    }
+  ],
   "images": []
 }
