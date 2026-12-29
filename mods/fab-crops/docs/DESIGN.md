@@ -127,7 +127,8 @@ The counterpart of the mutation pools of CropsNH. A family is a tag of the crop 
 - Weeds do not look like a crop: vines that climb the sticks. Only fully grown weeds spread, so the player has time to react. Infested plants grow slower but are never lost and do not spread.
 - Players can let weeds in on purpose for the higher mutation chances.
 - Nutrients in empty sticks and Underfed neighbours attract weeds.
-- Plant Fiber is the only by-product: compost, weak fertilizer, and Mulch against weeds. There is no separate fertilizer item and no separate sickness.
+- Plant Fiber is the only by-product: compost, weak fertilizer, and Mulch against weeds. There is no separate sickness.
+- **Planned:** two fertilizers better than bone meal, Ammonium Sulfate and NPK Fertilizer, made in Fab Core ([its design](../../fab-core/docs/decisions/chemistry.md#fertilizer)). Before, there was to be no separate fertilizer item.
 - **Planned:** a button "Infested" next to "With Fertilizer" in the Crop Analyzer. It needs a mockup first.
 
 ## Crop Analyzer
