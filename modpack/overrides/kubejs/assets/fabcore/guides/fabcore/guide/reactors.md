@@ -30,7 +30,7 @@ a <ItemLink id="mekanismgenerators:control_rod_assembly" /> on top. Every assemb
 
 It takes at least four of <ItemLink id="mekanismgenerators:fission_reactor_port" />: fuel and water in, steam and nuclear
 waste out. A reactor without water or with a full steam tank overheats and melts down, and one with a full
-waste tank leaks radiation. Start at a low burn and raise it only while the temperature stays low.
+waste tank leaks radiation. Start at a low burn rate and raise it only while the temperature stays low.
 
 ## Fissile fuel
 
