@@ -113,6 +113,18 @@ materials, the FTB Materials metals (through their `c:` tags) and its own metals
 - **Steel:** Forgeweave's steel is a duplicate that FTB Materials unifies; its tabs are in `UNIFIED_TABS`.
   `kubejs/server_scripts/forgeweave.js` removes its hand crafting of steel plates, gears, rods, wires and dusts.
 
+## Structures
+
+Moog's structure mods add villages, mineshafts, temples, ships and fortresses, and Loot Integrations fills their chests
+like those of the vanilla structures, with the finds that other mods add there. Rolled on a server (346 tables, 80 times
+each; 79 tables with treasure maps were only read), they hold no disabled item, nothing a gate asks for and no metal of a
+later stage. Two things differ from vanilla:
+
+- The Dragon Arena in the Nether gives finished netherite gear. `kubejs/server_scripts/structure_loot.js` turns it into
+  netherite scrap.
+- There are more chests with diamonds, netherite scrap, enchanted golden apples, totems and iron or diamond gear. The gear is an open
+  question for all structures, not only for these (`mods/fab-core/docs/decisions/stages.md`).
+
 ## Applied Energistics 2
 
 `kubejs/server_scripts/ae2.js` ties the key devices of AE2 and its addons to the components of stages 5 to 7. The guide

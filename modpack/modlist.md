@@ -149,6 +149,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Lodestone](https://www.curseforge.com/minecraft/mc-mods/lodestone) | lodestone-1.21.1-1.8.2.jar |
 | [Logistics Network](https://www.curseforge.com/minecraft/mc-mods/logistics-network) | logisticsnetworks-1.21.1-1.18.1.jar |
 | [Loot Integrations](https://www.curseforge.com/minecraft/mc-mods/loot-integrations) | lootintegrations-1.21.1-4.9.jar |
+| [Loot Integrations: Moog's Voyager, Soaring, End & Nether Structures](https://www.curseforge.com/minecraft/mc-mods/loot-integrations-moogs-voyager-soaring-end-nether) | lootintegrations_moog-2.2.jar |
 | [Loot Journal: Pickup Notifier 🧩 NeoForge](https://www.curseforge.com/minecraft/mc-mods/loot-journal-neoforge) | loot_journal-7.1.0-1.21.1-neoforge.jar |
 | [LootJS: KubeJS Addon](https://www.curseforge.com/minecraft/mc-mods/lootjs) | lootjs-neoforge-1.21.1-3.7.0.jar |
 | [Lootr (Forge & NeoForge)](https://www.curseforge.com/minecraft/mc-mods/lootr) | lootr-neoforge-1.21.1-1.11.38.127.jar |
@@ -162,15 +163,25 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Mekanism Diesel Generator](https://www.curseforge.com/minecraft/mc-mods/mekanism-diesel-generator) | mekanismdieselgenerators-1.5.0.jar |
 | [Mekanism Generators](https://www.curseforge.com/minecraft/mc-mods/mekanism-generators) | MekanismGenerators-1.21.1-10.7.20.86.jar |
 | [Melody](https://www.curseforge.com/minecraft/mc-mods/melody) | melody_neoforge_1.0.10_MC_1.21.jar |
+| [MES - Moog's End Structures](https://www.curseforge.com/minecraft/mc-mods/moogs-end-structures) | MoogsEndStructures-universal-1.21-2.2.1.jar |
+| [MFR - Moog's Fortress Reimagined](https://www.curseforge.com/minecraft/mc-mods/mfr-moogs-fortress-reimagined) | MoogsFortressReimagined-universal-1.21-1.0.0.jar |
 | [MmmMmmMmmMmm (Target Dummy)](https://www.curseforge.com/minecraft/mc-mods/mmmmmmmmmmmm) | dummmmmmy-1.21-2.1.2-neoforge.jar |
+| [MMR - Moog's Mineshafts Reimagined](https://www.curseforge.com/minecraft/mc-mods/mmr-moogs-mineshafts-reimagined) | MoogsMineshaftsReimagined-universal-1.21-1.2.1.jar |
+| [MMV - Moog's Missing Villages](https://www.curseforge.com/minecraft/mc-mods/mmv-moogs-missing-villages) | MoogsMissingVillages-universal-1.21-2.3.1.jar |
+| [MNS - Moog's Nether Structures](https://www.curseforge.com/minecraft/mc-mods/mns-moogs-nether-structures) | MoogsNetherStructures-universal-1.21-3.2.2.jar |
 | [Mob Lootbags](https://www.curseforge.com/minecraft/mc-mods/mob-loot-bags) | mob_loot_bags-neoforge-1.21.1-2.1.0.jar |
 | [Model Gap Fix](https://www.curseforge.com/minecraft/mc-mods/model-gap-fix) | modelfix-1.21-1.10.jar |
 | [ModernFix](https://www.curseforge.com/minecraft/mc-mods/modernfix) | modernfix-neoforge-5.29.0-mc1.21.1.jar |
 | [Modonomicon](https://www.curseforge.com/minecraft/mc-mods/modonomicon) | modonomicon-1.21.1-neoforge-1.123.3.jar |
+| [Moog's Structure Lib (moogs_structures)](https://www.curseforge.com/minecraft/mc-mods/moogs-structure-lib) | MoogsStructureLib-neoforge-1.21.1-4.1.1.jar |
 | [Moonlight Lib](https://www.curseforge.com/minecraft/mc-mods/selene) | moonlight-1.21.1-3.9.3-neoforge.jar |
 | [More Gateways](https://www.curseforge.com/minecraft/mc-mods/more-gateways) | more-gateways-1.0.2.jar |
+| [MOS - Moog's Ocean Structures](https://www.curseforge.com/minecraft/mc-mods/mos-moogs-ocean-structures) | MoogsOceanStructures-universal-1.21-1.2.1.jar |
 | [Mouse Tweaks](https://www.curseforge.com/minecraft/mc-mods/mouse-tweaks) | MouseTweaks-neoforge-mc1.21-2.26.1.jar |
+| [MSS - Moog's Soaring Structures](https://www.curseforge.com/minecraft/mc-mods/mss-moogs-soaring-structures) | MoogsSoaringStructures-universal-1.21-2.3.1.jar |
+| [MTR - Moog's Temples Reimagined](https://www.curseforge.com/minecraft/mc-mods/mtr-moogs-temples-reimagined) | MoogsTemplesReimagined-universal-1.21-2.1.1.jar |
 | [Multiblocked2](https://www.curseforge.com/minecraft/mc-mods/multiblocked2) | Multiblocked2-1.21-1.21.1-21.1.3-all.jar |
+| [MVS - Moog's Voyager Structures](https://www.curseforge.com/minecraft/mc-mods/moogs-voyager-structures) | MoogsVoyagerStructures-universal-1.21-5.2.1.jar |
 | [Mystical Agriculture](https://www.curseforge.com/minecraft/mc-mods/mystical-agriculture) | MysticalAgriculture-1.21.1-8.0.30.jar |
 | [Naturalist](https://www.curseforge.com/minecraft/mc-mods/naturalist) | naturalist-2.0.7-neoforge-1.21.1.jar |
 | [Naturalist Delight](https://www.curseforge.com/minecraft/mc-mods/naturalist-delight) | farmerd_naturalist_compat-0.2-1.21.1.jar |
