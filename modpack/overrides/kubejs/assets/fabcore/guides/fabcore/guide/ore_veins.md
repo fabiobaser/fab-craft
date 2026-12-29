@@ -7,6 +7,7 @@ since_sections:
   Prospecting: "0.38.0"
   Searching for one ore: "0.41.0"
   The veins on the map: "0.38.0"
+  Metal from crops and bees: "0.44.0"
 item_ids:
   - fabores:prospector_hammer
   - fabores:electric_prospector
@@ -103,7 +104,7 @@ single blocks of a rare one. The height is that of the middle of a vein.
 |---|---|---|---|---|---|---|
 | Copper | copper | iron | zinc | gold | 25 to 70 | medium |
 | Tin | tin | copper | zinc | tungsten | 20 to 60 | medium |
-| Coal | coal | coal | iron | sulfur | 25 to 80 | large |
+| Coal | coal | coal | iron | sulfur | 15 to 50 | large |
 | Iron | iron | iron | coal | nickel | 15 to 60 | large |
 | Lead and Zinc | lead | zinc | fluorite | silver | 15 to 50 | medium |
 | Gold | gold | copper | silver | antimony | 15 to 60 | small |
@@ -138,3 +139,20 @@ A small vein is about 25 blocks wide, a medium one 35 and a large one 50.
 The page [Ore Processing](machine_groups/ore_processing.md) has the machines, and
 [Ore Multiplication](lines/ore_multiplication.md) says how to get more out of each raw ore. Raw titanium goes into the
 [Slag Furnace](machines/slag_furnace.md) of stage 6.
+
+## Metal from crops and bees
+
+Mystical Agriculture grows essences of metals, and the bees of Productive Bees make combs of them. Both can be started
+early, but the metal comes out only in the [Flotation Cell](machines/flotation_cell.md) of stage 6. Until then, store the
+essences and combs.
+
+| Into the Flotation Cell | Out of it |
+|---|---|
+| 8 essences of a metal | 2 to 8 raw ore, for iron and copper 6 |
+| 13 essences of an alloy | 4 raw materials of its metals |
+| 5 combs of a metal | 2 raw ore, for uranium 1 |
+| 20 iridium combs | 3 raw iridium |
+| 7 combs of an alloy, of steel 4 | 4 raw materials of its metals |
+
+Each batch also takes 500 mB Water, 25 mB Frother, 100 mB Compressed Air and 5 seconds. The centrifuge gives only the wax of
+these combs. Coal, redstone, gems and everything else that is not a metal come from crops and bees as usual.

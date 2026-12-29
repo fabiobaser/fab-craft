@@ -46,7 +46,7 @@ FORGEWEAVE = {'cobalt', 'ardite', 'brimspar'}
 VEINS = {
     'copper': ('stone', 'medium', (25, 70), 40, 0.45, ('copper', 'iron', 'zinc', 'gold'), {}),
     'tin': ('stone', 'medium', (20, 60), 35, 0.45, ('tin', 'copper', 'zinc', 'tungsten'), {}),
-    'coal': ('stone', 'large', (25, 80), 30, 0.5, ('coal', 'coal', 'iron', 'sulfur'), {}),
+    'coal': ('stone', 'large', (15, 50), 30, 0.5, ('coal', 'coal', 'iron', 'sulfur'), {}),
     'iron': ('stone', 'large', (15, 60), 40, 0.5, ('iron', 'iron', 'coal', 'nickel'), {}),
     'lead_and_zinc': ('stone', 'medium', (15, 50), 25, 0.5, ('lead', 'zinc', 'fluorite', 'silver'), {}),
     'gold': ('stone', 'small', (15, 60), 12, 0.4, ('gold', 'copper', 'silver', 'antimony'),
