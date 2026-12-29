@@ -213,10 +213,17 @@ storage for the endgame.
 
 - <ItemLink id="productivebees:honey_generator" />
 
-## Quarry
+## Quarry and Digital Miner
 
-The Builder of RFTools builds, copies and moves whole areas, but it does not mine them: its quarry cards are switched
-off.
+Ores come from the ore veins, and you dig them yourself. The machines that would mine whole areas alone are switched off.
+
+### Digital Miner of Mekanism
+
+- <ItemLink id="mekanism:digital_miner" />
+
+### Quarry cards of RFTools Builder
+
+The Builder still builds, copies and moves whole areas, but it does not mine them.
 
 - <ItemLink id="rftoolsbuilder:shape_card_quarry" />
 - <ItemLink id="rftoolsbuilder:shape_card_quarry_silk" />

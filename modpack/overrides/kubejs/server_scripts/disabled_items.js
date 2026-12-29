@@ -24,6 +24,8 @@ const DISABLED_RECIPE_IDS = [
   'rftoolsbuilder:shape_card_quarry_clear',
   'rftoolsbuilder:shape_card_quarry_clear_silk',
   'rftoolsbuilder:shape_card_quarry_clear_fortune',
+  // Mekanism's own recipe type (mek_data)
+  'mekanism:digital_miner',
 ]
 
 ServerEvents.recipes(event => {

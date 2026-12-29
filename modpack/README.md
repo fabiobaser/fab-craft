@@ -125,7 +125,7 @@ Controllers, with the parts that serve only them. The same goes for all generato
 Generator, Solar Panel, Reactor) and energy storage (Energy Cell, Ender Cell, Battery) of Powah, which would skip the
 pack's three power stages. For the same reason the Generator and Reactor of Draconic Evolution and the Honey Generator of
 Productive Bees are off (the Energy Core stays), and so are the quarry cards of RFTools Builder, because the Builder is
-only for building.
+only for building, and the Digital Miner of Mekanism, which would skip the ore veins.
 
 Productive Bees is free from the start: a metal bee needs a block of its metal, and its combs give raw ore.
 `kubejs/data/productivebees` changes the two that did not fit: aluminium gives bauxite, iridium raw ore, not nuggets.

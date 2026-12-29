@@ -1,6 +1,6 @@
 // Items of the AE2 addons that are too strong for this modpack, the generators of Powah, Draconic Evolution and Productive
-// Bees and Powah's energy storage, which would skip the pack's own way to power, and the quarry cards of RFTools Builder,
-// which would mine whole areas alone. server_scripts/disabled_items.js removes every recipe
+// Bees and Powah's energy storage, which would skip the pack's own way to power, and the quarry cards of RFTools Builder
+// and Mekanism's Digital Miner, which would mine whole areas alone. server_scripts/disabled_items.js removes every recipe
 // that makes them, client_scripts/disabled_items.js hides them in EMI. The list is a global so that both scripts read
 // the same one. IDs of items that do not exist are skipped there.
 //
@@ -66,5 +66,7 @@ global.DISABLED_ADDON_ITEMS = [].concat(
   inMod('rftoolsbuilder', [
     'shape_card_quarry', 'shape_card_quarry_silk', 'shape_card_quarry_fortune', 'shape_card_quarry_clear',
     'shape_card_quarry_clear_silk', 'shape_card_quarry_clear_fortune',
-  ])
+  ]),
+  // Mekanism: the Digital Miner, which would skip the ore veins
+  inMod('mekanism', ['digital_miner'])
 )
