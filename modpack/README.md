@@ -46,10 +46,10 @@ lead, uranium, fluorite; Create: zinc, brass and sheets; AE2: silicon). FTB Mate
   other mods whose input is a unified material, such as Mekanism's raw tin to tin ingot. Vanilla recipes stay.
   Create's crushed ores of the unified metals (`create:crushed_raw_osmium`, `_zinc`, ...) are gone from every recipe:
   no crushing or milling into them, no smelting, blasting or washing out of them; crushed iron, copper and gold stay.
-  Mystical Agriculture's metal essences craft into the raw ore (aluminium essence: bauxite ore) instead of ingots,
-  with Mystical Agriculture's amounts, so the ore processing keeps its purpose. Alloy essences (bronze, brass, steel,
-  constantan, electrum, invar) give the raw materials of their metals: the ring of 8 the main metal, a plus of 5 the
-  second one.
+- **Metal from crops and bees:** metal essences of Mystical Agriculture and metal combs of Productive Bees become raw ore
+  only in the Flotation Cell of stage 6 (aluminium: bauxite ore; alloys: the raw materials of their metals).
+  `kubejs/server_scripts/bees_and_essences.js` has the amounts, removes the crafting recipes to ingots and leaves only
+  the wax in the centrifuge. What is not a metal stays free.
 - **Ore multiplication:** only Fab Core's machines get more than one ingot out of a raw ore (up to 5).
   `kubejs/server_scripts/ore_processing.js` removes Mekanism's ore processing of the same metals, lowers Neo Vitae's
   Athanor to 1.5 fragments per ore or raw ore, and closes Neo Vitae for aluminium, platinum, titanium and uranium.
@@ -129,8 +129,7 @@ pack's three power stages. For the same reason the Generator and Reactor of Drac
 Productive Bees are off (the Energy Core stays), and so are the quarry cards of RFTools Builder, because the Builder is
 only for building, and the Digital Miner of Mekanism, which would skip the ore veins.
 
-Productive Bees is free from the start: a metal bee needs a block of its metal, and its combs give raw ore.
-`kubejs/data/productivebees` changes the two that did not fit: aluminium gives bauxite, iridium raw ore, not nuggets.
+Productive Bees is free from the start, but metal combs need the Flotation Cell, see "Duplicate materials".
 
 - The list is `kubejs/startup_scripts/disabled_items.js`; `kubejs/server_scripts/disabled_items.js` removes the recipes
   and `kubejs/client_scripts/disabled_items.js` hides the items.

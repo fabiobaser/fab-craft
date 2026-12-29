@@ -6,7 +6,7 @@ Ores in the world: Mekanism tin, osmium, lead, uranium, fluorite; Create zinc; M
 
 ## Decided
 
-- Mystical Agriculture essences craft only into raw ores, never into ingots, so the ore processing keeps its purpose; aluminium essence gives bauxite ore. Alloy essences give the raw materials of their metals, in two recipes each (amounts **Open**).
+- Mystical Agriculture essences and Productive Bees combs of metals give only raw ore, never ingots, and only in the Flotation Cell (Fabio, 2026-12-29), so the veins are the way to metal until about stage 6; aluminium gives bauxite ore, alloys the raw materials of their metals. Essences keep their amounts, combs the average of the centrifuge, which now gives only wax. Coal, redstone, gems and the metals of magic mods and tools stay free. `modpack/overrides/kubejs/server_scripts/bees_and_essences.js`, amounts **Open** until played.
 - Create's route is closed: no crushed ores of the unified metals, neither made nor used. Crushed iron, copper and gold stay. Fab Core machines take no crushed ores.
 - Bauxite comes from ore in every Overworld biome (`modpack/overrides/kubejs/data/fabcraft/`, values **Open**). MDG's aluminium ore is off, so there is no raw aluminium without a use.
 - Raw metals run through machines, not through the furnace (Fabio), and through machines that exist: no Reverberatory Furnace and no Zinc Retort. Lead smelts in the Roasting Kiln (roast and reaction), zinc in the Clay Kiln (closed retorts), osmium is sintered in the Sinter Plant, uranium goes through yellowcake into the Kroll Reactor. Recipes in the wiki, amounts and times **Open** until played.

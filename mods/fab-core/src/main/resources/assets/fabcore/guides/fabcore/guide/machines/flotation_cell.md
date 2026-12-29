@@ -15,7 +15,8 @@ The Flotation Cell is the third step of the platinum route. It separates the few
 ore from the worthless rock, so that the furnaces after it melt a concentrate instead of a heap of sand.
 
 It cleans the dirty dust of other metals as well. What clings to other bubbles is kept too: a second metal and now and
-then a mineral or a gem.
+then a mineral or a gem. The metal in essences and honeycombs comes out of it as raw ore, see
+[Ore Veins](../ore_veins.md).
 
 ## How it works
 
