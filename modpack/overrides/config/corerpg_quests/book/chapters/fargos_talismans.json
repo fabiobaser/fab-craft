@@ -1,0 +1,3586 @@
+{
+  "id": "fargos_talismans",
+  "title": "Fargo's Talismans",
+  "icon": "fargostalismans:soul_of_dimensions",
+  "subtitle": [
+    "Luck, one slot at a time"
+  ],
+  "group": "5c694180dfccd486",
+  "quests": [
+    {
+      "id": "385c535993d2facb",
+      "title": "Fargo's Talismans",
+      "icon": "fargostalismans:force_of_nature",
+      "subtitle": "Luck, with a parts list",
+      "description": [
+        "People have always carried small things against bad luck. The archive counted them for centuries and never measured an effect. These here have one.",
+        "",
+        "&eTalismans&r go into your &eCurios slots&r: three for talismans, one for trinkets and one on your back. Each talisman grows from a base, eight groups of them become a &6Force&r, and all Forces and Souls together become the &6Soul of Dimensions&r at the end of this chapter.",
+        "",
+        "&eNote:&r this information is not from the archive. It was reconstructed from sensor scans and may contain errors."
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "tasks": [
+        {
+          "id": "040102c8b5ec70ab",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "72b874c279079069",
+          "type": "item",
+          "item": "minecraft:golden_carrot",
+          "count": 4
+        },
+        {
+          "id": "117aa2a20360d49b",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "483958385ee58820",
+      "subtitle": "Somebody took notes",
+      "description": [
+        "The author writes about luck as if it were a building material. The archive has stopped arguing.",
+        "",
+        "Craft the &eguide&r from a book and a soul lantern. It lists every talisman with its recipe. Where it and the scans disagree, this chapter follows the scans."
+      ],
+      "y": -2,
+      "dependencies": [
+        "385c535993d2facb"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "71e5264af3486766",
+          "type": "item",
+          "item": "fargostalismans:guide_book"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5d3f3394880cae08",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "22baac2f8d55fa22",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "39985e0cc4dd7b23",
+      "title": "Abominable Energy",
+      "subtitle": "Treasure below the Nether",
+      "description": [
+        "The scans show corridors under the netherrack, between height 25 and 50. Nobody admits to having built them.",
+        "",
+        "Look for a &eFargo's Dungeon&r in the Nether Wastes, a Soul Sand Valley, a Crimson Forest or a Warped Forest. An Explorer's Compass can search for it. Every treasure chest there holds three &eAbominable Energy&r, and often a trinket.",
+        "",
+        "The Wither, the Warden and the Ender Dragon carry some of it too. &cYou need very much of it&r, so keep all you find."
+      ],
+      "x": 3,
+      "y": -2,
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "385c535993d2facb"
+      ],
+      "tasks": [
+        {
+          "id": "06a879b660ef21e7",
+          "type": "item",
+          "item": "fargostalismans:abominable_energy",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "43a38e8720258a01",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "1b737dd844532d88",
+          "type": "fabcore:coins",
+          "coins": 15
+        },
+        {
+          "id": "5985180e8e62ed51",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "explorer"
+                }
+              },
+              "minecraft:custom_model_data": 26,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.explorer\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "21c45f999b0e1e65",
+      "subtitle": "It starts with a totem",
+      "description": [
+        "A device against death, melted down to make a device against bad luck. The archive finds the exchange rate poor.",
+        "",
+        "The &eNormal Talisman Base&r takes a Totem of Undying, two golden apples, two golden carrots, glow berries, honey and gold nuggets. Evokers in woodland mansions and raids carry the totems.",
+        "",
+        "Every later base takes two of the one before. The end of this chapter needs hundreds of totems, so think about a raid farm early."
+      ],
+      "x": 3,
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "385c535993d2facb"
+      ],
+      "tasks": [
+        {
+          "id": "5a40f9237a910c25",
+          "type": "item",
+          "item": "fargostalismans:talisman_base_normal"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2025519faf723766",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "6d2671a7573140db",
+          "type": "fabcore:coins",
+          "coins": 15
+        },
+        {
+          "id": "35fc7128e3009483",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 1,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.magic_novice\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0ade072698f69bf3",
+      "subtitle": "Two become one",
+      "description": [
+        "The second step already asks for netherite. The scans suggest that luck is heavy.",
+        "",
+        "Join two Normal Bases with a netherite ingot, four blocks of iron and two Abominable Energy to the &eAdvanced Talisman Base&r. Most talismans that make you immune to something grow from it."
+      ],
+      "x": 6,
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "21c45f999b0e1e65",
+        "39985e0cc4dd7b23"
+      ],
+      "tasks": [
+        {
+          "id": "6d1863b095ebd750",
+          "type": "item",
+          "item": "fargostalismans:talisman_base_advanced"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "315afe70766c862e",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "43e69712c9e63615",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "50fcfe69ea8747b1",
+      "subtitle": "A block of netherite",
+      "description": [
+        "The archive checked this recipe three times. It really says block.",
+        "",
+        "The &eEpic Talisman Base&r takes two Advanced Bases, a block of netherite, four blocks of gold and two Abominable Energy. The talismans of the weather and of the ailments need it, and so do the first Forces."
+      ],
+      "x": 9,
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "0ade072698f69bf3"
+      ],
+      "tasks": [
+        {
+          "id": "163effd89053029c",
+          "type": "item",
+          "item": "fargostalismans:talisman_base_epic"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "34ec2c9f533d0f9c",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "74c60764fcd8a291",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "68c4d0a489c2822b",
+      "subtitle": "Four more blocks",
+      "description": [
+        "At this point the old world would have put it into a museum and insured the building.",
+        "",
+        "The &eLegendary Talisman Base&r takes two Epic Bases, four blocks of netherite, a block of diamond and two Abominable Energy. Five of the eight Forces are built on it: Mystic, Warrior, Rejectors, Negative and Environment."
+      ],
+      "x": 12,
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "50fcfe69ea8747b1"
+      ],
+      "tasks": [
+        {
+          "id": "3eec2ebee21e97e1",
+          "type": "item",
+          "item": "fargostalismans:talisman_base_legendary"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "575e6eb2276736a6",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "0ea3d847040c1e6a",
+          "type": "fabcore:coins",
+          "coins": 15
+        },
+        {
+          "id": "72d071cdeb58507f",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 2,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.magic_adept\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "782018cce367c701",
+      "subtitle": "The ground for a soul",
+      "description": [
+        "One piece of this base holds sixteen totems. That is sixteen deaths that will not happen, or one very good talisman.",
+        "",
+        "The &eUltimate Talisman Base&r takes two Legendary Bases, a block of netherite, two end crystals and four Abominable Energy. Each of the four Souls needs one, and the last base needs two more."
+      ],
+      "x": 15,
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "68c4d0a489c2822b"
+      ],
+      "tasks": [
+        {
+          "id": "778ae48a174ec6a1",
+          "type": "item",
+          "item": "fargostalismans:talisman_base_ultimate"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "60efabdcaa282dc3",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "0a6840c6e0f4ea5f",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "0d7682e3650cc08a",
+      "subtitle": "The last base",
+      "description": [
+        "The name is not from the archive. The archive would have waited for evidence.",
+        "",
+        "The &eGodly Talisman Base&r takes two Ultimate Bases, six Abominable Energy and one block of obsidian. It has a single use, and you know which."
+      ],
+      "x": 20,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "782018cce367c701"
+      ],
+      "tasks": [
+        {
+          "id": "5ce7cb503a87e696",
+          "type": "item",
+          "item": "fargostalismans:talisman_base_godly"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "42f330b25f97aac4",
+          "type": "xp",
+          "xp": 300
+        },
+        {
+          "id": "3158ea9a8f3efceb",
+          "type": "fabcore:coins",
+          "coins": 60
+        }
+      ]
+    },
+    {
+      "id": "257ce49ece84bbd4",
+      "subtitle": "Grass from bare hands",
+      "description": [
+        "The gardeners of the ship needed three weeks for this.",
+        "",
+        "Touch dirt, coarse dirt, podzol or rooted dirt with an &eempty hand&r, and it becomes grass. The talisman takes raw iron, raw gold, diamonds and grass blocks. It grows from a &eNormal Base&r."
+      ],
+      "x": 1.0,
+      "y": -10.0,
+      "dependencies": [
+        "21c45f999b0e1e65"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "0ff98c5fda8f5457",
+          "type": "item",
+          "item": "fargostalismans:earth_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "534f920f679ece7e",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "4565913a87a24b21",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "288f2c776e9fbaa6",
+      "subtitle": "Breath without air",
+      "description": [
+        "The first divers counted seconds. You can stop counting.",
+        "",
+        "You never run out of &eair under water&r. The recipe needs a Heart of the Sea from a buried treasure and a nautilus shell. It grows from an &eAdvanced Base&r."
+      ],
+      "x": 3.0,
+      "y": -8.0,
+      "dependencies": [
+        "0ade072698f69bf3"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "08dd8f63f1e07526",
+          "type": "item",
+          "item": "fargostalismans:water_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3f899fc55acdb2aa",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "45a6f6be41bd9a8a",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "579a48680b5f6724",
+      "subtitle": "Lava is only warm",
+      "description": [
+        "The scans show a body in lava at a normal temperature. They were repeated.",
+        "",
+        "&eFire and lava&r no longer hurt you. The recipe takes a campfire, a soul campfire and four kinds of planks: oak, spruce, birch and jungle. It grows from an &eAdvanced Base&r."
+      ],
+      "x": 1.0,
+      "y": -6.0,
+      "dependencies": [
+        "0ade072698f69bf3"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "7e26502e623612e7",
+          "type": "item",
+          "item": "fargostalismans:fire_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1c45e11c1108b9e6",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "77909de8ee91979e",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "134756f302e5f93b",
+      "subtitle": "The ground is polite",
+      "description": [
+        "Falling was never the problem. The archive has files on the landing.",
+        "",
+        "You take &eno fall damage&r, from any height. The recipe takes an elytra, phantom membranes, feathers and a slime block. It grows from an &eAdvanced Base&r."
+      ],
+      "x": -1.0,
+      "y": -8.0,
+      "dependencies": [
+        "0ade072698f69bf3"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "53659a5e6e128230",
+          "type": "item",
+          "item": "fargostalismans:air_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "33ee2edc8f6caaf2",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "0cb9ca8b362b75eb",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "2573450fa465d82d",
+      "subtitle": "The four elements",
+      "description": [
+        "Every old culture counted four elements. The archive counts more than a hundred, but none of them can do this.",
+        "",
+        "The &6Force of Nature&r joins Earth, Water, Fire and Air in one slot: no fall damage, no fire, no lava, and air under water. It takes an Epic Base and two Abominable Energy, and it is the cheapest Force."
+      ],
+      "x": 1,
+      "y": -8,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "257ce49ece84bbd4",
+        "288f2c776e9fbaa6",
+        "579a48680b5f6724",
+        "134756f302e5f93b"
+      ],
+      "tasks": [
+        {
+          "id": "41ce3c9272f3a82e",
+          "type": "item",
+          "item": "fargostalismans:force_of_nature"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "07497b29a6125beb",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "0da0790c2a34d731",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "068741184e9b6155",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 2,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.magic_adept\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "15c6768727d642d5",
+      "subtitle": "Nothing that flies",
+      "description": [
+        "A crystal that is not where the arrow is.",
+        "",
+        "&eArrows, tridents, fireballs&r and other projectiles do not hurt you. The recipe takes amethyst, and planks in the place of the shields. It grows from an &eAdvanced Base&r."
+      ],
+      "x": 7.0,
+      "y": -10.0,
+      "dependencies": [
+        "0ade072698f69bf3"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "5c72013d3818a61a",
+          "type": "item",
+          "item": "fargostalismans:amethyst_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6ae0497d49d2a9a4",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "355ec51dde66e605",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "09c7810ebe210ff7",
+      "subtitle": "A friend of the piglins",
+      "description": [
+        "Piglins judge people by what shines. The archive has met such people.",
+        "",
+        "&ePiglins and piglin brutes&r ignore you. This makes bastions much calmer. The recipe takes four blocks of gold. It grows from a &eNormal Base&r."
+      ],
+      "x": 8.73,
+      "y": -9.0,
+      "dependencies": [
+        "21c45f999b0e1e65"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "3c033339f81f4340",
+          "type": "item",
+          "item": "fargostalismans:gold_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "257bf96584cfff63",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "48c67c24f9069484",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "1fdd793958c71cc3",
+      "subtitle": "Against the grey faces",
+      "description": [
+        "The villagers never explained why the illagers left. This stone takes a side.",
+        "",
+        "Your blows do &edouble damage to illagers&r. If you hunt totems in raids and mansions, make this one first. It grows from a &eNormal Base&r."
+      ],
+      "x": 8.73,
+      "y": -7.0,
+      "dependencies": [
+        "21c45f999b0e1e65"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "3f93a33e96925151",
+          "type": "item",
+          "item": "fargostalismans:emerald_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "208dcfb05cea5fdb",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "10f422b3f2ab6649",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "4f20384dcb04eed7",
+      "subtitle": "Experience comes to you",
+      "description": [
+        "The scans show knowledge moving through the air. The teachers of the old world only claimed this.",
+        "",
+        "It attracts &eexperience orbs&r within twelve blocks. The recipe takes four blocks of lapis, an enchanting table, a book and two bottles o' enchanting. It grows from an &eAdvanced Base&r."
+      ],
+      "x": 7.0,
+      "y": -6.0,
+      "dependencies": [
+        "0ade072698f69bf3"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "0a6c7232dbde94b8",
+          "type": "item",
+          "item": "fargostalismans:lapis_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7d9c08f63ea253df",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "7e5324a6ef70d554",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "5b0bf429b4d6509b",
+      "subtitle": "Armour that mends itself",
+      "description": [
+        "A current so weak that the instruments missed it twice.",
+        "",
+        "Every piece of &earmour you wear&r regains one point of durability every five to eight seconds. The recipe needs a nether star. It grows from an &eAdvanced Base&r."
+      ],
+      "x": 5.27,
+      "y": -7.0,
+      "dependencies": [
+        "0ade072698f69bf3"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "6ed8bd18b4ce4484",
+          "type": "item",
+          "item": "fargostalismans:redstone_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "70b0bf7b33ac2b16",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "650d7f6b2eb4aa63",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "56c02c0ec286b309",
+      "subtitle": "A fifth less",
+      "description": [
+        "The hardest thing the old world wore on a finger.",
+        "",
+        "You take &e20% less damage&r. The recipe takes two Iron Talismans, four blocks of diamond and two nether stars. It grows from an &eAdvanced Base&r."
+      ],
+      "x": 5.27,
+      "y": -9.0,
+      "dependencies": [
+        "0ade072698f69bf3",
+        "6a5bb0a79432a4d9"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "0a1e7e6483d0cc7a",
+          "type": "item",
+          "item": "fargostalismans:diamond_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "49ae7e859ff96575",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "3e8de3f6d225fbc7",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "4336dd1bc5b5953b",
+      "subtitle": "Everything from the mine",
+      "description": [
+        "Six minerals, and each of them wanted to be more than a mineral.",
+        "",
+        "The &6Force of Overworld&r joins Amethyst, Gold, Emerald, Lapis, Redstone and Diamond. No projectile hurts you, and everything else hurts 20% less. It takes an Epic Base and two Abominable Energy."
+      ],
+      "x": 7,
+      "y": -8,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "15c6768727d642d5",
+        "09c7810ebe210ff7",
+        "1fdd793958c71cc3",
+        "4f20384dcb04eed7",
+        "5b0bf429b4d6509b",
+        "56c02c0ec286b309"
+      ],
+      "tasks": [
+        {
+          "id": "2aafcb311ce617c1",
+          "type": "item",
+          "item": "fargostalismans:force_of_overworld"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7616db6d04faa9b9",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "120ede75672e7574",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "5100ee4c23af6400",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 2,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.magic_adept\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "79e9221183ef3f6d",
+      "subtitle": "Look at them",
+      "description": [
+        "They do not like to be observed. The archive observes everything and never had a problem.",
+        "",
+        "You can &elook at Endermen&r and they stay calm. If you hit one, it still remembers. The recipe takes four carved pumpkins, ender pearls and eyes of ender. It grows from a &eNormal Base&r."
+      ],
+      "x": 13.0,
+      "y": -10.0,
+      "dependencies": [
+        "21c45f999b0e1e65"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "553eecd785ab61ed",
+          "type": "item",
+          "item": "fargostalismans:enderman_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0e99fe4ce7f03eed",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "7aca6b465b6960d5",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "3927b988ef70f885",
+      "subtitle": "Sleep is optional",
+      "description": [
+        "Phantoms hunt the tired. This talisman tells them you are well rested.",
+        "",
+        "&ePhantoms&r do not attack you. The recipe takes phantom membranes, spectral arrows and a turtle shell. It grows from a &eNormal Base&r."
+      ],
+      "x": 14.9,
+      "y": -8.62,
+      "dependencies": [
+        "21c45f999b0e1e65"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "2ab9ff1c7ad57229",
+          "type": "item",
+          "item": "fargostalismans:spectral_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "74bd745a79fa4ebf",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "3e6f9a012a504c2d",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "65afe19d5ce4196c",
+      "subtitle": "No frost",
+      "description": [
+        "The cold of space is worse, but you never stood in it.",
+        "",
+        "&eFreezing&r does no damage. The recipe takes four buckets of powder snow, snow blocks, and leather in the place of the clothes. It grows from an &eAdvanced Base&r."
+      ],
+      "x": 14.18,
+      "y": -6.38,
+      "dependencies": [
+        "0ade072698f69bf3"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "2826fad0807b1b01",
+          "type": "item",
+          "item": "fargostalismans:arctic_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "271fedcd09c1ddca",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "78db4652756997a4",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "5cba4690204c7986",
+      "subtitle": "What waits behind the wall",
+      "description": [
+        "A lamp for things that prefer not to be seen.",
+        "",
+        "Monsters within twelve blocks that you &ecannot see&r begin to glow, so you find them through walls. The recipe takes lanterns and torches, also those with soul fire. It grows from a &eNormal Base&r."
+      ],
+      "x": 11.82,
+      "y": -6.38,
+      "dependencies": [
+        "21c45f999b0e1e65"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "5e74bb93fcc65edc",
+          "type": "item",
+          "item": "fargostalismans:glowstone_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6c342a597cf8005f",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "50b584faa92ec30d",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "1c6b36447ae55a5e",
+      "subtitle": "Build from sixty blocks away",
+      "description": [
+        "The builders of the old world had cranes for this, and permits.",
+        "",
+        "You reach blocks up to about &e64 blocks&r away, to place and to break them. The recipe takes two beacons, so the Wither comes first. It grows from a &eNormal Base&r."
+      ],
+      "x": 11.1,
+      "y": -8.62,
+      "dependencies": [
+        "21c45f999b0e1e65"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "443d2fff624339cb",
+          "type": "item",
+          "item": "fargostalismans:architect_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "06567b776cac5060",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "58dd31dda68a99fe",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "64bc0b9556ce6247",
+      "subtitle": "For the long way",
+      "description": [
+        "The survey teams would have given a month of rations for this.",
+        "",
+        "The &6Force of Explorer&r joins Enderman, Spectral, Arctic, Glowstone and Architect. It takes an Epic Base and two Abominable Energy."
+      ],
+      "x": 13,
+      "y": -8,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "79e9221183ef3f6d",
+        "3927b988ef70f885",
+        "65afe19d5ce4196c",
+        "5cba4690204c7986",
+        "1c6b36447ae55a5e"
+      ],
+      "tasks": [
+        {
+          "id": "5b02f9145da443a2",
+          "type": "item",
+          "item": "fargostalismans:force_of_explorer"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7937f4f09907cb88",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "6b9ca99a181aeab1",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "170422a6f80ac09c",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 2,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.magic_adept\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "418f7a08fbc14b66",
+      "subtitle": "It hurts both sides",
+      "description": [
+        "The plant has no other argument, and it never needed one.",
+        "",
+        "An attacker receives &e25% of the damage&r it does to you. Your own damage stays the same. The recipe needs a wither rose. It grows from an &eAdvanced Base&r."
+      ],
+      "x": 19.0,
+      "y": -10.0,
+      "dependencies": [
+        "0ade072698f69bf3"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "632cf936eb987dbe",
+          "type": "item",
+          "item": "fargostalismans:cactus_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5e86ffebbafb3c29",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "1b3ed0a5d777ed78",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "34c304a361ce0574",
+      "subtitle": "Berries without regret",
+      "description": [
+        "An entire talisman against one bush. The archive respects the focus.",
+        "",
+        "&eSweet berry bushes&r do not hurt you. The recipe takes sweet berries and the leaves of oak, birch, spruce and jungle trees. It grows from a &eNormal Base&r."
+      ],
+      "x": 20.9,
+      "y": -8.62,
+      "dependencies": [
+        "21c45f999b0e1e65"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "4b5433fd942fca97",
+          "type": "item",
+          "item": "fargostalismans:thorny_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1f75fc31a02e73ee",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "700b2781221141fe",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "46f16baeed7a9a2e",
+      "subtitle": "The edge gives you back",
+      "description": [
+        "Below the world there is nothing. The scans confirm it down to the last decimal.",
+        "",
+        "If you fall into the &evoid&r, you return high above the world. The way down from there is your own problem, so wear the Air Talisman too. The recipe takes sculk, echo shards and two elytras. It grows from a &eNormal Base&r."
+      ],
+      "x": 20.18,
+      "y": -6.38,
+      "dependencies": [
+        "21c45f999b0e1e65"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "34436bed3e600809",
+          "type": "item",
+          "item": "fargostalismans:void_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "08ef769da5987264",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "6e704d1bdfe89b12",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "2ef9f8def290386e",
+      "subtitle": "A short pause",
+      "description": [
+        "A quarter of a second is a long time, if you spend it alive.",
+        "",
+        "After a hit, nothing hurts you for &ea quarter of a second&r. The recipe is a banquet with two enchanted golden apples, which you only find in chests. It grows from an &eAdvanced Base&r."
+      ],
+      "x": 17.82,
+      "y": -6.38,
+      "dependencies": [
+        "0ade072698f69bf3"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "7bc7a195e60a8132",
+          "type": "item",
+          "item": "fargostalismans:battle_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6fdd33d22dbced29",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "1e263f7243c60801",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "479588cc0505621b",
+      "subtitle": "Three hearts for one",
+      "description": [
+        "The villages build their guardian from iron and a pumpkin. Now it is your turn.",
+        "",
+        "Your &emaximum health triples&r. The recipe takes four blocks of iron, two pistons, a carved pumpkin and a rose bush. It grows from an &eAdvanced Base&r."
+      ],
+      "x": 17.1,
+      "y": -8.62,
+      "dependencies": [
+        "0ade072698f69bf3"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "2f95392e7e2b327c",
+          "type": "item",
+          "item": "fargostalismans:iron_golem_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6e434b1f2d6705b0",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "5ae452022a4e391b",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "052c092c0cff8e87",
+      "subtitle": "Hard to stop",
+      "description": [
+        "The archive looked for the weak point and found the wearer's patience.",
+        "",
+        "The &6Force of Warrior&r joins Cactus, Thorny, Void, Battle and Iron Golem. Triple health is the best part of it. It takes a Legendary Base and two Abominable Energy."
+      ],
+      "x": 19,
+      "y": -8,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "418f7a08fbc14b66",
+        "34c304a361ce0574",
+        "46f16baeed7a9a2e",
+        "2ef9f8def290386e",
+        "479588cc0505621b"
+      ],
+      "tasks": [
+        {
+          "id": "7d711239c9596f52",
+          "type": "item",
+          "item": "fargostalismans:force_of_warrior"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "75c17eac50e4bef6",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "1827b8db7b9b6887",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "05e4007bc675a615",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 2,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.magic_adept\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "55ecae553d16fa38",
+      "subtitle": "A steadier hand",
+      "description": [
+        "Skeletons have no muscles and still hit well. The archive has no comment.",
+        "",
+        "Your &earrows do 50% more damage&r. The recipe takes arrows and bones, and string in the place of the bows. It grows from a &eNormal Base&r."
+      ],
+      "x": 1.0,
+      "y": 6.6,
+      "dependencies": [
+        "21c45f999b0e1e65"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "755e83a0932adbf4",
+          "type": "item",
+          "item": "fargostalismans:skeleton_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3b7780f7d9b5a218",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "43e805bfd05cc1dc",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "2bbfa82beaa68ac7",
+      "subtitle": "Patience, then haste",
+      "description": [
+        "It waits for a long time and then does not wait at all.",
+        "",
+        "If you do not attack for five seconds, your next &ethree blows are very fast&r. The recipe takes four zombie heads. The Beheading modifier of Forgeweave and Botania's Elementium Axe collect heads. It grows from a &eNormal Base&r."
+      ],
+      "x": 2.7,
+      "y": 7.3,
+      "dependencies": [
+        "21c45f999b0e1e65"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "14189a4dc8c23bdd",
+          "type": "item",
+          "item": "fargostalismans:zombie_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3378a0188c76f46f",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "33342d4ac4e486c0",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "1dd9a10f5cf4f465",
+      "subtitle": "Keep your distance",
+      "description": [
+        "The heating system of the ship had a similar fault once.",
+        "",
+        "Monsters within four blocks that you can see &ecatch fire&r. The recipe takes four blaze rods, fire charges and a block of coal. It grows from an &eAdvanced Base&r."
+      ],
+      "x": 3.4,
+      "y": 9.0,
+      "dependencies": [
+        "0ade072698f69bf3"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "0ac56915c5b0bbf5",
+          "type": "item",
+          "item": "fargostalismans:blaze_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "54521ad146b88dcd",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "7202e836e83cf01b",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "1e13a6046971fbcd",
+      "subtitle": "Return to sender",
+      "description": [
+        "The scans recorded crying. Then they recorded an explosion, at the other end.",
+        "",
+        "&eFireballs of a ghast&r turn around near you and fly back to it. The recipe takes four ghast tears, a wither skeleton skull and a wither rose. It grows from a &eNormal Base&r."
+      ],
+      "x": 2.7,
+      "y": 10.7,
+      "dependencies": [
+        "21c45f999b0e1e65"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "72d0a089e7419c5c",
+          "type": "item",
+          "item": "fargostalismans:ghast_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1308ea944f3e0420",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "5e3350f96203d514",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "514c79d6f79f1080",
+      "subtitle": "A truce with the green ones",
+      "description": [
+        "No species has cost the archive more buildings.",
+        "",
+        "&eCreepers&r no longer choose you as a target. The recipe takes four creeper heads and TNT. Look for a weapon with Beheading first. It grows from a &eNormal Base&r."
+      ],
+      "x": 1.0,
+      "y": 11.4,
+      "dependencies": [
+        "21c45f999b0e1e65"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "0896a1ebe32b9909",
+          "type": "item",
+          "item": "fargostalismans:creeper_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "575fe93655b3723e",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "686d1c149af2f299",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "462f101a6ed6f8ba",
+      "subtitle": "Immune to decay",
+      "description": [
+        "Decay is a process. This stops it.",
+        "",
+        "The &eWither effect&r does nothing to you. The recipe takes four wither skeleton skulls, two nether stars and two wither roses. It grows from an &eAdvanced Base&r."
+      ],
+      "x": -0.7,
+      "y": 10.7,
+      "dependencies": [
+        "0ade072698f69bf3"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "3944a7d8a939216a",
+          "type": "item",
+          "item": "fargostalismans:wither_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1dda99f476564d1d",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "7a38b8a836f5864c",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "3de4a8f85e082b5b",
+      "subtitle": "Change the blade",
+      "description": [
+        "The illagers train this movement for years. The talisman skips the training.",
+        "",
+        "Take another item into your hand and strike within three seconds: this blow does &e50% more damage&r, once every thirty seconds. The recipe takes diamonds and netherite in the place of the axes. It grows from a &eNormal Base&r."
+      ],
+      "x": -1.4,
+      "y": 9.0,
+      "dependencies": [
+        "21c45f999b0e1e65"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "45deeccd63e05f05",
+          "type": "item",
+          "item": "fargostalismans:vindicator_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7683ce3ba57f333e",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "31c38d5ad78741b4",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "2552b43f92047d09",
+      "subtitle": "Magic does not apply",
+      "description": [
+        "The egg was meant to become a dragon. It becomes jewellery.",
+        "",
+        "&eMagic damage&r, such as from harming potions, does not hurt you. The recipe takes a &edragon egg&r, a dragon head and dragon's breath. Every Ender Dragon you defeat leaves an egg here. It grows from an &eAdvanced Base&r."
+      ],
+      "x": -0.7,
+      "y": 7.3,
+      "dependencies": [
+        "0ade072698f69bf3"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "2e079fa51ecdd0bf",
+          "type": "item",
+          "item": "fargostalismans:dragon_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "25c9e241d34186e6",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "62a1719af6ec636f",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "0ca19c380d5efea8",
+      "subtitle": "The monsters lend a hand",
+      "description": [
+        "Eight creatures that never agreed on anything, in one setting.",
+        "",
+        "The &6Force of Rejectors&r joins Skeleton, Zombie, Blaze, Ghast, Creeper, Wither, Vindicator and Dragon. It takes a Legendary Base."
+      ],
+      "x": 1,
+      "y": 9,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "55ecae553d16fa38",
+        "2bbfa82beaa68ac7",
+        "1dd9a10f5cf4f465",
+        "1e13a6046971fbcd",
+        "514c79d6f79f1080",
+        "462f101a6ed6f8ba",
+        "3de4a8f85e082b5b",
+        "2552b43f92047d09"
+      ],
+      "tasks": [
+        {
+          "id": "36145afe2f3a1cb1",
+          "type": "item",
+          "item": "fargostalismans:force_of_rejectors"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6d58e54fcd42b4f1",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "0fa66e5408c701b9",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "7e935a006f7d20c5",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 2,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.magic_adept\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "3070383afc7d4793",
+      "subtitle": "It takes a share",
+      "description": [
+        "The medical files describe this under parasites.",
+        "",
+        "You heal &e20% of the damage&r you do. The recipe takes four blocks of redstone, a ghast tear, obsidian and crying obsidian. It grows from an &eAdvanced Base&r."
+      ],
+      "x": 7.0,
+      "y": 7.0,
+      "dependencies": [
+        "0ade072698f69bf3"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "4bf6c8eff38eea42",
+          "type": "item",
+          "item": "fargostalismans:vampiric_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "37e2a1e784617cab",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "0d19d4984525c168",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "09604ca005b7fdad",
+      "subtitle": "Both feet on the floor",
+      "description": [
+        "Gravity is not negotiable. Shulkers disagree.",
+        "",
+        "The bullets of a &eshulker&r no longer lift you, but they still cost two hearts. The recipe takes two elytras and two nether stars, so it costs much for a Normal Base. It grows from a &eNormal Base&r."
+      ],
+      "x": 8.73,
+      "y": 8.0,
+      "dependencies": [
+        "21c45f999b0e1e65"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "479507ec6e078fa9",
+          "type": "item",
+          "item": "fargostalismans:shulker_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3789c62d66ecd91f",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "742b883d34152293",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "20c85a8797ed43ef",
+      "subtitle": "Once more",
+      "description": [
+        "A totem works once. Four of them learned to repeat it.",
+        "",
+        "A deadly blow leaves you with &efull health&r instead. After that it rests for &c20 minutes&r. The recipe takes four more totems. It grows from an &eAdvanced Base&r."
+      ],
+      "x": 8.73,
+      "y": 10.0,
+      "dependencies": [
+        "0ade072698f69bf3"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "1f239cbabc8fbc5f",
+          "type": "item",
+          "item": "fargostalismans:undying_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3610d960a5d5933b",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "49c1602b83df8c8b",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "0fc59f1bd9938e64",
+      "subtitle": "Lifts every curse",
+      "description": [
+        "Curses are only sentences in an old alphabet. This one can erase.",
+        "",
+        "It removes &ecurses&r from what you hold in either hand. The recipe takes four enchanting tables and four enchanted golden apples, which you only find in chests. It grows from an &eEpic Base&r."
+      ],
+      "x": 7.0,
+      "y": 11.0,
+      "dependencies": [
+        "50fcfe69ea8747b1"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "34ac513ae076d28b",
+          "type": "item",
+          "item": "fargostalismans:enchanting_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6a4632eb1e957b41",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "6b0ec7ad40f1a415",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "61ff8c07ff7ab378",
+      "subtitle": "Read between the lines",
+      "description": [
+        "The archive feels understood by this one.",
+        "",
+        "You gain &e50% more experience&r from creatures, ores, furnaces and trades. The recipe takes bookshelves, books, and a book and quill. It grows from an &eEpic Base&r."
+      ],
+      "x": 5.27,
+      "y": 10.0,
+      "dependencies": [
+        "50fcfe69ea8747b1"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "4455f7e974de5ba7",
+          "type": "item",
+          "item": "fargostalismans:librarian_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2518ff5a14028aee",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "1ee23fe18b4c9523",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "20c7f619223ec70e",
+      "subtitle": "She means well now",
+      "description": [
+        "The formula did not change. Only the recipient did.",
+        "",
+        "&eWitches&r throw regeneration at you, or healing when you are nearly dead. The recipe takes four fermented spider eyes, a poisonous potato and a bottle o' enchanting. It grows from an &eEpic Base&r."
+      ],
+      "x": 5.27,
+      "y": 8.0,
+      "dependencies": [
+        "50fcfe69ea8747b1"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "05e0683e68c2a30a",
+          "type": "item",
+          "item": "fargostalismans:witch_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "000ef9289173b85b",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "7d45de24b50a9ac5",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "37f47c70b7968488",
+      "subtitle": "What the books hide",
+      "description": [
+        "The archive has no category for this. It opened one and left it empty.",
+        "",
+        "The &6Force of Mystic&r joins Vampiric, Shulker, Undying, Enchanting, Librarian and Witch: you heal while you fight, and one death in twenty minutes does not count. It takes a Legendary Base and two Abominable Energy."
+      ],
+      "x": 7,
+      "y": 9,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "3070383afc7d4793",
+        "09604ca005b7fdad",
+        "20c85a8797ed43ef",
+        "0fc59f1bd9938e64",
+        "61ff8c07ff7ab378",
+        "20c7f619223ec70e"
+      ],
+      "tasks": [
+        {
+          "id": "0717f8a5faf34e7a",
+          "type": "item",
+          "item": "fargostalismans:force_of_mystic"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2c80fe7fd66ba22d",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "7b0cd974f1f2bee3",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "19507b4b36bdee77",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 2,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.magic_adept\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "75c1abccf7429905",
+      "subtitle": "Use the flames",
+      "description": [
+        "The safety manual says stop, drop and roll. It says nothing about attacking.",
+        "",
+        "Your blows do &e25% more damage&r while you &eburn&r. The recipe takes four Fired Vials of blaze powder and magma, and a bucket of lava. It grows from an &eEpic Base&r."
+      ],
+      "x": 13.0,
+      "y": 6.6,
+      "dependencies": [
+        "50fcfe69ea8747b1"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "1168ee8f57060c90",
+          "type": "item",
+          "item": "fargostalismans:fired_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "63f03a44dbf363d0",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "140498c9ed6ad200",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "5cbed7d53cdbb4a6",
+      "subtitle": "Make the best of it",
+      "description": [
+        "The dose makes the poison. The poison makes the damage.",
+        "",
+        "Your blows do &e25% more damage&r while you are &epoisoned&r. The recipe takes four Poisoned Vials of spider eyes, a poisonous potato and a cactus. It grows from an &eEpic Base&r."
+      ],
+      "x": 14.7,
+      "y": 7.3,
+      "dependencies": [
+        "50fcfe69ea8747b1"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "75a1a62fde5c273d",
+          "type": "item",
+          "item": "fargostalismans:poisoned_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "75b570beb197211f",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "577c276131e1539a",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "481ddf0399fbbda8",
+      "subtitle": "Decay with a purpose",
+      "description": [
+        "The medical files advise against it. They do so in capitals.",
+        "",
+        "Your blows do &e25% more damage&r while you have the &eWither effect&r. The recipe takes four Withered Vials, each with a wither rose, and two wither skeleton skulls. It grows from an &eEpic Base&r."
+      ],
+      "x": 15.4,
+      "y": 9.0,
+      "dependencies": [
+        "50fcfe69ea8747b1"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "5bf0a262229472a0",
+          "type": "item",
+          "item": "fargostalismans:withered_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4d4b2fd3af12c6e5",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "66937c8c66cb0667",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "38888acd57c40e81",
+      "subtitle": "Aim by ear",
+      "description": [
+        "You see nothing, and they see you coming.",
+        "",
+        "Your blows do &e25% more damage&r while you are &eblind&r. The recipe takes four Blinded Vials of ink and black dye. It grows from an &eEpic Base&r."
+      ],
+      "x": 14.7,
+      "y": 10.7,
+      "dependencies": [
+        "50fcfe69ea8747b1"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "191921f5bbc5bb1c",
+          "type": "item",
+          "item": "fargostalismans:blinded_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "592759bd1a4e3dae",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "798905d3eb4cda39",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "7eeb94091f023609",
+      "subtitle": "An empty stomach",
+      "description": [
+        "The name says fatigue. The scans say hunger.",
+        "",
+        "Your blows do &e25% more damage&r while you have the &eHunger effect&r, not Mining Fatigue. The recipe takes four Fatigued Vials of rotten flesh and coal, a pufferfish and a turtle scute. It grows from an &eEpic Base&r."
+      ],
+      "x": 13.0,
+      "y": 11.4,
+      "dependencies": [
+        "50fcfe69ea8747b1"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "3894e3048c1d1c6f",
+          "type": "item",
+          "item": "fargostalismans:fatigued_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4d4f7b67e2953fe8",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "29e25ea458fe4832",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "26391d95743d6834",
+      "subtitle": "No need to hurry",
+      "description": [
+        "Slow is smooth. The archive has this from a very old training film.",
+        "",
+        "Your blows do &e25% more damage&r while you are &eslowed&r. The recipe takes four Slowed Vials of snowballs and soul sand, ice, blue ice and a cobweb. It grows from an &eEpic Base&r."
+      ],
+      "x": 11.3,
+      "y": 10.7,
+      "dependencies": [
+        "50fcfe69ea8747b1"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "69fffcf67830609f",
+          "type": "item",
+          "item": "fargostalismans:slowed_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3992cfdf9e5df889",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "26c33381a45627ef",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "35d1c001244da5f9",
+      "subtitle": "Hit the one in the middle",
+      "description": [
+        "You see three enemies. Two of them are a side effect.",
+        "",
+        "Your blows do &e25% more damage&r while you have &enausea&r. The recipe takes four Nauseated Vials of pufferfish and spider eyes, and another pufferfish. It grows from an &eEpic Base&r."
+      ],
+      "x": 10.6,
+      "y": 9.0,
+      "dependencies": [
+        "50fcfe69ea8747b1"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "501eccafada94d10",
+          "type": "item",
+          "item": "fargostalismans:nauseated_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6b54830134ed7b55",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "3e314cc28c5f197b",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "1fb73ee9c394f031",
+      "subtitle": "Weak, but angry",
+      "description": [
+        "It repairs what the weakness took away, more or less.",
+        "",
+        "Your blows do &e25% more damage&r while you are &eweakened&r. The recipe takes four Weakened Vials of fermented spider eyes and iron nuggets, and two ghast tears. It grows from an &eEpic Base&r."
+      ],
+      "x": 11.3,
+      "y": 7.3,
+      "dependencies": [
+        "50fcfe69ea8747b1"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "771ea20f8fde2be2",
+          "type": "item",
+          "item": "fargostalismans:weakened_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7db50746c5969f44",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "4314c8340fb60938",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "41610bb609794ade",
+      "subtitle": "Eight ways to feel bad",
+      "description": [
+        "The medical files list these eight as complaints. The author lists them as advantages.",
+        "",
+        "The &6Force of Negative&r joins all eight ailments. Each one you suffer from adds its 25%. The Soul of Colossus removes harmful effects, so do not wear the two together. It takes a Legendary Base."
+      ],
+      "x": 13,
+      "y": 9,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "75c1abccf7429905",
+        "5cbed7d53cdbb4a6",
+        "481ddf0399fbbda8",
+        "38888acd57c40e81",
+        "7eeb94091f023609",
+        "26391d95743d6834",
+        "35d1c001244da5f9",
+        "1fb73ee9c394f031"
+      ],
+      "tasks": [
+        {
+          "id": "7badd8d40cafc05e",
+          "type": "item",
+          "item": "fargostalismans:force_of_negative"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7cbabbdd358ece33",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "1256e4bdc8ca363f",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "0b5ffd0a168df1ed",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 2,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.magic_adept\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "440c8ff64f5ebd69",
+      "subtitle": "Working hours",
+      "description": [
+        "Most of history happened in daylight, because there was no lamp.",
+        "",
+        "You do &e5% more damage by day&r. The recipe takes sunflowers, gold, glowstone and a daylight detector. It grows from an &eEpic Base&r."
+      ],
+      "x": 19.0,
+      "y": 6.6,
+      "dependencies": [
+        "50fcfe69ea8747b1"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "52ec77aea4a6a688",
+          "type": "item",
+          "item": "fargostalismans:day_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4a58022f117627a7",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "5973049eb1bdcbd3",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "7b6982bcad9defae",
+      "subtitle": "Only in good weather",
+      "description": [
+        "The forecast is now part of your equipment.",
+        "",
+        "You do &e5% more damage by day&r while it does not rain. It adds to the Day Talisman. The recipe takes blaze powder, a sunflower, gold and a daylight detector. It grows from an &eEpic Base&r."
+      ],
+      "x": 20.7,
+      "y": 7.3,
+      "dependencies": [
+        "50fcfe69ea8747b1"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "0aedf4d67c925f12",
+          "type": "item",
+          "item": "fargostalismans:sun_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7884a2555b504d2e",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "12981f8d6b38b7da",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "242d0aefc2cbe19d",
+      "subtitle": "Nothing above you",
+      "description": [
+        "The archive cannot see the sky from here. It takes your word for it.",
+        "",
+        "Another &e5% damage on a sunny day&r, if there is only sky above you. The recipe contains a Sun Talisman, so you need two of those for the Force. It grows from an &eEpic Base&r."
+      ],
+      "x": 21.4,
+      "y": 9.0,
+      "dependencies": [
+        "50fcfe69ea8747b1",
+        "7b6982bcad9defae"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "3397ff4c5748dc9f",
+          "type": "item",
+          "item": "fargostalismans:true_sun_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7d6de053d3e4ad7a",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "6972e458559272b7",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "7380d1f2711e1396",
+      "subtitle": "Weather for swimmers",
+      "description": [
+        "A person in the water, in the rain, in a good mood. The scans were surprised.",
+        "",
+        "You move &e50% faster in water while it rains&r. The recipe takes lapis, a turtle scute, a prismarine shard and seagrass. It grows from an &eEpic Base&r."
+      ],
+      "x": 20.7,
+      "y": 10.7,
+      "dependencies": [
+        "50fcfe69ea8747b1"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "198b23991c801173",
+          "type": "item",
+          "item": "fargostalismans:rain_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "229fc9830704ad30",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "114078879d1ef531",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "2efa23d67385d97b",
+      "subtitle": "Between two flashes",
+      "description": [
+        "The crew counted the seconds after a flash. You use them.",
+        "",
+        "You do &e15% more damage in a thunderstorm&r. The recipe takes a trident, a nether star, a lightning rod and phantom membranes. It grows from an &eEpic Base&r."
+      ],
+      "x": 19.0,
+      "y": 11.4,
+      "dependencies": [
+        "50fcfe69ea8747b1"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "4d4d6f964c6f838c",
+          "type": "item",
+          "item": "fargostalismans:storm_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "63d7a4148fc46166",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "68e381e3dbc1f47d",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "3210be99feb21b52",
+      "subtitle": "Warm from fighting",
+      "description": [
+        "The strongest of the weather talismans needs the worst weather.",
+        "",
+        "You do &e20% more damage while it snows&r where you stand. The recipe takes snowballs, a snow block, blue ice, wool and iron. It grows from an &eEpic Base&r."
+      ],
+      "x": 17.3,
+      "y": 10.7,
+      "dependencies": [
+        "50fcfe69ea8747b1"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "414ac4d13940acea",
+          "type": "item",
+          "item": "fargostalismans:snowy_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1cdf28a829192f7e",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "7d0bfa778535f556",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "6daf86a0e04f16d0",
+      "subtitle": "Harder after dark",
+      "description": [
+        "The night shift always wore the thicker jackets.",
+        "",
+        "You have &e10% more armour at night&r. The recipe takes end stone, blackstone, obsidian and crying obsidian, and a diamond in the place of the chestplate. It grows from an &eEpic Base&r."
+      ],
+      "x": 16.6,
+      "y": 9.0,
+      "dependencies": [
+        "50fcfe69ea8747b1"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "16c2ecb742a112a3",
+          "type": "item",
+          "item": "fargostalismans:night_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "197676601cb2e168",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "74d296a05c954299",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "20dc3d7221ea674b",
+      "subtitle": "Every eighth day",
+      "description": [
+        "This planet has a moon, and the moon has opinions.",
+        "",
+        "You do &e15% more damage while the moon is full&r, by day too. The recipe takes a lodestone, a rabbit's foot, ender pearls and slime. It grows from an &eEpic Base&r."
+      ],
+      "x": 17.3,
+      "y": 7.3,
+      "dependencies": [
+        "50fcfe69ea8747b1"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "6d51845df0dc8c68",
+          "type": "item",
+          "item": "fargostalismans:full_moon_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "13763a34982e9dc0",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "7fb6102393e6e620",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "72dbfc2b4f7b5f77",
+      "subtitle": "The whole forecast",
+      "description": [
+        "It does not change the weather. It only profits from it.",
+        "",
+        "The &6Force of Environment&r joins Day, Sun, True Sun, Rain, Storm, Snowy, Night and Full Moon. Nearly always one of them is awake. It takes a Legendary Base."
+      ],
+      "x": 19,
+      "y": 9,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "440c8ff64f5ebd69",
+        "7b6982bcad9defae",
+        "242d0aefc2cbe19d",
+        "7380d1f2711e1396",
+        "2efa23d67385d97b",
+        "3210be99feb21b52",
+        "6daf86a0e04f16d0",
+        "20dc3d7221ea674b"
+      ],
+      "tasks": [
+        {
+          "id": "3b7c5ae666d64fb3",
+          "type": "item",
+          "item": "fargostalismans:force_of_environment"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "200bcc54b46835cc",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "520b0e6a88793344",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "53033b5d002fd617",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 2,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.magic_adept\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4c3acef09335d9af",
+      "subtitle": "Everything comes closer",
+      "description": [
+        "The stokers of the ship had magnets in their gloves. Nobody lost a screw for years.",
+        "",
+        "It attracts &eitems on the ground&r within ten blocks. The recipe takes copper in every colour: fresh, exposed, weathered and oxidised. No Force needs it. It grows from a &eNormal Base&r."
+      ],
+      "x": 1.8,
+      "y": 2.5,
+      "dependencies": [
+        "21c45f999b0e1e65"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4acc07921283ea15",
+          "type": "item",
+          "item": "fargostalismans:copper_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6744bd66ac82778d",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "2ec2f68a8a805b95",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "06920d52509fefef",
+      "subtitle": "For long shifts",
+      "description": [
+        "The mining unions of the old world would have asked questions.",
+        "",
+        "You &emine three times as fast&r. The recipe takes a raw block of iron, gold and copper each, a block of diamond, and the metal of four pickaxes, one netherite ingot among them. No Force needs it. It grows from a &eNormal Base&r."
+      ],
+      "x": 3,
+      "y": 2.5,
+      "dependencies": [
+        "21c45f999b0e1e65"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6370c2831639d487",
+          "type": "item",
+          "item": "fargostalismans:pickaxe_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0373193aa36fd7a2",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "3c449f9592fe86cc",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "6a5bb0a79432a4d9",
+      "subtitle": "Five percent",
+      "description": [
+        "A modest beginning. Most armour started this way.",
+        "",
+        "You take &e5% less damage&r. The recipe takes iron horse armour from a chest. Where the notes ask for iron armour and tools, iron ingots do the job here. You need two of these talismans for the Diamond Talisman. It grows from a &eNormal Base&r."
+      ],
+      "x": 4.2,
+      "y": 2.5,
+      "dependencies": [
+        "21c45f999b0e1e65"
+      ],
+      "tasks": [
+        {
+          "id": "201bd52f9a6abd84",
+          "type": "item",
+          "item": "fargostalismans:iron_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "44e8949d03ef31af",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "62c5dcd33fe12a15",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "4b96fb8e379515a9",
+      "subtitle": "Twice a day",
+      "description": [
+        "The proverb recommends one apple. The talisman uses four.",
+        "",
+        "All &ehealing is 25% stronger&r. The recipe takes apples, a cookie, a honeycomb and two nether stars. No Force needs it. It grows from an &eAdvanced Base&r."
+      ],
+      "x": 5.6,
+      "y": 2.5,
+      "dependencies": [
+        "0ade072698f69bf3"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7cfdb3152e5eb137",
+          "type": "item",
+          "item": "fargostalismans:apple_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7ec5281287728864",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "79dc895ed96a8053",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "4357f315fe9b4dc2",
+      "subtitle": "Stand on mycelium",
+      "description": [
+        "The animal is half mushroom, and the talisman takes the calm half.",
+        "",
+        "On &emycelium&r you regain about a heart every five seconds. The recipe takes mushrooms, mushroom blocks and two nether stars. No Force needs it. It grows from an &eAdvanced Base&r."
+      ],
+      "x": 6.8,
+      "y": 2.5,
+      "dependencies": [
+        "0ade072698f69bf3"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2b6ce7b7a5f64cab",
+          "type": "item",
+          "item": "fargostalismans:mooshroom_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7469c00c278529e9",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "5a443fbd320f5980",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "730f916c4936b6e2",
+      "subtitle": "Loud, but harmless",
+      "description": [
+        "The archive recommends hearing protection anyway.",
+        "",
+        "&eExplosions&r do not hurt you. The recipe takes obsidian, crying obsidian, TNT, a nether star, and a netherite ingot in the place of the chestplate. No Force needs it. It grows from an &eAdvanced Base&r."
+      ],
+      "x": 8,
+      "y": 2.5,
+      "dependencies": [
+        "0ade072698f69bf3"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "089280f044fd2a32",
+          "type": "item",
+          "item": "fargostalismans:obsidian_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "30f19ef5a3f5f830",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "60da0165f68c93aa",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "44e4ae9660c9bf32",
+      "subtitle": "It misses the point",
+      "description": [
+        "The label promises stronger critical hits. The scans of the wearer show something else.",
+        "",
+        "&cBe careful:&r while you fall or jump, you take &c50% more damage&r. The scans found no bonus for your own blows. Nothing needs this talisman, so it is only for a complete collection. It takes four nether stars, a mace and a trident. It grows from an &eEpic Base&r."
+      ],
+      "x": 9.8,
+      "y": 2.5,
+      "dependencies": [
+        "50fcfe69ea8747b1"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6f557763cb37346e",
+          "type": "item",
+          "item": "fargostalismans:nether_star_talisman"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5b4103fbb08cb547",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "29ea52ad2c2eb132",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "506219eb9cff48bd",
+      "subtitle": "Luck for the whole room",
+      "description": [
+        "The archive knows this principle from heating.",
+        "",
+        "Put a talisman on the &eTalisman Pedestal&r, and it works for everyone within 5 blocks. The block below the pedestal changes this: &eamethyst block&r 9, &ebeacon&r 15, &echorus flower&r 20 blocks. The pedestal takes an Advanced Base, blackstone and gilded blackstone."
+      ],
+      "x": 7.5,
+      "y": -2.5,
+      "dependencies": [
+        "0ade072698f69bf3"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4c845b5db1431c44",
+          "type": "item",
+          "item": "fargostalismans:pedestal"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7eb9eaea6370ec29",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "2a3194fcdf2b9cf3",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "226eadc31ca86138",
+      "title": "Wings, First Half",
+      "icon": "fargostalismans:soul_of_flight_mastery_1",
+      "subtitle": "Seven of fourteen",
+      "description": [
+        "The scans show the same wing fourteen times, each time with other feathers. Some of them are not feathers.",
+        "",
+        "Each pair is an &eelytra&r with eight things around it: sculk veins and echo shards, spore blossoms and nether stars, redstone blocks, ice and snow, ghast tears and quartz, fire charges and netherrack, wither skulls and nether stars. You wear them on your back like an elytra.",
+        "",
+        "Seven pairs and one Abominable Energy make the &efirst part&r of the Soul of Flight Mastery."
+      ],
+      "x": 15,
+      "y": -5.2,
+      "dependencies": [
+        "385c535993d2facb"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "2bc2f0d6abf37ec2",
+          "type": "item",
+          "item": "fargostalismans:ancient_wings_elytra"
+        },
+        {
+          "id": "6b11e104911315c8",
+          "type": "item",
+          "item": "fargostalismans:astral_wings_elytra"
+        },
+        {
+          "id": "6c54ea28eefaa5e3",
+          "type": "item",
+          "item": "fargostalismans:dusty_wings_elytra"
+        },
+        {
+          "id": "4f39ac3a19bc1683",
+          "type": "item",
+          "item": "fargostalismans:frozen_wings_elytra"
+        },
+        {
+          "id": "2fbf5a9a9e36cc16",
+          "type": "item",
+          "item": "fargostalismans:ghastly_wings_elytra"
+        },
+        {
+          "id": "34aacad9113d44fc",
+          "type": "item",
+          "item": "fargostalismans:volcanic_ash_elytra"
+        },
+        {
+          "id": "019ba2d11b32a320",
+          "type": "item",
+          "item": "fargostalismans:wither_wings_elytra"
+        },
+        {
+          "id": "77ed629c0b55284d",
+          "type": "item",
+          "item": "fargostalismans:soul_of_flight_mastery_1"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "413ca7e3857a3abe",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "792cdf3e0d5414ba",
+          "type": "fabcore:coins",
+          "coins": 15
+        },
+        {
+          "id": "3a8f8b9c41dbea4f",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "explorer"
+                }
+              },
+              "minecraft:custom_model_data": 26,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.explorer\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "77936683f38cb9de",
+      "title": "Wings, Second Half",
+      "icon": "fargostalismans:soul_of_flight_mastery_2",
+      "subtitle": "The other seven",
+      "description": [
+        "Fourteen elytras in total. The End will look empty afterwards.",
+        "",
+        "Around these go blaze rods and magma cream, enchanting tables and bookshelves, chorus fruit and obsidian, leaves and poppies, sea lanterns, and phantom membranes. The &eDragon Wings&r take &cfour dragon eggs&r. Place four end crystals on the edge of the portal to call the dragon again.",
+        "",
+        "Seven pairs and one Abominable Energy make the &esecond part&r."
+      ],
+      "x": 15,
+      "y": -3.6,
+      "dependencies": [
+        "385c535993d2facb"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "2316db67e7b6315a",
+          "type": "item",
+          "item": "fargostalismans:blazing_wings_elytra"
+        },
+        {
+          "id": "429560a799c57b65",
+          "type": "item",
+          "item": "fargostalismans:dragon_wings_elytra"
+        },
+        {
+          "id": "26b5cb06e2e9cddf",
+          "type": "item",
+          "item": "fargostalismans:enchanted_wings_elytra"
+        },
+        {
+          "id": "025dc437e0ce6c3f",
+          "type": "item",
+          "item": "fargostalismans:ender_wings_elytra"
+        },
+        {
+          "id": "3ac669bb954bfca4",
+          "type": "item",
+          "item": "fargostalismans:forest_wings_elytra"
+        },
+        {
+          "id": "4593ca563a053808",
+          "type": "item",
+          "item": "fargostalismans:oceans_fins_elytra"
+        },
+        {
+          "id": "3440f10cab33679a",
+          "type": "item",
+          "item": "fargostalismans:phantom_wings_elytra"
+        },
+        {
+          "id": "754fe680ce30e38a",
+          "type": "item",
+          "item": "fargostalismans:soul_of_flight_mastery_2"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "17a8baa658b3af44",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "6547e2018b601b75",
+          "type": "fabcore:coins",
+          "coins": 15
+        },
+        {
+          "id": "0c64bad4b3f29095",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "explorer"
+                }
+              },
+              "minecraft:custom_model_data": 26,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.explorer\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "60b19dcf8a338eaf",
+      "title": "Loot of the Garrison, First Half",
+      "icon": "fargostalismans:soul_of_supersonic_1",
+      "subtitle": "What the guards carried",
+      "description": [
+        "The guards of the dungeon keep small things in their pockets. The scans cannot say from whom they took them.",
+        "",
+        "Inside a Fargo's Dungeon, piglins, piglin brutes, zombified piglins, magma cubes, skeletons, wither skeletons and bogged drop a &erandom trinket&r with a chance of 5%, and Looting adds 2% per level. You must kill them yourself.",
+        "",
+        "Trinkets work in the &etrinket slot&r until you use them up. Six of them and one Abominable Energy make the &efirst part&r of the Soul of Supersonic."
+      ],
+      "x": 15,
+      "y": 2.0,
+      "dependencies": [
+        "39985e0cc4dd7b23"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "29fa8ce7c451e9b8",
+          "type": "item",
+          "item": "fargostalismans:blessed_apple"
+        },
+        {
+          "id": "5710e10d948dfb78",
+          "type": "item",
+          "item": "fargostalismans:brain_scrambler"
+        },
+        {
+          "id": "7740b9d5a0b7d260",
+          "type": "item",
+          "item": "fargostalismans:bundle_of_horseshoe_balloons"
+        },
+        {
+          "id": "5bb1e6abdfe2859c",
+          "type": "item",
+          "item": "fargostalismans:flying_carpet"
+        },
+        {
+          "id": "2f0ffaebd8409f56",
+          "type": "item",
+          "item": "fargostalismans:master_ninja_gear"
+        },
+        {
+          "id": "1be3348bdec078e1",
+          "type": "item",
+          "item": "fargostalismans:mechanical_cart"
+        },
+        {
+          "id": "23e5ac03ee0ddd01",
+          "type": "item",
+          "item": "fargostalismans:soul_of_supersonic_1"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5878eaddfff5685d",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "1c835d8351e76485",
+          "type": "fabcore:coins",
+          "coins": 15
+        },
+        {
+          "id": "7cde547cf11a37d8",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "3b7cfcd4d0bbdd94",
+      "title": "Loot of the Garrison, Second Half",
+      "icon": "fargostalismans:soul_of_supersonic_2",
+      "subtitle": "The same pockets",
+      "description": [
+        "Twelve kinds, and the last one always takes the longest. The mathematicians of the old world had a formula for this and no comfort.",
+        "",
+        "These six come from the same guards as the first half. A spawner in the dungeon that you do not destroy brings new ones.",
+        "",
+        "Six trinkets and one Abominable Energy make the &esecond part&r."
+      ],
+      "x": 15,
+      "y": 3.2,
+      "dependencies": [
+        "39985e0cc4dd7b23"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "3d0485ac5d9c0b8b",
+          "type": "item",
+          "item": "fargostalismans:aeolus_boots"
+        },
+        {
+          "id": "0336de17e564790e",
+          "type": "item",
+          "item": "fargostalismans:amber_horseshoe_balloon"
+        },
+        {
+          "id": "3e80429737a44172",
+          "type": "item",
+          "item": "fargostalismans:ancient_horn"
+        },
+        {
+          "id": "5a68035536d8b8aa",
+          "type": "item",
+          "item": "fargostalismans:reindeer_bells"
+        },
+        {
+          "id": "48a477c81f610e06",
+          "type": "item",
+          "item": "fargostalismans:shield_of_cthulhu"
+        },
+        {
+          "id": "1b210425058efeb0",
+          "type": "item",
+          "item": "fargostalismans:sweetheart_necklace"
+        },
+        {
+          "id": "312777712bea87d7",
+          "type": "item",
+          "item": "fargostalismans:soul_of_supersonic_2"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2521f09dbe32509a",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "22e461ad9205cc32",
+          "type": "fabcore:coins",
+          "coins": 15
+        },
+        {
+          "id": "4ebaa734856450ba",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "730b4afc5de41dc8",
+      "title": "Loot of the Treasury, First Half",
+      "icon": "fargostalismans:soul_of_colossus_1",
+      "subtitle": "What lay in the chests",
+      "description": [
+        "Somebody sorted these chests with great care. Then somebody else stirred them.",
+        "",
+        "About every second treasure chest in a Fargo's Dungeon holds a &erandom trinket&r. There are twelve kinds, so you need many dungeons. They stand twelve to twenty chunks apart.",
+        "",
+        "Six of them and one Abominable Energy make the &efirst part&r of the Soul of Colossus."
+      ],
+      "x": 15,
+      "y": 4.4,
+      "dependencies": [
+        "39985e0cc4dd7b23"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "73267778cf4e8fc2",
+          "type": "item",
+          "item": "fargostalismans:ankh_shield"
+        },
+        {
+          "id": "041466dd0b09b523",
+          "type": "item",
+          "item": "fargostalismans:bee_cloak"
+        },
+        {
+          "id": "06252f251bec3079",
+          "type": "item",
+          "item": "fargostalismans:pocket_mirror"
+        },
+        {
+          "id": "0f8a8a8f0d474eaa",
+          "type": "item",
+          "item": "fargostalismans:shiny_stone"
+        },
+        {
+          "id": "4f1f4e6a499b4a1b",
+          "type": "item",
+          "item": "fargostalismans:star_veil"
+        },
+        {
+          "id": "55d837f41b388d31",
+          "type": "item",
+          "item": "fargostalismans:worm_scarf"
+        },
+        {
+          "id": "272048765607a1a9",
+          "type": "item",
+          "item": "fargostalismans:soul_of_colossus_1"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "332d4f68f066c161",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "25bd10bf94eb39b5",
+          "type": "fabcore:coins",
+          "coins": 15
+        },
+        {
+          "id": "5875cede508523d0",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "1dd9763ad8cf6827",
+      "title": "Loot of the Treasury, Second Half",
+      "icon": "fargostalismans:soul_of_colossus_2",
+      "subtitle": "Another six",
+      "description": [
+        "The archive has started a list of who took what. It is a short list with your name on it.",
+        "",
+        "These six lie in the same chests as the first half. Friends who search too can trade their doubles with you.",
+        "",
+        "Six trinkets and one Abominable Energy make the &esecond part&r."
+      ],
+      "x": 15,
+      "y": 5.6,
+      "dependencies": [
+        "39985e0cc4dd7b23"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "1ca831edb2c3ccf9",
+          "type": "item",
+          "item": "fargostalismans:brain_of_confusion"
+        },
+        {
+          "id": "606d354e3f59e92a",
+          "type": "item",
+          "item": "fargostalismans:charm_of_myths"
+        },
+        {
+          "id": "6cabb488a89a56b7",
+          "type": "item",
+          "item": "fargostalismans:frozen_shield"
+        },
+        {
+          "id": "544f1f04f0961eb9",
+          "type": "item",
+          "item": "fargostalismans:hand_warmer"
+        },
+        {
+          "id": "1e7abad1245d14f3",
+          "type": "item",
+          "item": "fargostalismans:hero_shield"
+        },
+        {
+          "id": "34ab9679266f9423",
+          "type": "item",
+          "item": "fargostalismans:obsidian_horseshoe"
+        },
+        {
+          "id": "4e085df1b172b70c",
+          "type": "item",
+          "item": "fargostalismans:soul_of_colossus_2"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2546363c24c04e9b",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "1225a06ca0b24731",
+          "type": "fabcore:coins",
+          "coins": 15
+        },
+        {
+          "id": "2d518c5e1933671d",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0a0fe7b87ee060b7",
+      "subtitle": "The sky, without an engine",
+      "description": [
+        "The ship needed eleven thousand tonnes of fuel to fly. The archive would like to discuss this.",
+        "",
+        "The &6Soul of Flight Mastery&r lets you &efly freely&r. It takes both halves of the wings and an Ultimate Base."
+      ],
+      "x": 18,
+      "y": -4,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "226eadc31ca86138",
+        "77936683f38cb9de",
+        "782018cce367c701"
+      ],
+      "tasks": [
+        {
+          "id": "2436f7c28478b69d",
+          "type": "item",
+          "item": "fargostalismans:soul_of_flight_mastery"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "596e9b935ddbcaf5",
+          "type": "xp",
+          "xp": 300
+        },
+        {
+          "id": "4a5ec04d7a6ec1ea",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "2cea4ffd1f475d14",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 3,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.magic_master\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "023765fbf9da2563",
+      "subtitle": "All eight Forces",
+      "description": [
+        "The archive does not know this word. It appears in no language of the old world, and yet everything here seems to be named after it.",
+        "",
+        "The &6Soul of Minecraft&r joins all &eeight Forces&r and gives you everything they can do in one slot. It takes an Ultimate Base too."
+      ],
+      "x": 18,
+      "y": -2,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "2573450fa465d82d",
+        "4336dd1bc5b5953b",
+        "64bc0b9556ce6247",
+        "052c092c0cff8e87",
+        "0ca19c380d5efea8",
+        "37f47c70b7968488",
+        "41610bb609794ade",
+        "72dbfc2b4f7b5f77",
+        "782018cce367c701"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "108ed9fd34a5c8b7",
+          "type": "item",
+          "item": "fargostalismans:soul_of_minecraft"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "360564612d6e8983",
+          "type": "xp",
+          "xp": 300
+        },
+        {
+          "id": "6e2c4ff13ab8a6b4",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "5077c4630fad1c01",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 3,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.magic_master\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "537189f132639900",
+      "subtitle": "Faster than the report",
+      "description": [
+        "The scans needed three attempts to keep you in the picture.",
+        "",
+        "The &6Soul of Supersonic&r makes you walk and run &enearly three times as fast&r and fly 2.5 times as fast. It keeps the abilities of its twelve trinkets. It takes both parts and an Ultimate Base."
+      ],
+      "x": 18,
+      "y": 2,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "60b19dcf8a338eaf",
+        "3b7cfcd4d0bbdd94",
+        "782018cce367c701"
+      ],
+      "tasks": [
+        {
+          "id": "04b9ff1638648a88",
+          "type": "item",
+          "item": "fargostalismans:soul_of_supersonic"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "08aed191a3af9932",
+          "type": "xp",
+          "xp": 300
+        },
+        {
+          "id": "0607d18dd19efe9b",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "59c298f061b17b1f",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 3,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.magic_master\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "06635ffbdb58a360",
+      "subtitle": "Five times as much of you",
+      "description": [
+        "The medical files have a maximum value for this field. You are above it.",
+        "",
+        "The &6Soul of Colossus&r gives you &efive times your health&r and removes harmful effects. Monsters prefer to attack you. It takes both parts and an Ultimate Base."
+      ],
+      "x": 18,
+      "y": 4,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "730b4afc5de41dc8",
+        "1dd9763ad8cf6827",
+        "782018cce367c701"
+      ],
+      "tasks": [
+        {
+          "id": "3a3afc67e2bb5db6",
+          "type": "item",
+          "item": "fargostalismans:soul_of_colossus"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6928d940485226f5",
+          "type": "xp",
+          "xp": 300
+        },
+        {
+          "id": "01566eccfda8da2a",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "6ff7638552c10e3a",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 3,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.magic_master\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "262d85d83f8193e0",
+      "subtitle": "The last talisman",
+      "description": [
+        "The archive began this chapter with a sentence about superstition. It asks you to forget that sentence.",
+        "",
+        "Join the Souls of &eMinecraft, Flight Mastery, Supersonic&r and &eColossus&r with a Godly Base and four Abominable Energy. The &6Soul of Dimensions&r carries the power of all of them in a single slot.",
+        "",
+        "No scan has found anything beyond it. &6This is the goal of the chapter&r, and every quest on the way that is not optional leads here."
+      ],
+      "x": 23,
+      "shape": "hexagon",
+      "size": 2,
+      "dependencies": [
+        "023765fbf9da2563",
+        "0a0fe7b87ee060b7",
+        "537189f132639900",
+        "06635ffbdb58a360",
+        "0d7682e3650cc08a"
+      ],
+      "tasks": [
+        {
+          "id": "4e38ea69052a40ef",
+          "type": "item",
+          "item": "fargostalismans:soul_of_dimensions"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3bf8d35b99cdbe30",
+          "type": "xp",
+          "xp": 500
+        },
+        {
+          "id": "193fe62f2cb10aa9",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "55f38aeeb497fed2",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 3,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.magic_master\"}"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "images": []
+}

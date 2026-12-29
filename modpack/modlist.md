@@ -44,6 +44,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Botania Revived](https://www.curseforge.com/minecraft/mc-mods/botania-revived) | Botania-Revived-1.21.1-3.0.9-NeoForge.jar |
 | [Brandon's Core](https://www.curseforge.com/minecraft/mc-mods/brandons-core) | BrandonsCore-1.21.1-3.2.1.309.jar |
 | [Building Gadgets](https://www.curseforge.com/minecraft/mc-mods/building-gadgets) | buildinggadgets2-21.1.1.jar |
+| [Caelus API](https://www.curseforge.com/minecraft/mc-mods/caelus) | caelus-neoforge-7.0.1+1.21.1.jar |
 | [Chat Heads](https://www.curseforge.com/minecraft/mc-mods/chat-heads) | chat_heads-0.15.7-neoforge-1.21.jar |
 | [Chipped](https://www.curseforge.com/minecraft/mc-mods/chipped) | chipped-neoforge-1.21.1-4.0.2.jar |
 | [Citadel (Unofficial Port)](https://www.curseforge.com/minecraft/mc-mods/citadel-1-21-1-port) | citadel-1.21.1-2.7.6.jar |
@@ -85,10 +86,12 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Entity Culling Fabric/Forge](https://www.curseforge.com/minecraft/mc-mods/entityculling) | entityculling-neoforge-1.12.3-mc1.21.1.jar |
 | [Entropy Lib/Cosmic Entropy](https://www.curseforge.com/minecraft/mc-mods/entropy-lib) | cosmicentropy-neoforge-1.21.1-0.0.4.jar |
 | [Epic Death Screen](https://www.curseforge.com/minecraft/mc-mods/epic-death-screen) | epicdeathscreen-neoforge-1.21.1-1.1.0-beta.2.jar |
+| [EventsLib](https://www.curseforge.com/minecraft/mc-mods/eventslib) | eventslib-1.0.57.jar |
 | [Explorer's Compass](https://www.curseforge.com/minecraft/mc-mods/explorers-compass) | ExplorersCompass-1.21.1-3.4.0-neoforge.jar |
 | [Exposure](https://www.curseforge.com/minecraft/mc-mods/exposure) | exposure-neoforge-1.21.1-1.9.21.jar |
 | [ExtendedAE](https://www.curseforge.com/minecraft/mc-mods/ex-pattern-provider) | ExtendedAE-1.21-2.2.44-neoforge.jar |
 | [FancyMenu](https://www.curseforge.com/minecraft/mc-mods/fancymenu) | fancymenu_neoforge_3.11.2_MC_1.21.1.jar |
+| [Fargo's Talismans](https://www.curseforge.com/minecraft/mc-mods/fargos-talismans) | fargostalismans-1.21.1-2.3.1.jar |
 | [Farmer's Delight](https://www.curseforge.com/minecraft/mc-mods/farmers-delight) | FarmersDelight-1.21.1-1.3.4.jar |
 | [Fast Leaf Decay](https://www.curseforge.com/minecraft/mc-mods/fast-leaf-decay) | fastleafdecay-35.jar |
 | [FastSuite](https://www.curseforge.com/minecraft/mc-mods/fastsuite) | FastSuite-1.21.1-6.0.7.jar |

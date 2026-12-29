@@ -62,6 +62,14 @@ The quest book is one of Core RPG - Quests Engine, in `modpack/overrides/config/
 - Claude's choices, **Open** until the user has played it: the list of places (mostly those of the [expeditions](stages.md#expeditions-and-magic)) and creatures, coins and bags, and that Exposure keeps its own recipes, which need iron.
 - **Open:** the camera with shaders, and the chapter in the game.
 
+## Fargo's Talismans
+
+- One chapter in the group Magic with every talisman of the mod: the bases, 57 talismans, 8 Forces, 4 Souls. It ends with the Soul of Dimensions, which every player has to make (the user, 2026-12-29). Where the progression asks for it is decided with the expeditions, not in this chapter.
+- Seven quests are optional because no Force needs their item or the item has a fault: Copper, Pickaxe, Apple, Mooshroom, Obsidian and Nether Star Talisman, and the pedestal. The guide book is optional too. The Nether Star Talisman makes its wearer take 50% more damage while falling, so its quest warns.
+- Forgeweave's recipe script replaces vanilla gear in the recipes of the mod with its material. The texts name the replaced parts.
+- **Open (Claude's findings, not answered yet):** a Talisman Pedestal with an Emerald Talisman grows a field from seed to ripe within seconds, and the mod's config does not switch that off, so the recipe of the pedestal should go. The bases need nothing from the factory, so they skip the stages; the higher ones could take components of stages 4 to 7. Iron Golem and Pickaxe Talisman triple their value where the tooltip says double.
+- Checked on a dedicated server: the book and all 106 recipes load, the pedestal grows wheat as described. Not yet seen in game: the chapter itself.
+
 ## Advancements
 
 Fabio wants advancements, because they steer the quests better than items do. What no item shows (a formed machine, a phase of the Orbital Anchor, the landing) is an advancement of Fab Core (`data/fabcore/advancement`), and the quest has an advancement task. How it is done is Claude's choice:
