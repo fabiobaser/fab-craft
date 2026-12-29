@@ -48,14 +48,19 @@ dependencies {
     localRuntime "curse.maven:ftb-materials-1124942:${ftbmaterials_curse_file}"
     localRuntime "curse.maven:ftb-library-forge-404465:${ftblibrary_curse_file}"
     localRuntime "curse.maven:architectury-api-419699:${architectury_curse_file}"
-    // Optional: EMI's recipe keys over items in the screens of FTB Library, such as the FTB Quests book
-    // (compat/ftblibrary, used by compat/emi). Its classes are used only in compat/ftblibrary.
+    // Optional: the currency and the game stages of FTB Library, for the Vending Machine and the quest book
+    // (compat/ftbeconomy, compat/corequests).
     compileOnly "curse.maven:ftb-library-forge-404465:${ftblibrary_curse_file}"
     compileOnly "curse.maven:architectury-api-419699:${architectury_curse_file}"
 
     // Optional: FTB Economy, whose shop the Vending Machine opens and whose coins the quests pay (compat/ftbeconomy).
     compileOnly "curse.maven:ftb-economy-1860700:${ftbeconomy_curse_file}"
     localRuntime "curse.maven:ftb-economy-1860700:${ftbeconomy_curse_file}"
+
+    // Optional: Core RPG - Quests Engine, the quest book: coins as a reward, its stages for the Vending Machine, links in
+    // the descriptions and EMI's recipe keys (compat/corequests, mixin/corequests, compat/emi).
+    compileOnly "curse.maven:core-rpg-quests-engine-1585209:${corequests_curse_file}"
+    localRuntime "curse.maven:core-rpg-quests-engine-1585209:${corequests_curse_file}"
 
     // Unit tests of the recipe dump's writer (plain JUnit, no game)
     testImplementation 'com.google.code.gson:gson:2.10.1'

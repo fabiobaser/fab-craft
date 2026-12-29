@@ -1,6 +1,16 @@
 # Quest book and controller recipes
 
-The FTB Quests files are in `modpack/overrides/config/ftbquests/quests`, the controller recipes in `data/fabcore/recipe/controller/`.
+The quest book is one of Core RPG - Quests Engine, in `modpack/overrides/config/corerpg_quests/book`, the controller recipes in `data/fabcore/recipe/controller/`.
+
+## The mod
+
+- Fabio dislikes FTB Quests and chose Core RPG - Quests Engine (2026-12-29). The two mods cannot run together.
+- All 687 quests were converted with their texts, places, dependencies, tasks and rewards. IDs are the old ones in lower case. The FTB Quests files are in Git: `git checkout 709ac73 -- modpack/overrides/config/ftbquests`. The progress in worlds was not carried over (hardly any world had some).
+- Its vein mining is off (`config/corerpg_quests/server.toml`), because FTB Ultimine does the same (Fabio).
+- Its book item is not given to new players, who start with the Bordarchiv only. The quest book opens with a key.
+- What the mod lacks is in Fab Core (`compat/corequests`, `mixin/corequests`, `compat/emi/QuestBookEmi`): the reward `fabcore:coins`, its team stages as game stages for the Vending Machine, item tasks called like their item, clickable guide links, and EMI's keys. A link is a description line that is a JSON text component. Without the mixins, for example after an update of the mod, the book still works; the links are then shown as raw text.
+- The mod's text images do not exist; the text "Platinum Line" in stage 6 is a picture (`fabcraft:textures/gui/quests/platinum_line.png`).
+- **Open:** clicks on links and EMI's keys in the game, and stages in a party.
 
 ## Quest book
 
@@ -10,20 +20,20 @@ The FTB Quests files are in `modpack/overrides/config/ftbquests/quests`, the con
 - The [ore multiplication](ore-routes.md#ore-multiplication) has a chapter of its own from stage 4 to 7, like Power, because it takes machines of four stages. The quests count copper as the example (nickel for the by-products), because no installed mod connects the Smart Filter to quest tasks (looked up in the jars; the choice of Claude). It is optional: no stage depends on it. **Open:** not yet seen in game.
 - Rewards are helper items and some XP, never a controller.
 - The rubber of stage 2 and the Mixing Mill and Vulcanizer of stage 4 are required.
-- EMI's recipe keys work over task and reward buttons and the "Valid items" list, not over the quests of the chapter map.
-- Quest IDs must fit a signed 64-bit number (first hex digit 0–7): FTB Quests replaces larger ones and drops the dependencies on them.
+- EMI's recipe keys work over the tasks and rewards of an open quest, not over the quests of the chapter map.
+- IDs of quests, tasks, rewards and links must be unique in the whole book.
 - **Open:** texts and rewards of stages 5–7 and the chip production; the reconstructed dependencies of stages 1–4; the remaining crossings (2 in stage 4, 1 in stage 7, one line past the Motor in stage 5), which the dependencies force.
 
 ## Coins, loot bags and the Vending Machine
 
 - The user wants loot bags (or the like) as quest rewards, and FTB Economy's shop to sell items for its coins in the game. The Vending Machine was meant for that from the start.
 - The Vending Machine opens a server shop of FTB Economy instead of having a shop of its own. FTB Economy keeps shops in the world, not in the pack, so Fab Core writes the offers from data files (`data/<namespace>/vending_machine`) into the shop at every start. What is sold and for how much belongs to the modpack.
-- Fab Core also connects FTB Economy's coins to the currency reward of FTB Quests, which gives nothing otherwise.
+- Fab Core also makes FTB Economy's coins a reward of the quest book.
 - Claude's choices, **Open** until the user has played with them:
   - Every quest pays coins on top of its old reward.
   - Shop and bags give supplies, metals and components of the player's stage, never a controller, a boss item or what a gate asks for, so that no [expedition](stages.md#expeditions-and-magic) can be bought.
   - The shop only sells. If it bought items, a farm would print coins.
-  - Offers of the stages 4–7 appear with the opening quest of their chapter (game stage `fabrica_stage_<n>`).
+  - Offers of the stages 4–7 appear with the opening quest of their chapter (stage `fabrica_stage_<n>` of the team).
   - Prices and amounts.
 
 ### Loot bags
@@ -55,7 +65,7 @@ Fabio wants advancements, because they steer the quests better than items do. Wh
 
 - A machine does not know its builder, so players near it count. It is looked at once a second, not only when it forms: so machines of existing worlds count as soon as their owner is near.
 - The controller stays a task beside the formed machine, for EMI's recipe keys. Only the Orbital Anchor's quest has the controller alone, because its reward is building material; the quest Signal needs it formed.
-- An old checkmark task keeps its ID when it becomes an advancement task, and FTB Quests remembers finished quests, so nothing finished opens again.
+- An old checkmark task keeps its ID when it becomes an advancement task, so nothing finished opens again.
 - Ordinary machines show no message of their own, because the quest book already shows one. Gate machines and the Anchor do.
 - Mekanism's reactors and turbine still count by their item.
 - **Open:** whether the landing also gives an item.

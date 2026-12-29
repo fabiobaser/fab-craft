@@ -10,6 +10,10 @@ description='''
 Shared items, blocks and systems for the other fab mods.
 '''
 
+# The quest book of Core RPG - Quests Engine; does nothing without that mod.
+[[mixins]]
+config="${mod_id}.corequests.mixins.json"
+
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
@@ -84,5 +88,12 @@ Shared items, blocks and systems for the other fab mods.
     modId="ftbeconomy"
     type="optional"
     versionRange="[21.1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="corerpg_quests"
+    type="optional"
+    versionRange="[1.1,)"
     ordering="AFTER"
     side="BOTH"

@@ -3,6 +3,7 @@ package dev.fabmods.core;
 import com.mojang.logging.LogUtils;
 import dev.fabmods.core.advancement.ModTriggers;
 import dev.fabmods.core.anchor.OrbitalAnchor;
+import dev.fabmods.core.compat.corequests.QuestBook;
 import dev.fabmods.core.compat.create.KineticColumns;
 import dev.fabmods.core.compat.create.ShaftInputs;
 import dev.fabmods.core.compat.emi.recipedump.RecipeDump;
@@ -88,6 +89,9 @@ public class FabCore {
         }
         if (ModList.get().isLoaded(VendingMachine.MOD_ID)) {
             VendingMachine.register(modEventBus);
+        }
+        if (ModList.get().isLoaded(QuestBook.MOD_ID) && ModList.get().isLoaded("ftblibrary")) {
+            QuestBook.register();
         }
         if (FMLEnvironment.dist.isClient() && ModList.get().isLoaded("emi")) {
             RecipeDump.register();

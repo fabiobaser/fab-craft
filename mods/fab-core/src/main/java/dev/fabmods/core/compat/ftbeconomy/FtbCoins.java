@@ -9,8 +9,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * Makes FTB Economy's coins the currency of FTB Library, which the currency reward of FTB Quests pays out. FTB Economy
- * 21.1.1 does not do it itself, and without a currency that reward gives nothing.
+ * Makes FTB Economy's coins the currency of FTB Library, through which the quest book pays out its coins
+ * ({@code compat/corequests}). FTB Economy 21.1.1 does not do it itself.
  */
 final class FtbCoins implements CurrencyProvider {
     private FtbCoins() {
