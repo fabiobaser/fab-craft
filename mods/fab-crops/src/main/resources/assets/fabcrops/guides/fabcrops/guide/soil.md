@@ -36,7 +36,8 @@ Farmland covers a demand of 6 for free. That is enough for all normal seeds. Eve
 sticks: 0.15% per minute for each point. A plant with Growth 10 and Yield 10 uses about 5% until it is ripe.
 
 Use <ItemLink id="minecraft:bone_meal" /> on the sticks to add 25%. It does not make the plant grow at once.
-<ItemLink id="plant_fiber" /> from [weeds](weeds.md) adds 5%.
+<ItemLink id="plant_fiber" /> from [weeds](weeds.md) adds 5%. With Fab Core, two fertilizers from its Chemical Reactor are
+stronger: Ammonium Sulfate adds 50% and NPK Fertilizer 100%.
 
 A plant that needs Nutrients but has none is **Underfed** and grows at half speed. Weeds also grow more often next to
 it.

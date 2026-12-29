@@ -43,8 +43,8 @@ Every Aluminium Casing of the front and back wall can be replaced by a hatch of 
 - **Energy:** 20 FE/t, plus 2 FE/t for each crop sticks it serves (a full greenhouse with 70 sticks: 160 FE/t).
   Without enough energy it does nothing.
 - **Water:** 10 mB for each point of Moisture.
-- **Fertilizer:** every item that gives Nutrients on crop sticks, such as Bone Meal (25) and Plant Fiber (5). An item is
-  used only when its whole value fits into the sticks.
+- **Fertilizer:** every item that gives Nutrients on crop sticks, such as Bone Meal (25), Plant Fiber (5) and the
+  fertilizers of Fab Core (50 and 100). An item is used only when its whole value fits into the sticks.
 - **Output:** the Plant Fiber of removed weeds, and the harvest if it is switched on. If there is no room, the weeds
   stay and nothing more is harvested.
 
