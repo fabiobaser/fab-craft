@@ -69,7 +69,8 @@ around the outside, and each block keeps its own pattern. The controller in fron
 - 1 output tank of 8000 mB for epoxy resin
 - FE storage of 819 200 FE
 
-Ethene comes from a Mekanism Pressurized Reaction Chamber, oxygen from a Mekanism Electrolytic Separator.
+Ethene comes from the [Steam Cracker](steam_cracker.md), oxygen from the [Air Separator](air_separator.md) or the
+[Electrolyzer](electrolyzer.md).
 
 ## Recipes
 

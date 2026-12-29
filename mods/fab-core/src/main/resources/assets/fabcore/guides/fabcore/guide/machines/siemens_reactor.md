@@ -64,7 +64,8 @@ around the outside, and each block keeps its own pattern. The controller in fron
 - 1 output slot
 - FE storage of 3 276 800 FE
 
-Hydrogen comes from a Mekanism Electrolytic Separator, hydrogen chloride from a Mekanism Chemical Infuser.
+Hydrogen comes from the [Electrolyzer](electrolyzer.md), hydrogen chloride from the
+[Chemical Reactor](chemical_reactor.md).
 
 ## Recipes
 

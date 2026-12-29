@@ -207,6 +207,7 @@ MACHINES = [
     machine('jaw_crusher', 'Jaw Crusher', 4, (3, 3, 3), [
         r('raw_iron', 100, [i('minecraft:raw_iron'), STEAM(50)], [i(f'{FTB}:iron_chunk'), i('fabcore:iron_ore_fines')]),
         r('sulfur_gem', 80, [i(f'{FTB}:sulfur_gem'), STEAM(50)], [i(f'{FTB}:sulfur_dust', 2)]),
+        r('niter_gem', 80, [i(f'{FTB}:niter_gem'), STEAM(50)], [i(f'{FTB}:niter_dust', 2)]),  # for the NPK Fertilizer
         # the platinum route, step 1; its steps 3 to 6 are in platinum_route.py
         r('raw_platinum', 100, [i('#c:raw_materials/platinum'), STEAM(50)], [i(f'{FTB}:platinum_chunk')]),
         r('coal_coke', 80, [i(COKE), STEAM(50)], [i(f'{FTB}:coal_coke_dust')]),  # for the Sinter Plant
@@ -283,6 +284,28 @@ MACHINES = [
         r('raw_platinum', 240, [i('#c:raw_materials/platinum'), f('minecraft:water', 250), fe(768, True)],
           [i(f'{FTB}:platinum_dirty_dust', 2)]),
         *ore_chain.ball_mill(),
+    ]),
+    # hydrogen costs more electricity than Mekanism's Gas-Burning Generator gets back (80 FE per mB); the brine keeps
+    # the ratio of Mekanism's Electrolytic Separator and feeds one Leaching Plant
+    machine('electrolyzer', 'Electrolyzer', 5, (5, 3, 3), [
+        r('water', 200, [f('minecraft:water', 500), fe(384)], [g('mekanism:hydrogen', 500), g('mekanism:oxygen', 250)]),
+        r('brine', 200, [f('mekanism:brine', 2000), fe(256)], [g('mekanism:sodium', 200), g('mekanism:chlorine', 200)]),
+    ]),
+    # the ratios of Mekanism's Chemical Oxidizer, Infuser and Dissolution Chamber, with water instead of water vapour
+    machine('chemical_reactor', 'Chemical Reactor', 5, (3, 5, 3), [
+        r('hydrogen_chloride', 100, [g('mekanism:hydrogen', 500), g('mekanism:chlorine', 500), fe(128)],
+          [g('mekanism:hydrogen_chloride', 500)]),
+        r('sulfur_dioxide', 100, [i('#c:dusts/sulfur', 5), g('mekanism:oxygen', 500), fe(128)],
+          [g('mekanism:sulfur_dioxide', 500)]),
+        r('sulfuric_acid', 200, [g('mekanism:sulfur_dioxide', 500), g('mekanism:oxygen', 250),
+                                 f('minecraft:water', 500), fe(256)], [g('mekanism:sulfuric_acid', 500)]),
+        r('hydrofluoric_acid', 200, [i('#c:gems/fluorite'), g('mekanism:sulfuric_acid', 100), fe(256)],
+          [g('mekanism:hydrofluoric_acid', 1000)]),
+        # the fertilizers wait for the ammonia of stage 6
+        r('ammonium_sulfate', 200, [g('fabcore:ammonia', 500), g('mekanism:sulfuric_acid', 250), fe(1024, True)],
+          [i('fabcore:ammonium_sulfate', 4)]),
+        r('npk_fertilizer', 200, [i('fabcore:ammonium_sulfate', 4), i('fabcore:phosphorus'), i('#c:dusts/niter', 2),
+                                  fe(1024, True)], [i('fabcore:npk_fertilizer', 4)]),
     ]),
     machine('leaching_plant', 'Leaching Plant', 5, (3, 4, 3), [
         r('bauxite_slurry', 200, [f('fabcore:bauxite_slurry', 1000), g('mekanism:sodium', 200), fe(128)],
@@ -366,8 +389,23 @@ MACHINES = [
     ]),
     # one Air Separator makes the argon of one Kroll Reactor
     machine('air_separator', 'Air Separator', 6, (3, 7, 3), [
-        r('compressed_air', 200, [AIR(1000), fe(2048)], [g('mekanism:oxygen', 200), g('fabcore:argon', 50)]),
+        # the machine voids gas that does not fit (machine_defaults), so nobody has to use the nitrogen
+        r('compressed_air', 200, [AIR(1000), fe(2048)],
+          [g('fabcore:nitrogen', 750), g('mekanism:oxygen', 200), g('fabcore:argon', 50)]),
     ]),
+    # three Electrolyzers make the hydrogen of one Haber-Bosch Converter, one Air Separator more than its nitrogen
+    machine('haber_bosch_converter', 'Haber-Bosch Converter', 6, (3, 6, 3), [
+        r('ammonia', 200, [g('fabcore:nitrogen', 500), g('mekanism:hydrogen', 1500), fe(4096)],
+          [g('fabcore:ammonia', 1000)]),
+    ]),
+    # the kerosene and gasoline of the one-block refinery, or the naphtha of the refinery line, which gives more. Kerosene
+    # and gasoline give less ethene than they are worth as fuel (Mekanism's Gas-Burning Generator gets 11 280 FE out of
+    # 1 mB); naphtha is worth about as much as the gasoline the refinery line makes of it
+    machine('steam_cracker', 'Steam Cracker', 6, (5, 5, 3), [
+        r('naphtha', 300, [f('#c:naphtha', 1000), STEAM(500), fe(2048)], [g('mekanism:ethene', 500)]),
+        r('gasoline', 300, [f('#c:gasoline', 1000), STEAM(500), fe(2048)], [g('mekanism:ethene', 350)]),
+        r('kerosene', 300, [f('#c:kerosene', 1000), STEAM(500), fe(2048)], [g('mekanism:ethene', 250)]),
+    ], refractory_below=2, light=12, exhaust=True),
     machine('kroll_reactor', 'Kroll Reactor', 6, (3, 4, 3), [
         r('titanium_tetrachloride', 400, [f('fabcore:titanium_tetrachloride', 500), i('fabcore:magnesium_ingot', 2),
                                           g('fabcore:argon', 100), fe(2048)],
@@ -448,7 +486,8 @@ MACHINES = [
 ]
 
 # from stage 4 on the blocks stay visible, so the models below are not shown in the game; newer machines have none
-NO_MODEL = {'jumbo_dynamo', 'air_separator'}
+NO_MODEL = {'jumbo_dynamo', 'air_separator', 'electrolyzer', 'chemical_reactor', 'haber_bosch_converter',
+            'steam_cracker'}
 MODELS = {**stage4_5_models.MACHINES, **stage6_7_models.MACHINES, **rubber_models.MACHINES}
 
 

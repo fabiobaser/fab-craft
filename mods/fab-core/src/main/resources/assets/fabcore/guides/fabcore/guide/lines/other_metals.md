@@ -57,7 +57,7 @@ that the [Platinum](platinum.md) line gives now and then go into step 2.
 | 2 | [Kroll Reactor](../machines/kroll_reactor.md) (6) | <ItemLink id="mekanism:yellow_cake_uranium" /> + 2 <ItemLink id="fabcore:magnesium_ingot" /> | <ItemLink id="ftbmaterials:uranium_ingot" /> |
 
 Mekanism's nuclear fuel starts from the yellowcake, so for the reactor step 1 is enough. Sulfuric acid comes from
-Mekanism's Chemical Infuser, magnesium from the [Electrolytic Cell](../machines/electrolytic_cell.md).
+the [Chemical Reactor](../machines/chemical_reactor.md), magnesium from the [Electrolytic Cell](../machines/electrolytic_cell.md).
 
 ## Metals without an ore
 

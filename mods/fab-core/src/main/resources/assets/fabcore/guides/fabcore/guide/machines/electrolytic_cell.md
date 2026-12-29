@@ -3,7 +3,7 @@ navigation:
   parent: machine_groups/chemistry.md
   title: Electrolytic Cell
   icon: fabcore:electrolytic_cell
-  position: 2
+  position: 4
 item_ids:
   - fabcore:electrolytic_cell
 since: "0.10.0"

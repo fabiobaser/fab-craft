@@ -19,25 +19,30 @@ advises against finding out by smell which ones.
 | Gas or chemical | Made in | From |
 |---|---|---|
 | Steam | [Boiler](../machines/boiler.md) | water |
-| Hydrogen, Oxygen | Electrolytic Separator | water |
+| Hydrogen, Oxygen | [Electrolyzer](../machines/electrolyzer.md) | water |
 | Brine | Thermal Evaporation Plant | water |
-| Brine | Chemical Oxidizer | salt |
-| Sodium, Chlorine | Electrolytic Separator | brine |
+| Brine as a gas, for the [Leaching Plant](../machines/leaching_plant.md) | Rotary Condensentrator | brine |
+| Sodium, Chlorine | [Electrolyzer](../machines/electrolyzer.md) | brine |
 | Chlorine | [Electrolytic Cell](../machines/electrolytic_cell.md) | <ItemLink id="fabcore:magnesium_chloride" /> |
-| Hydrogen Chloride | Chemical Infuser | hydrogen + chlorine |
-| Ethene | Pressurized Reaction Chamber | bio fuel + water + hydrogen |
+| Hydrogen Chloride | [Chemical Reactor](../machines/chemical_reactor.md) | hydrogen + chlorine |
+| Ethene | [Steam Cracker](../machines/steam_cracker.md) | naphtha, gasoline or kerosene + steam |
 | Sulfur Dioxide | [Peirce-Smith Converter](../machines/peirce_smith_converter.md) | <ItemLink id="fabcore:furnace_matte" /> |
-| Sulfur Dioxide | Chemical Oxidizer | sulfur dust |
-| Sulfur Trioxide | Chemical Infuser | sulfur dioxide + oxygen |
-| Sulfuric Acid | Chemical Infuser | sulfur trioxide + water vapour |
-| Hydrofluoric Acid | Chemical Dissolution Chamber | fluorite + sulfuric acid |
-| Argon, Oxygen | [Air Separator](../machines/air_separator.md) | Compressed Air |
+| Sulfur Dioxide | [Chemical Reactor](../machines/chemical_reactor.md) | sulfur dust + oxygen |
+| Sulfuric Acid | [Chemical Reactor](../machines/chemical_reactor.md) | sulfur dioxide + oxygen + water |
+| Hydrofluoric Acid | [Chemical Reactor](../machines/chemical_reactor.md) | fluorite + sulfuric acid |
+| Ammonia | [Haber-Bosch Converter](../machines/haber_bosch_converter.md) | nitrogen + hydrogen |
+| Nitrogen, Oxygen, Argon | [Air Separator](../machines/air_separator.md) | Compressed Air |
 
 The machines without a link are Mekanism's. EMI shows the exact amounts.
 
-Argon is a gas that Fab Core adds to Mekanism. The [Kroll Reactor](../machines/kroll_reactor.md), the
+Mekanism's Electrolytic Separator, Chemical Oxidizer, Chemical Infuser, Chemical Dissolution Chamber and Pressurized
+Reaction Chamber need the parts of stage 7. By then you want them for fissile fuel, not for acids.
+
+Argon, nitrogen and ammonia are gases that Fab Core adds to Mekanism. The [Kroll Reactor](../machines/kroll_reactor.md), the
 [Carbon Oven](../machines/carbon_oven.md), the [Crystal Puller](../machines/crystal_puller.md) and the
-[Sputter Chamber](../machines/sputter_chamber.md) need it.
+[Sputter Chamber](../machines/sputter_chamber.md) need the argon, the
+[Haber-Bosch Converter](../machines/haber_bosch_converter.md) needs the nitrogen, and the ammonia becomes fertilizer in the
+[Chemical Reactor](../machines/chemical_reactor.md).
 
 ## Fluids of Fab Core
 

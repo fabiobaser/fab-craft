@@ -3,7 +3,7 @@ navigation:
   parent: machine_groups/chemistry.md
   title: Air Separator
   icon: fabcore:air_separator
-  position: 4
+  position: 6
 item_ids:
   - fabcore:air_separator
 since: "0.29.0"
@@ -11,8 +11,8 @@ since: "0.29.0"
 
 # Air Separator
 
-The Air Separator takes Compressed Air apart into oxygen and argon. The [Kroll Reactor](kroll_reactor.md) needs the
-argon for titanium.
+The Air Separator takes Compressed Air apart into nitrogen, oxygen and argon. The [Kroll Reactor](kroll_reactor.md)
+needs the argon for titanium, the [Haber-Bosch Converter](haber_bosch_converter.md) the nitrogen for ammonia.
 You have breathed argon all your life. It did nothing, and that is what it is good at.
 
 ## How it works
@@ -24,8 +24,7 @@ argon gathers in between, where it is drawn off. The column stands in a cold box
 
 Argon reacts with nothing. That is why hot metals and molten silicon are kept under it.
 
-The Air Separator runs on FE and takes Compressed Air from the [Blowing Engine](blowing_engine.md). The nitrogen goes
-back into the air.
+The Air Separator runs on FE and takes Compressed Air from the [Blowing Engine](blowing_engine.md).
 
 ## Crafting
 
@@ -57,20 +56,22 @@ around the outside, and each block keeps its own pattern. The controller in fron
 ## Inputs and outputs
 
 - 1 input tank of 8000 mB for Compressed Air
-- 2 output gas tanks of 16 000 mB for oxygen and argon
+- 3 output gas tanks of 16 000 mB for nitrogen, oxygen and argon
 - FE storage of 409 600 FE
 
 ## Recipes
 
 | Input | Output | Time | Power |
 |---|---|---|---|
-| 1000 mB Compressed Air | 200 mB Oxygen, 50 mB Argon | 10 s | 2048 FE/t |
+| 1000 mB Compressed Air | 750 mB Nitrogen, 200 mB Oxygen, 50 mB Argon | 10 s | 2048 FE/t |
 
 One Air Separator makes as much argon as one Kroll Reactor uses, and takes half of the air of one Blowing Engine.
 
-Pipe the oxygen away too: the machine stops when one of its gas tanks is full. Mekanism's Chemical Infuser needs oxygen
-for sulfur trioxide, and so do the [Pressure Leach Vessel](pressure_leach_vessel.md) and the machines of stage 7.
+Gas that no longer fits goes back into the air, so a full tank does not stop the machine. You can change that with the
+void mode on its screen. The [Chemical Reactor](chemical_reactor.md) needs oxygen for sulfuric acid, and so do the
+[Pressure Leach Vessel](pressure_leach_vessel.md) and the machines of stage 7.
 
-Before: [Blowing Engine](blowing_engine.md). Next: [Kroll Reactor](kroll_reactor.md)
+Before: [Blowing Engine](blowing_engine.md). Next: [Kroll Reactor](kroll_reactor.md),
+[Haber-Bosch Converter](haber_bosch_converter.md)
 
 Production lines: [Titanium](../lines/titanium.md), [Silicon and Chips](../lines/chips.md), [Carbon Composites](../lines/carbon_composites.md)

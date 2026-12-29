@@ -1096,6 +1096,99 @@ def air_separator():
     return c
 
 
+def electrolyzer():
+    """Two gas tubes over a glass cell of water: bubbles rise at the grey and the red electrode, blue and white gas
+    collects above them, and a yellow bolt between them says what does the work."""
+    c = Controller('electrolyzer', 155)
+    industrial(c, 5)
+    c.noise('steel', 14, 3, ['#b3b9c1', '#a7adb6', '#bfc5cd'])
+    c.paint('water', 12, 9, lambda x, y: hexc('#bfe6f7') if (x * 5 + y * 3) % 11 == 0 else
+            hexc('#3f8fc4') if (x + y) % 4 else hexc('#4a9bd0'))
+    c.grad('hydrogen', 4, 4, ('#ffffff', '#dfeaf2', '#c4d6e2'))
+    c.grad('oxygen', 4, 4, ('#a8dcff', '#78c4ff', '#5aaae6'))
+    c.noise('cathode', 2, 8, ['#4a4c52', '#55585f'])
+    c.noise('anode', 2, 8, ['#c0523a', '#ad4832'])
+    c.flat('bolt', 3, 4, '#ffd23c')
+    c.f('base', 1, 1, 15, 3, 1.6, 'steel')
+    c.f('water', 2, 3, 14, 10, 1.0, 'water', glow=4)
+    c.f('tube_left', 3, 10, 7, 13.5, 1.2, 'hydrogen')
+    c.f('tube_right', 9, 10, 13, 13.5, 1.2, 'oxygen')
+    c.f('lid', 1.5, 13.5, 14.5, 15, 1.6, 'steel')
+    c.f('cathode', 4, 3, 6, 9.5, 1.4, 'cathode')
+    c.f('anode', 10, 3, 12, 9.5, 1.4, 'anode')
+    c.f('bolt_top', 7.6, 6.5, 9, 9, 1.6, 'bolt', glow=12, rot=22.5)
+    c.f('bolt_bottom', 7, 4, 8.4, 6.8, 1.6, 'bolt', glow=12, rot=22.5)
+    return c
+
+
+def chemical_reactor():
+    """A round-bottomed reactor vessel: green liquid behind a round sight glass, a stirrer motor on top, and two
+    pipes, one yellow for sulfur and one red for acid, running into it."""
+    c = Controller('chemical_reactor', 156)
+    industrial(c, 5)
+    c.noise('vessel', 12, 12, ['#c4c8ce', '#d2d6dc', '#b8bdc4'], 0.03, ['#7e8288'])
+    c.round_image('glass', 8, lambda dx, dy, r: hexc('#5c6068') if r > 3.2 else hexc('#eafbe0') if (dx, dy) in (
+        (-1.5, -0.5), (1.5, -1.5), (0.5, 0.5)) else hexc('#7ed04a') if dy < 1 else hexc('#c8e4ea'))
+    c.noise('sulfur', 5, 2, ['#e8cf3a', '#d9bf2c'])
+    c.noise('acid', 5, 2, ['#c8463a', '#b53c31'])
+    c.noise('motor', 6, 3, ['#335b95', '#3e6eb4'])
+    c.noise('shaft', 2, 2, ['#8a9098', '#7e848c'])
+    c.disc('vessel', 8, 6.6, 5.6, 1.4, 'vessel')
+    c.disc('glass', 8, 6.6, 3.4, 1.8, 'glass', glow=8, image='glass')
+    c.f('shaft', 7.2, 11.8, 8.8, 13, 1.2, 'shaft')
+    c.f('motor', 5, 13, 11, 15.4, 1.6, 'motor')
+    c.f('sulfur', 1, 9.4, 4, 10.8, 1.6, 'sulfur')
+    c.f('acid', 12, 9.4, 15, 10.8, 1.6, 'acid')
+    return c
+
+
+def haber_bosch_converter():
+    """The tall, thick-walled converter with bolted flanges, a glowing seam of catalyst down its middle, the blue
+    nitrogen and white hydrogen coming in on the left and the green ammonia leaving on the right."""
+    c = Controller('haber_bosch_converter', 157)
+    industrial(c, 6)
+    c.paint('wall', 6, 14, lambda x, y: hexc('#d8dde3') if x == 1 else hexc('#7f868f') if x == 5 else hexc('#b3bac3'))
+    c.paint('flange', 8, 2, lambda x, y: hexc('#50555c') if x % 2 else hexc('#9aa1aa'))
+    c.grad('catalyst', 2, 8, ('#ffb060', '#ff8a30', '#d85a18'))
+    c.noise('nitrogen', 5, 2, ['#6f9ae0', '#628cd2'])
+    c.noise('hydrogen', 5, 2, ['#f2f6fa', '#dfe6ee'])
+    c.noise('ammonia', 5, 2, ['#7ccfa4', '#6cc096'])
+    c.f('column', 5, 1, 11, 15, 1.4, 'wall')
+    for k, v in enumerate((1, 7.3, 13.6)):
+        c.f(f'flange_{k}', 4, v, 12, v + 1.4, 1.9, 'flange')
+    c.f('catalyst_low', 7.2, 3, 8.8, 6.8, 1.7, 'catalyst', glow=12)
+    c.f('catalyst_high', 7.2, 9.2, 8.8, 13, 1.7, 'catalyst', glow=12)
+    c.f('nitrogen', 1, 10.4, 5, 11.8, 1.2, 'nitrogen')
+    c.f('hydrogen', 1, 4.4, 5, 5.8, 1.2, 'hydrogen')
+    c.f('ammonia', 11, 4.4, 15, 5.8, 1.2, 'ammonia')
+    return c
+
+
+def steam_cracker():
+    """The firebox of a cracking furnace: a coil of glowing tubes over a row of blue burner flames, framed in
+    refractory brick, with the flue on top."""
+    c = Controller('steam_cracker', 158)
+    industrial(c, 6)
+    bricks(c, 'brick', FIRE_BRICK, '#8a7050')
+    c.flat('dark', 12, 11, '#2a1a14')
+    c.grad('tube', 10, 2, ('#ffc070', '#f08030'))
+    c.grad('flame', 2, 3, ('#7fb8ff', '#4a86f0', '#e8f4ff'))
+    c.noise('flue', 4, 3, ['#7f868f', '#747b84'])
+    c.f('hearth', 1.5, 1, 14.5, 2.5, 1.6, 'brick')
+    c.f('wall_left', 1.5, 2.5, 3, 12.5, 1.6, 'brick')
+    c.f('wall_right', 13, 2.5, 14.5, 12.5, 1.6, 'brick')
+    c.f('roof', 1.5, 12.5, 14.5, 13.8, 1.6, 'brick')
+    c.f('firebox', 3, 2.5, 13, 12.5, 0.4, 'dark')
+    c.f('flue', 6, 13.8, 10, 16, 1.4, 'flue')
+    for k, v in enumerate((6, 8, 10)):
+        c.f(f'tube_{k}', 3.5, v, 12.5, v + 1, 1.2, 'tube', glow=13)
+    c.f('bend_right', 11.5, 7, 12.5, 8, 1.2, 'tube', glow=13)
+    c.f('bend_left', 3.5, 9, 4.5, 10, 1.2, 'tube', glow=13)
+    for k, u in enumerate((3.8, 6, 8.2, 10.4)):
+        c.f(f'flame_{k}', u, 2.5, u + 1.6, 5, 1.0, 'flame', glow=15)
+    return c
+
+
 def kroll_reactor():
     """A sealed retort with glowing heater bands round it and a bolted lid with two feed pipes, gas and fluid."""
     c = Controller('kroll_reactor', 128)
@@ -1653,7 +1746,8 @@ MACHINES = {f.__name__: f for f in (
     edge_runner_mill, roasting_kiln, lime_kiln, bloomery, hammer_mill,
     jaw_crusher, sinter_plant, coking_oven, blast_furnace, bessemer_converter, steam_hammer, blowing_engine, boiler, jumbo_dynamo,
     ball_mill, leaching_plant, calciner, electrolytic_cell, extrusion_press,
-    magnet_separator, slag_furnace, chlorinator, air_separator, kroll_reactor, vacuum_remelter, rolling_mill,
+    magnet_separator, slag_furnace, chlorinator, air_separator, electrolyzer, chemical_reactor,
+    haber_bosch_converter, steam_cracker, kroll_reactor, vacuum_remelter, rolling_mill,
     arc_furnace, carbon_oven, resin_reactor, siemens_reactor, crystal_puller, autoclave,
     coagulation_vat, rubber_mixing_mill, vulcanizer, cable_coater, polymerization_reactor,
     assembler, wafer_saw, lapping_machine, oxidation_furnace, spin_coater, lithography_stepper, wet_bench,

@@ -34,8 +34,9 @@ The number after the machine is its stage. 8 raw platinum make one platinum ingo
 - **Compressed Air** for steps 3 and 5 comes from the [Blowing Engine](../machines/blowing_engine.md) of stage 4, the
   steam for step 6 from the [Boiler](../machines/boiler.md).
 - **Quicklime** for the Matte Smelter comes from the [Lime Kiln](../machines/lime_kiln.md) of stage 3.
-- **Sulfur dioxide** from the Peirce-Smith Converter is a Mekanism gas. Mekanism's Chemical Infuser turns it with
-  oxygen into sulfur trioxide, and that with water vapour into sulfuric acid: the acid that step 6 needs.
+- **Sulfur dioxide** from the Peirce-Smith Converter is a Mekanism gas. The
+  [Chemical Reactor](../machines/chemical_reactor.md) turns it with oxygen and water into sulfuric acid: the acid that
+  step 6 needs.
 - **Frother** for the Flotation Cell and **Ammonium Chloride** for step 8 are made in the
   [Leaching Plant](../machines/leaching_plant.md) from Coal Tar of the [Coking Oven](../machines/coking_oven.md): with
   sodium the tar gives Frother, with hydrogen chloride Ammonium Chloride.

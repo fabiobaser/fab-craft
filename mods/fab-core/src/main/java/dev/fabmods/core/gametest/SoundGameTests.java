@@ -23,12 +23,12 @@ public class SoundGameTests {
     /** The machines with a working sound in sounds.json. */
     private static final List<String> MACHINE_SOUNDS = List.of(
             "air_separator", "arc_furnace", "autoclave", "ball_mill", "bessemer_converter", "blast_furnace", "bloomery",
-            "blowing_engine", "boiler", "cable_coater", "calciner", "carbon_oven", "chlorinator", "clay_kiln",
+            "blowing_engine", "boiler", "cable_coater", "calciner", "carbon_oven", "chemical_reactor", "chlorinator", "clay_kiln",
             "coagulation_vat", "coking_oven", "crucible_furnace", "crystal_puller", "edge_runner_mill",
-            "electrolytic_cell", "extrusion_press", "foundry", "hammer_mill", "jaw_crusher", "jig_table",
+            "electrolytic_cell", "electrolyzer", "extrusion_press", "foundry", "haber_bosch_converter", "hammer_mill", "jaw_crusher", "jig_table",
             "kroll_reactor", "leaching_plant", "lime_kiln", "magnet_separator", "polymerization_reactor",
             "resin_reactor", "roasting_kiln", "rolling_mill", "rubber_mixing_mill", "siemens_reactor", "sinter_plant",
-            "slag_furnace", "smelting_pit", "stamp_mill", "steam_hammer", "vacuum_remelter", "vulcanizer",
+            "slag_furnace", "smelting_pit", "stamp_mill", "steam_cracker", "steam_hammer", "vacuum_remelter", "vulcanizer",
             "washing_trommel", "wooden_sluice");
 
     /** Every machine sound of sounds.json is a registered sound event, so Multiblocked2 can play it. */

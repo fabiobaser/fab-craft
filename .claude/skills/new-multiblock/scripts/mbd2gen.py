@@ -513,7 +513,7 @@ class Generator:
         elif kind == 'item':  # '#c:dusts/sulfur' is an item tag (NeoForge SizedIngredient, flat form; not yet seen in game)
             c = C({'content': C({'tag' if ident.startswith('#') else 'item': S(ident.lstrip('#')), 'count': I(amount)})})
         elif kind == 'fluid':
-            c = C({'content': C({'amount': I(amount), 'fluid': S(ident)})})
+            c = C({'content': C({'amount': I(amount), 'tag' if ident.startswith('#') else 'fluid': S(ident.lstrip('#'))})})
         else:
             raise ValueError(kind)
         if len(entry) > 3 and entry[3] is not None:

@@ -7,6 +7,7 @@ import com.lowdragmc.mbd2.common.trait.forgeenergy.ForgeEnergyCapabilityTrait;
 import com.lowdragmc.mbd2.common.trait.item.ItemSlotCapabilityTrait;
 import com.lowdragmc.mbd2.integration.mekanism.trait.chemical.ChemicalTankCapabilityTrait;
 import dev.fabmods.core.FabCore;
+import dev.fabmods.core.multiblock.Hatches;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -100,10 +101,11 @@ final class MachineBatch {
         });
     }
 
-    /** Chemicals first: Mekanism has fluids of the same names, but the recipes here take the chemicals. */
+    /** Chemicals first if the machine takes any: Mekanism has fluids of the same names, but most recipes take the chemicals. */
     private static void insert(GameTestHelper helper, MBDMultiblockMachine machine, ResourceLocation id, int amount, int[] next) {
-        if (MekanismAPI.CHEMICAL_REGISTRY.containsKey(id)) {
-            traits(machine, ChemicalTankCapabilityTrait.class).findFirst().orElseThrow().storages[next[0]++]
+        var gasInput = traits(machine, ChemicalTankCapabilityTrait.class).filter(trait -> !Hatches.isOutput(trait)).findFirst();
+        if (gasInput.isPresent() && MekanismAPI.CHEMICAL_REGISTRY.containsKey(id)) {
+            gasInput.get().storages[next[0]++]
                     .setStack(new ChemicalStack(MekanismAPI.CHEMICAL_REGISTRY.wrapAsHolder(MekanismAPI.CHEMICAL_REGISTRY.get(id)), amount));
         } else if (BuiltInRegistries.FLUID.containsKey(id)) {
             traits(machine, FluidTankCapabilityTrait.class).findFirst().orElseThrow().storages[next[1]++]
@@ -126,7 +128,7 @@ final class MachineBatch {
         }
     }
 
-    private static void charge(MBDMultiblockMachine machine) {
+    static void charge(MBDMultiblockMachine machine) {
         traits(machine, ForgeEnergyCapabilityTrait.class).forEach(trait -> {
             while (trait.storage.receiveEnergy(Integer.MAX_VALUE, false) > 0) {
                 // the storage takes a limited amount at a time
@@ -134,7 +136,7 @@ final class MachineBatch {
         });
     }
 
-    private static Map<String, Integer> contents(MBDMultiblockMachine machine) {
+    static Map<String, Integer> contents(MBDMultiblockMachine machine) {
         Map<String, Integer> found = new TreeMap<>();
         traits(machine, ItemSlotCapabilityTrait.class).forEach(trait -> {
             for (int slot = 0; slot < trait.storage.getSlots(); slot++) {
@@ -157,7 +159,7 @@ final class MachineBatch {
         return found;
     }
 
-    private static <T> Stream<T> traits(MBDMultiblockMachine machine, Class<T> type) {
+    static <T> Stream<T> traits(MBDMultiblockMachine machine, Class<T> type) {
         return machine.getAdditionalTraits().stream().filter(type::isInstance).map(type::cast);
     }
 }

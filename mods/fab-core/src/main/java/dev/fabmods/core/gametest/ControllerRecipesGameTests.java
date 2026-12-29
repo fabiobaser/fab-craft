@@ -33,6 +33,7 @@ public class ControllerRecipesGameTests {
             "boiler", "blowing_engine", "jumbo_dynamo", "jaw_crusher", "steam_hammer", "coking_oven", "sinter_plant",
             "blast_furnace", "bessemer_converter", "rubber_mixing_mill", "vulcanizer", "orbital_anchor",
             "cable_coater", "ball_mill", "leaching_plant", "calciner", "extrusion_press", "electrolytic_cell",
+            "electrolyzer", "chemical_reactor", "haber_bosch_converter", "steam_cracker",
             "magnet_separator", "slag_furnace", "chlorinator", "kroll_reactor", "air_separator",
             "rolling_mill", "polymerization_reactor",
             "vacuum_remelter", "arc_furnace",
@@ -125,6 +126,7 @@ public class ControllerRecipesGameTests {
             "boiler", "blowing_engine", "jumbo_dynamo", "jaw_crusher", "steam_hammer", "coking_oven", "sinter_plant",
             "blast_furnace", "bessemer_converter", "rubber_mixing_mill", "vulcanizer",
             "cable_coater", "ball_mill", "leaching_plant", "calciner", "extrusion_press", "electrolytic_cell",
+            "electrolyzer", "chemical_reactor", "haber_bosch_converter", "steam_cracker",
             "assembler",
             "magnet_separator", "slag_furnace", "chlorinator", "kroll_reactor", "air_separator",
             "rolling_mill", "polymerization_reactor",
@@ -161,6 +163,7 @@ public class ControllerRecipesGameTests {
     /** From the Assembler on, every controller takes at least two circuits of its stage. */
     private static final List<String> WITH_CIRCUITS = List.of(
             "assembler", "magnet_separator", "slag_furnace", "chlorinator", "kroll_reactor", "air_separator",
+            "haber_bosch_converter", "steam_cracker",
             "rolling_mill", "polymerization_reactor", "vacuum_remelter", "arc_furnace", "flotation_cell",
             "matte_smelter", "peirce_smith_converter", "pressure_leach_vessel",
             "carbon_oven", "autoclave", "resin_reactor", "siemens_reactor", "crystal_puller", "wafer_saw",

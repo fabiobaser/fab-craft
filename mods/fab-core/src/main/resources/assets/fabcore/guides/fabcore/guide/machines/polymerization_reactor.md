@@ -62,7 +62,7 @@ around the outside, and each block keeps its own pattern. The controller in fron
 - 1 output slot
 - FE storage of 409 600 FE
 
-Ethene comes from a Mekanism Pressurized Reaction Chamber.
+Ethene comes from the [Steam Cracker](steam_cracker.md).
 
 ## Recipes
 

@@ -3,7 +3,7 @@ navigation:
   parent: machine_groups/chemistry.md
   title: Kroll Reactor
   icon: fabcore:kroll_reactor
-  position: 5
+  position: 9
 item_ids:
   - fabcore:kroll_reactor
 since: "0.10.0"

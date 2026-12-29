@@ -3,7 +3,7 @@ navigation:
   parent: machine_groups/chemistry.md
   title: Chlorinator
   icon: fabcore:chlorinator
-  position: 3
+  position: 5
 item_ids:
   - fabcore:chlorinator
 since: "0.10.0"
@@ -69,8 +69,8 @@ around the outside, and each block keeps its own pattern. The controller in fron
 - 1 output slot for osmium chunks
 - FE storage of 409 600 FE
 
-Chlorine comes from the [Electrolytic Cell](electrolytic_cell.md), or from Mekanism (an Electrolytic Separator splits
-brine into sodium and chlorine). The [Calciner](calciner.md) gives some of it back from Platinum Salt.
+Chlorine comes from the [Electrolytic Cell](electrolytic_cell.md), or from the [Electrolyzer](electrolyzer.md), which
+splits brine into sodium and chlorine. The [Calciner](calciner.md) gives some of it back from Platinum Salt.
 
 ## Recipes
 

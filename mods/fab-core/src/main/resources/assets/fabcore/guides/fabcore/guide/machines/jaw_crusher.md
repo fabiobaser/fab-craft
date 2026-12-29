@@ -70,6 +70,7 @@ around the outside, and each block keeps its own pattern. The controller in fron
 |---|---|---|
 | <ItemLink id="minecraft:raw_iron" /> + 50 mB Steam | <ItemLink id="ftbmaterials:iron_chunk" />, <ItemLink id="fabcore:iron_ore_fines" /> | 5 s |
 | <ItemLink id="ftbmaterials:sulfur_gem" /> + 50 mB Steam | 2 <ItemLink id="ftbmaterials:sulfur_dust" /> | 4 s |
+| <ItemLink id="ftbmaterials:niter_gem" /> + 50 mB Steam | 2 <ItemLink id="ftbmaterials:niter_dust" /> | 4 s |
 | <ItemLink id="ftbmaterials:coal_coke_gem" /> + 50 mB Steam | <ItemLink id="ftbmaterials:coal_coke_dust" /> | 4 s |
 | <ItemLink id="ftbmaterials:platinum_raw_ore" /> + 50 mB Steam | <ItemLink id="ftbmaterials:platinum_chunk" /> | 5 s |
 | <ItemLink id="ftbmaterials:osmium_raw_ore" /> + 50 mB Steam | <ItemLink id="ftbmaterials:osmium_chunk" /> | 5 s |

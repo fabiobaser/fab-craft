@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:steam_cracker"
+    }
+  ],
+  "parent": "fabcore:anchor/field",
+  "display": {
+    "icon": {
+      "id": "fabcore:steam_cracker"
+    },
+    "title": {
+      "translate": "block.fabcore.steam_cracker"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.steam_cracker.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:steam_cracker"
+      }
+    }
+  }
+}

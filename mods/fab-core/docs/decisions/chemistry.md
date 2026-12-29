@@ -1,6 +1,6 @@
 # Chemistry
 
-Own multiblocks for the chemistry that single blocks of Mekanism do today. Nothing of this is built yet, except the niter vein.
+Own multiblocks for the chemistry that single blocks of Mekanism did before. Built in Fab Core 0.42.0. Recipes, amounts and power: `stage4_7_machines.py` of the skill `new-multiblock`; guide: group Chemistry. **Play test open.**
 
 ## What stays of Mekanism
 
@@ -10,7 +10,7 @@ Own multiblocks for the chemistry that single blocks of Mekanism do today. Nothi
 
 ## The machines
 
-**Planned (Claude's proposal; Fabio has not yet confirmed that they replace Mekanism's machines):**
+Fabio ordered all four with sounds (2026-12-29). Sizes, amounts, times, power and controller recipes are Claude's choices, not yet played.
 
 | Multiblock | Stage | Replaces | Makes |
 |---|---|---|---|
@@ -19,28 +19,20 @@ Own multiblocks for the chemistry that single blocks of Mekanism do today. Nothi
 | Haber-Bosch Converter | 6 | – | ammonia from nitrogen and hydrogen |
 | Steam Cracker | 6 | Pressurized Reaction Chamber | ethene |
 
-- **Electrolyzer and Chemical Reactor must need no aluminium**, neither in the casing nor in the controller: the Leaching Plant needs sodium for the first alumina.
-- **Steam Cracker:** ethene is first needed in stage 6 (Resin Reactor, Polymerization Reactor). Naphtha comes only from the refinery line, whose Process Controller needs an Electronic Circuit. So the cracker also takes kerosene and gasoline of the one-block refinery, which pile up there anyway, and gives more ethene from naphtha. Its controller must need neither Epoxy Resin nor a circuit.
+- **Electrolyzer and Chemical Reactor must need no aluminium**, neither in the casing nor in the controller, so no Analog Circuit either: the Leaching Plant needs sodium for the first alumina.
+- **Steam Cracker:** ethene is first needed in stage 6 (Resin Reactor, Polymerization Reactor). Naphtha comes only from the refinery line, whose Process Controller needs an Electronic Circuit. So the cracker also takes kerosene and gasoline of the one-block refinery, which pile up there anyway, and gives more ethene from naphtha. Its controller must need neither Epoxy Resin nor an Electronic Circuit.
+- **No free energy:** hydrogen costs about twice the 80 FE/mB that Mekanism's Gas-Burning Generator gets out of it, and kerosene and gasoline give less ethene than they are worth as fuel. Check this after every change of these recipes.
 - **Chemical Reactor:** it takes water directly, so sulfuric acid needs no water vapour. The sulfur dioxide of the Peirce-Smith Converter goes straight in. Ores stay in the Leaching Plant and resins in the Resin Reactor.
-- **Air Separator:** gets nitrogen as a third output. What does not fit has to leave by itself, or the machine stops for everyone who needs no nitrogen.
-- Mekanism's replaced machines become craftable in the endgame instead of being removed, because fissile fuel needs some of them. A replaced recipe goes only when its replacement is built.
+- **Air Separator:** gives nitrogen as a third output and voids gases by default (`machine_defaults/air_separator.json`), so nobody has to use the nitrogen. The void mode looks at each output by itself, and a voided gas never takes a second tank or hatch while one holds it: otherwise the nitrogen would fill the tanks of the argon.
+- **Mekanism's five replaced machines** need a Titanium Casing and Digital Circuits (`modpack/overrides/kubejs/server_scripts/chemistry.js`) instead of being removed, because fissile and fusion fuel, heavy water and the pellets still need them. Their replaced recipes are gone. No other mod of the pack needs these machines.
 - The name Haber-Bosch Converter is Fabio's.
-- **Open:** whether other mods of the pack need the replaced machines; amounts, times, power, sizes and looks.
-
-Amounts proposed so far; the first two keep Mekanism's ratios:
-
-| Input | Output |
-|---|---|
-| 1000 mB Hydrogen + 1000 mB Chlorine | 1000 mB Hydrogen Chloride |
-| 1000 mB Sulfur Dioxide + 500 mB Oxygen + 1000 mB Water | 1000 mB Sulfuric Acid |
-| 4 Ammonium Sulfate + 1 Phosphorus + 2 Niter Dust | 4 NPK Fertilizer |
 
 ## Fertilizer
 
 - Fabio has long wanted a better alternative than bone meal in Fab Crops. That is what the ammonia is for.
-- **Planned:** Ammonium Sulfate (ammonia + sulfuric acid) and NPK Fertilizer; Fabio agreed to the name NPK.
-- **Open (Claude's proposal):** 50 and 100 Nutrients, against 25 of bone meal; whether the better one also does something special, such as more good mutations. Faster growth stays out, as decided in Fab Crops.
-- **Potassium is niter** (potassium nitrate) of FTB Materials (Fabio, 2026-12-29). Its vein lies only in deserts and badlands and is built: `modpack/ore_veins/generate.py`. It has the weight 0 elsewhere, so the veins of all other places stay the same in existing worlds. **Open:** how the niter gem becomes dust.
+- Ammonium Sulfate (ammonia + sulfuric acid) and NPK Fertilizer; Fabio agreed to the name NPK. Fab Core gives them their values in the data map `fabcrops:soil_additives`.
+- 50 and 100 Nutrients (Claude's proposal), against 25 of bone meal. **Open:** whether the better one also does something special, such as more good mutations. Faster growth stays out, as decided in Fab Crops.
+- **Potassium is niter** (potassium nitrate) of FTB Materials (Fabio, 2026-12-29). Its vein lies only in deserts and badlands and is built: `modpack/ore_veins/generate.py`. It has the weight 0 elsewhere, so the veins of all other places stay the same in existing worlds. The Jaw Crusher grinds a niter gem into 2 dust.
 
 ## Left out for now
 

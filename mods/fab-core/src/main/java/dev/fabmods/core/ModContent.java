@@ -179,6 +179,8 @@ public final class ModContent {
     public static final DeferredItem<Item> CONVERTER_MATTE = ITEMS.registerSimpleItem("converter_matte");
     public static final DeferredItem<Item> PGM_RESIDUE = ITEMS.registerSimpleItem("pgm_residue");
     public static final DeferredItem<Item> AMMONIUM_CHLORIDE = ITEMS.registerSimpleItem("ammonium_chloride");
+    public static final DeferredItem<Item> AMMONIUM_SULFATE = ITEMS.registerSimpleItem("ammonium_sulfate");
+    public static final DeferredItem<Item> NPK_FERTILIZER = ITEMS.registerSimpleItem("npk_fertilizer");
     public static final DeferredItem<Item> PLATINUM_SALT = ITEMS.registerSimpleItem("platinum_salt");
     public static final DeferredItem<Item> PLATINUM_SPONGE = ITEMS.registerSimpleItem("platinum_sponge");
     public static final DeferredItem<Item> N_DOPED_PLATE = ITEMS.registerSimpleItem("n_doped_plate");

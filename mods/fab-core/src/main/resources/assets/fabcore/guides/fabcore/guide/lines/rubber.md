@@ -31,8 +31,8 @@ The number after the machine is its stage.
 - **Sulfur:** any sulfur dust works, also that of Mekanism.
 - **Power:** steps 2 to 5 run on the steam of the [Boiler](../machines/boiler.md). The Coagulation Vat needs neither fuel
   nor power, only time. The Cable Coater and the Polymerization Reactor use FE.
-- **Synthetic rubber:** from stage 6 on, the Polymerization Reactor makes raw rubber from ethene (Mekanism), so you no
-  longer depend on the Rubber Dandelion alone.
+- **Synthetic rubber:** from stage 6 on, the Polymerization Reactor makes raw rubber from the ethene of the
+  [Steam Cracker](../machines/steam_cracker.md), so you no longer depend on the Rubber Dandelion alone.
 
 Vulcanized rubber also goes into the <ItemLink id="fabcore:conveyor_module" /> of the
 [Assembler](../machines/assembler.md). Raw rubber also makes Create belts: six give two belts.

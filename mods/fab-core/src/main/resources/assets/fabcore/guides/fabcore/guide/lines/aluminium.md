@@ -26,8 +26,8 @@ alumina with electric current (step 4).
 - **Per ingot:** one bauxite dust and half a graphite ingot. The graphite is the anode that burns away in the cell.
 - **Graphite** is baked in the [Calciner](../machines/calciner.md) from 2 <ItemLink id="ftbmaterials:coal_coke_dust" />, which the
   Jaw Crusher grinds from coke. You need it before the Electrolytic Cell: its controller takes graphite too.
-- **Sodium** stands for the caustic soda of the Bayer process. It is a Mekanism gas: an Electrolytic Separator splits
-  brine into sodium and chlorine. Keep the chlorine: the [Titanium](titanium.md) line needs it.
+- **Sodium** stands for the caustic soda of the Bayer process. It is a Mekanism gas: the
+  [Electrolyzer](../machines/electrolyzer.md) splits brine into sodium and chlorine. Keep the chlorine: the [Titanium](titanium.md) line needs it.
 - **Power:** every machine of this line uses FE. The Electrolytic Cell uses the most: 512 FE per tick.
 - **By-products:** red mud is left over.
 - **Shapes:** the [Extrusion Press](../machines/extrusion_press.md) presses ingots into rods and a block of aluminium into 18

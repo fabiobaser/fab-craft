@@ -25,7 +25,7 @@ public class TitaniumLineGameTests {
     public static void airSeparatorMakesArgon(GameTestHelper helper) {
         MachineBatch.run(helper, new MachineBatch.Machine("air_separator", "fabcore:aluminium_casing", 3, 7, 0), 200,
                 Map.of("fabcore:compressed_air", 1000),
-                Map.of("mekanism:oxygen", 200, "fabcore:argon", 50));
+                Map.of("fabcore:nitrogen", 750, "mekanism:oxygen", 200, "fabcore:argon", 50));
     }
 
     @GameTest(template = "gametest_empty", batch = "titanium_slag", timeoutTicks = 600)

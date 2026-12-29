@@ -3,7 +3,7 @@ navigation:
   parent: machine_groups/chemistry.md
   title: Leaching Plant
   icon: fabcore:leaching_plant
-  position: 1
+  position: 3
 item_ids:
   - fabcore:leaching_plant
 since: "0.10.0"
@@ -78,8 +78,9 @@ the outside, and each block keeps its own pattern. The controller in front shows
 - 1 output tank of 8000 mB for Frother
 - FE storage of 163 840 FE
 
-Sodium, brine and hydrogen chloride come from Mekanism: an Electrolytic Separator splits brine into sodium and chlorine,
-and a Chemical Infuser makes hydrogen chloride from hydrogen and chlorine.
+Sodium comes from the [Electrolyzer](electrolyzer.md), hydrogen chloride and sulfuric acid from the
+[Chemical Reactor](chemical_reactor.md). The brine comes from Mekanism's Thermal Evaporation Plant; this machine takes it
+as a gas, which Mekanism's Rotary Condensentrator makes of the fluid.
 
 ## Recipes
 
@@ -114,7 +115,7 @@ The gas decides what becomes of the Coal Tar from the [Coking Oven](coking_oven.
 goes back into this machine with the Chloroplatinic Acid of the [Chlorinator](chlorinator.md); the Platinum Salt then goes
 to the [Calciner](calciner.md).
 
-Before: [Ball Mill](ball_mill.md). Next: [Calciner](calciner.md), [Electrolytic Cell](electrolytic_cell.md)
+Before: [Ball Mill](ball_mill.md), [Electrolyzer](electrolyzer.md). Next: [Calciner](calciner.md), [Electrolytic Cell](electrolytic_cell.md)
 
 Production lines: [Ore Multiplication](../lines/ore_multiplication.md), [Aluminium](../lines/aluminium.md), [Titanium](../lines/titanium.md), [Platinum](../lines/platinum.md),
 [Zinc, Lead, Osmium and Uranium](../lines/other_metals.md)

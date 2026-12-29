@@ -26,7 +26,7 @@ near them sick while the machine works. The machine itself keeps working.
 
 | Machine | Reaches | Effects |
 |---|---|---|
-| [Boiler](../machines/boiler.md), [Sinter Plant](../machines/sinter_plant.md), [Arc Furnace](../machines/arc_furnace.md) | 5 blocks | Nausea, Weakness |
+| [Boiler](../machines/boiler.md), [Sinter Plant](../machines/sinter_plant.md), [Arc Furnace](../machines/arc_furnace.md), [Steam Cracker](../machines/steam_cracker.md) | 5 blocks | Nausea, Weakness |
 | [Bessemer Converter](../machines/bessemer_converter.md) | 6 blocks | Nausea, Weakness |
 | [Coking Oven](../machines/coking_oven.md) | 6 blocks | Nausea, Weakness, Poison |
 | [Peirce-Smith Converter](../machines/peirce_smith_converter.md) | 6 blocks | Nausea, Poison |

@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:haber_bosch_converter"
+    }
+  ],
+  "parent": "fabcore:machine/air_separator",
+  "display": {
+    "icon": {
+      "id": "fabcore:haber_bosch_converter"
+    },
+    "title": {
+      "translate": "block.fabcore.haber_bosch_converter"
+    },
+    "description": {
+      "translate": "advancements.fabcore.machine.haber_bosch_converter.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "fabcore:machine_formed",
+      "conditions": {
+        "machine": "fabcore:haber_bosch_converter"
+      }
+    }
+  }
+}

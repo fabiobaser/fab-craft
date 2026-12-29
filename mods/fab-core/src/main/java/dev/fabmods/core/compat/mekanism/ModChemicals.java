@@ -21,6 +21,14 @@ public final class ModChemicals {
     public static final DeferredHolder<Chemical, Chemical> ARGON = CHEMICALS.register("argon",
             () -> new Chemical(ChemicalBuilder.builder().tint(0xFFB8A9E8).gaseous()));
 
+    /** The rest of the air of the Air Separator, for the Haber-Bosch Converter. */
+    public static final DeferredHolder<Chemical, Chemical> NITROGEN = CHEMICALS.register("nitrogen",
+            () -> new Chemical(ChemicalBuilder.builder().tint(0xFF8FB4F0).gaseous()));
+
+    /** Made by the Haber-Bosch Converter; the Chemical Reactor turns it into fertilizer. */
+    public static final DeferredHolder<Chemical, Chemical> AMMONIA = CHEMICALS.register("ammonia",
+            () -> new Chemical(ChemicalBuilder.builder().tint(0xFF9AD6B8).gaseous()));
+
     private ModChemicals() {
     }
 

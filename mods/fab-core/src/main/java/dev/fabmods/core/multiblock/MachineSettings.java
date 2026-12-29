@@ -22,6 +22,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
+import java.util.function.BiPredicate;
 import java.util.function.Consumer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -330,24 +331,42 @@ public final class MachineSettings {
     }
 
     /**
-     * The recipe without its outputs of a voided kind that do not fit; the recipe itself if all fit. A copy, so the
+     * The recipe without its outputs of a voided kind that do not fit; the recipe itself if all fit. Each output is
+     * checked by itself, so the Air Separator still gives argon when its nitrogen tank is full. A copy, so the
      * registered recipe keeps its outputs.
      */
     public static MBDRecipe withoutFullVoided(MBDMachine machine, MBDRecipe recipe) {
-        List<RecipeCapability<?>> drop = new ArrayList<>();
+        Map<RecipeCapability<?>, List<Content>> changed = new HashMap<>();
         for (Map.Entry<RecipeCapability<?>, List<Content>> entry : recipe.outputs.entrySet()) {
             for (Void type : Void.values()) {
                 if (voids(machine, type) && entry.getKey().getClass().getSimpleName().contains(type.capability)
-                        && !fits(recipe, machine, entry.getKey(), entry.getValue())) {
-                    drop.add(entry.getKey());
+                        && (!fits(recipe, machine, entry.getKey(), entry.getValue())
+                        || entry.getValue().stream().anyMatch(content -> spills(machine, content)))) {
+                    List<Content> kept = new ArrayList<>();
+                    for (Content content : entry.getValue()) {
+                        if (spills(machine, content)) {
+                            continue;
+                        }
+                        kept.add(content);
+                        if (!fits(recipe, machine, entry.getKey(), kept)) {
+                            kept.removeLast();
+                        }
+                    }
+                    changed.put(entry.getKey(), kept);
                 }
             }
         }
-        if (drop.isEmpty()) {
+        if (changed.isEmpty()) {
             return recipe;
         }
         MBDRecipe copy = recipe.copy();
-        drop.forEach(copy.outputs::remove);
+        changed.forEach((capability, kept) -> {
+            if (kept.isEmpty()) {
+                copy.outputs.remove(capability);
+            } else {
+                copy.outputs.put(capability, kept);
+            }
+        });
         return copy;
     }
 
@@ -414,6 +433,21 @@ public final class MachineSettings {
             return false;
         });
         return copy;
+    }
+
+    /** Checks of an optional mod whether an output would take a second tank although one holds it already. */
+    private static final List<BiPredicate<MBDMachine, Content>> SPILL_CHECKS = new ArrayList<>();
+
+    public static void addSpillCheck(BiPredicate<MBDMachine, Content> spills) {
+        SPILL_CHECKS.add(spills);
+    }
+
+    /**
+     * Whether a voided output would spread to an empty tank although another holds it: the Air Separator's nitrogen, which
+     * nobody has to use, would otherwise fill the tanks and hatches of its oxygen and argon.
+     */
+    private static boolean spills(MBDMachine machine, Content content) {
+        return SPILL_CHECKS.stream().anyMatch(check -> check.test(machine, content));
     }
 
     private static boolean fits(MBDRecipe recipe, MBDMachine machine, RecipeCapability<?> cap, List<Content> contents) {

@@ -7,8 +7,9 @@ possible (about 25 s), prompt influence about 0.6. Save the file as `assets/fabc
 Machines driven by Create rotation change speed with the shaft, so their prompts ask for a steady, medium pace instead
 of an exact beat. The rhythm in a prompt follows the machine's `working` animation.
 
-Done: all machines of stages 1 to 7, the Assembler, the chip production and the platinum route.
-Missing: the Air Separator, which borrows the loop of the Autoclave.
+Done: all machines of stages 1 to 7, the Assembler, the chip production, the platinum route, the Air Separator and the
+four chemistry machines.
+Missing: none.
 
 ## Stage 1
 
@@ -206,6 +207,30 @@ Fluidised bed chlorination reactor, gas blown up through a hot column with a con
 
 ```
 Cryogenic air separation column in a steel cold box, steady hum of a turbo expander, soft rushing of cold gas through pipes, quiet hiss of a vent, liquid air trickling down over metal trays, faint creaking of frosted steel. Calm and constant, industrial gas plant. No music, no voices, seamless loop.
+```
+
+### Electrolyzer (`electrolyzer`), stage 5
+
+```
+Large industrial water electrolyzer, steady low electrical transformer hum, constant dense fizzing of countless small gas bubbles rising in tall glass cells, soft gurgle of water circulating through pipes, gentle hiss of gas leaving at the top. Calm, constant, slightly crackling. No music, no voices, seamless loop.
+```
+
+### Chemical Reactor (`chemical_reactor`), stage 5
+
+```
+Stirred chemical reactor in an acid plant, slow heavy agitator motor humming, thick liquid swirling and sloshing inside a closed steel vessel, irregular deep bubbles, a dosing pump ticking softly in a steady rhythm, faint hiss of gas fed in through a valve. Industrial, even. No music, no voices, seamless loop.
+```
+
+### Haber-Bosch Converter (`haber_bosch_converter`)
+
+```
+High pressure ammonia synthesis converter, deep powerful throb of a huge gas compressor in a steady rhythm, dense rushing of high pressure gas through thick steel pipes, low resonant drone of a tall steel column, faint metallic ticking of hot steel. Heavy, massive, constant. No music, no voices, seamless loop.
+```
+
+### Steam Cracker (`steam_cracker`)
+
+```
+Petrochemical cracking furnace, strong steady roar of a row of large gas burners, fast hissing rush of superheated steam through glowing tubes, low rumble of the firebox, distant draft of a chimney. Hot, loud but even, no bangs. No music, no voices, seamless loop.
 ```
 
 ### Kroll Reactor (`kroll_reactor`)
