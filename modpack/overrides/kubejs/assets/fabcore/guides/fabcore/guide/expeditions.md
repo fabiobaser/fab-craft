@@ -129,7 +129,7 @@ Health is without the bonus of a higher difficulty.
 
 ## What to wear
 
-Weapons and armor come from Forgeweave.
+Weapons and armor come from Forgeweave. Chests of the structures hold iron parts for it, and diamonds, which strengthen a tool.
 
 | Before | Metal |
 |---|---|

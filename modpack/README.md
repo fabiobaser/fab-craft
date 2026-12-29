@@ -120,10 +120,13 @@ like those of the vanilla structures, with the finds that other mods add there. 
 each; 79 tables with treasure maps were only read), they hold no disabled item, nothing a gate asks for and no metal of a
 later stage. Two things differ from vanilla:
 
-- The Dragon Arena in the Nether gives finished netherite gear. `kubejs/server_scripts/structure_loot.js` turns it into
-  netherite scrap.
-- There are more chests with diamonds, netherite scrap, enchanted golden apples, totems and iron or diamond gear. The gear is an open
-  question for all structures, not only for these (`mods/fab-core/docs/decisions/stages.md`).
+- The Dragon Arena in the Nether gives finished netherite gear, like the mines of Neo Vitae.
+  `kubejs/server_scripts/structure_loot.js` turns it into netherite scrap.
+- There are more chests with diamonds, netherite scrap, enchanted golden apples and totems.
+
+**Gear in chests:** in the chests, vaults and suspicious blocks of all structures, vanilla ones too, finished iron gear
+becomes the matching iron part of Forgeweave and diamond gear a diamond. Mobs keep their gear. To switch it off, set
+`REPLACE_IRON_AND_DIAMOND_GEAR` in `structure_loot.js` to `false` and run `/reload`.
 
 ## Applied Energistics 2
 

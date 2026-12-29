@@ -87,7 +87,7 @@ Concept with bosses, items and shortcuts: [artifact](https://claude.ai/artifact/
 - The last talisman of Fargo's Talismans, the Soul of Dimensions, is required (the user, 2026-12-29). Claude's choices, **Open**: the phase Landing asks for it, because it needs all of the pack and gives creative flight; the Anchor only looks at it (`"keep": true` in the settings) and one is enough for each Anchor. What it takes is in [quests.md](quests.md#fargos-talismans).
 - Claude's choice, **Open**: bosses drop 8 to 12 Abominable Energy (`BOSS_ENERGY` in `loot_bags/bags.py`). Otherwise the 138 for the last talisman are 46 chests of the mod's dungeon, with three in each. Wither, Warden and dragon get nothing on top of the 1 to 4 that the mod itself lets them drop, because they can be farmed.
 - **Open:** no boss has been seen or fought in the modpack yet, so whether the gear of each stage is enough is a guess.
-- **Open:** chests of the structures still hold iron and diamond gear, against the rule that gear comes from Forgeweave.
+- Chests of the structures hold iron parts of Forgeweave and diamonds instead of finished iron and diamond gear, because gear comes from Forgeweave (`structure_loot.js`, with a switch). Claude's choice, **Open**: the user has not answered yet. Golden, leather and chainmail gear, bows and crossbows stay.
 
 ## Rubber
 
