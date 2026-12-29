@@ -63,7 +63,7 @@ Formed, the machine keeps its blocks. The Steel Casing blocks join into one fram
 | 6 <ItemLink id="fabcore:vulcanized_rubber" /> + 2 <ItemLink id="fabcore:motor" /> + <ItemLink id="fabcore:insulated_copper_wire" /> | <ItemLink id="fabcore:conveyor_module" /> | 5 s | 64 FE/t |
 | 3 <ItemLink id="fabcore:conductor" /> + 2 <ItemLink id="fabcore:n_doped_plate" /> + <ItemLink id="fabcore:p_doped_plate" /> | 4 <ItemLink id="fabcore:transistor" /> | 8 s | 1024 FE/t |
 | 4 <ItemLink id="fabcore:transistor" /> + 2 <ItemLink id="fabcore:analog_circuit" /> + 2 <ItemLink id="fabcore:capacitor" /> + <ItemLink id="fabcore:ceramic_board" /> | <ItemLink id="fabcore:electronic_circuit" /> | 8 s | 1024 FE/t |
-| quartz + 2 titanium plates + <ItemLink id="fabcore:transistor" /> + <ItemLink id="fabcore:insulated_copper_wire" /> | 2 <ItemLink id="fabcore:sensor" /> | 8 s | 1024 FE/t |
+| 4 titanium plates + quartz + <ItemLink id="fabcore:transistor" /> + <ItemLink id="fabcore:analog_circuit" /> + <ItemLink id="fabcore:insulated_copper_wire" /> | 2 <ItemLink id="fabcore:sensor" /> | 8 s | 1024 FE/t |
 | 4 titanium blades + titanium rod | 2 <ItemLink id="fabcore:turbine_blade" /> | 8 s | 1024 FE/t |
 | 4 titanium plates + 2 <ItemLink id="fabcore:motor" /> + 2 <ItemLink id="fabcore:insulated_copper_wire" /> + <ItemLink id="fabcore:gearbox" /> | 2 <ItemLink id="fabcore:large_motor" /> | 8 s | 1024 FE/t |
 | 4 titanium plates + 2 <ItemLink id="fabcore:pressure_valve" /> + 2 <ItemLink id="fabcore:turbine_blade" /> + <ItemLink id="fabcore:large_motor" /> | 2 <ItemLink id="fabcore:large_pump" /> | 8 s | 1024 FE/t |

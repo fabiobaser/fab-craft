@@ -150,7 +150,7 @@ The small parts of the circuits. The Transistor needs silicon plates that are do
 | <ItemImage id="fabcore:n_doped_plate" /> | N-Doped Plate | Calciner: Metallurgical Silicon, Phosphorus; gives 2 | 6 |
 | <ItemImage id="fabcore:p_doped_plate" /> | P-Doped Plate | Calciner: Metallurgical Silicon, Boron; gives 2 | 6 |
 | <ItemImage id="fabcore:transistor" /> | Transistor | 2 N-Doped Plates, 1 P-Doped Plate, 3 Conductors; gives 2 | 6 |
-| <ItemImage id="fabcore:sensor" /> | Sensor | quartz, Transistor, Insulated Copper Wire, 2 titanium plates | 6 |
+| <ItemImage id="fabcore:sensor" /> | Sensor | quartz, Analog Circuit, Transistor, Insulated Copper Wire, 4 titanium plates | 6 |
 | <ItemImage id="fabcore:uv_emitter" /> | UV Emitter | glass pane, Electronic Circuit, 2 Conductors, 2 glowstone dust | 7 |
 
 ## Boards and circuits

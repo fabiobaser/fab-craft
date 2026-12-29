@@ -44,7 +44,9 @@ Lead stops radiation: Mekanism's hazmat suit and its fission reactor are made wi
 | 1 | [Jaw Crusher](../machines/jaw_crusher.md) (4) | <ItemLink id="ftbmaterials:osmium_raw_ore" /> + 50 mB Steam | <ItemLink id="ftbmaterials:osmium_chunk" /> |
 | 2 | [Sinter Plant](../machines/sinter_plant.md) (4) | 2 <ItemLink id="ftbmaterials:osmium_chunk" /> + <ItemLink id="fabcore:quicklime" /> + <ItemLink id="ftbmaterials:coal_coke_dust" /> + 200 mB Compressed Air | 2 <ItemLink id="ftbmaterials:osmium_ingot" /> |
 
-Osmium opens Mekanism: the Metallurgic Infuser, the basic control circuit and the steel casing need it. The osmium chunks
+Osmium opens Mekanism: the Metallurgic Infuser, the basic control circuit and the steel casing need it. In this modpack
+each control circuit also takes a circuit of Fab Core: a <ItemLink id="fabcore:vacuum_tube" />, then an Analog, an
+Electronic and a Digital Circuit. The osmium chunks
 that the [Platinum](platinum.md) line gives now and then go into step 2.
 
 ## Uranium
