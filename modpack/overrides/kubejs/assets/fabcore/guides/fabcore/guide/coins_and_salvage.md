@@ -66,6 +66,7 @@ The color of the band is the tier.
 | Rancher Basic, Expert | Fauna | bee cages, treats, combs, eggs |
 | Gourmet | Fab Crops, the survey | dishes, good for a varied diet |
 | Network Engineer Basic, Expert | Applied Energistics | crystals, processors, cell components |
+| Trash Bag | hostile creatures, the Slag, Weeds and Fish Radar quests | trash |
 | Gem Bags, Cracked to Perfect | goal quests of the stages | a gem of Apotheosis, gem dust, sigils |
 
 The weapons come in parts. You put them together yourself, which is also how you know they hold.
@@ -74,6 +75,8 @@ The weapons come in parts. You put them together yourself, which is also how you
 
 - **The Vending Machine** sells all of them except the Relic Collector Bag.
 - **Hostile creatures** you kill sometimes carry a Common or an Uncommon bag. Creatures from a spawner do not.
+- **Creatures of the night**, zombies to pillagers, now and then carry a Trash Bag. The archive has classified the contents.
+  The class is "trash". About one bag in seventeen was packed by somebody who did not look.
 - **Bosses** drop a Relic Collector Bag about every second time.
 - **Four bags** of one kind and a component of the next stage make one bag of the next tier. Magic Novice becomes Magic
   Adept, never something else.

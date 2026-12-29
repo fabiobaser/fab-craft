@@ -913,6 +913,75 @@ THEMED = {
                 minecraft:cake 1 3
             '''),
         ]),
+    'trash': dict(
+        tier='common', theme='trash', title='Trash Bag', model=14, body='#6d6f66', emblem='fish_bone', pools=[
+            ('4-7', 1, '''
+                minecraft:stick 1-12 6
+                minecraft:rotten_flesh 2-8 7
+                minecraft:bone 1-5 6
+                minecraft:dead_bush 1-3 6
+                minecraft:poisonous_potato 1-4 6
+                minecraft:gravel 3-16 5
+                minecraft:dirt 4-24 5
+                minecraft:cobweb 1-4 4
+                minecraft:string 1-5 5
+                minecraft:bowl 1-6 5
+                minecraft:glass_bottle 1-4 5
+                minecraft:paper 1-6 4
+                minecraft:leather 1-3 3
+                minecraft:leather_boots 1 3
+                minecraft:leather_helmet 1 2
+                minecraft:lever 1-4 4
+                minecraft:stone_pressure_plate 1-3 3
+                minecraft:flower_pot 1-3 3
+                minecraft:ink_sac 1-4 3
+                minecraft:spider_eye 1-3 4
+                minecraft:pufferfish 1-2 3
+                minecraft:iron_nugget 1-7 4
+                minecraft:oak_sapling 1-4 3
+                minecraft:cactus 1-4 3
+                fabcore:slag 2-8 6
+                farmersdelight:rotten_tomato 1-6 6
+                farmersdelight:straw 2-8 5
+                farmersdelight:tree_bark 1-6 5
+                farmersdelight:canvas_rug 1-2 3
+                create:cardboard 1-6 5
+                create:cardboard_sword 1 3
+                create:cardboard_helmet 1 2
+                starcatcher:boot 1 5
+                starcatcher:mossy_boot 1 4
+                starcatcher:broken_bottle 1-2 5
+                starcatcher:fish_bones 1-3 5
+                starcatcher:dried_seaweed 1-5 4
+                starcatcher:rusty_hook 1 3
+                alexsmobs:banana_peel 1-4 6
+                alexsmobs:maggot 1-5 5
+                alexsmobs:cockroach_wing_fragment 1-3 3
+                alexsmobs:novelty_hat 1 1
+                alexsmobs:pocket_sand 4-12 3
+                naturalist:snail_shell 1-3 3
+                naturalist:tooth 1-3 3
+                naturalist:plush_bear 1 1
+                twilightforest:raven_feather 1-3 3
+                bookofdragons:sheep_plush 1 1
+                bookofdragons:steak_plush 1 1
+                bookofdragons:fish_plush 1 1
+                botania:cosmetic_groucho_glasses 1 1
+                botania:cosmetic_googly_eyes 1 1
+                botania:cosmetic_thick_eyebrows 1 1
+            '''),
+            # Somebody threw away the wrong thing.
+            (1, 0.06, '''
+                minecraft:diamond 1 4
+                minecraft:emerald 1-2 5
+                minecraft:gold_ingot 1-3 6
+                minecraft:ender_pearl 1-2 5
+                minecraft:golden_apple 1 3
+                minecraft:experience_bottle 2-6 5
+                minecraft:creeper_head 1 2
+                minecraft:music_disc_11 1 2
+            '''),
+        ]),
     'network_basic': dict(
         tier='rare', theme='network', title='Network Engineer Basic Bag', model=12, body='#4fa3b8', emblem='chip', pools=[
             ('2-3', 1, '''
@@ -1016,6 +1085,11 @@ GEM_EXTRAS = {
 # ---------------------------------------------------------------------------------------------------- bosses
 # Loot tables of the bosses, which drop a Relic Collector Bag with this chance.
 
+# Creatures of the night carry Trash Bags, when a player kills them.
+TRASH_CHANCE = 0.06
+TRASH_MOBS = ['minecraft:entities/' + m for m in ('zombie', 'husk', 'drowned', 'zombie_villager', 'skeleton', 'stray', 'bogged',
+                                                  'spider', 'cave_spider', 'creeper', 'witch', 'pillager')]
+# Bosses drop a Relic Collector Bag.
 BOSS_CHANCE = 0.5
 BOSSES = ['twilightforest:entities/' + b for b in ('naga', 'lich', 'minoshroom', 'hydra', 'ur_ghast', 'alpha_yeti', 'snow_queen')] \
     + ['cataclysm:entities/' + b for b in ('netherite_monstrosity', 'ignis', 'ancient_remnant', 'maledictus')] \

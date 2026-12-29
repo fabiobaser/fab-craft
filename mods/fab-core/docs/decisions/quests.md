@@ -37,6 +37,7 @@ The FTB Quests files are in `modpack/overrides/config/ftbquests/quests`, the con
   - Creatures drop bags seldom (4%) and only the two lowest tiers; bosses drop a Relic Collector Bag half the time. The Loot Recycler has no recipe, because a farm would print bags; the Bag Opener stays.
   - Gem purity goes with the stage, Cracked to Perfect. A gem may be one step better or worse.
   - The shop sells every bag except the Relic Collector Bag, magic bags included.
+- A Trash Bag full of junk (the user, 2026-12-29, after GTNH, where the trash pool is mixed into every bag). Claude's choice, **Open**: here it is a bag of its own, so that the other bags stay worth opening. It comes from night creatures (6%, also from spawners), three quests and the shop (15 coins), and cannot be upgraded.
 - **Open:** textures and tooltips have not been seen in the game.
 
 ## Survey

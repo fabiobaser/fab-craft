@@ -194,6 +194,8 @@ theme (`minecraft:custom_data`), a name and a model number; the theme picks its 
   themed bag, goal quests a gem bag too, and the quests of the gates a Relic Collector Bag.
 - **Drops** are in `config/mob_loot_bags/drops.json`: 4%, only Common and Uncommon, none from spawners. The mod's own boss
   bags, pity and special bags are off, because they would give high tiers early.
+- **Trash Bag:** junk for fun, with a 6% chance of something good. Common night creatures drop it at 6% when a player kills
+  them, through a loot modifier, because the mod can only drop its tiers. No recipe uses it.
 - **Recipes:** `kubejs/server_scripts/loot_bags.js` removes those of the mod, among them the Loot Recycler, with which a
   farm would print bags. The same script sends the tooltip list to the players, since the mod only knows its own tables.
 

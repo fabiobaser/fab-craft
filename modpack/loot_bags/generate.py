@@ -5,7 +5,8 @@ The contents are in bags.py. The files go to overrides/kubejs/:
 
 - data/mob_loot_bags/loot_table/bags/: what is in each bag;
 - data/fabcraft/recipe/loot_bags/: four bags into one of the next tier;
-- data/fabcraft/loot_modifiers/, data/neoforge/loot_modifiers/: bosses drop a Relic Collector Bag;
+- data/fabcraft/loot_modifiers/, data/neoforge/loot_modifiers/: bosses drop a Relic Collector Bag, common
+  hostile creatures a Trash Bag;
 - assets/: names, item models and textures (drawn on the bag of the mod, read from its jar in the playground instance);
 - data/fabcraft/loot_bags/previews.json: what the tooltips show with Shift, read by server_scripts/loot_bags.js;
 - startup_scripts/loot_bags.js: shows the themed bags in the creative tab, and with it in EMI.
@@ -27,7 +28,7 @@ import zlib
 from pathlib import Path
 
 from bags import (BOSS_CHANCE, BOSSES, GATE_ITEMS, GEM_EXTRAS, GEM_MODEL, GEM_TITLES, GEMS, PURITIES, PURITY_WEIGHTS,
-                  STAGE, THEMED, TIERS, UPGRADE)
+                  STAGE, THEMED, TIERS, TRASH_CHANCE, TRASH_MOBS, UPGRADE)
 
 KUBEJS = Path(__file__).resolve().parent.parent / 'overrides' / 'kubejs'
 TABLES = KUBEJS / 'data' / 'mob_loot_bags' / 'loot_table' / 'bags'
@@ -45,7 +46,8 @@ INSTANCE = Path(os.environ.get('FABCRAFT_INSTANCE',
                                Path.home() / 'Documents/curseforge/minecraft/Instances/FabCraft'))
 
 THEME_NAMES = {'magic': 'Magic', 'relics': 'Relics', 'monster_hunter': 'Monster Hunter', 'farmer': 'Farmer',
-               'rancher': 'Rancher', 'gourmet': 'Gourmet', 'network': 'Network', 'gems': 'Gems'}
+               'rancher': 'Rancher', 'gourmet': 'Gourmet', 'network': 'Network', 'gems': 'Gems',
+               'trash': 'Trash'}
 # The colours the mod gives its tiers; the band of a themed bag shows them.
 TIER_COLOURS = {'common': '#b9a98c', 'uncommon': '#55c04a', 'rare': '#4a8cff', 'epic': '#b45cff', 'legendary': '#ffb627',
                 'mythic': '#ff4f8b'}
@@ -234,6 +236,7 @@ EMBLEMS = {
     'bee': ('#fff6d8', [' # # ', '#####', '.#.#.', '.#.#.', ' ### ']),
     'bowl': ('#fff0dc', [' # # ', '  #  ', '#####', '#+++#', ' ### ']),
     'chip': ('#d8fbff', ['# # #', ' ... ', '#.#.#', ' ... ', '# # #']),
+    'fish_bone': ('#e6e3d2', ['#  # ', '# #  ', '#####', '# # #', '#  # ']),
     'gem': ('#c8fff4', [' ### ', '##+##', '#+++#', ' #+# ', '  #  ']),
 }
 
@@ -348,15 +351,20 @@ def main():
     write(LANG, lang | names)
     write(MOD_LANG, {f'theme.mob_loot_bags.{k}': v for k, v in THEME_NAMES.items()})
 
-    # The bosses roll this table once more.
-    write(KUBEJS / 'data' / 'fabcraft' / 'loot_table' / 'loot_bags' / 'boss.json', {
-        'type': 'minecraft:entity', 'pools': [pool(1, BOSS_CHANCE, [
-            item_entry(bag_item('relic_collector')['id'], '1', 1, components(bag_item('relic_collector')['components']))])]})
-    write(MODIFIERS / 'boss_loot_bags.json', {
-        'type': 'neoforge:add_table', 'table': 'fabcraft:loot_bags/boss',
-        'conditions': [{'condition': 'minecraft:any_of', 'terms': [
-            {'condition': 'neoforge:loot_table_id', 'loot_table_id': boss} for boss in BOSSES]}]})
-    write(GLOBAL_MODIFIERS, {'replace': False, 'entries': ['fabcraft:boss_loot_bags']})
+    # The creatures roll these tables besides their own.
+    def drop(name, bag, chance, victims, *conditions):
+        item = bag_item(bag)
+        write(KUBEJS / 'data' / 'fabcraft' / 'loot_table' / 'loot_bags' / f'{name}.json', {
+            'type': 'minecraft:entity',
+            'pools': [pool(1, chance, [item_entry(item['id'], '1', 1, components(item['components']))])]})
+        write(MODIFIERS / f'{name}_loot_bags.json', {
+            'type': 'neoforge:add_table', 'table': f'fabcraft:loot_bags/{name}',
+            'conditions': [*conditions, {'condition': 'minecraft:any_of', 'terms': [
+                {'condition': 'neoforge:loot_table_id', 'loot_table_id': victim} for victim in victims]}]})
+
+    drop('boss', 'relic_collector', BOSS_CHANCE, BOSSES)
+    drop('trash', 'trash', TRASH_CHANCE, TRASH_MOBS, {'condition': 'minecraft:killed_by_player'})
+    write(GLOBAL_MODIFIERS, {'replace': False, 'entries': ['fabcraft:boss_loot_bags', 'fabcraft:trash_loot_bags']})
 
     rows = ',\n'.join('  ' + json.dumps(bag) + ': [\n    ' + ',\n    '.join(json.dumps(e) for e in found) + '\n  ]'
                       for bag, found in previews.items())
