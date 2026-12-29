@@ -27,7 +27,7 @@ import zipfile
 import zlib
 from pathlib import Path
 
-from bags import (BOSS_CHANCE, BOSSES, GATE_ITEMS, GEM_EXTRAS, GEM_MODEL, GEM_TITLES, GEMS, PURITIES, PURITY_WEIGHTS,
+from bags import (BOSS_CHANCE, BOSS_ENERGY, BOSSES, GATE_ITEMS, GEM_EXTRAS, GEM_MODEL, GEM_TITLES, GEMS, PURITIES, PURITY_WEIGHTS,
                   STAGE, THEMED, TIERS, TRASH_CHANCE, TRASH_MOBS, UPGRADE)
 
 KUBEJS = Path(__file__).resolve().parent.parent / 'overrides' / 'kubejs'
@@ -357,19 +357,22 @@ def main():
     write(MOD_LANG, {f'theme.mob_loot_bags.{k}': v for k, v in THEME_NAMES.items()})
 
     # The creatures roll these tables besides their own.
-    def drop(name, bag, chance, victims, *conditions):
-        item = bag_item(bag)
+    def drop(name, chance, entry, victims, *conditions):
         write(KUBEJS / 'data' / 'fabcraft' / 'loot_table' / 'loot_bags' / f'{name}.json', {
-            'type': 'minecraft:entity',
-            'pools': [pool(1, chance, [item_entry(item['id'], '1', 1, components(item['components']))])]})
+            'type': 'minecraft:entity', 'pools': [pool(1, chance, [entry])]})
         write(MODIFIERS / f'{name}_loot_bags.json', {
             'type': 'neoforge:add_table', 'table': f'fabcraft:loot_bags/{name}',
             'conditions': [*conditions, {'condition': 'minecraft:any_of', 'terms': [
                 {'condition': 'neoforge:loot_table_id', 'loot_table_id': victim} for victim in victims]}]})
 
-    drop('boss', 'relic_collector', BOSS_CHANCE, BOSSES)
-    drop('trash', 'trash', TRASH_CHANCE, TRASH_MOBS, {'condition': 'minecraft:killed_by_player'})
-    write(GLOBAL_MODIFIERS, {'replace': False, 'entries': ['fabcraft:boss_loot_bags', 'fabcraft:trash_loot_bags']})
+    def one(bag):
+        item = bag_item(bag)
+        return item_entry(item['id'], '1', 1, components(item['components']))
+
+    drop('boss', BOSS_CHANCE, one('relic_collector'), BOSSES)
+    drop('boss_energy', 1, item_entry('fargostalismans:abominable_energy', BOSS_ENERGY, 1), BOSSES)
+    drop('trash', TRASH_CHANCE, one('trash'), TRASH_MOBS, {'condition': 'minecraft:killed_by_player'})
+    write(GLOBAL_MODIFIERS, {'replace': False, 'entries': ['fabcraft:boss_loot_bags', 'fabcraft:boss_energy_loot_bags', 'fabcraft:trash_loot_bags']})
 
     rows = ',\n'.join('  ' + json.dumps(bag) + ': [\n    ' + ',\n    '.join(json.dumps(e) for e in found) + '\n  ]'
                       for bag, found in previews.items())

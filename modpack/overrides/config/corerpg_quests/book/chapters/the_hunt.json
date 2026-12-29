@@ -1,0 +1,1252 @@
+{
+  "id": "the_hunt",
+  "title": "The Hunt",
+  "icon": "twilightforest:hydra_trophy",
+  "subtitle": [
+    "Bosses, and what they are good for"
+  ],
+  "group": "79022b624e8d35ab",
+  "quests": [
+    {
+      "id": "29b43ab43b3d8768",
+      "title": "The Hunt",
+      "icon": "twilightforest:naga_trophy",
+      "subtitle": "The archive has a list",
+      "description": [
+        "The sensors report creatures that are larger than they have to be. The archive has made a list. It would like to cross something off.",
+        "",
+        "This chapter is optional, and no stage waits for it. But every boss carries something: materials for weapons no machine makes, parts for &eupgrades of the factory&r, and &6Abominable Energy&r for the talismans. Half of them also carry a &6Relic Collector Bag&r.",
+        "",
+        "Bring weapons and armor of Forgeweave, food and a way home.",
+        "",
+        "{\"text\":\"» Guide: Expeditions\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:expeditions.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "tasks": [
+        {
+          "id": "21a698cf879bf918",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "20d477d6ba1d8a9e",
+          "type": "item",
+          "item": "minecraft:cooked_beef",
+          "count": 16
+        },
+        {
+          "id": "29d40ecfb3478472",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "2d63a3f01b4d5058",
+      "title": "A Pool with Flowers",
+      "icon": "minecraft:diamond",
+      "subtitle": "The way into the Twilight Forest",
+      "description": [
+        "Somebody planted flowers around a puddle and threw a diamond in. The archive would have advised against it. It works.",
+        "",
+        "Dig a pool of 2 × 2 water, plant flowers all around it and throw in a &ediamond&r. The portal leads to the &eTwilight Forest&r, where it is always evening.",
+        "",
+        "A &eMagic Map&r shows the places on it. It needs a &6Magic Map Focus&r: a raven feather, glowstone dust and a torchberry. All three are over there or easy to get."
+      ],
+      "x": 2,
+      "dependencies": [
+        "29b43ab43b3d8768"
+      ],
+      "tasks": [
+        {
+          "id": "23ca2ff7486441ff",
+          "type": "item",
+          "item": "twilightforest:magic_map_focus"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "24072864cbbc5968",
+          "type": "fabcore:coins",
+          "coins": 20
+        },
+        {
+          "id": "20357151ad66f6ec",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "explorer"
+                }
+              },
+              "minecraft:custom_model_data": 26,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.explorer\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2fe3aa1159ec742a",
+      "title": "Naga",
+      "icon": "twilightforest:naga_trophy",
+      "subtitle": "It goes in circles",
+      "description": [
+        "A courtyard with a wall around it. The wall is not there to keep you out.",
+        "",
+        "The &6Naga&r (120 health) lives in the Naga Courtyard. Let it charge into something solid, then hit it.",
+        "",
+        "Its trophy opens the way to the Lich, and the phase Signal of the Orbital Anchor takes one. Its scales make armor."
+      ],
+      "x": 4,
+      "dependencies": [
+        "2d63a3f01b4d5058"
+      ],
+      "tasks": [
+        {
+          "id": "2b50d76d2ec8b2d5",
+          "type": "item",
+          "item": "twilightforest:naga_trophy"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "27552cf1e72e91d3",
+          "type": "item",
+          "item": "twilightforest:ironwood_ingot",
+          "count": 6
+        },
+        {
+          "id": "270eb011ae4b7251",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "2131d4a45d9830d2",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 5,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "20d4181a10815147",
+      "title": "Twilight Lich",
+      "icon": "twilightforest:lich_trophy",
+      "subtitle": "Shields first",
+      "description": [
+        "One resident, a great many stairs, and a collection of scepters.",
+        "",
+        "The &6Twilight Lich&r (100 health) waits at the top of the Lich Tower. Throw his own projectiles back at him until the shields are gone.",
+        "",
+        "After him the forest opens in three directions: swamp, dark forest and snow."
+      ],
+      "x": 6,
+      "size": 1.25,
+      "dependencies": [
+        "2fe3aa1159ec742a"
+      ],
+      "tasks": [
+        {
+          "id": "2c8d88d8ced400a0",
+          "type": "item",
+          "item": "twilightforest:lich_trophy"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "200a828f94d3e5a9",
+          "type": "item",
+          "item": "twilightforest:steeleaf_ingot",
+          "count": 6
+        },
+        {
+          "id": "2ceb9c5f012831ff",
+          "type": "fabcore:coins",
+          "coins": 50
+        },
+        {
+          "id": "2af07296b7d8e6dd",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 5,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "292e5f865697b0cc",
+      "title": "Minoshroom",
+      "icon": "twilightforest:minoshroom_trophy",
+      "subtitle": "In the middle of the labyrinth",
+      "description": [
+        "The archive has a plan of the labyrinth. It says \"labyrinth\".",
+        "",
+        "The &6Minoshroom&r stands in a hidden room of the Labyrinth, below the swamp. It drops &eMeef Stroganoff&r. Eat it: without it the Fire Swamp burns you."
+      ],
+      "x": 8,
+      "y": -3,
+      "dependencies": [
+        "20d4181a10815147"
+      ],
+      "tasks": [
+        {
+          "id": "271be88885e1501b",
+          "type": "item",
+          "item": "twilightforest:minoshroom_trophy"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "26f5224685f0dbbf",
+          "type": "item",
+          "item": "twilightforest:steeleaf_ingot",
+          "count": 6
+        },
+        {
+          "id": "2a1f527683259a2c",
+          "type": "fabcore:coins",
+          "coins": 50
+        },
+        {
+          "id": "253c2334d43ebbb8",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gourmet"
+                }
+              },
+              "minecraft:custom_model_data": 11,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.gourmet\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2ec9972b1dd3641e",
+      "title": "Hydra",
+      "icon": "twilightforest:hydra_trophy",
+      "subtitle": "Three heads, then more",
+      "description": [
+        "The entry on the number of heads has been corrected twice.",
+        "",
+        "The &6Hydra&r (360 health) lives under a hill in the Fire Swamp. Hit the open mouths; the rest of it hardly notices you.",
+        "",
+        "It drops &6Fiery Blood&r. Take all of it, the next quest needs it."
+      ],
+      "x": 10,
+      "y": -3,
+      "size": 1.25,
+      "dependencies": [
+        "292e5f865697b0cc"
+      ],
+      "tasks": [
+        {
+          "id": "2ecb2e7d1f1f940d",
+          "type": "item",
+          "item": "twilightforest:hydra_trophy"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "23dcd8f6d59198c8",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "209a228048a822e2",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2c5a9e618add59fe",
+      "title": "Fiery Ingot",
+      "icon": "twilightforest:fiery_ingot",
+      "subtitle": "An iron ingot that does not cool down",
+      "description": [
+        "The archive waited an hour for this ingot to cool. It has stopped waiting.",
+        "",
+        "Fiery Blood of the &eHydra&r or Fiery Tears of the &eUr-Ghast&r turn an iron ingot into a &6Fiery Ingot&r. One of the two is enough for this quest.",
+        "",
+        "Every &eHigh-Current Energy Input Hatch&r of stage 6 needs one. The big machines of stage 7 want such hatches, so one visit will not be enough. Forgeweave makes tools of it that set things on fire."
+      ],
+      "x": 12,
+      "y": -1.5,
+      "dependency_mode": "one_completed",
+      "shape": "diamond",
+      "dependencies": [
+        "2ec9972b1dd3641e",
+        "2ff28e85d1c5a638"
+      ],
+      "tasks": [
+        {
+          "id": "26497c6ac9bba070",
+          "type": "item",
+          "item": "twilightforest:fiery_ingot"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2486d9430f4a0150",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "221ea11cf71d35c7",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2f02e0dc0f11e934",
+      "title": "Knight Phantoms",
+      "icon": "twilightforest:knight_phantom_trophy",
+      "subtitle": "Six of them, and nobody inside",
+      "description": [
+        "Six suits of armor, all of them occupied by nobody.",
+        "",
+        "Put a trophy on the &ePedestal&r in the ruins of the Dark Forest: the way into the Goblin Knight Stronghold opens. The &6Knight Phantoms&r are at the bottom.",
+        "",
+        "After them the machines of the Dark Tower obey you."
+      ],
+      "x": 8,
+      "dependencies": [
+        "20d4181a10815147"
+      ],
+      "tasks": [
+        {
+          "id": "2c186e827019a943",
+          "type": "item",
+          "item": "twilightforest:knight_phantom_trophy"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "23b435286007f823",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "2fa22302dce14778",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 5,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "25085af079016a12",
+      "title": "Knightmetal",
+      "icon": "twilightforest:knightmetal_ingot",
+      "subtitle": "Armor, second use",
+      "description": [
+        "Our ancestors also melted down the armor of the losing side.",
+        "",
+        "The goblin knights drop &eArmor Shards&r. Nine make a cluster, and a furnace makes an ingot of it. Forgeweave takes &6Knightmetal&r for tools and armor."
+      ],
+      "x": 8,
+      "y": 1.5,
+      "shape": "diamond",
+      "dependencies": [
+        "2f02e0dc0f11e934"
+      ],
+      "tasks": [
+        {
+          "id": "268bc33bb0218318",
+          "type": "item",
+          "item": "twilightforest:knightmetal_ingot"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "206dd0f9f263bea5",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "22ce932c821dc039",
+      "title": "Carminite",
+      "icon": "twilightforest:carminite",
+      "subtitle": "It reacts before you do",
+      "description": [
+        "A crystal that decides faster than a circuit. The archive finds this rude.",
+        "",
+        "&6Carminite&r comes from the creatures of the &eDark Tower&r, and you can craft it from the essence of the borers there.",
+        "",
+        "Every &eOverclocking Hatch&r needs one. Count your machines before you go."
+      ],
+      "x": 10,
+      "y": 1.5,
+      "shape": "diamond",
+      "dependencies": [
+        "2f02e0dc0f11e934"
+      ],
+      "tasks": [
+        {
+          "id": "2f13576793d30c78",
+          "type": "item",
+          "item": "twilightforest:carminite"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2804a15bb80888bb",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "2d4c5639b5b565dd",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "mechanic"
+                }
+              },
+              "minecraft:custom_model_data": 17,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.mechanic_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2ff28e85d1c5a638",
+      "title": "Ur-Ghast",
+      "icon": "twilightforest:ur_ghast_trophy",
+      "subtitle": "On the roof",
+      "description": [
+        "It cries fire. The archive has not asked why.",
+        "",
+        "The &6Ur-Ghast&r (250 health) floats above the Dark Tower. The &eGhast Traps&r on the roof pull it down: charge them by killing the small ones near by.",
+        "",
+        "Its &6Fiery Tears&r do the same as the blood of the Hydra."
+      ],
+      "x": 10,
+      "size": 1.25,
+      "dependencies": [
+        "2f02e0dc0f11e934"
+      ],
+      "tasks": [
+        {
+          "id": "2813aa1729a9424f",
+          "type": "item",
+          "item": "twilightforest:ur_ghast_trophy"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2a5cbfb457478f03",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "22b0b84200c73fbc",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "21947ee1943d9f81",
+      "title": "Alpha Yeti",
+      "icon": "twilightforest:alpha_yeti_trophy",
+      "subtitle": "It throws ice",
+      "description": [
+        "The smaller ones throw you. This one throws everything else.",
+        "",
+        "The &6Alpha Yeti&r lives in a cave below the Snowy Forest. Its fur makes the armor that keeps out the cold of the Glacier. Wear a piece before you go on."
+      ],
+      "x": 8,
+      "y": 3,
+      "dependencies": [
+        "20d4181a10815147"
+      ],
+      "tasks": [
+        {
+          "id": "265c687b910cd6d8",
+          "type": "item",
+          "item": "twilightforest:alpha_yeti_trophy"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "20cf344309c04d3e",
+          "type": "fabcore:coins",
+          "coins": 50
+        },
+        {
+          "id": "2ab6f7c179cfc014",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 5,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2326d16fd5fa96bd",
+      "title": "Snow Queen",
+      "icon": "twilightforest:snow_queen_trophy",
+      "subtitle": "The highest room of the palace",
+      "description": [
+        "She has had the palace to herself for a long time. There are signs that she liked it.",
+        "",
+        "The &6Snow Queen&r (200 health) is at the top of the Aurora Palace on the Glacier. Stay out from under her."
+      ],
+      "x": 10,
+      "y": 3,
+      "size": 1.25,
+      "dependencies": [
+        "21947ee1943d9f81"
+      ],
+      "tasks": [
+        {
+          "id": "2331a5787e54c4b8",
+          "type": "item",
+          "item": "twilightforest:snow_queen_trophy"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "214584ed5b9a7d86",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "2e4c7da6bfd65b82",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "256f66a0b5de22ca",
+      "title": "Eyes That Know the Way",
+      "icon": "cataclysm:mech_eye",
+      "subtitle": "For the older ones",
+      "description": [
+        "Eight creatures are older than anything else on the list. Somebody made eyes that look for them.",
+        "",
+        "Each has its own &eeye&r, made around an Eye of Ender. Throw it and follow it. The first one is the &6Eye of Mech&r: four blocks of redstone and four iron ingots around an Eye of Ender.",
+        "",
+        "These fights are harder than the Twilight Forest. Titanium, Fiery or Knightmetal is a good start."
+      ],
+      "x": 2,
+      "y": 5,
+      "dependencies": [
+        "29b43ab43b3d8768"
+      ],
+      "tasks": [
+        {
+          "id": "235bd58020c61761",
+          "type": "item",
+          "item": "cataclysm:mech_eye"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2340ee53426da6da",
+          "type": "fabcore:coins",
+          "coins": 30
+        },
+        {
+          "id": "2ad2ee220d034942",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "explorer"
+                }
+              },
+              "minecraft:custom_model_data": 26,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.explorer\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2d9f4ecd9d6db776",
+      "title": "The Harbinger",
+      "icon": "cataclysm:witherite_block",
+      "subtitle": "A machine without an operator",
+      "description": [
+        "At last something built. The archive is almost sorry.",
+        "",
+        "The &6Harbinger&r stands in the &eAncient Factory&r. The Eye of Mech leads there.",
+        "",
+        "It drops a block of &6Witherite&r."
+      ],
+      "x": 4,
+      "y": 5,
+      "dependencies": [
+        "256f66a0b5de22ca"
+      ],
+      "tasks": [
+        {
+          "id": "24be99ed8b5e671b",
+          "type": "item",
+          "item": "cataclysm:witherite_block"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2acbf90dc0e814e1",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "281989d9ce6597c4",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "mechanic"
+                }
+              },
+              "minecraft:custom_model_data": 18,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.mechanic_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "24a17f1763623c98",
+      "title": "Netherite Monstrosity",
+      "icon": "cataclysm:monstrous_horn",
+      "subtitle": "The smith is not in",
+      "description": [
+        "Somebody forged armor and forgot to leave room for a person.",
+        "",
+        "The &6Netherite Monstrosity&r (600 health) sleeps in the Soul Black Smith in the Nether. The Eye of Monstrous leads there."
+      ],
+      "x": 4,
+      "y": 6.5,
+      "dependencies": [
+        "256f66a0b5de22ca"
+      ],
+      "tasks": [
+        {
+          "id": "24ee23b00776c599",
+          "type": "item",
+          "item": "cataclysm:monstrous_horn"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2e966e8552bcb0ee",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "29652ea1ff9a6e64",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2d77b08410361493",
+      "title": "Ignis",
+      "icon": "cataclysm:ignitium_ingot",
+      "subtitle": "It blocks",
+      "description": [
+        "The first opponent on this list that fences.",
+        "",
+        "&6Ignis&r (450 health) waits in the Burning Arena in the Nether Wastes. The Eye of Flame leads there.",
+        "",
+        "Forgeweave takes &6Ignitium&r for the best tools before the end."
+      ],
+      "x": 6,
+      "y": 5,
+      "dependencies": [
+        "256f66a0b5de22ca"
+      ],
+      "tasks": [
+        {
+          "id": "28bea3e328ab7482",
+          "type": "item",
+          "item": "cataclysm:ignitium_ingot"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "249d4179714918ee",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "2b2eda74c167b328",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "275fe3ea66efbac7",
+      "title": "Ancient Remnant",
+      "icon": "cataclysm:sandstorm_in_a_bottle",
+      "subtitle": "Buried with good reason",
+      "description": [
+        "What lies in a pyramid is usually dead. The archive has added the word \"usually\".",
+        "",
+        "The &6Ancient Remnant&r (450 health) lies in the Cursed Pyramid in the desert. The Eye of Desert leads there."
+      ],
+      "x": 6,
+      "y": 6.5,
+      "dependencies": [
+        "256f66a0b5de22ca"
+      ],
+      "tasks": [
+        {
+          "id": "204a3053c6c6514b",
+          "type": "item",
+          "item": "cataclysm:sandstorm_in_a_bottle"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2b6566f51be6c963",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "2a20d3cf7fc028d5",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "292d5fcfc9493dd1",
+      "title": "Maledictus",
+      "icon": "cataclysm:cursium_ingot",
+      "subtitle": "Still serving time",
+      "description": [
+        "The sentence was \"for ever\". So far he has kept to it.",
+        "",
+        "&6Maledictus&r (420 health) haunts the Frosted Prison on the snowy plains. The Eye of Curse leads there.",
+        "",
+        "Forgeweave takes &6Cursium&r as well."
+      ],
+      "x": 8,
+      "y": 5,
+      "dependencies": [
+        "256f66a0b5de22ca"
+      ],
+      "tasks": [
+        {
+          "id": "20b5d65dbaac4839",
+          "type": "item",
+          "item": "cataclysm:cursium_ingot"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2a261232604cf849",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "23fbbb31ad9a3914",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2c6fe46dc666fd83",
+      "title": "Scylla",
+      "icon": "cataclysm:essence_of_the_storm",
+      "subtitle": "Weather with a name",
+      "description": [
+        "The ancestors had a story about her and a second one about the alternative.",
+        "",
+        "&6Scylla&r rules the &eAcropolis&r. The Eye of Storm leads there."
+      ],
+      "x": 8,
+      "y": 6.5,
+      "dependencies": [
+        "256f66a0b5de22ca"
+      ],
+      "tasks": [
+        {
+          "id": "247bb48999df04b2",
+          "type": "item",
+          "item": "cataclysm:essence_of_the_storm"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2d5b12b375e8754a",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "22e9355d1c5ab40e",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2f9dda9431ad0beb",
+      "title": "A Finer Instrument",
+      "icon": "fabores:deep_scanner",
+      "subtitle": "For the Deep Scanner",
+      "description": [
+        "The scanner looks for things deep below. It turned out that something from deep below helps.",
+        "",
+        "The &eDeep Scanner&r of stage 7 needs one of these: a Monstrous Horn, an Ignitium Ingot, a Sandstorm in a Bottle or a Cursium Ingot. The Orbital Anchor takes another for Orbit Correction, so you need two."
+      ],
+      "x": 10,
+      "y": 5.75,
+      "dependency_mode": "one_completed",
+      "shape": "diamond",
+      "dependencies": [
+        "24a17f1763623c98",
+        "2d77b08410361493",
+        "275fe3ea66efbac7",
+        "292d5fcfc9493dd1"
+      ],
+      "tasks": [
+        {
+          "id": "28267de90cfd67f2",
+          "type": "item",
+          "item": "fabores:deep_scanner"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2de1cd53be02973f",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "2884204332bf3d1a",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "prospector"
+                }
+              },
+              "minecraft:custom_model_data": 16,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.prospector_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "240ff4bb5586fbdb",
+      "title": "Ender Guardian",
+      "icon": "cataclysm:gauntlet_of_guard",
+      "subtitle": "It guards nothing any more",
+      "description": [
+        "What it guarded has been gone for a long time. Nobody has told it.",
+        "",
+        "The &6Ender Guardian&r stands in the &eRuined Citadel&r in the End. The Eye of Void leads there."
+      ],
+      "x": 4,
+      "y": 8,
+      "dependencies": [
+        "256f66a0b5de22ca"
+      ],
+      "tasks": [
+        {
+          "id": "219d102028b5378b",
+          "type": "item",
+          "item": "cataclysm:gauntlet_of_guard"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2ce543898893373e",
+          "type": "fabcore:coins",
+          "coins": 120
+        },
+        {
+          "id": "2605d7d6d12c47cf",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "237a29057ea0f312",
+      "title": "The Leviathan",
+      "icon": "cataclysm:tidal_claws",
+      "subtitle": "Deeper than the light",
+      "description": [
+        "The survey once asked for a picture of the largest thing in the sea. It has withdrawn the request.",
+        "",
+        "The &6Leviathan&r sleeps in the &eSunken City&r on the ground of the ocean. The Eye of Abyss leads there. It cannot be hurt outside the water, so bring something to breathe."
+      ],
+      "x": 6,
+      "y": 8,
+      "dependencies": [
+        "256f66a0b5de22ca"
+      ],
+      "tasks": [
+        {
+          "id": "2377f31e9897506b",
+          "type": "item",
+          "item": "cataclysm:tidal_claws"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "26facbc15dd920f8",
+          "type": "fabcore:coins",
+          "coins": 120
+        },
+        {
+          "id": "207cbe6fa85d59ed",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2cf34b4cd47afa9a",
+      "title": "The Wither",
+      "icon": "minecraft:nether_star",
+      "subtitle": "You have to build it yourself",
+      "description": [
+        "Every other entry on this list was here before you. This one is your own work.",
+        "",
+        "Four blocks of soul sand and three wither skeleton skulls. Build it far away from your machines.",
+        "",
+        "It drops a &6Nether Star&r. The talismans need sixteen."
+      ],
+      "x": 2,
+      "y": -2,
+      "dependencies": [
+        "29b43ab43b3d8768"
+      ],
+      "tasks": [
+        {
+          "id": "2f9a0b268a45423d",
+          "type": "item",
+          "item": "minecraft:nether_star"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "22189322eb414f18",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "2a961811cdd3ad83",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2e7f15be62dd77db",
+      "title": "The Ender Dragon",
+      "icon": "minecraft:dragon_egg",
+      "subtitle": "It lays an egg every time",
+      "description": [
+        "The archive counted one egg for each planet. On this one the count does not hold.",
+        "",
+        "Beat the &6Ender Dragon&r and take the &6Dragon Egg&r. Four End Crystals around the portal call her again, and each time she leaves another egg. The talismans need five."
+      ],
+      "x": 4,
+      "y": -2,
+      "dependencies": [
+        "2cf34b4cd47afa9a"
+      ],
+      "tasks": [
+        {
+          "id": "2f42b38ee2a74e94",
+          "type": "item",
+          "item": "minecraft:dragon_egg"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "216dd727745e0fa6",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "26ba5bed61d9075c",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2cf2b1fb2e24a3ac",
+      "title": "List Complete",
+      "icon": "twilightforest:hydra_trophy",
+      "subtitle": "Nothing left to cross off",
+      "description": [
+        "The list is empty. The archive has looked twice.",
+        "",
+        "It has added one name at the bottom, for completeness. It is yours.",
+        "",
+        "What is left of the great ones waits in the &eEclipsed Realm&r. The Orbital Anchor will send you there.",
+        "",
+        "{\"text\":\"» Guide: Expeditions\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:expeditions.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 14,
+      "y": 1.5,
+      "shape": "hexagon",
+      "size": 1.75,
+      "dependencies": [
+        "2ec9972b1dd3641e",
+        "2ff28e85d1c5a638",
+        "2326d16fd5fa96bd",
+        "2d9f4ecd9d6db776",
+        "24a17f1763623c98",
+        "2d77b08410361493",
+        "275fe3ea66efbac7",
+        "292d5fcfc9493dd1",
+        "2c6fe46dc666fd83",
+        "240ff4bb5586fbdb",
+        "237a29057ea0f312",
+        "2e7f15be62dd77db"
+      ],
+      "tasks": [
+        {
+          "id": "214e2275b286ec23",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2070cca9bf647e2c",
+          "type": "fabcore:coins",
+          "coins": 300
+        },
+        {
+          "id": "27b643759ebbe9a0",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:mythiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 25,
+              "minecraft:item_name": "{\"color\":\"#ff4f8b\",\"translate\":\"item.fabcraft.loot_bag.gems_perfect\"}"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "images": []
+}

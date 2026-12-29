@@ -66,7 +66,8 @@ an <ItemLink id="fabcore:energy_input_hatch" /> is needed, an <ItemLink id="fabc
 The screen says how many blocks of a phase are missing and where the next one goes. Without them the Anchor waits, but it
 still calls capsules.
 
-Each phase lists its parts below. A modpack may ask for more: the screen shows all of them.
+Each phase lists its parts below. A modpack may ask for more: the screen shows all of them. Some the Anchor may only have to
+see: they count, but stay in your inventory or in the hatch.
 
 It does not work in a world with a ceiling, such as the Nether.
 

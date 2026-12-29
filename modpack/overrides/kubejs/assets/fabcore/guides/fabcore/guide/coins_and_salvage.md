@@ -82,7 +82,8 @@ The weapons come in parts. You put them together yourself, which is also how you
 - **Hostile creatures** you kill sometimes carry a Common or an Uncommon bag. Creatures from a spawner do not.
 - **Creatures of the night**, zombies to pillagers, now and then carry a Trash Bag. The archive has classified the contents.
   The class is "trash". About one bag in seventeen was packed by somebody who did not look.
-- **Bosses** drop a Relic Collector Bag about every second time.
+- **Bosses** drop a Relic Collector Bag about every second time, and always 8 to 12
+  <ItemLink id="fargostalismans:abominable_energy" /> for the talismans.
 - **A <ItemLink id="mob_loot_bags:loot_bag_recycle_block" />** grinds what creatures leave behind, such as bones, rotten flesh,
   string or gunpowder. 64 points make a Common bag; most drops are worth one point, rarer ones up to six. A bag put into
   it becomes experience instead. If you own a farm for creatures, this is its purpose.

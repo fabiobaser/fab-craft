@@ -233,6 +233,38 @@ public class OrbitalAnchorGameTests {
         });
     }
 
+    /** A part the Anchor only has to see counts, but stays in the hatch or in the inventory. */
+    @GameTest(template = "gametest_empty", batch = "orbital_anchor_kept", timeoutTicks = 200)
+    public static void aPartToKeepIsNotTaken(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        MBDMultiblockMachine machine = build(helper, 40);
+        AnchorSettings real = AnchorSettings.get();
+        AnchorSettings.Phase p = real.phases().getFirst();
+        var beacon = net.minecraft.world.item.Items.BEACON;
+        AnchorSettings settings = new AnchorSettings(List.of(new AnchorSettings.Phase(p.name(),
+                List.of(new AnchorSettings.Delivery(List.of(beacon), 1, true)), p.energy(), p.minPower(), p.capsule(), p.landing(), p.ship())),
+                real.interval(), real.buffer(), real.landing());
+
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        OrbitalAnchor.deliverFrom(machine, player, settings);
+        helper.assertTrue(AnchorState.of(machine).delivered.isEmpty(), "Delivered out of an empty inventory");
+        player.getInventory().add(new ItemStack(beacon));
+        OrbitalAnchor.deliverFrom(machine, player, settings);
+        helper.assertValueEqual(AnchorState.of(machine).delivered.getOrDefault("minecraft:beacon", 0), 1, "Seen in the inventory");
+        helper.assertValueEqual(player.getInventory().countItem(beacon), 1, "Left in the inventory");
+
+        AnchorState state = AnchorState.of(machine);
+        state.delivered.clear();
+        state.save(machine);
+        var hatch = level.getCapability(Capabilities.ItemHandler.BLOCK, machine.getPos().east(), null);
+        helper.assertTrue(hatch != null, "The item hatch has no item handler");
+        hatch.insertItem(0, new ItemStack(beacon), false);
+        OrbitalAnchor.step(level, machine, settings);
+        helper.assertValueEqual(AnchorState.of(machine).delivered.getOrDefault("minecraft:beacon", 0), 1, "Seen in the hatch");
+        helper.assertValueEqual(hatch.getStackInSlot(0).getCount(), 1, "Left in the hatch");
+        helper.succeed();
+    }
+
     private static void open(GameTestHelper helper, AnchorState.Landed landed, BlockPos anchor, AnchorSettings.Accuracy landing, net.minecraft.world.item.Item component) {
         ServerLevel level = helper.getLevel();
         level.getChunk(landed.pos());

@@ -81,6 +81,11 @@ Concept with bosses, items and shortcuts: [artifact](https://claude.ai/artifact/
 - The trophy quests have an advancement task (`fabcraft:expedition/phase_1` to `4`), because an item task cannot ask for one of several items. The magic quests are linked from their own chapters. The quest Breeze Rod depends on a full set of armor.
 - Old worlds: finished phases and built controllers stay valid. A phase that is under way asks for the new parts and keeps its charge.
 - Checked on a dedicated server with the mods of the pack: recipe, removed recipes, deliveries, advancements and quests load.
+- Bosses need more reasons than one trophy each (the user, 2026-12-29). Agreed: upgrades that take boss materials, an optional chapter "The Hunt", and no further required trophies:
+  - Overclocking Hatch: Carminite. High-Current Energy Input Hatch: Fiery Ingot. Deep Scanner: one of the four Cataclysm items. Phase 3 of the Anchor practically needs the High-Current Hatch, so the Hydra or the Ur-Ghast is needed even if the Snow Queen gave the second trophy. Mystical Agriculture no longer makes fiery ingots and knightmetal (`expeditions.js`).
+  - The Hunt (`the_hunt.json`): the bosses of the Twilight Forest and Cataclysm, Wither and Ender Dragon. Item tasks, so that players of a server can pass a trophy round.
+- The last talisman of Fargo's Talismans, the Soul of Dimensions, is required (the user, 2026-12-29). Claude's choices, **Open**: the phase Landing asks for it, because it needs all of the pack and gives creative flight; the Anchor only looks at it (`"keep": true` in the settings) and one is enough for each Anchor. In all it takes 458 Abominable Energy, 281 Totems of Undying and 131 blocks of netherite.
+- Claude's choice, **Open**: bosses drop 8 to 12 Abominable Energy (`BOSS_ENERGY` in `loot_bags/bags.py`). Otherwise it takes about 230 chests of the mod's dungeon. Wither and dragon drop none, because they can be farmed.
 - **Open:** no boss has been seen or fought in the modpack yet, so whether the gear of each stage is enough is a guess.
 - **Open:** chests of the structures still hold iron and diamond gear, against the rule that gear comes from Forgeweave.
 

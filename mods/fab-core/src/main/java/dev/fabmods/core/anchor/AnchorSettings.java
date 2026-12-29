@@ -34,13 +34,20 @@ public record AnchorSettings(List<Phase> phases, int interval, int buffer, Landi
             ? com.mojang.serialization.DataResult.success(v)
             : com.mojang.serialization.DataResult.error(() -> "Must be positive: " + v));
 
-    /** Items the phase needs before it charges: {@code count} in all, of any of {@code items}. */
-    public record Delivery(List<Item> items, int count) {
+    /**
+     * Items the phase needs before it charges.
+     *
+     * @param items any of these
+     * @param count how many in all
+     * @param keep  the Anchor only has to see them and does not take them
+     */
+    public record Delivery(List<Item> items, int count, boolean keep) {
         private static final Codec<List<Item>> ONE_OR_MORE = Codec.withAlternative(
                 ExtraCodecs.nonEmptyList(BuiltInRegistries.ITEM.byNameCodec().listOf()), BuiltInRegistries.ITEM.byNameCodec(), List::of);
         static final Codec<Delivery> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ONE_OR_MORE.fieldOf("item").forGetter(Delivery::items),
-                ExtraCodecs.POSITIVE_INT.fieldOf("count").forGetter(Delivery::count)
+                ExtraCodecs.POSITIVE_INT.fieldOf("count").forGetter(Delivery::count),
+                Codec.BOOL.optionalFieldOf("keep", false).forGetter(Delivery::keep)
         ).apply(i, Delivery::new));
 
         /** The item that stands for them all. */

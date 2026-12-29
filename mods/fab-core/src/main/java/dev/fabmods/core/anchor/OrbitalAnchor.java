@@ -243,7 +243,7 @@ public final class OrbitalAnchor {
         return phase.deliveries().stream().allMatch(d -> missing(state, d) == 0);
     }
 
-    /** Takes what the phase still misses out of the input hatches (AE2 hatches too). */
+    /** Takes what the phase still misses out of the input hatches (AE2 hatches too). What is to be kept stays in them. */
     private static void takeItems(MBDMultiblockMachine controller, AnchorState state, AnchorSettings.Phase phase) {
         for (AnchorSettings.Delivery delivery : phase.deliveries()) {
             int missing = missing(state, delivery);
@@ -252,7 +252,7 @@ public final class OrbitalAnchor {
                 List<IRecipeHandler<?>> handlers = controller.getRecipeCapabilitiesProxy().get(io, ItemRecipeCapability.CAP);
                 for (IRecipeHandler<?> handler : handlers == null ? List.<IRecipeHandler<?>>of() : handlers) {
                     if (left != null && !left.isEmpty()) {
-                        left = handler.handleRecipe(IO.IN, null, left, null, false);
+                        left = handler.handleRecipe(IO.IN, null, left, null, delivery.keep());
                     }
                 }
             }
@@ -269,9 +269,12 @@ public final class OrbitalAnchor {
         }
     }
 
-    /** The Deliver button: takes what the phase still misses out of the player's inventory. */
+    /** The Deliver button: takes what the phase still misses out of the player's inventory, or only looks at what is to be kept. */
     public static void deliverFrom(MBDMachine machine, Player player) {
-        AnchorSettings settings = AnchorSettings.get();
+        deliverFrom(machine, player, AnchorSettings.get());
+    }
+
+    public static void deliverFrom(MBDMachine machine, Player player, @org.jetbrains.annotations.Nullable AnchorSettings settings) {
         AnchorState state = AnchorState.of(machine);
         if (settings == null || state.phase >= settings.phases().size()) {
             return;
@@ -282,7 +285,9 @@ public final class OrbitalAnchor {
                 ItemStack stack = player.getInventory().items.get(slot);
                 if (delivery.items().contains(stack.getItem())) {
                     int count = Math.min(missing, stack.getCount());
-                    stack.shrink(count);
+                    if (!delivery.keep()) {
+                        stack.shrink(count);
+                    }
                     deliver(state, delivery, count);
                     missing -= count;
                 }

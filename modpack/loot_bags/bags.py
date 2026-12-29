@@ -1371,7 +1371,10 @@ TRASH_MOBS = ['minecraft:entities/' + m for m in ('zombie', 'husk', 'drowned', '
                                                   'spider', 'cave_spider', 'creeper', 'witch', 'pillager')]
 # Bosses drop a Relic Collector Bag.
 BOSS_CHANCE = 0.5
+# Bosses also carry Abominable Energy for Fargo's Talismans, which otherwise is only in the chests of its dungeon.
+BOSS_ENERGY = '8-12'
 BOSSES = ['twilightforest:entities/' + b for b in ('naga', 'lich', 'minoshroom', 'hydra', 'ur_ghast', 'alpha_yeti', 'snow_queen')] \
-    + ['cataclysm:entities/' + b for b in ('netherite_monstrosity', 'ignis', 'ancient_remnant', 'maledictus')] \
+    + ['cataclysm:entities/' + b for b in ('netherite_monstrosity', 'ignis', 'ancient_remnant', 'maledictus', 'ender_guardian', 'the_harbinger',
+                                               'the_leviathan', 'scylla')] \
     + ['remnants:entities/' + b for b in ('gravebound_warden', 'forgotten_watcher', 'hollow_sovereign')] \
     + ['alexsmobs:entities/void_worm']

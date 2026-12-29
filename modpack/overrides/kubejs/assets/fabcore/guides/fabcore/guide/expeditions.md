@@ -17,12 +17,16 @@ item_ids:
   - remnant_bosses:crypt_sigil
   - remnant_bosses:watchers_eye
   - remnant_bosses:sovereigns_sigil
+  - twilightforest:carminite
+  - twilightforest:fiery_ingot
+  - fargostalismans:soul_of_dimensions
+  - fargostalismans:abominable_energy
 ---
 
 # Expeditions
 
 Some things no machine makes. They belong to creatures the archive has no entry for, and they have to be fetched.
-Five places in the factory ask for them, once each.
+Five places in the factory ask for them once each, and some upgrades every time.
 
 ## What is needed
 
@@ -37,6 +41,37 @@ Five places in the factory ask for them, once each.
 Each is needed once in a world. Where several are named, one is enough. The Anchor takes them like its other parts: press
 *Deliver*, or use an Item Input Hatch. Its screen shows the choices in turn.
 
+The Landing also wants to see the <ItemLink id="fargostalismans:soul_of_dimensions" />, the last talisman. The Anchor does
+**not** take it: put it into your inventory, not into a Curios slot, and press *Deliver*. One is enough for everybody who
+builds on the same Anchor. It is the longest piece of work in the pack, so start the talismans early; the quest chapter
+shows the way.
+
+## What the factory needs again and again
+
+These upgrades take a piece of a boss or of its place, each time you build one:
+
+| Upgrade | Material | From |
+|---|---|---|
+| <ItemLink id="fabcore:overclocking_hatch" /> | <ItemLink id="twilightforest:carminite" /> | creatures of the Dark Tower, and the Ur-Ghast |
+| <ItemLink id="fabcore:high_current_energy_input_hatch" /> | <ItemLink id="twilightforest:fiery_ingot" /> | an iron ingot and the blood of the Hydra or the tears of the Ur-Ghast |
+| <ItemLink id="fabores:deep_scanner" /> | <ItemLink id="cataclysm:monstrous_horn" />, <ItemLink id="cataclysm:ignitium_ingot" />, <ItemLink id="cataclysm:sandstorm_in_a_bottle" /> or <ItemLink id="cataclysm:cursium_ingot" /> | the bosses that Orbit Correction asks for |
+
+<RecipeFor id="fabcore:overclocking_hatch" />
+
+<RecipeFor id="fabcore:high_current_energy_input_hatch" />
+
+Crops do not grow fiery ingots or knightmetal here. Somebody has to go.
+
+## What else a boss carries
+
+- 8 to 12 <ItemLink id="fargostalismans:abominable_energy" />, which the talismans need in great numbers. Otherwise it only
+  lies in the chests of Fargo's Dungeon in the Nether, two in each. The Wither, the Ender Dragon and the Knight Phantoms
+  carry none.
+- A Relic Collector [Loot Bag](coins_and_salvage.md), about every second time.
+- Metal for Forgeweave: Fiery, Knightmetal, Ignitium and Cursium.
+
+The quest chapter *The Hunt* leads from the first portal to the last of them. It is optional.
+
 ## Where they are
 
 Health is without the bonus of a higher difficulty.
@@ -49,10 +84,17 @@ Health is without the bonus of a higher difficulty.
 | Hydra | 360 | Fire Swamp, Twilight Forest, after the labyrinth |
 | Ur-Ghast | 250 | Dark Tower, Twilight Forest, after the knights' stronghold |
 | Snow Queen | 200 | Aurora Palace, Twilight Forest, after the Alpha Yeti |
+| Minoshroom | 120 | Labyrinth below the swamp, Twilight Forest, after the Lich |
+| Knight Phantoms | 35 each | Goblin Knight Stronghold, Dark Forest, Twilight Forest, after the Lich |
+| Alpha Yeti | 200 | Yeti cave, Snowy Forest, Twilight Forest, after the Lich |
 | Netherite Monstrosity | 600 | Soul Black Smith, Nether |
 | Ignis | 450 | Burning Arena, Nether Wastes |
 | Ancient Remnant | 450 | Cursed Pyramid, desert |
 | Maledictus | 420 | Frosted Prison, Snowy Plains |
+| The Harbinger | 390 | Ancient Factory, below the ground |
+| Scylla | 390 | Acropolis, warm ocean |
+| Ender Guardian | 333 | Ruined Citadel, the End |
+| The Leviathan | 400 | Sunken City, deep ocean |
 | Gravebound Warden | 520 | Eclipsed Realm, called at an Ancient Altar |
 | Forgotten Watcher | 680 | Eclipsed Realm, called at an Ancient Altar |
 | Hollow Sovereign | 720 | Eclipsed Realm, called at an Ancient Altar |
@@ -60,6 +102,8 @@ Health is without the bonus of a higher difficulty.
 - **Twilight Forest:** throw a diamond into a pool of 2 × 2 water with flowers around it.
 - **Nether, desert and snow:** an eye flies towards the place when you throw it: <ItemLink id="cataclysm:monstrous_eye" />,
   <ItemLink id="cataclysm:flame_eye" />, <ItemLink id="cataclysm:desert_eye" /> and <ItemLink id="cataclysm:cursed_eye" />, in the order of the table.
+- **The other four of Cataclysm:** <ItemLink id="cataclysm:mech_eye" /> for the Harbinger, <ItemLink id="cataclysm:storm_eye" /> for Scylla,
+  <ItemLink id="cataclysm:void_eye" /> for the Ender Guardian and <ItemLink id="cataclysm:abyss_eye" /> for the Leviathan.
 - **Eclipsed Realm:** build a <ItemLink id="remnant_bosses:eclipse_waygate" /> and use an <ItemLink id="remnant_bosses:eclipse_shard" /> on it.
 
 ## What to wear

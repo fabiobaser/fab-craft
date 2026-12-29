@@ -197,6 +197,7 @@ theme (`minecraft:custom_data`), a name and a model number; the theme picks its 
   Builder Bag), but only on a quest that gives no stage bag.
 - **Drops** are in `config/mob_loot_bags/drops.json`: 4%, only Common and Uncommon, none from spawners. The mod's own boss
   bags, pity and special bags are off, because they would give high tiers early.
+- **Bosses** (`BOSSES`) also drop Abominable Energy for Fargo's Talismans (`BOSS_ENERGY`).
 - **Trash Bag:** junk for fun, with a 6% chance of something good. Common night creatures drop it at 6% when a player kills
   them, through a loot modifier, because the mod can only drop its tiers. No recipe uses it.
 - **Loot Recycler:** 64 points of mob drops make a Common bag (`config/mob_loot_bags/machines.json`). Wheat seeds count
