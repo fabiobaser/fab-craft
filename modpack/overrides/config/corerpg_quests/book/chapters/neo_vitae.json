@@ -1,0 +1,1263 @@
+{
+  "id": "neo_vitae",
+  "title": "Neo Vitae",
+  "icon": "neovitae:ara_vitae",
+  "subtitle": [
+    "Blood as a resource"
+  ],
+  "group": "5c694180dfccd486",
+  "quests": [
+    {
+      "id": "77c3e95f7be04025",
+      "title": "Neo Vitae",
+      "icon": "neovitae:guide_book",
+      "subtitle": "A price in blood",
+      "description": [
+        "The medical files know blood as a means of transport for oxygen. The people who wrote this book saw a source of energy in it.",
+        "",
+        "Neo Vitae turns life into &eEssentia Vitae&r, short EV. An altar stores it, an orb connects you to it, and sigils and rituals use it. Craft the guide from a book and four redstone. It holds the building plans of all altars and rituals.",
+        "",
+        "&eNote:&r this information is not from the archive. It was reconstructed from sensor scans and may contain errors."
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "tasks": [
+        {
+          "id": "7aea450ca5938210",
+          "type": "item",
+          "item": "neovitae:guide_book"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "20ad96abd00baa52",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 8
+        },
+        {
+          "id": "1a15a143fe9fd890",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "3914b032ff21cdbb",
+      "title": "Ara Vitae",
+      "subtitle": "The altar",
+      "description": [
+        "Deepslate, gold and a furnace. The archive finds nothing remarkable in the parts, only in the result.",
+        "",
+        "Craft the &eAra Vitae&r and give it a place with much free space on all sides and below. It will grow over the whole chapter."
+      ],
+      "x": 2,
+      "dependencies": [
+        "77c3e95f7be04025"
+      ],
+      "tasks": [
+        {
+          "id": "5b9c847cf7be320d",
+          "type": "item",
+          "item": "neovitae:ara_vitae"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "47fc6a0b26aa672a",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "5df294c62097cf21",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "675e10b33885eea7",
+      "title": "Novicius Orb of Vitae",
+      "subtitle": "Your own blood first",
+      "description": [
+        "Put a diamond on the altar and stay within four blocks. It needs 2,000 EV and takes them from you, half a heart at a time.",
+        "",
+        "&cBring food.&r The altar stops before it kills you, but it leaves you weak. Use the finished &eNovicius Orb&r once to bind it to yourself.",
+        "",
+        "From now on, using the orb near the altar fills the basin with your blood."
+      ],
+      "x": 4,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "3914b032ff21cdbb"
+      ],
+      "tasks": [
+        {
+          "id": "5e6bfc3638516a74",
+          "type": "item",
+          "item": "neovitae:blood_orb_weak"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "337b340ba02318f6",
+          "type": "item",
+          "item": "minecraft:cooked_beef",
+          "count": 8
+        },
+        {
+          "id": "3342f1540c02e9cc",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "3d25e731b7c6d72d",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 1,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.magic_novice\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "68a9134b67f6099a",
+      "title": "Tabula Rasa",
+      "subtitle": "The first tablet",
+      "description": [
+        "The term is Latin and means a wiped tablet. In this case it is meant literally.",
+        "",
+        "Lay deepslate on the altar and give it 1,000 EV. The &eTabula Rasa&r is part of nearly every device. Take it off in time, because a stronger altar goes on to the next tablet."
+      ],
+      "x": 6,
+      "dependencies": [
+        "675e10b33885eea7"
+      ],
+      "tasks": [
+        {
+          "id": "713e6d54fa3ded6d",
+          "type": "item",
+          "item": "neovitae:tabula_rasa",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "11c059d7fd4e5301",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "753718f5609e05e6",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "28d805f41641655d",
+      "title": "Incense Altar",
+      "subtitle": "More from every offering",
+      "description": [
+        "A calm patient bleeds better. The archive does not judge the method.",
+        "",
+        "Build the &eIncense Altar&r on a platform of three by three blocks and add paths and plants around it. If you stay near it for a while, your next offering gives much more EV. It also costs you nearly all your health."
+      ],
+      "x": 6,
+      "y": -2,
+      "dependencies": [
+        "675e10b33885eea7"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7a29637c79b26268",
+          "type": "item",
+          "item": "neovitae:incense_altar"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4720576c86806a84",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "1ba3840616fc2a51",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "398b2ea09e33085e",
+      "title": "Tabula Vitae",
+      "subtitle": "The alchemy table",
+      "description": [
+        "A laboratory in one block. The &eTabula Vitae&r makes reagents, coatings and useful basic materials.",
+        "",
+        "Your bound orb goes into the slot on the right, and the table takes its EV from your reserve. To fill this reserve, put the orb on an altar with EV in it."
+      ],
+      "x": 8,
+      "y": -2,
+      "dependencies": [
+        "68a9134b67f6099a"
+      ],
+      "tasks": [
+        {
+          "id": "7103d4f76919ba94",
+          "type": "item",
+          "item": "neovitae:tabula_vitae"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1724bb4a391afdc7",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "15356da43649f4ad",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "79c54c437efbc073",
+      "title": "Altar of Tier 1",
+      "subtitle": "Eight runes",
+      "description": [
+        "The altar works better in a frame. Place eight &eBlank Runes&r in a ring around the block directly below it.",
+        "",
+        "The altar is now tier 1 and accepts stronger recipes. The guide shows the plan of every tier. You can replace blank runes with better ones at any time."
+      ],
+      "x": 8,
+      "dependencies": [
+        "68a9134b67f6099a"
+      ],
+      "tasks": [
+        {
+          "id": "12df92e277e6d199",
+          "type": "item",
+          "item": "neovitae:rune_blank",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "22ef17466b3ac190",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "310ad11dd0b0da72",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "3d3e7ae702b70ae8",
+      "title": "Discipulus Orb of Vitae",
+      "subtitle": "A redstone block",
+      "description": [
+        "A larger vessel for the same procedure. Lay a block of redstone on the altar of tier 1 and supply 5,000 EV.",
+        "",
+        "The &eDiscipulus Orb&r holds more and unlocks more recipes on the Tabula Vitae. Remember to bind it."
+      ],
+      "x": 10,
+      "dependencies": [
+        "79c54c437efbc073"
+      ],
+      "tasks": [
+        {
+          "id": "2c3f94345743f5e4",
+          "type": "item",
+          "item": "neovitae:blood_orb_apprentice"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "706941d06886fd3b",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "5f062b80a8b57e3a",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "3aeb4174e3add78f",
+      "title": "Arcane Scribe Tool",
+      "subtitle": "Draw a circle",
+      "description": [
+        "Chalk with a purpose. Make the &eArcane Scribe Tool&r on the Tabula Vitae from redstone, white dye, gunpowder and coal.",
+        "",
+        "Use it on the ground to draw an &eAlchemy Array&r. Then add two items one after the other. The first decides the pattern, the second starts it."
+      ],
+      "x": 12,
+      "y": -2,
+      "dependencies": [
+        "398b2ea09e33085e",
+        "3d3e7ae702b70ae8"
+      ],
+      "tasks": [
+        {
+          "id": "6ea4743f12d60842",
+          "type": "item",
+          "item": "neovitae:arcane_scribe_tool"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "169679539e4dd7be",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "5bd7d00c1ed4ac83",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "52544f720ec825ab",
+      "title": "Divination Sigil",
+      "subtitle": "Read the altar",
+      "description": [
+        "Finally an instrument. The archive had been waiting for one.",
+        "",
+        "Draw an array, add redstone and then a Tabula Rasa. Use the &eDivination Sigil&r on the altar to see its tier and its EV. Used in the air, it shows the reserve in your network."
+      ],
+      "x": 14,
+      "y": -2,
+      "dependencies": [
+        "3aeb4174e3add78f"
+      ],
+      "tasks": [
+        {
+          "id": "3230413a79ca0c6e",
+          "type": "item",
+          "item": "neovitae:sigil_divination"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4b2503253e58c60d",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "755e96c096a2a2c5",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "1c8d8a6efd4207d3",
+      "title": "Water Sigil",
+      "subtitle": "A spring in your pocket",
+      "description": [
+        "Water from nothing, or more precisely from you. Make Reagent Water on the Tabula Vitae and complete it with a Tabula Rasa in an array.",
+        "",
+        "Each use costs a little EV. &cIf your reserve is empty, the sigil takes your health instead.&r Sigils for lava, air, light and much more work the same way."
+      ],
+      "x": 16,
+      "y": -2,
+      "dependencies": [
+        "52544f720ec825ab"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1dc4182bb297da2b",
+          "type": "item",
+          "item": "neovitae:sigil_water"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4fea1ba217abac41",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "3579710aa6bd1a79",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "49f88462131ea111",
+      "title": "Throwing Dagger",
+      "subtitle": "Mark, then kill",
+      "description": [
+        "Besides blood, the scans show a second substance that only hostile creatures release. The book calls it &eSpiritus&r.",
+        "",
+        "Make &eThrowing Daggers&r on the Tabula Vitae from two iron ingots and string. Hit a monster with one and kill it within a minute. It leaves raw Spiritus behind."
+      ],
+      "x": 10,
+      "y": 2,
+      "dependencies": [
+        "398b2ea09e33085e",
+        "3d3e7ae702b70ae8"
+      ],
+      "tasks": [
+        {
+          "id": "400a3bb2e04e7437",
+          "type": "item",
+          "item": "neovitae:throwing_dagger",
+          "count": 16
+        },
+        {
+          "id": "3f3717ca2ca97eed",
+          "type": "advancement",
+          "title": "Throwing Dagger",
+          "advancement": "neovitae:neovitae/spiritus"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "47c02ae4179c190b",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "79ab00e1ac903818",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "3cb6e1d6a6558caf",
+      "title": "Hellfire Forge",
+      "subtitle": "Crafting with Spiritus",
+      "description": [
+        "A forge without a fire, in spite of its name. Build the &eHellfire Forge&r from deepslate, iron and a Tabula Rasa.",
+        "",
+        "Use your first Spiritus to make a &ePetty Spiritus Gem&r from redstone, gold, glass and lapis. Carry the gem with you: it collects Spiritus and feeds the forge."
+      ],
+      "x": 14,
+      "y": 2,
+      "dependencies": [
+        "49f88462131ea111"
+      ],
+      "tasks": [
+        {
+          "id": "77bb1a471245d1b7",
+          "type": "item",
+          "item": "neovitae:hellfire_forge"
+        },
+        {
+          "id": "647401a23d45b1a9",
+          "type": "item",
+          "item": "neovitae:spiritus_gem_petty"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5560e7584d3fbfa8",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "348228ea2199d501",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "6fd1b0a2c7fff369",
+      "title": "Lesser Spiritus Gem",
+      "subtitle": "More room",
+      "description": [
+        "Sixty-four units are soon full. The &eLesser Spiritus Gem&r holds 256.",
+        "",
+        "Put the Petty Gem, a diamond, a redstone block and a lapis block into the forge. You need 60 Spiritus to begin, of which 20 are used."
+      ],
+      "x": 16,
+      "y": 2,
+      "dependencies": [
+        "3cb6e1d6a6558caf"
+      ],
+      "tasks": [
+        {
+          "id": "4ac6f85aa6af2352",
+          "type": "item",
+          "item": "neovitae:spiritus_gem_lesser"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3eb726eae8a660e4",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "32365100acbf1158",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "4f01cc319eb2971b",
+      "title": "Sentient Sword",
+      "subtitle": "It feeds itself",
+      "description": [
+        "The archive advises against weapons with their own interests. This one collects Spiritus with every kill and grows stronger with your supply.",
+        "",
+        "The forge turns an &eIron Sword&r and a Petty Gem into it. You cannot craft that sword here, so look in chests, on monsters or with villagers."
+      ],
+      "x": 16,
+      "y": 3.5,
+      "dependencies": [
+        "3cb6e1d6a6558caf"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4c3d1d63a6dbf8d3",
+          "type": "item",
+          "item": "neovitae:sentient_sword"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "60a41365933023ac",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "15ba198509b42c1d",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "606397fd7d7cfc37",
+      "title": "Blood Mending",
+      "subtitle": "Repair by vein",
+      "description": [
+        "Maintenance that you pay for personally. With &eBlood Mending&r, an item repairs itself with EV from your network while you carry a bound orb.",
+        "",
+        "Put the item in the forge with a Tabula Robur, lapis and nether wart. You need a gem with at least 400 Spiritus, so a Common Gem or better."
+      ],
+      "x": 18,
+      "y": 3.5,
+      "dependencies": [
+        "6fd1b0a2c7fff369"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "13a14e06b64b494b",
+          "type": "advancement",
+          "title": "Blood Mending",
+          "advancement": "neovitae:neovitae/blood_mending"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "540f3e7a3b0627c1",
+          "type": "xp",
+          "xp": 60
+        },
+        {
+          "id": "74631a21570f76de",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "4f9d31346db1bf25",
+      "title": "Tabula Robur",
+      "subtitle": "The second tablet",
+      "description": [
+        "The same stone, a little darker. An altar of tier 1 turns a Tabula Rasa into a &eTabula Robur&r for 2,000 EV.",
+        "",
+        "It is needed for better runes and for ritual stones."
+      ],
+      "x": 12,
+      "dependencies": [
+        "3d3e7ae702b70ae8"
+      ],
+      "tasks": [
+        {
+          "id": "2006b0eabf69b5e1",
+          "type": "item",
+          "item": "neovitae:tabula_robur",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "24081a0ad8b8fd79",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "1cc659f9367944b5",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "155eb657459ea033",
+      "title": "Better Runes",
+      "subtitle": "Speed and sacrifice",
+      "description": [
+        "Optimisation, at last. The &eSpeed Rune&r makes the altar work faster, and the &eRune of Self Sacrifice&r gives you more EV for the same blood.",
+        "",
+        "Exchange blank runes on the four straight sides first, because the corners only count from tier 2. There are also runes for capacity and for sacrificed creatures."
+      ],
+      "x": 14,
+      "dependencies": [
+        "4f9d31346db1bf25"
+      ],
+      "tasks": [
+        {
+          "id": "3ee236fcd727d778",
+          "type": "item",
+          "item": "neovitae:rune_speed",
+          "count": 2
+        },
+        {
+          "id": "135be8ce57b534ce",
+          "type": "item",
+          "item": "neovitae:rune_sacrifice_self",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3b43db630ccce2b1",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "54dd57e7a1ddae69",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "68f891d377bb7413",
+      "title": "Altar of Tier 2",
+      "subtitle": "Veneficus Orb of Vitae",
+      "description": [
+        "The construction site grows. Tier 2 needs a second ring of 16 runes one block lower, and four pillars with &eBlood Stained Glass&r on top.",
+        "",
+        "Then lay a gold block on the altar and supply 25,000 EV. With the &eVeneficus Orb&r the rituals begin."
+      ],
+      "x": 16,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "155eb657459ea033"
+      ],
+      "tasks": [
+        {
+          "id": "4fa3380e37cbf719",
+          "type": "item",
+          "item": "neovitae:blood_orb_magician"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5a88cdd39c44f488",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "53374d7406482dbc",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "3d17ab21eebe6352",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 1,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.magic_novice\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2bded19b09be46a2",
+      "title": "Tabula Animata",
+      "subtitle": "It seems to move",
+      "description": [
+        "The sensors report a weak pulse in the stone. The archive has checked the sensors.",
+        "",
+        "An altar of tier 2 makes the &eTabula Animata&r from a Tabula Robur for 5,000 EV."
+      ],
+      "x": 18,
+      "y": -2,
+      "dependencies": [
+        "68f891d377bb7413"
+      ],
+      "tasks": [
+        {
+          "id": "2b611c0ba988d5a3",
+          "type": "item",
+          "item": "neovitae:tabula_animata",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "524475369053eb52",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "7b805cf93f94dfd8",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "1b5221751ccf98a7",
+      "title": "Athanor",
+      "subtitle": "Alchemy on a larger scale",
+      "description": [
+        "The alchemists of the old world knew an oven by this name. Theirs burned for weeks and never made gold.",
+        "",
+        "The &eAthanor&r works with exchangeable tools. It refines ores, takes items apart and moves enchantments from an item to a book. You will need it for the next altar."
+      ],
+      "x": 20,
+      "y": -2,
+      "dependencies": [
+        "2bded19b09be46a2"
+      ],
+      "tasks": [
+        {
+          "id": "78b9dd6d762b74df",
+          "type": "item",
+          "item": "neovitae:athanor"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1489e61bd4c22762",
+          "type": "xp",
+          "xp": 60
+        },
+        {
+          "id": "3c9c5846acaf7ac1",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "19278c2259bfbd82",
+      "title": "Teleposer",
+      "subtitle": "Two places, exchanged",
+      "description": [
+        "The archive knows many theories on this and no working device. Until now.",
+        "",
+        "A &eTeleposer&r swaps the blocks and creatures above it with those above a second one. Bind a Teleposition Focus to the target, put it in and give a redstone signal."
+      ],
+      "x": 18,
+      "y": 2,
+      "dependencies": [
+        "68f891d377bb7413"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "18475486e25aee0d",
+          "type": "item",
+          "item": "neovitae:teleposer"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "597c8f4d36a16b6e",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "18538159c74c3d49",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "676f6817ae78cde4",
+      "title": "Ritual Diviner",
+      "subtitle": "Plans for a circle",
+      "description": [
+        "A ritual is a circuit made of stone. The centre is the &eMaster Ritual Stone&r, and around it lie Ritual Stones.",
+        "",
+        "Craft the &eRitual Diviner&r from four elemental scribe tools and diamonds. Choose a ritual in the air, then use the Diviner on the centre: it places the stones from your inventory."
+      ],
+      "x": 18,
+      "dependencies": [
+        "68f891d377bb7413"
+      ],
+      "tasks": [
+        {
+          "id": "1727ae1c8ed54498",
+          "type": "item",
+          "item": "neovitae:ritual_diviner"
+        },
+        {
+          "id": "4720cc3c6bd361b9",
+          "type": "item",
+          "item": "neovitae:master_ritual_stone"
+        },
+        {
+          "id": "5e6feddccaedac83",
+          "type": "item",
+          "item": "neovitae:ritual_stone",
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1acb1e2f7f7caf08",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "522fbc02c35bcf26",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "1403354a27d3678e",
+      "title": "Ritual Awakening",
+      "subtitle": "The circle closes",
+      "description": [
+        "Make a &eLava Crystal&r and turn it into a &eWeak Activation Crystal&r on the altar. Bind it to yourself and use it on the Master Ritual Stone.",
+        "",
+        "Begin with something simple such as the ritual for water. Rituals use EV from your network, so fill it first.",
+        "",
+        "If nothing happens, look for a missing stone or a block in the way."
+      ],
+      "x": 20,
+      "size": 1.25,
+      "dependencies": [
+        "676f6817ae78cde4"
+      ],
+      "tasks": [
+        {
+          "id": "1af2b8ddb9b8c65e",
+          "type": "item",
+          "item": "neovitae:activation_crystal_weak"
+        },
+        {
+          "id": "1a50f5d5b2aae132",
+          "type": "advancement",
+          "title": "Ritual Awakening",
+          "advancement": "neovitae:neovitae/first_ritual"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "15cd84963c1778d6",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "18c9bdefd983568f",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "1bedfe38f60e8ab4",
+      "title": "Well of Suffering",
+      "subtitle": "A source that is not you",
+      "description": [
+        "The archive records this ritual without comment. The &eWell of Suffering&r hurts the creatures around it and sends their life to an altar nearby.",
+        "",
+        "Build it beside a place where monsters appear. &eRunes of Sacrifice&r in the altar increase the yield. Later altars need so much EV that you will hardly manage without it."
+      ],
+      "x": 28,
+      "y": 2,
+      "dependencies": [
+        "259315d861baec6c"
+      ],
+      "tasks": [
+        {
+          "id": "43ddbc6901fd1db3",
+          "type": "advancement",
+          "title": "Well of Suffering",
+          "advancement": "neovitae:neovitae/well_of_suffering"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "54d9997dda715bf5",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "16d7a6fee9b8def9",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "65dd242ab38e602d",
+      "title": "The Edge of the Demon Realm",
+      "subtitle": "A door that was closed",
+      "description": [
+        "The scans end at this circle. Behind it lies a place without coordinates.",
+        "",
+        "The ritual &eBreaching the Edge of Demon Realm&r leaves a pillar that takes you to another dimension. Look for &eSimple Dungeon Keys&r in the chest at the entrance, because they open the seals.",
+        "",
+        "&cBring good armour, food and light&r, mark the pillar that leads back, and take home every &eWeak Tau&r you find."
+      ],
+      "x": 22,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "1403354a27d3678e",
+        "6fd1b0a2c7fff369"
+      ],
+      "tasks": [
+        {
+          "id": "1fb6c7778b1f5dde",
+          "type": "advancement",
+          "title": "The Edge of the Demon Realm",
+          "advancement": "neovitae:neovitae/edge_of_hidden_realm"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "37aec1b6a47a08c7",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "7da571aaccb64a8a",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "57595689d917cad8",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 2,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.magic_adept\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "142d96cd28341ae7",
+      "title": "Weak Blood Shard",
+      "subtitle": "From a plant that drinks",
+      "description": [
+        "The botanical files have no plant that lives on blood. The scans have one: the Tau from the other dimension.",
+        "",
+        "Plant Weak Tau at home and let it grow while creatures stand on it. Some of it turns into &eStrong Tau&r. Put that into the Athanor with a &ePrimitive Hydration Cell&r and Essentia Vitae to get a &eWeak Blood Shard&r."
+      ],
+      "x": 24,
+      "dependencies": [
+        "1b5221751ccf98a7",
+        "65dd242ab38e602d"
+      ],
+      "tasks": [
+        {
+          "id": "23a40e97e454ff36",
+          "type": "item",
+          "item": "neovitae:weak_blood_shard",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "27a1dad07193a676",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "58534c3b9636d921",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "259315d861baec6c",
+      "title": "Ritual Diviner [Tenebrae]",
+      "subtitle": "The dark runes",
+      "description": [
+        "Some circles need runes that the first Diviner cannot write. The archive recorded the signs and did not translate them.",
+        "",
+        "Lay a block of coal on the altar of tier 3 for a &eTenebrae Scribe Tool&r. Two of them, two Tabula Spiritus and your Diviner make the &eRitual Diviner [Tenebrae]&r. The larger rituals are now open to you."
+      ],
+      "x": 28,
+      "dependencies": [
+        "5b48e77405bf9122"
+      ],
+      "tasks": [
+        {
+          "id": "1f6b4ad985e342ca",
+          "type": "item",
+          "item": "neovitae:ritual_diviner_tenebrae"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "44ae3539941656bb",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "555ef62d22cf4eca",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "5b48e77405bf9122",
+      "title": "Altar of Tier 3",
+      "subtitle": "Magus Orb of Vitae",
+      "description": [
+        "The outline can now be seen from a distance. Tier 3 needs 28 more runes and four corner stones of &eBloodstone Bricks&r.",
+        "",
+        "Lay a &eWeak Blood Shard&r on the finished altar and supply 40,000 EV to get the &eMagus Orb&r. This altar also makes the next tablet, the Tabula Spiritus."
+      ],
+      "x": 26,
+      "dependencies": [
+        "142d96cd28341ae7"
+      ],
+      "tasks": [
+        {
+          "id": "668d5f57066a2e85",
+          "type": "item",
+          "item": "neovitae:blood_orb_master"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7c0a53207762ef38",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "7e07c59a23d9993c",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "776214022dc1495a",
+      "title": "Demonite",
+      "subtitle": "An ore from the other side",
+      "description": [
+        "No planet in the catalogue has this ore, and strictly speaking this one does not have it either.",
+        "",
+        "Demonite lies in the mines of the deeper dungeon, which you reach with the ritual &eHighway to Hell&r. A &eMine Entrance Key&r opens the mines. Smelt Raw Demonite to &eHellforged Ingots&r. You need whole blocks of them."
+      ],
+      "x": 30,
+      "dependencies": [
+        "259315d861baec6c"
+      ],
+      "tasks": [
+        {
+          "id": "3975c788d5636cc9",
+          "type": "advancement",
+          "title": "Demonite",
+          "advancement": "neovitae:neovitae/demonite"
+        },
+        {
+          "id": "17cfee2b6dd16047",
+          "type": "item",
+          "item": "neovitae:ingot_hellforged",
+          "count": 9
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3b9eac14ecd77924",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "54cd01b37f0a284d",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "18adad1f512df1c4",
+      "title": "Altar of Tier 4",
+      "subtitle": "Dominus Orb of Vitae",
+      "description": [
+        "Another 48 runes, and a &eHellforged Block&r outside each of the four sides. The altar is now larger than most cabins on the ship.",
+        "",
+        "Lay one more Hellforged Block on it and supply 80,000 EV for the &eDominus Orb&r. Tier 4 also makes the last tablet, the Tabula Aetherea."
+      ],
+      "x": 32,
+      "dependencies": [
+        "776214022dc1495a"
+      ],
+      "tasks": [
+        {
+          "id": "6e0edd24d5a28438",
+          "type": "item",
+          "item": "neovitae:blood_orb_archmage"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4729274bccf0c6e6",
+          "type": "xp",
+          "xp": 250
+        },
+        {
+          "id": "3ef5259cfdb9e6ea",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "128c6a95ad877c23",
+      "title": "Sentient Armor",
+      "subtitle": "A suit that learns",
+      "description": [
+        "It listens, it learns, and it takes its energy from the wearer. The archive would not have approved this suit.",
+        "",
+        "Draw an array, add &eReagent Binding&r and then a piece of iron armour. You cannot craft iron armour here, so take what you find in chests, on monsters or with villagers.",
+        "",
+        "Wear the whole set. The chestplate stores the skills it learns from what you do."
+      ],
+      "x": 26,
+      "y": -2,
+      "dependencies": [
+        "5b48e77405bf9122"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "47c7c8cab7578d0d",
+          "type": "advancement",
+          "title": "Sentient Armor",
+          "advancement": "neovitae:neovitae/sentient_armor"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "144280c5dfbaa0f8",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "51f2f1035226fb04",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "2264f1e15e8b2f11",
+      "title": "Divinus Orb of Vitae",
+      "subtitle": "The last altar",
+      "description": [
+        "72 more runes and four &eCrystal Clusters&r complete the altar. A cluster needs a nether star, sculk, a Weak Blood Shard, a Tabula Aetherea and very much Spiritus.",
+        "",
+        "One more cluster and 200,000 EV become the &6Divinus Orb of Vitae&r. The medical files calculate this as about a thousand hearts. The archive has decided not to add it to yours."
+      ],
+      "x": 34,
+      "shape": "hexagon",
+      "size": 2,
+      "dependencies": [
+        "18adad1f512df1c4"
+      ],
+      "tasks": [
+        {
+          "id": "1352a68cad945b58",
+          "type": "item",
+          "item": "neovitae:blood_orb_transcendent"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "38b33e9c329d617f",
+          "type": "xp",
+          "xp": 500
+        },
+        {
+          "id": "7823cbd41696932c",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "1cf08b808cbd177f",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 3,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.magic_master\"}"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "images": []
+}

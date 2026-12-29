@@ -1,0 +1,1154 @@
+{
+  "id": "stage_3_iron",
+  "title": "Stage 3: Iron",
+  "icon": "fabcore:hammer_mill",
+  "subtitle": [
+    "From bloom to ingot"
+  ],
+  "group": "1dfb26784c8484f1",
+  "quests": [
+    {
+      "id": "5025f622ae9f97e5",
+      "title": "Iron",
+      "icon": "minecraft:iron_ingot",
+      "subtitle": "The third tech stage",
+      "description": [
+        "Iron is everywhere and gives itself up to no one. It cannot be melted in a charcoal fire, so it is reduced to a solid, spongy &ebloom&r and then forged.",
+        "",
+        "The ore is ground in the &eEdge Runner Mill&r and roasted in the &eRoasting Kiln&r. The &eLime Kiln&r burns calcite into quicklime, the flux that takes up the waste rock. The &eBloomery&r turns roasted ore and quicklime into an iron bloom, and the &6Hammer Mill&r, the gate machine of this stage, forges it into iron.",
+        "",
+        "{\"text\":\"» Guide: Iron\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/iron.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": -3,
+      "shape": "circle",
+      "size": 1.5,
+      "dependencies": [
+        "32f5cf2015250d88"
+      ],
+      "tasks": [
+        {
+          "id": "6d05d4f35c8139bc",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5682a28018aba02a",
+          "type": "item",
+          "item": "minecraft:charcoal",
+          "count": 16
+        },
+        {
+          "id": "74e5fe5254c13a40",
+          "type": "fabcore:coins",
+          "coins": 12
+        }
+      ]
+    },
+    {
+      "id": "728aa9aa9e48008b",
+      "subtitle": "Clusters → ground ore",
+      "description": [
+        "Two stone wheels run in a circle and weigh more than any argument the ore could have.",
+        "",
+        "The Edge Runner Mill rolls heavy stone wheels over the ore. It is 3 × 2 × 3 blocks: a bottom layer of 9 stone bricks with the controller in the middle of the front row, and the rotation input in the centre of the top layer. It turns with Create rotation.",
+        "",
+        "Now the iron clusters from stage 1 have a purpose.",
+        "",
+        "{\"text\":\"» Guide: Edge Runner Mill\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/edge_runner_mill.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "y": -1.5,
+      "dependencies": [
+        "5025f622ae9f97e5"
+      ],
+      "tasks": [
+        {
+          "id": "6240b5c10fda066d",
+          "type": "item",
+          "item": "fabcore:edge_runner_mill"
+        },
+        {
+          "id": "5d9e1dcb4f9a9212",
+          "type": "advancement",
+          "title": "Build the Edge Runner Mill",
+          "advancement": "fabcore:machine/edge_runner_mill"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1f53cdcce356b2ef",
+          "type": "item",
+          "item": "minecraft:stone_bricks",
+          "count": 16
+        },
+        {
+          "id": "536f9b2a0c92a4a4",
+          "type": "fabcore:coins",
+          "coins": 24
+        },
+        {
+          "id": "3ce84736fbc973a2",
+          "type": "item",
+          "item": "mob_loot_bags:uncommonlootbag"
+        }
+      ]
+    },
+    {
+      "id": "6b75ca5d29c596ea",
+      "subtitle": "Edge Runner Mill: cluster → ground ore",
+      "description": [
+        "The finer the ore, the more of it the fire can reach.",
+        "",
+        "An iron cluster grinds into &eGround Iron Ore&r in 5 seconds, with a 25 % chance of a second one.",
+        "",
+        "Do not put it into the Bloomery yet. It has to be roasted first.",
+        "",
+        "{\"text\":\"» Guide: Iron\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/iron.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2,
+      "y": -1.5,
+      "dependencies": [
+        "728aa9aa9e48008b",
+        "5b190802a6db14de"
+      ],
+      "tasks": [
+        {
+          "id": "10c7e9bb89b54853",
+          "type": "item",
+          "item": "fabcore:ground_iron_ore",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "622a8f776410a703",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "546d4d772d24b66d",
+          "type": "fabcore:coins",
+          "coins": 12
+        }
+      ]
+    },
+    {
+      "id": "66b3fa9721164fc8",
+      "subtitle": "Ground ore → roasted ore",
+      "description": [
+        "Roasting is a fire that does not try to melt anything. It only drives out what would ruin the iron later.",
+        "",
+        "The Roasting Kiln is 3 × 2 × 3 blocks of stone bricks; the middle block of the top layer may be anything. It burns charcoal.",
+        "",
+        "It burns the same charcoal as the Clay Kiln.",
+        "",
+        "{\"text\":\"» Guide: Roasting Kiln\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/roasting_kiln.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 4,
+      "y": -1.5,
+      "dependencies": [
+        "6b75ca5d29c596ea"
+      ],
+      "tasks": [
+        {
+          "id": "058d502e32c3d3c7",
+          "type": "item",
+          "item": "fabcore:roasting_kiln"
+        },
+        {
+          "id": "7ff57edb7d6febfd",
+          "type": "advancement",
+          "title": "Build the Roasting Kiln",
+          "advancement": "fabcore:machine/roasting_kiln"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "06d8b45590f667b5",
+          "type": "item",
+          "item": "minecraft:charcoal",
+          "count": 16
+        },
+        {
+          "id": "3f7ccba6d0fdc4b9",
+          "type": "fabcore:coins",
+          "coins": 24
+        },
+        {
+          "id": "7a6c93454d4b2f1c",
+          "type": "item",
+          "item": "mob_loot_bags:uncommonlootbag"
+        }
+      ]
+    },
+    {
+      "id": "11bbf187a439a8a0",
+      "subtitle": "Roasting Kiln: ground → roasted",
+      "description": [
+        "The smell is sulfur, and it is better in the air than in your iron.",
+        "",
+        "Roasting drives water and sulfur out of the ore: Ground Iron Ore becomes &eRoasted Iron Ore&r in 8 seconds.",
+        "",
+        "The Bloomery takes two of these at a time. Next you need lime for it.",
+        "",
+        "{\"text\":\"» Guide: Iron\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/iron.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 6,
+      "y": -1.5,
+      "dependencies": [
+        "66b3fa9721164fc8"
+      ],
+      "tasks": [
+        {
+          "id": "7d15fb5c095c8abc",
+          "type": "item",
+          "item": "fabcore:roasted_iron_ore",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "20cd06dd1fa2659c",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "7720b08d0c79ba33",
+          "type": "fabcore:coins",
+          "coins": 12
+        }
+      ]
+    },
+    {
+      "id": "487a44b3e3656653",
+      "subtitle": "Limestone for the flux",
+      "description": [
+        "Limestone is made of shells and skeletons that sank to the bottom of a sea. The archive cannot say whose sea it was here.",
+        "",
+        "&eCalcite&r is limestone. Find it around amethyst geodes, or cut it from other stone with the Create stonecutting recipe.",
+        "",
+        "One calcite gives two quicklime, so a stack lasts a while.",
+        "",
+        "{\"text\":\"» Guide: Iron\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/iron.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 4,
+      "tasks": [
+        {
+          "id": "089093e4ccfd33a9",
+          "type": "item",
+          "item": "minecraft:calcite",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2e6ad18b6deb9f65",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "55d3db878fd85f50",
+          "type": "fabcore:coins",
+          "coins": 12
+        }
+      ]
+    },
+    {
+      "id": "48c0315d88ff664a",
+      "subtitle": "Calcite → quicklime",
+      "description": [
+        "Lime was burned for mortar long before anybody made iron. The kiln has not changed much since.",
+        "",
+        "The Lime Kiln is 3 × 3 × 3 blocks of stone bricks; the centre and the middle block of the top layer may be anything. It burns charcoal.",
+        "",
+        "{\"text\":\"» Guide: Lime Kiln\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/lime_kiln.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "y": 1.5,
+      "dependencies": [
+        "5025f622ae9f97e5"
+      ],
+      "tasks": [
+        {
+          "id": "19462f70d15a27e5",
+          "type": "item",
+          "item": "fabcore:lime_kiln"
+        },
+        {
+          "id": "0bedb991c22bfb3b",
+          "type": "advancement",
+          "title": "Build the Lime Kiln",
+          "advancement": "fabcore:machine/lime_kiln"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7944b74e7cb60223",
+          "type": "item",
+          "item": "minecraft:charcoal",
+          "count": 16
+        },
+        {
+          "id": "7ecf1bcf5f492e56",
+          "type": "fabcore:coins",
+          "coins": 24
+        },
+        {
+          "id": "7c123a1f823be5fa",
+          "type": "item",
+          "item": "mob_loot_bags:uncommonlootbag"
+        }
+      ]
+    },
+    {
+      "id": "566b36e65160f3c2",
+      "subtitle": "Lime Kiln: calcite → quicklime",
+      "description": [
+        "Lime takes hold of the waste rock and carries it off as slag. Without it, the iron keeps its dirt.",
+        "",
+        "One calcite burns into two &eQuicklime&r in 10 seconds. Quicklime is the flux of the Bloomery and the Blast Furnace, and it goes into Refractory Bricks.",
+        "",
+        "Set half of it aside for Refractory Bricks. Stage 4 wants a lot of them.",
+        "",
+        "{\"text\":\"» Guide: Iron\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/iron.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 4,
+      "y": 1.5,
+      "dependencies": [
+        "487a44b3e3656653",
+        "48c0315d88ff664a"
+      ],
+      "tasks": [
+        {
+          "id": "248588b0bca5f1dc",
+          "type": "item",
+          "item": "fabcore:quicklime",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2bcc1246cf62936e",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "1e1245cb44646b99",
+          "type": "fabcore:coins",
+          "coins": 12
+        }
+      ]
+    },
+    {
+      "id": "70fb8143e5669453",
+      "subtitle": "For the hot furnaces of stage 4",
+      "description": [
+        "The furnaces ahead would melt an ordinary Fire Brick. The archive would rather mention it now.",
+        "",
+        "Five Fire Bricks and four Quicklime make four &eRefractory Bricks&r, the lining of the hot furnaces from stage 4 on.",
+        "",
+        "The Coking Oven is built of these alone, and the Blast Furnace stands on them. Craft them by the stack.",
+        "",
+        "{\"text\":\"» Guide: Materials and Blocks\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:materials.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 4,
+      "y": 3,
+      "dependencies": [
+        "566b36e65160f3c2"
+      ],
+      "tasks": [
+        {
+          "id": "058e8d08f7c1e2ef",
+          "type": "item",
+          "item": "fabcore:refractory_bricks",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "26b1235ae98fc4ad",
+          "type": "item",
+          "item": "fabcore:fire_brick",
+          "count": 16
+        },
+        {
+          "id": "527d0c9f65218280",
+          "type": "fabcore:coins",
+          "coins": 12
+        }
+      ]
+    },
+    {
+      "id": "641ff26516993965",
+      "subtitle": "Roasted ore → iron bloom",
+      "description": [
+        "For most of history, all iron came out of furnaces like this one. None of them ever melted it.",
+        "",
+        "The Bloomery is 3 × 3 × 3 blocks of Fire Bricks: 9 in the bottom layer with the controller in the middle of the front row, 8 in the middle layer around a free centre, and 4 in a cross on top. It burns charcoal.",
+        "",
+        "Fill it with roasted ore, quicklime and charcoal.",
+        "",
+        "{\"text\":\"» Guide: Bloomery\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/bloomery.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 6,
+      "y": 1.5,
+      "dependencies": [
+        "11bbf187a439a8a0",
+        "566b36e65160f3c2"
+      ],
+      "tasks": [
+        {
+          "id": "0c93987c841a1b93",
+          "type": "item",
+          "item": "fabcore:bloomery"
+        },
+        {
+          "id": "011d9a7ecbad1ea7",
+          "type": "advancement",
+          "title": "Build the Bloomery",
+          "advancement": "fabcore:machine/bloomery"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2caed09a51d09f37",
+          "type": "item",
+          "item": "minecraft:charcoal",
+          "count": 16
+        },
+        {
+          "id": "15ed44dda0ec841e",
+          "type": "fabcore:coins",
+          "coins": 24
+        },
+        {
+          "id": "76210e8f735e91db",
+          "type": "item",
+          "item": "mob_loot_bags:uncommonlootbag"
+        }
+      ]
+    },
+    {
+      "id": "6e8818bd77fcbcf2",
+      "subtitle": "Bloomery: ore → bloom",
+      "description": [
+        "It looks like a glowing sponge full of slag. This is what success looks like.",
+        "",
+        "Two Roasted Iron Ore and one Quicklime give an &eIron Bloom&r and slag in 20 seconds, or 12 with 100 mB of Compressed Air.",
+        "",
+        "It is not iron you can use yet. The slag has to be beaten out of it in the Hammer Mill.",
+        "",
+        "{\"text\":\"» Guide: Iron\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/iron.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 8,
+      "y": 1.5,
+      "dependencies": [
+        "641ff26516993965"
+      ],
+      "tasks": [
+        {
+          "id": "7c6d91ad2d2d74a6",
+          "type": "item",
+          "item": "fabcore:iron_bloom",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "10a8377c23df000b",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "358820d8a93fd1ae",
+          "type": "fabcore:coins",
+          "coins": 12
+        }
+      ]
+    },
+    {
+      "id": "145107d6a93a8d69",
+      "subtitle": "Gate machine of stage 3",
+      "description": [
+        "From here on, muscle is not enough. Water wheels once swung hammers like this one, day and night.",
+        "",
+        "The &6Hammer Mill&r forges iron blooms into iron ingots and hammers ingots into plates.",
+        "",
+        "It is 3 × 3 × 2 blocks of Bronze-Bound Planks. The controller is in the middle of the front bottom row; the two blocks above it may be anything. The rotation input is in the middle layer of the back row, on the right as seen from the front. Connect Create rotation to it from the side.",
+        "",
+        "Building it opens &6Stage 4: Steel&r.",
+        "",
+        "{\"text\":\"» Guide: Hammer Mill\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/hammer_mill.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10.5,
+      "y": 1.5,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "6e8818bd77fcbcf2"
+      ],
+      "tasks": [
+        {
+          "id": "2a8d393b94ff2b62",
+          "type": "item",
+          "item": "fabcore:hammer_mill"
+        },
+        {
+          "id": "370716e75c1b5a7c",
+          "type": "advancement",
+          "title": "Build the Hammer Mill",
+          "advancement": "fabcore:machine/hammer_mill"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "064472cf19ff2aee",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "7b2e9d04c4ae0a34",
+          "type": "fabcore:coins",
+          "coins": 48
+        },
+        {
+          "id": "7a834e8e047e1b8f",
+          "type": "item",
+          "item": "mob_loot_bags:uncommonlootbag"
+        },
+        {
+          "id": "30bc9e2ee76659c8",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 21,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.gems_chipped\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "051f009adcbc075d",
+      "subtitle": "Hammer Mill: bloom → ingots",
+      "description": [
+        "Every blow drives out slag and closes a hole. In the end there is only iron left.",
+        "",
+        "The Hammer Mill forges an iron bloom into two &eIron Ingots&r in 8 seconds.",
+        "",
+        "You now have the material of the next stage. Split it between plates and rods.",
+        "",
+        "{\"text\":\"» Guide: Iron\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/iron.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 13,
+      "y": 1.5,
+      "dependencies": [
+        "145107d6a93a8d69"
+      ],
+      "tasks": [
+        {
+          "id": "0e13a332b7adf88c",
+          "type": "item",
+          "item": "minecraft:iron_ingot",
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "19794e15ec198b18",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "5d47fdf398544e78",
+          "type": "fabcore:coins",
+          "coins": 12
+        }
+      ]
+    },
+    {
+      "id": "44fd8f7c2f1cc96c",
+      "subtitle": "Hammer Mill: ingot → plate",
+      "description": [
+        "Flat iron can be riveted, and what can be riveted can hold steam.",
+        "",
+        "The Hammer Mill also hammers an iron ingot into an &eIron Plate&r (6 s). It does the same for bronze and copper.",
+        "",
+        "Four of them go into every four casings, so make a stack.",
+        "",
+        "{\"text\":\"» Guide: Hammer Mill\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/hammer_mill.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 15,
+      "y": 0.5,
+      "dependencies": [
+        "051f009adcbc075d"
+      ],
+      "tasks": [
+        {
+          "id": "36348e68286f9507",
+          "type": "item",
+          "item": "ftbmaterials:iron_plate",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3f0f2d66bfe69da0",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "15c3d6f7d379403e",
+          "type": "fabcore:coins",
+          "coins": 12
+        }
+      ]
+    },
+    {
+      "id": "73d7a3b0eb215be5",
+      "subtitle": "Two ingots → two rods",
+      "description": [
+        "A rod is an ingot that has been persuaded to be longer. Most rivets begin as one.",
+        "",
+        "Two iron ingots, one above the other, craft into two &eIron Rods&r.",
+        "",
+        "Together with the plates they become Riveted Iron Casing.",
+        "",
+        "{\"text\":\"» Guide: Materials and Blocks\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:materials.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 15,
+      "y": 2.5,
+      "dependencies": [
+        "051f009adcbc075d"
+      ],
+      "tasks": [
+        {
+          "id": "142c506669407587",
+          "type": "item",
+          "item": "ftbmaterials:iron_rod",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6275c9aa0528de85",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "51676e85c0036aef",
+          "type": "fabcore:coins",
+          "coins": 12
+        }
+      ]
+    },
+    {
+      "id": "38343816af126619",
+      "subtitle": "Build help",
+      "description": [
+        "The original plans fill eleven drawers. This device shows them where they are needed.",
+        "",
+        "The &eMachine Projector&r shows a ghost of any multiblock in the world, layer by layer, so you do not have to look the structure up while you build. Blocks of the wrong kind are outlined in red.",
+        "",
+        "It is optional, but the machines of stage 4 are large. Take one before you start on them.",
+        "",
+        "{\"text\":\"» Guide: Building Multiblocks\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/multiblocks.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 13,
+      "y": 3,
+      "dependencies": [
+        "051f009adcbc075d"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "17a7f06fab7ccb38",
+          "type": "item",
+          "item": "fabcore:machine_projector"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5d37af584e2bd9de",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "7655a79011ad9f72",
+          "type": "fabcore:coins",
+          "coins": 12
+        }
+      ]
+    },
+    {
+      "id": "3ddd1a85f0c24548",
+      "subtitle": "Building block of stage 4",
+      "description": [
+        "Plates and rivets: bridges, ships and boilers were made this way, and many of them still stood when the archive was closed.",
+        "",
+        "Four iron plates and four iron rods make four &eRiveted Iron Casings&r, the casing of every machine of stage 4.",
+        "",
+        "The Boiler alone takes a whole wall of them. Produce as many as your iron allows.",
+        "",
+        "{\"text\":\"» Guide: Materials and Blocks\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:materials.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 17,
+      "y": 1.5,
+      "dependencies": [
+        "44fd8f7c2f1cc96c",
+        "73d7a3b0eb215be5"
+      ],
+      "tasks": [
+        {
+          "id": "52ff6b4dab22fd80",
+          "type": "item",
+          "item": "fabcore:riveted_iron_casing",
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2e131f6e6d738067",
+          "type": "item",
+          "item": "minecraft:iron_ingot",
+          "count": 8
+        },
+        {
+          "id": "3adc652703f857eb",
+          "type": "fabcore:coins",
+          "coins": 12
+        }
+      ]
+    },
+    {
+      "id": "1b0bb119fa7b9310",
+      "subtitle": "What the furnace leaves over",
+      "description": [
+        "Everything in the ore that was not iron. Archaeologists find old smelting places by heaps of this.",
+        "",
+        "Every bloom from the Bloomery comes with a piece of &eSlag&r. Later the Blast Furnace, the Bessemer Converter and the Matte Smelter make it as well.",
+        "",
+        "Nothing in this archive needs it yet. Give it a chest of its own, so that it does not block your furnace.",
+        "",
+        "{\"text\":\"» Guide: Materials\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:materials.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 8,
+      "dependencies": [
+        "6e8818bd77fcbcf2"
+      ],
+      "tasks": [
+        {
+          "id": "1c7dd69f9642ca04",
+          "type": "item",
+          "item": "fabcore:slag"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "12a1301a6ccdae03",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "116bfb3d5766f101",
+          "type": "fabcore:coins",
+          "coins": 12
+        },
+        {
+          "id": "111d1f3e8d7e8157",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:commonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "trash"
+                }
+              },
+              "minecraft:custom_model_data": 14,
+              "minecraft:item_name": "{\"color\":\"#b9a98c\",\"translate\":\"item.fabcraft.loot_bag.trash\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "16935184d369ee5e",
+      "subtitle": "One rod gives four",
+      "description": [
+        "A machine without bolts is a heap with ambitions.",
+        "",
+        "Put an iron rod and the &eFile&r into the Metalworking Bench. One rod gives four &eIron Bolts&r.",
+        "",
+        "Boiler, Jaw Crusher, Steam Hammer: the controllers of stage 4 take them by the handful, and so does every Gearbox. Make at least a stack.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 15,
+      "y": 4,
+      "dependencies": [
+        "73d7a3b0eb215be5"
+      ],
+      "tasks": [
+        {
+          "id": "2e67b72ddfc4d063",
+          "type": "item",
+          "item": "fabcore:iron_bolts",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1e4d9defaa7affa5",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "73149e6e3dd6514f",
+          "type": "fabcore:coins",
+          "coins": 12
+        }
+      ]
+    },
+    {
+      "id": "27d7364da8d0f6b8",
+      "subtitle": "Wire that wants to go back",
+      "description": [
+        "It gives way and then returns to exactly where it was. The archive knows few materials with so much character.",
+        "",
+        "Draw iron rods into wire, then put two iron wires and the &eDraw Plate&r into the Metalworking Bench for one &eSpring&r.",
+        "",
+        "You need them for the first Pressure Gauges and for the Jaw Crusher. Both wait at the start of stage 4.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 16.5,
+      "y": 3,
+      "dependencies": [
+        "73d7a3b0eb215be5"
+      ],
+      "tasks": [
+        {
+          "id": "6dd5c075c0e0c1d3",
+          "type": "item",
+          "item": "fabcore:spring"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2f19fdf8a272aa7f",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "5da9ccc3915a8c8a",
+          "type": "fabcore:coins",
+          "coins": 12
+        }
+      ]
+    },
+    {
+      "id": "77961dda1afee01b",
+      "subtitle": "A metal that runs away",
+      "description": [
+        "People saw zinc for centuries without knowing it. It rose from their furnaces as white smoke and was gone.",
+        "",
+        "Create's zinc ore gives &eRaw Zinc&r. Crush it into chunks in the Stamp Mill.",
+        "",
+        "You need it for Create's copycat blocks and for brass.",
+        "",
+        "{\"text\":\"» Guide: Zinc, Lead, Osmium and Uranium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/other_metals.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "y": 4.5,
+      "dependencies": [
+        "5025f622ae9f97e5"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "345b84394da78756",
+          "type": "item",
+          "item": "ftbmaterials:zinc_raw_ore",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2727559b65d65821",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "72e02750a1f321ef",
+          "type": "fabcore:coins",
+          "coins": 12
+        }
+      ]
+    },
+    {
+      "id": "708a1a4d20a06eef",
+      "subtitle": "Jig Table: chunk → cluster",
+      "description": [
+        "The same table, the same water, another metal. It does not ask what it is shaking.",
+        "",
+        "The Jig Table washes zinc chunks into &eZinc Clusters&r, with 100 mB of water for each.",
+        "",
+        "Now you need a fire with a lid.",
+        "",
+        "{\"text\":\"» Guide: Jig Table\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/jig_table.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2,
+      "y": 4.5,
+      "dependencies": [
+        "77961dda1afee01b"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "175b66818c5df1c3",
+          "type": "item",
+          "item": "ftbmaterials:zinc_cluster",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "11605068b3021b96",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "1d8900c97deb421a",
+          "type": "fabcore:coins",
+          "coins": 12
+        }
+      ]
+    },
+    {
+      "id": "1e78fb1f1e433831",
+      "subtitle": "Clay Kiln: cluster → ingot",
+      "description": [
+        "Zinc boils before it runs, so our ancestors locked it into clay pots and let it drip out at the neck.",
+        "",
+        "The Clay Kiln of stage 1 does this for you: a zinc cluster becomes a &eZinc Ingot&r in 8 seconds.",
+        "",
+        "The kiln has waited a whole stage for more work. Give it some charcoal.",
+        "",
+        "{\"text\":\"» Guide: Clay Kiln\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/clay_kiln.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 4,
+      "y": 4.5,
+      "dependencies": [
+        "708a1a4d20a06eef"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2e77f4e991cc3e6b",
+          "type": "item",
+          "item": "ftbmaterials:zinc_ingot",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3e14cc25ac5bf589",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "109cbfb390cda27f",
+          "type": "fabcore:coins",
+          "coins": 12
+        }
+      ]
+    },
+    {
+      "id": "18a9c3c02903b1c0",
+      "subtitle": "Heavy, soft and useful",
+      "description": [
+        "The old cities made their water pipes of it. The archive advises against that and recommends it for nearly everything else.",
+        "",
+        "Mekanism's lead ore gives &eRaw Lead&r. Crush it into chunks in the Stamp Mill.",
+        "",
+        "Lead stops radiation. If you ever build Mekanism's fission reactor, you will want a lot of it.",
+        "",
+        "{\"text\":\"» Guide: Zinc, Lead, Osmium and Uranium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/other_metals.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "y": -5,
+      "dependencies": [
+        "5025f622ae9f97e5"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3dbbe645d2863fd7",
+          "type": "item",
+          "item": "ftbmaterials:lead_raw_ore",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3dbb5de6ef6479b1",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "7e07a68cf8d4e5b7",
+          "type": "fabcore:coins",
+          "coins": 12
+        }
+      ]
+    },
+    {
+      "id": "1e40e1170cd08118",
+      "subtitle": "Jig Table: chunk → cluster",
+      "description": [
+        "Heavy ore sinks first, and hardly any ore is heavier than this one. The Jig Table has an easy day.",
+        "",
+        "Wash the lead chunks into &eLead Clusters&r, with 100 mB of water for each.",
+        "",
+        "The fire comes next, and it can be a small one.",
+        "",
+        "{\"text\":\"» Guide: Jig Table\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/jig_table.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2,
+      "y": -5,
+      "dependencies": [
+        "18a9c3c02903b1c0"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4de67ba9a60366c7",
+          "type": "item",
+          "item": "ftbmaterials:lead_cluster",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4ce2efcdb667576e",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "5dc64b516938d5e7",
+          "type": "fabcore:coins",
+          "coins": 12
+        }
+      ]
+    },
+    {
+      "id": "6858e937e2491d63",
+      "subtitle": "Roasting Kiln: cluster → ingot",
+      "description": [
+        "Lead melts at 327 degrees. People have made it by accident.",
+        "",
+        "The Roasting Kiln turns a lead cluster into a &eLead Ingot&r in 8 seconds. The sulfur in the ore does half of the work and leaves as gas.",
+        "",
+        "Do not stand in the smoke, and wash your hands before you eat.",
+        "",
+        "{\"text\":\"» Guide: Roasting Kiln\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/roasting_kiln.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 4,
+      "y": -5,
+      "dependencies": [
+        "1e40e1170cd08118",
+        "66b3fa9721164fc8"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "20d491ec2a1545e9",
+          "type": "item",
+          "item": "ftbmaterials:lead_ingot",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3a7d85c96a015d78",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "1bf1f79700da0200",
+          "type": "fabcore:coins",
+          "coins": 12
+        }
+      ]
+    },
+    {
+      "id": "558b0109ca3b9b7c",
+      "subtitle": "Somewhere to spend it",
+      "description": [
+        "The crew was to be paid in coins. The crew is gone, the payroll is not, and all of it now goes to you.",
+        "",
+        "Every quest pays &ecoins&r into your account. The &eVending Machine&r takes them: put the controller and five Iron Blocks together, two wide and three high, and click it.",
+        "",
+        "It is optional. It sells supplies, not progress, and it offers more with each stage you open.",
+        "",
+        "{\"text\":\"» Guide: Coins and Salvage\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:coins_and_salvage.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}",
+        "",
+        "{\"text\":\"» Guide: Vending Machine\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/vending_machine.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 15,
+      "y": -1,
+      "dependencies": [
+        "44fd8f7c2f1cc96c"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7d34572bd7ad2813",
+          "type": "item",
+          "item": "fabcore:vending_machine"
+        },
+        {
+          "id": "79673066ccf824bb",
+          "type": "advancement",
+          "title": "Build the Vending Machine",
+          "advancement": "fabcore:machine/vending_machine"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "711fe33ce2a0f80a",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "501828b951919f92",
+          "type": "fabcore:coins",
+          "coins": 24
+        },
+        {
+          "id": "508a28e3873666e2",
+          "type": "item",
+          "item": "mob_loot_bags:uncommonlootbag"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "4e7fa96d3f020d48",
+      "quest": "32f5cf2015250d88",
+      "x": -6.12
+    },
+    {
+      "id": "141c6c9826dc4d24",
+      "quest": "5b190802a6db14de",
+      "x": 0.5,
+      "y": -3.5
+    }
+  ],
+  "images": []
+}

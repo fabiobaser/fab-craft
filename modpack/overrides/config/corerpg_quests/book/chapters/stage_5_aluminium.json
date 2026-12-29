@@ -1,0 +1,1936 @@
+{
+  "id": "stage_5_aluminium",
+  "title": "Stage 5: Aluminium",
+  "icon": "fabcore:electrolytic_cell",
+  "subtitle": [
+    "Electricity"
+  ],
+  "group": "1dfb26784c8484f1",
+  "quests": [
+    {
+      "id": "6a24a4ba70c4cbb4",
+      "title": "Aluminium",
+      "icon": "ftbmaterials:aluminum_ingot",
+      "subtitle": "The fifth tech stage",
+      "description": [
+        "Aluminium lies in ordinary earth, and no fire will free it, because it holds on to its oxygen too tightly. Only electric current can take it away.",
+        "",
+        "From this stage on, every machine runs on &eelectricity&r (FE). The &eJumbo Dynamo&r of stage 4 makes the first of it from steam, then it comes from the diesel engines of &eMekanism Diesel Generators&r, through Mekanism cables. The chapter &ePower&r starts the first one.",
+        "",
+        "The chain: the &eBall Mill&r grinds bauxite into a slurry, the &eLeaching Plant&r dissolves alumina hydrate out of it, the &eCalciner&r burns it into alumina, and the &eElectrolytic Cell&r splits it into aluminium. At the end the &6Orbital Anchor&r grows by a phase and opens stage 6.",
+        "",
+        "The machines are built from &eSteel Casing&r, and their controllers need &eInsulated Copper Wire&r: build the &eCable Coater&r first, with the &ePower Regulator&r the ship sent you. Its rubber comes from the Vulcanizer of stage 4. The Fab Core guide book shows each machine in 3D.",
+        "",
+        "{\"text\":\"» Guide: Aluminium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/aluminium.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "dependencies": [
+        "21cdd9fc888a6bde"
+      ],
+      "tasks": [
+        {
+          "id": "782b69cf3a1f7619",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3caaa3addaafffa8",
+          "type": "item",
+          "item": "ftbmaterials:coal_coke_gem",
+          "count": 16
+        },
+        {
+          "id": "7492c386db80a8b9",
+          "type": "fabcore:coins",
+          "coins": 30
+        },
+        {
+          "id": "3d0699f49f11bd66",
+          "type": "stage",
+          "stage": "fabrica_stage_5",
+          "silent": true
+        }
+      ]
+    },
+    {
+      "id": "7525f1534d96006f",
+      "subtitle": "Power in",
+      "description": [
+        "Fire you could see. Current you cannot, so the archive repeats: finish the cables before you connect them.",
+        "",
+        "Electricity goes into a machine through an &eEnergy Input Hatch&r: a Steel Casing and a Mekanism Basic Universal Cable. A hatch may replace any casing of a machine. Where the electricity comes from: the chapter &ePower&r.",
+        "",
+        "Every machine from here on needs at least one.",
+        "",
+        "{\"text\":\"» Guide: Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2.5,
+      "y": 10,
+      "dependencies": [
+        "6a24a4ba70c4cbb4"
+      ],
+      "tasks": [
+        {
+          "id": "6d1c0ad4b5c10b3d",
+          "type": "item",
+          "item": "fabcore:energy_input_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "481cae43ef76a0f3",
+          "type": "item",
+          "item": "mekanism:basic_universal_cable",
+          "count": 8
+        },
+        {
+          "id": "7d77291d9586a187",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "067575c61b68d531",
+      "subtitle": "Pipes instead of buckets",
+      "description": [
+        "Buckets have carried you this far. They may rest now.",
+        "",
+        "The &eFluid Input Hatch&r, a Steel Casing and a Mekanism Basic Mechanical Pipe, takes water and other fluids from Mekanism pipes. Its screen, or a wrench, turns it into an output.",
+        "",
+        "{\"text\":\"» Guide: Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2.5,
+      "dependencies": [
+        "6a24a4ba70c4cbb4"
+      ],
+      "tasks": [
+        {
+          "id": "1cf38d6e66e15a9f",
+          "type": "item",
+          "item": "fabcore:fluid_input_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4f9c11a7251f1943",
+          "type": "item",
+          "item": "mekanism:basic_mechanical_pipe",
+          "count": 8
+        },
+        {
+          "id": "1139bcf711f23281",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "6e1c47364e22ec31",
+      "subtitle": "Gases in",
+      "description": [
+        "The gases of this stage have no business in your lungs. Keep them in tubes.",
+        "",
+        "The &eChemical Input Hatch&r, a Steel Casing and a Mekanism Basic Pressurized Tube, takes gases from Mekanism tubes: sodium, brine, chlorine and hydrogen chloride in this stage.",
+        "",
+        "Machines that let a gas out need this hatch as well, switched to output.",
+        "",
+        "{\"text\":\"» Guide: Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2.5,
+      "y": -2.5,
+      "dependencies": [
+        "6a24a4ba70c4cbb4"
+      ],
+      "tasks": [
+        {
+          "id": "562f9700d045c8ae",
+          "type": "item",
+          "item": "fabcore:chemical_input_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "395ae5cf510fdafb",
+          "type": "item",
+          "item": "mekanism:basic_pressurized_tube",
+          "count": 8
+        },
+        {
+          "id": "7d33263aff4984f8",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "7c6361fb198f7dd3",
+      "subtitle": "The ore of aluminium",
+      "description": [
+        "This red earth was named after Les Baux, a village in the south of France. It is full of metal and looks like mud.",
+        "",
+        "&eBauxite&r is the ore of aluminium and lies in the rock of every Overworld biome. The Jaw Crusher breaks each ore into one Bauxite Dust, with 50 mB of steam.",
+        "",
+        "You need a lot of it: two dust for every batch of slurry. Next comes the Ball Mill.",
+        "",
+        "{\"text\":\"» Guide: Aluminium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/aluminium.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2.5,
+      "y": -5,
+      "dependencies": [
+        "6a24a4ba70c4cbb4"
+      ],
+      "tasks": [
+        {
+          "id": "5f0ed5f35cfdf40c",
+          "type": "item",
+          "item": "ftbmaterials:bauxite_dust",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "71977892f238b856",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "1f4dcc3ad29f377c",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "741e092f0b9f4d3c",
+      "subtitle": "Bauxite → slurry",
+      "description": [
+        "Steel balls fall on the ore until there is nothing left to fall on. It is loud and very thorough.",
+        "",
+        "The &eBall Mill&r is a turning steel drum full of steel balls. Two Bauxite Dust and 1,000 mB of water give 1,000 mB of &eBauxite Slurry&r in 10 seconds, at 96 FE/t.",
+        "",
+        "It is 5 × 3 × 3 blocks of Steel Casing; the three middle blocks of the middle layer may be anything.",
+        "",
+        "Pipe the slurry straight into the Leaching Plant.",
+        "",
+        "The mill also grinds a chunk of metal into two dirty dust, and that doubles your ore. The chapter &6Ore Multiplication&r shows how.",
+        "",
+        "{\"text\":\"» Guide: Ball Mill\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/ball_mill.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 5,
+      "dependencies": [
+        "7525f1534d96006f",
+        "067575c61b68d531",
+        "1a6e9f94fd9551bf"
+      ],
+      "tasks": [
+        {
+          "id": "396b2724d96a44f0",
+          "type": "item",
+          "item": "fabcore:ball_mill"
+        },
+        {
+          "id": "34c0ca5fac6e306b",
+          "type": "advancement",
+          "title": "Build the Ball Mill",
+          "advancement": "fabcore:machine/ball_mill"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2176fad4d303e6ad",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "511b8d233c021ee0",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "33947925ed561000",
+          "type": "item",
+          "item": "mob_loot_bags:epiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "112c10b33721a562",
+      "subtitle": "Brine → sodium + chlorine",
+      "description": [
+        "Humphry Davy put a current through molten salts in 1807 and found sodium within a week. It is said that he danced around the laboratory.",
+        "",
+        "The &eElectrolyzer&r splits brine: 2,000 mB give 200 mB of &esodium&r and 200 mB of &echlorine&r in 10 seconds, at 256 FE/t. Water gives hydrogen and oxygen, at 384 FE/t.",
+        "",
+        "It is 5 × 3 × 3 blocks of Steel Casing; the blocks in the middle may be anything. The brine comes from Mekanism's Thermal Evaporation Plant.",
+        "",
+        "The Leaching Plant needs the sodium. Pipe the chlorine into a tank and keep it, because a full machine stops.",
+        "",
+        "{\"text\":\"» Guide: Electrolyzer\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/electrolyzer.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 4.5,
+      "y": -1.3,
+      "dependencies": [
+        "741e092f0b9f4d3c",
+        "6e1c47364e22ec31"
+      ],
+      "tasks": [
+        {
+          "id": "2df6f72e4adca67a",
+          "type": "item",
+          "item": "fabcore:electrolyzer"
+        },
+        {
+          "id": "3ee296b6fb5be2cb",
+          "type": "advancement",
+          "title": "Build the Electrolyzer",
+          "advancement": "fabcore:machine/electrolyzer"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4f0b61d529c7c624",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "51835c0c6c77c100",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "358a706ffab77a6a",
+          "type": "item",
+          "item": "mob_loot_bags:epiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "4b44925f1d388aae",
+      "subtitle": "Slurry → alumina hydrate",
+      "description": [
+        "Carl Josef Bayer found this way in 1888: dissolve the part you want and leave the rest behind.",
+        "",
+        "The &eLeaching Plant&r dissolves the alumina out of the slurry: 1,000 mB of Bauxite Slurry and 200 mB of sodium give two Alumina Hydrate and Red Mud in 10 seconds.",
+        "",
+        "The sodium comes from the Electrolyzer.",
+        "",
+        "It is 3 × 4 × 3 blocks of Steel Casing; the centre blocks of the second and third layer may be anything.",
+        "",
+        "{\"text\":\"» Guide: Leaching Plant\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/leaching_plant.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 7.5,
+      "dependencies": [
+        "112c10b33721a562",
+        "7c6361fb198f7dd3"
+      ],
+      "tasks": [
+        {
+          "id": "0640847979581741",
+          "type": "item",
+          "item": "fabcore:leaching_plant"
+        },
+        {
+          "id": "201ef0283eda47a0",
+          "type": "advancement",
+          "title": "Build the Leaching Plant",
+          "advancement": "fabcore:machine/leaching_plant"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0dcedddb9ee191c2",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "1a7c445b089611d0",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "56f12a170e2ef4a3",
+          "type": "item",
+          "item": "mob_loot_bags:epiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "121fb707c9683e27",
+      "subtitle": "Gases → acids",
+      "description": [
+        "Most of chemistry is putting the right things into one pot and staying polite while they react.",
+        "",
+        "The &eChemical Reactor&r makes &ehydrogen chloride&r from hydrogen and chlorine: 500 mB of each give 500 mB in 5 seconds, at 128 FE/t. It also burns sulfur dust to sulfur dioxide, and turns that with oxygen and water into sulfuric acid.",
+        "",
+        "It is 3 × 5 × 3 blocks of Steel Casing; the blocks in the middle may be anything.",
+        "",
+        "The Leaching Plant needs the hydrogen chloride next. Stage 6 comes back to this machine, for more acid and for fertilizer.",
+        "",
+        "{\"text\":\"» Guide: Chemical Reactor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/chemical_reactor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 8.75,
+      "y": 1.6,
+      "dependencies": [
+        "4b44925f1d388aae"
+      ],
+      "tasks": [
+        {
+          "id": "75c04daea7df62bf",
+          "type": "item",
+          "item": "fabcore:chemical_reactor"
+        },
+        {
+          "id": "1d44bc8c2061d604",
+          "type": "advancement",
+          "title": "Build the Chemical Reactor",
+          "advancement": "fabcore:machine/chemical_reactor"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2f5321b2504ff72b",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "4cf88389fcb47f3a",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "21f5b25b14b83234",
+          "type": "item",
+          "item": "mob_loot_bags:epiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "239cbe233955fc16",
+      "subtitle": "Leaching Plant: bauxite → hydrate",
+      "description": [
+        "White, light, and not yet a metal. The red mud is the part our ancestors never knew what to do with.",
+        "",
+        "Get some &eAlumina Hydrate&r from the Leaching Plant. The Red Mud is what is left over.",
+        "",
+        "The hydrate still holds water. The Calciner burns it out.",
+        "",
+        "{\"text\":\"» Guide: Aluminium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/aluminium.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10,
+      "dependencies": [
+        "4b44925f1d388aae"
+      ],
+      "tasks": [
+        {
+          "id": "655d07729449c3bb",
+          "type": "item",
+          "item": "fabcore:alumina_hydrate",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "778ebb9fa8b1cb59",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "399d0f9b4aa88816",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "61c6bf638dc8741e",
+      "subtitle": "Hydrate → alumina",
+      "description": [
+        "Some water is not on a material but in it. It takes a very hot furnace to disagree.",
+        "",
+        "The &eCalciner&r burns the water out of the hydrate: one Alumina Hydrate gives one Alumina in 8 seconds, at 128 FE/t. It also bakes coke dust into the graphite you need next.",
+        "",
+        "It is 3 × 5 × 3 blocks: the bottom two layers Refractory Bricks, the top three Steel Casing. The centre blocks of the second, third and fourth layer may be anything.",
+        "",
+        "{\"text\":\"» Guide: Calciner\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/calciner.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 12.5,
+      "dependencies": [
+        "239cbe233955fc16"
+      ],
+      "tasks": [
+        {
+          "id": "5b5f50c1b43f0754",
+          "type": "item",
+          "item": "fabcore:calciner"
+        },
+        {
+          "id": "6df6e5950a4c9acb",
+          "type": "advancement",
+          "title": "Build the Calciner",
+          "advancement": "fabcore:machine/calciner"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0e29383775832b7a",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "3f5057f787f01346",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "78e0bad12b4d5703",
+          "type": "item",
+          "item": "mob_loot_bags:epiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "7955d9465aaa64d7",
+      "subtitle": "Calciner: hydrate → alumina",
+      "description": [
+        "Ruby and sapphire are made of the same substance. This powder is the useful form.",
+        "",
+        "&eAlumina&r is pure aluminium oxide, ready for the Electrolytic Cell.",
+        "",
+        "The cell takes two for each batch, together with a Graphite Ingot. Keep some for later: polishing wafers in stage 7 needs it too.",
+        "",
+        "{\"text\":\"» Guide: Aluminium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/aluminium.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 15,
+      "dependencies": [
+        "61c6bf638dc8741e"
+      ],
+      "tasks": [
+        {
+          "id": "42af94193eb7dc30",
+          "type": "item",
+          "item": "fabcore:alumina",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6b0df9d2a5076959",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "152306cf98d85176",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "2bcc5facd05a84ba",
+      "subtitle": "Calciner: coke dust → graphite",
+      "description": [
+        "The current needs a way into the cell. Graphite carries it and burns away slowly while it does.",
+        "",
+        "The Electrolytic Cell needs a &eGraphite Ingot&r as the anode for each batch of aluminium, and one more for its controller. The Calciner bakes two Coal Coke Dust into one in 10 seconds, at 192 FE/t. The Jaw Crusher grinds the dust from coke.",
+        "",
+        "It is used up with every batch, so plan for a steady supply.",
+        "",
+        "{\"text\":\"» Guide: Aluminium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/aluminium.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 15,
+      "y": -2,
+      "dependencies": [
+        "61c6bf638dc8741e"
+      ],
+      "tasks": [
+        {
+          "id": "2b9a0810ce5a1c0c",
+          "type": "item",
+          "item": "ftbmaterials:graphite_ingot",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5038d6c635408ed2",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "1ed91f04ab7da89b",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "6f8cb8aba60e7b84",
+      "subtitle": "Alumina → aluminium",
+      "description": [
+        "Emperor Napoleon III is said to have kept aluminium cutlery for his most honoured guests, while the others ate from gold. In 1886 two men found this process, and it became foil.",
+        "",
+        "The &6Electrolytic Cell&r splits alumina with electric current, as in the Hall-Héroult process: two Alumina and a Graphite Ingot give two &eAluminium Ingots&r in 10 seconds, at 512 FE/t.",
+        "",
+        "It also splits Magnesium Chloride into a Magnesium Ingot and 500 mB of chlorine. Stage 6 needs both.",
+        "",
+        "It is 5 × 3 × 3 blocks of Steel Casing; the three middle blocks of the middle layer may be anything.",
+        "",
+        "Its aluminium builds the next phase of the &6Orbital Anchor&r, the gate to stage 6.",
+        "",
+        "{\"text\":\"» Guide: Electrolytic Cell\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/electrolytic_cell.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 17.5,
+      "shape": "hexagon",
+      "size": 2,
+      "dependencies": [
+        "7955d9465aaa64d7",
+        "2bcc5facd05a84ba"
+      ],
+      "tasks": [
+        {
+          "id": "27823927c46d7595",
+          "type": "item",
+          "item": "fabcore:electrolytic_cell"
+        },
+        {
+          "id": "7c954963a2e8c734",
+          "type": "advancement",
+          "title": "Build the Electrolytic Cell",
+          "advancement": "fabcore:machine/electrolytic_cell"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2a2ceeeb63f60560",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "5bd7563b572dbbe6",
+          "type": "fabcore:coins",
+          "coins": 120
+        },
+        {
+          "id": "5bf02e0c335e66c7",
+          "type": "item",
+          "item": "mob_loot_bags:epiclootbag"
+        },
+        {
+          "id": "1dae2d567e24dfa8",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 23,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.gems_normal\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "64547c00d10d9d9f",
+      "subtitle": "Electrolytic Cell: alumina → aluminium",
+      "description": [
+        "A metal that weighs a third of steel and does not rust. Nothing on this planet had ever seen it until today.",
+        "",
+        "Make &eAluminium Ingots&r in the Electrolytic Cell.",
+        "",
+        "Two ingots come out of each batch. Turn them into plates and rods for the Aluminium Casing.",
+        "",
+        "{\"text\":\"» Guide: Aluminium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/aluminium.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 20,
+      "dependencies": [
+        "6f8cb8aba60e7b84"
+      ],
+      "tasks": [
+        {
+          "id": "78ac5480067f88d8",
+          "type": "item",
+          "item": "ftbmaterials:aluminum_ingot",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "50639bbddf209ac2",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "582c516542219dd2",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "3e5d75ae97a7fe8e",
+      "subtitle": "Ingots → rods",
+      "description": [
+        "A block of metal, a hole in the shape you want, and enough pressure. The metal gives in.",
+        "",
+        "The &eExtrusion Press&r pushes metal through a die: one ingot gives two rods, twice as many as by hand. Iron, steel and aluminium at 128 FE/t, titanium at 1,024 FE/t. An aluminium block gives 18 Aluminium Profiles.",
+        "",
+        "It is 5 × 3 × 2 blocks of Steel Casing.",
+        "",
+        "{\"text\":\"» Guide: Extrusion Press\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/extrusion_press.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 22.5,
+      "y": 5,
+      "dependencies": [
+        "7525f1534d96006f",
+        "1a6e9f94fd9551bf"
+      ],
+      "tasks": [
+        {
+          "id": "0ba9769448e30e40",
+          "type": "item",
+          "item": "fabcore:extrusion_press"
+        },
+        {
+          "id": "608d565bc204090c",
+          "type": "advancement",
+          "title": "Build the Extrusion Press",
+          "advancement": "fabcore:machine/extrusion_press"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5657b4204af4b644",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "33b523c64f433967",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "34c370952dee2616",
+          "type": "item",
+          "item": "mob_loot_bags:epiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "78769490b9ca86ad",
+      "subtitle": "Extrusion Press: ingot → rods",
+      "description": [
+        "One ingot, two rods, no waste. The archive notes this with approval.",
+        "",
+        "Press aluminium ingots into &eAluminium Rods&r.",
+        "",
+        "You need four rods for each Aluminium Casing, and four plates.",
+        "",
+        "{\"text\":\"» Guide: Aluminium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/aluminium.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 22.5,
+      "y": 2.5,
+      "dependencies": [
+        "64547c00d10d9d9f",
+        "3e5d75ae97a7fe8e"
+      ],
+      "tasks": [
+        {
+          "id": "1c255265493b90cb",
+          "type": "item",
+          "item": "ftbmaterials:aluminum_rod",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1439105cbef63540",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "19355bc5096319ee",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "587f7aba3c55c105",
+      "subtitle": "Steam Hammer: ingot → plate",
+      "description": [
+        "The old hammer still has its uses. Aluminium is softer than what it is used to.",
+        "",
+        "The Steam Hammer of stage 4 forges aluminium ingots into &eAluminium Plates&r, with 250 mB of steam each.",
+        "",
+        "Together with the rods, the plates become Aluminium Casing.",
+        "",
+        "{\"text\":\"» Guide: Aluminium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/aluminium.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 22.5,
+      "y": -2.5,
+      "dependencies": [
+        "64547c00d10d9d9f"
+      ],
+      "tasks": [
+        {
+          "id": "3b8e1c4e343f64ef",
+          "type": "item",
+          "item": "ftbmaterials:aluminum_plate",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "19af77a53b5d3666",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "13b001ff7f417b99",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "6331a6e1bac71e46",
+      "subtitle": "Building block of stage 6",
+      "description": [
+        "Light walls that do not rust. The ship above you is built of the same material.",
+        "",
+        "Four aluminium plates and four aluminium rods make one &eAluminium Casing&r, the casing of every machine of stage 6.",
+        "",
+        "Produce them in quantity, because stage 6 has the longest line of machines so far.",
+        "",
+        "{\"text\":\"» Guide: Materials and Blocks\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:materials.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 25,
+      "dependencies": [
+        "78769490b9ca86ad",
+        "587f7aba3c55c105"
+      ],
+      "tasks": [
+        {
+          "id": "2b9272c2516ecf7b",
+          "type": "item",
+          "item": "fabcore:aluminium_casing",
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3282ab07ed8cd49c",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "520b886fe903ab72",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "58e926e727d9901e",
+      "subtitle": "For titanium",
+      "description": [
+        "Titanium does not leave its ore for carbon. It has to be offered something it likes even better, and that is magnesium.",
+        "",
+        "The Leaching Plant also makes &eMagnesium Chloride&r: 1,000 mB of brine, 200 mB of hydrogen chloride and a Quicklime, in 8 seconds.",
+        "",
+        "Brine comes from Mekanism's Thermal Evaporation Plant, and a Rotary Condensentrator makes the gas of it that this machine takes. The hydrogen chloride comes from the Chemical Reactor.",
+        "",
+        "Collect a stock now. It becomes metal in the Electrolytic Cell.",
+        "",
+        "{\"text\":\"» Guide: Titanium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/titanium.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10,
+      "y": 2.5,
+      "dependencies": [
+        "121fb707c9683e27"
+      ],
+      "tasks": [
+        {
+          "id": "2d6014d83164df41",
+          "type": "item",
+          "item": "fabcore:magnesium_chloride",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2c7585cc6d7dc6bd",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "1519554ff7e39823",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "73ab8b88d5642622",
+      "subtitle": "For the Kroll Reactor",
+      "description": [
+        "It burns with a white light that is hard to look at. Keep it away from fire and use it for titanium.",
+        "",
+        "The Electrolytic Cell splits Magnesium Chloride into a &eMagnesium Ingot&r and 500 mB of chlorine, at 384 FE/t. The Kroll Reactor of stage 6 needs the magnesium, the Chlorinator the chlorine.",
+        "",
+        "{\"text\":\"» Guide: Titanium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/titanium.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 17.5,
+      "y": 2.5,
+      "dependencies": [
+        "58e926e727d9901e",
+        "6f8cb8aba60e7b84"
+      ],
+      "tasks": [
+        {
+          "id": "163f62e7100466e2",
+          "type": "item",
+          "item": "fabcore:magnesium_ingot",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4cb0362ae2c6c03c",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "56ccb3cc401010fe",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "41220b942ed113ef",
+      "subtitle": "Draw Plate: rod → wire",
+      "description": [
+        "A rod is pulled through a hole that is slightly too small. Repeat this, and it is a wire.",
+        "",
+        "Draw copper rods into &eCopper Wire&r on the Metalworking Bench, with the Draw Plate.",
+        "",
+        "Make the wire by the stack. Everything electric begins with it, and the Cable Coater takes four at a time.",
+        "",
+        "{\"text\":\"» Guide: Rubber\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/rubber.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 5,
+      "y": 5,
+      "dependencies": [
+        "6a24a4ba70c4cbb4"
+      ],
+      "tasks": [
+        {
+          "id": "0664dc288e8272c9",
+          "type": "item",
+          "item": "ftbmaterials:copper_wire",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "62a247d2159e2b80",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "3270c197da600de5",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "461e4e2ebba88b10",
+      "subtitle": "Rubber on wire",
+      "description": [
+        "Bare wire carries current to whatever touches it first. The archive has seen the reports.",
+        "",
+        "The &eCable Coater&r sheathes copper wire in rubber: four Copper Wire and one Vulcanized Rubber from stage 4 give four Insulated Copper Wire in 5 seconds, at 64 FE/t.",
+        "",
+        "Its controller takes the &ePower Regulator&r from the first capsule. Build it first: the controller of every other electric machine needs two &eInsulated Copper Wire&r.",
+        "",
+        "It is 5 × 2 × 2 blocks of Steel Casing.",
+        "",
+        "{\"text\":\"» Guide: Cable Coater\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/cable_coater.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 5,
+      "y": 7.5,
+      "dependencies": [
+        "7525f1534d96006f"
+      ],
+      "tasks": [
+        {
+          "id": "1b1f842dbe2c8bcb",
+          "type": "item",
+          "item": "fabcore:cable_coater"
+        },
+        {
+          "id": "349187bd7c709f9f",
+          "type": "advancement",
+          "title": "Build the Cable Coater",
+          "advancement": "fabcore:machine/cable_coater"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4429010d7adc2fa9",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "3900ee268eb2e02d",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "7ad15b098a97b7ac",
+          "type": "item",
+          "item": "mob_loot_bags:epiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "1a6e9f94fd9551bf",
+      "subtitle": "Cable Coater: wire → insulated wire",
+      "description": [
+        "Copper on the inside, rubber on the outside, and the current stays where it belongs.",
+        "",
+        "Make &eInsulated Copper Wire&r in the Cable Coater.",
+        "",
+        "Two of them go into each controller of an electric machine. Finish a stack before you build the Ball Mill.",
+        "",
+        "{\"text\":\"» Guide: Rubber\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/rubber.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 7.5,
+      "y": 5,
+      "dependencies": [
+        "461e4e2ebba88b10",
+        "41220b942ed113ef",
+        "7dc921aa831fcd35"
+      ],
+      "tasks": [
+        {
+          "id": "2d4f6d30560eff35",
+          "type": "item",
+          "item": "fabcore:insulated_copper_wire",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4cfe9226971b23f6",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "1cc0685f805d8c63",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "713f65e6d5c138aa",
+      "subtitle": "Parts → components",
+      "description": [
+        "Forty specialists would have put these parts together by hand. The archive suggests a machine.",
+        "",
+        "The &eAssembler&r puts components together and makes twice as many of most parts as their hand recipes. From stage 6 on, it also makes the parts of the electronics: Conductors, Transistors and circuits.",
+        "",
+        "It is 5 × 3 × 4 blocks of Steel Casing; the 6 blocks inside may be anything.",
+        "",
+        "{\"text\":\"» Guide: Assembler\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/assembler.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 7.5,
+      "y": 2.5,
+      "dependencies": [
+        "1a6e9f94fd9551bf"
+      ],
+      "tasks": [
+        {
+          "id": "6b3e7abf2d6a490e",
+          "type": "item",
+          "item": "fabcore:assembler"
+        },
+        {
+          "id": "2b3209c1a950a3f2",
+          "type": "advancement",
+          "title": "Build the Assembler",
+          "advancement": "fabcore:machine/assembler"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6455f063b57441d7",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "387c486b981494ab",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "52a7760eca5085cb",
+          "type": "item",
+          "item": "mob_loot_bags:epiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "57d69c8293d8656a",
+      "subtitle": "The way out, now in steel",
+      "description": [
+        "A full tank is the most common reason for silence in a factory.",
+        "",
+        "Turn a Fluid Input Hatch with a wrench or in its screen: it is now a &eFluid Output Hatch&r, holds 4,000 mB and stays an output when you break it.",
+        "",
+        "Your Ball Mill needs one first. It hands the slurry to a pipe, or directly to the hatch of the Leaching Plant beside it.",
+        "",
+        "{\"text\":\"» Guide: Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 3,
+      "y": 1.5,
+      "dependencies": [
+        "067575c61b68d531"
+      ],
+      "tasks": [
+        {
+          "id": "1583fc99c0de09f5",
+          "type": "item",
+          "item": "fabcore:fluid_output_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "16e7a3d35f3cbb63",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "52b0006d9f7905c8",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "62912ba544cfd66e",
+      "subtitle": "The way out for gases",
+      "description": [
+        "Some gases of this stage are valuable, and none of them is healthy. Both are good reasons for a proper exit.",
+        "",
+        "A Chemical Input Hatch, turned with a wrench or in its screen, becomes a &eChemical Output Hatch&r.",
+        "",
+        "The Electrolytic Cell needs it when it splits Magnesium Chloride: the chlorine that comes out goes to the Chlorinator of stage 6.",
+        "",
+        "{\"text\":\"» Guide: Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 1,
+      "y": -4,
+      "dependencies": [
+        "6e1c47364e22ec31"
+      ],
+      "tasks": [
+        {
+          "id": "182b8fbef44581a0",
+          "type": "item",
+          "item": "fabcore:chemical_output_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "13eb2ce9baa836fb",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "7efdedbe0a72554c",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "4a9b0df6b0490c1d",
+      "subtitle": "Power out",
+      "description": [
+        "Until now you asked how current gets into a machine. The Jumbo Dynamo asks the opposite.",
+        "",
+        "Turn an Energy Input Hatch with a wrench or in its screen, and the &eEnergy Output Hatch&r gives current away instead of taking it.",
+        "",
+        "Put it into the wall of the Jumbo Dynamo and connect Mekanism cables. This is the socket of your first power station.",
+        "",
+        "{\"text\":\"» Guide: Jumbo Dynamo\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/jumbo_dynamo.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2.5,
+      "y": 11.5,
+      "dependencies": [
+        "7525f1534d96006f"
+      ],
+      "tasks": [
+        {
+          "id": "309ed90dbd4a73c6",
+          "type": "item",
+          "item": "fabcore:energy_output_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7dd8e2ff653619d8",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "112a6afcd3d7ef9a",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "1d9e83cb6ce4b234",
+      "subtitle": "A switch made of nothing",
+      "description": [
+        "A glass bulb with nothing inside, and the nothing is what matters. Whole computers were built this way, and they were warm.",
+        "",
+        "A glass pane, two steel rods, redstone and five Conductors make a &eVacuum Tube&r. You can make the Conductors by hand: four copper wires and a tin nugget give two.",
+        "",
+        "The Electrolytic Cell uses them to turn its current the right way round, and the Analog Circuit needs two.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": -0.5,
+      "y": 1.5,
+      "dependencies": [
+        "6a24a4ba70c4cbb4"
+      ],
+      "tasks": [
+        {
+          "id": "6c4e9a7832b2643b",
+          "type": "item",
+          "item": "fabcore:vacuum_tube"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "312401c969b8098e",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "12cdf634f854da49",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "73914822c8e69f3a",
+      "subtitle": "Paper that no longer burns",
+      "description": [
+        "Paper and tar, and the result is neither. Leo Baekeland sold it in 1909 as the material of a thousand uses.",
+        "",
+        "Your old Vulcanizer makes it: three copper plates, two paper, 250 mB of Coal Tar from the Coking Oven and 500 mB of steam give two &ePhenolic Boards&r.",
+        "",
+        "It does not conduct, and that is its whole job. The parts of the Analog Circuit sit on it.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": -1.5,
+      "y": -1,
+      "dependencies": [
+        "6a24a4ba70c4cbb4"
+      ],
+      "tasks": [
+        {
+          "id": "79dda8e1826119dd",
+          "type": "item",
+          "item": "fabcore:phenolic_board"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1e73fb871096c611",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "5ff319d8f7eb425e",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "102b361d2a93a338",
+      "subtitle": "The first circuit",
+      "description": [
+        "It does not count yet. It only knows more and less, and with that alone people flew to the moon's neighbourhood.",
+        "",
+        "A Phenolic Board, two Vacuum Tubes, four Resistors and two Capacitors make an &eAnalog Circuit&r. The first one is made by hand. The small parts are described in stage 6, but you can craft them now.",
+        "",
+        "It is the heart of the Assembler and of nearly every controller in stage 6. Once the Assembler runs, it makes the small parts at twice the yield.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": -2,
+      "y": 2,
+      "dependencies": [
+        "1d9e83cb6ce4b234",
+        "73914822c8e69f3a"
+      ],
+      "tasks": [
+        {
+          "id": "1d8ba7478628ca5d",
+          "type": "item",
+          "item": "fabcore:analog_circuit"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4558b68b70b21d03",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "7a4e39f7b07d8a43",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "7c464dace30f2534",
+      "subtitle": "Current that turns",
+      "description": [
+        "No belt, no steam, no water wheel. It turns because you want it to.",
+        "",
+        "Two Copper Coils, a Magnetic Steel Rod, a Gearbox, an Insulated Copper Wire and four steel plates make a &eMotor&r.",
+        "",
+        "Ball Mill, Leaching Plant, Extrusion Press and Assembler all have one inside, and the pumps and robots of the next stages grow out of it.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 9,
+      "y": 4,
+      "dependencies": [
+        "1a6e9f94fd9551bf"
+      ],
+      "tasks": [
+        {
+          "id": "1a1ca2adb97578e9",
+          "type": "item",
+          "item": "fabcore:motor"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7aa70d32ca16b4c0",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "380c8332a2c0d9c3",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "6fbdf4979418b642",
+      "subtitle": "A motor with a blade",
+      "description": [
+        "Fluids go downhill by themselves. For everything else there is this.",
+        "",
+        "A Motor, an aluminium blade, a Pressure Valve, two Gaskets and four aluminium plates make a &ePump&r. The File cuts the blade on the Metalworking Bench.",
+        "",
+        "Stage 6 needs it for the Polymerization Reactor, the Flotation Cell and the Vacuum Remelter. The last one takes two.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 17.5,
+      "y": 4,
+      "dependencies": [
+        "7c464dace30f2534",
+        "64547c00d10d9d9f"
+      ],
+      "tasks": [
+        {
+          "id": "22b56e4a118dc6de",
+          "type": "item",
+          "item": "fabcore:pump"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3d7dbbd44f2ddd19",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "5f9a8ab4f7c1d9da",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "5decdf81e953e929",
+      "subtitle": "The parts come to you",
+      "description": [
+        "In 1913 somebody let the car move instead of the workers. The archive notes that the workers got no slower.",
+        "",
+        "Six Vulcanized Rubber, two Motors and an Insulated Copper Wire make a &eConveyor Module&r.",
+        "",
+        "The Assembler has one, and so does the Magnet Separator. Later it carries the hand of the Robot Arm.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 9,
+      "y": 6,
+      "dependencies": [
+        "7c464dace30f2534"
+      ],
+      "tasks": [
+        {
+          "id": "32ab7d0e847265f4",
+          "type": "item",
+          "item": "fabcore:conveyor_module"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7891370188a45f73",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "1178311b75dc3f20",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "73e85552f87b8c30",
+      "subtitle": "Red soup",
+      "description": [
+        "It looks like something from the ship's canteen. Please do not test the comparison.",
+        "",
+        "The Ball Mill grinds two Bauxite Dust and 1,000 mB of water into 1,000 mB of &eBauxite Slurry&r.",
+        "",
+        "One bucket is exactly one batch for the Leaching Plant. In daily work a pipe between the two machines does this better than you.",
+        "",
+        "{\"text\":\"» Guide: Ball Mill\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/ball_mill.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 5.5,
+      "y": 3,
+      "dependencies": [
+        "741e092f0b9f4d3c"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "434e7fc4035378f4",
+          "type": "item",
+          "item": "fabcore:bauxite_slurry_bucket"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "358c2ebaa9a1999a",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "5079c5201793158d",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "6751c9b70af5684a",
+      "subtitle": "The part nobody wanted",
+      "description": [
+        "For every ton of aluminium there was more than a ton of this. Our ancestors built dams around it and hoped.",
+        "",
+        "The Leaching Plant leaves one &eRed Mud&r behind with every batch of Alumina Hydrate. It is full of iron, but so far no recipe gets it out.",
+        "",
+        "Take it out of the machine regularly, or the output fills up. A chest is cheaper than a dam.",
+        "",
+        "{\"text\":\"» Guide: Materials\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:materials.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 7.5,
+      "y": -1.5,
+      "dependencies": [
+        "4b44925f1d388aae"
+      ],
+      "tasks": [
+        {
+          "id": "7a3290cf7ee4d43a",
+          "type": "item",
+          "item": "fabcore:red_mud"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2959b5b08d582c4f",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "558f0de188850f06",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "18c591cb9222a5a5",
+      "subtitle": "Eighteen from one block",
+      "description": [
+        "Hollow, straight and as long as you like. Half of the ship above you was put together from such strips.",
+        "",
+        "Press an aluminium block in the Extrusion Press: it gives eighteen &eAluminium Profiles&r.",
+        "",
+        "The Kroll Reactor of stage 6 and the Crystal Puller of stage 7 are framed with them. One block usually covers both.",
+        "",
+        "{\"text\":\"» Guide: Extrusion Press\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/extrusion_press.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 22.5,
+      "y": 6.5,
+      "dependencies": [
+        "3e5d75ae97a7fe8e"
+      ],
+      "tasks": [
+        {
+          "id": "260e11e05531943b",
+          "type": "item",
+          "item": "fabcore:aluminium_profile"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1377a242322667ee",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "388ba21d6f44ce00",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "70e7b0127ef652a9",
+      "subtitle": "The network gives orders",
+      "description": [
+        "You say what you want, and somewhere a machine begins to work. On board this was called rank.",
+        "",
+        "An Aluminium Casing and an AE2 Pattern Provider make the &eME Pattern Provider Hatch&r. Put it into the wall of a machine and put encoded patterns into it.",
+        "",
+        "AE2 then brings the ingredients and collects the products by itself. For automatic crafting this one hatch is enough.",
+        "",
+        "{\"text\":\"» Guide: ME Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/me_hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 25,
+      "y": -1.5,
+      "dependencies": [
+        "6331a6e1bac71e46"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "490502ccb0818824",
+          "type": "item",
+          "item": "fabcore:me_pattern_provider_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "208a619e68148b0e",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "757d3b90cd3f0692",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "407a44079e45139e",
+      "subtitle": "A door to the network",
+      "description": [
+        "On one side the machine, on the other side everything you own. The archive recommends labelling it.",
+        "",
+        "An Aluminium Casing and an AE2 Interface make the &eME Interface Hatch&r. It serves inputs and outputs at the same time.",
+        "",
+        "Take it when you want to keep a small stock at the machine. If the network should craft with the machine, take the Pattern Provider Hatch.",
+        "",
+        "{\"text\":\"» Guide: ME Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/me_hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 25,
+      "y": 1.5,
+      "dependencies": [
+        "6331a6e1bac71e46"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5e5b1174bbeab822",
+          "type": "item",
+          "item": "fabcore:me_interface_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "58bd0c6212efc43b",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "73d0163c2902deb6",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "1133c7f07ad33598",
+      "subtitle": "Products go straight home",
+      "description": [
+        "No chest, no transporter, no detour. What is finished is filed at once, which the archive can only welcome.",
+        "",
+        "An Aluminium Casing, an AE2 Export Bus and an ME Chest make the &eME Output Hatch&r. Put a storage cell into its slot and connect it to your network. It needs a channel.",
+        "",
+        "Choose the cell for the product: an item cell for items, a fluid cell for fluids. If a machine makes both, give it two hatches.",
+        "",
+        "{\"text\":\"» Guide: ME Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/me_hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 26.5,
+      "dependencies": [
+        "6331a6e1bac71e46"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6cb9d6060b431066",
+          "type": "item",
+          "item": "fabcore:me_output_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1d4c0a96997f7aaa",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "5fdd9345eba673bf",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "3149214e9e0690a0",
+      "subtitle": "Never empty",
+      "description": [
+        "It looks into the machine every moment and fills up whatever is missing. The archive would have liked such a cook.",
+        "",
+        "An Aluminium Casing, an AE2 Import Bus and an ME Chest make the &eME Stocking Input Hatch&r. It keeps up to nine things in stock from your network.",
+        "",
+        "Drag an ingredient from EMI onto a slot and type in the amount. It is the right hatch for a machine that should never stop.",
+        "",
+        "{\"text\":\"» Guide: ME Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/me_hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 23.5,
+      "dependencies": [
+        "6331a6e1bac71e46"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2e992ef4239fdf33",
+          "type": "item",
+          "item": "fabcore:me_stocking_input_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1390c22ae936b102",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "38acad2f75d22dec",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "2d41c08e5b7a9f13",
+      "subtitle": "Nine slots",
+      "description": [
+        "One slot is a virtue. Nine slots are a warehouse with ambitions.",
+        "",
+        "An Aluminium Casing and a Mekanism Advanced Logistical Transporter make the &eAdvanced Item Input Hatch&r. It has nine slots, the plain one has one.",
+        "",
+        "Take it for a machine with many ingredients, such as the Assembler. Limit what the transporter brings, or one ingredient fills all nine slots.",
+        "",
+        "{\"text\":\"» Guide: Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 26.5,
+      "y": -1.5,
+      "dependencies": [
+        "6331a6e1bac71e46"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1f83d6a27c49e05b",
+          "type": "item",
+          "item": "fabcore:advanced_item_input_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4a7e1935c6d0b28e",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "3d46e60b969dc9de",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "35b0e97d14c826fa",
+      "subtitle": "Nine slots for products",
+      "description": [
+        "The same warehouse, seen from the loading dock.",
+        "",
+        "Turn an Advanced Item Input Hatch with a wrench or in its screen, and it is an &eAdvanced Item Output Hatch&r with nine slots.",
+        "",
+        "A machine whose products are not fetched at once keeps working for longer.",
+        "",
+        "{\"text\":\"» Guide: Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 28,
+      "y": -1.5,
+      "dependencies": [
+        "2d41c08e5b7a9f13"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0b572ec8913fa6d4",
+          "type": "item",
+          "item": "fabcore:advanced_item_output_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "60c9f2184ea3d57b",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "7ab0b986671749f6",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "3a91c5d07b2e4f18",
+      "title": "Anchor Field",
+      "icon": "minecraft:copper_block",
+      "subtitle": "It reaches up",
+      "description": [
+        "So far the Anchor has only called. Now it takes hold of something.",
+        "",
+        "Around the mast goes a raised ring: 96 &eblocks of copper&r in eight coils, and 120 &eAluminium Casing&r on top. The Machine Projector lists the Anchor once for each phase: click the standing controller with it, and it shows you where every block goes.",
+        "",
+        "Deliver 64 &eAluminium Profiles&r, 8 &eMotors&r, 4 &ePumps&r and 8 &eAnalog Circuits&r, a trophy of the &6Hydra&r, the &6Ur-Ghast&r or the &6Snow Queen&r, and one &eTerrasteel&r from Botania. Charge it with 1G FE, at no less than 8,192 FE/t. Four Inline-6 engines need about 25 minutes.",
+        "",
+        "The archive closes this entry by itself when the charge is complete.",
+        "",
+        "{\"text\":\"» Guide: Orbital Anchor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/orbital_anchor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 31,
+      "y": 3,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "18c591cb9222a5a5",
+        "6331a6e1bac71e46",
+        "33187e310ce23ef8",
+        "2b9d04aebed93eb2"
+      ],
+      "tasks": [
+        {
+          "id": "4c10b7e25f8d3a91",
+          "type": "advancement",
+          "title": "The Anchor Field is charged",
+          "advancement": "fabcore:anchor/field"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "35e2f96a0d7b8c14",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "1066560f7a281725",
+          "type": "fabcore:coins",
+          "coins": 120
+        },
+        {
+          "id": "1714b67ab6d5d751",
+          "type": "item",
+          "item": "mob_loot_bags:epiclootbag"
+        },
+        {
+          "id": "1aabe67f35d4a129",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4d27e8b1603c9a5f",
+      "subtitle": "The second supply capsule",
+      "description": [
+        "Call for it, and this one does not fall. It is set down.",
+        "",
+        "It lands 30 to 60 blocks away, and this time the coordinates on the screen are exact.",
+        "",
+        "Inside is a &eHeat Regulator&r. It opens &6Stage 6: Titanium Alloys&r: the Kroll Reactor needs one, and the Arc Furnace a second. Another capsule costs 100M FE.",
+        "",
+        "{\"text\":\"» Guide: Orbital Anchor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/orbital_anchor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 33.5,
+      "y": 3,
+      "dependencies": [
+        "3a91c5d07b2e4f18"
+      ],
+      "tasks": [
+        {
+          "id": "5b7d1a43e8f02c96",
+          "type": "item",
+          "item": "fabcore:heat_regulator"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2a08c6f5b391d7e4",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "3dd1e27fe2f0fc45",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "33187e310ce23ef8",
+      "title": "The Second Trophy",
+      "icon": "twilightforest:hydra_trophy",
+      "subtitle": "Deeper into the forest",
+      "description": [
+        "The first remains were too weak for a field that reaches up. The archive regrets to say that there are larger ones.",
+        "",
+        "The phase Anchor Field takes one trophy: the &6Hydra&r (360 health), the &6Ur-Ghast&r (250) or the &6Snow Queen&r (200). All three are in the &eTwilight Forest&r, and none of them lets you near before the Lich is beaten.",
+        "",
+        "Each has a guardian before it: the labyrinth for the Hydra in the Fire Swamp, the knights' stronghold for the Ur-Ghast in the Dark Tower, the Alpha Yeti for the Snow Queen in the Aurora Palace.",
+        "",
+        "Bring better metal than last time. Cobalt and Manyullyn from the smeltery cut deeper than steel.",
+        "",
+        "{\"text\":\"» Guide: Expeditions\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:expeditions.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 31,
+      "y": 5.5,
+      "shape": "diamond",
+      "size": 1.25,
+      "dependencies": [
+        "18c591cb9222a5a5"
+      ],
+      "tasks": [
+        {
+          "id": "71a9687a3be4b814",
+          "type": "advancement",
+          "title": "The trophy of the Hydra, the Ur-Ghast or the Snow Queen",
+          "advancement": "fabcraft:expedition/phase_2"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "14a98d78a99f1bcc",
+          "type": "xp",
+          "xp": 300
+        },
+        {
+          "id": "13c61f830330919c",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "5b58f2415b6d635b",
+      "quest": "21cdd9fc888a6bde",
+      "x": -3
+    },
+    {
+      "id": "262490e42c44419f",
+      "quest": "7dc921aa831fcd35",
+      "x": 7.5,
+      "y": 7.5
+    },
+    {
+      "id": "58a0eacb731019b2",
+      "quest": "2b9d04aebed93eb2",
+      "x": 31,
+      "y": 0.5
+    }
+  ],
+  "images": []
+}

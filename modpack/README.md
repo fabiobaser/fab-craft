@@ -14,7 +14,7 @@ The modpack is a CurseForge profile. Players import a new profile zip for each v
 
 The playground instance is the CurseForge instance that `playground_mods_dir` in `local.properties` points to.
 Its `config`, `defaultconfigs` and `kubejs` folders are links (Windows: junctions, macOS: symlinks) to `overrides/`, so changes made in the game
-(FTB Quests editor, KubeJS, configs) land directly in the repository.
+(quest book editor, KubeJS, configs) land directly in the repository.
 
 ## Adding, updating or removing a mod
 
@@ -169,12 +169,12 @@ Spice of Life: Onion rewards a varied diet; hunger itself stays vanilla. `config
 
 ## Coins, loot bags and the shop
 
-- **Coins:** every quest has a reward of type `currency`, paid into the player's account of FTB Economy (Fab Core makes the
+- **Coins:** every quest has a reward of type `fabcore:coins`, paid into the player's account of FTB Economy (Fab Core makes the
   connection).
 - **Loot bags:** quests and the shop give them, see below.
 - **Shop:** `kubejs/data/fabcraft/vending_machine/*.json` is what the Vending Machine sells, one file per stage. The fields
   are in Fab Core's `VendingOffers`. `/reload` applies a change. Do not edit the shop in the game: the files overwrite it.
-- **Stages:** the opening quests of the chapters 4 to 7 give the game stage `fabrica_stage_<n>`, which the offers ask for.
+- **Stages:** the opening quests of the chapters 4 to 7 give the team the stage `fabrica_stage_<n>`. Fab Core makes it a game stage of every member, which the offers ask for.
 
 ### Loot bags
 

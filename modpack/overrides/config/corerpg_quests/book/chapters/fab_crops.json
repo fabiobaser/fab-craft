@@ -1,0 +1,592 @@
+{
+  "id": "fab_crops",
+  "title": "Fab Crops",
+  "icon": "fabcrops:crop_sticks",
+  "subtitle": [
+    "Grow, breed and cross crops"
+  ],
+  "group": "79022b624e8d35ab",
+  "quests": [
+    {
+      "id": "02bb087250d731e4",
+      "title": "Fab Crops",
+      "subtitle": "Every crop has a genome",
+      "description": [
+        "One crate from the seed store survived the crash. These are ordinary plants from home, but they can become more: every crop has a &egenome&r, genes such as Growth, Yield and Fertility. Plant crops in crop sticks and breed them, and they get better. Cross different crops, and some pairs give &enew crops&r that exist only through breeding.",
+        "",
+        "You can start right away; this chapter runs next to the tech stages. The tech needs it: the rubber of &6Stage 2: Bronze&r grows on a bred crop.",
+        "",
+        "The &eFab Crops guide book&r explains every step in detail.",
+        "",
+        "{\"text\":\"» Guide: Fab Crops\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcrops:guide open fabcrops:index.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Crops guide\"}}"
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "tasks": [
+        {
+          "id": "73ef4cd776ba7d8e",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "68e34ec6766a71c8",
+          "type": "item",
+          "item": {
+            "id": "guideme:guide",
+            "components": {
+              "guideme:guide_id": "fabcrops:guide"
+            }
+          }
+        },
+        {
+          "id": "7c3d763f0af7cac8",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "191765da7ac6439b",
+      "subtitle": "Plants with a genome",
+      "description": [
+        "Four sticks and some patience. Plant breeding never needed much more.",
+        "",
+        "Four sticks make four &eCrop Sticks&r. Place them on farmland and right-click them with a seed, for example a potato or wheat seeds.",
+        "",
+        "Harvest a ripe plant with a right-click: it stays and grows again. A harvest gives no extra seeds. New seeds come only from breeding.",
+        "",
+        "Next to it, prepare a second plant. You need neighbours to breed.",
+        "",
+        "{\"text\":\"» Guide: Crop Sticks\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcrops:guide open fabcrops:crop-sticks.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Crops guide\"}}"
+      ],
+      "x": 2.5,
+      "dependencies": [
+        "02bb087250d731e4"
+      ],
+      "tasks": [
+        {
+          "id": "54bd3fed53c910e9",
+          "type": "item",
+          "item": "fabcrops:crop_sticks",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "790b3a6f5bfd258c",
+          "type": "item",
+          "item": "minecraft:bone_meal",
+          "count": 8
+        },
+        {
+          "id": "52eabc018fd654c2",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "0894716a49321dae",
+      "title": "Your First Bred Seed",
+      "subtitle": "Copy and cross",
+      "description": [
+        "Every field of the old world came from people who kept the seed of the best plant. Do the same.",
+        "",
+        "Use a second Crop Sticks on empty sticks to make &ecrossed sticks&r. Only the four sides count, not the corners.",
+        "",
+        "Next to &eone&r ripe plant, an exact copy of it grows in them. Between &etwo&r ripe plants, they breed: for each gene the child gets one allele from each parent, and each allele can mutate. Different crops can be crossed too, to bring a good gene from one into the other.",
+        "",
+        "A plant whose genes differ from its crop gives a bred &eSeeds&r item that keeps its genome. Breed one. To get the seed of a plant, break its sticks.",
+        "",
+        "{\"text\":\"» Guide: Breeding\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcrops:guide open fabcrops:breeding.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Crops guide\"}}"
+      ],
+      "x": 5,
+      "size": 1.25,
+      "dependencies": [
+        "191765da7ac6439b"
+      ],
+      "tasks": [
+        {
+          "id": "08090c2434e06ef3",
+          "type": "item",
+          "item": "fabcrops:seed"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "376962fb29d92800",
+          "type": "item",
+          "item": "minecraft:bone_meal",
+          "count": 16
+        },
+        {
+          "id": "755c5224986d39a3",
+          "type": "fabcore:coins",
+          "coins": 8
+        },
+        {
+          "id": "7dbeddd76afbc138",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:commonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "farmer"
+                }
+              },
+              "minecraft:custom_model_data": 7,
+              "minecraft:item_name": "{\"color\":\"#b9a98c\",\"translate\":\"item.fabcraft.loot_bag.farmer_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4e2d0c5106f97023",
+      "title": "Nutrients",
+      "subtitle": "Better plants need more",
+      "description": [
+        "A better plant is a hungrier plant. It does not make exceptions for castaways.",
+        "",
+        "The demand of a plant is its Growth plus its Yield. Farmland covers a demand of 6 for free; everything above needs Nutrients in the sticks. Without them a plant is Underfed and grows at half speed.",
+        "",
+        "Use &eBone Meal&r on crop sticks to add 25% Nutrients. Fertilized parents also have better children: good mutations are twice as likely.",
+        "",
+        "Water: wet farmland and rain fill the sticks by themselves.",
+        "",
+        "{\"text\":\"» Guide: Soil\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcrops:guide open fabcrops:soil.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Crops guide\"}}"
+      ],
+      "x": 2.5,
+      "y": -2,
+      "dependencies": [
+        "191765da7ac6439b"
+      ],
+      "tasks": [
+        {
+          "id": "7652672706d94d67",
+          "type": "item",
+          "item": "minecraft:bone_meal",
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "30460e7d29c94a09",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "145089f70dd56b30",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "111373e64e210e3c",
+      "title": "Weeds",
+      "subtitle": "Keep a hoe at hand",
+      "description": [
+        "Weeds needed no lander and no crate. They were here first.",
+        "",
+        "&eWeeds&r grow in empty crop sticks after about 17 minutes. They eat Nutrients, stop crossed sticks from breeding and spread to your plants. An infested plant grows at half speed.",
+        "",
+        "Take weeds out with any hoe. You get &ePlant Fiber&r, which adds 5% Nutrients.",
+        "",
+        "{\"text\":\"» Guide: Weeds\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcrops:guide open fabcrops:weeds.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Crops guide\"}}"
+      ],
+      "x": 2.5,
+      "y": 2,
+      "dependencies": [
+        "191765da7ac6439b"
+      ],
+      "tasks": [
+        {
+          "id": "541f4d3050014785",
+          "type": "item",
+          "item": "fabcrops:plant_fiber",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "24906baa576c3f3d",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "5cc7bc7db0d90d2c",
+          "type": "fabcore:coins",
+          "coins": 8
+        },
+        {
+          "id": "4e46c4e3f3d7d382",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:commonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "trash"
+                }
+              },
+              "minecraft:custom_model_data": 14,
+              "minecraft:item_name": "{\"color\":\"#b9a98c\",\"translate\":\"item.fabcraft.loot_bag.trash\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "01355d2073db5deb",
+      "subtitle": "No weeds for an hour",
+      "description": [
+        "A layer of dead plants protects the living ones. The method is as old as gardening.",
+        "",
+        "Four Plant Fiber make &eMulch&r. Use it on crop sticks: for 60 minutes no weeds grow there and the plant cannot become infested.",
+        "",
+        "Put it on empty sticks and on your best plants first. The fiber comes from the weeds themselves.",
+        "",
+        "{\"text\":\"» Guide: Weeds\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcrops:guide open fabcrops:weeds.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Crops guide\"}}"
+      ],
+      "x": 2.5,
+      "y": 4,
+      "dependencies": [
+        "111373e64e210e3c"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "47873168352d7d59",
+          "type": "item",
+          "item": "fabcrops:mulch",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2ccc6b7f105d4dff",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "582c46701c002c27",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "63776a420e834fd0",
+      "subtitle": "Take bad children out",
+      "description": [
+        "Most children of a cross are worse than their parents. A breeder has to be able to say no.",
+        "",
+        "The &eSpade&r takes a plant out and gives you its seed. The sticks stay and keep their Moisture and Nutrients. Use it on bad children, so that the crossed sticks can breed again.",
+        "",
+        "{\"text\":\"» Guide: Breeding\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcrops:guide open fabcrops:breeding.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Crops guide\"}}"
+      ],
+      "x": 5,
+      "y": -2,
+      "dependencies": [
+        "0894716a49321dae"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "25be277d55725c06",
+          "type": "item",
+          "item": "fabcrops:spade"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "251d30a77539721e",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "34e4b64f39e416a9",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "2d4a35eb3e741781",
+      "subtitle": "Store your bred seeds",
+      "description": [
+        "The ship had a seed store for ten thousand people. Yours begins with a cabinet.",
+        "",
+        "Bred seeds pile up fast. The &eSeed Cabinet&r stores any number of them, sorted by crop and family, and shows the genes of each genome. It is 3 × 2 blocks.",
+        "",
+        "Sort out the poor seeds now and then, and always keep one of each crop. The archive does not have a second crate.",
+        "",
+        "{\"text\":\"» Guide: Seed Cabinet\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcrops:guide open fabcrops:seed-cabinet.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Crops guide\"}}"
+      ],
+      "x": 5,
+      "y": 2,
+      "dependencies": [
+        "0894716a49321dae"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3c350d9d07b0617b",
+          "type": "item",
+          "item": "fabcrops:seed_cabinet"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "226628dd4143189c",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "5537ace90ebd4d6c",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "281b2f6e65b4519f",
+      "subtitle": "See a cross before you make it",
+      "description": [
+        "Gregor Mendel counted peas for eight years. This instrument does it for you.",
+        "",
+        "The &eCrop Analyzer&r calculates what two plants give: the chance of every gene value of the child, which crops it can be, and how long the crossed sticks need.",
+        "",
+        "Right-click two plants and then the crossed sticks. Or right-click into the air and put two seeds into it.",
+        "",
+        "{\"text\":\"» Guide: Crop Analyzer\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcrops:guide open fabcrops:crop-analyzer.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Crops guide\"}}"
+      ],
+      "x": 7.5,
+      "dependencies": [
+        "0894716a49321dae"
+      ],
+      "tasks": [
+        {
+          "id": "63a4560b4c4e04e1",
+          "type": "item",
+          "item": "fabcrops:crop_analyzer"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3cba08ec2f2b5535",
+          "type": "item",
+          "item": "minecraft:bone_meal",
+          "count": 16
+        },
+        {
+          "id": "4a7c19e25b3d0f86",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "55ec91fa133927a2",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "641974c149112860",
+      "title": "Dominant and Recessive",
+      "subtitle": "How to get above 7",
+      "description": [
+        "What you see in a plant is not all it has to give.",
+        "",
+        "Each gene has two alleles, one from each parent. Alleles from 1 to 7 are &edominant&r, alleles from 8 to 10 are &erecessive&r. A plant shows a value above 7 only if both its alleles are recessive.",
+        "",
+        "A recessive allele next to a dominant one is hidden, but it is still passed on: two plants with Growth 5 can have a child with Growth 9. The Crop Analyzer shows both alleles.",
+        "",
+        "The way up: breed two good plants until a child is better than both. Copy it, and use the child and its copy as the next parents.",
+        "",
+        "{\"text\":\"» Guide: Genetics\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcrops:guide open fabcrops:genetics.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Crops guide\"}}"
+      ],
+      "x": 7.5,
+      "y": -2,
+      "shape": "gear",
+      "dependencies": [
+        "281b2f6e65b4519f"
+      ],
+      "tasks": [
+        {
+          "id": "4cce706a53a04ed5",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "69eb095e7f85144d",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "17abf8f6c0071b5b",
+          "type": "fabcore:coins",
+          "coins": 8
+        },
+        {
+          "id": "16e41c128e43a4f2",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gourmet"
+                }
+              },
+              "minecraft:custom_model_data": 11,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.gourmet\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "35247f2599a76dd1",
+      "title": "Rubber Dandelion",
+      "icon": "minecraft:dandelion",
+      "subtitle": "Rubber for the tech",
+      "description": [
+        "A dandelion with rubber in its roots. During a shortage in the old world it was grown by the hectare.",
+        "",
+        "Rubber grows on a crop: the &eRubber Dandelion&r. Plant dandelions in crop sticks and breed them until two have a Yield of 6 or more.",
+        "",
+        "Crossed sticks between two such dandelions give a Rubber Dandelion with a chance of 20%. The Crop Analyzer shows it in its Crops tab. Its harvest is &eLatex&r.",
+        "",
+        "The Coagulation Vat of &6Stage 2: Bronze&r sets latex into rubber.",
+        "",
+        "Then breed for Yield. The tech stages will ask for more latex than one plant gives.",
+        "",
+        "{\"text\":\"» Guide: Rubber Dandelion\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcrops:guide open fabcrops:rubber-dandelion.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Crops guide\"}}"
+      ],
+      "x": 10.5,
+      "shape": "hexagon",
+      "size": 2,
+      "dependencies": [
+        "281b2f6e65b4519f"
+      ],
+      "tasks": [
+        {
+          "id": "7c407191a60d71a9",
+          "type": "item",
+          "item": "fabcore:latex",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1cec11871df2529c",
+          "type": "item",
+          "item": "fabcrops:crop_sticks",
+          "count": 16
+        },
+        {
+          "id": "7492fc9d4088f0f7",
+          "type": "fabcore:coins",
+          "coins": 32
+        },
+        {
+          "id": "19c322f693aafece",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "farmer"
+                }
+              },
+              "minecraft:custom_model_data": 8,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.farmer_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "26f71c184a5975c7",
+      "subtitle": "Mystical Agriculture",
+      "description": [
+        "The archive has catalogued every crop of the old world. A plant that bears metal is not among them. These crops grow in crop sticks like the others, and their seeds come only from breeding.",
+        "",
+        "Mine Inferium Ore for Inferium Essence and craft &eInferium Farmland&r. Plant wheat and potatoes on it and cross them: some children are &eInferium&r.",
+        "",
+        "{\"text\":\"» Guide: Mystical Agriculture\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcrops:guide open fabcrops:mystical-agriculture.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Crops guide\"}}"
+      ],
+      "x": 7.5,
+      "y": 3,
+      "dependencies": [
+        "0894716a49321dae"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "026925854b9849f0",
+          "type": "item",
+          "item": "mysticalagriculture:inferium_farmland"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "17e83568135b1723",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "3812a029eaa1b02e",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "0e87701076ec5498",
+      "subtitle": "Climb the tiers",
+      "description": [
+        "How the ground can matter this much, no entry can explain. That it does, you can measure.",
+        "",
+        "Each tier of Mystical Agriculture needs its own farmland below the crossed sticks, and both parents need enough Resilience: 4 for tier 2, one more for each tier after it.",
+        "",
+        "Craft &ePrudentium Farmland&r and breed the crops of tier 2.",
+        "",
+        "{\"text\":\"» Guide: Mystical Agriculture\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcrops:guide open fabcrops:mystical-agriculture.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Crops guide\"}}"
+      ],
+      "x": 10.5,
+      "y": 3,
+      "dependencies": [
+        "26f71c184a5975c7"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "36f65ba719ce6069",
+          "type": "item",
+          "item": "mysticalagriculture:prudentium_farmland"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5b2d324a539b7302",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "7dd6e61d9dda9407",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "images": []
+}

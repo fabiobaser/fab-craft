@@ -1,0 +1,1214 @@
+{
+  "id": "applied_energistics",
+  "title": "Applied Energistics 2",
+  "icon": "ae2:controller",
+  "subtitle": [
+    "One network for everything you own"
+  ],
+  "group": "1dfb26784c8484f1",
+  "quests": [
+    {
+      "id": "25d8111e8e717100",
+      "title": "Something Fell From the Sky",
+      "icon": "ae2:meteorite_compass",
+      "subtitle": "Compass → meteorite",
+      "description": [
+        "Stones have been falling on this planet for a long time. Somebody packed one of them.",
+        "",
+        "&eApplied Energistics 2&r stores everything you own in one network. Its first materials lie in &emeteorites&r. Craft a &eCharger&r and charge a normal compass in it: the &eMeteorite Compass&r points to the nearest one.",
+        "",
+        "The Charger takes power from above or below. Without any, put a &eWooden Crank&r on top and turn it.",
+        "",
+        "Next, follow the needle and dig down to the middle.",
+        "",
+        "{\"text\":\"» Guide: Meteorites\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec ae2:guide open ae2:ae2-mechanics/meteorites.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Applied Energistics 2 guide\"}}"
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "dependencies": [
+        "1a6e9f94fd9551bf"
+      ],
+      "tasks": [
+        {
+          "id": "2dbe24a91cca42f8",
+          "type": "item",
+          "item": "ae2:charger"
+        },
+        {
+          "id": "16e6a4d05dc0ef03",
+          "type": "item",
+          "item": "ae2:meteorite_compass"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "71e7d3bd2cd67b29",
+          "type": "item",
+          "item": "ae2:crank"
+        },
+        {
+          "id": "4a616c0b078e6ac1",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "31b4ce5dadf8abb6",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "11b595ed3229fcaa",
+      "title": "Inscriber Presses",
+      "subtitle": "In the middle of the meteorite",
+      "description": [
+        "Four stamping tools, neatly stored in a rock from space. The archive did not send them.",
+        "",
+        "Break the &eMysterious Cube&r in the middle of the meteorite without Silk Touch. It drops all four &epresses&r. Presses are not used up, so one set lasts.",
+        "",
+        "Take the &eCertus Quartz&r as well. The budding blocks grow more of it, but do not break a flawless one: it never wears out, and no tool can pick it up whole. Take some Sky Stone for the ME Controller.",
+        "",
+        "{\"text\":\"» Guide: Getting Started\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec ae2:guide open ae2:getting-started.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Applied Energistics 2 guide\"}}"
+      ],
+      "x": 2.5,
+      "dependencies": [
+        "25d8111e8e717100"
+      ],
+      "tasks": [
+        {
+          "id": "3fd2122e66e4a94b",
+          "type": "item",
+          "item": "ae2:silicon_press"
+        },
+        {
+          "id": "61ea6403b9ea78f2",
+          "type": "item",
+          "item": "ae2:logic_processor_press"
+        },
+        {
+          "id": "5e63e80c14d8fc8e",
+          "type": "item",
+          "item": "ae2:calculation_processor_press"
+        },
+        {
+          "id": "2ffbaba2eeeca004",
+          "type": "item",
+          "item": "ae2:engineering_processor_press"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1c49a0534be45295",
+          "type": "item",
+          "item": "ae2:certus_quartz_crystal",
+          "count": 8
+        },
+        {
+          "id": "6d98da121733db6d",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "284111b599152e0a",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "27961d0a0990d832",
+      "title": "Inscriber",
+      "subtitle": "The machine for the presses",
+      "description": [
+        "It presses a pattern into a plate, and the plate can count afterwards. Printing had a similar effect.",
+        "",
+        "The &eInscriber&r is the key machine of AE2. In this pack it takes an &eInsulated Copper Wire&r from the Cable Coater, so it belongs to stage 5.",
+        "",
+        "It also grinds Certus Quartz to dust. Smelt that dust in a furnace, and you have silicon for your first processors.",
+        "",
+        "{\"text\":\"» Guide: Applied Energistics 2\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:applied_energistics.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 5,
+      "dependencies": [
+        "11b595ed3229fcaa"
+      ],
+      "tasks": [
+        {
+          "id": "787d51edba806b45",
+          "type": "item",
+          "item": "ae2:inscriber"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2a322c9a83924477",
+          "type": "item",
+          "item": "ae2:certus_quartz_dust",
+          "count": 8
+        },
+        {
+          "id": "703bfb3a565a3c2d",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "4b247b7ec4d45f99",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "6af7e828b959ba77",
+      "title": "Processors",
+      "subtitle": "Logic, calculation, engineering",
+      "description": [
+        "Three kinds of thought, sorted by price: gold, quartz and diamond.",
+        "",
+        "Each &eprocessor&r is made in three steps. Print the circuit with its press: gold for logic, Certus Quartz for calculation, diamond for engineering. Print silicon with the silicon press. Then join both with redstone in the Inscriber.",
+        "",
+        "You will need them for every device from here on. A line of a few Inscribers saves you much carrying.",
+        "",
+        "{\"text\":\"» Guide: Processors\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec ae2:guide open ae2:items-blocks-machines/processors.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Applied Energistics 2 guide\"}}"
+      ],
+      "x": 7.5,
+      "dependencies": [
+        "27961d0a0990d832"
+      ],
+      "tasks": [
+        {
+          "id": "2417058b9b83e241",
+          "type": "item",
+          "item": "ae2:logic_processor"
+        },
+        {
+          "id": "55481d39b0db2803",
+          "type": "item",
+          "item": "ae2:calculation_processor"
+        },
+        {
+          "id": "4cfc22c2390d71ca",
+          "type": "item",
+          "item": "ae2:engineering_processor"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "194f6b3297bba7e7",
+          "type": "item",
+          "item": "ae2:silicon",
+          "count": 8
+        },
+        {
+          "id": "1292e0f8a790ce14",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "4e024538357a4213",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "5228cdc49e1c8d0c",
+      "title": "Fluix Crystals",
+      "subtitle": "Three things in the water",
+      "description": [
+        "Throwing things into water is not in any handbook of chemistry. It works anyway.",
+        "",
+        "Charge Certus Quartz in the Charger. Then throw one &eCharged Certus Quartz&r, one redstone and one nether quartz into water together. They become two &eFluix Crystals&r.",
+        "",
+        "Fluix goes into every cable of the network.",
+        "",
+        "{\"text\":\"» Guide: Fluix Crystal\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec ae2:guide open ae2:items-blocks-machines/fluix_crystal.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Applied Energistics 2 guide\"}}"
+      ],
+      "x": 5,
+      "y": -2.5,
+      "dependencies": [
+        "11b595ed3229fcaa"
+      ],
+      "tasks": [
+        {
+          "id": "538dc86972799b09",
+          "type": "item",
+          "item": "ae2:fluix_crystal",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2e0c06130d6cf3e1",
+          "type": "item",
+          "item": "minecraft:quartz",
+          "count": 8
+        },
+        {
+          "id": "4ad194584d88f791",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "70ede8b66abcc2bd",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "2e95649fe7322304",
+      "title": "A Network Needs Power",
+      "subtitle": "FE becomes AE",
+      "description": [
+        "The network runs on its own kind of electricity. Every manufacturer once had its own plug, too.",
+        "",
+        "The &eEnergy Acceptor&r takes the power of your generators and turns 2 FE into 1 AE. &eFluix Glass Cable&r carries power and data to every device it touches.",
+        "",
+        "Next comes something worth connecting.",
+        "",
+        "{\"text\":\"» Guide: Energy\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec ae2:guide open ae2:ae2-mechanics/energy.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Applied Energistics 2 guide\"}}"
+      ],
+      "x": 7.5,
+      "y": -2.5,
+      "dependencies": [
+        "5228cdc49e1c8d0c"
+      ],
+      "tasks": [
+        {
+          "id": "30286b1900a10748",
+          "type": "item",
+          "item": "ae2:energy_acceptor"
+        },
+        {
+          "id": "618285900a68cfdd",
+          "type": "item",
+          "item": "ae2:fluix_glass_cable",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "589605a65266ce50",
+          "type": "item",
+          "item": "ae2:fluix_glass_cable",
+          "count": 8
+        },
+        {
+          "id": "351af000872f8c58",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "7f5f32ddb2b82545",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "2e804e8e2a8c6ea9",
+      "title": "ME Drive",
+      "subtitle": "Where the items go",
+      "description": [
+        "The cargo hold needed four decks. This needs a slot.",
+        "",
+        "The &eME Drive&r holds ten cells. A &e1k ME Item Storage Cell&r stores up to 63 kinds of items. Give things you have in masses a cell of their own, because every kind takes some room just for its name.",
+        "",
+        "The light on a cell turns orange when it takes no new kinds and red when it is full.",
+        "",
+        "{\"text\":\"» Guide: Storage Cells\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec ae2:guide open ae2:items-blocks-machines/storage_cells.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Applied Energistics 2 guide\"}}"
+      ],
+      "x": 10,
+      "dependencies": [
+        "6af7e828b959ba77",
+        "2e95649fe7322304"
+      ],
+      "tasks": [
+        {
+          "id": "6ccd61a9cdf4bf36",
+          "type": "item",
+          "item": "ae2:drive"
+        },
+        {
+          "id": "537278d853cec566",
+          "type": "item",
+          "item": "ae2:item_storage_cell_1k"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "13f8220b6ca8577d",
+          "type": "item",
+          "item": "ae2:cell_component_1k"
+        },
+        {
+          "id": "356acbb8e2e12483",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "1ffa9a8b17a6013a",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "31b268548b236967",
+      "title": "Crafting Terminal",
+      "subtitle": "Everything on one screen",
+      "description": [
+        "The archive recognises a colleague. It knows where everything is, and it also carries boxes.",
+        "",
+        "The &eCrafting Terminal&r shows all items of the network and has a crafting grid that fills itself from it. Put it on a cable, connect the drive and the Energy Acceptor, and your first &6ME network&r runs.",
+        "",
+        "Without a controller a network has 8 &echannels&r. The drive takes one, the terminal another, and so does almost every device after them.",
+        "",
+        "{\"text\":\"» Guide: Applied Energistics 2\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:applied_energistics.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 12.5,
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "2e804e8e2a8c6ea9"
+      ],
+      "tasks": [
+        {
+          "id": "7994c3434e8e0295",
+          "type": "item",
+          "item": "ae2:crafting_terminal"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "27e734f791b25cf0",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "2b08fc92270b8472",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "29eb295ea3892462",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "network"
+                }
+              },
+              "minecraft:custom_model_data": 12,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.network_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "286efd3fb2c02a09",
+      "title": "ME Interface",
+      "subtitle": "A door for pipes",
+      "description": [
+        "A counter with nine windows. Whatever is handed in disappears, and whatever was ordered lies ready.",
+        "",
+        "Pipes and hoppers can put items into the &eME Interface&r, and they land in the network. Set an item in one of its slots, and the interface keeps that amount ready for pipes to take.",
+        "",
+        "{\"text\":\"» Guide: Interface\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec ae2:guide open ae2:items-blocks-machines/interface.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Applied Energistics 2 guide\"}}"
+      ],
+      "x": 12.5,
+      "y": -2.5,
+      "dependencies": [
+        "2e804e8e2a8c6ea9"
+      ],
+      "tasks": [
+        {
+          "id": "4b222dbbdde4206f",
+          "type": "item",
+          "item": "ae2:interface"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7aed7a1e7ba0712c",
+          "type": "item",
+          "item": "ae2:annihilation_core"
+        },
+        {
+          "id": "7d997060d437dd45",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "22b7d29f247efd52",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "2396064d33888065",
+      "title": "Buses",
+      "subtitle": "In, out and through",
+      "description": [
+        "Three small parts that do the work of a storekeeper, without the storekeeper.",
+        "",
+        "The &eImport Bus&r pulls items out of the block it faces, the &eExport Bus&r pushes the items you set into it. The &eStorage Bus&r makes a chest part of the network: its contents show up in the terminal and stay where they are.",
+        "",
+        "{\"text\":\"» Guide: Import, export and storage\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec ae2:guide open ae2:ae2-mechanics/import-export-storage.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Applied Energistics 2 guide\"}}"
+      ],
+      "x": 15,
+      "y": -2.5,
+      "dependencies": [
+        "286efd3fb2c02a09"
+      ],
+      "tasks": [
+        {
+          "id": "2e5edec27a682c72",
+          "type": "item",
+          "item": "ae2:import_bus"
+        },
+        {
+          "id": "363420a5d1dc7777",
+          "type": "item",
+          "item": "ae2:export_bus"
+        },
+        {
+          "id": "2e415e8a2de29624",
+          "type": "item",
+          "item": "ae2:storage_bus"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "628412e11eb655ef",
+          "type": "item",
+          "item": "ae2:formation_core"
+        },
+        {
+          "id": "5d0e1b63187b2fb2",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "44c85a236092bb99",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "548415e33ca98f6d",
+      "title": "ME Controller",
+      "subtitle": "More than 8 channels",
+      "description": [
+        "Someone has to decide who may speak. The vacuum tubes in it glow while it does.",
+        "",
+        "The &eME Controller&r gives 32 channels on every side. In this pack it takes two &eVacuum Tubes&r, next to smooth Sky Stone, fluix and an Engineering Processor.",
+        "",
+        "A network may have only one controller, but it can consist of many blocks that touch. A normal cable carries 8 channels, a dense cable 32.",
+        "",
+        "{\"text\":\"» Guide: Channels\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec ae2:guide open ae2:ae2-mechanics/channels.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Applied Energistics 2 guide\"}}"
+      ],
+      "x": 12.5,
+      "y": 2.5,
+      "dependencies": [
+        "31b268548b236967",
+        "1d9e83cb6ce4b234"
+      ],
+      "tasks": [
+        {
+          "id": "1e13040ca6562f97",
+          "type": "item",
+          "item": "ae2:controller"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1e74aa2e4501aae7",
+          "type": "item",
+          "item": "ae2:fluix_glass_cable",
+          "count": 16
+        },
+        {
+          "id": "12ba267ad48b58dc",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "7a040f88b84a35ee",
+          "type": "fabcore:coins",
+          "coins": 60
+        }
+      ]
+    },
+    {
+      "id": "2442e94e566b4514",
+      "title": "Patterns",
+      "subtitle": "Teach it a recipe",
+      "description": [
+        "A recipe is a list of instructions for someone who was not there. This one is read by a machine.",
+        "",
+        "In the &eME Pattern Encoding Terminal&r you write recipes on &eBlank Patterns&r. A crafting pattern is for the crafting table. A processing pattern is for machines: you say what goes in and what comes out.",
+        "",
+        "{\"text\":\"» Guide: Patterns\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec ae2:guide open ae2:items-blocks-machines/patterns.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Applied Energistics 2 guide\"}}"
+      ],
+      "x": 15,
+      "dependencies": [
+        "31b268548b236967"
+      ],
+      "tasks": [
+        {
+          "id": "34203de45307eaf6",
+          "type": "item",
+          "item": "ae2:pattern_encoding_terminal"
+        },
+        {
+          "id": "772c4c20652d49ba",
+          "type": "item",
+          "item": "ae2:blank_pattern",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "228944cfdef0c478",
+          "type": "item",
+          "item": "ae2:blank_pattern",
+          "count": 4
+        },
+        {
+          "id": "64ecd17a0568926e",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "58cc8c0a9e24ce0f",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "121a7d10195f6a0f",
+      "title": "Pattern Provider",
+      "subtitle": "It hands out the work",
+      "description": [
+        "One reads the instructions, the other has the hands. The archive has always been only the first.",
+        "",
+        "Put your patterns into the &eME Pattern Provider&r. It pushes the ingredients into the block beside it: a &eMolecular Assembler&r for crafting patterns, a machine for processing patterns. Both take &eVacuum Tubes&r in this pack.",
+        "",
+        "The big machines of the tech stages have an &eME Pattern Provider Hatch&r of their own.",
+        "",
+        "{\"text\":\"» Guide: Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 17.5,
+      "dependencies": [
+        "2442e94e566b4514",
+        "1d9e83cb6ce4b234"
+      ],
+      "tasks": [
+        {
+          "id": "479890d7398b89dd",
+          "type": "item",
+          "item": "ae2:pattern_provider"
+        },
+        {
+          "id": "52c9f25bb65a71e4",
+          "type": "item",
+          "item": "ae2:molecular_assembler"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5ef87746c324af80",
+          "type": "item",
+          "item": "ae2:blank_pattern",
+          "count": 8
+        },
+        {
+          "id": "5f5ba2cab9f43065",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "36709f271ecfcea1",
+          "type": "fabcore:coins",
+          "coins": 60
+        }
+      ]
+    },
+    {
+      "id": "6d66b5b4d1d96b45",
+      "title": "Crafting CPU",
+      "subtitle": "Order it and wait",
+      "description": [
+        "You ask for a thing, and it is made while you do something else. The crew list had eleven people for this.",
+        "",
+        "A &e1k Crafting Storage&r alone is already a working &6Crafting CPU&r. It plans a job and keeps the parts until the job is done. Click on an item in the terminal that a pattern can make, and choose how many you want.",
+        "",
+        "Each CPU does one job at a time. Build a second one when you do not like to wait.",
+        "",
+        "{\"text\":\"» Guide: Autocrafting\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec ae2:guide open ae2:ae2-mechanics/autocrafting.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Applied Energistics 2 guide\"}}"
+      ],
+      "x": 20,
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "121a7d10195f6a0f"
+      ],
+      "tasks": [
+        {
+          "id": "195fb19531b75300",
+          "type": "item",
+          "item": "ae2:1k_crafting_storage"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "149af5d4e2e01e92",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "53a721a42f5eea45",
+          "type": "fabcore:coins",
+          "coins": 120
+        },
+        {
+          "id": "61ba7714062ddc90",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "network"
+                }
+              },
+              "minecraft:custom_model_data": 12,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.network_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4ea7f9bb26f92f3c",
+      "title": "Bigger Cells",
+      "subtitle": "Stage 6: 16k",
+      "description": [
+        "More room solves every storage problem until about a week later.",
+        "",
+        "A &e16k ME Storage Component&r takes an &eElectronic Circuit&r in this pack, and so does the 64k one that is built from it. A cell still holds 63 kinds of items, only many more of each.",
+        "",
+        "You can put a bigger component into the housing of an old cell: empty it, then use it while sneaking to take it apart.",
+        "",
+        "{\"text\":\"» Guide: Applied Energistics 2\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:applied_energistics.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 17.5,
+      "y": 5,
+      "dependencies": [
+        "548415e33ca98f6d",
+        "2eb59dbb52d79a64"
+      ],
+      "tasks": [
+        {
+          "id": "63673f07dec528ce",
+          "type": "item",
+          "item": "ae2:item_storage_cell_16k"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "62ba56993d40c38d",
+          "type": "item",
+          "item": "ae2:item_cell_housing",
+          "count": 2
+        },
+        {
+          "id": "5a89090455ec8f18",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "5873fce6a3b5c6b6",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "24e873d4f880bcbd",
+      "title": "Chemical Cells",
+      "subtitle": "Gases on a disk",
+      "description": [
+        "Chlorine, filed under C. The archive is glad that it is only the label it has to touch.",
+        "",
+        "The housing of &eApplied Mekanistics&r takes osmium and an &eElectronic Circuit&r. A &eChemical Storage Cell&r in the drive stores the gases and other chemicals of your machines, and they show up in the terminal next to the items.",
+        "",
+        "{\"text\":\"» Guide: Applied Energistics 2\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:applied_energistics.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 20,
+      "y": 5,
+      "dependencies": [
+        "4ea7f9bb26f92f3c",
+        "2eb59dbb52d79a64"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7a32558767b8a675",
+          "type": "item",
+          "item": "appmek:chemical_storage_cell_1k"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "19ab0ce58909259c",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "28a55257f53dd23e",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "61c862e5f9feece0",
+      "title": "Crafting Co-Processing Unit",
+      "subtitle": "Several hands",
+      "description": [
+        "It does nothing on its own. Next to somebody who works, it helps considerably.",
+        "",
+        "Add a &eCrafting Co-Processing Unit&r to a crafting CPU, and it hands out more tasks at the same time. The blocks of a CPU have to form a full cuboid without gaps.",
+        "",
+        "It pays off when a Pattern Provider has several Molecular Assemblers around it: one alone is too slow for it.",
+        "",
+        "{\"text\":\"» Guide: Crafting CPU\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec ae2:guide open ae2:items-blocks-machines/crafting_cpu_multiblock.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Applied Energistics 2 guide\"}}"
+      ],
+      "x": 22.5,
+      "dependencies": [
+        "6d66b5b4d1d96b45",
+        "2eb59dbb52d79a64"
+      ],
+      "tasks": [
+        {
+          "id": "1bece6e28b452a8c",
+          "type": "item",
+          "item": "ae2:crafting_accelerator"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1ceecf9fa3675b85",
+          "type": "item",
+          "item": "ae2:crafting_unit"
+        },
+        {
+          "id": "5bd9be6e41e41515",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "1c56ef7a8952da2a",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "334f6d28d5b72a8c",
+      "title": "256k Storage",
+      "subtitle": "Stage 7: the big cell",
+      "description": [
+        "All the cargo lists of the &oFabrica&r would fit in here, and with them most of the cargo.",
+        "",
+        "The &e256k ME Storage Component&r is built from three 64k components and a &eDigital Circuit&r. It is the biggest cell of AE2.",
+        "",
+        "{\"text\":\"» Guide: Applied Energistics 2\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:applied_energistics.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 17.5,
+      "y": 7.5,
+      "dependencies": [
+        "4ea7f9bb26f92f3c",
+        "5baeee059df3749f"
+      ],
+      "tasks": [
+        {
+          "id": "2419add0a70832dc",
+          "type": "item",
+          "item": "ae2:item_storage_cell_256k"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1a0c04bb227086ed",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "409c764da081bab7",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "59f4e9703994c85d",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:legendarylootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "network"
+                }
+              },
+              "minecraft:custom_model_data": 13,
+              "minecraft:item_name": "{\"color\":\"#ffb627\",\"translate\":\"item.fabcraft.loot_bag.network_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "6b96072f75a55633",
+      "title": "Quantum Network Bridge",
+      "subtitle": "No distance at all",
+      "description": [
+        "Two rings, and the space between them does not count. The archive has decided not to ask the space.",
+        "",
+        "Eight &eME Quantum Rings&r around an &eME Quantum Link Chamber&r form one end. You need a second end like it, and one of a pair of &eQuantum Entangled Singularities&r in each. The bridge then carries 32 channels over any distance, also into other dimensions. Each ring takes an &eAdvanced Digital Circuit&r.",
+        "",
+        "Both ends must be in loaded chunks.",
+        "",
+        "{\"text\":\"» Guide: Quantum Bridge\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec ae2:guide open ae2:items-blocks-machines/quantum_bridge.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Applied Energistics 2 guide\"}}"
+      ],
+      "x": 25,
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "61c862e5f9feece0",
+        "338a60cc9c7fc686"
+      ],
+      "tasks": [
+        {
+          "id": "2200c200a6819da0",
+          "type": "item",
+          "item": "ae2:quantum_ring",
+          "count": 8
+        },
+        {
+          "id": "7fed8e43acf4bde2",
+          "type": "item",
+          "item": "ae2:quantum_link"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3bee129aac491de7",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "65e95f22c4d5bf06",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "30aaf1e787b80e62",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:legendarylootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "network"
+                }
+              },
+              "minecraft:custom_model_data": 13,
+              "minecraft:item_name": "{\"color\":\"#ffb627\",\"translate\":\"item.fabcraft.loot_bag.network_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "6c46a0ac0b5b1858",
+      "title": "Ars Énergistique",
+      "subtitle": "Source on a disk",
+      "description": [
+        "&cNotice:&r what this entry says about Source does not come from the archive. It was reconstructed from sensor scans of this planet and may contain errors.",
+        "",
+        "The network was asked to store something the archive cannot define. It asked for the amount and nothing else.",
+        "",
+        "&eArs Énergistique&r connects Ars Nouveau with your ME network. On the Enchanting Apparatus, an ME Item Cell Housing with two Manipulation Essences, two Source Gems and four gold ingots becomes an &eME Source Cell Housing&r. Add a 1k component, and the cell stores about a million Source. A Source Jar holds 10,000.",
+        "",
+        "Put it into your ME Drive. Next you need a way in and out: the &eME Source Jar&r.",
+        "",
+        "{\"text\":\"» Guide: Ars Énergistique\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:applied_energistics.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 12.5,
+      "y": -5,
+      "shape": "circle",
+      "size": 1.25,
+      "dependencies": [
+        "2e804e8e2a8c6ea9",
+        "5b6a4d662f85f991"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4ec2aa702bb6ddd7",
+          "type": "item",
+          "item": "arseng:source_cell_housing"
+        },
+        {
+          "id": "1558935bb95a3a76",
+          "type": "item",
+          "item": "arseng:source_storage_cell_1k"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4b24c75b7f881fe1",
+          "type": "item",
+          "item": "ars_nouveau:source_gem",
+          "count": 4
+        },
+        {
+          "id": "1fa4e503f3f6004e",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "1cf587596e3a2bd1",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "553f330581bbbdd6",
+      "title": "ME Source Jar",
+      "subtitle": "The jar without a bottom",
+      "description": [
+        "A jar that contains whatever the network contains. The scan of its bottom is still running.",
+        "",
+        "Craft it on the Enchanting Apparatus from a Source Jar, an ME Interface and a Manipulation Essence, and put it on a cable. The &eME Source Jar&r has no store of its own: it shows the Source of the whole network. It takes a channel.",
+        "",
+        "Sourcelinks and devices look only for normal jars nearby. Connect it with a &eSource Relay&r and the Dominion Wand: from a jar at your Sourcelinks to the ME Source Jar, and from the ME Source Jar to a jar in your workshop.",
+        "",
+        "{\"text\":\"» Guide: Ars Énergistique\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:applied_energistics.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 15,
+      "y": -5,
+      "dependencies": [
+        "6c46a0ac0b5b1858",
+        "286efd3fb2c02a09"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5c5758cd9334cd04",
+          "type": "item",
+          "item": "arseng:me_source_jar"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1053eb6ad3c23821",
+          "type": "item",
+          "item": "ars_nouveau:relay"
+        },
+        {
+          "id": "6f4e329eff0544d1",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "2352d40504fe33fa",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "6c1309d2f37e9c87",
+      "title": "ME Source Converter",
+      "subtitle": "Source becomes power",
+      "description": [
+        "It turns magic into electricity. Both departments claim that the other one started it.",
+        "",
+        "The &eME Source Converter&r turns 1 Source into 16 AE, as much as 32 FE. It feeds only the network it is connected to. Send Source to it with a Source Relay.",
+        "",
+        "It takes an Energy Acceptor, four blocks of gold, four Source Gem Blocks and 10,000 Source. Like the Energy Acceptor, it also has a flat form for the side of a cable.",
+        "",
+        "{\"text\":\"» Guide: Ars Énergistique\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:applied_energistics.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 17.5,
+      "y": -5,
+      "dependencies": [
+        "553f330581bbbdd6"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1b3b717fab5e4fe3",
+          "type": "item",
+          "item": "arseng:source_acceptor"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "471b15639803d1f3",
+          "type": "item",
+          "item": "ars_nouveau:source_gem",
+          "count": 4
+        },
+        {
+          "id": "1c1e7a8ab365b73d",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "233a157653648eab",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "3a7f6140e9162f6f",
+      "title": "Portable Source Cell",
+      "subtitle": "Source to take along",
+      "description": [
+        "Half a jar would have been enough for the way. The archive notes the difference.",
+        "",
+        "An ME Chest, an Energy Cell, a 1k component and an ME Source Cell Housing make a &ePortable Source Cell&r. It holds Source without a network and shows its contents when you use it.",
+        "",
+        "It runs on power. Charge it in the &eCharger&r.",
+        "",
+        "{\"text\":\"» Guide: Ars Énergistique\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:applied_energistics.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 12.5,
+      "y": -7.5,
+      "dependencies": [
+        "6c46a0ac0b5b1858"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "58d34087698ae034",
+          "type": "item",
+          "item": "arseng:portable_source_cell_1k"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7fddaedc6781ff69",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "4bcad079d445ac9d",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "2eb6b2100d071fd0",
+      "title": "Tunnels for Magic",
+      "subtitle": "Source and spells by cable",
+      "description": [
+        "A spell goes in here and comes out there. The cable shows no sign of having noticed.",
+        "",
+        "Put an &eME P2P Tunnel&r on a cable and use an item on it. A Source Gem makes it an &eME Source P2P Tunnel&r, a spell book or Spell Parchment an &eME Spell P2P Tunnel&r. Take it off the cable, and it stays what it is.",
+        "",
+        "Link two of a kind with a &eMemory Card&r: sneak and use it on the entrance, then use it on the exit. A spell that you shoot at the entrance flies on from the exit. With several exits, chance picks one.",
+        "",
+        "{\"text\":\"» Guide: P2P Tunnels\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec ae2:guide open ae2:items-blocks-machines/p2p_tunnels.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Applied Energistics 2 guide\"}}"
+      ],
+      "x": 17.5,
+      "y": -7.5,
+      "dependencies": [
+        "553f330581bbbdd6"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "65049f697d2d0380",
+          "type": "item",
+          "item": "arseng:source_p2p_tunnel"
+        },
+        {
+          "id": "45e0b1c46dd6c97a",
+          "type": "item",
+          "item": "arseng:spell_p2p_tunnel"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "285be4ae02396234",
+          "type": "item",
+          "item": "ae2:memory_card"
+        },
+        {
+          "id": "2a3aca5959ba463d",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "738569c5fb341a27",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "3603ff6009aa9d28",
+      "quest": "1a6e9f94fd9551bf",
+      "x": -2.5
+    },
+    {
+      "id": "582c6aec4c5446a3",
+      "quest": "1d9e83cb6ce4b234",
+      "x": 15,
+      "y": 2.5
+    },
+    {
+      "id": "121d25d3d26ab48d",
+      "quest": "2eb59dbb52d79a64",
+      "x": 20,
+      "y": 2.5
+    },
+    {
+      "id": "1a5d76f22779a36e",
+      "quest": "5baeee059df3749f",
+      "x": 20,
+      "y": 7.5
+    },
+    {
+      "id": "2ec3a489c14f5451",
+      "quest": "338a60cc9c7fc686",
+      "x": 25,
+      "y": 7.5
+    },
+    {
+      "id": "413974a77260ec87",
+      "quest": "5b6a4d662f85f991",
+      "x": 10,
+      "y": -5
+    }
+  ],
+  "images": []
+}

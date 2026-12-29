@@ -1,0 +1,927 @@
+{
+  "id": "stage_1_stone_and_copper",
+  "title": "Stage 1: Stone \\& Copper",
+  "icon": "fabcore:clay_kiln",
+  "subtitle": [
+    "Hand work with wood, stone and clay"
+  ],
+  "group": "1dfb26784c8484f1",
+  "quests": [
+    {
+      "id": "3a382258b6fcb42b",
+      "title": "Stone \\& Copper",
+      "subtitle": "The first tech stage",
+      "description": [
+        "This road goes in seven stages. Each one makes the materials for the machines of the next, and each is opened by a &6gate machine&r. The archive has looked for a shortcut and found none.",
+        "",
+        "Stage 1 is hand work with wood, stone and clay. Raw ore is crushed in the &eStamp Mill&r and washed in the &eWooden Sluice&r. The &6Clay Kiln&r, the gate machine of this stage, burns charcoal to smelt copper and to fire Fire Bricks.",
+        "",
+        "The &eFab Core guide book&r explains every machine and shows its structure in 3D.",
+        "",
+        "{\"text\":\"» Guide: Copper and Fire Bricks\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/copper.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": -1.5,
+      "y": -1.5,
+      "shape": "circle",
+      "size": 1.5,
+      "tasks": [
+        {
+          "id": "5a26c5bca7609fc2",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0276a723d1805878",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "7b483851254d4c4d",
+          "type": "fabcore:coins",
+          "coins": 5
+        }
+      ]
+    },
+    {
+      "id": "0d8d844414e7dcb5",
+      "subtitle": "Raw ore → chunks",
+      "description": [
+        "Water and muscle have been lifting stamps like these for many centuries. The archive recommends keeping your fingers out of the trough.",
+        "",
+        "The Stamp Mill crushes raw ore into &echunks&r. It is 1 block deep, 5 high and 3 to 7 wide: a frame of stripped logs, a trough of stone bricks, stamps of fences and cobblestone walls, and a cam shaft of Create shafts on top.",
+        "",
+        "One of the shafts is the rotation input: drive it with Create rotation. Every extra column is one more stamp, so a wider mill works on more ore at once.",
+        "",
+        "See the guide book for the layer plan.",
+        "",
+        "Mine some raw copper while you build. It goes through this mill first.",
+        "",
+        "{\"text\":\"» Guide: Stamp Mill\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/stamp_mill.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 3,
+      "y": 0.5,
+      "dependencies": [
+        "126e672099b45051"
+      ],
+      "tasks": [
+        {
+          "id": "6a3025a43f115df7",
+          "type": "item",
+          "item": "fabcore:stamp_mill"
+        },
+        {
+          "id": "65f99bd50443e092",
+          "type": "advancement",
+          "title": "Build the Stamp Mill",
+          "advancement": "fabcore:machine/stamp_mill"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "06d45bbc462358df",
+          "type": "item",
+          "item": "create:shaft",
+          "count": 8
+        },
+        {
+          "id": "106fd14e1c770cd2",
+          "type": "fabcore:coins",
+          "coins": 10
+        },
+        {
+          "id": "7c762fb9d0681b05",
+          "type": "item",
+          "item": "mob_loot_bags:commonlootbag"
+        }
+      ]
+    },
+    {
+      "id": "126e672099b45051",
+      "subtitle": "The metal of stage 1",
+      "description": [
+        "Our ancestors began with copper as well. It is soft, it is easy to melt, and it forgives beginners.",
+        "",
+        "Copper is the metal of stage 1. Mine some copper ore.",
+        "",
+        "You need plenty: ingots for the bound planks now, and molten copper for bronze in stage 2. Fill a few stacks, then feed the Stamp Mill.",
+        "",
+        "{\"text\":\"» Guide: Bronze\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/bronze.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 1.5,
+      "y": 0.5,
+      "dependencies": [
+        "3a382258b6fcb42b"
+      ],
+      "tasks": [
+        {
+          "id": "71890addb1247953",
+          "type": "item",
+          "item": "minecraft:raw_copper",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3dd65e34fd79cfac",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "32d0edb0f97ddaa9",
+          "type": "fabcore:coins",
+          "coins": 5
+        }
+      ]
+    },
+    {
+      "id": "7ae2ce3d7b8af7a4",
+      "subtitle": "Stamp Mill: raw → chunk",
+      "description": [
+        "Ore is mostly rock with good intentions. Crushing it is the first step to finding out how much of it is metal.",
+        "",
+        "Put raw copper into the Stamp Mill. It takes 8 strokes, 8 seconds at 60 RPM, to crush one into a &eCopper Chunk&r.",
+        "",
+        "The chunks are still dirty. Next they go through the Wooden Sluice.",
+        "",
+        "{\"text\":\"» Guide: Bronze\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/bronze.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 4.5,
+      "y": 0.5,
+      "dependencies": [
+        "0d8d844414e7dcb5"
+      ],
+      "tasks": [
+        {
+          "id": "561e47f58e3980bc",
+          "type": "item",
+          "item": "ftbmaterials:copper_chunk",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "274b7975a6be5aa6",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "1ac1f56ad45ba315",
+          "type": "fabcore:coins",
+          "coins": 5
+        }
+      ]
+    },
+    {
+      "id": "36356415f27ec506",
+      "subtitle": "Chunks → clusters",
+      "description": [
+        "Metal is heavier than rock, and running water knows the difference.",
+        "",
+        "The Wooden Sluice washes chunks with running water into &eclusters&r, which the furnaces smelt.",
+        "",
+        "It is 1 × 2 blocks: the controller in front, a bottom oak slab directly behind it, and a Create shaft behind the slab, lying north to south. Put a hand crank on the shaft and turn it, later any Create rotation.",
+        "",
+        "Fill its tank with water: each wash takes 100 mB.",
+        "",
+        "{\"text\":\"» Guide: Wooden Sluice\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/wooden_sluice.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 6,
+      "y": 0.5,
+      "dependencies": [
+        "7ae2ce3d7b8af7a4"
+      ],
+      "tasks": [
+        {
+          "id": "668730878ae4fa21",
+          "type": "item",
+          "item": "fabcore:wooden_sluice"
+        },
+        {
+          "id": "5acb692a98e6ece3",
+          "type": "advancement",
+          "title": "Build the Wooden Sluice",
+          "advancement": "fabcore:machine/wooden_sluice"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "24a09322bbeab833",
+          "type": "item",
+          "item": "create:hand_crank"
+        },
+        {
+          "id": "534706bd4afa3671",
+          "type": "item",
+          "item": "minecraft:water_bucket"
+        },
+        {
+          "id": "79129d185e49b91f",
+          "type": "fabcore:coins",
+          "coins": 10
+        },
+        {
+          "id": "7c06457776ad08cd",
+          "type": "item",
+          "item": "mob_loot_bags:commonlootbag"
+        }
+      ]
+    },
+    {
+      "id": "6c999687951ef543",
+      "subtitle": "Wooden Sluice: chunk → cluster",
+      "description": [
+        "What the water carries away is rock. What stays behind is the reason you came.",
+        "",
+        "Wash copper chunks in the Wooden Sluice: one chunk and 100 mB of water give a &eCopper Cluster&r in 5 seconds.",
+        "",
+        "Keep the clusters. They wait for the Clay Kiln, and that is built of bricks you still have to make.",
+        "",
+        "{\"text\":\"» Guide: Bronze\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/bronze.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 8,
+      "y": 0.5,
+      "dependencies": [
+        "36356415f27ec506"
+      ],
+      "tasks": [
+        {
+          "id": "673f2aa7d2598f97",
+          "type": "item",
+          "item": "ftbmaterials:copper_cluster",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2612a9ab2d2a899e",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "734df83550475586",
+          "type": "fabcore:coins",
+          "coins": 5
+        }
+      ]
+    },
+    {
+      "id": "2c525fd955b87da8",
+      "subtitle": "Clay, sand and gravel",
+      "description": [
+        "Ordinary clay cracks in a hot fire. Sand and gravel in it keep it together.",
+        "",
+        "Fire Clay is clay mixed with sand and gravel. Craft a clay ball, any sand and any gravel into two &eFire Clay&r.",
+        "",
+        "You will need this clay by the stack: for bricks now and for casting moulds in stage 2.",
+        "",
+        "{\"text\":\"» Guide: Materials and Blocks\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:materials.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2,
+      "y": -3.5,
+      "dependencies": [
+        "3a382258b6fcb42b"
+      ],
+      "tasks": [
+        {
+          "id": "2479d9ebd16be39b",
+          "type": "item",
+          "item": "fabcore:fire_clay",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "38f6e744057a7b4a",
+          "type": "item",
+          "item": "minecraft:clay_ball",
+          "count": 16
+        },
+        {
+          "id": "544b59b124c446c8",
+          "type": "fabcore:coins",
+          "coins": 5
+        }
+      ]
+    },
+    {
+      "id": "1996d429c21855d3",
+      "subtitle": "Shape the clay",
+      "description": [
+        "Bricks are among the oldest things people made on purpose. The method has hardly changed.",
+        "",
+        "Form Fire Clay into an &eUnfired Fire Brick&r in the crafting grid.",
+        "",
+        "It takes four bricks for one block, and 24 blocks for the Clay Kiln. That makes 96, so start early.",
+        "",
+        "{\"text\":\"» Guide: Materials and Blocks\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:materials.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 4,
+      "y": -3.5,
+      "dependencies": [
+        "2c525fd955b87da8"
+      ],
+      "tasks": [
+        {
+          "id": "2378a7ca0876c816",
+          "type": "item",
+          "item": "fabcore:unfired_fire_brick",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "52725e4254d72541",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "14117e6f9f899f41",
+          "type": "fabcore:coins",
+          "coins": 5
+        }
+      ]
+    },
+    {
+      "id": "2628fb6f6a7dd24a",
+      "subtitle": "Fire it",
+      "description": [
+        "A kiln built from bricks needs bricks from a kiln. The archive knows this problem. An ordinary furnace solves it.",
+        "",
+        "Fire the bricks. Your first ones go into a plain furnace (20 seconds each); once the Clay Kiln stands, it fires them faster.",
+        "",
+        "While they fire, burn some charcoal. The kiln will ask for it.",
+        "",
+        "{\"text\":\"» Guide: Materials and Blocks\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:materials.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 6,
+      "y": -3.5,
+      "dependencies": [
+        "1996d429c21855d3"
+      ],
+      "tasks": [
+        {
+          "id": "53d0adf374a9720d",
+          "type": "item",
+          "item": "fabcore:fire_brick",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4cec19f78a1edb51",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "1e5f1227725fd33a",
+          "type": "fabcore:coins",
+          "coins": 5
+        }
+      ]
+    },
+    {
+      "id": "79e85e2751a3449f",
+      "subtitle": "The block of the furnaces",
+      "description": [
+        "A wall that holds a fire is worth more than the first metal it melts.",
+        "",
+        "Four Fire Bricks make a block of &eFire Bricks&r. The Clay Kiln needs 24 of them, and the furnaces of stage 2 need many more.",
+        "",
+        "Do not stop at 24 blocks. The Smelting Pit, the Crucible Furnace and the Foundry are waiting behind this kiln.",
+        "",
+        "{\"text\":\"» Guide: Materials and Blocks\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:materials.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 8,
+      "y": -3.5,
+      "dependencies": [
+        "2628fb6f6a7dd24a"
+      ],
+      "tasks": [
+        {
+          "id": "7e1eb52b14e1cadc",
+          "type": "item",
+          "item": "fabcore:fire_bricks",
+          "count": 24
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5253d2e9996b20a7",
+          "type": "item",
+          "item": "minecraft:clay_ball",
+          "count": 32
+        },
+        {
+          "id": "155ec33dcbd74059",
+          "type": "fabcore:coins",
+          "coins": 5
+        }
+      ]
+    },
+    {
+      "id": "4a34409e7bdc9c0d",
+      "subtitle": "Fuel of stages 1 to 3",
+      "description": [
+        "Wood that has burned without air burns hotter afterwards. For thousands of years, every metal passed through charcoal.",
+        "",
+        "&eCharcoal&r is the fuel of every furnace of the first three stages. One piece burns for 40 seconds.",
+        "",
+        "Smelt logs in a furnace to get it. Plant new trees while you wait: three stages of furnaces will burn a small forest.",
+        "",
+        "{\"text\":\"» Guide: Materials and Blocks\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:materials.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 5.5,
+      "y": -1.5,
+      "dependencies": [
+        "3a382258b6fcb42b"
+      ],
+      "tasks": [
+        {
+          "id": "55955cfd00a4bd4b",
+          "type": "item",
+          "item": "minecraft:charcoal",
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2e36674c51da0c15",
+          "type": "item",
+          "item": "minecraft:charcoal",
+          "count": 16
+        },
+        {
+          "id": "376353ae9ac0f59c",
+          "type": "fabcore:coins",
+          "coins": 5
+        }
+      ]
+    },
+    {
+      "id": "31d8d1f82c135d02",
+      "subtitle": "Gate machine of stage 1",
+      "description": [
+        "Whoever can hold a fire can make everything that follows. This is the machine the protocol means.",
+        "",
+        "The &6Clay Kiln&r is a bottle kiln, 3 × 3 × 3 blocks of Fire Bricks. The block in the centre and the middle block of the top layer may be anything, also air. Place the controller in the middle of the front bottom row; the kiln forms by itself.",
+        "",
+        "It burns charcoal and smelts copper clusters into ingots (8 s), fires Unfired Fire Bricks (10 s) and the clay moulds of the Foundry.",
+        "",
+        "Building it opens &6Stage 2: Bronze&r.",
+        "",
+        "{\"text\":\"» Guide: Clay Kiln\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/clay_kiln.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10.5,
+      "y": -1.5,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "79e85e2751a3449f",
+        "4a34409e7bdc9c0d",
+        "6c999687951ef543"
+      ],
+      "tasks": [
+        {
+          "id": "32c3a97807d961c0",
+          "type": "item",
+          "item": "fabcore:clay_kiln"
+        },
+        {
+          "id": "423bfbe11b664bed",
+          "type": "advancement",
+          "title": "Build the Clay Kiln",
+          "advancement": "fabcore:machine/clay_kiln"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0100086b8737692c",
+          "type": "item",
+          "item": "minecraft:charcoal",
+          "count": 32
+        },
+        {
+          "id": "31b425e16ec50fdc",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "565d018077b5c5ae",
+          "type": "fabcore:coins",
+          "coins": 20
+        },
+        {
+          "id": "7ac86261c57a1285",
+          "type": "item",
+          "item": "mob_loot_bags:commonlootbag"
+        },
+        {
+          "id": "50ecff8be871f7da",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:commonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 20,
+              "minecraft:item_name": "{\"color\":\"#b9a98c\",\"translate\":\"item.fabcraft.loot_bag.gems_cracked\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "70e219ed7a083598",
+      "subtitle": "Clay Kiln: cluster → ingot",
+      "description": [
+        "This is the first metal made on this planet. The archive has entered the date.",
+        "",
+        "Smelt copper clusters in the Clay Kiln: each gives a &eCopper Ingot&r in 8 seconds.",
+        "",
+        "Smelt a good supply. The next quest binds planks with it.",
+        "",
+        "{\"text\":\"» Guide: Bronze\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/bronze.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 13,
+      "y": -1.5,
+      "dependencies": [
+        "31d8d1f82c135d02"
+      ],
+      "tasks": [
+        {
+          "id": "215f18c8ba8009a3",
+          "type": "item",
+          "item": "minecraft:copper_ingot",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "59cc6f4396377c00",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "18ba2e7505cf4f1e",
+          "type": "fabcore:coins",
+          "coins": 5
+        }
+      ]
+    },
+    {
+      "id": "336c49b9de53c1df",
+      "subtitle": "Building block of stage 2",
+      "description": [
+        "Wood holds the shape and copper holds the wood. For a while, that is as good as it gets.",
+        "",
+        "Planks bound with copper: four planks and four copper ingots make four &eCopper-Bound Planks&r. The Washing Trommel, the Jig Table, the Foundry and the Coagulation Vat of stage 2 are built from them.",
+        "",
+        "Make a stack before you go on. Four machines of stage 2 are waiting for them.",
+        "",
+        "{\"text\":\"» Guide: Materials and Blocks\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:materials.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 16,
+      "y": -1.5,
+      "dependencies": [
+        "70e219ed7a083598"
+      ],
+      "tasks": [
+        {
+          "id": "5a4cac4318b6f728",
+          "type": "item",
+          "item": "fabcore:copper_bound_planks",
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7fec64cd4668a22f",
+          "type": "item",
+          "item": "minecraft:oak_planks",
+          "count": 32
+        },
+        {
+          "id": "5e24f5f1381c39be",
+          "type": "fabcore:coins",
+          "coins": 5
+        }
+      ]
+    },
+    {
+      "id": "5ad584468eb7df16",
+      "subtitle": "For later",
+      "description": [
+        "Iron lies around you in quantity and will ignore every fire you can make today.",
+        "",
+        "Iron cannot be smelted yet, but you can already crush and wash it. The iron clusters are the ore of stage 3.",
+        "",
+        "Collect it whenever you pass it, and let your mill work on it while you build stage 2.",
+        "",
+        "{\"text\":\"» Guide: Iron\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/iron.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 1.5,
+      "y": 2.5,
+      "dependencies": [
+        "3a382258b6fcb42b"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "15df1fde043bae90",
+          "type": "item",
+          "item": "minecraft:raw_iron",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "10885f4c95d05a15",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "7c3bf05da10704e2",
+          "type": "fabcore:coins",
+          "coins": 5
+        }
+      ]
+    },
+    {
+      "id": "1857e2d922ed088f",
+      "subtitle": "Iron, the same way",
+      "description": [
+        "The Stamp Mill does not care what it crushes.",
+        "",
+        "The Stamp Mill crushes raw iron into &eIron Chunks&r, the same way as copper.",
+        "",
+        "The chunks go on into the Wooden Sluice, like the copper before them.",
+        "",
+        "{\"text\":\"» Guide: Iron\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/iron.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 4.5,
+      "y": 2.5,
+      "dependencies": [
+        "5ad584468eb7df16",
+        "0d8d844414e7dcb5"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "128d783758d7aa4c",
+          "type": "item",
+          "item": "ftbmaterials:iron_chunk",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4a1f99ff4c1f6d26",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "1989d6d152b7ee84",
+          "type": "fabcore:coins",
+          "coins": 5
+        }
+      ]
+    },
+    {
+      "id": "5b190802a6db14de",
+      "subtitle": "Keep them for stage 3",
+      "description": [
+        "A patient engineer washes today what can only be smelted later.",
+        "",
+        "Iron chunks wash into &eIron Clusters&r. Nothing can smelt them yet: in stage 3 the Edge Runner Mill grinds them.",
+        "",
+        "A chest full of clusters gives stage 3 a quick start.",
+        "",
+        "{\"text\":\"» Guide: Iron\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/iron.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 8,
+      "y": 2.5,
+      "dependencies": [
+        "1857e2d922ed088f",
+        "36356415f27ec506"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "38bc23a9dca55e1a",
+          "type": "item",
+          "item": "ftbmaterials:iron_cluster",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "341314a7ee272dc2",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "12a6950ed8a11276",
+          "type": "fabcore:coins",
+          "coins": 5
+        }
+      ]
+    },
+    {
+      "id": "1e44a0a11f20efe2",
+      "subtitle": "The archive in your hands",
+      "description": [
+        "This is the copy of the archive that survived the landing. Please do not leave it in the rain.",
+        "",
+        "The &eFab Core Guide&r explains every machine, every material and every step of the production lines, with buildings in 3D. This quest book tells you what comes next, and the guide tells you how it works.",
+        "",
+        "If you lose it, craft a new one. EMI shows the recipe.",
+        "",
+        "{\"text\":\"» Guide: Ship's Archive\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:index.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": -1.5,
+      "y": -3,
+      "dependencies": [
+        "3a382258b6fcb42b"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7e95149537b5a618",
+          "type": "item",
+          "item": {
+            "id": "guideme:guide",
+            "components": {
+              "guideme:guide_id": "fabcore:guide"
+            }
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3dee3be25f7faa8b",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "794b1b3d84f69dac",
+          "type": "fabcore:coins",
+          "coins": 5
+        }
+      ]
+    },
+    {
+      "id": "40cb3cf1e53fc4a1",
+      "subtitle": "Metal parts by hand",
+      "description": [
+        "Before there were machines, there was a bench and somebody with patience. You have both.",
+        "",
+        "Three copper ingots and five planks make the &eMetalworking Bench&r. It turns ingots into plates, rods, gears, blades and wire, one tool for each kind of work.",
+        "",
+        "It wastes more metal than the machines you will build later, but it works today. Now make the tools for it.",
+        "",
+        "{\"text\":\"» Guide: Metalworking Bench\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/metalworking_bench.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 13,
+      "y": -3,
+      "dependencies": [
+        "70e219ed7a083598"
+      ],
+      "tasks": [
+        {
+          "id": "67d42a3605521fd4",
+          "type": "item",
+          "item": "fabcore:metalworking_bench"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5198db50490e0cc7",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "5e87a00e50362230",
+          "type": "fabcore:coins",
+          "coins": 5
+        }
+      ]
+    },
+    {
+      "id": "433cea4282d6d602",
+      "subtitle": "For plates and gears",
+      "description": [
+        "The oldest tool in the archive. The entry for it is longer than the one for the computer.",
+        "",
+        "Three copper ingots and two sticks make a &eHammer&r. On the Metalworking Bench it beats two ingots into a plate and four into a gear.",
+        "",
+        "It lasts for 128 parts. Every tool of the bench does, so keep some copper back for the next one.",
+        "",
+        "{\"text\":\"» Guide: Metalworking Bench\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/metalworking_bench.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 13,
+      "y": -4.5,
+      "dependencies": [
+        "40cb3cf1e53fc4a1"
+      ],
+      "tasks": [
+        {
+          "id": "1bb727c2ddf2c756",
+          "type": "item",
+          "item": "fabcore:hammer"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "206c26b3d49f6df9",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "7ac505703663c14b",
+          "type": "fabcore:coins",
+          "coins": 5
+        }
+      ]
+    },
+    {
+      "id": "27e88bbf750c0540",
+      "subtitle": "For rods, blades and bolts",
+      "description": [
+        "Whatever the hammer leaves too thick, the file takes away. It is slow and it is never wrong.",
+        "",
+        "Two copper ingots and a stick make a &eFile&r. On the bench it cuts an ingot into a rod and two ingots into a blade.",
+        "",
+        "In stage 3 it also cuts Iron Bolts, which hold the first steam machines together.",
+        "",
+        "{\"text\":\"» Guide: Metalworking Bench\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/metalworking_bench.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 14.5,
+      "y": -3,
+      "dependencies": [
+        "40cb3cf1e53fc4a1"
+      ],
+      "tasks": [
+        {
+          "id": "2a760ce04c8ad1f8",
+          "type": "item",
+          "item": "fabcore:file"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1a28be422b77c94d",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "7cc731f585367162",
+          "type": "fabcore:coins",
+          "coins": 5
+        }
+      ]
+    },
+    {
+      "id": "2d42deea70407ff6",
+      "subtitle": "For wire",
+      "description": [
+        "A plate with holes that get smaller and smaller. You pull until the metal gives up.",
+        "",
+        "Four copper ingots and a stick make a &eDraw Plate&r. On the bench it draws a rod into wire.",
+        "",
+        "Springs, coils and every cable of the later stages begin as wire, so this small plate has a long career ahead of it.",
+        "",
+        "{\"text\":\"» Guide: Metalworking Bench\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/metalworking_bench.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 11.5,
+      "y": -3,
+      "dependencies": [
+        "40cb3cf1e53fc4a1"
+      ],
+      "tasks": [
+        {
+          "id": "1fd75541837819f4",
+          "type": "item",
+          "item": "fabcore:draw_plate"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "78a8e7302a13b060",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "71c352a6cb67a608",
+          "type": "fabcore:coins",
+          "coins": 5
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "images": []
+}

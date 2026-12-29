@@ -1,0 +1,1166 @@
+{
+  "id": "thaumaturge",
+  "title": "Thaumaturge",
+  "icon": "thaumaturge:thaumonomicon",
+  "subtitle": [
+    "Research the world"
+  ],
+  "group": "5c694180dfccd486",
+  "quests": [
+    {
+      "id": "69037503fba63bbe",
+      "title": "Thaumaturge",
+      "icon": "thaumaturge:thaumonomicon",
+      "subtitle": "Magic is a science",
+      "description": [
+        "&cNotice:&r the entries of this chapter do not come from the archive. They were reconstructed from sensor scans of this planet and may contain errors.",
+        "",
+        "The scans found crystals, old obelisks and the traces of people who studied both. They called it thaumaturgy, and it goes about things as a science does: you do not find recipes, you &eresearch&r them. You examine the world, learn the &easpects&r it is made of and solve notes at a table. Most recipes stay closed until you have researched them.",
+        "",
+        "The way goes from a strange dust over alchemy, wands and infusion to the places the &6Crimson Cult&r wants to open.",
+        "",
+        "The chapter runs next to the tech stages. The &eThaumonomicon&r, which you will find soon, holds everything you have learned."
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "tasks": [
+        {
+          "id": "1e0b4e759577d00c",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "142d344e59737444",
+          "type": "item",
+          "item": "minecraft:redstone",
+          "count": 4
+        },
+        {
+          "id": "151570c20f769032",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "1cb42d9fb8a0c3b9",
+      "title": "Vis Crystals",
+      "subtitle": "Strange crystals underground",
+      "description": [
+        "Crystals grow in the old world too. They do not hum there.",
+        "",
+        "Coloured crystals grow on the rock underground, one kind for each of the six primal aspects. Collect at least &ethree different kinds&r, better a few of all six.",
+        "",
+        "Then sleep in a bed. A strange dream tells you what to do with them."
+      ],
+      "x": 2,
+      "dependencies": [
+        "69037503fba63bbe"
+      ],
+      "tasks": [
+        {
+          "id": "66c77dc37076b4c0",
+          "type": "item",
+          "item": "thaumaturge:essentia_crystal",
+          "count": 3
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7b52c6e54d4a5711",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "3b98ba2221c60a4b",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "664d9d7b57ec1f6f",
+      "title": "Salis Mundus",
+      "subtitle": "The dust from the dream",
+      "description": [
+        "The archive does not usually accept dreams as a source. It has made an exception because the recipe works.",
+        "",
+        "Craft three different Vis Crystals with redstone, a bowl and a flint. The result is &eSalis Mundus&r. You will need more of it: the dust also makes the workbench, the crucible and the large structures.",
+        "",
+        "Make at least three: one for the bookshelf, one for the crafting table and one for the cauldron."
+      ],
+      "x": 4,
+      "dependencies": [
+        "1cb42d9fb8a0c3b9"
+      ],
+      "tasks": [
+        {
+          "id": "2180be95f806aece",
+          "type": "item",
+          "item": "thaumaturge:salis_mundus"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7b2d087b8914491b",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "323b705c6d00d1bb",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "588ec0929ca18bad",
+      "title": "The Thaumonomicon",
+      "subtitle": "Dust on a bookshelf",
+      "description": [
+        "A bookshelf went in and a book came out. It seems to know what you know, and nothing more.",
+        "",
+        "Use Salis Mundus on a bookshelf. It becomes the &eThaumonomicon&r. Read &eFirst Steps&r in it: each entry tells you what it still needs.",
+        "",
+        "Whenever you do not know what to do next, open this book. An entry that is not finished shows its open tasks, such as crafting or examining something."
+      ],
+      "x": 6,
+      "dependencies": [
+        "664d9d7b57ec1f6f"
+      ],
+      "tasks": [
+        {
+          "id": "1e2b83275bf4a576",
+          "type": "item",
+          "item": "thaumaturge:thaumonomicon"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "473c7ae6d7e254d2",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "378fbba5c866d808",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "2e6cd8e7e6507d3a",
+      "title": "Arcane Workbench",
+      "subtitle": "Dust on a crafting table",
+      "description": [
+        "A crafting table that asks the place it stands in for help.",
+        "",
+        "Use Salis Mundus on a crafting table. The &eArcane Workbench&r uses Vis Crystals and the vis of the place it stands in, so its recipes cost a little of the magic around you.",
+        "",
+        "Your first recipe on it is the Thaumometer."
+      ],
+      "x": 8,
+      "dependencies": [
+        "588ec0929ca18bad"
+      ],
+      "tasks": [
+        {
+          "id": "439e8e559f06bcee",
+          "type": "item",
+          "item": "thaumaturge:arcane_workbench"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7d73e5a9d3830f0b",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "7b6947669fcfb6f6",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "4194897c99ccc853",
+      "title": "Thaumometer",
+      "subtitle": "Examine everything",
+      "description": [
+        "A measuring instrument at last. The archive does not recognise the units but welcomes the attitude.",
+        "",
+        "Gold, a glass pane and one crystal of each primal aspect make the &eThaumometer&r. Point it at blocks, items and creatures and hold right-click.",
+        "",
+        "Each new thing gives research points for its aspects. Examine as much as you can, everywhere.",
+        "",
+        "Start with the blocks in your base, then animals, plants and ores. If something cannot be examined, you do not know one of its aspects yet. Examine simpler things first or combine aspects at the Research Table."
+      ],
+      "x": 10,
+      "dependencies": [
+        "2e6cd8e7e6507d3a"
+      ],
+      "tasks": [
+        {
+          "id": "4fafe66ad1aaa703",
+          "type": "item",
+          "item": "thaumaturge:thaumometer"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5898bbdb19151c4a",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "77fd82d997ada394",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "67f8874e2b5c7bfc",
+      "title": "Research Table",
+      "subtitle": "Combine aspects",
+      "description": [
+        "Paper, ink and mistakes. Every science the archive knows began at a table like this one.",
+        "",
+        "Place two &eWood Tables&r side by side and use &eScribing Tools&r on one of them. That is the &eResearch Table&r.",
+        "",
+        "Here you combine two aspects into a new one and solve research notes with them. Keep paper and ink ready. The entries &eResearch&r and &eAspects of Magic&r explain the rules."
+      ],
+      "x": 12,
+      "dependencies": [
+        "4194897c99ccc853"
+      ],
+      "tasks": [
+        {
+          "id": "5ddeda05846dd47f",
+          "type": "item",
+          "item": "thaumaturge:scribing_tools"
+        },
+        {
+          "id": "7d9d0b90eb98f45d",
+          "type": "item",
+          "item": "thaumaturge:table_wood",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2b2a34afd24862c5",
+          "type": "item",
+          "item": "minecraft:paper",
+          "count": 8
+        },
+        {
+          "id": "3f738a97d351850d",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "1589de58e060ec21",
+      "title": "Crucible",
+      "subtitle": "Melt things into aspects",
+      "description": [
+        "Our ancestors tried this for two thousand years and wanted gold. They had the wrong planet.",
+        "",
+        "Research &eDiscovering Alchemy&r, then use Salis Mundus on a cauldron.",
+        "",
+        "Put the &eCrucible&r over fire or lava and fill it with water. When it boils, items thrown in dissolve into their aspects. With the right aspects in it, throw in the catalyst of the recipe.",
+        "",
+        "Work with small amounts: aspects fade over time. Sneak and right-click with an empty hand to empty the crucible.",
+        "",
+        "From here three ways go on: &emetals and essentia&r, &ewands&r, and later &einfusion&r."
+      ],
+      "x": 14,
+      "dependencies": [
+        "67f8874e2b5c7bfc"
+      ],
+      "tasks": [
+        {
+          "id": "1680603e193782c6",
+          "type": "item",
+          "item": "thaumaturge:crucible"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "157b6591ee72fb75",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "12fb1fdf70f713ef",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "238579e46c5b1a6f",
+      "title": "Nitor",
+      "subtitle": "A light that never burns out",
+      "description": [
+        "A flame without fuel. The archive has gone through the laws it breaks and stopped at the third.",
+        "",
+        "Glowstone dust becomes &eNitor&r with 10 Potentia, 10 Ignis and 10 Lux in the crucible. It gives light and also heats a crucible.",
+        "",
+        "&cLeftover aspects turn into flux.&r Put in only what the recipe needs, or the area gets polluted.",
+        "",
+        "Put a Nitor under your crucible, and you do not need a fire any more."
+      ],
+      "x": 16,
+      "dependencies": [
+        "1589de58e060ec21"
+      ],
+      "tasks": [
+        {
+          "id": "677f4f3de4011ca9",
+          "type": "item",
+          "item": "thaumaturge:nitor_yellow"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "67a6624fdcffd861",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "526bb8aa71333bad",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "3a96b419695d5e14",
+      "title": "Alumentum",
+      "subtitle": "Better than coal",
+      "description": [
+        "Coal, only in a worse mood.",
+        "",
+        "Coal with Ignis, Potentia and Perditio becomes &eAlumentum&r, a strong fuel. Its research leads to the Essentia Smeltery.",
+        "",
+        "It burns three times as long as coal and makes the smeltery's alembics work faster. &cDo not throw it around&r, it explodes."
+      ],
+      "x": 16,
+      "y": 2,
+      "dependencies": [
+        "238579e46c5b1a6f"
+      ],
+      "tasks": [
+        {
+          "id": "1e1c65da8d876350",
+          "type": "item",
+          "item": "thaumaturge:alumentum"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "15dfddb4b5e7078b",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "34433a287a101c03",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "25a737357dc6fae5",
+      "title": "The First Wand",
+      "subtitle": "Iron and wood",
+      "description": [
+        "An iron cap, a stick and another iron cap. The archive would have thrown it away.",
+        "",
+        "For &eDiscovering Auromancy&r you have to visit the lowest depths and the highest peaks of the world.",
+        "",
+        "Two iron caps and a stick make the first &eWand&r. Hold right-click to gather vis from the air, or aim at an &eAura Node&r to draw much more. Do not drain a node completely, or it may vanish."
+      ],
+      "x": 14,
+      "y": -2,
+      "dependencies": [
+        "1589de58e060ec21"
+      ],
+      "tasks": [
+        {
+          "id": "56d83a6c7623b3ff",
+          "type": "item",
+          "item": "thaumaturge:wand"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "11f838c99dcd97a8",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "7de0a8bc2026a8f1",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "1408c6cce9e4b585",
+      "title": "Greatwood and Gold",
+      "subtitle": "A proper wand",
+      "description": [
+        "Better materials, better results. That much is the same everywhere.",
+        "",
+        "A &eGreatwood Rod&r holds 50 vis of each primal aspect, twice as much as a stick, and &eGold Caps&r waste none of it. Greatwoods are the very large trees you see from far away.",
+        "",
+        "Craft both parts at the Arcane Workbench and then put them together like the first wand. You need a good wand for infusion later."
+      ],
+      "x": 16,
+      "y": -2,
+      "dependencies": [
+        "25a737357dc6fae5"
+      ],
+      "tasks": [
+        {
+          "id": "4000a9790a656310",
+          "type": "item",
+          "item": "thaumaturge:wand_rod_greatwood"
+        },
+        {
+          "id": "48adbad5257c94d7",
+          "type": "item",
+          "item": "thaumaturge:wand_cap_gold",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "42ad6dbbb30bade0",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "14addd534fe21f91",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "751379fa3dc7efeb",
+      "title": "Focal Manipulator",
+      "subtitle": "Spells for your wand",
+      "description": [
+        "Here you decide what the wand does. Read the plan twice before you try it on yourself.",
+        "",
+        "A &eBlank Lesser Focus&r grows in the crucible around an Ordo crystal. In the &eFocal Manipulator&r you write a spell into it, for example fire at a touch, and then put it on your wand.",
+        "",
+        "In the manipulator you link patterns: Root is you, Touch is how the spell reaches its target, Fire is what it does. &cNever link Fire directly to Root&r, or you set yourself on fire."
+      ],
+      "x": 18,
+      "y": -2,
+      "dependencies": [
+        "1408c6cce9e4b585"
+      ],
+      "tasks": [
+        {
+          "id": "1166b469f3fa4fa9",
+          "type": "item",
+          "item": "thaumaturge:focus_1"
+        },
+        {
+          "id": "3c6e52778ab635a4",
+          "type": "item",
+          "item": "thaumaturge:focal_manipulator"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "10c8857e7c3129d7",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "5555b02bc798b156",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "3b03749dfe16ded9",
+      "title": "Alchemical Brass",
+      "subtitle": "Metal for machines",
+      "description": [
+        "The archive makes brass from copper and zinc. This works without the zinc, and the archive would rather not talk about it.",
+        "",
+        "A copper ingot and 5 Instrumentum in the crucible give an &eAlchemical Brass Ingot&r. The entry is &eAlchemical Metallurgy&r.",
+        "",
+        "Three ingots in a row make plates. You need them for the smeltery, the alembics and golems. The next stage of the same entry gives you Thaumium."
+      ],
+      "x": 18,
+      "dependencies": [
+        "238579e46c5b1a6f"
+      ],
+      "tasks": [
+        {
+          "id": "43840d54927a26b8",
+          "type": "item",
+          "item": "thaumaturge:ingot_brass",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "60b97089fc3395c8",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "13fa8299d310c955",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "6f846bc98ca694e0",
+      "title": "Goggles of Revealing",
+      "subtitle": "See the invisible",
+      "description": [
+        "What cannot be seen can still be in the way.",
+        "",
+        "The &eGoggles of Revealing&r show nodes and the aspects in jars and devices, and they lower the vis cost of your work. They belong to &eDiscovering Artifice&r.",
+        "",
+        "Artifice also opens useful machines, such as the Infernal Furnace and lamps. You need it for golems."
+      ],
+      "x": 18,
+      "y": 1.5,
+      "dependencies": [
+        "3b03749dfe16ded9"
+      ],
+      "tasks": [
+        {
+          "id": "48ccef098e3e779f",
+          "type": "item",
+          "item": "thaumaturge:goggles_revealing"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1fa0825962f84373",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "5f61ee6eeed39eed",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "7bd1fdda908b1899",
+      "title": "Thaumium",
+      "subtitle": "Iron with magic in it",
+      "description": [
+        "The archive has tested the metal: iron, and something that is not in the table.",
+        "",
+        "An iron ingot with 5 Praecantatio and 5 Terra becomes &eThaumium&r. It is harder than iron and takes enchantments better.",
+        "",
+        "Tools and armour from it are a good step up. The research for steady infusion, better armour and stronger tools needs it too."
+      ],
+      "x": 20,
+      "dependencies": [
+        "3b03749dfe16ded9"
+      ],
+      "tasks": [
+        {
+          "id": "307a1ab5a07077cc",
+          "type": "item",
+          "item": "thaumaturge:ingot_thaumium",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "390b0a5311531dbb",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "749e3c6cf34bf287",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "5054a4f22a9944f9",
+      "title": "Essentia Smeltery",
+      "subtitle": "Aspects as a liquid",
+      "description": [
+        "A smelter that melts a thing down to what it means. The chimney is familiar.",
+        "",
+        "The &eEssentia Smeltery&r burns coal and melts items down to essentia. The &eArcane Alembic&r on top of it collects the essentia.",
+        "",
+        "Now and then some of it escapes as flux. Give it a place away from your base."
+      ],
+      "x": 20,
+      "y": 3,
+      "dependencies": [
+        "3b03749dfe16ded9",
+        "3a96b419695d5e14"
+      ],
+      "tasks": [
+        {
+          "id": "6655783a025111b5",
+          "type": "item",
+          "item": "thaumaturge:smelter_basic"
+        },
+        {
+          "id": "1c0400ce3ea2ef5e",
+          "type": "item",
+          "item": "thaumaturge:alembic"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "21140e020dec948f",
+          "type": "xp",
+          "xp": 60
+        },
+        {
+          "id": "5783620ebd56782e",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "475bb94aa1097559",
+      "title": "Warded Jars",
+      "subtitle": "One jar for each aspect",
+      "description": [
+        "Labelled containers on a shelf, sorted by content. The archive has rarely been so pleased.",
+        "",
+        "Use a &eWarded Jar&r on an alembic to fill it. A label locks a jar to one aspect. Build a shelf of them: infusion draws its essentia from jars nearby.",
+        "",
+        "For infusion, melt down items that hold the aspect you need. The Goggles or the Thaumometer show you which aspects an item has."
+      ],
+      "x": 22,
+      "y": 3,
+      "dependencies": [
+        "5054a4f22a9944f9"
+      ],
+      "tasks": [
+        {
+          "id": "7341d24ebef2bf30",
+          "type": "item",
+          "item": "thaumaturge:jar_normal",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2328c7cdfa8765ba",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "308e4a8f7e677173",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "1f0d42afce046840",
+      "title": "Infusion Altar",
+      "subtitle": "The heart of thaumaturgy",
+      "description": [
+        "Several things become one, provided that nobody bumps into the table.",
+        "",
+        "Research &eInfusion&r, build the altar from Arcane Stone with the &eRunic Matrix&r above a pedestal, and use Salis Mundus on it. The Thaumonomicon shows the structure.",
+        "",
+        "The item goes on the pedestal in the middle, the ingredients on pedestals around it, and a click with the wand on the matrix starts the infusion.",
+        "",
+        "&cInfusion can go wrong.&r Place everything symmetrically, and have enough essentia before you start."
+      ],
+      "x": 24,
+      "y": 1,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "7bd1fdda908b1899",
+        "475bb94aa1097559"
+      ],
+      "tasks": [
+        {
+          "id": "2e9eb768324cc978",
+          "type": "item",
+          "item": "thaumaturge:infusion_matrix"
+        },
+        {
+          "id": "652952f738ae473c",
+          "type": "item",
+          "item": "thaumaturge:pedestal_arcane",
+          "count": 5
+        }
+      ],
+      "rewards": [
+        {
+          "id": "142abaec30dd23cb",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "73e7ca5632210a4f",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "57b518cba4d53fcc",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 2,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.magic_adept\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "51e8ceaee3b23633",
+      "title": "Boots of the Traveller",
+      "subtitle": "Faster, higher, further",
+      "description": [
+        "Maintenance, third shift, has been asking for better boots for years.",
+        "",
+        "With the &eBoots of the Traveller&r you run faster, jump higher and fall further without harm. They need to be charged with vis.",
+        "",
+        "This is a good early infusion, because it is quite stable. It needs a lot of &eVolatus&r and &eMotus&r, 100 each, so fill these jars first."
+      ],
+      "x": 26,
+      "y": -1,
+      "dependencies": [
+        "1f0d42afce046840"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2df7448060d0419b",
+          "type": "item",
+          "item": "thaumaturge:traveller_boots"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6327a3954eee328d",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "54ca24a9d39f6638",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "5d0699b8f36edacb",
+      "title": "Pickaxe of the Core",
+      "subtitle": "A tool with fire in it",
+      "description": [
+        "A pickaxe that is still warm. The protocol knows eleven pickaxes, and none of them did this.",
+        "",
+        "Infuse a Thaumium Pickaxe with Ignis, Metallum and Sensus to make the &ePickaxe of the Core&r. There is an elemental version of each tool.",
+        "",
+        "It needs 30 of each of the three aspects and two Ignis crystals."
+      ],
+      "x": 24,
+      "y": -1,
+      "dependencies": [
+        "1f0d42afce046840"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "35344c505d09ed01",
+          "type": "item",
+          "item": "thaumaturge:elemental_pickaxe"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2e8cb067941db6f7",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "7ca2c91cdef3ab11",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "3ef1336e32858e48",
+      "title": "Clockwork Mind",
+      "subtitle": "Servants that listen",
+      "description": [
+        "Forty specialists were planned for this work. You are about to build the first replacement.",
+        "",
+        "&eDiscovering Golemancy&r needs Artifice, Auromancy and Infusion first. A &eClockwork Mind&r makes a golem that follows orders.",
+        "",
+        "It is made of brass plates, a comparator, glass and a Simple Arcane Mechanism. After that you can research the Golem Press."
+      ],
+      "x": 22,
+      "y": 5,
+      "dependencies": [
+        "5054a4f22a9944f9"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "246779338a9cde12",
+          "type": "item",
+          "item": "thaumaturge:mind_clockwork"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4050718570501681",
+          "type": "xp",
+          "xp": 60
+        },
+        {
+          "id": "74b08213ad3eeaee",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "52989524c644f5fc",
+      "title": "Your First Golem",
+      "subtitle": "Built in a press",
+      "description": [
+        "It stands, it waits, and it does not complain about the shift plan.",
+        "",
+        "Build the &eGolem Press&r and turn it on with Salis Mundus. In its screen you choose the material, head, arms and legs of a &eGolem&r.",
+        "",
+        "The press is made of ordinary blocks, among them an anvil, a cauldron, a piston and iron bars. The Thaumonomicon shows where each belongs. It also needs &eMachina&r essentia."
+      ],
+      "x": 24,
+      "y": 5,
+      "dependencies": [
+        "3ef1336e32858e48"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "79498a074ea5b85b",
+          "type": "item",
+          "item": "thaumaturge:golem"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "727cda0396396852",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "55d6f9cf1c218e51",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "185d5ff19d3e3b0a",
+      "title": "Control Seals",
+      "subtitle": "Tell it what to do",
+      "description": [
+        "An order that nobody writes down is not an order. This holds for crews as well.",
+        "",
+        "A golem does nothing without a &eControl Seal&r. Place &eCollect&r on the ground, and golems nearby pick up the items around it. The &eGolemancer's Bell&r shows and changes seals.",
+        "",
+        "Set the area with the bell and add a filter if you like. More seals let golems fill chests, harvest fields and guard your base."
+      ],
+      "x": 26,
+      "y": 5,
+      "dependencies": [
+        "52989524c644f5fc"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5deaa46f3bfb8014",
+          "type": "item",
+          "item": "thaumaturge:golem_bell"
+        },
+        {
+          "id": "4a0639e000e5e404",
+          "type": "item",
+          "item": "thaumaturge:seal_pickup"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3c8d2c575825a157",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "1fab3b5aa3e9b03b",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "63bdf21df94c436a",
+      "title": "The Crimson Rites",
+      "subtitle": "What the cult knows",
+      "description": [
+        "You are not the only one here who reads. These people have read something that did them no good.",
+        "",
+        "The &6Crimson Cult&r gathers around some of the old obelisks. Examine a cultist and take the book &eCrimson Rites&r from them. It drops rarely, so expect more than one fight.",
+        "",
+        "&cFrom here on, knowledge has a price.&r Forbidden research gives you &5warp&r, and some of it never goes away.",
+        "",
+        "Bring good armour. Cultists come in groups, with knights and clerics."
+      ],
+      "x": 26,
+      "y": 1,
+      "dependencies": [
+        "1f0d42afce046840"
+      ],
+      "tasks": [
+        {
+          "id": "48da50faccccb4ae",
+          "type": "item",
+          "item": "thaumaturge:curio_rites"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3c2e9f16a7782b7e",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "5cefb2bb4cf8c770",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "63d6ecfb4f65e072",
+      "title": "Void Seed",
+      "subtitle": "Something from outside",
+      "description": [
+        "There is a hole in the air, and something is behind it. The archive has no entry and is not asking for one.",
+        "",
+        "Too much flux tears a rift into the world. A &eCausality Collapser&r thrown at the rift makes it collapse, and &eVoid Seeds&r remain.",
+        "",
+        "&cStay away from the collapse&r, and do not do this near your base.",
+        "",
+        "The more stable the rift is, the less happens when it bursts. Later, a &eVoid Siphon&r draws Void Seeds from a rift and leaves it open."
+      ],
+      "x": 28,
+      "y": 1,
+      "dependencies": [
+        "63bdf21df94c436a"
+      ],
+      "tasks": [
+        {
+          "id": "5d0bf4391bf21c63",
+          "type": "item",
+          "item": "thaumaturge:void_seed"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4fcab478a7c34ba3",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "33a115aa110a9eac",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "2c7d9a6fb2630135",
+      "title": "Void Metal",
+      "subtitle": "A metal that heals",
+      "description": [
+        "The metal closes its own scratches. The archive has examined it and would like it to be put away again.",
+        "",
+        "A Void Seed with 10 Metallum and 5 Vitium in the crucible becomes a &eVoid Metal Ingot&r. Tools of it slowly repair themselves.",
+        "",
+        "Metallum is in every metal. Vitium is the aspect of flux. Now you can research the &eOculus&r, the key to the last places of this chapter."
+      ],
+      "x": 30,
+      "y": 1,
+      "dependencies": [
+        "63d6ecfb4f65e072"
+      ],
+      "tasks": [
+        {
+          "id": "605cfb237988c649",
+          "type": "item",
+          "item": "thaumaturge:ingot_void",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "258649487b24cef3",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "7c16884fda91b3f1",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "18a438b5148f5190",
+      "title": "Four Eldritch Eyes",
+      "subtitle": "Open the obelisk",
+      "description": [
+        "The obelisk is older than every date the archive holds. It is locked, and somebody will have had a reason.",
+        "",
+        "Set four &eEldritch Eyes&r into the altar of an old obelisk and channel vis into it with your wand until the way to the &6Outer Lands&r opens. Bring a wand that holds plenty of vis: it takes 100.",
+        "",
+        "&cFrom the third eye on, guardians come&r and try to stop you.",
+        "",
+        "Each eye is an infusion of an ender eye with a Void Seed and gold, and it needs 64 &eAlienis&r. Prepare enough jars for four of them."
+      ],
+      "x": 32,
+      "y": 1,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "2c7d9a6fb2630135"
+      ],
+      "tasks": [
+        {
+          "id": "270d760861484549",
+          "type": "item",
+          "item": "thaumaturge:eldritch_eye",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "37cb94e6bd5a0510",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "5b8041a95addec29",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "3500a86d4480f3e2",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 2,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.magic_adept\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "6a5641539251b770",
+      "title": "Primordial Pearl",
+      "subtitle": "The end of the labyrinth",
+      "description": [
+        "Beyond this door the archive has no map, no measurements and no advice. Take notes. Somebody will have to write the entry.",
+        "",
+        "The Outer Lands are a labyrinth. At its end a boss guards a &6Primordial Pearl&r. It is the core of the strongest foci and devices a thaumaturge can make.",
+        "",
+        "Glyphs on the walls give hints about the way. Bring food, light and your best weapons.",
+        "",
+        "You have reached the end of this chapter. The Thaumonomicon still has more for you."
+      ],
+      "x": 34,
+      "y": 1,
+      "shape": "hexagon",
+      "size": 2,
+      "dependencies": [
+        "18a438b5148f5190"
+      ],
+      "tasks": [
+        {
+          "id": "72d3f0ec8f37ce4a",
+          "type": "item",
+          "item": "thaumaturge:primordial_pearl"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1962bdb59144b006",
+          "type": "xp",
+          "xp": 300
+        },
+        {
+          "id": "71b7e42f24016e70",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "3086a881eca22d0c",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 3,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.magic_master\"}"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "images": []
+}

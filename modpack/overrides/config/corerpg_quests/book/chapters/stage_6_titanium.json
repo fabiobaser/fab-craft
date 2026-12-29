@@ -1,0 +1,2614 @@
+{
+  "id": "stage_6_titanium",
+  "title": "Stage 6: Titanium Alloys",
+  "icon": "fabcore:vacuum_remelter",
+  "subtitle": [
+    "The Kroll process"
+  ],
+  "group": "1dfb26784c8484f1",
+  "quests": [
+    {
+      "id": "77dca9d591b009f1",
+      "title": "Titanium Alloys",
+      "icon": "ftbmaterials:titanium_ingot",
+      "subtitle": "The sixth tech stage",
+      "description": [
+        "Titanium is strong and light, and hostile to every furnace that lets air in. It cannot be smelted with carbon like iron. It is made by the &eKroll process&r. The frame of the Anchor needs it, because steel would tear under the load.",
+        "",
+        "The chain: the &eMagnet Separator&r pulls ilmenite out of sand, the &eSlag Furnace&r smelts the iron out of it, the &eChlorinator&r makes titanium tetrachloride, the &eKroll Reactor&r reduces it with magnesium to titanium sponge, under argon from the &eAir Separator&r, and the &eVacuum Remelter&r melts the sponge into ingots. With titanium the &6Orbital Anchor&r gets its pylons, and they open stage 7.",
+        "",
+        "The magnesium goes round in a loop: the Kroll Reactor gives back Magnesium Chloride, and the Electrolytic Cell of stage 5 splits it into magnesium and chlorine again.",
+        "",
+        "Silicon starts here too: the &eArc Furnace&r reduces quartz to Metallurgical Silicon and makes Phosphorus and Boron, which dope silicon into the plates of the Transistor.",
+        "",
+        "The machines are built from &eAluminium Casing&r.",
+        "",
+        "{\"text\":\"» Guide: Titanium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/titanium.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "dependencies": [
+        "4d27e8b1603c9a5f"
+      ],
+      "tasks": [
+        {
+          "id": "7d36222526ef1207",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4e737854ad03e99d",
+          "type": "item",
+          "item": "ftbmaterials:coal_coke_gem",
+          "count": 32
+        },
+        {
+          "id": "5e264ce8ad96c7ee",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "3772858da7de5e93",
+          "type": "stage",
+          "stage": "fabrica_stage_6",
+          "silent": true
+        }
+      ]
+    },
+    {
+      "id": "5dad7a1a69757222",
+      "subtitle": "Oil → ethene",
+      "description": [
+        "Take something long, heat it until it falls apart, and sweep up the pieces. The archive does not always recommend this. Here it does.",
+        "",
+        "The &eSteam Cracker&r breaks oil products into &eethene&r: with 500 mB of steam, 1,000 mB of kerosene give 250 mB, gasoline 350 mB and naphtha 500 mB, in 15 seconds at 2,048 FE/t.",
+        "",
+        "It is 5 × 5 × 3 blocks: two layers of Refractory Bricks, Aluminium Casing above, and an Exhaust Port in the middle of the roof. The blocks in the middle may be anything.",
+        "",
+        "Gasoline and kerosene pile up in the small Oil Refinery anyway. The Polymerization Reactor and the Resin Reactor wait for the ethene.",
+        "",
+        "{\"text\":\"» Guide: Steam Cracker\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/steam_cracker.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "y": 2.75,
+      "dependencies": [
+        "77dca9d591b009f1"
+      ],
+      "tasks": [
+        {
+          "id": "495e31dfb0aa0de4",
+          "type": "item",
+          "item": "fabcore:steam_cracker"
+        },
+        {
+          "id": "7ed5d8cb8b09a8f2",
+          "type": "advancement",
+          "title": "Build the Steam Cracker",
+          "advancement": "fabcore:machine/steam_cracker"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7549b99d1fad0077",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "53ea17bbfa2c4070",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "246b2f8eceb499c1",
+          "type": "item",
+          "item": "mob_loot_bags:legendarylootbag"
+        }
+      ]
+    },
+    {
+      "id": "630432da932775b1",
+      "subtitle": "Sand → ilmenite",
+      "description": [
+        "The titanium has been lying under your feet as black grains in the sand. A magnet can tell them from the rest.",
+        "",
+        "The &eMagnet Separator&r pulls the magnetic ilmenite out of sand: one sand gives Ilmenite Sand with a chance of 25%, in 4 seconds, at 512 FE/t.",
+        "",
+        "It is 3 × 3 × 3 blocks of Aluminium Casing; the centre block may be anything.",
+        "",
+        "Three out of four tries give nothing, so feed it a lot of sand.",
+        "",
+        "{\"text\":\"» Guide: Magnet Separator\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/magnet_separator.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2.5,
+      "dependencies": [
+        "77dca9d591b009f1"
+      ],
+      "tasks": [
+        {
+          "id": "4d6ee8a8a6a5e1e2",
+          "type": "item",
+          "item": "fabcore:magnet_separator"
+        },
+        {
+          "id": "4ab5dad2ffc84f0e",
+          "type": "advancement",
+          "title": "Build the Magnet Separator",
+          "advancement": "fabcore:machine/magnet_separator"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1f7df40b9a9eee6e",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "5e0a61fe05645182",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "1121420c1d3b29d8",
+          "type": "item",
+          "item": "mob_loot_bags:legendarylootbag"
+        }
+      ]
+    },
+    {
+      "id": "7a01b46e3ebb248b",
+      "subtitle": "Iron and titanium",
+      "description": [
+        "Black, heavy, and named after the Ilmen Mountains, where it was first described.",
+        "",
+        "&eIlmenite Sand&r holds iron and titanium.",
+        "",
+        "The titanium in it is still tied to iron. Collect two for each batch of the Slag Furnace, which separates them.",
+        "",
+        "{\"text\":\"» Guide: Titanium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/titanium.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 5,
+      "dependencies": [
+        "630432da932775b1"
+      ],
+      "tasks": [
+        {
+          "id": "16473e6b46f1d85a",
+          "type": "item",
+          "item": "fabcore:ilmenite_sand",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0bab98eb0eef2be4",
+          "type": "xp",
+          "xp": 35
+        },
+        {
+          "id": "559529e417b4b047",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "13412149a194d559",
+      "subtitle": "Ilmenite → titanium slag",
+      "description": [
+        "Iron leaves the ore first. For once, the slag is the part you want.",
+        "",
+        "The &eSlag Furnace&r smelts the iron out of ilmenite: two Ilmenite Sand and a Coal Coke give Titanium Slag and, with a chance of 50%, Pig Iron, in 12 seconds, at 3,072 FE/t. Raw titanium ore and a Coal Coke give two Titanium Slag.",
+        "",
+        "It is 3 × 4 × 3 blocks: the bottom two layers Refractory Bricks, the top two Aluminium Casing. The centre blocks of the second and third layer may be anything.",
+        "",
+        "The Pig Iron can go into the Bessemer Converter.",
+        "",
+        "{\"text\":\"» Guide: Slag Furnace\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/slag_furnace.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 7.5,
+      "dependencies": [
+        "7a01b46e3ebb248b"
+      ],
+      "tasks": [
+        {
+          "id": "37eb3af7ee7315fa",
+          "type": "item",
+          "item": "fabcore:slag_furnace"
+        },
+        {
+          "id": "17a0b47ce737e0b8",
+          "type": "advancement",
+          "title": "Build the Slag Furnace",
+          "advancement": "fabcore:machine/slag_furnace"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3a21c6c7870b50a4",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "5fcf3d500c5dd784",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "1ebde2fbbd304d21",
+          "type": "item",
+          "item": "mob_loot_bags:legendarylootbag"
+        }
+      ]
+    },
+    {
+      "id": "61f5f38798ae1787",
+      "subtitle": "Slag Furnace: ilmenite → slag",
+      "description": [
+        "Everywhere else you would throw slag away. Here you keep it and throw nothing away, because the iron is useful too.",
+        "",
+        "&eTitanium Slag&r is mostly titanium oxide.",
+        "",
+        "The Chlorinator takes it next, together with Coal Coke and chlorine. Have both ready.",
+        "",
+        "{\"text\":\"» Guide: Titanium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/titanium.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10,
+      "dependencies": [
+        "13412149a194d559"
+      ],
+      "tasks": [
+        {
+          "id": "57e01745d91339a6",
+          "type": "item",
+          "item": "fabcore:titanium_slag",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1fd91b5b8fbd4a46",
+          "type": "xp",
+          "xp": 35
+        },
+        {
+          "id": "763a6feee78cdb49",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "440cc64bdaabc691",
+      "subtitle": "Slag → titanium tetrachloride",
+      "description": [
+        "A solid ore becomes a clear liquid that smokes in moist air. It must not leave the pipes.",
+        "",
+        "The &eChlorinator&r burns titanium slag in chlorine: a Titanium Slag, a Coal Coke and 500 mB of chlorine give 500 mB of liquid Titanium Tetrachloride in 10 seconds, at 1,536 FE/t.",
+        "",
+        "Chlorine comes from the Electrolytic Cell, or from the Electrolyzer.",
+        "",
+        "It is 3 × 4 × 3 blocks of Aluminium Casing; the centre blocks of the second and third layer may be anything.",
+        "",
+        "{\"text\":\"» Guide: Chlorinator\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/chlorinator.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 12.5,
+      "dependencies": [
+        "61f5f38798ae1787"
+      ],
+      "tasks": [
+        {
+          "id": "0b573dc7a42b5f71",
+          "type": "item",
+          "item": "fabcore:chlorinator"
+        },
+        {
+          "id": "4f0b3863c015c7f9",
+          "type": "advancement",
+          "title": "Build the Chlorinator",
+          "advancement": "fabcore:machine/chlorinator"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "61d25cdbe18e79b3",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "11c0c73a83a24e5f",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "5ec7677a83c033eb",
+          "type": "item",
+          "item": "mob_loot_bags:legendarylootbag"
+        }
+      ]
+    },
+    {
+      "id": "0723231024b49f5c",
+      "subtitle": "Tetrachloride → sponge",
+      "description": [
+        "William Kroll worked this out in the 1930s. Nobody has found a way that is truly better, so it is still done his way.",
+        "",
+        "The &eKroll Reactor&r reduces titanium tetrachloride with magnesium under argon: 500 mB of Titanium Tetrachloride, two Magnesium Ingots and 100 mB of argon give a Titanium Sponge and two Magnesium Chloride in 20 seconds, at 2,048 FE/t.",
+        "",
+        "The argon comes from the Air Separator. Put the Magnesium Chloride back into the Electrolytic Cell to get magnesium and chlorine again.",
+        "",
+        "Its controller takes the &eHeat Regulator&r from the second capsule.",
+        "",
+        "It is 3 × 4 × 3 blocks of Aluminium Casing; the centre blocks of the second and third layer may be anything.",
+        "",
+        "{\"text\":\"» Guide: Kroll Reactor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/kroll_reactor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 15,
+      "dependencies": [
+        "440cc64bdaabc691",
+        "73ab8b88d5642622",
+        "667407c61acce0b7"
+      ],
+      "tasks": [
+        {
+          "id": "7464ef1afdb9c5e9",
+          "type": "item",
+          "item": "fabcore:kroll_reactor"
+        },
+        {
+          "id": "046fb07893eca896",
+          "type": "advancement",
+          "title": "Build the Kroll Reactor",
+          "advancement": "fabcore:machine/kroll_reactor"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1b620a277b442de4",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "3d98f565eb433df3",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "3585bb29114dd0a9",
+          "type": "item",
+          "item": "mob_loot_bags:legendarylootbag"
+        }
+      ]
+    },
+    {
+      "id": "2facb98bf932ee01",
+      "subtitle": "Porous titanium",
+      "description": [
+        "It looks like a grey sponge, and every pore of it would like to have some air. Do not melt it in an open furnace.",
+        "",
+        "&eTitanium Sponge&r is porous titanium metal, not yet an ingot.",
+        "",
+        "The Vacuum Remelter needs two for one ingot. Build it now if you have not yet.",
+        "",
+        "{\"text\":\"» Guide: Titanium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/titanium.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 17.5,
+      "dependencies": [
+        "0723231024b49f5c"
+      ],
+      "tasks": [
+        {
+          "id": "03634a69aa86e67f",
+          "type": "item",
+          "item": "fabcore:titanium_sponge",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "19b9a82fded6593b",
+          "type": "xp",
+          "xp": 35
+        },
+        {
+          "id": "5451560835905ea8",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "7825af143651a06a",
+      "subtitle": "Sponge → titanium",
+      "description": [
+        "No furnace on this road has been empty inside before. This one removes the air first and then lights the arc.",
+        "",
+        "The &6Vacuum Remelter&r melts titanium sponge without air: two Titanium Sponge give a &eTitanium Ingot&r in 15 seconds, at 4,096 FE/t.",
+        "",
+        "It is 3 × 5 × 3 blocks of Aluminium Casing; the centre blocks of the second, third and fourth layer may be anything.",
+        "",
+        "Its titanium builds the third phase of the &6Orbital Anchor&r, the gate to stage 7.",
+        "",
+        "{\"text\":\"» Guide: Vacuum Remelter\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/vacuum_remelter.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 20,
+      "shape": "hexagon",
+      "size": 2,
+      "dependencies": [
+        "2facb98bf932ee01"
+      ],
+      "tasks": [
+        {
+          "id": "7b25f33f40bfc768",
+          "type": "item",
+          "item": "fabcore:vacuum_remelter"
+        },
+        {
+          "id": "56e6264def91c2c3",
+          "type": "advancement",
+          "title": "Build the Vacuum Remelter",
+          "advancement": "fabcore:machine/vacuum_remelter"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1f293353988d219a",
+          "type": "xp",
+          "xp": 300
+        },
+        {
+          "id": "5b6bed4fcf9d5500",
+          "type": "fabcore:coins",
+          "coins": 160
+        },
+        {
+          "id": "5c1aa9c120255908",
+          "type": "item",
+          "item": "mob_loot_bags:legendarylootbag"
+        },
+        {
+          "id": "5808d1659d42a933",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:legendarylootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 24,
+              "minecraft:item_name": "{\"color\":\"#ffb627\",\"translate\":\"item.fabcraft.loot_bag.gems_flawless\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "27329dc5f6ef9dfa",
+      "subtitle": "Vacuum Remelter: sponge → ingot",
+      "description": [
+        "The first piece of the Anchor's frame, even if it does not look like it yet.",
+        "",
+        "Make &eTitanium Ingots&r in the Vacuum Remelter.",
+        "",
+        "Send the ingots to the Rolling Mill for plates and to the Extrusion Press for rods. The Titanium Casing needs both.",
+        "",
+        "{\"text\":\"» Guide: Titanium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/titanium.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 22.5,
+      "dependencies": [
+        "7825af143651a06a"
+      ],
+      "tasks": [
+        {
+          "id": "3759ced45e8f7c2b",
+          "type": "item",
+          "item": "ftbmaterials:titanium_ingot",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2cebd7c06d0e16bf",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "79c43b66ec15932f",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "606dd91148709e44",
+      "subtitle": "Ingots → plates, rods → wire",
+      "description": [
+        "A hammer convinces metal in one place at a time. Two rolls convince all of it.",
+        "",
+        "The &eRolling Mill&r rolls steel, aluminium and titanium ingots into plates, and their rods into two wires each, at 768 to 1,024 FE/t. The Steam Hammer cannot forge titanium.",
+        "",
+        "It is 5 × 3 × 2 blocks of Aluminium Casing.",
+        "",
+        "{\"text\":\"» Guide: Rolling Mill\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/rolling_mill.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2.5,
+      "y": -2.5,
+      "dependencies": [
+        "77dca9d591b009f1"
+      ],
+      "tasks": [
+        {
+          "id": "2029169f377765f2",
+          "type": "item",
+          "item": "fabcore:rolling_mill"
+        },
+        {
+          "id": "4ffd49441a3cfe2d",
+          "type": "advancement",
+          "title": "Build the Rolling Mill",
+          "advancement": "fabcore:machine/rolling_mill"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5794194943389ad1",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "1976888dd24035f5",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "72e7aeba255dae8f",
+          "type": "item",
+          "item": "mob_loot_bags:legendarylootbag"
+        }
+      ]
+    },
+    {
+      "id": "50013b88389ccf30",
+      "subtitle": "Rolling Mill: ingot → plate",
+      "description": [
+        "Little more than half the weight of steel, and hardly weaker. The Steam Hammer would only hurt itself on it.",
+        "",
+        "Roll titanium ingots into &eTitanium Plates&r.",
+        "",
+        "Four plates and four rods make one Titanium Casing, so make as many plates as rods.",
+        "",
+        "{\"text\":\"» Guide: Titanium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/titanium.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 22.5,
+      "y": -2.5,
+      "dependencies": [
+        "27329dc5f6ef9dfa",
+        "606dd91148709e44"
+      ],
+      "tasks": [
+        {
+          "id": "50ede7ca0a5f2196",
+          "type": "item",
+          "item": "ftbmaterials:titanium_plate",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "24747a1759245e83",
+          "type": "xp",
+          "xp": 35
+        },
+        {
+          "id": "55e22f897439244e",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "1d28141f65a7b90d",
+      "subtitle": "Extrusion Press: ingot → rods",
+      "description": [
+        "Titanium takes more pressure than aluminium did. The press does not complain.",
+        "",
+        "The Extrusion Press of stage 5 makes two &eTitanium Rods&r from an ingot.",
+        "",
+        "Together with the plates, they become Titanium Casing.",
+        "",
+        "{\"text\":\"» Guide: Titanium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/titanium.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 22.5,
+      "y": 2.5,
+      "dependencies": [
+        "27329dc5f6ef9dfa"
+      ],
+      "tasks": [
+        {
+          "id": "5f7781d29021e7ad",
+          "type": "item",
+          "item": "ftbmaterials:titanium_rod",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0bc96191da9bb6cc",
+          "type": "xp",
+          "xp": 35
+        },
+        {
+          "id": "5709ebd219a9cac9",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "1a0df0cb69a9832d",
+      "subtitle": "Building block of stage 7",
+      "description": [
+        "What stands in this casing works with gases that eat steel and with parts that no eye can see.",
+        "",
+        "Four titanium plates and four titanium rods make one &eTitanium Casing&r, the casing of every machine of stage 7.",
+        "",
+        "This is the way into stage 7. Its machines are many, so let the titanium line run without a break.",
+        "",
+        "{\"text\":\"» Guide: Materials and Blocks\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:materials.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 25,
+      "dependencies": [
+        "50013b88389ccf30",
+        "1d28141f65a7b90d"
+      ],
+      "tasks": [
+        {
+          "id": "096efc08570ae6fd",
+          "type": "item",
+          "item": "fabcore:titanium_casing",
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "52d0803f41838508",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "133c18e94d72ed73",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "2ea7b3038f2177f4",
+      "subtitle": "Synthetic rubber",
+      "description": [
+        "When rubber ran out in a great war, chemists learned to make it from oil. The dandelions may rest.",
+        "",
+        "The &ePolymerization Reactor&r makes rubber without the Rubber Dandelion: 500 mB of ethene give two Raw Rubber in 10 seconds, at 2,048 FE/t. It still goes through the Rubber Mixing Mill and the Vulcanizer.",
+        "",
+        "Ethene comes from the Steam Cracker.",
+        "",
+        "It is 3 × 4 × 3 blocks of Aluminium Casing.",
+        "",
+        "It is worth building once you use more rubber than your field gives.",
+        "",
+        "{\"text\":\"» Guide: Polymerization Reactor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/polymerization_reactor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2.5,
+      "y": 2.5,
+      "dependencies": [
+        "5dad7a1a69757222"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "58ece46e98a66627",
+          "type": "item",
+          "item": "fabcore:polymerization_reactor"
+        },
+        {
+          "id": "11e3a9ff287b73be",
+          "type": "advancement",
+          "title": "Build the Polymerization Reactor",
+          "advancement": "fabcore:machine/polymerization_reactor"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "23e970be239fb931",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "31e3a26e89806e5e",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "30193190e1875af7",
+          "type": "item",
+          "item": "mob_loot_bags:legendarylootbag"
+        }
+      ]
+    },
+    {
+      "id": "439bd8af62b0347a",
+      "subtitle": "For the Arc Furnace",
+      "description": [
+        "The archive has a long list of people who thought a chimney could wait.",
+        "",
+        "The Arc Furnace needs an &eExhaust Port&r in the middle of its top layer, for its fumes: a Riveted Iron Casing below iron bars.",
+        "",
+        "You will meet this block again on every furnace that gives off fumes. Lead them outside.",
+        "",
+        "{\"text\":\"» Guide: Boiler\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/boiler.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "y": -5,
+      "dependencies": [
+        "77dca9d591b009f1"
+      ],
+      "tasks": [
+        {
+          "id": "5a2895719826dd4f",
+          "type": "item",
+          "item": "fabcore:exhaust_port"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4de1129fe8483e2a",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "7d2e1098b4634e12",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "02fe8eff042283d3",
+      "subtitle": "Quartz → silicon",
+      "description": [
+        "Lightning that stays on. It melts quartz, which has ignored every fire you made so far.",
+        "",
+        "The &eArc Furnace&r reduces quartz with coke in an electric arc: two quartz and a Coal Coke give Metallurgical Silicon in 10 seconds, at 8,192 FE/t.",
+        "",
+        "Its controller takes a &eHeat Regulator&r: call another capsule with the Orbital Anchor.",
+        "",
+        "It is 3 × 4 × 3 blocks: the bottom two layers Refractory Bricks, the top two Aluminium Casing, with the Exhaust Port in the middle of the top. The centre blocks of the second and third layer may be anything.",
+        "",
+        "{\"text\":\"» Guide: Arc Furnace\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/arc_furnace.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2.5,
+      "y": -7.5,
+      "dependencies": [
+        "77dca9d591b009f1",
+        "439bd8af62b0347a"
+      ],
+      "tasks": [
+        {
+          "id": "3366995b9fe6ff23",
+          "type": "item",
+          "item": "fabcore:arc_furnace"
+        },
+        {
+          "id": "7f83898ae06a994f",
+          "type": "advancement",
+          "title": "Build the Arc Furnace",
+          "advancement": "fabcore:machine/arc_furnace"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "375ab3ff2b46362a",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "53bf8777d74c1205",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "5823b866d08a84db",
+          "type": "item",
+          "item": "mob_loot_bags:legendarylootbag"
+        }
+      ]
+    },
+    {
+      "id": "14cf58a607cdb0cd",
+      "subtitle": "Arc Furnace: quartz → silicon",
+      "description": [
+        "One atom in a hundred is wrong. For steel that would be excellent. For a chip it is hopeless.",
+        "",
+        "&eMetallurgical Silicon&r is about 99% pure: not pure enough for chips.",
+        "",
+        "You use it in two ways: as doped plates for the transistors of this stage, and as the raw material of the Siemens Reactor in stage 7.",
+        "",
+        "{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 5,
+      "y": -7.5,
+      "dependencies": [
+        "02fe8eff042283d3"
+      ],
+      "tasks": [
+        {
+          "id": "6e6052b4d987833c",
+          "type": "item",
+          "item": "fabcore:metallurgical_silicon",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "639b30c679b7b6a8",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "32343f211076ddae",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "4fac4a67576a803d",
+      "subtitle": "Start of the platinum line",
+      "description": [
+        "Those who first found it in river sand called it &eplatina&r, little silver, and threw it back. They came to regret it.",
+        "",
+        "Platinum is needed for one thing: the Ion Implanter of stage 7 dopes Quantum wafers with it, two platinum nuggets for every four wafers.",
+        "",
+        "The line starts with &ePlatinum Dirty Dust&r: the Jaw Crusher breaks raw platinum into a chunk, and the Ball Mill grinds the chunk with 250 mB of water into two dust. The ore lies in the stone of the Overworld. A furnace will not melt it.",
+        "",
+        "{\"text\":\"» Guide: Platinum\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/platinum.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 3,
+      "y": 7,
+      "tasks": [
+        {
+          "id": "7c7bafbaced7c007",
+          "type": "item",
+          "item": "ftbmaterials:platinum_dirty_dust"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "580fff05c937452b",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "06ccdc9e0a46a449",
+      "subtitle": "Dirty dust → concentrate",
+      "description": [
+        "Bubbles rise through the mud, and the platinum holds on to them. It works better than it sounds.",
+        "",
+        "The &eFlotation Cell&r floats the platinum minerals out of the dust. Four Platinum Dirty Dust, 1,000 mB of water, 50 mB of Frother and 200 mB of Compressed Air give a PGM Concentrate and two sand.",
+        "",
+        "The Leaching Plant makes the Frother out of Coal Tar and sodium. Lead it here in a pipe, because every batch needs some.",
+        "",
+        "The cell cleans the dirty dust of eight more metals and saves their by-products, see the chapter &6Ore Multiplication&r.",
+        "",
+        "{\"text\":\"» Guide: Flotation Cell\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/flotation_cell.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 6,
+      "y": 7,
+      "dependencies": [
+        "4fac4a67576a803d",
+        "16d0b4468ecb17ce"
+      ],
+      "tasks": [
+        {
+          "id": "19bda07c860f37d9",
+          "type": "item",
+          "item": "fabcore:flotation_cell"
+        },
+        {
+          "id": "1ea6fd7f2deb41a5",
+          "type": "item",
+          "item": "fabcore:pgm_concentrate"
+        },
+        {
+          "id": "53403a1ced14026b",
+          "type": "advancement",
+          "title": "Build the Flotation Cell",
+          "advancement": "fabcore:machine/flotation_cell"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7890e9e1bee08609",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "569fd24cbedd54a5",
+          "type": "item",
+          "item": "mob_loot_bags:legendarylootbag"
+        }
+      ]
+    },
+    {
+      "id": "0ba163f477d6ef67",
+      "subtitle": "Concentrate → furnace matte",
+      "description": [
+        "The precious part hides in the metal that sinks, and the worthless part swims on top.",
+        "",
+        "The &eMatte Smelter&r melts two PGM Concentrate with a Quicklime into Furnace Matte and slag.",
+        "",
+        "The matte still holds iron and sulfur. The converter burns them out.",
+        "",
+        "{\"text\":\"» Guide: Matte Smelter\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/matte_smelter.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 8.5,
+      "y": 7,
+      "dependencies": [
+        "06ccdc9e0a46a449"
+      ],
+      "tasks": [
+        {
+          "id": "646e99238442978d",
+          "type": "item",
+          "item": "fabcore:matte_smelter"
+        },
+        {
+          "id": "15a65154126dd134",
+          "type": "item",
+          "item": "fabcore:furnace_matte"
+        },
+        {
+          "id": "6b06ff04d344a93c",
+          "type": "advancement",
+          "title": "Build the Matte Smelter",
+          "advancement": "fabcore:machine/matte_smelter"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "164435d9fa37898c",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "75e2399597bd2eb2",
+          "type": "item",
+          "item": "mob_loot_bags:legendarylootbag"
+        }
+      ]
+    },
+    {
+      "id": "553e82822c624163",
+      "subtitle": "Furnace matte → converter matte",
+      "description": [
+        "The same idea as the Bessemer Converter, lying on its side and with a much worse smell.",
+        "",
+        "The &ePeirce-Smith Converter&r blows 1,000 mB of Compressed Air through Furnace Matte. You get Converter Matte and 500 mB of sulfur dioxide, which the Chemical Reactor turns into the sulfuric acid of the next step.",
+        "",
+        "Its fumes leave through the Exhaust Port in its hood. Lead them away with an exhaust system, or they make the players around it sick.",
+        "",
+        "{\"text\":\"» Guide: Peirce-Smith Converter\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/peirce_smith_converter.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 11,
+      "y": 7,
+      "dependencies": [
+        "0ba163f477d6ef67"
+      ],
+      "tasks": [
+        {
+          "id": "0c82e07875d0caa6",
+          "type": "item",
+          "item": "fabcore:peirce_smith_converter"
+        },
+        {
+          "id": "6d02af404cd134f0",
+          "type": "item",
+          "item": "fabcore:converter_matte"
+        },
+        {
+          "id": "0c391929853594ec",
+          "type": "advancement",
+          "title": "Build the Peirce-Smith Converter",
+          "advancement": "fabcore:machine/peirce_smith_converter"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1433efc89cec8a52",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "753ba7f17eabf71d",
+          "type": "item",
+          "item": "mob_loot_bags:legendarylootbag"
+        }
+      ]
+    },
+    {
+      "id": "08dab10a4fb1bf7c",
+      "subtitle": "Converter matte → PGM residue",
+      "description": [
+        "Acid, heat and pressure take the copper away. Platinum is not impressed by any of them, which is why it is left over.",
+        "",
+        "The &ePressure Leach Vessel&r leaches the copper out of Converter Matte with 250 mB of sulfuric acid, 100 mB of oxygen and 250 mB of steam. The &ePGM Residue&r is left, and 250 mB of copper sulfate.",
+        "",
+        "The residue looks like soot. Do not throw it away. The Chlorinator is next.",
+        "",
+        "The vessel also makes shards out of clumps, the step to five ingots for each raw ore. See the chapter &6Ore Multiplication&r.",
+        "",
+        "{\"text\":\"» Guide: Pressure Leach Vessel\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/pressure_leach_vessel.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 13.5,
+      "y": 7,
+      "dependencies": [
+        "553e82822c624163"
+      ],
+      "tasks": [
+        {
+          "id": "600e5986bbb9d8de",
+          "type": "item",
+          "item": "fabcore:pressure_leach_vessel"
+        },
+        {
+          "id": "25d0b4fe6504dc15",
+          "type": "item",
+          "item": "fabcore:pgm_residue"
+        },
+        {
+          "id": "11a8e4d0c1599ed5",
+          "type": "advancement",
+          "title": "Build the Pressure Leach Vessel",
+          "advancement": "fabcore:machine/pressure_leach_vessel"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5edd77fd1f0b2d66",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "51b89e532c7eeee5",
+          "type": "item",
+          "item": "mob_loot_bags:legendarylootbag"
+        }
+      ]
+    },
+    {
+      "id": "175f83d5e46be08c",
+      "subtitle": "Residue → acid",
+      "description": [
+        "Platinum gives in to very few things. This is one of them.",
+        "",
+        "The Chlorinator dissolves a PGM Residue with 200 mB of hydrogen chloride and 200 mB of chlorine into 250 mB of &eChloroplatinic Acid&r. One time in ten an osmium chunk is left over.",
+        "",
+        "Lead the acid into a Leaching Plant. It holds all the platinum you have, so check the pipe first.",
+        "",
+        "{\"text\":\"» Guide: Chlorinator\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/chlorinator.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 16,
+      "y": 7,
+      "dependencies": [
+        "08dab10a4fb1bf7c"
+      ],
+      "tasks": [
+        {
+          "id": "4ce3b44535b46548",
+          "type": "fluid",
+          "fluid": "fabcore:chloroplatinic_acid",
+          "amount": 250
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5d1fff30d6a809d3",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "53d94985b7d02a75",
+      "subtitle": "Acid → salt",
+      "description": [
+        "A yellow salt that has more platinum in it than it admits.",
+        "",
+        "The Leaching Plant precipitates &ePlatinum Salt&r from 250 mB of Chloroplatinic Acid and one Ammonium Chloride.",
+        "",
+        "The other metals stay in the liquid. The salt goes into the Calciner.",
+        "",
+        "{\"text\":\"» Guide: Leaching Plant\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/leaching_plant.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 18.5,
+      "y": 7,
+      "dependencies": [
+        "175f83d5e46be08c",
+        "109e1441efdda394"
+      ],
+      "tasks": [
+        {
+          "id": "698885d96885b273",
+          "type": "item",
+          "item": "fabcore:platinum_salt"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5a39e9f9ba0a1aee",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "504c68663d019209",
+      "subtitle": "Salt → sponge",
+      "description": [
+        "A metal sponge once more. The archive is beginning to see a pattern.",
+        "",
+        "The Calciner burns Platinum Salt into &ePlatinum Sponge&r. It also gives off 100 mB of chlorine, half of what the Chlorinator took.",
+        "",
+        "Lead the chlorine back to the Chlorinator, because a full tank stops the Calciner.",
+        "",
+        "{\"text\":\"» Guide: Calciner\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/calciner.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 21,
+      "y": 7,
+      "dependencies": [
+        "53d94985b7d02a75"
+      ],
+      "tasks": [
+        {
+          "id": "58c66eb4c43006a7",
+          "type": "item",
+          "item": "fabcore:platinum_sponge"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1f98b01733af1812",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "42a1cde00eaada2f",
+      "subtitle": "Sponge → ingot",
+      "description": [
+        "Very little metal for a great deal of work. That has always been its price.",
+        "",
+        "The Vacuum Remelter melts two Platinum Sponge into a &ePlatinum Ingot&r. Over the whole line, eight raw platinum make one ingot.",
+        "",
+        "One ingot is nine nuggets, and the Ion Implanter of stage 7 takes two for every four Quantum wafers.",
+        "",
+        "{\"text\":\"» Guide: Vacuum Remelter\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/vacuum_remelter.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 23.5,
+      "y": 7,
+      "dependencies": [
+        "504c68663d019209"
+      ],
+      "tasks": [
+        {
+          "id": "5341951dde5c771c",
+          "type": "item",
+          "item": "ftbmaterials:platinum_ingot"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7849c8c16a48b9ff",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "412209d552e939df",
+      "subtitle": "Bone meal → phosphorus",
+      "description": [
+        "In 1669 an alchemist looked for gold and boiled down buckets of urine. He found phosphorus. Bone meal is the better source.",
+        "",
+        "With bone meal in it, the &eArc Furnace&r makes Phosphorus instead of silicon: four Bone Meal, a Quartz and a Coal Coke give two Phosphorus.",
+        "",
+        "You need it for N-Doped Plates now and in the Ion Implanter of stage 7.",
+        "",
+        "{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 5,
+      "y": -5,
+      "dependencies": [
+        "02fe8eff042283d3"
+      ],
+      "tasks": [
+        {
+          "id": "0eba2ff0a080dd74",
+          "type": "item",
+          "item": "fabcore:phosphorus",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "295e7728b15004df",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "5212c45316b55262",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "1461979ba4b44316",
+      "subtitle": "Brine → boric acid",
+      "description": [
+        "An inconspicuous white powder. On board it was in the first-aid kit.",
+        "",
+        "Without Quicklime, the &eLeaching Plant&r of stage 5 makes Boric Acid from brine: 1,000 mB of brine and 200 mB of hydrogen chloride give one Boric Acid.",
+        "",
+        "Two of them make boron in the Arc Furnace.",
+        "",
+        "{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2.5,
+      "y": -10,
+      "dependencies": [
+        "4b44925f1d388aae"
+      ],
+      "tasks": [
+        {
+          "id": "5c2d28367b9c4f31",
+          "type": "item",
+          "item": "fabcore:boric_acid",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6579ca12d7b4e65f",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "33f1d6c4790a3e0a",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "5d43ee5d7e01c34d",
+      "subtitle": "Boric acid → boron",
+      "description": [
+        "Chips need a trace of it, and only a trace. It is worth more than it weighs.",
+        "",
+        "Two Boric Acid and a Coal Coke give &eBoron&r in the Arc Furnace.",
+        "",
+        "Use it for P-Doped Plates here and in the Ion Implanter of stage 7.",
+        "",
+        "{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 5,
+      "y": -10,
+      "dependencies": [
+        "1461979ba4b44316",
+        "02fe8eff042283d3"
+      ],
+      "tasks": [
+        {
+          "id": "584bf5757a6f9dbc",
+          "type": "item",
+          "item": "fabcore:boron"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3aba3669f85c41a2",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "35538bcddc4c7a62",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "2f2a4d0a5c914250",
+      "subtitle": "Silicon + phosphorus",
+      "description": [
+        "Pure silicon does very little. A trace of phosphorus gives it an electron too many, and it begins to be useful.",
+        "",
+        "The &eCalciner&r of stage 5 dopes silicon: a Metallurgical Silicon and a Phosphorus give two N-Doped Plates.",
+        "",
+        "This is one half of a transistor. The other half needs boron.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 7.5,
+      "y": -5,
+      "dependencies": [
+        "14cf58a607cdb0cd",
+        "412209d552e939df"
+      ],
+      "tasks": [
+        {
+          "id": "6b66c96bacf26efb",
+          "type": "item",
+          "item": "fabcore:n_doped_plate",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6356be84a9f39a65",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "701750c4d0e011d2",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "249a2b1b576f7bc4",
+      "subtitle": "Silicon + boron",
+      "description": [
+        "The counterpart: boron leaves one electron missing. Put the two next to each other, and current flows in only one direction.",
+        "",
+        "In the &eCalciner&r, a Metallurgical Silicon and a Boron give two P-Doped Plates.",
+        "",
+        "With both plates you can build transistors in the Assembler.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 7.5,
+      "y": -10,
+      "dependencies": [
+        "14cf58a607cdb0cd",
+        "5d43ee5d7e01c34d"
+      ],
+      "tasks": [
+        {
+          "id": "77a3d76ddeb5d32a",
+          "type": "item",
+          "item": "fabcore:p_doped_plate"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3d228b3561e18781",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "7520bc0aa0b224ad",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "62ab05edc06a2136",
+      "subtitle": "Two by hand, four in the Assembler",
+      "description": [
+        "The simplest part of all. It connects one thing with another and wants no credit.",
+        "",
+        "Four copper wires and a tin nugget make two &eConductors&r by hand, four in the &eAssembler&r. Every electronic part needs them: first the Vacuum Tubes of the Electrolytic Cell.",
+        "",
+        "You will never have enough of them. Let the Assembler make them all the time.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10,
+      "y": -12.5,
+      "dependencies": [
+        "713f65e6d5c138aa"
+      ],
+      "tasks": [
+        {
+          "id": "0ffff321daef90bf",
+          "type": "item",
+          "item": "fabcore:conductor",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0528a916ee7da024",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "19e5ea4f66ce5244",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "6d476792e1383473",
+      "subtitle": "One by hand, two in the Assembler",
+      "description": [
+        "Not everything should flow as fast as it can. This part sees to it.",
+        "",
+        "Carbon Black, Fire Clay and two Conductors give one &eResistor&r by hand, two in the Assembler.",
+        "",
+        "Four go into each Analog Circuit.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 12.5,
+      "y": -12.5,
+      "dependencies": [
+        "62ab05edc06a2136"
+      ],
+      "tasks": [
+        {
+          "id": "30bff719708b3cf6",
+          "type": "item",
+          "item": "fabcore:resistor",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "29bb9a1926d48b28",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "75bc62a476559ac1",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "3752904e65a1d601",
+      "subtitle": "One by hand, two in the Assembler",
+      "description": [
+        "It takes in charge slowly and gives it back at once.",
+        "",
+        "An aluminium plate, paper and three Conductors give one &eCapacitor&r by hand, two in the Assembler.",
+        "",
+        "Two go into each Analog Circuit and each Electronic Circuit.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 12.5,
+      "y": -10,
+      "dependencies": [
+        "62ab05edc06a2136"
+      ],
+      "tasks": [
+        {
+          "id": "3be837d68230bae7",
+          "type": "item",
+          "item": "fabcore:capacitor",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "03c5275f2fcc0021",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "3429eea9b97fd939",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "10669588c0c2692c",
+      "subtitle": "Assembler: four transistors",
+      "description": [
+        "A switch without moving parts, built for the first time in 1947. The archive itself is made of a very large number of them.",
+        "",
+        "In the &eAssembler&r, three Conductors, two N-Doped Plates and a P-Doped Plate give four Transistors.",
+        "",
+        "This is the part that takes the longest to prepare. Four of them go into each Electronic Circuit.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10,
+      "y": -7.5,
+      "dependencies": [
+        "2f2a4d0a5c914250",
+        "249a2b1b576f7bc4",
+        "62ab05edc06a2136"
+      ],
+      "tasks": [
+        {
+          "id": "6c15afff603b0a48",
+          "type": "item",
+          "item": "fabcore:transistor",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5a7a320ec3627ac0",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "3a1d829db99f52ed",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "7902320c6d37c332",
+      "subtitle": "Calciner: the circuit board",
+      "description": [
+        "Fired clay once more, only thinner. The road from the first brick to this board is shorter than it looks.",
+        "",
+        "In the &eCalciner&r, two Alumina and a copper plate fire into two Ceramic Boards, the board of the Electronic Circuit.",
+        "",
+        "It carries the parts of the circuit. With it, the list for the Electronic Circuit is complete.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 15,
+      "y": -14,
+      "dependencies": [
+        "7955d9465aaa64d7"
+      ],
+      "tasks": [
+        {
+          "id": "7b2919d71f4853b9",
+          "type": "item",
+          "item": "fabcore:ceramic_board"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1fb4800dd29b75b6",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "7d00d95cac4f5de5",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "2eb59dbb52d79a64",
+      "subtitle": "Goal: electronics",
+      "description": [
+        "You began with a stamp mill of logs. This thing can count.",
+        "",
+        "The &eElectronic Circuit&r: two Analog Circuits, four Transistors, two Capacitors and a Ceramic Board.",
+        "",
+        "Stage 7 needs it for the first photomask of the chip production.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 15,
+      "y": -7.5,
+      "shape": "hexagon",
+      "size": 2,
+      "dependencies": [
+        "10669588c0c2692c",
+        "6d476792e1383473",
+        "3752904e65a1d601",
+        "7902320c6d37c332"
+      ],
+      "tasks": [
+        {
+          "id": "669cfb30f8a76ba1",
+          "type": "item",
+          "item": "fabcore:electronic_circuit"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "010102b3cb167af7",
+          "type": "xp",
+          "xp": 300
+        },
+        {
+          "id": "129e10ca26617505",
+          "type": "fabcore:coins",
+          "coins": 160
+        },
+        {
+          "id": "5b6ede63a46d2baf",
+          "type": "item",
+          "item": "mob_loot_bags:legendarylootbag"
+        },
+        {
+          "id": "5cafe63457c62136",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:legendarylootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 24,
+              "minecraft:item_name": "{\"color\":\"#ffb627\",\"translate\":\"item.fabcraft.loot_bag.gems_flawless\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "6d8d0fa4d45fbf0f",
+      "subtitle": "A liquid that smokes",
+      "description": [
+        "In moist air it turns into dense white smoke. Navies used it to hide ships. You should not use it to hide mistakes.",
+        "",
+        "The Chlorinator makes 500 mB of &eTitanium Tetrachloride&r from each Titanium Slag. Two batches fill a bucket.",
+        "",
+        "The Kroll Reactor takes 500 mB for one Titanium Sponge. Lead it there through hatches or pipes, without a stop in the open.",
+        "",
+        "{\"text\":\"» Guide: Chlorinator\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/chlorinator.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 12.5,
+      "y": -1.5,
+      "dependencies": [
+        "440cc64bdaabc691"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "47dff0cfeb6628db",
+          "type": "item",
+          "item": "fabcore:titanium_tetrachloride_bucket"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "581c0cb259e934c6",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "3dc709c91a535504",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "53d88b0e8cbe0146",
+      "subtitle": "It notices things",
+      "description": [
+        "The archive has been blind since the landing, except for a few scanners. It has a certain sympathy for this part.",
+        "",
+        "Quartz, an Analog Circuit, a Transistor, an Insulated Copper Wire and four titanium plates make a &eSensor&r.",
+        "",
+        "The Pressure Leach Vessel watches its pressure with two of them. The Advanced Pump and the Robot Arm need one each.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10,
+      "y": -6,
+      "dependencies": [
+        "10669588c0c2692c"
+      ],
+      "tasks": [
+        {
+          "id": "2f6220a53e32ad65",
+          "type": "item",
+          "item": "fabcore:sensor"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4e916d88118405d1",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "550110e6692723d8",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "53f174a1be9922fe",
+      "subtitle": "Two motors, one shaft",
+      "description": [
+        "When one is not enough, engineers rarely think of something new. They take two.",
+        "",
+        "Two Motors, a Gearbox, two Insulated Copper Wire and four titanium plates make a &eLarge Motor&r.",
+        "",
+        "It drives the Lapping Machine of stage 7 and is the core of the Large Pump.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 22.5,
+      "y": -4,
+      "dependencies": [
+        "50013b88389ccf30"
+      ],
+      "tasks": [
+        {
+          "id": "551378d6efdd3fe6",
+          "type": "item",
+          "item": "fabcore:large_motor"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5e33382d3fad61fe",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "16b9ed799c47a8b8",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "1b68d398d88fc064",
+      "subtitle": "A motor that listens",
+      "description": [
+        "The old motor knew on and off. This one knows how far.",
+        "",
+        "A Motor, an Electronic Circuit, two Copper Coils and four titanium plates make an &eAdvanced Motor&r.",
+        "",
+        "It turns exactly as far as it is told. The Spin Coater of stage 7 depends on that, and the Pressure Leach Vessel uses it as well.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 15,
+      "y": -6,
+      "dependencies": [
+        "2eb59dbb52d79a64"
+      ],
+      "tasks": [
+        {
+          "id": "27c3285e5193f7fe",
+          "type": "item",
+          "item": "fabcore:advanced_motor"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "11272fa779dcb617",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "33076fa6e76377a9",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "34b08511ecbf2d61",
+      "subtitle": "It measures what it moves",
+      "description": [
+        "One drop too many can ruin a wafer. This pump counts drops.",
+        "",
+        "A Pump, an Electronic Circuit, a Sensor, two Gaskets and four titanium plates make an &eAdvanced Pump&r.",
+        "",
+        "It empties the Sputter Chamber of stage 7 down to almost nothing. Build it when you begin with the chips.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 12.5,
+      "y": -6,
+      "dependencies": [
+        "2eb59dbb52d79a64",
+        "53d88b0e8cbe0146"
+      ],
+      "tasks": [
+        {
+          "id": "1dfa16aa8262427b",
+          "type": "item",
+          "item": "fabcore:advanced_pump"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1bc5b5cc740cc0c2",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "7b25d491de3be332",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "51dc9c3ee896d9e0",
+      "subtitle": "A hand that does not shake",
+      "description": [
+        "Forty specialists were planned for this work. The archive now counts one engineer and any number of these.",
+        "",
+        "Two Motors, two Small Pistons, a Conveyor Module, an Electronic Circuit, a Sensor and two titanium gears make a &eRobot Arm&r.",
+        "",
+        "The chip production of stage 7 uses it wherever a human hand is too dirty: Lithography Stepper, Wet Bench and Packaging Line.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 12.5,
+      "y": -4,
+      "dependencies": [
+        "2eb59dbb52d79a64",
+        "53d88b0e8cbe0146"
+      ],
+      "tasks": [
+        {
+          "id": "5d7b7ab41a31c46a",
+          "type": "item",
+          "item": "fabcore:robot_arm"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "54187520b9a4029a",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "1540b745241e0caa",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "7e4b355d1c65fafe",
+      "subtitle": "Thin, twisted, unbreakable",
+      "description": [
+        "The tip of such a blade is faster than sound, and it has to stay in one piece. Steel tried.",
+        "",
+        "Four titanium blades and a titanium rod make a &eTurbine Blade&r. The File cuts the four blades on the Metalworking Bench.",
+        "",
+        "The Large Pump takes two and the Medium Heat Exchanger one. In the chapter &ePower&r, the big engines need them for their turbochargers.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 22.5,
+      "y": 4,
+      "dependencies": [
+        "1d28141f65a7b90d"
+      ],
+      "tasks": [
+        {
+          "id": "10d299f588cd265a",
+          "type": "item",
+          "item": "fabcore:turbine_blade"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6a352b480de2efe2",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "512884332cab1434",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "63971a9746793cc7",
+      "subtitle": "For very much of it",
+      "description": [
+        "It could empty the ship's pool in a minute. The ship had no pool. The archive mentions it only for scale.",
+        "",
+        "A Large Motor, two Turbine Blades, two Pressure Valves and four titanium plates make a &eLarge Pump&r.",
+        "",
+        "The Ion Implanter of stage 7 needs it, because its beam only flies where there is no air.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 29.5,
+      "dependencies": [
+        "53f174a1be9922fe",
+        "7e4b355d1c65fafe"
+      ],
+      "tasks": [
+        {
+          "id": "6ea628f2dc2e3d5e",
+          "type": "item",
+          "item": "fabcore:large_pump"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "68af80113228c99a",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "1db3b76217f62d45",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "6753a5228dbd14fd",
+      "subtitle": "More heat, less room",
+      "description": [
+        "The same idea as the small one, with a fan to hurry things along.",
+        "",
+        "Two Small Heat Exchangers, a Turbine Blade and six titanium plates make a &eMedium Heat Exchanger&r.",
+        "",
+        "The Oxidation Furnace of stage 7 holds its temperature with it, and a few degrees decide how thick the glass on a wafer grows.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 21,
+      "y": 2,
+      "dependencies": [
+        "7e4b355d1c65fafe",
+        "50013b88389ccf30"
+      ],
+      "tasks": [
+        {
+          "id": "5f08ef672111d972",
+          "type": "item",
+          "item": "fabcore:medium_heat_exchanger"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "559134a445fa8e0a",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "145fcee8f49bb006",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "16d0b4468ecb17ce",
+      "subtitle": "Foam on purpose",
+      "description": [
+        "Somebody noticed that ore clings to soap bubbles. That observation has moved more metal than any shovel.",
+        "",
+        "The Flotation Cell needs &eFrother&r, 50 mB for each batch, to lift the platinum minerals out of the mud. The Leaching Plant makes it: 250 mB of Coal Tar and 100 mB of sodium give 250 mB.",
+        "",
+        "The sodium comes from the Electrolyzer, which splits brine. Put a Fluid Output Hatch into the wall of the plant for the Frother.",
+        "",
+        "{\"text\":\"» Guide: Leaching Plant\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/leaching_plant.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 4.5,
+      "y": 8.5,
+      "dependencies": [
+        "75eef30a5f65a2fc"
+      ],
+      "tasks": [
+        {
+          "id": "6242b682ded2aad9",
+          "type": "item",
+          "item": "fabcore:frother_bucket"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "288968e766ab0a51",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "3b41e387263c065c",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "1337a52e42aa629a",
+      "subtitle": "Blue, and left over",
+      "description": [
+        "The most beautiful waste in the whole archive. Gardeners sprayed it on vines.",
+        "",
+        "The Pressure Leach Vessel gives 250 mB of &eCopper Sulfate&r with every PGM Residue. All the copper of the matte is in it.",
+        "",
+        "The Electrolytic Cell takes the copper back out: 1,000 mB give a copper ingot and 250 mB of sulfuric acid, which the vessel can use again. Lead the sulfate away, because a full output stops the vessel.",
+        "",
+        "{\"text\":\"» Guide: Electrolytic Cell\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/electrolytic_cell.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 13.5,
+      "y": 5.5,
+      "dependencies": [
+        "08dab10a4fb1bf7c"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5e0ab95f06d4b252",
+          "type": "item",
+          "item": "fabcore:copper_sulfate_bucket"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "50703205028ca2ea",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "7b27f5cd6d485dd3",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "109e1441efdda394",
+      "subtitle": "The salt for the salt",
+      "description": [
+        "The alchemists called it sal ammoniac and used it for nearly everything. In this one case they were right.",
+        "",
+        "The water in Coal Tar is full of ammonia. In the Leaching Plant, 250 mB of Coal Tar and 200 mB of hydrogen chloride give one &eAmmonium Chloride&r. With sodium instead, the same tar becomes Frother.",
+        "",
+        "It makes the platinum fall out of the Chloroplatinic Acid as a yellow salt. You need one for every 250 mB of acid.",
+        "",
+        "{\"text\":\"» Guide: Leaching Plant\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/leaching_plant.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 18.5,
+      "y": 9.5,
+      "dependencies": [
+        "75eef30a5f65a2fc"
+      ],
+      "tasks": [
+        {
+          "id": "79fea52fc25f0d5a",
+          "type": "item",
+          "item": "fabcore:ammonium_chloride"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "52c22034d022fe67",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "11439ea8d3d66220",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "7d03e46954d1e8c1",
+      "subtitle": "Leaching Plant: raw uranium → yellowcake",
+      "description": [
+        "It is yellow, and it is not a cake. The archive has to repeat the second part more often than you would think.",
+        "",
+        "The Leaching Plant dissolves &eRaw Uranium&r in 250 mB of sulfuric acid and gives &eYellowcake&r in 10 seconds, at 768 FE/t.",
+        "",
+        "Mekanism's nuclear fuel starts from this powder. If you only want the reactor, you are already done here.",
+        "",
+        "{\"text\":\"» Guide: Leaching Plant\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/leaching_plant.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 4,
+      "y": 2.5,
+      "dependencies": [
+        "77dca9d591b009f1"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "643e5ea1aa8edcd4",
+          "type": "item",
+          "item": "mekanism:yellow_cake_uranium",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2b39a993f8b59564",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "777d737702604e79",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "2f2e8873832157d6",
+      "subtitle": "Kroll Reactor: yellowcake → ingot",
+      "description": [
+        "A piece the size of an egg holds as much energy as whole trains of coal. The archive speaks of it with respect and from a distance.",
+        "",
+        "In the Kroll Reactor a yellowcake and two Magnesium Ingots give a &eUranium Ingot&r in 20 seconds, at 2,048 FE/t. It needs no argon.",
+        "",
+        "The magnesium does not come back this time, so make some more in the Electrolytic Cell.",
+        "",
+        "{\"text\":\"» Guide: Kroll Reactor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/kroll_reactor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 15,
+      "y": 2.5,
+      "dependencies": [
+        "7d03e46954d1e8c1",
+        "0723231024b49f5c"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "473298b642eac3c8",
+          "type": "item",
+          "item": "ftbmaterials:uranium_ingot",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "620338366f6348b4",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "3d9115568c189c87",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "667407c61acce0b7",
+      "subtitle": "Compressed Air → argon",
+      "description": [
+        "One part in a hundred of every breath you take is argon. It reacts with nothing, which makes it dull company and an excellent guard.",
+        "",
+        "The &eAir Separator&r cools Compressed Air until it turns liquid and takes it apart: 1,000 mB give 750 mB of nitrogen, 200 mB of oxygen and 50 mB of &eargon&r in 10 seconds, at 2,048 FE/t. The air comes from the Blowing Engine of stage 4.",
+        "",
+        "It is 3 × 7 × 3 blocks of Aluminium Casing; the centre blocks of the second to the sixth layer may be anything. It needs no titanium.",
+        "",
+        "What does not fit into its tanks goes back into the air, so only take what you need. The argon goes to the Kroll Reactor. Without it, hot titanium burns itself brittle.",
+        "",
+        "{\"text\":\"» Guide: Air Separator\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/air_separator.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 11,
+      "y": 4,
+      "dependencies": [
+        "77dca9d591b009f1"
+      ],
+      "tasks": [
+        {
+          "id": "74fdff1e13a37e8f",
+          "type": "item",
+          "item": "fabcore:air_separator"
+        },
+        {
+          "id": "14220fd620d662f7",
+          "type": "advancement",
+          "title": "Build the Air Separator",
+          "advancement": "fabcore:machine/air_separator"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "47eb0147dda003b1",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "5d180680ff2f4b9a",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "3129397cfc6c34d7",
+          "type": "item",
+          "item": "mob_loot_bags:legendarylootbag"
+        }
+      ]
+    },
+    {
+      "id": "57c96e98564b063e",
+      "subtitle": "Nitrogen + hydrogen → ammonia",
+      "description": [
+        "Four out of five parts of the air are nitrogen, and no plant can use a breath of it. Fritz Haber and Carl Bosch changed that.",
+        "",
+        "The &eHaber-Bosch Converter&r makes &eammonia&r: 500 mB of nitrogen and 1,500 mB of hydrogen give 1,000 mB in 10 seconds, at 4,096 FE/t.",
+        "",
+        "It is 3 × 6 × 3 blocks of Aluminium Casing; the blocks in the middle may be anything. The nitrogen comes from the Air Separator, the hydrogen from up to three Electrolyzers.",
+        "",
+        "Lead the ammonia to a Chemical Reactor. It makes a fertilizer of it that your fields will notice.",
+        "",
+        "{\"text\":\"» Guide: Haber-Bosch Converter\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/haber_bosch_converter.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 9,
+      "y": 4.8,
+      "dependencies": [
+        "667407c61acce0b7"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "55ceef70744eb577",
+          "type": "item",
+          "item": "fabcore:haber_bosch_converter"
+        },
+        {
+          "id": "62bb54941525d0cd",
+          "type": "advancement",
+          "title": "Build the Haber-Bosch Converter",
+          "advancement": "fabcore:machine/haber_bosch_converter"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "220e4b75d090687a",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "6989b346a7b1dfa7",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "41cb1b3f7ebe8fea",
+          "type": "item",
+          "item": "mob_loot_bags:legendarylootbag"
+        }
+      ]
+    },
+    {
+      "id": "432b420a89700ecc",
+      "subtitle": "Better than bone meal",
+      "description": [
+        "Nitrogen, phosphorus, potassium. Everything green on the ship ran on these three letters.",
+        "",
+        "The &eChemical Reactor&r turns ammonia and sulfuric acid into &eAmmonium Sulfate&r, and that with phosphorus and two Niter Dust into four &eNPK Fertilizer&r.",
+        "",
+        "On crop sticks it gives 100 Nutrients at once, Ammonium Sulfate 50, bone meal only 25. The Managed Greenhouse takes it too.",
+        "",
+        "The phosphorus comes from the Arc Furnace. Niter lies in veins under deserts and badlands, and the Jaw Crusher grinds it.",
+        "",
+        "{\"text\":\"» Guide: Chemical Reactor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/chemical_reactor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 7,
+      "y": 5,
+      "dependencies": [
+        "57c96e98564b063e"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7f710aacbc2bb0c9",
+          "type": "item",
+          "item": "fabcore:npk_fertilizer",
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "23ce2312870cfcdb",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "49b55cf03eadc0f7",
+          "type": "fabcore:coins",
+          "coins": 60
+        }
+      ]
+    },
+    {
+      "id": "5e2c7a90d3b1648f",
+      "subtitle": "5,000,000 FE/t",
+      "description": [
+        "On board, a cable of this thickness had a warning sign, a fence and a guard. You have a casing.",
+        "",
+        "A Titanium Casing and a Mekanism Elite Universal Cable make the &eHigh-Current Energy Input Hatch&r. It takes up to &e5,000,000 FE/t&r and stores 50,000,000 FE; the plain hatch takes 10,000 FE/t.",
+        "",
+        "The big machines of stage 7 draw more than a plain hatch takes. This one fills its own store first, so stay with the plain hatch where 10,000 FE/t are enough.",
+        "",
+        "{\"text\":\"» Guide: Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 26,
+      "dependencies": [
+        "1a0df0cb69a9832d"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "74a1c3e65d902b8f",
+          "type": "item",
+          "item": "fabcore:high_current_energy_input_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "27d5b4f08a6e931c",
+          "type": "xp",
+          "xp": 60
+        },
+        {
+          "id": "52661f2bb93e7fad",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "12f8a6d47b3e05c9",
+      "subtitle": "The same current, outwards",
+      "description": [
+        "Current has no opinion about its direction. Cables and people do.",
+        "",
+        "Turn a High-Current Energy Input Hatch with a wrench or in its screen, and it is a &eHigh-Current Energy Output Hatch&r.",
+        "",
+        "It gives away up to 5,000,000 FE/t. A machine that makes power fills it, and thick cables carry it on.",
+        "",
+        "{\"text\":\"» Guide: Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 27.5,
+      "dependencies": [
+        "5e2c7a90d3b1648f"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3c47d9b20e8f6a15",
+          "type": "item",
+          "item": "fabcore:high_current_energy_output_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6b90e13f5cd7a248",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "586d4bb028344843",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "51b8f02d9c6e7a34",
+      "title": "Orbit Correction",
+      "icon": "fabcore:titanium_casing",
+      "subtitle": "A lower orbit",
+      "description": [
+        "Every time she passes over, the Anchor pulls a little. Nobody on board will notice. The windows will only get a little warmer.",
+        "",
+        "Four pylons grow out of the footings: 224 &eTitanium Casing&r, 112 Metal Girders or Iron Bars, and Gray Concrete. Beside the plate goes a &elanding pad&r of 9 × 9 blocks, with Glowstone in its corners.",
+        "",
+        "Deliver 16 &eTurbine Blades&r, 4 &eLarge Motors&r, 8 &eSensors&r, 8 &eElectronic Circuits&r, the third trophy and one &eVoid Metal Ingot&r from Thaumaturge. Then charge 25G FE at no less than 131,072 FE/t, through a &eHigh-Current Energy Input Hatch&r. Four gas turbines need about 40 minutes.",
+        "",
+        "The archive closes this entry by itself when the charge is complete. The next capsule you call comes down on the pad.",
+        "",
+        "{\"text\":\"» Guide: Orbital Anchor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/orbital_anchor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 32,
+      "y": -4,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "5e2c7a90d3b1648f",
+        "53f174a1be9922fe",
+        "310518d9f4b4afcb",
+        "2c7d9a6fb2630135"
+      ],
+      "tasks": [
+        {
+          "id": "61f3d90b4e27a85c",
+          "type": "advancement",
+          "title": "The orbit is corrected",
+          "advancement": "fabcore:anchor/orbit"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "13b9e47d6a0c5f82",
+          "type": "xp",
+          "xp": 400
+        },
+        {
+          "id": "57ae241c021f4da4",
+          "type": "fabcore:coins",
+          "coins": 160
+        },
+        {
+          "id": "3b236eab5477978a",
+          "type": "item",
+          "item": "mob_loot_bags:legendarylootbag"
+        },
+        {
+          "id": "31a5e48539c371ea",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2e6d90a4f7135bc8",
+      "subtitle": "The third supply capsule",
+      "description": [
+        "Call, and it comes down in the middle of the pad, to the block. She knows this place now.",
+        "",
+        "Inside is a &eProcess Computer&r. It opens &6Stage 7: Composites \\& Chips&r: the Resin Reactor needs one, and the Lithography Stepper a second. Another capsule costs 2.5G FE.",
+        "",
+        "From now on every capsule lands here, also those of the earlier phases. Hoppers and pipes can empty them.",
+        "",
+        "{\"text\":\"» Guide: Orbital Anchor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/orbital_anchor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 34.5,
+      "y": -4,
+      "dependencies": [
+        "51b8f02d9c6e7a34"
+      ],
+      "tasks": [
+        {
+          "id": "4e85a21fc7d6903b",
+          "type": "item",
+          "item": "fabcore:process_computer"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "57c06e93d8a41b2f",
+          "type": "xp",
+          "xp": 400
+        },
+        {
+          "id": "3c994dde7b395ee8",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    },
+    {
+      "id": "310518d9f4b4afcb",
+      "title": "The Third Trophy",
+      "icon": "cataclysm:monstrous_horn",
+      "subtitle": "Something old",
+      "description": [
+        "To pull a ship, the field needs remains that were strong before anybody was here. The sensors found four. The archive has checked the number twice.",
+        "",
+        "The phase Orbit Correction takes one of these: a &6Monstrous Horn&r of the Netherite Monstrosity (600 health), an &6Ignitium Ingot&r of Ignis (450), a &6Sandstorm in a Bottle&r of the Ancient Remnant (450) or a &6Cursium Ingot&r of Maledictus (420).",
+        "",
+        "The first two are in the Nether, the third under a pyramid in the desert, the fourth in a prison in the snow. An eye shows the way when you throw it: Eye of Monstrous, Flame, Desert or Curse.",
+        "",
+        "Go in titanium or in what the Twilight Forest left you, with healing potions.",
+        "",
+        "{\"text\":\"» Guide: Expeditions\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:expeditions.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 32,
+      "y": -6.5,
+      "shape": "diamond",
+      "size": 1.25,
+      "dependencies": [
+        "53f174a1be9922fe"
+      ],
+      "tasks": [
+        {
+          "id": "10c26add143d0674",
+          "type": "advancement",
+          "title": "The remains of one of the four",
+          "advancement": "fabcraft:expedition/phase_3"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2ac73d9bc44c0068",
+          "type": "xp",
+          "xp": 400
+        },
+        {
+          "id": "10a995c0b2082f26",
+          "type": "fabcore:coins",
+          "coins": 40
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "70dc60b52dae8f1e",
+      "quest": "4d27e8b1603c9a5f",
+      "x": -3.12
+    },
+    {
+      "id": "163af4c1fed6396c",
+      "quest": "75eef30a5f65a2fc",
+      "x": 3,
+      "y": 9.5
+    },
+    {
+      "id": "444f3dcc15fd7c0e",
+      "quest": "4b44925f1d388aae",
+      "y": -10
+    },
+    {
+      "id": "2fd7c61e539c014f",
+      "quest": "713f65e6d5c138aa",
+      "x": 7.5,
+      "y": -12.5
+    },
+    {
+      "id": "044607de6faba3e8",
+      "quest": "73ab8b88d5642622",
+      "x": 3,
+      "y": 4.5
+    },
+    {
+      "id": "02a4e6293ff69658",
+      "quest": "7955d9465aaa64d7",
+      "x": -3,
+      "y": -14
+    },
+    {
+      "id": "6a7785d01d972ef7",
+      "quest": "2c7d9a6fb2630135",
+      "x": 32,
+      "y": -1.5
+    }
+  ],
+  "images": [
+    {
+      "id": "79bb079b1ca11dc5",
+      "image": "fabcraft:textures/gui/quests/platinum_line.png",
+      "hover": [
+        "Platinum Line"
+      ],
+      "x": 0.5,
+      "y": 7,
+      "width": 3.611,
+      "height": 0.611
+    }
+  ]
+}

@@ -1,0 +1,1191 @@
+{
+  "id": "survey",
+  "title": "Survey",
+  "icon": "exposure:camera",
+  "subtitle": [
+    "Photographs for the archive"
+  ],
+  "group": "79022b624e8d35ab",
+  "quests": [
+    {
+      "id": "583d9cbb094aeb2b",
+      "title": "Survey",
+      "icon": "exposure:camera",
+      "subtitle": "The catalogue wants pictures",
+      "description": [
+        "The archive has written descriptions of this planet, and it does not believe all of them. It asks for photographs.",
+        "",
+        "This chapter is optional, and no stage waits for it. You build a camera, then you photograph &eplaces&r and &ecreatures&r. Many of the places belong to an expedition you need anyway, so you know the way before you have to fight there.",
+        "",
+        "Every picture pays coins and a &6loot bag&r. The far places pay a &6Relic Collector Bag&r.",
+        "",
+        "{\"text\":\"» Guide: Photography\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:photography.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "tasks": [
+        {
+          "id": "50027f869b9c6cd5",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3d21395b0b77ca00",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 8
+        },
+        {
+          "id": "6e13bf0fa451ad4c",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "1db16c292f47db50",
+      "title": "Camera",
+      "subtitle": "Iron, glass, a lever and a button",
+      "description": [
+        "A dark box with a hole. For the first two hundred years nobody improved on the principle.",
+        "",
+        "The &eCamera&r takes iron, a glass pane, a lever and a button. Use it while you sneak to open it: the film goes in there, and later a flash (Redstone Lamp) or a longer lens (Spyglass)."
+      ],
+      "x": 2,
+      "dependencies": [
+        "583d9cbb094aeb2b"
+      ],
+      "tasks": [
+        {
+          "id": "2776c61ecb4ceaae",
+          "type": "item",
+          "item": "exposure:camera"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "559cd7e81e4d2391",
+          "type": "item",
+          "item": "minecraft:gunpowder",
+          "count": 4
+        },
+        {
+          "id": "30437c7bd23445bc",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "11cdd9fc888a6bde",
+      "title": "Film",
+      "subtitle": "Sixteen frames",
+      "description": [
+        "Silver would be the usual choice. Bone meal, gunpowder and dried kelp are what the planet offers.",
+        "",
+        "One roll of &eBlack and White Film&r holds 16 pictures. Put it into the camera. Colour film works the same way, but it is harder to make and to develop."
+      ],
+      "x": 4,
+      "dependencies": [
+        "1db16c292f47db50"
+      ],
+      "tasks": [
+        {
+          "id": "784f32812570bb19",
+          "type": "item",
+          "item": "exposure:black_and_white_film"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7594ed29a4cf7990",
+          "type": "item",
+          "item": "minecraft:dried_kelp",
+          "count": 4
+        },
+        {
+          "id": "4ff6593d2bc3cdf4",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "66574865d10402c4",
+      "title": "First Frame",
+      "icon": "exposure:camera",
+      "subtitle": "Hold still",
+      "description": [
+        "Any subject will do. The archive has very few pictures from after the landing.",
+        "",
+        "Use the camera to look through the viewfinder and use it again to release the shutter. Scroll to zoom. Hold sneak in the viewfinder for the shutter speed, the flash and the guide lines.",
+        "",
+        "A quest here counts at the moment you press the shutter. Developing the film is only for you and the album."
+      ],
+      "x": 6,
+      "dependencies": [
+        "11cdd9fc888a6bde"
+      ],
+      "tasks": [
+        {
+          "id": "38179e85ebda7d10",
+          "type": "advancement",
+          "title": "Take a Photograph",
+          "advancement": "exposure:adventure/exposure"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "182219f6c5cffea3",
+          "type": "item",
+          "item": "exposure:black_and_white_film"
+        },
+        {
+          "id": "777e4c3762b92594",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "4d024417c8a30409",
+      "title": "Developed Film",
+      "subtitle": "A bottle of water",
+      "description": [
+        "Until it is developed, a film holds sixteen pictures that nobody can see. The archive knows the feeling.",
+        "",
+        "Take the film out of the camera and craft it together with a &eWater Bottle&r. You get the negatives."
+      ],
+      "x": 8,
+      "y": -7,
+      "dependencies": [
+        "66574865d10402c4"
+      ],
+      "tasks": [
+        {
+          "id": "693f874a1a3fa85b",
+          "type": "item",
+          "item": "exposure:developed_black_and_white_film"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4297de66d721fd30",
+          "type": "item",
+          "item": "minecraft:paper",
+          "count": 8
+        },
+        {
+          "id": "18ccfe28961a4bc3",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "3b7a662507bce6c7",
+      "title": "Colour",
+      "subtitle": "Three potions, in this order",
+      "description": [
+        "Three layers, three baths. The process has not become simpler.",
+        "",
+        "&eColor Film&r takes gold and lapis. Craft the exposed film with an &eAwkward&r, a &eThick&r and a &eMundane Potion&r. To print it, the Lightroom needs cyan, magenta, yellow and black dye."
+      ],
+      "x": 10,
+      "y": -8.5,
+      "dependencies": [
+        "4d024417c8a30409"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "564bf975e42fb696",
+          "type": "item",
+          "item": "exposure:developed_color_film"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "500fb1032e92aaa2",
+          "type": "item",
+          "item": "minecraft:cyan_dye",
+          "count": 4
+        },
+        {
+          "id": "5e037893a3ab1035",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "5bba28f218a65791",
+      "title": "Lightroom",
+      "subtitle": "It needs light from above",
+      "description": [
+        "The one workplace on this planet that can be too dark for a darkroom.",
+        "",
+        "The &eLightroom&r prints negatives on paper. It needs strong light above it: open sky by day, or a lamp such as Glowstone right on top.",
+        "",
+        "{\"text\":\"» Guide: Photography\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:photography.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10,
+      "y": -7,
+      "dependencies": [
+        "4d024417c8a30409"
+      ],
+      "tasks": [
+        {
+          "id": "7a477dc870c4fffe",
+          "type": "item",
+          "item": "exposure:lightroom"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7abd80d47fbd1493",
+          "type": "item",
+          "item": "minecraft:black_dye",
+          "count": 8
+        },
+        {
+          "id": "543b11a7533b7f73",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "2fcfd1c3950b0b42",
+      "title": "On Paper",
+      "icon": "exposure:photograph",
+      "subtitle": "Paper and black dye",
+      "description": [
+        "Proof that somebody was here.",
+        "",
+        "Put the developed film, &epaper&r and &eblack dye&r into the Lightroom, choose a frame and print it. Photographs can be hung on a wall, framed or put into an album."
+      ],
+      "x": 12,
+      "y": -7,
+      "dependencies": [
+        "5bba28f218a65791"
+      ],
+      "tasks": [
+        {
+          "id": "3972ca52e4549be8",
+          "type": "advancement",
+          "title": "Print a Photograph",
+          "advancement": "exposure:adventure/moment_in_time"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6a930cde442ee369",
+          "type": "item",
+          "item": "minecraft:phantom_membrane"
+        },
+        {
+          "id": "24889497b10e3d3b",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "6848910c6f33d8e1",
+      "title": "Photo Album",
+      "subtitle": "Room for the survey",
+      "description": [
+        "Loose photographs get lost. The archive speaks from experience.",
+        "",
+        "A &ePhoto Album&r is a Book and Quill with a Phantom Membrane. It holds your pictures and a note for each.",
+        "",
+        "&eDo not sign it yet.&r A signed album cannot be changed, and the last quest of this chapter asks for a signed one."
+      ],
+      "x": 14,
+      "y": -7,
+      "dependencies": [
+        "2fcfd1c3950b0b42"
+      ],
+      "tasks": [
+        {
+          "id": "26fe464f4989aed9",
+          "type": "item",
+          "item": "exposure:album"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "740662d0d161f1fd",
+          "type": "item",
+          "item": "minecraft:paper",
+          "count": 16
+        },
+        {
+          "id": "3a81e661921bc09a",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "380078054254b2d9",
+      "title": "A Village",
+      "icon": "minecraft:bell",
+      "subtitle": "Neighbours, unannounced",
+      "description": [
+        "Somebody lives here. The scans had listed the area as empty.",
+        "",
+        "Photograph a &evillage&r. A place counts when its walls or ground are in the picture, not more than 100 blocks away. Aim at the middle of a building.",
+        "",
+        "Looking for a certain place? The &eExplorer's Compass&r finds the places of this chapter by their names, in the dimension you are in."
+      ],
+      "x": 8.5,
+      "y": -2,
+      "dependencies": [
+        "66574865d10402c4"
+      ],
+      "tasks": [
+        {
+          "id": "391687f2e27ef932",
+          "type": "advancement",
+          "title": "Photograph a Village",
+          "advancement": "fabcraft:survey/village"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6ef16fe1b41a6c88",
+          "type": "item",
+          "item": "exposure:black_and_white_film"
+        },
+        {
+          "id": "38ce48b12a10f555",
+          "type": "fabcore:coins",
+          "coins": 20
+        },
+        {
+          "id": "4ddb32d42ab48109",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gourmet"
+                }
+              },
+              "minecraft:custom_model_data": 11,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.gourmet\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "79de979d574bf168",
+      "title": "An Old Refinery",
+      "icon": "mekanismdieselgenerators:refinery",
+      "subtitle": "Not one of ours",
+      "description": [
+        "Tanks, pipes and a flare stack, all of them older than the landing. The archive would like to rule out a mistake.",
+        "",
+        "Photograph a &erefinery site&r, on open and dry land, or an &eoffshore platform&r in the deep ocean. Both are rare, so search for either. Look around while you are there: you will build machines like these from stage 5 on."
+      ],
+      "x": 11,
+      "y": -5,
+      "dependencies": [
+        "380078054254b2d9"
+      ],
+      "tasks": [
+        {
+          "id": "5a5792045a5c1b94",
+          "type": "advancement",
+          "title": "Photograph a Refinery",
+          "advancement": "fabcraft:survey/refinery"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "43af427f622b76ca",
+          "type": "item",
+          "item": "exposure:black_and_white_film"
+        },
+        {
+          "id": "46359ac7a654c1f8",
+          "type": "fabcore:coins",
+          "coins": 20
+        },
+        {
+          "id": "1f6c22946142422d",
+          "type": "item",
+          "item": "mob_loot_bags:uncommonlootbag"
+        }
+      ]
+    },
+    {
+      "id": "6099f3002a4a1ace",
+      "title": "Trial Chambers",
+      "icon": "minecraft:trial_spawner",
+      "subtitle": "Below the ground",
+      "description": [
+        "Copper, tuff and a machine that produces enemies. The purpose is not recorded.",
+        "",
+        "&eTrial Chambers&r lie deep under the Overworld. Photograph a room from inside. It is dark there, and a flash helps the picture, but the quest does not need it.",
+        "",
+        "This is where the &eBreeze&r lives. The Bessemer Converter needs its rod.",
+        "",
+        "{\"text\":\"» Guide: Expeditions\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:expeditions.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 11,
+      "y": -4,
+      "dependencies": [
+        "380078054254b2d9"
+      ],
+      "tasks": [
+        {
+          "id": "5722fa32407ef567",
+          "type": "advancement",
+          "title": "Photograph a Trial Chamber",
+          "advancement": "fabcraft:survey/trial_chambers"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "102e241f5d2117fd",
+          "type": "item",
+          "item": "exposure:black_and_white_film"
+        },
+        {
+          "id": "75a47ad8fae02686",
+          "type": "fabcore:coins",
+          "coins": 20
+        },
+        {
+          "id": "48156b50a001f4e2",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 5,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4fea1dd8a9a118df",
+      "title": "Cursed Pyramid",
+      "icon": "cataclysm:desert_eye",
+      "subtitle": "In the desert",
+      "description": [
+        "The ancestors built these too, and also put things inside that were not meant to come out.",
+        "",
+        "The &eCursed Pyramid&r stands in the desert. A picture from outside is enough. The &cAncient Remnant&r inside is a matter for the third phase of the Orbital Anchor."
+      ],
+      "x": 11,
+      "y": -3,
+      "dependencies": [
+        "380078054254b2d9"
+      ],
+      "tasks": [
+        {
+          "id": "4665b58076aab25f",
+          "type": "advancement",
+          "title": "Photograph a Cursed Pyramid",
+          "advancement": "fabcraft:survey/cursed_pyramid"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "587fef6ce0c8f8c1",
+          "type": "item",
+          "item": "exposure:black_and_white_film"
+        },
+        {
+          "id": "28f43401340e69ed",
+          "type": "fabcore:coins",
+          "coins": 20
+        },
+        {
+          "id": "5707c06276b5001f",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "5613c7d3175d915f",
+      "title": "Frosted Prison",
+      "icon": "cataclysm:cursed_eye",
+      "subtitle": "On the snowy plains",
+      "description": [
+        "A prison is built to keep someone in. The archive recommends to photograph it from outside.",
+        "",
+        "The &eFrosted Prison&r stands on the snowy plains. &cMaledictus&r is still serving time there."
+      ],
+      "x": 11,
+      "y": -2,
+      "dependencies": [
+        "380078054254b2d9"
+      ],
+      "tasks": [
+        {
+          "id": "6cbb6ee6f1627fbb",
+          "type": "advancement",
+          "title": "Photograph a Frosted Prison",
+          "advancement": "fabcraft:survey/frosted_prison"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "42d193c881c32a58",
+          "type": "item",
+          "item": "exposure:black_and_white_film"
+        },
+        {
+          "id": "378d581761036b1d",
+          "type": "fabcore:coins",
+          "coins": 20
+        },
+        {
+          "id": "4665de60e8ee6de5",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "60810d622d7d2bd7",
+      "title": "Heat Damage",
+      "icon": "cataclysm:flame_eye",
+      "subtitle": "Two places in the Nether",
+      "description": [
+        "Film should be kept cool and dry. This is neither.",
+        "",
+        "Photograph a &eBurning Arena&r in the Nether Wastes or the &eSoul Black Smith&r, which can be in most parts of the Nether. One of them is enough."
+      ],
+      "x": 11,
+      "y": -1,
+      "dependencies": [
+        "380078054254b2d9"
+      ],
+      "tasks": [
+        {
+          "id": "7c35781cd8064adf",
+          "type": "advancement",
+          "title": "Photograph a Nether Structure",
+          "advancement": "fabcraft:survey/nether"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5c58973273a60e3c",
+          "type": "item",
+          "item": "exposure:black_and_white_film"
+        },
+        {
+          "id": "3611ad237aaf9a2e",
+          "type": "fabcore:coins",
+          "coins": 20
+        },
+        {
+          "id": "5a2c252713269c37",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 5,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "498af87baf9091ff",
+      "title": "Naga Courtyard",
+      "icon": "twilightforest:naga_trophy",
+      "subtitle": "Through a pool of water",
+      "description": [
+        "It is always evening there, which photographers call the good light.",
+        "",
+        "To reach the &eTwilight Forest&r, throw a diamond into a pool of 2 × 2 water with flowers around it. The &eNaga Courtyard&r is a wide, walled garden. Take the picture from outside the wall: the &cNaga&r does not pose."
+      ],
+      "x": 11,
+      "dependencies": [
+        "380078054254b2d9"
+      ],
+      "tasks": [
+        {
+          "id": "42890b1f8cc16068",
+          "type": "advancement",
+          "title": "Photograph a Naga Courtyard",
+          "advancement": "fabcraft:survey/naga_courtyard"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6c3851242dc4a888",
+          "type": "item",
+          "item": "exposure:black_and_white_film"
+        },
+        {
+          "id": "57a8ccefdb11d400",
+          "type": "fabcore:coins",
+          "coins": 20
+        },
+        {
+          "id": "70c24c04c917ec00",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 5,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "16ce2edd81c80edf",
+      "title": "Lich Tower",
+      "icon": "twilightforest:lich_trophy",
+      "subtitle": "Higher than it needs to be",
+      "description": [
+        "One resident and a great many stairs.",
+        "",
+        "Photograph the &eLich Tower&r in the Twilight Forest. The trophy of the &cTwilight Lich&r or of the Naga is what the first phase of the Orbital Anchor asks for."
+      ],
+      "x": 13,
+      "dependencies": [
+        "498af87baf9091ff"
+      ],
+      "tasks": [
+        {
+          "id": "4aa26e52670db266",
+          "type": "advancement",
+          "title": "Photograph a Lich Tower",
+          "advancement": "fabcraft:survey/lich_tower"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "728d1a34181fb7ef",
+          "type": "item",
+          "item": "exposure:black_and_white_film"
+        },
+        {
+          "id": "640649393b8fbabd",
+          "type": "fabcore:coins",
+          "coins": 20
+        },
+        {
+          "id": "18ba3440d86250ed",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 5,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "35595ec7c2352a60",
+      "title": "Swamp, Tower or Palace",
+      "icon": "twilightforest:ur_ghast_trophy",
+      "subtitle": "One of three",
+      "description": [
+        "Three addresses, and none of them receives visitors.",
+        "",
+        "Photograph one of these in the Twilight Forest: the &eHydra's lair&r, a hill in the Fire Swamp, a &eDark Tower&r or an &eAurora Palace&r. The second phase of the Orbital Anchor needs a trophy from one of them, so take a good look at the way in."
+      ],
+      "x": 15,
+      "dependencies": [
+        "16ce2edd81c80edf"
+      ],
+      "tasks": [
+        {
+          "id": "2c478b5f3c6ad63d",
+          "type": "advancement",
+          "title": "Photograph one of the three",
+          "advancement": "fabcraft:survey/twilight_strongholds"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3fd403f341822276",
+          "type": "item",
+          "item": "exposure:black_and_white_film"
+        },
+        {
+          "id": "613bc4bb2122a801",
+          "type": "fabcore:coins",
+          "coins": 20
+        },
+        {
+          "id": "2416c65fb91988b2",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "376c25a989b02833",
+      "title": "The Eclipsed Realm",
+      "icon": "remnant_bosses:eclipse_shard",
+      "subtitle": "Bad light",
+      "description": [
+        "The light meter shows a value the archive has no unit for.",
+        "",
+        "Build an &eEclipse Waygate&r and use an &eEclipse Shard&r on it. Then photograph the &eGravebound Catacombs&r, the &eForgotten Observatory&r or the &eHollow Citadel&r. One is enough. The Catacombs lie underground, so take that picture from inside.",
+        "",
+        "{\"text\":\"» Guide: Expeditions\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:expeditions.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 11,
+      "y": 1,
+      "dependencies": [
+        "380078054254b2d9"
+      ],
+      "tasks": [
+        {
+          "id": "4cf794316c0f6f37",
+          "type": "advancement",
+          "title": "Photograph the Eclipsed Realm",
+          "advancement": "fabcraft:survey/eclipsed_realm"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "74adf8a8920a23c3",
+          "type": "item",
+          "item": "exposure:black_and_white_film"
+        },
+        {
+          "id": "35a4b032115d6ee1",
+          "type": "fabcore:coins",
+          "coins": 20
+        },
+        {
+          "id": "7d358822ae995a38",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "49998d76ed9f6664",
+      "title": "Grassland",
+      "icon": "minecraft:acacia_sapling",
+      "subtitle": "Two that are hard to miss",
+      "description": [
+        "The archive has pictures of both. It would like to compare.",
+        "",
+        "Photograph an &eelephant&r and a &egiraffe&r. Both live on the savanna. They may be in one picture or in two.",
+        "",
+        "A creature counts when its head is in the picture and nothing stands in front of it. Small ones need a short distance or a long lens."
+      ],
+      "x": 8.5,
+      "y": 3,
+      "dependencies": [
+        "66574865d10402c4"
+      ],
+      "tasks": [
+        {
+          "id": "58504c32f92461ae",
+          "type": "advancement",
+          "title": "Photograph an Elephant",
+          "advancement": "fabcraft:survey/elephant"
+        },
+        {
+          "id": "35ed7008e01de7f6",
+          "type": "advancement",
+          "title": "Photograph a Giraffe",
+          "advancement": "fabcraft:survey/giraffe"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "16dae37932055156",
+          "type": "item",
+          "item": "exposure:black_and_white_film"
+        },
+        {
+          "id": "4007951e521f3fba",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "1500641eb2129148",
+      "title": "Teeth",
+      "icon": "minecraft:bone",
+      "subtitle": "From a safe distance",
+      "description": [
+        "The survey has no budget for a second photographer.",
+        "",
+        "Photograph a &ebear&r, a &ebig cat&r, a &ecrocodile&r or an &ealligator&r. Zoom in instead of walking in. A Spyglass in the camera brings them much closer."
+      ],
+      "x": 11,
+      "y": 3,
+      "dependencies": [
+        "49998d76ed9f6664"
+      ],
+      "tasks": [
+        {
+          "id": "2adc1c94cb186142",
+          "type": "advancement",
+          "title": "Photograph a Predator",
+          "advancement": "fabcraft:survey/predator"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "46d7294b8b3303dc",
+          "type": "item",
+          "item": "exposure:black_and_white_film"
+        },
+        {
+          "id": "3b37c6bbf82e8cbf",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "42195fb90c6e4bc8",
+      "title": "At Sea",
+      "icon": "minecraft:heart_of_the_sea",
+      "subtitle": "It has to come up some time",
+      "description": [
+        "The largest entry in the catalogue, and the one with the fewest pictures.",
+        "",
+        "Photograph a &ewhale&r or an &eorca&r in the ocean. A boat is a good place to wait. Water between you and the animal does no harm."
+      ],
+      "x": 11,
+      "y": 4,
+      "dependencies": [
+        "49998d76ed9f6664"
+      ],
+      "tasks": [
+        {
+          "id": "2f839ce265203ff0",
+          "type": "advancement",
+          "title": "Photograph a Whale or an Orca",
+          "advancement": "fabcraft:survey/whale"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1e485e756cc75b7a",
+          "type": "item",
+          "item": "exposure:black_and_white_film"
+        },
+        {
+          "id": "225eed6877df9f01",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "7a703c2e6097a591",
+      "title": "Large, Warm, Airborne",
+      "icon": "bookofdragons:book_of_dragons",
+      "subtitle": "The sensors were right",
+      "description": [
+        "The sensors have reported this many times. A photograph would settle the matter.",
+        "",
+        "Photograph any &edragon&r. &eTerrible Terrors&r on the beach are the smallest risk. The chapter Fauna says where the other species live."
+      ],
+      "x": 11,
+      "y": 5,
+      "dependencies": [
+        "49998d76ed9f6664"
+      ],
+      "tasks": [
+        {
+          "id": "4ce56adec97d0a79",
+          "type": "advancement",
+          "title": "Photograph a Dragon",
+          "advancement": "fabcraft:survey/dragon"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3983edce2d7e6352",
+          "type": "item",
+          "item": "exposure:black_and_white_film"
+        },
+        {
+          "id": "1a3bd3d2f59fd511",
+          "type": "fabcore:coins",
+          "coins": 20
+        },
+        {
+          "id": "132c7d748b91a11b",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "rancher"
+                }
+              },
+              "minecraft:custom_model_data": 9,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.rancher_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "72df9f8107ae3f01",
+      "title": "Black on Black",
+      "icon": "minecraft:ender_eye",
+      "subtitle": "The rarest picture",
+      "description": [
+        "A black animal that flies at night. The archive will also accept a poor photograph.",
+        "",
+        "Photograph a &eNight Fury&r. It is rare, so you do not need this picture to finish the survey."
+      ],
+      "x": 13,
+      "y": 5,
+      "dependencies": [
+        "7a703c2e6097a591"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "336fdba75d253f29",
+          "type": "advancement",
+          "title": "Photograph a Night Fury",
+          "advancement": "fabcraft:survey/night_fury"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "183ea7168f46d164",
+          "type": "item",
+          "item": "exposure:black_and_white_film"
+        },
+        {
+          "id": "33b8d5a39d06142d",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "5aabd90281343649",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "rancher"
+                }
+              },
+              "minecraft:custom_model_data": 10,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.rancher_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "24ab4315aa97d48d",
+      "title": "Portrait",
+      "icon": "minecraft:wither_skeleton_skull",
+      "subtitle": "It will not smile",
+      "description": [
+        "The archive asks for a portrait. It does not ask how.",
+        "",
+        "Photograph one of the bosses that the factory needs something from, while it is alive. The guide lists them all. With a friend this is easier, and alone it is a good story.",
+        "",
+        "{\"text\":\"» Guide: Expeditions\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:expeditions.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 13,
+      "y": 3,
+      "dependencies": [
+        "1500641eb2129148"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "17e069ab32840e7c",
+          "type": "advancement",
+          "title": "Photograph a Boss",
+          "advancement": "fabcraft:survey/boss"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "157e7da9d28e11aa",
+          "type": "item",
+          "item": "minecraft:golden_carrot",
+          "count": 8
+        },
+        {
+          "id": "43bdc793be4a8c2d",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "2b272066d35c9f81",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 5,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "74e79771d3ed9c1a",
+      "title": "The Survey",
+      "icon": "exposure:signed_album",
+      "subtitle": "Signed and filed",
+      "description": [
+        "For the first time, the archive has pictures of this planet that nobody has to believe.",
+        "",
+        "Put your best photographs into the album, write a note to each and &esign&r it. After that it can no longer be changed.",
+        "",
+        "The archive thanks you. The catalogue now has fewer gaps, and more questions."
+      ],
+      "x": 18,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "6848910c6f33d8e1",
+        "79de979d574bf168",
+        "6099f3002a4a1ace",
+        "4fea1dd8a9a118df",
+        "5613c7d3175d915f",
+        "60810d622d7d2bd7",
+        "35595ec7c2352a60",
+        "376c25a989b02833",
+        "1500641eb2129148",
+        "42195fb90c6e4bc8",
+        "7a703c2e6097a591"
+      ],
+      "hide_dependency_lines": "true",
+      "tasks": [
+        {
+          "id": "78a918e0e0174b45",
+          "type": "item",
+          "item": "exposure:signed_album"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4a7e8fdf8330ba44",
+          "type": "item",
+          "item": "minecraft:spyglass"
+        },
+        {
+          "id": "3318a70229f9ddec",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "3095401e20981feb",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "images": []
+}

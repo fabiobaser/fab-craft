@@ -1,0 +1,1333 @@
+{
+  "id": "botania",
+  "title": "Botania",
+  "icon": "botania:lexicon",
+  "subtitle": [
+    "Magic that grows"
+  ],
+  "group": "5c694180dfccd486",
+  "quests": [
+    {
+      "id": "32bda64f0005279b",
+      "title": "Botania",
+      "icon": "botania:lexicon",
+      "subtitle": "Mana from flowers",
+      "description": [
+        "&cNotice:&r the entries of this chapter do not come from the archive. They were reconstructed from sensor scans of this planet and may contain errors.",
+        "",
+        "The scans show flowers that store an energy no instrument can measure. Somebody was here before you and wrote a book about them, the &eLexica Botania&r. Scans and book agree on this much: &egenerating flowers&r make mana, spreaders send it, pools store it, and &efunctional flowers&r and tools use it.",
+        "",
+        "The way goes from the first petals over &eManasteel&r and &eTerrasteel&r to the portal of the elves, and ends with the &6Guardian of Gaia&r.",
+        "",
+        "The chapter runs next to the tech stages. The &eLexica Botania&r explains every flower and block: sneak and right-click a block with it to open its page."
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "tasks": [
+        {
+          "id": "535a33633cb16b1b",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5cc97f6788622c86",
+          "type": "item",
+          "item": "botania:lexicon"
+        },
+        {
+          "id": "3164b0043ed1fcb5",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "1ee01eccf1475fd3",
+      "title": "Mystical Flowers",
+      "icon": "botania:pink_mystical_flower",
+      "subtitle": "Sixteen colours",
+      "description": [
+        "They glow a little, without heat and without a source. The archive has classified them as flowers, for lack of a better word.",
+        "",
+        "&eMystical Flowers&r grow in the wild and glow faintly. Pick every colour you find. In the crafting grid a flower gives petals.",
+        "",
+        "Short of a colour? Bury a petal of it with a right-click and use bone meal on it: the tall flower gives twice the petals.",
+        "",
+        "You need white petals for your next flower, the Pure Daisy."
+      ],
+      "x": 2,
+      "dependencies": [
+        "32bda64f0005279b"
+      ],
+      "tasks": [
+        {
+          "id": "7cd24ae647adffa7",
+          "type": "advancement",
+          "title": "Mystical Flowers",
+          "advancement": "botania:main/flower_pickup"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "337786af2bfd6ae2",
+          "type": "item",
+          "item": "minecraft:bone_meal",
+          "count": 8
+        },
+        {
+          "id": "39630bd3743ed4e3",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "3e863e13e1ebfa55",
+      "title": "Petal Apothecary",
+      "subtitle": "Where flowers are made",
+      "description": [
+        "A stone basin, water, petals and a seed. The archive looked for the chemical reaction and did not find one.",
+        "",
+        "Fill the &ePetal Apothecary&r with water, throw in the petals of a recipe and then any seed. The seed finishes the flower.",
+        "",
+        "All magical flowers are made this way. The Lexica shows the petals of each one. If you threw in something wrong, click with an empty hand to take it out again."
+      ],
+      "x": 4,
+      "dependencies": [
+        "1ee01eccf1475fd3"
+      ],
+      "tasks": [
+        {
+          "id": "5b84d1bd41ab7c18",
+          "type": "item",
+          "item": "botania:apothecary_default"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "14143a117abf1f02",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "32ad9911b19f037b",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "27e607daf30c0d92",
+      "title": "Pure Daisy",
+      "subtitle": "The most important flower",
+      "description": [
+        "It looks like a daisy. The stones around it do not agree.",
+        "",
+        "Four white petals make a &ePure Daisy&r. It changes the stone and wood blocks right around it.",
+        "",
+        "Plant it where all eight blocks around it are free."
+      ],
+      "x": 6,
+      "dependencies": [
+        "3e863e13e1ebfa55"
+      ],
+      "tasks": [
+        {
+          "id": "11dbd16f55bc2ece",
+          "type": "item",
+          "item": "botania:pure_daisy"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "79d7521e81242a82",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "5d23831b2fa0bcdd",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "32c52d766502f13d",
+      "title": "Living Rock and Wood",
+      "subtitle": "Give it a minute",
+      "description": [
+        "A stone that is alive, according to the book. The archive has checked its definition of life and left it as it was.",
+        "",
+        "Place stone and logs around the Pure Daisy. After about a minute they are &eLivingrock&r and &eLivingwood&r, the materials of almost every Botania block.",
+        "",
+        "Make plenty, and leave the daisy working while you do other things. Next you build the three parts of every mana system: a wand, a spreader and a pool."
+      ],
+      "x": 8,
+      "dependencies": [
+        "27e607daf30c0d92"
+      ],
+      "tasks": [
+        {
+          "id": "31743983dd1f5d73",
+          "type": "item",
+          "item": "botania:livingrock",
+          "count": 16
+        },
+        {
+          "id": "77165df66042bde6",
+          "type": "item",
+          "item": "botania:livingwood_log",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "370415cbe985a68b",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "7ab8e9579a522c7a",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "575f69c8d4d3dad8",
+      "title": "Wand of the Forest",
+      "subtitle": "Your main tool",
+      "description": [
+        "A stick that shows what your instruments cannot. The archive asks you to take notes.",
+        "",
+        "The &eWand of the Forest&r shows how much mana a block holds and points spreaders at their target.",
+        "",
+        "Sneak and right-click the air to change its mode. In Bind Mode, sneak and right-click a spreader and then its target."
+      ],
+      "x": 8,
+      "y": -2,
+      "dependencies": [
+        "32c52d766502f13d"
+      ],
+      "tasks": [
+        {
+          "id": "1930a003fa120635",
+          "type": "item",
+          "item": "botania:twig_wand"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1a6c47512f044e37",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "5a551284143e6131",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "4292aef05b01f0e6",
+      "title": "Mana Spreader",
+      "subtitle": "Send mana",
+      "description": [
+        "It fires something, and something arrives. More than that cannot be measured.",
+        "",
+        "A &eMana Spreader&r shoots mana at the block it faces. Flowers bind to the nearest spreader when you place them.",
+        "",
+        "Hold the Wand of the Forest to see where each spreader aims. Mana that flies too far gets lost, so keep the distances short."
+      ],
+      "x": 10,
+      "y": -2,
+      "dependencies": [
+        "32c52d766502f13d"
+      ],
+      "tasks": [
+        {
+          "id": "6792edd5bc727ba8",
+          "type": "item",
+          "item": "botania:mana_spreader"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "142d23322096b196",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "5effd8829681d8af",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "43f73dbb9622fd81",
+      "title": "Mana Pool",
+      "subtitle": "Store mana",
+      "description": [
+        "The basin is full, and the scales show no change.",
+        "",
+        "Point your spreader at a &eMana Pool&r. The pool stores the mana, and items thrown into it soak it up.",
+        "",
+        "Everything that comes now is made in this pool, so put it in the middle of your workshop. Look at it with the Wand of the Forest to see how full it is."
+      ],
+      "x": 10,
+      "dependencies": [
+        "32c52d766502f13d"
+      ],
+      "tasks": [
+        {
+          "id": "4555b2a8768380f9",
+          "type": "item",
+          "item": "botania:mana_pool"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "75a3094bbed16350",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "7fd543f880c31081",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "237f30880529bab4",
+      "title": "Endoflame",
+      "subtitle": "Mana from fuel",
+      "description": [
+        "A flower that eats coal. The boilers of the old world would have understood it at once.",
+        "",
+        "The &eEndoflame&r burns fuel that lies on the ground near it, one item at a time. Drop some coal or charcoal and watch the pool fill.",
+        "",
+        "Place it right next to your spreader. An &eOpen Crate&r above can drop the fuel for you, one piece at a time."
+      ],
+      "x": 12,
+      "y": -2,
+      "dependencies": [
+        "4292aef05b01f0e6"
+      ],
+      "tasks": [
+        {
+          "id": "25db486f43cf1e97",
+          "type": "item",
+          "item": "botania:endoflame"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "760dc4fb78c18fb0",
+          "type": "item",
+          "item": "minecraft:coal",
+          "count": 16
+        },
+        {
+          "id": "33e99aebabc92d17",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "3cd40f5ff8e02665",
+      "title": "Hydroangeas",
+      "subtitle": "Mana from water",
+      "description": [
+        "This one drinks. After three days it is dead, which is the first thing about these flowers that the archive had expected.",
+        "",
+        "The &eHydroangeas&r drinks still water next to it. It is slow and withers after about three days, so it only helps at the start."
+      ],
+      "x": 12,
+      "y": -4,
+      "dependencies": [
+        "237f30880529bab4"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4695f907657335c1",
+          "type": "item",
+          "item": "botania:hydroangeas"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3c2ef0b9b88187a4",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "70e8443910bfba27",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "670c28d2f73e76c4",
+      "title": "Manasteel",
+      "subtitle": "Iron full of mana",
+      "description": [
+        "The archive knows every alloy of iron. This is not one of them.",
+        "",
+        "Throw iron ingots into a pool with mana. Each takes 3,000 mana and becomes a &eManasteel Ingot&r.",
+        "",
+        "Tools of Manasteel repair themselves with the mana you carry.",
+        "",
+        "You need it for runes, tools and pylons, so make a small stock. Then turn an ender pearl and a diamond into their mana versions for the Runic Altar."
+      ],
+      "x": 12,
+      "size": 1.25,
+      "dependencies": [
+        "43f73dbb9622fd81",
+        "237f30880529bab4"
+      ],
+      "tasks": [
+        {
+          "id": "137e8d98d17d4851",
+          "type": "item",
+          "item": "botania:manasteel_ingot",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "764e772cec1743f0",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "1594d47317390af3",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "1dcd74d73b817899",
+      "title": "Sparks",
+      "subtitle": "Mana without spreaders",
+      "description": [
+        "A cable without the cable.",
+        "",
+        "Put a &eSpark&r on a pool and another on a block that needs mana, and it flows from one to the other. You need them for Terrasteel."
+      ],
+      "x": 12,
+      "y": 2,
+      "dependencies": [
+        "43f73dbb9622fd81"
+      ],
+      "tasks": [
+        {
+          "id": "4f88dc6da7b23394",
+          "type": "item",
+          "item": "botania:spark",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "52a84164923445ae",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "7eee74e1fc0a4e3d",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "6687a4e943064e8f",
+      "title": "Mana Pearl",
+      "subtitle": "Ender pearl in the pool",
+      "description": [
+        "The archive has no entry for the pearl you began with either.",
+        "",
+        "An ender pearl takes 6,000 mana and becomes a &eMana Pearl&r.",
+        "",
+        "Three ways lead on from it: the &eRunic Altar&r, the &eMana Tablet&r and later Terrasteel. Make a few."
+      ],
+      "x": 14,
+      "y": -1,
+      "dependencies": [
+        "670c28d2f73e76c4"
+      ],
+      "tasks": [
+        {
+          "id": "221349b2c6330912",
+          "type": "item",
+          "item": "botania:mana_pearl"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1ed15532ae3a9661",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "71245002b7e5f82c",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "700c810875efc596",
+      "title": "Mana Diamond",
+      "subtitle": "Diamond in the pool",
+      "description": [
+        "Pure carbon before, and pure carbon afterwards. It glows now.",
+        "",
+        "A diamond takes 10,000 mana and becomes a &eMana Diamond&r.",
+        "",
+        "You need it for &ePylons&r and for each ingot of Terrasteel."
+      ],
+      "x": 14,
+      "y": 1,
+      "dependencies": [
+        "670c28d2f73e76c4"
+      ],
+      "tasks": [
+        {
+          "id": "78e3df505469d236",
+          "type": "item",
+          "item": "botania:mana_diamond"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1291e6fe41c93d02",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "7d49ec4c2dccff3b",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "133990ed67b6dff9",
+      "title": "Mana Tablet",
+      "subtitle": "Mana in your pocket",
+      "description": [
+        "For once something familiar: a battery. Only its content is unknown.",
+        "",
+        "Throw the &eMana Tablet&r into a pool to fill it. Tools and trinkets in your inventory draw from it.",
+        "",
+        "Sneak and right-click the pool with the Wand of the Forest to change the direction, so that the tablet fills the pool instead."
+      ],
+      "x": 16,
+      "y": -2,
+      "dependencies": [
+        "6687a4e943064e8f"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "77cddcdacba2b69a",
+          "type": "item",
+          "item": "botania:mana_tablet"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3baf8df3b72e52d2",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "7c86f8f19c80ca98",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "37be8ecb72b3d3b4",
+      "title": "Mana Enchanter",
+      "subtitle": "Enchant and keep the book",
+      "description": [
+        "The book is read out and not used up. An archive can respect that.",
+        "",
+        "Six &eMana Pylons&r, obsidian, Mystical Flowers and a lapis block make a &eMana Enchanter&r. The Lexica shows the structure; activate the lapis block with the Wand of the Forest.",
+        "",
+        "It copies enchantments from books and does not use the books up."
+      ],
+      "x": 16,
+      "y": 2,
+      "dependencies": [
+        "700c810875efc596"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3fc7297e915622e2",
+          "type": "item",
+          "item": "botania:mana_pylon",
+          "count": 6
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4497489803f8c8c0",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "741fc89f479f4b5a",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "30bbaf4cfece3931",
+      "title": "Runic Altar",
+      "subtitle": "Make runes",
+      "description": [
+        "The signs on it belong to no writing of the old world.",
+        "",
+        "Lay the ingredients of a rune on the &eRunic Altar&r and point a spreader at it. When it has enough mana, drop a Livingrock on it and use the Wand of the Forest.",
+        "",
+        "Look at the altar with the wand to see the progress. Your first runes are those of the four elements."
+      ],
+      "x": 16,
+      "dependencies": [
+        "6687a4e943064e8f",
+        "700c810875efc596"
+      ],
+      "tasks": [
+        {
+          "id": "71b9ee719f22f129",
+          "type": "item",
+          "item": "botania:runic_altar"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "12b8d0987941b549",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "39beea08301d953c",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "382351e7f1b4d85e",
+      "title": "The Four Elements",
+      "subtitle": "Water, fire, earth and air",
+      "description": [
+        "Water, fire, earth and air: our ancestors gave up this table of elements long ago. Here it works.",
+        "",
+        "The runes of the elements come first. Each craft gives two.",
+        "",
+        "Runes that go into another rune are not used up: you get them back.",
+        "",
+        "With them you can make stronger flowers, and the runes of the seasons and sins. For Terrasteel you need one of each element and a Rune of Mana."
+      ],
+      "x": 18,
+      "dependencies": [
+        "30bbaf4cfece3931"
+      ],
+      "tasks": [
+        {
+          "id": "209635b8b3b50047",
+          "type": "item",
+          "item": "botania:rune_water"
+        },
+        {
+          "id": "1cd95a34fe4ec5a7",
+          "type": "item",
+          "item": "botania:rune_fire"
+        },
+        {
+          "id": "2b246753b83d8c1f",
+          "type": "item",
+          "item": "botania:rune_earth"
+        },
+        {
+          "id": "4ca3c16f2d1a8876",
+          "type": "item",
+          "item": "botania:rune_air"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "270c66bd0084e87c",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "3f0ea211d2dd3d41",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "577e3700953c4f6b",
+      "title": "Hopperhock",
+      "subtitle": "A flower that tidies up",
+      "description": [
+        "A flower that tidies up. There were petitions for something like this on board.",
+        "",
+        "The &eHopperhock&r picks up items around it and puts them into the chest beside it. Mana from a pool gives it more range."
+      ],
+      "x": 18,
+      "y": -2,
+      "dependencies": [
+        "382351e7f1b4d85e"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6a5e73caaaa69ab9",
+          "type": "item",
+          "item": "botania:hopperhock"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "20cb1d0829206e38",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "3f70e42b8a088fb9",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "34902087a0cc9a16",
+      "title": "Jaded Amaranthus",
+      "subtitle": "Flowers without end",
+      "description": [
+        "Flowers from nothing but mana and soil. The settlers would call it a garden.",
+        "",
+        "The &eJaded Amaranthus&r uses mana from a pool to grow new Mystical Flowers on the soil around it. It needs a Rune of Spring."
+      ],
+      "x": 18,
+      "y": 2,
+      "dependencies": [
+        "382351e7f1b4d85e"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6c7dbe5eef3a024f",
+          "type": "item",
+          "item": "botania:jaded_amaranthus"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3ca8c76a2578c685",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "7c5a716642fce0f6",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "6a821e14d6c6d3dc",
+      "title": "Rune of Mana",
+      "subtitle": "Pure mana",
+      "description": [
+        "Five ingots and a pearl, and the stone knows what they mean. The archive does not.",
+        "",
+        "Five Manasteel Ingots and a Mana Pearl make the &eRune of Mana&r on the altar.",
+        "",
+        "Now you have all five runes for the Terrestrial Agglomeration Plate. It also takes three lapis blocks and a block of &eMana Quartz&r, which is nether quartz from the pool."
+      ],
+      "x": 20,
+      "dependencies": [
+        "382351e7f1b4d85e"
+      ],
+      "tasks": [
+        {
+          "id": "613f2fa54a784c09",
+          "type": "item",
+          "item": "botania:rune_mana"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "51cf7a38208a567f",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "514304d50cf8439d",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "4744dc347fcad859",
+      "title": "Terrestrial Agglomeration Plate",
+      "subtitle": "The place for Terrasteel",
+      "description": [
+        "The pattern on the ground matters. The archive cannot say why, only that it stays dark without it.",
+        "",
+        "Lay lapis blocks and Livingrock as a checkerboard of 3 × 3 blocks and put the &ePlate&r on its middle. The Lexica shows the pattern.",
+        "",
+        "Bring mana to it with Sparks: one on the plate, more on the pools nearby."
+      ],
+      "x": 22,
+      "dependencies": [
+        "6a821e14d6c6d3dc"
+      ],
+      "tasks": [
+        {
+          "id": "1ffc4a361466cdf6",
+          "type": "item",
+          "item": "botania:terra_plate"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1cb93c06a1af1b0b",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "5a0a75ce151038ce",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "2b9d04aebed93eb2",
+      "title": "Terrasteel",
+      "subtitle": "Half a pool in one ingot",
+      "description": [
+        "Half a pool of an energy without a unit goes into a single ingot. Please do not ask for the efficiency.",
+        "",
+        "Throw a Manasteel Ingot, a Mana Pearl and a Mana Diamond on the plate. It draws &e500,000 mana&r, about half a pool, and makes one &6Terrasteel Ingot&r.",
+        "",
+        "&cDo not pick up the items&r before it is done, or the mana is lost.",
+        "",
+        "Fill at least one pool well before you start. The nine nuggets of the first ingot are exactly enough for the Elven Gateway Core and its two pylons. You will need more ingots after that."
+      ],
+      "x": 24,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "4744dc347fcad859"
+      ],
+      "tasks": [
+        {
+          "id": "476de2540b171795",
+          "type": "item",
+          "item": "botania:terrasteel_ingot"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2a417b130461f3a0",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "355d44266421ed71",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "52859aa3ed1aa9e4",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 2,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.magic_adept\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "7b4545c4cbaa2a52",
+      "title": "Terra Blade",
+      "subtitle": "A sword with a beam",
+      "description": [
+        "A sword that throws light. Your record still says combat training, none, so practise first.",
+        "",
+        "The &eTerra Blade&r sometimes fires a beam when you swing it, and mana keeps it whole.",
+        "",
+        "Carry a Mana Tablet, so that the sword can repair itself."
+      ],
+      "x": 24,
+      "y": -2,
+      "dependencies": [
+        "2b9d04aebed93eb2"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3b9263443961a86e",
+          "type": "item",
+          "item": "botania:terra_sword"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3b1fcc33e65ccad3",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "7d680568b5b766af",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "1ba766841ba7e3a8",
+      "title": "Terra Shatterer",
+      "subtitle": "A pickaxe that grows",
+      "description": [
+        "Every tool in the archive wears out with use. This one grows.",
+        "",
+        "Throw the &eTerra Shatterer&r into a pool. The more mana it has soaked up, the higher its rank and the larger the area it mines.",
+        "",
+        "Rank D has no special ability. From rank C on, sneak and right-click turns the area mining on and off."
+      ],
+      "x": 24,
+      "y": 2,
+      "dependencies": [
+        "2b9d04aebed93eb2"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1380c7118911dc51",
+          "type": "item",
+          "item": "botania:terra_pick"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "14e19f59664ce159",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "3db931331d2ccdc1",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "48a02d44a11f591d",
+      "title": "Elven Gateway Core",
+      "subtitle": "Build the gate",
+      "description": [
+        "The book calls it a gate. The archive would like to point out that no destination is given.",
+        "",
+        "The gate is a frame of 8 Livingwood, 3 Glimmering Livingwood and the &eElven Gateway Core&r. The Lexica shows the structure.",
+        "",
+        "It also needs two Mana Pools close by, each with a &eNatura Pylon&r right above it.",
+        "",
+        "Fill both pools before you go on. Opening the gate costs a lot of mana, and it closes when a pool runs dry."
+      ],
+      "x": 26,
+      "dependencies": [
+        "2b9d04aebed93eb2"
+      ],
+      "tasks": [
+        {
+          "id": "211a6fa9b056b9cd",
+          "type": "item",
+          "item": "botania:alfheim_portal"
+        },
+        {
+          "id": "783863a105acab79",
+          "type": "item",
+          "item": "botania:natura_pylon",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3d6b8caa1c0fbbb3",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "5564b33d93290131",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "100c3b0b6651c4c6",
+      "title": "The Portal to Alfheim",
+      "icon": "botania:alfheim_portal",
+      "subtitle": "Trade with the elves",
+      "description": [
+        "Somebody is on the other side. They do not answer, but they trade.",
+        "",
+        "Fill both pools and use the Wand of the Forest on the core. The portal opens.",
+        "",
+        "You cannot walk through, but items can: throw something in, and the elves send something back. Throw in your &eLexica Botania&r too, they know more than it does."
+      ],
+      "x": 28,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "48a02d44a11f591d"
+      ],
+      "tasks": [
+        {
+          "id": "2f62738c4c3fb3b0",
+          "type": "advancement",
+          "title": "The Portal to Alfheim",
+          "advancement": "botania:main/elf_portal_open"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "234789c8f68aceac",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "59a26a90e8294ab0",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "3aa447b06c2ac854",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 2,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.magic_adept\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "36af6c456b64f447",
+      "title": "Elementium",
+      "subtitle": "Two for one",
+      "description": [
+        "The exchange rate is two to one and has not moved since your first visit.",
+        "",
+        "The elves give one &eElementium Ingot&r for two Manasteel Ingots.",
+        "",
+        "Elementium makes better tools and armour than Manasteel. You also need it for the Gaia Pylons, so trade some more."
+      ],
+      "x": 30,
+      "dependencies": [
+        "100c3b0b6651c4c6"
+      ],
+      "tasks": [
+        {
+          "id": "3e1de00c1a8908ef",
+          "type": "item",
+          "item": "botania:elementium_ingot",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6817e0e167575f3b",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "121fd5ba2bd40a58",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "6f3d51c8d849c4a0",
+      "title": "Pixie Dust",
+      "subtitle": "For a Mana Pearl",
+      "description": [
+        "The archive has decided not to look into the name.",
+        "",
+        "The elves give &ePixie Dust&r for a Mana Pearl.",
+        "",
+        "Two of them go into each &eGaia Pylon&r, and you need four pylons. So trade eight Mana Pearls."
+      ],
+      "x": 30,
+      "y": -2,
+      "dependencies": [
+        "100c3b0b6651c4c6"
+      ],
+      "tasks": [
+        {
+          "id": "3e1f90264e637b6e",
+          "type": "item",
+          "item": "botania:pixie_dust"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2c462d9704e4a897",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "799269885f7d7632",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "169964faabc924ed",
+      "title": "Dragonstone",
+      "subtitle": "For a Mana Diamond",
+      "description": [
+        "The archive has no entry on dragons, and would like to keep it that way.",
+        "",
+        "The elves give a &eDragonstone&r for a Mana Diamond.",
+        "",
+        "It is used for the strongest late items, for example the Shard of Laputa, which lifts whole pieces of land."
+      ],
+      "x": 30,
+      "y": 2,
+      "dependencies": [
+        "100c3b0b6651c4c6"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "135dd278bd388a3a",
+          "type": "item",
+          "item": "botania:dragonstone"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "54184c07f293ca82",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "172d7f930e94bb13",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "57e82e778ae53aaf",
+      "title": "Gaia Pylons",
+      "subtitle": "Prepare the ritual",
+      "description": [
+        "The book describes the next step as a ritual. The archive describes it as a risk.",
+        "",
+        "The Ritual of Gaia needs an active beacon with four &eGaia Pylons&r around it. The Lexica shows where they stand.",
+        "",
+        "Wear the best armour you have, and bring a Terra Blade and potions. The more players take part, the harder the fight becomes."
+      ],
+      "x": 32,
+      "dependencies": [
+        "36af6c456b64f447",
+        "6f3d51c8d849c4a0"
+      ],
+      "tasks": [
+        {
+          "id": "2191541a6d819364",
+          "type": "item",
+          "item": "botania:gaia_pylon",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "11410a1c47a46219",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "74d623110e19aa8c",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "511f1f6aa535b882",
+      "title": "The Guardian of Gaia",
+      "icon": "botania:gaia_head",
+      "subtitle": "The last trial",
+      "description": [
+        "The book calls it a guardian and does not say of what. Your record still says engineer, third shift.",
+        "",
+        "Sneak and right-click the beacon with a Terrasteel Ingot. The &6Guardian of Gaia&r appears. The fight can be harder than the Wither, and the beacon does not help you in it.",
+        "",
+        "It drops &eGaia Spirits&r, which make the strongest items of the mod.",
+        "",
+        "With the spirits you can fly with the &eFlügel Tiara&r or call an even stronger Guardian."
+      ],
+      "x": 34,
+      "shape": "hexagon",
+      "size": 2,
+      "dependencies": [
+        "57e82e778ae53aaf"
+      ],
+      "tasks": [
+        {
+          "id": "382eeba4e5ae49bf",
+          "type": "advancement",
+          "title": "The Guardian of Gaia",
+          "advancement": "botania:main/gaia_guardian_kill"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2c7ca83d545bea25",
+          "type": "xp",
+          "xp": 300
+        },
+        {
+          "id": "1e22d3cbd090b0a9",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "359e4072cb1aca07",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 3,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.magic_master\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "621a5a45035fcb6b",
+      "title": "Flügel Tiara",
+      "subtitle": "Wings of mana",
+      "description": [
+        "Our ancestors needed wings, engines and a runway. The archive has nothing to add.",
+        "",
+        "The &eFlügel Tiara&r lets you fly as long as you carry mana.",
+        "",
+        "It needs four Gaia Spirits and Elementium. Take a full Mana Tablet with you: without mana you fall. Quartz in the crafting grid changes the look of the wings."
+      ],
+      "x": 36,
+      "y": -1,
+      "dependencies": [
+        "511f1f6aa535b882"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4fd6e82ba5d136d1",
+          "type": "item",
+          "item": "botania:flight_tiara"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "493ca1d365129ce9",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "7e4afc1c826ab17d",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "4e3fa2174f269953",
+      "title": "Gaia Spirit Ingot",
+      "subtitle": "The Guardian again, but worse",
+      "description": [
+        "You have beaten it once. The book suggests asking for a stronger one. The archive does not.",
+        "",
+        "Give the beacon a &eGaia Spirit Ingot&r instead of Terrasteel, and a much stronger Guardian comes. It drops more Gaia Spirits and rare treasures.",
+        "",
+        "Four Gaia Spirits around a Terrasteel Ingot make it. Only try this when the first Guardian is easy for you."
+      ],
+      "x": 36,
+      "y": 1,
+      "dependencies": [
+        "511f1f6aa535b882"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5364e6431cb19d62",
+          "type": "item",
+          "item": "botania:gaia_ingot"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "65bca396969b4705",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "7d493e9b3a887c21",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "images": []
+}

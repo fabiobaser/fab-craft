@@ -1,0 +1,1329 @@
+{
+  "id": "power",
+  "title": "Power",
+  "icon": "mekanismdieselgenerators:cylinder_block",
+  "subtitle": [
+    "From the first diesel to fusion"
+  ],
+  "group": "1dfb26784c8484f1",
+  "quests": [
+    {
+      "id": "698779655e3c48b5",
+      "title": "Start-up Power",
+      "subtitle": "Before the first diesel",
+      "description": [
+        "A refinery needs power to make fuel, and an engine needs fuel to make power. Somebody has to go first.",
+        "",
+        "The Refinery needs electricity before there is any diesel. The first power comes from the &eJumbo Dynamos&r of stage 4. &eHeat Generators&r of Mekanism Generators, which burn charcoal or coal, help them, and &eW22 Generators&r of Mekanism Diesel Generators turn Create rotation into power (16k SU give 200 FE/t).",
+        "",
+        "With 8 &eEnergy Upgrades&r in the Refinery, two Jumbo Dynamos run it and two pumpjacks. Without them, collect the power in an &eEnergy Cube&r and run the Refinery in bursts until the first diesel is in the tank.",
+        "",
+        "{\"text\":\"» Guide: Power\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:power.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "shape": "circle",
+      "dependencies": [
+        "6a24a4ba70c4cbb4"
+      ],
+      "tasks": [
+        {
+          "id": "440ce6039d5285af",
+          "type": "item",
+          "item": "mekanismgenerators:heat_generator"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1abce8f775f9cf25",
+          "type": "item",
+          "item": "mekanism:basic_energy_cube"
+        },
+        {
+          "id": "136ae70bf788318f",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "0aa2ccfdb1ffee50",
+      "title": "Oil Pumpjack",
+      "subtitle": "Crude oil from the ground",
+      "description": [
+        "It nods all day and disagrees with nobody. Below it lies oil that has waited longer than anyone can tell.",
+        "",
+        "The &eOil Pumpjack&r pumps crude oil with energy alone (400 FE/t). Oil lies where it does in the real world: everywhere under deserts, in fields under badlands, seas, swamps, plains, savannas, tundra and taiga, never under mountains. Its screen shows the deposit of the chunk.",
+        "",
+        "Each pumpjack gives 150 mB per second at a full deposit; a Refinery takes 250 mB per second, so two pumpjacks feed one.",
+        "",
+        "{\"text\":\"» Guide: Making your own fuel\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:fuel_production.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 2.5,
+      "dependencies": [
+        "698779655e3c48b5"
+      ],
+      "tasks": [
+        {
+          "id": "677af5dcfbe42cbf",
+          "type": "item",
+          "item": "mekanismdieselgenerators:oil_pumpjack"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "56a8de056f07f673",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "14c430b1b42dc867",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "295d2f73bfba5a4e",
+      "title": "Refinery",
+      "subtitle": "Crude oil → diesel",
+      "description": [
+        "Crude oil is many liquids that have not been introduced to each other. Heat separates them.",
+        "",
+        "The &eRefinery&r is the small refinery of one block: it splits 250 mB of crude oil every second into &ediesel&r, gasoline, kerosene and heavy fuel oil, each through its own port. Keep each product on its own pipe: pipes side by side join into one network.",
+        "",
+        "It draws 5,000 FE/t. Mekanism &eEnergy Upgrades&r cut that: with 8 it needs a tenth. In stage 6 the oil refinery line of fifteen units takes over.",
+        "",
+        "{\"text\":\"» Guide: Making your own fuel\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:fuel_production.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 5,
+      "dependencies": [
+        "0aa2ccfdb1ffee50"
+      ],
+      "tasks": [
+        {
+          "id": "65889bb9ea5629af",
+          "type": "item",
+          "item": "mekanismdieselgenerators:refinery"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1289a92c96bb2f7b",
+          "type": "item",
+          "item": "mekanism:upgrade_energy",
+          "count": 2
+        },
+        {
+          "id": "1d02960f1c529dc0",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "56cd9f7b6bc609f0",
+      "title": "Inline-6 Diesel Genset",
+      "icon": "mekanismdieselgenerators:cylinder_block",
+      "subtitle": "The first engine",
+      "description": [
+        "Rudolf Diesel ran his first good engine in 1897. It needs no spark, only pressure.",
+        "",
+        "The &6Inline-6 Diesel Genset&r is the power plant of stage 5: &e8,192 FE/t&r at full load for 4 mB/t of diesel. At idle it still burns 15 %.",
+        "",
+        "Craft its construction blocks, place them in its pattern and right-click one with the Genset Wrench. The &eMachine Blueprint&r shows the pattern and builds it from your inventory.",
+        "",
+        "Once it runs, it powers its own Pumpjack and Refinery. Give the Refinery Energy Upgrades: without them the chain burns more diesel than it makes.",
+        "",
+        "{\"text\":\"» Guide: Power\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:power.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}",
+        "",
+        "{\"text\":\"» Guide: Diesel gensets\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:engines/diesel.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 7.5,
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "295d2f73bfba5a4e"
+      ],
+      "tasks": [
+        {
+          "id": "50f90415baab4176",
+          "type": "advancement",
+          "title": "Build the Inline-6 Diesel Genset",
+          "advancement": "fabcore:power/inline_6"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "151ad9c3f54b7c3e",
+          "type": "item",
+          "item": "mekanismdieselgenerators:engine_oil",
+          "count": 4
+        },
+        {
+          "id": "777f527acd0a0478",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "1fd724814f92fb01",
+          "type": "item",
+          "item": "mob_loot_bags:epiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "705d1148ec3a474a",
+      "title": "Engine Oil",
+      "subtitle": "Keep it running",
+      "description": [
+        "An engine forgives poor fuel and bad weather. It does not forgive missing oil.",
+        "",
+        "Engines use oil while they run. Without it, or above 100 °C, a part breaks and the engine stops until you give it a new one.",
+        "",
+        "Top them up with &eEngine Oil Cans&r, or blend engine oil from heavy fuel oil in the &eEngine Oil Blender&r and pipe it into the lubrication port.",
+        "",
+        "{\"text\":\"» Guide: Oil and breakdowns\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:maintenance.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 10,
+      "dependencies": [
+        "56cd9f7b6bc609f0"
+      ],
+      "tasks": [
+        {
+          "id": "027339cebba2e78c",
+          "type": "item",
+          "item": "mekanismdieselgenerators:engine_oil"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4aa32a66bae3e1f9",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "17083f18496eea9c",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "3fa9b2168cfae39d",
+      "title": "Ear Defenders",
+      "subtitle": "Engine rooms are loud",
+      "description": [
+        "The archive has a file on engineers who did without. They asked for every question to be repeated.",
+        "",
+        "&eEar Defenders&r make the engines and the machines of Fab Core about 14 dB quieter for you.",
+        "",
+        "You lose nothing by wearing them, so craft them before the first engine starts.",
+        "",
+        "{\"text\":\"» Guide: Oil and breakdowns\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:maintenance.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 7.5,
+      "y": -2.5,
+      "dependencies": [
+        "56cd9f7b6bc609f0"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2d315c589daaa2ad",
+          "type": "item",
+          "item": "mekanismdieselgenerators:ear_defenders"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "70d4ca85c9016f92",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "3f5f4ca217f9b0ea",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "6d90baf48b7c3518",
+      "title": "V12 Two-Stroke Genset",
+      "icon": "mekanismdieselgenerators:generator_winding",
+      "subtitle": "More power for titanium",
+      "description": [
+        "Engines of this kind once pulled trains across a continent. Here they pull titanium out of sand.",
+        "",
+        "The titanium machines draw far more power. The &6V12 two-stroke&r gives &e32,768 FE/t&r for 12.8 mB/t of diesel at full load, the V8 in between 16,384 FE/t for 7.2 mB/t. Both are built from the same construction blocks as the Inline-6, only more of them.",
+        "",
+        "More engines need more diesel: that is what the oil refinery line is for.",
+        "",
+        "{\"text\":\"» Guide: Power\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:power.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}",
+        "",
+        "{\"text\":\"» Guide: Diesel gensets\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:engines/diesel.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 10,
+      "y": 5,
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "56cd9f7b6bc609f0",
+        "77dca9d591b009f1"
+      ],
+      "tasks": [
+        {
+          "id": "5b5bdf599e0c7df1",
+          "type": "advancement",
+          "title": "Build the V12 Two-Stroke Genset",
+          "advancement": "fabcore:power/v12"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2bf57327876d03ce",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "3ff5cee4da146c02",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "71cea376c5022456",
+          "type": "item",
+          "item": "mob_loot_bags:epiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "399b5e306bb8cced",
+      "title": "Gas Turbine",
+      "icon": "mekanismdieselgenerators:turbo_casing",
+      "subtitle": "Kerosene and methane",
+      "description": [
+        "An aircraft engine that has been told to stay where it is.",
+        "",
+        "The &eGas Turbine&r with its heat recovery boiler gives &e131,072 FE/t&r. It burns kerosene (74 mB/t at full load), or methane from the &eAnaerobic Digester&r: compostable items such as crop harvests, water and 40 FE/t.",
+        "",
+        "Its &eTurbo Casings&r take Turbine Blades of titanium in this pack.",
+        "",
+        "{\"text\":\"» Guide: Gas turbine\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:engines/gas_turbine.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 12.5,
+      "y": 5,
+      "dependencies": [
+        "6d90baf48b7c3518"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1fd63271c46f2181",
+          "type": "advancement",
+          "title": "Build the Gas Turbine",
+          "advancement": "fabcore:power/gas_turbine"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7ac95d3f00e181f1",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "13b4fd18ad1ea5f7",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "1c03578334a0d291",
+      "title": "Process Controller",
+      "subtitle": "The oil refinery line",
+      "description": [
+        "The small refinery was a kettle. This is the kitchen.",
+        "",
+        "The real oil refinery is a line of &efifteen process units&r. Each is a multiblock built from construction blocks like the engines, with a control panel as its controller: the &eProcess Controller&r for the process units, the Utilities Controller for pumps, the compressor, the flare and the air cooler. In this pack the Process Controller takes an &eElectronic Circuit&r.",
+        "",
+        "Units with a moving part are turned by a &eCreate shaft&r on their drive end: the Three-Phase Motors of Mekanism Diesel Generators turn power into rotation. The others take energy in a port. EMI shows the recipe of each unit.",
+        "",
+        "Start with the Desalter and work your way along the line, one unit after the other.",
+        "",
+        "{\"text\":\"» Guide: Power\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:power.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}",
+        "",
+        "{\"text\":\"» Guide: Oil refinery\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:refinery_units.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 10,
+      "y": 7.5,
+      "shape": "square",
+      "dependencies": [
+        "6d90baf48b7c3518",
+        "2eb59dbb52d79a64"
+      ],
+      "tasks": [
+        {
+          "id": "0c4080a915bed627",
+          "type": "item",
+          "item": "mekanismdieselgenerators:controller_process"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "516c2151982750b9",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "13dc6bb1afa9eed7",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "1fcd18c83824ac86",
+      "title": "Desalter",
+      "icon": "mekanismdieselgenerators:controller_process",
+      "subtitle": "Crude oil → desalted crude",
+      "description": [
+        "Oil brings salt water with it from below. Left in, it would eat every pipe that follows.",
+        "",
+        "The &eDesalter&r, a Centrifugal Separator of 3 × 3 × 3 turned by a shaft from below, cleans the crude oil: crude oil in, desalted crude out, and a little sludge.",
+        "",
+        "This is the first unit of the line. Turn the shaft, connect the crude oil and lead the result to the Crude Furnace.",
+        "",
+        "{\"text\":\"» Guide: Oil refinery\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:refinery_units.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 12.5,
+      "y": 7.5,
+      "dependencies": [
+        "1c03578334a0d291"
+      ],
+      "tasks": [
+        {
+          "id": "1b717d9ecd40da6f",
+          "type": "advancement",
+          "title": "Build the Desalter",
+          "advancement": "fabcore:power/desalter"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "35348138372e35cf",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "75cc76f8a74cb32d",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "4c4f4a32f2c3dc7a",
+      "title": "Crude Furnace",
+      "icon": "mekanismdieselgenerators:controller_process",
+      "subtitle": "Heat the crude",
+      "description": [
+        "Nothing separates while it is cold.",
+        "",
+        "The &eCrude Furnace&r heats the desalted crude with fuel gas: hot crude out, ready for the column.",
+        "",
+        "The Distillation Column gives gas of its own, so the line can feed this furnace once it runs. Send the hot crude straight into the Distillation Column.",
+        "",
+        "{\"text\":\"» Guide: Oil refinery\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:refinery_units.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 15,
+      "y": 7.5,
+      "dependencies": [
+        "1fcd18c83824ac86"
+      ],
+      "tasks": [
+        {
+          "id": "616cce4e9b698998",
+          "type": "advancement",
+          "title": "Build the Crude Furnace",
+          "advancement": "fabcore:power/crude_furnace"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3136d4632b33138e",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "590107fbb463fcbb",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "2b522738fb0b3d04",
+      "title": "Distillation Column",
+      "icon": "mekanismdieselgenerators:controller_process",
+      "subtitle": "The heart of the refinery",
+      "description": [
+        "A tower that is hot at the bottom and cool at the top. Each liquid climbs until it is where it belongs.",
+        "",
+        "The &6Distillation Column&r, 5 × 24 × 5 and electric, splits the hot crude into &egas, naphtha, kerosene, diesel, gas oil, heavy fuel&r and residue. Every other unit works on its products.",
+        "",
+        "Give every product its own pipe and its own tank before you start.",
+        "",
+        "{\"text\":\"» Guide: Oil refinery\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:refinery_units.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 17.5,
+      "y": 7.5,
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "4c4f4a32f2c3dc7a"
+      ],
+      "tasks": [
+        {
+          "id": "11d70629f463eba1",
+          "type": "advancement",
+          "title": "Build the Distillation Column",
+          "advancement": "fabcore:power/distillation_column"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "449a00ccc6f50533",
+          "type": "xp",
+          "xp": 250
+        },
+        {
+          "id": "5e8a1700870e6c3e",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "586dca328a9a8260",
+          "type": "item",
+          "item": "mob_loot_bags:epiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "448e93330ecf2d5b",
+      "title": "Vacuum Column",
+      "icon": "mekanismdieselgenerators:controller_process",
+      "subtitle": "Residue → more oil",
+      "description": [
+        "Under vacuum, even the stubborn part boils without burning.",
+        "",
+        "The &eVacuum Column&r, electric, distils the residue once more under vacuum: gas oil, vacuum gas oil, heavy fuel and vacuum residue.",
+        "",
+        "It only works together with the Vacuum Pump, so build both.",
+        "",
+        "{\"text\":\"» Guide: Oil refinery\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:refinery_units.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 20,
+      "y": 7.5,
+      "dependencies": [
+        "2b522738fb0b3d04"
+      ],
+      "tasks": [
+        {
+          "id": "52a8b197352cb821",
+          "type": "advancement",
+          "title": "Build the Vacuum Column",
+          "advancement": "fabcore:power/vacuum_column"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "055418b02f6d2ed0",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "5b344f1dd2ac6de1",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "250ff14f011ed830",
+      "title": "Vacuum Pump",
+      "icon": "mekanismdieselgenerators:controller_utilities",
+      "subtitle": "Draws the vacuum",
+      "description": [
+        "It moves nothing you can see, and the column stands still without it.",
+        "",
+        "The Vacuum Column works only while the &eVacuum Pump&r draws its gas outlet. It has a Utilities Controller and a shaft.",
+        "",
+        "Turn its shaft with a motor and connect it to the gas outlet of the Vacuum Column.",
+        "",
+        "{\"text\":\"» Guide: Oil refinery\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:refinery_units.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 20,
+      "y": 5,
+      "dependencies": [
+        "448e93330ecf2d5b"
+      ],
+      "tasks": [
+        {
+          "id": "1d756ba43c09144a",
+          "type": "advancement",
+          "title": "Build the Vacuum Pump",
+          "advancement": "fabcore:power/vacuum_pump"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "20228978be2527ba",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "53249fbe90af1787",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "31dab7d51d9cc3f3",
+      "title": "Delayed Coker",
+      "subtitle": "Residue → petroleum coke",
+      "description": [
+        "What nobody wants goes in, and something solid and useful comes out.",
+        "",
+        "The &eDelayed Coker&r, turned by two shafts on top, takes residue and sludge: gas oil and &ePetroleum Coke&r out.",
+        "",
+        "It empties the residue tank that would otherwise stop your line one day.",
+        "",
+        "{\"text\":\"» Guide: Oil refinery\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:refinery_units.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 22.5,
+      "y": 7.5,
+      "dependencies": [
+        "448e93330ecf2d5b"
+      ],
+      "tasks": [
+        {
+          "id": "55c45f3163329027",
+          "type": "item",
+          "item": "mekanismdieselgenerators:petroleum_coke"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "73a36ca7e22301ca",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "11636d83c57c0d85",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "4e693a8498515f52",
+      "title": "Catalytic Cracker",
+      "icon": "mekanismdieselgenerators:controller_process",
+      "subtitle": "Vacuum gas oil → gasoline",
+      "description": [
+        "Long molecules are broken into short ones. The archive finds this easier with molecules than with habits.",
+        "",
+        "The &eCatalytic Cracker&r (FCC), with an air blower on a shaft, cracks vacuum gas oil into gasoline and gas.",
+        "",
+        "Lead the gasoline into a tank for the petrol engines. The gas can go back into your gas line.",
+        "",
+        "{\"text\":\"» Guide: Oil refinery\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:refinery_units.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 22.5,
+      "y": 5,
+      "dependencies": [
+        "448e93330ecf2d5b"
+      ],
+      "tasks": [
+        {
+          "id": "0142d22628e6dd67",
+          "type": "advancement",
+          "title": "Build the Catalytic Cracker",
+          "advancement": "fabcore:power/catalytic_cracker"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "638dda88c8507ac2",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "140c4f93aeef817b",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "7468818b3dcade56",
+      "title": "Catalytic Reformer",
+      "icon": "mekanismdieselgenerators:controller_process",
+      "subtitle": "Naphtha → reformate and hydrogen",
+      "description": [
+        "The same atoms in a better order, and hydrogen left over.",
+        "",
+        "The &eCatalytic Reformer&r, electric, turns naphtha into reformate and &ehydrogen&r.",
+        "",
+        "You need both products: the reformate for the Blending Unit, and the hydrogen for clean diesel. Send the hydrogen to the Recycle Compressor.",
+        "",
+        "{\"text\":\"» Guide: Oil refinery\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:refinery_units.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 17.5,
+      "y": 10,
+      "dependencies": [
+        "2b522738fb0b3d04"
+      ],
+      "tasks": [
+        {
+          "id": "14db11b64a5bba0e",
+          "type": "advancement",
+          "title": "Build the Catalytic Reformer",
+          "advancement": "fabcore:power/catalytic_reformer"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "69d41e5f7bb822db",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "79cecc76731843d8",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "3c52a19639167ccc",
+      "title": "Blending Unit",
+      "icon": "mekanismdieselgenerators:controller_process",
+      "subtitle": "Reformate → gasoline",
+      "description": [
+        "Fuel is mixed by recipe, like bread. Tasting is not recommended.",
+        "",
+        "The &eBlending Unit&r, with a small motor on top, stirs reformate and naphtha into &egasoline&r for the petrol engines.",
+        "",
+        "Lead some naphtha here before the Reformer takes all of it.",
+        "",
+        "{\"text\":\"» Guide: Oil refinery\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:refinery_units.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 15,
+      "y": 10,
+      "dependencies": [
+        "7468818b3dcade56"
+      ],
+      "tasks": [
+        {
+          "id": "2aac43e4dcda171d",
+          "type": "advancement",
+          "title": "Build the Blending Unit",
+          "advancement": "fabcore:power/blending_unit"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3670fff7ea342d74",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "529eef413103ffc0",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "234d18fd47613e7d",
+      "title": "Recycle Compressor",
+      "icon": "mekanismdieselgenerators:controller_utilities",
+      "subtitle": "Hydrogen → compressed hydrogen",
+      "description": [
+        "Hydrogen is the lightest of all gases and does not like to be squeezed.",
+        "",
+        "The &eRecycle Compressor&r, driven by a large electric motor, compresses the reformer's hydrogen for the Hydrotreater.",
+        "",
+        "Place it between the Catalytic Reformer and the Hydrotreater, and run its motor with power from your engines.",
+        "",
+        "{\"text\":\"» Guide: Oil refinery\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:refinery_units.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 17.5,
+      "y": 12.5,
+      "dependencies": [
+        "7468818b3dcade56"
+      ],
+      "tasks": [
+        {
+          "id": "1fae413ad73936a4",
+          "type": "advancement",
+          "title": "Build the Recycle Compressor",
+          "advancement": "fabcore:power/recycle_compressor"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "34eeafbebcfa359d",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "121dc75c9a169574",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "3328c1847d2dce96",
+      "title": "Hydrotreater",
+      "icon": "mekanismdieselgenerators:controller_process",
+      "subtitle": "Gas oil → clean diesel",
+      "description": [
+        "Hydrogen takes the sulfur out of the fuel. Without it, it rained acid on our ancestors.",
+        "",
+        "The &6Hydrotreater&r, electric, takes gas oil and compressed hydrogen: &eclean diesel&r and sour gas out. From here on the diesel of the big engines comes from the refinery line.",
+        "",
+        "{\"text\":\"» Guide: Oil refinery\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:refinery_units.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 20,
+      "y": 12.5,
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "234d18fd47613e7d"
+      ],
+      "tasks": [
+        {
+          "id": "249fa6510df70dff",
+          "type": "advancement",
+          "title": "Build the Hydrotreater",
+          "advancement": "fabcore:power/hydrotreater"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2fdefc5f3825040d",
+          "type": "xp",
+          "xp": 250
+        },
+        {
+          "id": "71e310ae8d949e9b",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "766e36380c8a1348",
+          "type": "item",
+          "item": "mob_loot_bags:legendarylootbag"
+        }
+      ]
+    },
+    {
+      "id": "1b0b843beb7c8f75",
+      "title": "Claus Unit",
+      "subtitle": "Sour gas → sulfur",
+      "description": [
+        "Carl Friedrich Claus had the idea in 1883: do not blow the sulfur into the air, sell it.",
+        "",
+        "The &eClaus Unit&r takes the sour gas of the Hydrotreater: &eSulfur&r and tail gas out.",
+        "",
+        "It takes the sour gas off the Hydrotreater's hands. The sulfur is useful for rubber.",
+        "",
+        "{\"text\":\"» Guide: Oil refinery\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:refinery_units.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 22.5,
+      "y": 12.5,
+      "dependencies": [
+        "3328c1847d2dce96"
+      ],
+      "tasks": [
+        {
+          "id": "1d92927ca2b1ecf9",
+          "type": "item",
+          "item": "mekanismdieselgenerators:sulfur"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "149b3a63b75f2396",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "760fecfb58ed7103",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "0d68500404a98254",
+      "title": "Flare",
+      "icon": "mekanismdieselgenerators:controller_utilities",
+      "subtitle": "Burns what you don't use",
+      "description": [
+        "A flame at the top of a refinery means that something is going to waste. It also means that nothing is exploding.",
+        "",
+        "The &eFlare&r burns the gases you have no use for, so no unit stops on a full tank.",
+        "",
+        "Connect it to any gas line that fills up.",
+        "",
+        "{\"text\":\"» Guide: Oil refinery\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:refinery_units.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 17.5,
+      "y": 5,
+      "dependencies": [
+        "2b522738fb0b3d04"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1e4e95fd6d0c4cd8",
+          "type": "advancement",
+          "title": "Build the Flare",
+          "advancement": "fabcore:power/flare"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7a4499679d6e0ac1",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "55daf3770465e195",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "7c4761a5808b4120",
+      "title": "Air Cooler",
+      "icon": "mekanismdieselgenerators:controller_utilities",
+      "subtitle": "Hot water → cold water",
+      "description": [
+        "Water that goes round in a circle has to lose its heat somewhere.",
+        "",
+        "The &eAir Cooler&r cools the hot water of units and engines back into cold water.",
+        "",
+        "With it, your cooling water runs in a loop, and you no longer need a fresh supply all the time.",
+        "",
+        "{\"text\":\"» Guide: Oil refinery\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:refinery_units.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 15,
+      "y": 5,
+      "dependencies": [
+        "4c4f4a32f2c3dc7a"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "066833e8a677d01f",
+          "type": "advancement",
+          "title": "Build the Air Cooler",
+          "advancement": "fabcore:power/air_cooler"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "668e39a2dee37c08",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "740600dd82b94428",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "1ebc71322e51f726",
+      "title": "Storage Tank",
+      "icon": "mekanismdieselgenerators:controller_storage",
+      "subtitle": "256 buckets",
+      "description": [
+        "A line stops when one tank is full. Large tanks postpone that conversation.",
+        "",
+        "The &eStorage Tank&r, 7 × 5 × 7, holds 256 buckets of any fluid: in on one side, out on the other.",
+        "",
+        "Put one behind each product you use, and diesel first.",
+        "",
+        "{\"text\":\"» Guide: Oil refinery\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:refinery_units.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 10,
+      "y": 10,
+      "dependencies": [
+        "1c03578334a0d291"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0d89424d8404052b",
+          "type": "advancement",
+          "title": "Build the Storage Tank",
+          "advancement": "fabcore:power/storage_tank"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3ccfd285216f0deb",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "3f2411da734d1843",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "27b82a24162b4fc4",
+      "title": "V16 Two-Stroke Genset",
+      "icon": "mekanismdieselgenerators:turbo_casing",
+      "subtitle": "The locomotive engine",
+      "description": [
+        "Sixteen cylinders in one block. Engines like this moved freight trains.",
+        "",
+        "The &6V16 two-stroke&r gives &e65,536 FE/t&r for 24 mB/t of diesel at full load. The hungriest recipe of stage 7 takes all of that for a single machine. It is 7 × 7 × 15 blocks, with a turbocharger, a generator blower and a control cabinet. Its &eTurbo Casings&r take Turbine Blades of titanium in this pack.",
+        "",
+        "The chip production of stage 7 runs many machines at once: plan for it.",
+        "",
+        "{\"text\":\"» Guide: Power\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:power.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}",
+        "",
+        "{\"text\":\"» Guide: Diesel gensets\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:engines/diesel.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 20,
+      "y": 15,
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "3328c1847d2dce96",
+        "0516ca6a44ff7943"
+      ],
+      "tasks": [
+        {
+          "id": "03a6e940ad0cba16",
+          "type": "advancement",
+          "title": "Build the V16 Two-Stroke Genset",
+          "advancement": "fabcore:power/v16"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "72f6eb7953fb864e",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "1158dcb48ef140dc",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "56fd925cc39817b2",
+          "type": "item",
+          "item": "mob_loot_bags:legendarylootbag"
+        }
+      ]
+    },
+    {
+      "id": "46d60510813792c6",
+      "title": "Wärtsilä 18V50DF",
+      "subtitle": "The power plant engine",
+      "description": [
+        "It weighs more than the lander did. The archive has compared.",
+        "",
+        "The &6Wärtsilä 18V50DF&r is a power plant on its own: &e524,288 FE/t&r, 757 blocks.",
+        "",
+        "It starts on compressed air from the &eStarting Air Compressor&r (2,000 mB per start), which takes Lightweight Frames in this pack. It runs on diesel for a minute and then on methane or the refinery's gas, or on heavy fuel oil. Its oil goes round an outside loop through a lube oil separator, and it needs cooling water.",
+        "",
+        "{\"text\":\"» Guide: Power\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:power.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}",
+        "",
+        "{\"text\":\"» Guide: Wartsila 18V50DF\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:engines/w50.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 22.5,
+      "y": 15,
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "27b82a24162b4fc4"
+      ],
+      "tasks": [
+        {
+          "id": "22ec3886b75df192",
+          "type": "item",
+          "item": "mekanismdieselgenerators:air_compressor"
+        },
+        {
+          "id": "10ccdf99c192a0c7",
+          "type": "advancement",
+          "title": "Build the Wärtsilä 18V50DF",
+          "advancement": "fabcore:power/wartsila"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4d00ef42b2b4a997",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "36998e447b7af600",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "5585a07716692928",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "1d6dcd605a3947cd",
+      "title": "Marine Two-Stroke",
+      "icon": "mekanismdieselgenerators:port_cold",
+      "subtitle": "The giant",
+      "description": [
+        "Engines like this pushed the largest ships of the old world. You can walk around inside one, but not while it runs.",
+        "",
+        "The &eMarine Two-Stroke&r gives &e262,144 FE/t&r and burns heavy fuel oil after a minute on diesel. It has no radiator: it needs a water loop even at idle, and it starts on compressed air too.",
+        "",
+        "{\"text\":\"» Guide: Marine two-stroke\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec mekanismdieselgenerators:guide open mekanismdieselgenerators:engines/marine.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Engine Room Handbook\"}}"
+      ],
+      "x": 22.5,
+      "y": 17.5,
+      "dependencies": [
+        "46d60510813792c6"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1bb6d045b1b04c33",
+          "type": "advancement",
+          "title": "Build the Marine Two-Stroke",
+          "advancement": "fabcore:power/marine_two_stroke"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2399f7075af1bc60",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "3c721843368e45b9",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "0b681f8a20abaea3",
+      "title": "Fission Reactor",
+      "subtitle": "The endgame",
+      "description": [
+        "A stone that stays warm by itself. Our ancestors needed only a few years to find out how useful that is, and how dangerous.",
+        "",
+        "After stage 7 the engines give way to the reactors of &eMekanism Generators&r. The &6Fission Reactor&r burns fissile fuel made from uranium and heats its coolant: water into steam, or sodium for a Thermoelectric Boiler. Its casing takes Titanium Casing in this pack.",
+        "",
+        "It must stay cool: a reactor that overheats melts down.",
+        "",
+        "Do not start it before the cooling runs.",
+        "",
+        "{\"text\":\"» Guide: Power\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:power.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 25,
+      "y": 15,
+      "dependencies": [
+        "46d60510813792c6"
+      ],
+      "tasks": [
+        {
+          "id": "41690b021bac278c",
+          "type": "item",
+          "item": "mekanismgenerators:fission_reactor_casing"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1b879c70069f59fb",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "558f3fe540c244e6",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "6057933fb7434ed2",
+      "title": "Industrial Turbine",
+      "subtitle": "Steam → power",
+      "description": [
+        "Even after splitting the atom, our ancestors used it to boil water. The archive has never found a better idea either.",
+        "",
+        "The &eIndustrial Turbine&r turns the reactor's steam into power, and its condensers give the water back. Rotor blades, coils and vents decide how much.",
+        "",
+        "{\"text\":\"» Guide: Power\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:power.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 27.5,
+      "y": 15,
+      "dependencies": [
+        "0b681f8a20abaea3"
+      ],
+      "tasks": [
+        {
+          "id": "64877deec1a24b3b",
+          "type": "item",
+          "item": "mekanismgenerators:turbine_rotor"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7ad7c4c4b1fb0dce",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "11dbd1963c903f9c",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    },
+    {
+      "id": "0a72ee84b057829b",
+      "title": "Fusion Reactor",
+      "subtitle": "The end of the line",
+      "description": [
+        "The archive recommended this for the Anchor. It is a small sun, and you are going to switch it on.",
+        "",
+        "The &6Fusion Reactor&r fuses deuterium and tritium, ignited by a Mekanism laser through a Hohlraum. It gives more power than any engine and leaves no waste. Its controller takes two &eQuantum Circuits&r in this pack.",
+        "",
+        "EMI shows where deuterium and tritium come from.",
+        "",
+        "{\"text\":\"» Guide: Power\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:power.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 30,
+      "y": 15,
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "6057933fb7434ed2"
+      ],
+      "tasks": [
+        {
+          "id": "1f463be1a71d6d0a",
+          "type": "item",
+          "item": "mekanismgenerators:fusion_reactor_controller"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "654d2cf9191aa9c0",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "3b84f0dbe9fa3513",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "768e04b6d42f620b",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "387401acda15b905",
+      "title": "Wireless Power",
+      "icon": "fluxnetworks:flux_core",
+      "subtitle": "The last cable",
+      "description": [
+        "On board, power came out of the wall, and nobody asked how it got there. Now it comes out of thin air, and the archive would like to ask.",
+        "",
+        "&eFlux Networks&r carries power over any distance. A &6Flux Plug&r takes it in at the reactor, a &6Flux Point&r gives it out at the machine. Open both and choose the same network.",
+        "",
+        "&eFlux Dust&r is not crafted: place obsidian two blocks above bedrock, drop redstone into the gap between them and hit the obsidian. The &eFlux Cores&r take Quantum Circuits and Fission Reactor Casing in this pack.",
+        "",
+        "{\"text\":\"» Guide: Wireless Power\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:wireless_power.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 25,
+      "y": 17.5,
+      "dependencies": [
+        "0b681f8a20abaea3"
+      ],
+      "tasks": [
+        {
+          "id": "21ad7b187e07b861",
+          "type": "item",
+          "item": "fluxnetworks:flux_plug"
+        },
+        {
+          "id": "2331fa488d1299ce",
+          "type": "item",
+          "item": "fluxnetworks:flux_point"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2c90b606b6501660",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "35ffa776b38e47e9",
+          "type": "fabcore:coins",
+          "coins": 25
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "6b4e58a56bded29d",
+      "quest": "6a24a4ba70c4cbb4",
+      "x": -2.5
+    },
+    {
+      "id": "53bf78a674478628",
+      "quest": "77dca9d591b009f1",
+      "x": 7.5,
+      "y": 5
+    },
+    {
+      "id": "088639716590ec53",
+      "quest": "2eb59dbb52d79a64",
+      "x": 7.5,
+      "y": 7.5
+    },
+    {
+      "id": "6df24dbe9ef921d6",
+      "quest": "0516ca6a44ff7943",
+      "x": 17.5,
+      "y": 15
+    }
+  ],
+  "images": []
+}

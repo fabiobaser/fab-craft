@@ -1,0 +1,4177 @@
+{
+  "id": "ars_nouveau",
+  "title": "Ars Nouveau",
+  "icon": "ars_nouveau:novice_spell_book",
+  "subtitle": [
+    "Write your own spells"
+  ],
+  "group": "5c694180dfccd486",
+  "quests": [
+    {
+      "id": "1a3eb7233cf894c8",
+      "title": "Ars Nouveau",
+      "icon": "ars_nouveau:worn_notebook",
+      "subtitle": "Spells made of glyphs",
+      "description": [
+        "&cNotice:&r the entries of this chapter do not come from the archive. They were reconstructed from sensor scans of this planet and may contain errors.",
+        "",
+        "The archive itself has no entry on spells. The &eTattered Tome&r, which was not written on board, has several hundred. As far as the scans can be read, a spell is a chain of &eglyphs&r: a form that says how it is cast, then effects, then augments that change them.",
+        "",
+        "You need two things: a &eSpell Book&r to cast with, and &eSource&r, the magical energy that runs its devices. This chapter leads from the first book to the &6Archmage Spell Book&r.",
+        "",
+        "It runs next to the tech stages. The &eTattered Tome&r explains every glyph, ritual and device."
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "tasks": [
+        {
+          "id": "13a305268b583c5e",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "63a46c9a907af1d4",
+          "type": "item",
+          "item": "ars_nouveau:worn_notebook"
+        },
+        {
+          "id": "58bf0daadffc7a42",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "4bc50f0b5bdcb425",
+      "title": "Novice Spell Book",
+      "subtitle": "Your first spells",
+      "description": [
+        "Combat training, none. Perhaps this counts as writing.",
+        "",
+        "Craft a book with four iron ingots. The &eNovice Spell Book&r holds glyphs of the first tier.",
+        "",
+        "Casting costs mana, which comes back by itself.",
+        "",
+        "Open the book to write a spell: first one form, for example &eProjectile&r or &eTouch&r, then one or more effects. An augment changes the glyph to its left.",
+        "",
+        "New glyphs come from the &eScribe's Table&r, which is one of your next steps."
+      ],
+      "x": 2,
+      "y": 2,
+      "dependencies": [
+        "1a3eb7233cf894c8"
+      ],
+      "tasks": [
+        {
+          "id": "16222a4520e452c5",
+          "type": "item",
+          "item": "ars_nouveau:novice_spell_book"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2a733a65465e1e04",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "51fff272364e4f38",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "130b762ac86682e5",
+      "title": "Archwood",
+      "subtitle": "Wood full of magic",
+      "description": [
+        "The wood comes in four colours. In the old world, trees decided on one.",
+        "",
+        "Archwood trees come in four colours, and all of them give the same &eArchwood Planks&r. Look for them in an Archwood Forest.",
+        "",
+        "Take some saplings home. You need this wood for most devices of the chapter.",
+        "",
+        "Next, build an Imbuement Chamber from the planks."
+      ],
+      "x": 2,
+      "dependencies": [
+        "1a3eb7233cf894c8"
+      ],
+      "tasks": [
+        {
+          "id": "2b75ae6687b5e097",
+          "type": "item",
+          "item": "ars_nouveau:archwood_planks",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2687969f0a9929d9",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "1388635b1655cb57",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "4ff727078f3aeee9",
+      "title": "Imbuement Chamber",
+      "subtitle": "Archwood and gold",
+      "description": [
+        "A box that gathers something out of the air. The archive has tested the air and found air.",
+        "",
+        "The &eImbuement Chamber&r fills items with Source. It slowly gathers Source by itself, so it works from the first minute.",
+        "",
+        "Place it where you have room around it: a Source Jar and a few pedestals will stand beside it later. Your next step is to make Source Gems in it."
+      ],
+      "x": 4,
+      "dependencies": [
+        "130b762ac86682e5"
+      ],
+      "tasks": [
+        {
+          "id": "35f2ba0c8e330299",
+          "type": "item",
+          "item": "ars_nouveau:imbuement_chamber"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4bfbe6875cc77ad7",
+          "type": "item",
+          "item": "minecraft:amethyst_shard",
+          "count": 4
+        },
+        {
+          "id": "76fcffd7da57c6f7",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "1613e18c48cbb302",
+      "title": "Source Gems",
+      "subtitle": "The base of every recipe",
+      "description": [
+        "The stone has the same composition as before. It only behaves differently.",
+        "",
+        "Put an amethyst shard or a lapis lazuli into the chamber. With 500 Source it becomes a &eSource Gem&r.",
+        "",
+        "Make a small stock: nearly everything in this chapter needs them.",
+        "",
+        "With them you can go two ways: produce more Source with a &eSourcelink&r, or build the &eEnchanting Apparatus&r for better items. You need both in the end."
+      ],
+      "x": 6,
+      "dependencies": [
+        "4ff727078f3aeee9"
+      ],
+      "tasks": [
+        {
+          "id": "1e1adef8d27df872",
+          "type": "item",
+          "item": "ars_nouveau:source_gem",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "55a2ac203da4aa3a",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "5035096153eca0fd",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "5aabbf0cf78061a2",
+      "title": "Agronomic Sourcelink",
+      "subtitle": "Source from growing plants",
+      "description": [
+        "It lives on the growing of other plants. The archive knows no machine that runs on patience.",
+        "",
+        "The &eAgronomic Sourcelink&r makes Source when crops and trees grow within 15 blocks. Growth from bone meal does not count.",
+        "",
+        "Place it next to a farm. It hands its Source to jars within 5 blocks."
+      ],
+      "x": 6,
+      "y": -2,
+      "dependencies": [
+        "1613e18c48cbb302"
+      ],
+      "tasks": [
+        {
+          "id": "79ee5d9c259a039e",
+          "type": "item",
+          "item": "ars_nouveau:agronomic_sourcelink"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1c71a43b33853521",
+          "type": "item",
+          "item": "minecraft:bone_meal",
+          "count": 8
+        },
+        {
+          "id": "5d5da1d313809332",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "5d52f9799e672390",
+      "title": "Source Jar",
+      "subtitle": "Store it",
+      "description": [
+        "Finally something with a filling level. The archive is glad of every number it gets here.",
+        "",
+        "The &eSource Jar&r stores what the Sourcelinks make, and devices close to it draw from it. A jar within 2 blocks makes the Imbuement Chamber much faster.",
+        "",
+        "To bring Source to a place farther away, use &eSource Relays&r. They reach up to 30 blocks, and you link them with the Dominion Wand."
+      ],
+      "x": 8,
+      "y": -2,
+      "dependencies": [
+        "5aabbf0cf78061a2"
+      ],
+      "tasks": [
+        {
+          "id": "11483dc596e03250",
+          "type": "item",
+          "item": "ars_nouveau:source_jar"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "578820214f4256b9",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "79a63965bff27b4f",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "11c20fa873ca51ad",
+      "title": "Volcanic Sourcelink",
+      "subtitle": "Source from fuel",
+      "description": [
+        "This one burns fuel. The archive can follow it up to that point.",
+        "",
+        "The &eVolcanic Sourcelink&r burns fuel for Source, and archwood logs give a bonus.",
+        "",
+        "&cIt gets hot&r: stone around it turns into magma blocks and then into lava. Do not put it in your base without a plan."
+      ],
+      "x": 6,
+      "y": -4,
+      "dependencies": [
+        "5aabbf0cf78061a2"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "32ed43ccd41ce3b3",
+          "type": "item",
+          "item": "ars_nouveau:volcanic_sourcelink"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "47c99d491b530b4e",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "76bbac0ef0999494",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "6450f55f930e06b4",
+      "title": "Basic Spell Turret",
+      "subtitle": "Spells without a wizard",
+      "description": [
+        "A machine that casts spells. The archive feels a little more at home.",
+        "",
+        "A &eBasic Spell Turret&r casts a spell for you when it gets a redstone signal.",
+        "",
+        "Write a spell onto &eSpell Parchment&r at the Scribe's Table and use it on the turret. The spell must start with Projectile or Touch, and the turret takes Source from a jar nearby.",
+        "",
+        "This way you can build an automatic tree or crop farm."
+      ],
+      "x": 6,
+      "y": 2,
+      "dependencies": [
+        "1613e18c48cbb302"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4f15dab9c6de9c17",
+          "type": "item",
+          "item": "ars_nouveau:basic_spell_turret"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "460e98125ef80d9e",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "5104801fb591ae87",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "29aa8671154a6218",
+      "title": "Scribe's Table",
+      "subtitle": "Learn new glyphs",
+      "description": [
+        "Writing things down so that they work later: this is what the archive does as well, with less smoke.",
+        "",
+        "Use your spell book on the &eScribe's Table&r, pick a glyph and throw its items onto the table. Each glyph also costs experience.",
+        "",
+        "The glyph stays in your book, also when you upgrade the book.",
+        "",
+        "With glyphs that break, place and pick up blocks, your book already replaces some tools. When you want stronger spells, upgrade the book."
+      ],
+      "x": 4,
+      "y": 2,
+      "dependencies": [
+        "4bc50f0b5bdcb425",
+        "130b762ac86682e5"
+      ],
+      "tasks": [
+        {
+          "id": "2372fcf5afb2619a",
+          "type": "item",
+          "item": "ars_nouveau:scribes_table"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4a15b0d6f86e23c0",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "766b0211a3ceeb50",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "723589c08d84895e",
+      "title": "Mage's Spell Book",
+      "subtitle": "Glyphs of the second tier",
+      "description": [
+        "Your book has got thicker without getting heavier.",
+        "",
+        "Obsidian, three diamonds, two quartz blocks and two blaze rods turn your book into the &eMage's Spell Book&r. It opens the glyphs of the second tier and keeps everything you have learned.",
+        "",
+        "You will want these stronger spells for the &6Wilden Chimera&r, the boss of this chapter."
+      ],
+      "x": 6,
+      "y": 4,
+      "dependencies": [
+        "29aa8671154a6218"
+      ],
+      "tasks": [
+        {
+          "id": "58578825df05ff9e",
+          "type": "item",
+          "item": "ars_nouveau:apprentice_spell_book"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "211875e891d97cfa",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "57508a1e1b30940f",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "2b7f4b3c90b13430",
+      "title": "Enchanting Apparatus",
+      "subtitle": "Crafting on pedestals",
+      "description": [
+        "Everything lies in its place, and then it is one thing. The archive has watched the recording several times.",
+        "",
+        "The &eEnchanting Apparatus&r makes the better items of the mod. It stands on an &eArcane Core&r, with &eArcane Pedestals&r within 3 blocks.",
+        "",
+        "Lay the ingredients on the pedestals first, then use the main item on the apparatus. Some recipes also draw Source from a jar nearby.",
+        "",
+        "From here the chapter splits: &ehelpers&r that work for you, &eMagebloom&r for cloth and scrolls, and &erituals&r, which lead to the Archmage Spell Book."
+      ],
+      "x": 8,
+      "size": 1.25,
+      "dependencies": [
+        "1613e18c48cbb302"
+      ],
+      "tasks": [
+        {
+          "id": "5fe31c96a665ddc0",
+          "type": "item",
+          "item": "ars_nouveau:enchanting_apparatus"
+        },
+        {
+          "id": "1fb88d9739138e3b",
+          "type": "item",
+          "item": "ars_nouveau:arcane_core"
+        },
+        {
+          "id": "7261bd423fda9323",
+          "type": "item",
+          "item": "ars_nouveau:arcane_pedestal",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "199e7617ae8e2bad",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "30f799b8c2e50ce5",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "62c7f7354cc532c9",
+      "title": "Dominion Wand",
+      "subtitle": "Tell your helpers what to do",
+      "description": [
+        "Point at one thing, then at another, and they know about each other. On board this took a form.",
+        "",
+        "The &eDominion Wand&r links things: relays to jars, and helpers to the chests they work with.",
+        "",
+        "Use it on the start first and then on the target. For a relay: first the jar, then the relay. For a chest a Starbuncle should fill: first the Starbuncle, then the chest."
+      ],
+      "x": 10,
+      "y": -2,
+      "dependencies": [
+        "2b7f4b3c90b13430"
+      ],
+      "tasks": [
+        {
+          "id": "36be7bc37792ff5b",
+          "type": "item",
+          "item": "ars_nouveau:dominion_wand"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7894eacb205ca193",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "5d0124e45c8f1c8b",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "453932ddee0d72b9",
+      "title": "Starbuncle",
+      "subtitle": "A helper that carries items",
+      "description": [
+        "No match in the catalogue of animals. It carries things, asks for no wages, and likes gold.",
+        "",
+        "Starbuncles live in the woods. Drop a gold nugget near one, and it leaves a token. The apparatus turns it into a &eStarbuncle Charm&r.",
+        "",
+        "Use the charm on the ground. The Starbuncle picks up items around it and moves items between the chests you link with the Dominion Wand.",
+        "",
+        "Good first job: let it empty the harvest of your farm into a chest."
+      ],
+      "x": 12,
+      "y": -2,
+      "dependencies": [
+        "62c7f7354cc532c9"
+      ],
+      "tasks": [
+        {
+          "id": "289c35ed73c92db2",
+          "type": "item",
+          "item": "ars_nouveau:starbuncle_charm"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "654c82264bf6ceeb",
+          "type": "item",
+          "item": "minecraft:gold_nugget",
+          "count": 8
+        },
+        {
+          "id": "1247479414b46659",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "3b06523751417e04",
+      "title": "Whirlisprig",
+      "subtitle": "Wood, crops and flowers",
+      "description": [
+        "Another animal without an entry. It is fond of flowers and of being left alone.",
+        "",
+        "Grow a tree near a wild Whirlisprig to get its token. Use the &eWhirlisprig Charm&r on a flower: with Source and a chest beside the flower, it makes the plants that grow around it."
+      ],
+      "x": 14,
+      "y": -2,
+      "dependencies": [
+        "453932ddee0d72b9"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "37def8077f6692a0",
+          "type": "item",
+          "item": "ars_nouveau:whirlisprig_charm"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "106f765c2ca1b9c7",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "528e4dfd02d3e4fc",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "74352927abb853a4",
+      "title": "Drygmy",
+      "subtitle": "Drops without a fight",
+      "description": [
+        "It takes what the animals can spare, and none of them seems to mind. The archive has no explanation, but it approves.",
+        "",
+        "Throw a Wilden Horn near a wild Drygmy to befriend it. Use the &eDrygmy Charm&r on mossy cobblestone: it brings the drops of the animals and monsters nearby and does not hurt them."
+      ],
+      "x": 14,
+      "y": -3.5,
+      "dependencies": [
+        "453932ddee0d72b9"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "78a855557eab06c8",
+          "type": "item",
+          "item": "ars_nouveau:drygmy_charm"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1cb580a418482c63",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "1f178cccc77c7734",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "47cb5ba9f839579e",
+      "title": "Wixie",
+      "subtitle": "Crafting by magic",
+      "description": [
+        "It was part of a witch a moment ago. The archive advises against asking for details.",
+        "",
+        "Cast Dispel on a witch that has half its health or less to get a Wixie Token. Use the &eWixie Charm&r on a cauldron, and the Wixie crafts the item you show it from the chests nearby. This costs Source."
+      ],
+      "x": 12,
+      "y": -4,
+      "dependencies": [
+        "453932ddee0d72b9"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3ff0fd56b7e2a1dc",
+          "type": "item",
+          "item": "ars_nouveau:wixie_charm"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "27762af7e21d6722",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "3ff0a7a746ab60e3",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "41b5fc173d691ef2",
+      "title": "Magebloom",
+      "subtitle": "Plant your thread",
+      "description": [
+        "A plant that did not exist until you made it. The seed store has no drawer for it.",
+        "",
+        "Any seed on the apparatus and four Source Gems on the pedestals give a &eMagebloom Seed&r.",
+        "",
+        "A Magebloom also gives an Agronomic Sourcelink more Source than a normal crop.",
+        "",
+        "Plant it on farmland like any other crop. You need a small field of it for the next step."
+      ],
+      "x": 10,
+      "dependencies": [
+        "2b7f4b3c90b13430"
+      ],
+      "tasks": [
+        {
+          "id": "1169c880ea168bfd",
+          "type": "item",
+          "item": "ars_nouveau:magebloom_crop"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "74a50c51677bda8b",
+          "type": "item",
+          "item": "minecraft:bone_meal",
+          "count": 8
+        },
+        {
+          "id": "38b6811d16100b68",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "608ca2479ad50906",
+      "title": "Magebloom Fiber",
+      "subtitle": "Cloth and parchment",
+      "description": [
+        "The first thread on this planet that was not spun for keeping warm.",
+        "",
+        "One Magebloom gives four &eMagebloom Fibers&r. They make Blank Parchment and the robes for spell casters.",
+        "",
+        "Fibers and a piece of armour on the apparatus become the &eArcanist's&r set. EMI shows which piece each recipe takes. It gives you more mana to cast with.",
+        "",
+        "Eight fibers around a sheet of paper make &eBlank Parchment&r, which you need for the Warp Scroll."
+      ],
+      "x": 12,
+      "dependencies": [
+        "41b5fc173d691ef2"
+      ],
+      "tasks": [
+        {
+          "id": "5ce4ac686c41fef8",
+          "type": "item",
+          "item": "ars_nouveau:magebloom_fiber",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "46bab3dff8df476d",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "5f65882ef7d198d4",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "2b80c94b948fb8dc",
+      "title": "Warp Scroll",
+      "subtitle": "Back home in a second",
+      "description": [
+        "The archive knows the speed of light and would like to know how this gets around it.",
+        "",
+        "A &eWarp Scroll&r remembers one place and takes you there once, in the same dimension.",
+        "",
+        "Thrown into a frame of Sourcestone with a full Source Jar nearby, a written scroll opens a permanent &eWarp Portal&r.",
+        "",
+        "Sneak and use the scroll to write your position into it. Make one for your base before you go far away."
+      ],
+      "x": 14,
+      "dependencies": [
+        "608ca2479ad50906"
+      ],
+      "tasks": [
+        {
+          "id": "28c01b47f5a86d4a",
+          "type": "item",
+          "item": "ars_nouveau:warp_scroll"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "62401c016fb4343a",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "1088819685f0fb29",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "2b14ab1c7436b364",
+      "title": "Stabilized Warp Scroll",
+      "subtitle": "Through the dimensions",
+      "description": [
+        "The same, but further. The archive has stopped calculating.",
+        "",
+        "The &eStabilized Warp Scroll&r is not used up and also works between dimensions.",
+        "",
+        "Used on a block, it opens a portal for a short time. Four blaze powder and two ender pearls on the pedestals turn a normal Warp Scroll into one."
+      ],
+      "x": 16,
+      "dependencies": [
+        "2b80c94b948fb8dc"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4915506c4defe0dd",
+          "type": "item",
+          "item": "ars_nouveau:stable_warp_scroll"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "56e32121fc0a86cd",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "3efc1d44166b45a9",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "2cb8cacf6b8bcb55",
+      "title": "Ritual Brazier",
+      "subtitle": "The first ritual",
+      "description": [
+        "A bowl of fire, a tablet and an empty hand. The list of tools is short, and the list of consequences is missing.",
+        "",
+        "The &eRitual Brazier&r performs rituals. Each has its own tablet, and extra items change what it does.",
+        "",
+        "Use a tablet on the brazier, throw in extra items if you want, and then click it with an empty hand to start the ritual. The tablet is used up.",
+        "",
+        "Rituals that need Source take it from jars within 6 blocks."
+      ],
+      "x": 10,
+      "y": 2,
+      "dependencies": [
+        "2b7f4b3c90b13430"
+      ],
+      "tasks": [
+        {
+          "id": "13008b5feaed00ef",
+          "type": "item",
+          "item": "ars_nouveau:ritual_brazier"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "491c404bb38192de",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "7353ee4ee1d41226",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "6474a09135ad7f6f",
+      "title": "Call the Wilden",
+      "subtitle": "Horn, spike and wing",
+      "description": [
+        "Observed at night: fast, hungry, and in groups. No entry, but the archive has started one.",
+        "",
+        "Wilden hunt at night around their dens. Kill the three kinds for a &eWilden Horn&r, a &eWilden Spike&r and a &eWilden Wing&r. Hunters and Stalkers live in forests, Defenders in cold biomes.",
+        "",
+        "The tablet &eSummon Wilden&r also needs three of their drops, or other items instead. EMI shows both recipes."
+      ],
+      "x": 12,
+      "y": 2,
+      "dependencies": [
+        "2cb8cacf6b8bcb55"
+      ],
+      "tasks": [
+        {
+          "id": "18ab3bcb629fda58",
+          "type": "item",
+          "item": "ars_nouveau:ritual_wilden_summon"
+        },
+        {
+          "id": "2e83a65d5cd34b6c",
+          "type": "item",
+          "item": "ars_nouveau:wilden_horn"
+        },
+        {
+          "id": "3dc4831fb89de824",
+          "type": "item",
+          "item": "ars_nouveau:wilden_spike"
+        },
+        {
+          "id": "7585849493add74b",
+          "type": "item",
+          "item": "ars_nouveau:wilden_wing"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "256689babe6b42b8",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "7ad68e4b874c451e",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "34e97916b553254c",
+      "title": "The Wilden Chimera",
+      "subtitle": "A boss",
+      "description": [
+        "You are about to call the thing that the others follow. The archive has noted that this was your decision.",
+        "",
+        "Put the tablet into the brazier and add the horn, the spike and the wing. The &6Wilden Chimera&r appears.",
+        "",
+        "&cIt destroys blocks.&r Do this far away from your base.",
+        "",
+        "Come with spells of the second tier, good armour and room to move. The Chimera resists cold.",
+        "",
+        "It drops the &6Wilden Tribute&r, which you need for the Archmage Spell Book."
+      ],
+      "x": 14,
+      "y": 2,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "6474a09135ad7f6f"
+      ],
+      "tasks": [
+        {
+          "id": "66488c7317295241",
+          "type": "item",
+          "item": "ars_nouveau:wilden_tribute"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1ef7eba4bcb1d530",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "59148cb2da67e894",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "714bd3837f15d262",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 2,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.magic_adept\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "6d76e495e786b2f5",
+      "title": "Archmage Spell Book",
+      "subtitle": "Every glyph is yours",
+      "description": [
+        "The last book. After this one, there is nothing left to read, only things to write.",
+        "",
+        "The &6Archmage Spell Book&r opens the third and last tier of glyphs. It takes the Wilden Tribute, a Nether Star, a Totem of Undying, three ender pearls and two emeralds.",
+        "",
+        "You have reached the goal of this chapter. Collect the glyphs you still miss at the Scribe's Table."
+      ],
+      "x": 16,
+      "y": 3,
+      "shape": "hexagon",
+      "size": 2,
+      "dependencies": [
+        "723589c08d84895e",
+        "34e97916b553254c"
+      ],
+      "tasks": [
+        {
+          "id": "65ca5861ed5e71ca",
+          "type": "item",
+          "item": "ars_nouveau:archmage_spell_book"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "64f018689975c84c",
+          "type": "xp",
+          "xp": 250
+        },
+        {
+          "id": "1631a5ec629d4d0a",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "1d609ef76c3601e0",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 3,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.magic_master\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "5859369eab3e2608",
+      "title": "Dowsing Rod",
+      "subtitle": "It twitches",
+      "description": [
+        "Two pieces of wood and some gold, and it finds things. The archive has checked it for electronics and found none.",
+        "",
+        "Craft the &eDowsing Rod&r from two Archwood Planks and a gold ingot. For a short time it shows Budding Amethyst through the stone and makes magical creatures glow within 75 blocks.",
+        "",
+        "It wears out after a few uses. Take it along when you look for Starbuncles, Whirlisprigs and Drygmys."
+      ],
+      "x": 2,
+      "y": -2,
+      "dependencies": [
+        "130b762ac86682e5"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1cc297e54d9fded1",
+          "type": "item",
+          "item": "ars_nouveau:dowsing_rod"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4103b0a81666c772",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "1a8aa410bc5c3be2",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "73174b9fcab373fd",
+      "title": "Fruits of the Archwood",
+      "subtitle": "One for every colour",
+      "description": [
+        "Four trees, four fruits, and one of them explodes. The seed store would have refused all of them.",
+        "",
+        "Each colour of Archwood carries its own: &eBombegranate&r on the red trees, &eMendosteen&r on the green, &eFrostaya&r on the blue and &eBastion Fruit&r on the purple ones.",
+        "",
+        "Brew them into potions of blasting, recovery, freezing and defence. Two threads and rituals further on also ask for them, so keep some."
+      ],
+      "x": 3.5,
+      "y": -1.75,
+      "dependencies": [
+        "130b762ac86682e5"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4b1de74bfbe5631f",
+          "type": "item",
+          "item": "ars_nouveau:bombegranate_pod"
+        },
+        {
+          "id": "2f877365a14d83bc",
+          "type": "item",
+          "item": "ars_nouveau:mendosteen_pod"
+        },
+        {
+          "id": "414dc44890ea376f",
+          "type": "item",
+          "item": "ars_nouveau:frostaya_pod"
+        },
+        {
+          "id": "42b10f78f14201a8",
+          "type": "item",
+          "item": "ars_nouveau:bastion_pod"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "65e4b4ab9384cc67",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "5a253645d8655902",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "565f7dcfff43b1d7",
+      "title": "Sourceberries",
+      "subtitle": "Food for spell casters",
+      "description": [
+        "A berry that the sensors take for a battery. It tastes of berries.",
+        "",
+        "&eSourceberry&r bushes grow in the taiga and in Archwood Forests. Bake the berries into &eSource Berry Rolls&r with wheat, or into a &eSource Berry Pie&r with sugar, an egg and a Magebloom.",
+        "",
+        "The berries bring your mana back faster. They are also the best fuel for the Mycelial Sourcelink."
+      ],
+      "y": -2,
+      "dependencies": [
+        "1a3eb7233cf894c8"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5a3017bf8d3d5513",
+          "type": "item",
+          "item": "ars_nouveau:sourceberry_bush"
+        },
+        {
+          "id": "68e6d940e77bd424",
+          "type": "item",
+          "item": "ars_nouveau:source_berry_pie"
+        },
+        {
+          "id": "33fb7f4f0e260fb0",
+          "type": "item",
+          "item": "ars_nouveau:source_berry_roll"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "449cddc8d99c8ef8",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "70a6daf38e557f50",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "673f72921c3670e4",
+      "title": "Mycelial Sourcelink",
+      "subtitle": "Source from food",
+      "description": [
+        "It eats. The archive would like to leave the sentence at that.",
+        "",
+        "Craft the &eMycelial Sourcelink&r with a mushroom stew and lay food around it. The more nourishing the food, the more Source it gives, and dishes with Sourceberries are worth the most.",
+        "",
+        "It is a good second source beside a large farm. It slowly turns the soil around it into mycelium, so keep it away from your fields."
+      ],
+      "x": 4,
+      "y": -4,
+      "dependencies": [
+        "5aabbf0cf78061a2"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "730d178ad8496532",
+          "type": "item",
+          "item": "ars_nouveau:mycelial_sourcelink"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "501dc17babd18af8",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "15e73bb99cbd7803",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "55fab79374f8b608",
+      "title": "Alchemical Sourcelink",
+      "subtitle": "Source from potions",
+      "description": [
+        "This one drinks. The archive sees a pattern in these devices.",
+        "",
+        "The &eAlchemical Sourcelink&r is made with a brewing stand. It turns potions into Source, and a long, strong potion with several effects gives far more than a simple one.",
+        "",
+        "Later a Wixie can brew for it without pause. Then it becomes one of the strongest Sourcelinks."
+      ],
+      "x": 4.5,
+      "y": -5.5,
+      "dependencies": [
+        "5aabbf0cf78061a2"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1cb5ecb920322cd8",
+          "type": "item",
+          "item": "ars_nouveau:alchemical_sourcelink"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4c8449d83ef2625d",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "7eb629f003955e55",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "58adc10709fb2986",
+      "title": "Vitalic Sourcelink",
+      "subtitle": "Source from life and death",
+      "description": [
+        "It counts births and deaths nearby and draws the same conclusion from both.",
+        "",
+        "Craft the &eVitalic Sourcelink&r with a glistering melon slice. It gathers Source when animals breed and when creatures die, and a little from young animals, which also grow faster beside it.",
+        "",
+        "Put it next to your stable or next to the place where you fight monsters."
+      ],
+      "x": 7.5,
+      "y": -5.5,
+      "dependencies": [
+        "5aabbf0cf78061a2"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5f68d4d4dbd200c4",
+          "type": "item",
+          "item": "ars_nouveau:vitalic_sourcelink"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7331fe615474a1b5",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "7a27e0a5e12cea46",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "50477bd6983987f6",
+      "title": "Source Relay",
+      "subtitle": "Source over a distance",
+      "description": [
+        "A pipe without a pipe. The archive looked for the pipe for quite some time.",
+        "",
+        "Six gold ingots and a Source Gem Block make a &eSource Relay&r. Use the Dominion Wand on a jar and then on the relay, and it draws from there. Use it on the relay and then on another jar, and it delivers.",
+        "",
+        "One step reaches up to 30 blocks. For longer ways, link several relays in a row."
+      ],
+      "x": 9,
+      "y": -4,
+      "dependencies": [
+        "5d52f9799e672390",
+        "62c7f7354cc532c9"
+      ],
+      "tasks": [
+        {
+          "id": "378a8348c5d08404",
+          "type": "item",
+          "item": "ars_nouveau:relay"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2d0a991590c19f07",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "39d01fd3a7a5a6ff",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "431f0d55d508d9c4",
+      "title": "Special Relays",
+      "subtitle": "Collect, deliver, split",
+      "description": [
+        "One device, three opinions about what its work should be.",
+        "",
+        "The &eCollector&r takes Source from every jar within 5 blocks by itself, and the &eDepositor&r fills every jar within 5 blocks. The &eSplitter&r serves many linked jars at the same time and moves much more.",
+        "",
+        "Each begins as a normal relay on the Enchanting Apparatus. A collector beside your Sourcelinks and a depositor in your workshop save you a lot of linking."
+      ],
+      "x": 9,
+      "y": -5.5,
+      "dependencies": [
+        "50477bd6983987f6"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2e3c76a16b0e2547",
+          "type": "item",
+          "item": "ars_nouveau:relay_collector"
+        },
+        {
+          "id": "1045537698786142",
+          "type": "item",
+          "item": "ars_nouveau:relay_deposit"
+        },
+        {
+          "id": "1bf071728f1225df",
+          "type": "item",
+          "item": "ars_nouveau:relay_splitter"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3d76b976bc19f0b8",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "1c2b97f69c6061e5",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "7e906d53673419e9",
+      "title": "Source Relay: Warper",
+      "subtitle": "No distance at all",
+      "description": [
+        "It sends Source to another place without crossing the space between. The archive has asked it twice.",
+        "",
+        "Four ender pearls and four popped chorus fruits turn a relay into a &eWarper&r. Link two of them, and the distance no longer matters.",
+        "",
+        "Beyond 30 blocks some Source may be lost on the way. For short distances a Splitter is the better choice."
+      ],
+      "x": 10.5,
+      "y": -5.5,
+      "dependencies": [
+        "50477bd6983987f6"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "18745e04f2193097",
+          "type": "item",
+          "item": "ars_nouveau:relay_warp"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6163ce1a004b0bd5",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "15edbaae633eacc3",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "733087130a199523",
+      "title": "Redstone Relay",
+      "subtitle": "A signal without a wire",
+      "description": [
+        "This one the archive understands. It is a radio, and nobody here has noticed.",
+        "",
+        "Six gold ingots, two redstone and a Source Gem Block make a &eRedstone Relay&r. It takes a signal on one side and passes it to all linked relays within 30 blocks.",
+        "",
+        "Use the Dominion Wand to link them. This is a clean way to switch turrets and rituals from afar."
+      ],
+      "x": 10.5,
+      "y": -4,
+      "dependencies": [
+        "50477bd6983987f6"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "10e32f31919e668e",
+          "type": "item",
+          "item": "ars_nouveau:redstone_relay"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "14eefef67802eaa4",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "1def25bc2eab052c",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "1a4be3dba7def1c8",
+      "title": "Item Scrolls",
+      "subtitle": "Instructions for helpers",
+      "description": [
+        "Written orders. After all this time, the archive is among its own kind.",
+        "",
+        "Blank Parchment and a chest make &eItem Scroll: Allow&r, Blank Parchment and cobblestone make &eItem Scroll: Deny&r. Lay a scroll on the Scribe's Table and sneak and use it with items to write them down.",
+        "",
+        "A Starbuncle with an Allow scroll carries only these things, with a Deny scroll everything else. The &eMimic Scroll&r, in an item frame on a chest, lets in only what is already inside."
+      ],
+      "x": 14,
+      "y": -5,
+      "dependencies": [
+        "453932ddee0d72b9"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "69897596fdf21d69",
+          "type": "item",
+          "item": "ars_nouveau:allow_scroll"
+        },
+        {
+          "id": "1ebe7e9d8d640854",
+          "type": "item",
+          "item": "ars_nouveau:deny_scroll"
+        },
+        {
+          "id": "3c10def8405e7450",
+          "type": "item",
+          "item": "ars_nouveau:mimic_scroll"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "666db16888e1bbc7",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "33486b698326f3c7",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "3a0c93ac00a568da",
+      "title": "Clothes for a Starbuncle",
+      "subtitle": "Hat, shades and bed",
+      "description": [
+        "Work clothes for an animal that is not in the catalogue. The archive has added a column.",
+        "",
+        "&eStarbuncle Shades&r stop it from picking up things off the ground, so that it only serves its chests. With a &eWixie Hat&r it carries potions between Potion Jars.",
+        "",
+        "Bind it to a &eMagebloom Bed&r with the Dominion Wand, and it rests there when there is nothing to do. That has no use, and still everyone builds one."
+      ],
+      "x": 14,
+      "y": -6.5,
+      "dependencies": [
+        "453932ddee0d72b9"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3ec63b83793469cb",
+          "type": "item",
+          "item": "ars_nouveau:starbuncle_shades"
+        },
+        {
+          "id": "691c22022d20b330",
+          "type": "item",
+          "item": "ars_nouveau:wixie_hat"
+        },
+        {
+          "id": "7824458aa126033a",
+          "type": "item",
+          "item": "ars_nouveau:orange_sbed"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3cf0fd85a067b2da",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "3b61cd0e46a9d05f",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "4466b186622b3a0d",
+      "title": "Alakarkinos",
+      "subtitle": "A crab that digs for the past",
+      "description": [
+        "It sifts sand for things that others have lost. The archive feels understood.",
+        "",
+        "Alakarkinos live on beaches. Give one a pottery sherd of any kind to get its token. A brush and three more sherds on the apparatus turn it into the &eAlakarkinos Charm&r.",
+        "",
+        "Bind it to a chest with the Dominion Wand and put sand or gravel around that chest. With Source nearby, it finds what you would otherwise have to brush out of old ruins."
+      ],
+      "x": 16,
+      "y": -3.5,
+      "dependencies": [
+        "453932ddee0d72b9"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "57f94c460138f31d",
+          "type": "item",
+          "item": "ars_nouveau:alakarkinos_charm"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5080333b718a7df9",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "1a9071f56b929e69",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "47b6edfc9eefa7d8",
+      "title": "Storage Lectern",
+      "subtitle": "All chests in one place",
+      "description": [
+        "A single desk from which you see every shelf. The archive once applied for exactly this.",
+        "",
+        "Four chests and a lectern on the apparatus make the &eStorage Lectern&r. Use the Dominion Wand on a chest and then on the lectern to connect them.",
+        "",
+        "You can search, take, store and craft there. How many chests it can manage depends on the number of Bookwyrms that serve it."
+      ],
+      "x": 16,
+      "y": -5,
+      "dependencies": [
+        "1a4be3dba7def1c8"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "388f7fb2f53cbea3",
+          "type": "item",
+          "item": "ars_nouveau:storage_lectern"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "113c6ac349ad446b",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "7833d54680f9d8db",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "580b86f6bbf70cde",
+      "title": "Repository",
+      "subtitle": "Shelves for the lectern",
+      "description": [
+        "Shelves, and a catalogue of the shelves. The archive has no further wishes.",
+        "",
+        "Archwood logs and gold nuggets make a &eRepository&r with the space of a double chest. It keeps its name when you break it. A Magebloom Fiber turns one into a &eRepository Catalog&r.",
+        "",
+        "The Catalog reaches every Repository that touches it. Connect only the Catalog to the lectern, and the whole wall behind it counts as one."
+      ],
+      "x": 18,
+      "y": -5,
+      "dependencies": [
+        "47b6edfc9eefa7d8"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1489be9e3f8f5750",
+          "type": "item",
+          "item": "ars_nouveau:repository"
+        },
+        {
+          "id": "1a026f816a0786cc",
+          "type": "item",
+          "item": "ars_nouveau:repository_controller"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "343ed84cbbe71211",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "5d5b8f84e8617738",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "34523b01ffff91a9",
+      "title": "Display Case",
+      "subtitle": "It counts for you",
+      "description": [
+        "It looks at a pile and says whether it is enough. An entire department used to do this.",
+        "",
+        "Glass, an observer and Archwood Planks make the &eDisplay Case&r. Use an item on it, link it to a chest with the Dominion Wand and set the amount.",
+        "",
+        "When the chest holds that much, the case gives a redstone signal. This stops a farm or a turret when you have enough."
+      ],
+      "x": 16,
+      "y": -6.5,
+      "dependencies": [
+        "47b6edfc9eefa7d8"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "20acb1307d54f4b5",
+          "type": "item",
+          "item": "ars_nouveau:item_detector"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1ddc4ee0308d102a",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "1bc6f4bc15da45c4",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "19aa08d6da644a7c",
+      "title": "Robes of an Arcanist",
+      "subtitle": "Armour that thinks along",
+      "description": [
+        "Cloth over iron. As protection it is average, as an aid to thinking it is remarkable.",
+        "",
+        "Lay a piece of &eiron armour&r on the apparatus and four Magebloom Fibers on the pedestals for one part of the &eArcanist's&r set. It makes your mana come back faster.",
+        "",
+        "&cYou cannot craft iron armour here.&r Look in chests, on monsters or with villagers. The set can be raised by two tiers on the apparatus."
+      ],
+      "x": 13,
+      "y": -1,
+      "dependencies": [
+        "608ca2479ad50906"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1a065df01192d36d",
+          "type": "item",
+          "item": "ars_nouveau:arcanist_hood"
+        },
+        {
+          "id": "7d23cd5c3fdd1f89",
+          "type": "item",
+          "item": "ars_nouveau:arcanist_robes"
+        },
+        {
+          "id": "1f2ddd65c37371c6",
+          "type": "item",
+          "item": "ars_nouveau:arcanist_leggings"
+        },
+        {
+          "id": "1a60b57e862231b9",
+          "type": "item",
+          "item": "ars_nouveau:arcanist_boots"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4cf2e267659d21ae",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "74ade5571649cb0e",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "17d43df87e8aa4ce",
+      "title": "Alteration Table",
+      "subtitle": "Sew magic into cloth",
+      "description": [
+        "A sewing table. The crew had one too, but theirs only held buttons.",
+        "",
+        "Four Magebloom Fibers and a Scribe's Table make the &eAlteration Table&r. Put a piece of magical armour on it to see its slots, then use a &eThread&r on the tablet beside it.",
+        "",
+        "Larger slots make a thread stronger, and some threads need a large one. Each tier of the armour adds slots or makes them larger."
+      ],
+      "x": 17.5,
+      "y": -1,
+      "dependencies": [
+        "19aa08d6da644a7c"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7918f52b8d419f7e",
+          "type": "item",
+          "item": "ars_nouveau:alteration_table"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3181f31eceef8989",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "7fef52d95affdfaa",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "10e9d93f611b4209",
+      "title": "Robes of a Sorcerer",
+      "subtitle": "Little cloth, much power",
+      "description": [
+        "Hardly any protection. Whoever wears this plans not to be hit.",
+        "",
+        "Golden armour and four Magebloom Fibers for each part make the &eSorcerer's&r set. It protects least of all three and has the largest slots for threads.",
+        "",
+        "Golden armour comes from the piglins in the Nether and from chests. Choose this set if you fight from a distance."
+      ],
+      "x": 17.5,
+      "y": -2.5,
+      "dependencies": [
+        "17d43df87e8aa4ce"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7b03b5c5f3824987",
+          "type": "item",
+          "item": "ars_nouveau:sorcerer_hood"
+        },
+        {
+          "id": "347849acca5163d0",
+          "type": "item",
+          "item": "ars_nouveau:sorcerer_robes"
+        },
+        {
+          "id": "29d75b8e9de46376",
+          "type": "item",
+          "item": "ars_nouveau:sorcerer_leggings"
+        },
+        {
+          "id": "15b121710647aead",
+          "type": "item",
+          "item": "ars_nouveau:sorcerer_boots"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "45039c323a78b885",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "13b09b42cbf11e3d",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "5471b8edd7a2375f",
+      "title": "Armour of a Battlemage",
+      "subtitle": "For the front row",
+      "description": [
+        "Somebody wanted to cast spells and be hit with an axe at the same time. The archive respects clear requirements.",
+        "",
+        "Diamond armour and four Magebloom Fibers for each part make the &eBattlemage's&r set. It protects best, but its slots are the smallest.",
+        "",
+        "Diamond armour is not craftable here. Weaponsmiths and armourers in villages sell it, and End Cities hide some."
+      ],
+      "x": 17.5,
+      "y": 0.5,
+      "dependencies": [
+        "17d43df87e8aa4ce"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4d8d6f9b6c88ea3b",
+          "type": "item",
+          "item": "ars_nouveau:battlemage_hood"
+        },
+        {
+          "id": "55522d320e538e67",
+          "type": "item",
+          "item": "ars_nouveau:battlemage_robes"
+        },
+        {
+          "id": "2b3e65e0e396334e",
+          "type": "item",
+          "item": "ars_nouveau:battlemage_leggings"
+        },
+        {
+          "id": "709bbfa02d2ba381",
+          "type": "item",
+          "item": "ars_nouveau:battlemage_boots"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "27358d17d0af6e98",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "5bc5ca41ce8acf85",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "1f282421a1547ab7",
+      "title": "Blank Thread",
+      "subtitle": "Nothing on it yet",
+      "description": [
+        "An empty thread. The archive knows the feeling from empty index cards.",
+        "",
+        "Six Magebloom Fibers and three gold nuggets make a &eBlank Thread&r. On the Enchanting Apparatus it takes up one property.",
+        "",
+        "The same thread counts only once for the whole set, so choose different ones. The next entries sort them by purpose."
+      ],
+      "x": 19.5,
+      "y": -1,
+      "dependencies": [
+        "17d43df87e8aa4ce"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3519bd750694af16",
+          "type": "item",
+          "item": "ars_nouveau:blank_thread"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1abe3c9fcd80b875",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "3e1095129f83e660",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "1224269a16b41ab7",
+      "title": "Threads of the Helpers",
+      "subtitle": "What animals know",
+      "description": [
+        "Each animal has put something of itself into the cloth. The archive hopes that they were asked.",
+        "",
+        "The &eStarbuncle&r makes you faster, the &eWhirlisprig&r makes food last longer, and the &eDrygmy&r brings more loot. The &eWixie&r extends potions, and the &eAmethyst Golem&r keeps you on your feet.",
+        "",
+        "Most of them take three tokens of the animal. The golem's thread needs only obsidian."
+      ],
+      "x": 21.5,
+      "y": -4,
+      "dependencies": [
+        "1f282421a1547ab7"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1c849ab7188974d8",
+          "type": "item",
+          "item": "ars_nouveau:thread_starbuncle"
+        },
+        {
+          "id": "17041530b4ff4de0",
+          "type": "item",
+          "item": "ars_nouveau:thread_whirlisprig"
+        },
+        {
+          "id": "1b2c54d33df5b22a",
+          "type": "item",
+          "item": "ars_nouveau:thread_drygmy"
+        },
+        {
+          "id": "1d1e66420108081f",
+          "type": "item",
+          "item": "ars_nouveau:thread_wixie"
+        },
+        {
+          "id": "495298dadd804b21",
+          "type": "item",
+          "item": "ars_nouveau:thread_amethyst_golem"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3ad16860f2ff7703",
+          "type": "xp",
+          "xp": 60
+        },
+        {
+          "id": "5b5daecd100a704a",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "4cb3ac543e13f458",
+      "title": "Threads of Movement",
+      "subtitle": "Higher, deeper, softer",
+      "description": [
+        "Five ways to ignore the ground. The archive misses the time when a ladder was enough.",
+        "",
+        "&eFeather&r softens a fall, &eHeights&r lets you jump higher, and &eHigh Step&r walks up blocks like stairs. &eDepths&r gives you air under water.",
+        "",
+        "&eGliding&r replaces an elytra, and needs one for its recipe. It only works in a slot of level 3."
+      ],
+      "x": 21.5,
+      "y": -2.5,
+      "dependencies": [
+        "1f282421a1547ab7"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2b3d1c0d37efb240",
+          "type": "item",
+          "item": "ars_nouveau:thread_feather"
+        },
+        {
+          "id": "590744cd002cb3ac",
+          "type": "item",
+          "item": "ars_nouveau:thread_heights"
+        },
+        {
+          "id": "11b12bcfbfdf5d91",
+          "type": "item",
+          "item": "ars_nouveau:thread_high_step"
+        },
+        {
+          "id": "25254c1af596e92d",
+          "type": "item",
+          "item": "ars_nouveau:thread_gliding"
+        },
+        {
+          "id": "2ca944fb47843375",
+          "type": "item",
+          "item": "ars_nouveau:thread_depths"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "45c087e4d1fdb5c1",
+          "type": "xp",
+          "xp": 60
+        },
+        {
+          "id": "7710cdd1be184c2c",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "1f4847d554f190dc",
+      "title": "Threads of Power",
+      "subtitle": "More of everything",
+      "description": [
+        "The scans show the same person before and after. The needle did not come back.",
+        "",
+        "&eMagic Capacity&r gives you more mana, &eSpell Power&r stronger spells, and &eLife Drain&r heals you when your spells hurt others.",
+        "",
+        "&eRepairing&r mends all your magical armour and Enchanter's items with your mana. Take this one first."
+      ],
+      "x": 21.5,
+      "y": -1,
+      "dependencies": [
+        "1f282421a1547ab7"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2a56d5c3212fda56",
+          "type": "item",
+          "item": "ars_nouveau:thread_magic_capacity"
+        },
+        {
+          "id": "18c7e72b6c45a355",
+          "type": "item",
+          "item": "ars_nouveau:thread_spellpower"
+        },
+        {
+          "id": "1e420249d85480e3",
+          "type": "item",
+          "item": "ars_nouveau:thread_life_drain"
+        },
+        {
+          "id": "787dbe17ea770575",
+          "type": "item",
+          "item": "ars_nouveau:thread_repairing"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3cf26030fe27ced2",
+          "type": "xp",
+          "xp": 60
+        },
+        {
+          "id": "51695dbdbe66e079",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "6846de77a4c62633",
+      "title": "Threads of the Elements",
+      "subtitle": "Burn and freeze",
+      "description": [
+        "Two that burn and one that freezes. Storage in one drawer is not advised.",
+        "",
+        "&eKindling&r sets on fire whatever your spells hurt, and &eChilling&r freezes it. &eImmolation&r puts you out when you burn and makes your fire spells stronger for it.",
+        "",
+        "Choose the one that fits the spells you write most."
+      ],
+      "x": 21.5,
+      "y": 0.5,
+      "dependencies": [
+        "1f282421a1547ab7"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6825055fb36954e2",
+          "type": "item",
+          "item": "ars_nouveau:thread_kindling"
+        },
+        {
+          "id": "1b68d556b06a2707",
+          "type": "item",
+          "item": "ars_nouveau:thread_immolation"
+        },
+        {
+          "id": "23332f31ad5dbd54",
+          "type": "item",
+          "item": "ars_nouveau:thread_chilling"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4d938866a8e69a7c",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "3f5961ac4c7d4124",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "2c9640a5d1805c05",
+      "title": "Threads of Protection",
+      "subtitle": "A second chance",
+      "description": [
+        "The archive has one engineer. It asks you to read this entry twice.",
+        "",
+        "&eWarding&r takes away a part of all magic damage and costs only eight Magebloom Fibers.",
+        "",
+        "&eUndying&r saves you from death once, like a Totem of Undying, and works again after you have slept. It needs such a totem and a slot of tier 3."
+      ],
+      "x": 21.5,
+      "y": 2,
+      "dependencies": [
+        "1f282421a1547ab7"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "46eee15fdca8b0e7",
+          "type": "item",
+          "item": "ars_nouveau:thread_warding"
+        },
+        {
+          "id": "440ccbed90ea1791",
+          "type": "item",
+          "item": "ars_nouveau:thread_undying"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "73d841e09c3d7035",
+          "type": "xp",
+          "xp": 60
+        },
+        {
+          "id": "540d53bbb08c8d91",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "41c387f1a1e64e8d",
+      "title": "Weaves",
+      "subtitle": "Blocks that pretend",
+      "description": [
+        "A wall that looks like a wall and is not one. The archive has removed it from the floor plan and added it again.",
+        "",
+        "Four fibers make a &eMagebloom Block&r, and eight of those around an Essence make a weave. Use a block on &eMirrorweave&r, and it takes on its look. You can walk through &eFalseweave&r.",
+        "",
+        "&eGhostweave&r disappears when you cast Invisibility on it, and &eSkyweave&r shows the sky. Good for hidden doors."
+      ],
+      "x": 11,
+      "y": 1,
+      "dependencies": [
+        "41b5fc173d691ef2"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1663fa6a3f7b0c82",
+          "type": "item",
+          "item": "ars_nouveau:magebloom_block"
+        },
+        {
+          "id": "540ff942e0daf042",
+          "type": "item",
+          "item": "ars_nouveau:mirrorweave"
+        },
+        {
+          "id": "12b1c57e25bc863b",
+          "type": "item",
+          "item": "ars_nouveau:falseweave"
+        },
+        {
+          "id": "124fddddc65ac267",
+          "type": "item",
+          "item": "ars_nouveau:ghostweave"
+        },
+        {
+          "id": "5792662e1f9573ae",
+          "type": "item",
+          "item": "ars_nouveau:sky_block"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7fb88c7a35bd901e",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "39668cce59570c78",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "5c0e56e3f5b8b9e4",
+      "title": "Spell Parchment",
+      "subtitle": "A spell on paper",
+      "description": [
+        "A spell that is written down and waits. The archive recommends a clear label.",
+        "",
+        "Put &eBlank Parchment&r on the Scribe's Table, choose a spell in your book and sneak and use the book on the table. The result is &eSpell Parchment&r.",
+        "",
+        "Turrets, runes, sensors and Enchanter's items all take their spells this way. The parchment itself comes from Magebloom Fibers, further on in this chapter."
+      ],
+      "x": 2,
+      "y": 4,
+      "dependencies": [
+        "29aa8671154a6218"
+      ],
+      "tasks": [
+        {
+          "id": "5036376aac44cd88",
+          "type": "item",
+          "item": "ars_nouveau:blank_parchment"
+        },
+        {
+          "id": "2227c5a6793c757d",
+          "type": "item",
+          "item": "ars_nouveau:spell_parchment"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "104b9394397b0947",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "1a9675d0b0755822",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "21fbbcc8f64eaba4",
+      "title": "Annotated Codex",
+      "subtitle": "Knowledge to pass on",
+      "description": [
+        "The only book on this planet that somebody else can learn from. The archive excepts itself.",
+        "",
+        "Blank Parchment and leather make the &eAnnotated Codex&r. Use it to record all the glyphs you know. This costs experience for each of them.",
+        "",
+        "Give it to another player, and they learn your glyphs. Alone, you do not need it."
+      ],
+      "y": 2.5,
+      "dependencies": [
+        "4bc50f0b5bdcb425"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "10538912676e7ddc",
+          "type": "item",
+          "item": "ars_nouveau:annotated_codex"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "26b3033c8d3b2616",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "3e568610d6a0cc72",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "18138fffa3e8ca9b",
+      "title": "Better Turrets",
+      "subtitle": "Aim, save, repeat",
+      "description": [
+        "Three improvements, and each one takes something away from you that you used to do yourself.",
+        "",
+        "The &eAdjustable Spell Turret&r can be turned to any angle with the Dominion Wand. The &eEnchanted Spell Turret&r casts for half the Source. The &eTimer Spell Turret&r fires by itself, once a second to begin with.",
+        "",
+        "Click the timer to make it slower and punch it to make it faster. Zero seconds or a redstone signal switches it off."
+      ],
+      "y": 4,
+      "dependencies": [
+        "5c0e56e3f5b8b9e4"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "16c92132694b4b6e",
+          "type": "item",
+          "item": "ars_nouveau:rotating_spell_turret"
+        },
+        {
+          "id": "11584fecbe0f4c7d",
+          "type": "item",
+          "item": "ars_nouveau:spell_turret"
+        },
+        {
+          "id": "446ea75252864454",
+          "type": "item",
+          "item": "ars_nouveau:timer_spell_turret"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3653d2e911e0c64c",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "3b01c0206961f2e3",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "23ed1a85f4aea99d",
+      "title": "Spell Sensor",
+      "subtitle": "It hears spells",
+      "description": [
+        "The archive's own sensors notice nothing when a spell is cast. This one does, and it is made of the same material as a trap.",
+        "",
+        "Turn a sculk sensor into a &eSpell Sensor&r on the apparatus. It gives a redstone signal when somebody casts a spell nearby, and a longer spell gives a stronger signal.",
+        "",
+        "Use Spell Parchment on it, and it only answers to that one spell. That makes a door with a password."
+      ],
+      "y": 5.5,
+      "dependencies": [
+        "5c0e56e3f5b8b9e4"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6eaef3112b10a0a2",
+          "type": "item",
+          "item": "ars_nouveau:spell_sensor"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1f0ecad6e98259ca",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "52dc071debf3d22e",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "233aedc2129b6c0f",
+      "title": "Prisms",
+      "subtitle": "Turn a spell around a corner",
+      "description": [
+        "Light bends in glass. That a spell does it as well surprised only the archive.",
+        "",
+        "A &eSpell Prism&r of gold, Archwood Planks and a quartz block sends every projectile spell on in the direction it faces. With several of them, one turret reaches many places.",
+        "",
+        "Obsidian around it makes a &eVoid Prism&r. It swallows spells, which protects what stands behind it."
+      ],
+      "y": 7,
+      "dependencies": [
+        "23ed1a85f4aea99d"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5ce34c7c6388d16d",
+          "type": "item",
+          "item": "ars_nouveau:spell_prism"
+        },
+        {
+          "id": "2496a2442d2aad7a",
+          "type": "item",
+          "item": "ars_nouveau:void_prism"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1cb4e32300e4a06f",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "525128fbaac04b8a",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "10ba02133f54dd96",
+      "title": "Runic Chalk",
+      "subtitle": "A spell on the floor",
+      "description": [
+        "It is drawn on the floor and waits for feet. The archive marks it on every map from now on.",
+        "",
+        "A Manipulation Essence, bone meal and a Magebloom Fiber make &eRunic Chalk&r. Draw a rune on the ground and use Spell Parchment on it.",
+        "",
+        "Whoever steps on it gets the spell. Afterwards the rune recharges from Source nearby. It works as a trap for monsters and as a lift for you."
+      ],
+      "x": 2,
+      "y": 5.5,
+      "dependencies": [
+        "5c0e56e3f5b8b9e4"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "23ee343c31f13c79",
+          "type": "item",
+          "item": "ars_nouveau:runic_chalk"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "48c3b30ea7495deb",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "7d5cc3fd5172adc2",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "5c815a801b0c5540",
+      "title": "Scry Crystal",
+      "subtitle": "An eye you leave behind",
+      "description": [
+        "A camera. The archive is relieved and asks for one at every door.",
+        "",
+        "An eye of ender and a Source Gem make a &eScry Crystal&r. Place it where you want to see something and use it to look out of it.",
+        "",
+        "It does not record anything. For that you still have the archive."
+      ],
+      "x": 4,
+      "y": 4,
+      "dependencies": [
+        "29aa8671154a6218"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3039c6a02ca9d034",
+          "type": "item",
+          "item": "ars_nouveau:scryers_crystal"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "36b03ded3fd28d9f",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "3957cdef19a1cdc6",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "7e625622e1368c4f",
+      "title": "Scryer's Oculus",
+      "subtitle": "See from afar",
+      "description": [
+        "A control room of one block. Third shift will feel at home.",
+        "",
+        "Use Blank Parchment on a Scry Crystal for a &eScryer's Scroll&r. Lay it on an Arcane Pedestal beside the &eScryer's Oculus&r, and you can look through the crystal from there.",
+        "",
+        "Name each scroll on an anvil, so that you can tell them apart. The place you look at has to be loaded."
+      ],
+      "x": 4,
+      "y": 5.5,
+      "dependencies": [
+        "5c815a801b0c5540"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "14a5b2993909e270",
+          "type": "item",
+          "item": "ars_nouveau:scryer_scroll"
+        },
+        {
+          "id": "6a65a1a191d08f36",
+          "type": "item",
+          "item": "ars_nouveau:scryers_oculus"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1fedae161a3df4a6",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "76ddeb127dc8fbe5",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "68fca9463970b636",
+      "title": "Enchanter's Eye",
+      "subtitle": "Cast where you look",
+      "description": [
+        "Seeing was not enough for somebody. The archive had expected this.",
+        "",
+        "Four blaze powder and four ender pearls turn a Scry Crystal into an &eEnchanter's Eye&r. Write a spell on it at the Scribe's Table and use it on another crystal to bind it.",
+        "",
+        "From then on your spell is cast from that crystal, wherever you are."
+      ],
+      "x": 2.5,
+      "y": 7,
+      "dependencies": [
+        "5c815a801b0c5540"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1501eedfdfd64ada",
+          "type": "item",
+          "item": "ars_nouveau:enchanters_eye"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4d09ae91cba5d74b",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "73bf8534c88d97fd",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "5b6a4d662f85f991",
+      "title": "Essences",
+      "subtitle": "Source with a character",
+      "description": [
+        "One gem, and depending on its company it becomes fire, water or an opinion. Chemistry does not work like this.",
+        "",
+        "Put a Source Gem into the Imbuement Chamber and three items on Arcane Pedestals next to it. With 2,000 Source it becomes an &eEssence&r. The items on the pedestals stay.",
+        "",
+        "EMI shows the three items for each: flint and steel, a torch and gunpowder for fire, for example. Most of the stronger glyphs, tools and rituals ask for them."
+      ],
+      "x": 8,
+      "y": 7,
+      "dependencies": [
+        "2b7f4b3c90b13430"
+      ],
+      "tasks": [
+        {
+          "id": "4d8db660112f0dd5",
+          "type": "item",
+          "item": "ars_nouveau:earth_essence"
+        },
+        {
+          "id": "30d4d4b17a235136",
+          "type": "item",
+          "item": "ars_nouveau:fire_essence"
+        },
+        {
+          "id": "1c4a42f986fc0bab",
+          "type": "item",
+          "item": "ars_nouveau:water_essence"
+        },
+        {
+          "id": "419f82a0ca4d2fa6",
+          "type": "item",
+          "item": "ars_nouveau:manipulation_essence"
+        },
+        {
+          "id": "673f292ab2628ad0",
+          "type": "item",
+          "item": "ars_nouveau:abjuration_essence"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "70907d0566002ca2",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "51629dbb473fba26",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "2b41b0865c4b89b7",
+      "title": "Air and Conjuration",
+      "subtitle": "Two that need the Wilden",
+      "description": [
+        "For these two you need something from a creature that did not want to give it.",
+        "",
+        "&eAir Essence&r needs a Wilden Wing, a feather and an arrow on the pedestals. &eConjuration Essence&r needs a Wilden Horn, a Starbuncle Token and a book.",
+        "",
+        "Here too the items stay where they are. One wing and one horn are enough for as many as you like."
+      ],
+      "x": 12,
+      "y": 5,
+      "dependencies": [
+        "5b6a4d662f85f991",
+        "6474a09135ad7f6f"
+      ],
+      "tasks": [
+        {
+          "id": "36517216d2d934e1",
+          "type": "item",
+          "item": "ars_nouveau:air_essence"
+        },
+        {
+          "id": "59ec4d9dd4f45862",
+          "type": "item",
+          "item": "ars_nouveau:conjuration_essence"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "49fc4f6de3d6bb8f",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "5b5a7b2d65d7fad7",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "5c1761b9afd1fae0",
+      "title": "Potion Jar",
+      "subtitle": "A hundred doses",
+      "description": [
+        "The first-aid kit held four bottles. This is what it should have been.",
+        "",
+        "A Source Jar and an Abjuration Essence make a &ePotion Jar&r. It stores up to 100 doses of one potion. Take some out with a bottle, a flask or an arrow.",
+        "",
+        "A Wixie brews into such jars by itself. Sneak and use the Dominion Wand to lock a jar to its potion."
+      ],
+      "x": 6,
+      "y": 7,
+      "dependencies": [
+        "5b6a4d662f85f991"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "335830b0eebbe067",
+          "type": "item",
+          "item": "ars_nouveau:potion_jar"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3588a17c9dd163d3",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "5f3a02736fe25dfc",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "42aec9ee41f50197",
+      "title": "Potion Melder",
+      "subtitle": "Two in one",
+      "description": [
+        "The pharmacist on board would have left the room.",
+        "",
+        "The &ePotion Melder&r joins the potions of two jars into one with both effects. Link both jars to it with the Dominion Wand, then link the melder to a third jar.",
+        "",
+        "It uses Source and three doses of each. The finished mixtures are also the best food for an Alchemical Sourcelink."
+      ],
+      "x": 4,
+      "y": 7,
+      "dependencies": [
+        "5c1761b9afd1fae0"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "448fb1376244ffda",
+          "type": "item",
+          "item": "ars_nouveau:potion_melder"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6e11eddb32876598",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "3ab3a79acb6fe5ad",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "53e18015eb869bb9",
+      "title": "Potion Diffuser",
+      "subtitle": "For the whole room",
+      "description": [
+        "Ventilation, with an active ingredient. Ask those present first.",
+        "",
+        "A campfire, gold and Archwood Planks make the &ePotion Diffuser&r. Link a Potion Jar to it, and everyone nearby has the effect all the time.",
+        "",
+        "One dose lasts for 10 minutes. With a potion of regeneration or haste, your workshop becomes a very pleasant place."
+      ],
+      "x": 4,
+      "y": 8.5,
+      "dependencies": [
+        "5c1761b9afd1fae0"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "182a5c7a5b4c13d7",
+          "type": "item",
+          "item": "ars_nouveau:potion_diffuser"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "18187e2231147a42",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "5fdafaa19d77448f",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "7603d0e0dfdef6db",
+      "title": "Potion Flask",
+      "subtitle": "Eight sips",
+      "description": [
+        "A bottle that is not empty after one sip. The canteen had been asking for this.",
+        "",
+        "Two Abjuration Essences, a gold block and a Source Gem Block turn a glass bottle into a &ePotion Flask&r. It holds eight doses.",
+        "",
+        "Fill it at a Potion Jar. Sneak at the jar to pour the rest back."
+      ],
+      "x": 6,
+      "y": 8.5,
+      "dependencies": [
+        "5c1761b9afd1fae0"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1d270108d5264d5e",
+          "type": "item",
+          "item": "ars_nouveau:potion_flask"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "369b643759fd0353",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "37d1224fc7fe32de",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "5af5bde8da8914c0",
+      "title": "Better Flasks",
+      "subtitle": "Longer or stronger",
+      "description": [
+        "You may choose: more time or more effect. Medicine has had the same problem since it began.",
+        "",
+        "Eight Manipulation Essences make &ePotion Flask: Extend Time&r, in which every effect lasts longer. Eight Abjuration Essences make &ePotion Flask: Amplify&r, one level stronger and half as long.",
+        "",
+        "Take the first for work and the second for the fight with the Chimera."
+      ],
+      "x": 7,
+      "y": 10,
+      "dependencies": [
+        "7603d0e0dfdef6db"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "57c2b46fb941a5e9",
+          "type": "item",
+          "item": "ars_nouveau:potion_flask_extend_time"
+        },
+        {
+          "id": "568b584bf8c111ed",
+          "type": "item",
+          "item": "ars_nouveau:potion_flask_amplify"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "12aef118ae0b2c91",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "128155bf707f7103",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "363eb3e0b87321f1",
+      "title": "Flask Cannons",
+      "subtitle": "Throw it further",
+      "description": [
+        "Medicine at a distance. The archive points out that the patient should be told.",
+        "",
+        "A dispenser, gold, blaze rods and gunpowder make the &eSplash Flask Cannon&r. It throws the potions and flasks you carry. Dragon's breath and two Air Essences turn it into the &eLingering Flask Cannon&r, which leaves a cloud.",
+        "",
+        "Open the radial menu to choose the potion."
+      ],
+      "x": 5.5,
+      "y": 10,
+      "dependencies": [
+        "7603d0e0dfdef6db"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5687aececc59eba0",
+          "type": "item",
+          "item": "ars_nouveau:splash_flask_cannon"
+        },
+        {
+          "id": "79844f46efb16e89",
+          "type": "item",
+          "item": "ars_nouveau:lingering_flask_cannon"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "29564815e1642bfe",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "35d88d3b00d4d7b4",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "1284beed9136f42c",
+      "title": "Alchemist's Crown",
+      "subtitle": "Drink without hands",
+      "description": [
+        "The scans show a helmet with bottles on it. The archive has seen something like it at sports events.",
+        "",
+        "Three glass bottles and a golden helmet make the &eAlchemist's Crown&r. With it you drink potions and flasks from your inventory at once, by the press of a button.",
+        "",
+        "You cannot craft the helmet here. Piglins and chests in the Nether have some."
+      ],
+      "x": 4,
+      "y": 10,
+      "dependencies": [
+        "7603d0e0dfdef6db"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "53d4363768a3e2c5",
+          "type": "item",
+          "item": "ars_nouveau:alchemists_crown"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4c5237f67285cb90",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "7a36f0e4f3be1db7",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "185105d2682c1851",
+      "title": "Trinkets",
+      "subtitle": "Three empty settings",
+      "description": [
+        "Jewellery without any effect. The archive knows whole museums of it.",
+        "",
+        "Iron nuggets around a Source Gem become a &eDull Trinket&r or a &eRing of Potential&r, and leather with a Source Gem becomes a &eMundane Belt&r.",
+        "",
+        "They do nothing yet. The Enchanting Apparatus turns them into amulets, rings and belts that you wear beside your armour."
+      ],
+      "x": 9.5,
+      "y": 8.5,
+      "dependencies": [
+        "5b6a4d662f85f991"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5b11476278719692",
+          "type": "item",
+          "item": "ars_nouveau:dull_trinket"
+        },
+        {
+          "id": "5710910cde0bf9c1",
+          "type": "item",
+          "item": "ars_nouveau:ring_of_potential"
+        },
+        {
+          "id": "77190f89b1ca7056",
+          "type": "item",
+          "item": "ars_nouveau:mundane_belt"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6ac6579d48345374",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "1aa707e311423745",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "16489f0cb9206148",
+      "title": "Amulets of Mana",
+      "subtitle": "More, or sooner",
+      "description": [
+        "One makes the tank larger, the other the pipe. The archive would have started with the pipe.",
+        "",
+        "Diamonds and Source Gems turn a Dull Trinket into the &eAmulet of Mana Boost&r, which gives you more mana. With two gold ingots in place of some of them it becomes the &eAmulet of Mana Regen&r.",
+        "",
+        "You can wear only one amulet. The first is for a few large spells, the second for many small ones."
+      ],
+      "x": 8.5,
+      "y": 10,
+      "dependencies": [
+        "185105d2682c1851"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "44a452d1d5e2bd11",
+          "type": "item",
+          "item": "ars_nouveau:amulet_of_mana_boost"
+        },
+        {
+          "id": "49e7c7c60490b83a",
+          "type": "item",
+          "item": "ars_nouveau:amulet_of_mana_regen"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "405ce22c24fa528b",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "1ffced9e94d24dbc",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "2c42fb4b626e071b",
+      "title": "Rings of Discount",
+      "subtitle": "Magic on special offer",
+      "description": [
+        "The scans show less energy used and the same result. The archive has asked for the address of the maker.",
+        "",
+        "Four diamonds, two ender pearls and two Source Gems turn a Ring of Potential into the &eRing of Lesser Discount&r. More diamonds and blaze rods make it the &eRing of Greater Discount&r.",
+        "",
+        "Every spell costs less mana while you wear it. Two free fingers are enough for two rings."
+      ],
+      "x": 10,
+      "y": 10,
+      "dependencies": [
+        "185105d2682c1851"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "742bb95d523e7e0f",
+          "type": "item",
+          "item": "ars_nouveau:ring_of_lesser_discount"
+        },
+        {
+          "id": "77f3bdb835c0515d",
+          "type": "item",
+          "item": "ars_nouveau:ring_of_greater_discount"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "180656016228db93",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "5f19f01e94ad0ddb",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "2e36452b0f5d91dd",
+      "title": "Belt of Unstable Gifts",
+      "subtitle": "Something will happen",
+      "description": [
+        "It gives you a good effect, and you find out which one afterwards. The archive prefers lists.",
+        "",
+        "Lay a brewing stand and seven brewing ingredients around a Mundane Belt to make the &eBelt of Unstable Gifts&r.",
+        "",
+        "From time to time it gives you a random helpful potion effect. You cannot plan with it, but it never harms you."
+      ],
+      "x": 9.25,
+      "y": 11.5,
+      "dependencies": [
+        "185105d2682c1851"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "11267ac2139fd466",
+          "type": "item",
+          "item": "ars_nouveau:belt_of_unstable_gifts"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "261773af7fa52f29",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "1b4f99afc3adebba",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "1eecda919458ea1c",
+      "title": "Off the Ground",
+      "subtitle": "A belt and a ring",
+      "description": [
+        "You came down from the sky once already. This time you decide the speed.",
+        "",
+        "Air Essence, feathers and gold make the &eBelt of Levitation&r: sneak in the air and you rise. Three Wilden Wings and an Air Essence make the &eRing of Jumping&r: you can jump again while you are in the air.",
+        "",
+        "The ring costs mana with every jump. Save some for the landing."
+      ],
+      "x": 11.5,
+      "y": 10,
+      "dependencies": [
+        "185105d2682c1851"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1f5628301c7aa6f4",
+          "type": "item",
+          "item": "ars_nouveau:belt_of_levitation"
+        },
+        {
+          "id": "538b9b32fa0b6ead",
+          "type": "item",
+          "item": "ars_nouveau:jump_ring"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2d7211c4f505780c",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "71ef256eecd5f87b",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "60c124b57d99f171",
+      "title": "Jars for the Road",
+      "subtitle": "Light and nothing",
+      "description": [
+        "One jar holds a light, the other holds nothing and wants more of it.",
+        "",
+        "The &eJar of Light&r calls a light that follows you through every cave. The &eJar of Voiding&r destroys things as you pick them up and gives you a little mana for each.",
+        "",
+        "Use an item on the void jar from your other hand to add it to its list. Cobblestone is a good start. &cCheck the list before you go mining.&r"
+      ],
+      "x": 7.75,
+      "y": 11.5,
+      "dependencies": [
+        "16489f0cb9206148"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3ef00f07959b488e",
+          "type": "item",
+          "item": "ars_nouveau:jar_of_light"
+        },
+        {
+          "id": "365c3f416b02015b",
+          "type": "item",
+          "item": "ars_nouveau:void_jar"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "34ab6e7ef98ce33b",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "1a240284ce7ad16e",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "22b359510a031fa1",
+      "title": "Enchanter's Wand",
+      "subtitle": "One spell, always ready",
+      "description": [
+        "A stick that does as it is told. On board there was no such thing, not even among the officers.",
+        "",
+        "An Archwood log, Source Gems, gold, an Air and a Manipulation Essence make the &eEnchanter's Wand&r. Write one spell on it at the Scribe's Table, without a form at the start.",
+        "",
+        "It always shoots a fast projectile. A tool for breaking blocks at a distance is a good first wand."
+      ],
+      "x": 12,
+      "y": 7,
+      "dependencies": [
+        "2b41b0865c4b89b7"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6d3c7940d2061adc",
+          "type": "item",
+          "item": "ars_nouveau:wand"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "548f8535261f6d11",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "543f14790dcf4552",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "651577b5fd14f242",
+      "title": "Enchanter's Gauntlet",
+      "subtitle": "A hand for everything",
+      "description": [
+        "Protective equipment that attacks. The archive cannot find the right form.",
+        "",
+        "Leather, a diamond, two gold blocks and two Source Gem Blocks make the &eEnchanter's Gauntlet&r. It breaks blocks like a diamond tool and casts a spell by touch.",
+        "",
+        "Write the spell without a form, and it costs less than from your book. Smelt or Break with some Luck make it a mining tool."
+      ],
+      "x": 12,
+      "y": 8.5,
+      "dependencies": [
+        "22b359510a031fa1"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "14c3632b0ccec7bc",
+          "type": "item",
+          "item": "ars_nouveau:enchanters_gauntlet"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1ead955e09dd2a09",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "3e45c72a0cbe841d",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "76d549298da5174e",
+      "title": "Sword and Shield",
+      "subtitle": "Cast with every blow",
+      "description": [
+        "It hits twice, once with steel and once with a sentence.",
+        "",
+        "The &eEnchanter's Sword&r casts its spell on whatever it hits, before the blow lands. The &eEnchanter's Shield&r gives you mana and stronger spells when you block, and repairs itself with your mana.",
+        "",
+        "&cThey need a diamond sword and a normal shield, which you cannot craft here.&r Look in End Cities, in chests and with villagers."
+      ],
+      "x": 13.5,
+      "y": 8.5,
+      "dependencies": [
+        "22b359510a031fa1"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1ef715391c2223c2",
+          "type": "item",
+          "item": "ars_nouveau:enchanters_sword"
+        },
+        {
+          "id": "3c8a43ffa31a3064",
+          "type": "item",
+          "item": "ars_nouveau:enchanters_shield"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "18693049a1e3546e",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "5588c156593ba9a4",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "7eeb81a652eb4e4d",
+      "title": "Bow and Crossbow",
+      "subtitle": "A spell on the arrow",
+      "description": [
+        "Ballistics, extended by one variable that the archive cannot measure.",
+        "",
+        "A gold block, a Source Gem Block and a Manipulation Essence turn a bow into the &eEnchanter's Bow&r and a crossbow into the &eEnchanter's Crossbow&r. Every arrow then carries your spell.",
+        "",
+        "Skeletons drop bows and pillagers crossbows, because you cannot craft either here. The bow pays for the spell when you shoot, the crossbow when you load it."
+      ],
+      "x": 15,
+      "y": 8.5,
+      "dependencies": [
+        "22b359510a031fa1"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "51f7322d862d6b31",
+          "type": "item",
+          "item": "ars_nouveau:spell_bow"
+        },
+        {
+          "id": "6c0a55feec1f4821",
+          "type": "item",
+          "item": "ars_nouveau:spell_crossbow"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7c9eab8753bce64f",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "79a2cbb266a0e81c",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "5356496f186d8ad4",
+      "title": "Augment Arrows",
+      "subtitle": "Stronger, further, more",
+      "description": [
+        "The arrow knows the end of the sentence before the spell does.",
+        "",
+        "Put an arrow into the Imbuement Chamber, with a Source Gem, an Air Essence and a third item on the pedestals. A diamond makes &eAmplify&r, a Wilden Spike &ePierce&r and a Wilden Horn &eSplit&r.",
+        "",
+        "Shot from an Enchanter's Bow or Crossbow, the arrow adds this augment to your spell, without extra mana."
+      ],
+      "x": 15,
+      "y": 10,
+      "dependencies": [
+        "7eeb81a652eb4e4d"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "209fb887c11a8a05",
+          "type": "item",
+          "item": "ars_nouveau:amplify_arrow"
+        },
+        {
+          "id": "1a1347cfb180de68",
+          "type": "item",
+          "item": "ars_nouveau:pierce_arrow"
+        },
+        {
+          "id": "1ff29a9291bb7f35",
+          "type": "item",
+          "item": "ars_nouveau:split_arrow"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "61dc965a1364c062",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "3bbfa5d7d93348b3",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "1e0374ceac3ad439",
+      "title": "Enchanter's Mirror",
+      "subtitle": "A spell for yourself",
+      "description": [
+        "You look into it and feel better. The archive also knows mirrors with the opposite effect.",
+        "",
+        "Glass, Archwood logs, gold and two Manipulation Essences around a Source Gem Block make the &eEnchanter's Mirror&r. It casts its spell on you.",
+        "",
+        "Such spells cost less here and last longer. Heal with an Amplify behind it belongs in every pocket."
+      ],
+      "x": 13.25,
+      "y": 10,
+      "dependencies": [
+        "651577b5fd14f242"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "544f8f7ee16d89a6",
+          "type": "item",
+          "item": "ars_nouveau:enchanters_mirror"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3dfe8678228d7f19",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "7efd609b4adf1895",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "41d3dd529d224aae",
+      "title": "Enchanter's Fishing Rod",
+      "subtitle": "Fish, among other things",
+      "description": [
+        "The fish on this planet have done nothing to deserve this.",
+        "",
+        "Two gold blocks and two Source Gem Blocks turn a fishing rod into the &eEnchanter's Fishing Rod&r. It catches fish as before.",
+        "",
+        "If a creature is on the hook instead, your spell reaches it over the line. Write it at the Scribe's Table without a form."
+      ],
+      "x": 12.5,
+      "y": 11.5,
+      "dependencies": [
+        "651577b5fd14f242"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "38f636ed1d7e32a1",
+          "type": "item",
+          "item": "ars_nouveau:enchanters_fishing_rod"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7f02e9712e621166",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "769cadcba39cc24d",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "616cac094363b8f3",
+      "title": "Focus of Block Shaping",
+      "subtitle": "Throw the landscape",
+      "description": [
+        "With this, a hill becomes ammunition. The archive has moved the lander's remains out of range.",
+        "",
+        "A Manipulation Essence, a piston, slime, gold and a diamond make the &eFocus of Block Shaping&r. Blocks that you move with a spell now hurt what they hit.",
+        "",
+        "The rest of the spell also acts on the moved or changed block. Conjure Mageblock, Launch, Delay and Knockback throw your first stone."
+      ],
+      "x": 14,
+      "y": 6.25,
+      "dependencies": [
+        "2b41b0865c4b89b7"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "65ee48ede285ef5a",
+          "type": "item",
+          "item": "ars_nouveau:shapers_focus"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "450e564c4f372532",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "5710509181839b93",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "741e5d6d1ee7188e",
+      "title": "Focus of Summoning",
+      "subtitle": "Better company",
+      "description": [
+        "The parts of the thing you defeated, set in gold. Its relatives now listen to you.",
+        "",
+        "A Wilden Tribute, a horn, a spike, a wing, a gold ingot and a Source Gem Block make the &eFocus of Summoning&r. Creatures you call with spells stay longer and are faster and stronger.",
+        "",
+        "Spells you cast on yourself also reach your creatures. You need the first Tribute for your Archmage Spell Book, so this is a reason to fight the Chimera again."
+      ],
+      "x": 14,
+      "y": 4.25,
+      "dependencies": [
+        "34e97916b553254c"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "64bd93b85c78cc78",
+          "type": "item",
+          "item": "ars_nouveau:summon_focus"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "54d69fbc1f59d6c5",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "713ea4fc8035cfa7",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "123d33fd587f6a3b",
+      "title": "Ritual Brazier Relay",
+      "subtitle": "The same ritual, elsewhere",
+      "description": [
+        "The fire burns here and works over there. The archive has given up asking about the cable.",
+        "",
+        "Three Manipulation Essences turn a Ritual Brazier into a &eRitual Brazier Relay&r. Use the Dominion Wand on your brazier and then on the relay.",
+        "",
+        "The ritual now acts around the relay, while the Source is taken at the brazier. One relay can serve several braziers."
+      ],
+      "x": 9,
+      "y": 3,
+      "dependencies": [
+        "2cb8cacf6b8bcb55"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4fd6123e2723fec4",
+          "type": "item",
+          "item": "ars_nouveau:brazier_relay"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2f8d703c29cec6b7",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "38777de0b73ff8d3",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "41da0e25fc5eebf0",
+      "title": "Sun, Night and Weather",
+      "subtitle": "The first tablets",
+      "description": [
+        "The weather report of this planet has a new author. The archive has recorded the change.",
+        "",
+        "Every tablet is crafted from an Archwood log and a few items. &eSunrise&r makes it day, &eMoonfall&r makes it night, and &eCloudshaping&r clears the sky.",
+        "",
+        "Add gunpowder to Cloudshaping for rain or a lapis block for a storm. Moonfall needs a Wilden Wing, the other two do not. Start with those, before you try a dangerous ritual."
+      ],
+      "x": 16,
+      "y": 6.5,
+      "dependencies": [
+        "2cb8cacf6b8bcb55"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3da9cbd898206769",
+          "type": "item",
+          "item": "ars_nouveau:ritual_sunrise"
+        },
+        {
+          "id": "599d87bb88e7ea1b",
+          "type": "item",
+          "item": "ars_nouveau:ritual_moonfall"
+        },
+        {
+          "id": "15414ed90f8198b9",
+          "type": "item",
+          "item": "ars_nouveau:ritual_cloudshaping"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6fce8b01f2109029",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "58815de6c56fa916",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "5accccbbaf6ac8b2",
+      "title": "Rituals for the Farm",
+      "subtitle": "Grow, harvest, breed",
+      "description": [
+        "A farmer, a vet and a tractor in four tablets. The seed store has asked for copies.",
+        "",
+        "&eOvergrowth&r makes everything around it grow, &eHarvest&r brings in ripe crops and puts them into a chest beside the brazier. &eFertility&r lets animals breed, and &eSummon Animals&r calls some that live in your area.",
+        "",
+        "The first three run as long as there is Source. Put a full jar beside them."
+      ],
+      "x": 18.5,
+      "y": 2,
+      "dependencies": [
+        "41da0e25fc5eebf0"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7fa3b78aad5bb69a",
+          "type": "item",
+          "item": "ars_nouveau:ritual_overgrowth"
+        },
+        {
+          "id": "12d814be9d9b4286",
+          "type": "item",
+          "item": "ars_nouveau:ritual_harvest"
+        },
+        {
+          "id": "3bb5db5d7f08f643",
+          "type": "item",
+          "item": "ars_nouveau:ritual_fertility"
+        },
+        {
+          "id": "6c08bbba9c5192f8",
+          "type": "item",
+          "item": "ars_nouveau:ritual_animal_summon"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2b90405f05a2d004",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "3ef537c48ec2debf",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "19acfa371b83dfcb",
+      "title": "Rituals for the Land",
+      "subtitle": "A garden or an island",
+      "description": [
+        "Terraforming was planned for a crew of four hundred and eighty years. This takes a bowl and a log.",
+        "",
+        "&eFlowering&r covers the ground with flowers, and &eForestation&r plants trees. The two &eConjure Island&r tablets build new ground out of nothing, green or sandy, and change the biome as well.",
+        "",
+        "Throw in Source Gems before you start: each makes the area one block wider."
+      ],
+      "x": 18.5,
+      "y": 3.5,
+      "dependencies": [
+        "41da0e25fc5eebf0"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "677137e475979df8",
+          "type": "item",
+          "item": "ars_nouveau:ritual_flowering"
+        },
+        {
+          "id": "51c04555516cedc9",
+          "type": "item",
+          "item": "ars_nouveau:ritual_forestation"
+        },
+        {
+          "id": "5f5fdd6a15af94a4",
+          "type": "item",
+          "item": "ars_nouveau:ritual_conjure_island_plains"
+        },
+        {
+          "id": "3ed892ac3aa694a5",
+          "type": "item",
+          "item": "ars_nouveau:ritual_conjure_island_desert"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3590be8cbfd32bcc",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "73bc07abcdcba9b0",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "4f8da9cf9ff7c90a",
+      "title": "Rituals of Protection",
+      "subtitle": "A quiet night",
+      "description": [
+        "For the first time since the landing, the archive has a night without an incident to report.",
+        "",
+        "&eSanctuary&r stops monsters from appearing within 32 blocks. Rotten flesh makes the area larger, up to 128 blocks. &eRestoration&r heals everyone nearby and cures zombie villagers.",
+        "",
+        "Sanctuary costs a little Source each minute. One full jar beside it guards your base for a long time."
+      ],
+      "x": 18.5,
+      "y": 5,
+      "dependencies": [
+        "41da0e25fc5eebf0"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7f893b8fb4fd143a",
+          "type": "item",
+          "item": "ars_nouveau:ritual_sanctuary"
+        },
+        {
+          "id": "736e5b371d965867",
+          "type": "item",
+          "item": "ars_nouveau:ritual_restoration"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2a3a172792afadfd",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "7c4b4b2b50eea4a3",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "382e1edd797c2624",
+      "title": "Ritual of Awakening",
+      "subtitle": "Stone and wood stand up",
+      "description": [
+        "You wake up things that were never asleep before. The archive would like to know what they remember.",
+        "",
+        "&eAwakening&r needs a sapling of each Archwood colour, a green log and four Source Gems. Near an Archwood tree it creates a &eWeald Walker&r, which guards the place you show it with the Dominion Wand.",
+        "",
+        "Near Budding Amethyst it wakes an &eAmethyst Golem&r, and with books and quills added to the brazier it calls &eBookwyrms&r."
+      ],
+      "x": 18.5,
+      "y": 6.5,
+      "dependencies": [
+        "41da0e25fc5eebf0"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1a95348dc6b036b7",
+          "type": "item",
+          "item": "ars_nouveau:ritual_awakening"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3e8b20d8e36dbdc3",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "1bb0d259a1c6d929",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "2014ef4740632b16",
+      "title": "Amethyst Golem",
+      "subtitle": "A gardener for crystals",
+      "description": [
+        "It is made of what it tends. The archive leaves the question open whether that is love or trade.",
+        "",
+        "Perform the Ritual of Awakening beside Budding Amethyst to get the &eAmethyst Golem Charm&r. Use it on a block and set the golem's home with the Dominion Wand.",
+        "",
+        "It makes the crystals grow faster, harvests them and turns Amethyst Blocks into budding ones. That is a steady supply for Source Gems."
+      ],
+      "x": 20.5,
+      "y": 5.75,
+      "dependencies": [
+        "382e1edd797c2624"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2d22be9ef341e816",
+          "type": "item",
+          "item": "ars_nouveau:amethyst_golem_charm"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7f97c3b8fca6bf6d",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "59df230b421decfd",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "464a69b653c7ed03",
+      "title": "Bookwyrm",
+      "subtitle": "A librarian with wings",
+      "description": [
+        "It lives between books and puts everything back where it belongs. The archive asks for this colleague to stay.",
+        "",
+        "Throw books and quills into the brazier before you start the Ritual of Awakening. You get a &eBookwyrm Charm&r for them.",
+        "",
+        "Use the charm on a Storage Lectern. Each Bookwyrm lets it manage more chests."
+      ],
+      "x": 20.5,
+      "y": 7.25,
+      "dependencies": [
+        "382e1edd797c2624"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "155c1bf2b3dc4707",
+          "type": "item",
+          "item": "ars_nouveau:bookwyrm_charm"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "634787f3faf03f7a",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "7d7ee3345488b38b",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "1d3aab61af8ea282",
+      "title": "Ritual of Binding",
+      "subtitle": "A friend in a script",
+      "description": [
+        "A contract in which one side has wings. The archive has read it and found no small print.",
+        "",
+        "Blank Parchment, an ender pearl, three Source Gems and a purple Archwood log make the tablet of &eBinding&r. Light it near one of the magical helpers, and it becomes a &eBound Script&r.",
+        "",
+        "Start with a Starbuncle. The wild one or your own is used up, so do not take your best worker."
+      ],
+      "x": 18.5,
+      "y": 8,
+      "dependencies": [
+        "41da0e25fc5eebf0"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "79b44678cdc2879f",
+          "type": "item",
+          "item": "ars_nouveau:ritual_binding"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7d4139b43c5ae77d",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "17c2585877888d1d",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "4c88f717072765ab",
+      "title": "Familiars",
+      "subtitle": "Somebody walks beside you",
+      "description": [
+        "The personnel record says: crew, one. The archive is considering a second line.",
+        "",
+        "Use a Bound Script to learn it, then call the &eFamiliar&r from your spell book. The Starbuncle makes you faster, the Bookwyrm gathers things for you, and the Wixie extends potions. The Drygmy brings more loot, the Whirlisprig makes earth spells cheaper, and the Golem holds you upright.",
+        "",
+        "Only one can follow you at a time, and it occupies a part of your mana. Keep each script in your inventory for a moment before you use it, so that this entry can count it."
+      ],
+      "x": 20.5,
+      "y": 8.75,
+      "dependencies": [
+        "1d3aab61af8ea282"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "503f432935604b33",
+          "type": "item",
+          "item": "ars_nouveau:familiar_starbuncle"
+        },
+        {
+          "id": "596e4dd9575bd95a",
+          "type": "item",
+          "item": "ars_nouveau:familiar_whirlisprig"
+        },
+        {
+          "id": "4777944212d010e5",
+          "type": "item",
+          "item": "ars_nouveau:familiar_drygmy"
+        },
+        {
+          "id": "1c4cf6d8053892ca",
+          "type": "item",
+          "item": "ars_nouveau:familiar_wixie"
+        },
+        {
+          "id": "1221a0a53b7bf5c9",
+          "type": "item",
+          "item": "ars_nouveau:familiar_bookwyrm"
+        },
+        {
+          "id": "2c6f7426004ef00e",
+          "type": "item",
+          "item": "ars_nouveau:familiar_amethyst_golem"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5d3b2d472dcd76b6",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "77f36b30a1fb905f",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "49f1cc3c96b34709",
+      "title": "Containment Jar",
+      "subtitle": "A creature in a glass",
+      "description": [
+        "It fits in, although it is larger than the jar. The archive has closed the calculation without a result.",
+        "",
+        "Glass and Archwood slabs make the &eContainment Jar&r. Place it within three blocks of the brazier and light the tablet of &eContainment&r with a creature close by.",
+        "",
+        "The creature goes on living in there: a chicken lays eggs, and a Drygmy counts it as an animal nearby. Cast Dispel on the jar to let it out."
+      ],
+      "x": 18.5,
+      "y": 9.5,
+      "dependencies": [
+        "41da0e25fc5eebf0"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "22132c00ed1a19df",
+          "type": "item",
+          "item": "ars_nouveau:mob_jar"
+        },
+        {
+          "id": "606aaf04ddb89965",
+          "type": "item",
+          "item": "ars_nouveau:ritual_containment"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1c0fd4e66a24dbc0",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "507d766ae7800631",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "4a0e4dc916b7b4d1",
+      "title": "Planarium",
+      "subtitle": "A room inside a jar",
+      "description": [
+        "The ship was also a small world in a shell. The archive finds this one easier to clean.",
+        "",
+        "A Containment Jar, a Stabilized Warp Scroll, a Conjuration Essence and a diamond make the &ePlanarium&r. Give it a name on an anvil, then sneak and use it to step inside.",
+        "",
+        "What you build in there can be seen from outside. To leave, break any part of the wall."
+      ],
+      "x": 20.5,
+      "y": 10.25,
+      "dependencies": [
+        "49f1cc3c96b34709"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7802a08466c65bb5",
+          "type": "item",
+          "item": "ars_nouveau:planarium"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5db0e4c357f345ee",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "36330f09920fdf72",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "5d97a2048b17a25f",
+      "title": "Rituals of Travel",
+      "subtitle": "Up, down and away",
+      "description": [
+        "One tablet lifts you, one pulls you down, and one asks where to. The archive suggests reading the label.",
+        "",
+        "&eFlight&r lets everyone nearby fly freely for a short time and renews it while you stay close. &eGravity&r holds everyone on the ground, which also stops flying monsters.",
+        "",
+        "&eWarping&r takes a written Warp Scroll and moves everybody around the brazier to that place."
+      ],
+      "x": 16.5,
+      "y": 8.25,
+      "dependencies": [
+        "41da0e25fc5eebf0"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1e5fcbafdaa562e2",
+          "type": "item",
+          "item": "ars_nouveau:ritual_flight"
+        },
+        {
+          "id": "50af47f001a114f4",
+          "type": "item",
+          "item": "ars_nouveau:ritual_gravity"
+        },
+        {
+          "id": "5c5724e4c45d1281",
+          "type": "item",
+          "item": "ars_nouveau:ritual_warping"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1646abead844d236",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "7834dfbb716df5a9",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "372fe00f42801300",
+      "title": "Rituals of the Deep",
+      "subtitle": "Look first, then dig",
+      "description": [
+        "Geologists used to need years for this. They also needed fewer spider eyes.",
+        "",
+        "Throw a block of the kind you seek into the brazier and light &eScrying&r: for a while you see all such blocks through the stone. White means very close, blue means far.",
+        "",
+        "&eBurrowing&r digs four shafts down to the bedrock and drops everything it finds. Do not stand in the way."
+      ],
+      "x": 16.5,
+      "y": 9.75,
+      "dependencies": [
+        "5d97a2048b17a25f"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "48898cb12878d652",
+          "type": "item",
+          "item": "ars_nouveau:ritual_scrying"
+        },
+        {
+          "id": "1592a3400edb1838",
+          "type": "item",
+          "item": "ars_nouveau:ritual_burrowing"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "511d5239c08078ed",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "124f3a167d9bdfc6",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "1158aa386743ba2a",
+      "title": "Rituals of Battle",
+      "subtitle": "Trouble on request",
+      "description": [
+        "The archive advises against both of these. It has written them down all the same.",
+        "",
+        "&eDisintegration&r destroys the monsters around it and turns them into &eExperience Gems&r, worth twice the usual experience. They drop nothing else.",
+        "",
+        "&eChallenge&r calls a raid onto a village. &cMake sure you can defend it.&r An emerald makes the raid harder, and the Totem of Undying for your Archmage Spell Book may be among the loot."
+      ],
+      "x": 16.5,
+      "y": 11.25,
+      "dependencies": [
+        "372fe00f42801300"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2a7f43e50bb9f09e",
+          "type": "item",
+          "item": "ars_nouveau:ritual_disintegration"
+        },
+        {
+          "id": "6405ca4122e43230",
+          "type": "item",
+          "item": "ars_nouveau:greater_experience_gem"
+        },
+        {
+          "id": "37f7cd6033efc4fd",
+          "type": "item",
+          "item": "ars_nouveau:ritual_challenge"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2afdea37622eb25e",
+          "type": "xp",
+          "xp": 60
+        },
+        {
+          "id": "18a134c7d0d1ba1f",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "images": []
+}

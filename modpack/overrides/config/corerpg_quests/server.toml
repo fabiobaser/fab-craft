@@ -1,0 +1,43 @@
+# Core RPG - Quests Engine: server settings.
+# The quest book itself lives in config/corerpg_quests/book/.
+
+[teams]
+# Allow players to create and join parties.
+parties_enabled = true
+# Maximum members in a party; 0 means no limit. (0 to 1000)
+max_party_size = 0
+
+[quests]
+# Permission level needed to enter quest editing mode. (0 to 4)
+editor_permission_level = 2
+# Write every quest completion to the server log.
+log_completions = false
+
+[vein_mining]
+# Enable vein mining (hold the vein mining key while breaking a block).
+enabled = false
+# Most blocks broken by one vein mine. (1 to 8192)
+max_blocks = 64
+# Hunger exhaustion added for each extra block (vanilla adds 0.005 per block). (0.0 to 10.0)
+exhaustion_per_block = 0.025
+# Experience points spent for each extra block. (0 to 1000)
+xp_points_per_block = 0
+# Only vein mine while holding a tool (an item that takes damage).
+require_tool = false
+# Only vein mine blocks the held item can harvest (blocks that need a pickaxe need one).
+require_correct_tool = true
+# Ticks to wait between vein mines. (0 to 72000)
+cooldown_ticks = 0
+# Stop before the held tool would break.
+prevent_tool_break = true
+# Drop everything at the first block instead of scattering it.
+gather_drops = true
+# Blocks that share one of these block tags count as the same block when vein mining.
+# A trailing /* matches every sub-tag (c:ores/* puts iron and deepslate iron ore together).
+merge_tags = ["c:ores/*", "minecraft:logs", "minecraft:base_stone_overworld", "minecraft:base_stone_nether", "c:cobblestones/*"]
+# With the key held, right-clicking a ripe crop harvests and replants the connected field.
+right_click_harvest = true
+# Right-clicking a ripe crop (without the key) harvests and replants it.
+single_crop_harvest = false
+# With the key held, axes strip, shovels flatten and hoes till the connected area.
+right_click_tools = true

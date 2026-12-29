@@ -1,0 +1,1003 @@
+{
+  "id": "stage_2_bronze",
+  "title": "Stage 2: Bronze",
+  "icon": "fabcore:foundry",
+  "group": "1dfb26784c8484f1",
+  "quests": [
+    {
+      "id": "1e4d7f0882be5fd9",
+      "title": "Bronze",
+      "icon": "ftbmaterials:bronze_ingot",
+      "subtitle": "The second tech stage",
+      "description": [
+        "Bronze is copper with some tin, and harder than both. It is the first material on this road that nature does not offer. Tin is found by washing gravel: the &eWashing Trommel&r sorts tin chunks out of gravel, and the &eJig Table&r cleans them into clusters.",
+        "",
+        "The &eSmelting Pit&r melts copper and tin, the &eCrucible Furnace&r mixes them into molten bronze, and the &6Foundry&r, the gate machine of this stage, casts the metals in clay moulds.",
+        "",
+        "The furnaces burn charcoal. They work faster with Compressed Air, but they also work without it.",
+        "",
+        "{\"text\":\"» Guide: Bronze\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/bronze.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "dependencies": [
+        "31d8d1f82c135d02"
+      ],
+      "tasks": [
+        {
+          "id": "6af2767fe9993416",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7efb6d4a73cc4f03",
+          "type": "item",
+          "item": "minecraft:charcoal",
+          "count": 16
+        },
+        {
+          "id": "75435895a5105462",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "562eec31d16c0541",
+      "subtitle": "Gravel → tin chunks",
+      "description": [
+        "Our ancestors carried tin across half a continent. You are standing on gravel that contains some.",
+        "",
+        "The Washing Trommel washes gravel and sorts tin out of it. It is 3 × 2 × 2 blocks: a bottom layer of 6 Copper-Bound Planks with the controller in the middle of the front row, and the rotation input at the front left corner of the top layer. The other blocks of the top layer may be anything.",
+        "",
+        "Connect Create rotation to the rotation input from the side.",
+        "",
+        "Keep a shovel and a few stacks of gravel ready.",
+        "",
+        "{\"text\":\"» Guide: Washing Trommel\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/washing_trommel.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2.5,
+      "y": -2,
+      "dependencies": [
+        "1e4d7f0882be5fd9"
+      ],
+      "tasks": [
+        {
+          "id": "2837e6a1d9e52f41",
+          "type": "item",
+          "item": "fabcore:washing_trommel"
+        },
+        {
+          "id": "023e9aeec487e9f2",
+          "type": "advancement",
+          "title": "Build the Washing Trommel",
+          "advancement": "fabcore:machine/washing_trommel"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1d407685ef79c65c",
+          "type": "item",
+          "item": "minecraft:gravel",
+          "count": 32
+        },
+        {
+          "id": "3b4097e2a17c82e5",
+          "type": "fabcore:coins",
+          "coins": 16
+        },
+        {
+          "id": "30276a3dd6ab714e",
+          "type": "item",
+          "item": "mob_loot_bags:commonlootbag"
+        }
+      ]
+    },
+    {
+      "id": "2fd7125cc51fc653",
+      "subtitle": "Washing Trommel: gravel → tin",
+      "description": [
+        "Three times out of four there is no tin in it. The archive advises against counting.",
+        "",
+        "Gravel and 100 mB of water give sand, a 25 % chance of a &eTin Chunk&r and a 15 % chance of flint, in 5 seconds.",
+        "",
+        "Let the trommel run while you do something else. Collect the sand and flint too, because Fire Clay needs sand.",
+        "",
+        "{\"text\":\"» Guide: Bronze\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/bronze.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 5,
+      "y": -2,
+      "dependencies": [
+        "562eec31d16c0541"
+      ],
+      "tasks": [
+        {
+          "id": "0636ae147447316f",
+          "type": "item",
+          "item": "ftbmaterials:tin_chunk",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "22e22c7735b10295",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "3abc4492e89c8cbc",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "1634e83f7401c1c9",
+      "subtitle": "Tin chunks → tin clusters",
+      "description": [
+        "Shake ore in water, and the heavy pieces sink to the bottom. Mines have sorted ore this way for centuries.",
+        "",
+        "The Jig Table shakes tin chunks in water and cleans them into clusters. It is 2 × 2 × 1 blocks: the controller at the bottom right, Copper-Bound Planks at the bottom left and top right, and the rotation input at the top left. It turns with Create rotation.",
+        "",
+        "{\"text\":\"» Guide: Jig Table\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/jig_table.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 7.5,
+      "y": -2,
+      "dependencies": [
+        "2fd7125cc51fc653"
+      ],
+      "tasks": [
+        {
+          "id": "71b263d719a277b6",
+          "type": "item",
+          "item": "fabcore:jig_table"
+        },
+        {
+          "id": "329d6c3f19af26aa",
+          "type": "advancement",
+          "title": "Build the Jig Table",
+          "advancement": "fabcore:machine/jig_table"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0d1a1f8457c83949",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "15f19959543dff27",
+          "type": "fabcore:coins",
+          "coins": 16
+        },
+        {
+          "id": "7cafddd5604ad365",
+          "type": "item",
+          "item": "mob_loot_bags:commonlootbag"
+        }
+      ]
+    },
+    {
+      "id": "64c648b7f5c3deb4",
+      "subtitle": "Jig Table: chunk → cluster",
+      "description": [
+        "What is left after shaking is tin that a fire can use.",
+        "",
+        "A tin chunk and 100 mB of water give a &eTin Cluster&r in 4 seconds, and a 20 % chance of gravel back.",
+        "",
+        "One part of tin goes with three parts of copper, so you need far less of it. Next, build the Smelting Pit.",
+        "",
+        "{\"text\":\"» Guide: Bronze\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/bronze.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10,
+      "y": -2,
+      "dependencies": [
+        "1634e83f7401c1c9"
+      ],
+      "tasks": [
+        {
+          "id": "38ed53688bedb458",
+          "type": "item",
+          "item": "ftbmaterials:tin_cluster",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "07e4deb610099abe",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "322e3cdd476bbcb7",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "1d5997eefd1f890b",
+      "subtitle": "Clusters → molten metal",
+      "description": [
+        "Until now you made metal hot. From here on you make it liquid, and it will go where you pour it.",
+        "",
+        "The Smelting Pit melts copper and tin. It is 3 × 2 × 3 blocks of Fire Bricks; the middle block of the top layer may be anything. The controller goes in the middle of the front bottom row.",
+        "",
+        "A cluster or an ingot melts into 144 mB of molten metal. A cluster takes 10 seconds, or 6 with 50 mB of Compressed Air.",
+        "",
+        "Melt copper and tin separately. The Crucible Furnace mixes them.",
+        "",
+        "{\"text\":\"» Guide: Smelting Pit\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/smelting_pit.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 12.5,
+      "y": -2,
+      "dependencies": [
+        "64c648b7f5c3deb4"
+      ],
+      "tasks": [
+        {
+          "id": "1ff59754f82876a3",
+          "type": "item",
+          "item": "fabcore:smelting_pit"
+        },
+        {
+          "id": "61a8153dfd1c60ad",
+          "type": "advancement",
+          "title": "Build the Smelting Pit",
+          "advancement": "fabcore:machine/smelting_pit"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "439176420bf3603d",
+          "type": "item",
+          "item": "minecraft:charcoal",
+          "count": 16
+        },
+        {
+          "id": "1f97be7a93814df0",
+          "type": "fabcore:coins",
+          "coins": 16
+        },
+        {
+          "id": "5ad040058558246f",
+          "type": "item",
+          "item": "mob_loot_bags:commonlootbag"
+        }
+      ]
+    },
+    {
+      "id": "4f64106cf9027b4c",
+      "subtitle": "Copper + tin → bronze",
+      "description": [
+        "Two soft metals melted together give a hard one. It took our ancestors a long time to believe it.",
+        "",
+        "The Crucible Furnace mixes molten copper and tin into molten bronze: 108 mB of copper and 36 mB of tin give 144 mB of bronze in 5 seconds.",
+        "",
+        "It is 3 × 3 × 3 blocks of Fire Bricks; the centre and the middle block of the top layer may be anything.",
+        "",
+        "Next you need something to pour the bronze into: a mould and the Foundry.",
+        "",
+        "{\"text\":\"» Guide: Crucible Furnace\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/crucible_furnace.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 15,
+      "y": -2,
+      "dependencies": [
+        "1d5997eefd1f890b"
+      ],
+      "tasks": [
+        {
+          "id": "0d777a75205ec463",
+          "type": "item",
+          "item": "fabcore:crucible_furnace"
+        },
+        {
+          "id": "748648b57260f825",
+          "type": "advancement",
+          "title": "Build the Crucible Furnace",
+          "advancement": "fabcore:machine/crucible_furnace"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2586da3a80326b89",
+          "type": "item",
+          "item": "minecraft:charcoal",
+          "count": 16
+        },
+        {
+          "id": "1df8d65bf4b295a8",
+          "type": "fabcore:coins",
+          "coins": 16
+        },
+        {
+          "id": "5d65f10ee9c1f0bb",
+          "type": "item",
+          "item": "mob_loot_bags:commonlootbag"
+        }
+      ]
+    },
+    {
+      "id": "51188a2aaddd90ed",
+      "subtitle": "Five Fire Clay",
+      "description": [
+        "Metal takes the shape of whatever it is poured into. Decide on the shape first.",
+        "",
+        "The Foundry casts metal in clay moulds. Form five Fire Clay into an &eUnfired Ingot Mould&r.",
+        "",
+        "One Ingot Mould is enough to begin with. Fire it in the Clay Kiln.",
+        "",
+        "{\"text\":\"» Guide: Materials and Blocks\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:materials.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2.5,
+      "dependencies": [
+        "1e4d7f0882be5fd9"
+      ],
+      "tasks": [
+        {
+          "id": "05d9fcbd43f813f4",
+          "type": "item",
+          "item": "fabcore:unfired_ingot_mould"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "52eb484dca6e4d4a",
+          "type": "item",
+          "item": "minecraft:clay_ball",
+          "count": 16
+        },
+        {
+          "id": "549f39c4a6ee66a7",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "4b2d47e28756394d",
+      "subtitle": "Fire it in the Clay Kiln",
+      "description": [
+        "Fired clay survives molten bronze. Unfired clay turns it into a puddle with regrets.",
+        "",
+        "Fire the mould in the Clay Kiln (10 seconds). Moulds do not wear out.",
+        "",
+        "Put it into the Foundry as soon as that stands.",
+        "",
+        "{\"text\":\"» Guide: Materials and Blocks\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:materials.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 7.5,
+      "dependencies": [
+        "51188a2aaddd90ed"
+      ],
+      "tasks": [
+        {
+          "id": "2922611559c04459",
+          "type": "item",
+          "item": "fabcore:ingot_mould"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5cc3087367077dc6",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "33b4519eb04776cc",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "30fa724aa4dfd5b8",
+      "title": "More Moulds",
+      "icon": "fabcore:gear_mould",
+      "subtitle": "Plates, rods and gears",
+      "description": [
+        "A smith shapes one part after another. A mould makes the thousandth part as good as the first.",
+        "",
+        "The Foundry also casts plates (144 mB), rods (72 mB) and gears (576 mB). Make the unfired moulds from Fire Clay and fire them in the Clay Kiln.",
+        "",
+        "Make all three now. Plates, rods and gears go into almost everything that turns.",
+        "",
+        "{\"text\":\"» Guide: Materials and Blocks\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:materials.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 12,
+      "y": 2,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6181ca88d396a9e4",
+          "type": "item",
+          "item": "fabcore:plate_mould"
+        },
+        {
+          "id": "47bbf428e72d4151",
+          "type": "item",
+          "item": "fabcore:rod_mould"
+        },
+        {
+          "id": "3229958986dfc48d",
+          "type": "item",
+          "item": "fabcore:gear_mould"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2d9568715dd5638f",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "170e19ee259fde9d",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "32f5cf2015250d88",
+      "subtitle": "Gate machine of stage 2",
+      "description": [
+        "A hearth, a channel and a mould: with these you no longer find metal, you form it.",
+        "",
+        "The &6Foundry&r casts molten copper, tin and bronze into ingots, plates, rods and gears, in the mould you put in.",
+        "",
+        "It is 3 × 2 × 2 blocks: the hearth on the right of 4 Fire Bricks; the controller at the front bottom of the middle column with Fire Bricks behind it and behind the block above it; and 2 Copper-Bound Planks at the bottom of the left column.",
+        "",
+        "Building it opens &6Stage 3: Iron&r.",
+        "",
+        "{\"text\":\"» Guide: Foundry\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/foundry.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 15,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "4f64106cf9027b4c",
+        "4b2d47e28756394d"
+      ],
+      "tasks": [
+        {
+          "id": "57d72c25f02d9003",
+          "type": "item",
+          "item": "fabcore:foundry"
+        },
+        {
+          "id": "49b5d202dee4a1e3",
+          "type": "advancement",
+          "title": "Build the Foundry",
+          "advancement": "fabcore:machine/foundry"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0697698a083faa73",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "123228e857a2f503",
+          "type": "fabcore:coins",
+          "coins": 32
+        },
+        {
+          "id": "1b0934a412f9fe89",
+          "type": "item",
+          "item": "mob_loot_bags:commonlootbag"
+        },
+        {
+          "id": "53b6cc7c7049a7fe",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:commonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 20,
+              "minecraft:item_name": "{\"color\":\"#b9a98c\",\"translate\":\"item.fabcraft.loot_bag.gems_cracked\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2bd08fca21442fe8",
+      "subtitle": "Foundry: molten bronze → ingot",
+      "description": [
+        "An age was named after this metal. You have reached it with considerably fewer people.",
+        "",
+        "Cast 144 mB of molten bronze in the Ingot Mould: one &eBronze Ingot&r every 3 seconds.",
+        "",
+        "Four ingots bind four planks, and the Hammer Mill takes more than a dozen of them. Cast a good stock.",
+        "",
+        "{\"text\":\"» Guide: Bronze\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/bronze.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 17.5,
+      "dependencies": [
+        "32f5cf2015250d88"
+      ],
+      "tasks": [
+        {
+          "id": "0fdb57d277bd9833",
+          "type": "item",
+          "item": "ftbmaterials:bronze_ingot",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "05b235f9c6d7eaf7",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "39893a59519e7e80",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "758549b30fe0f31e",
+      "title": "Bronze Parts",
+      "icon": "ftbmaterials:bronze_gear",
+      "subtitle": "Cast the parts",
+      "description": [
+        "A machine is made of parts, and the parts have to look alike. The Foundry sees to that.",
+        "",
+        "With the other moulds the Foundry casts plates, rods and gears of copper, tin and bronze.",
+        "",
+        "Change the mould to change the part. A gear takes four ingots, so check your bronze first.",
+        "",
+        "{\"text\":\"» Guide: Foundry\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/foundry.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 19.5,
+      "y": 2,
+      "dependencies": [
+        "2bd08fca21442fe8"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "49ecafa58923841d",
+          "type": "item",
+          "item": "ftbmaterials:bronze_plate"
+        },
+        {
+          "id": "392658896db91dca",
+          "type": "item",
+          "item": "ftbmaterials:bronze_rod"
+        },
+        {
+          "id": "44e8453ef73c5ca5",
+          "type": "item",
+          "item": "ftbmaterials:bronze_gear"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "350c8b2712a67bde",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "5ce535d69aafccb6",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "240cc4704608e7f4",
+      "subtitle": "Building block of stage 3",
+      "description": [
+        "Copper held the first machines together. The hammer of the next stage would shake them apart.",
+        "",
+        "Four planks and four bronze ingots make four &eBronze-Bound Planks&r, the building block of the Hammer Mill, the gate machine of stage 3.",
+        "",
+        "Make enough for the Hammer Mill, then turn to iron.",
+        "",
+        "{\"text\":\"» Guide: Materials and Blocks\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:materials.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 19.5,
+      "y": -2,
+      "dependencies": [
+        "2bd08fca21442fe8"
+      ],
+      "tasks": [
+        {
+          "id": "466a319572635640",
+          "type": "item",
+          "item": "fabcore:bronze_bound_planks",
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "35803b1f2eedbc69",
+          "type": "item",
+          "item": "minecraft:oak_planks",
+          "count": 32
+        },
+        {
+          "id": "3a81c5b1b13ae005",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "1021d4bf6f184d99",
+      "subtitle": "Latex → raw rubber",
+      "description": [
+        "Rubber begins as the milky sap of a plant. Left alone, it sets by itself. The vat is there to leave it alone properly.",
+        "",
+        "The Coagulation Vat is 3 × 1 × 2 blocks of Copper-Bound Planks, with the controller in the middle of the front row. It needs neither fuel nor power, only time.",
+        "",
+        "Latex comes from the Rubber Dandelion. The chapter &eFab Crops&r shows how to breed one.",
+        "",
+        "{\"text\":\"» Guide: Coagulation Vat\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/coagulation_vat.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2.5,
+      "y": 2,
+      "dependencies": [
+        "1e4d7f0882be5fd9"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5dbb99bfe81615be",
+          "type": "item",
+          "item": "fabcore:coagulation_vat"
+        },
+        {
+          "id": "736ef2d08d1c8468",
+          "type": "advancement",
+          "title": "Build the Coagulation Vat",
+          "advancement": "fabcore:machine/coagulation_vat"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "52fc317350a4a9f1",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "39009be52673fea9",
+          "type": "fabcore:coins",
+          "coins": 16
+        },
+        {
+          "id": "38c01cec2c797469",
+          "type": "item",
+          "item": "mob_loot_bags:commonlootbag"
+        }
+      ]
+    },
+    {
+      "id": "7e88b2a7b7a34f20",
+      "subtitle": "Latex sets into rubber",
+      "description": [
+        "No other natural material bends, seals and springs back like this one. The settlers' crate did not include a spare.",
+        "",
+        "Four Latex set into one &eRaw Rubber&r in 30 seconds. Raw Rubber makes Create belts and the seals of the Boiler and the Blowing Engine of stage 4; there it is also mixed and vulcanized into real rubber.",
+        "",
+        "Start early and let the vat run all the time. The Boiler of stage 4 cannot be sealed without it.",
+        "",
+        "{\"text\":\"» Guide: Rubber\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/rubber.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 5,
+      "y": 2,
+      "dependencies": [
+        "35247f2599a76dd1",
+        "1021d4bf6f184d99"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "56da6a166f857050",
+          "type": "item",
+          "item": "fabcore:raw_rubber",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1fa8e1085ea5fe90",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "58a300289ed09893",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "4fcb537fef4c6586",
+      "subtitle": "A bucket of liquid metal",
+      "description": [
+        "Copper melts at 1,085 degrees. The archive asks you to carry the bucket with both hands.",
+        "",
+        "The Smelting Pit collects &eMolten Copper&r in its tank, 144 mB for every cluster or ingot. A full bucket takes seven of them.",
+        "",
+        "Bronze needs three parts of copper for each part of tin, so melt this one first and melt plenty.",
+        "",
+        "{\"text\":\"» Guide: Smelting Pit\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/smelting_pit.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 12.5,
+      "y": -3.5,
+      "dependencies": [
+        "1d5997eefd1f890b"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1ffd6ea9eec2f77d",
+          "type": "item",
+          "item": "fabcore:molten_copper_bucket"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "11db72294cad31bb",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "7b9d2dd784f5a36a",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "1898dceb1064e6b4",
+      "subtitle": "The easy one",
+      "description": [
+        "Tin melts so early that our ancestors did it over a camp fire. For once, the pit is more than you need.",
+        "",
+        "Melt tin clusters or ingots in the Smelting Pit for &eMolten Tin&r, 144 mB from each. Empty the copper out of the tank first.",
+        "",
+        "36 mB are enough for a whole ingot of bronze. One bucket goes a long way.",
+        "",
+        "{\"text\":\"» Guide: Smelting Pit\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/smelting_pit.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 14,
+      "y": -3.5,
+      "dependencies": [
+        "1d5997eefd1f890b"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6663811e9cb47471",
+          "type": "item",
+          "item": "fabcore:molten_tin_bucket"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1e5c24f0345af088",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "74fb287765428f64",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "4232418ec50f06dc",
+      "subtitle": "Three to one",
+      "description": [
+        "In this bucket, two metals have stopped being two. No tool you own will separate them again.",
+        "",
+        "The Crucible Furnace makes 144 mB of &eMolten Bronze&r from 108 mB of copper and 36 mB of tin.",
+        "",
+        "The Foundry casts it: an ingot or a plate takes 144 mB, a rod 72 mB and a gear 576 mB.",
+        "",
+        "{\"text\":\"» Guide: Crucible Furnace\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/crucible_furnace.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 16.5,
+      "y": -2,
+      "dependencies": [
+        "4f64106cf9027b4c"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "58ed9ae8f7fab4d1",
+          "type": "item",
+          "item": "fabcore:molten_bronze_bucket"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7ddf5ecab8e094f7",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "3dce6b0d19812a90",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "70f8b8bf3ef500f7",
+      "subtitle": "Four Fire Clay",
+      "description": [
+        "Press teeth into wet clay and count them. If the last one does not fit, start again.",
+        "",
+        "Four Fire Clay make an &eUnfired Gear Mould&r. Fire it in the Clay Kiln before you pour anything into it.",
+        "",
+        "Gears need the most bronze of all castings, but from here on nearly everything that turns has one inside.",
+        "",
+        "{\"text\":\"» Guide: Foundry\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/foundry.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 6.5,
+      "y": 1.5,
+      "dependencies": [
+        "51188a2aaddd90ed"
+      ],
+      "tasks": [
+        {
+          "id": "51685a839e821b1f",
+          "type": "item",
+          "item": "fabcore:unfired_gear_mould"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "188d2950524d780a",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "1a09022b4cbba931",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "3db5abc755a6f2ce",
+      "subtitle": "Six Fire Clay",
+      "description": [
+        "A flat hollow in a flat piece of clay. The archive has seen harder drawings.",
+        "",
+        "Six Fire Clay make an &eUnfired Plate Mould&r, the largest of the four. The Clay Kiln fires it in 10 seconds.",
+        "",
+        "A cast plate takes one ingot of metal, while the bench takes two. The clay pays for itself quickly.",
+        "",
+        "{\"text\":\"» Guide: Foundry\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/foundry.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 0.5,
+      "y": -1.5,
+      "dependencies": [
+        "51188a2aaddd90ed"
+      ],
+      "tasks": [
+        {
+          "id": "18248fc446163a37",
+          "type": "item",
+          "item": "fabcore:unfired_plate_mould"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3f65aab5523040f3",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "3d6bd005ec936b9d",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "1d6c2bec3bfd562d",
+      "subtitle": "Three Fire Clay",
+      "description": [
+        "A straight groove, open at the top. Even the third shift can do this one.",
+        "",
+        "Three Fire Clay make an &eUnfired Rod Mould&r. Fire it in the Clay Kiln like the others.",
+        "",
+        "A rod needs only 72 mB of metal, half an ingot. Cast rods here and save your File for the bolts.",
+        "",
+        "{\"text\":\"» Guide: Foundry\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/foundry.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 0.5,
+      "y": 1.5,
+      "dependencies": [
+        "51188a2aaddd90ed"
+      ],
+      "tasks": [
+        {
+          "id": "23c40e05b4ae2658",
+          "type": "item",
+          "item": "fabcore:unfired_rod_mould"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "72712475bef0571c",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "5ac9d7f8a621542a",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "6efd002a5f4682a7",
+      "subtitle": "More tin than gravel gives",
+      "description": [
+        "Tin also comes as a proper ore, if you are willing to dig. The archive did not mention it earlier because you had just learned to like gravel.",
+        "",
+        "Mekanism's tin ore grows in the rock of the Overworld. The Stamp Mill crushes each &eRaw Tin&r into a tin chunk, and the Jig Table and the Smelting Pit take it from there.",
+        "",
+        "Do not carry it to a furnace. A furnace no longer smelts raw metals of this kind.",
+        "",
+        "{\"text\":\"» Guide: Bronze\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/bronze.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": -0.5,
+      "y": -3,
+      "dependencies": [
+        "1e4d7f0882be5fd9"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "291f4ef8d132f64c",
+          "type": "item",
+          "item": "ftbmaterials:tin_raw_ore",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "776c2943692ecb09",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "5cdc0df5cecdbaec",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "468eaf74b13fc72c",
+      "quest": "31d8d1f82c135d02",
+      "x": -2
+    },
+    {
+      "id": "69ef4ee563535262",
+      "quest": "35247f2599a76dd1",
+      "x": 5,
+      "y": 4
+    }
+  ],
+  "images": []
+}

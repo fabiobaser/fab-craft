@@ -1,0 +1,35 @@
+# Core RPG - Quests Engine: client settings.
+
+[hud]
+# Show pinned quests on screen.
+tracker_enabled = true
+# Screen corner for the quest tracker. (top_left, top_right, bottom_left, bottom_right)
+tracker_corner = "top_left"
+# Size of the quest tracker. (0.5 to 2.0)
+tracker_scale = 1.0
+# Most pinned quests shown at once. (1 to 12)
+tracker_max_quests = 4
+# Pin quests automatically when they start.
+auto_pin = false
+
+[notifications]
+# Show toasts for completed quests, chapters and received rewards.
+toasts = true
+# Play sounds on quest completion.
+sounds = true
+
+[vein_mining]
+# Outline the blocks a vein mine would break.
+preview = true
+# Opacity of the outline. (0.05 to 1.0)
+preview_alpha = 0.75
+# Show the vein mining shape and block count next to the crosshair.
+overlay = true
+
+[quest_book]
+# Use the bundled Cinzel serif for titles; false keeps the Minecraft font everywhere.
+fancy_fonts = true
+# Reopen the quest book at the last chapter viewed.
+remember_chapter = true
+# List completed chapters in the chapter list.
+show_completed_chapters = true

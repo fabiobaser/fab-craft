@@ -1,0 +1,1827 @@
+{
+  "id": "fauna",
+  "title": "Fauna",
+  "icon": "bookofdragons:book_of_dragons",
+  "subtitle": [
+    "Everything here that breathes"
+  ],
+  "group": "79022b624e8d35ab",
+  "quests": [
+    {
+      "id": "7b42757ac8f6da89",
+      "title": "Fauna",
+      "icon": "bookofdragons:book_of_dragons",
+      "subtitle": "A catalogue with gaps",
+      "description": [
+        "Most of the animals here match the catalogue: deer, bears, whales, bees. The archive has no explanation for this. For the large flying ones it has no entry at all.",
+        "",
+        "The main line leads to the &6Book of Dragons&r, then to your first dragon and to a full book. The other branches cover animals, bees and fish. They are optional.",
+        "",
+        "&eNote:&r the information on dragons is not from the archive. It was reconstructed from sensor scans and may contain errors."
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "tasks": [
+        {
+          "id": "345624070eaeb988",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "214d63da75c19cd8",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 8
+        },
+        {
+          "id": "7aff19cb5cae1bdf",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "325704ff040fb9c4",
+      "title": "Viking Anvil",
+      "subtitle": "A job for a villager",
+      "description": [
+        "The scans show one trade in the villages that no old record lists: the &eHooligan&r. They work at a &eViking Anvil&r and know about dragons.",
+        "",
+        "If you find no Hooligan, make one. Craft the anvil from an iron block, an iron ingot and three logs, and place it near a villager without a job."
+      ],
+      "x": 2,
+      "y": -2,
+      "dependencies": [
+        "7b42757ac8f6da89"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "691e526eb70f7ac9",
+          "type": "item",
+          "item": "bookofdragons:viking_anvil"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "297c9b8639bf053e",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "5b6b09806920f961",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "2c015f63c05dd3c8",
+      "title": "Book of Dragons",
+      "subtitle": "One iron ingot",
+      "description": [
+        "Someone here has already done the work the archive could not. The book names a place called Berk. No chart in the archive shows it.",
+        "",
+        "You cannot craft the &6Book of Dragons&r. Buy it from a &eHooligan&r in a village for one iron ingot. A travelling &eHooligan Drifter&r sells it too.",
+        "",
+        "Keep it with you. The book fills itself with what you learn, and its &eDragon Rider's Manual&r lists every control."
+      ],
+      "x": 2,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "7b42757ac8f6da89"
+      ],
+      "tasks": [
+        {
+          "id": "1469bdee6a08f79a",
+          "type": "item",
+          "item": "bookofdragons:book_of_dragons"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2fa9944b4ae76cd5",
+          "type": "item",
+          "item": "minecraft:cod",
+          "count": 8
+        },
+        {
+          "id": "7f1708488003963f",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "300483cf0d11d3b8",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "rancher"
+                }
+              },
+              "minecraft:custom_model_data": 9,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.rancher_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "73945baf562a78d2",
+      "title": "First Sighting",
+      "subtitle": "Look, do not touch",
+      "description": [
+        "Large, warm, airborne. The sensors have reported it many times and were marked as faulty each time.",
+        "",
+        "Find a dragon and look at it. &eTerrible Terrors&r live on beaches, &eGronckles&r in hills and mountains, &eDeadly Nadders&r in forests and flower meadows.",
+        "",
+        "&cKeep your distance&r and put your weapon away. A wild dragon that bares its teeth means it."
+      ],
+      "x": 4,
+      "dependencies": [
+        "2c015f63c05dd3c8"
+      ],
+      "tasks": [
+        {
+          "id": "32dff0d4e4634714",
+          "type": "advancement",
+          "title": "First Sighting",
+          "advancement": "bookofdragons:we_have_dragons"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "23599a606c33cc59",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "3d0f67bdd2642ef2",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "7e841533a5b1ed67",
+      "title": "The First Fact",
+      "subtitle": "Watch and learn",
+      "description": [
+        "Observation is the oldest method of science, and it needs no power. Stay near a dragon and watch what it does, and the first fact appears in your book.",
+        "",
+        "Read the page of the species before you go closer. It is the best preparation for the next step."
+      ],
+      "x": 6,
+      "dependencies": [
+        "73945baf562a78d2"
+      ],
+      "tasks": [
+        {
+          "id": "5ab47125ae6bcc06",
+          "type": "advancement",
+          "title": "The First Fact",
+          "advancement": "bookofdragons:everything_we_know"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "11ca079d680a0f2c",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "544bfc5403f59482",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "634cff8e619f1b43",
+      "title": "Making Peace",
+      "subtitle": "Give it what it asks",
+      "description": [
+        "The scans suggest that these animals can be talked to, in a way. Look at a wild dragon to read what it asks of you, and then do exactly that.",
+        "",
+        "It may want you to come closer slowly, to share a meal, to touch it with an empty hand or to follow it. Each species has its own order of wishes.",
+        "",
+        "Bring the right food: a Gronckle likes mutton, a Terrible Terror cod, a Deadly Nadder raw chicken. Each species also has a food it refuses, so check the book."
+      ],
+      "x": 8,
+      "dependencies": [
+        "7e841533a5b1ed67"
+      ],
+      "tasks": [
+        {
+          "id": "307a578ca1a43030",
+          "type": "advancement",
+          "title": "Making Peace",
+          "advancement": "bookofdragons:sworn_you_had_teeth"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1a78119246d51222",
+          "type": "item",
+          "item": "minecraft:mutton",
+          "count": 8
+        },
+        {
+          "id": "59b2cb71d0bfe397",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "11f008054a4069d5",
+      "title": "Hold On",
+      "subtitle": "It will try to throw you off",
+      "description": [
+        "Your file lists no riding experience. For the large species, the last wish is a ride.",
+        "",
+        "When the dragon allows it, climb on with an empty hand and hold on until it stops bucking. If it throws you off, try again.",
+        "",
+        "Small ones such as the Terrible Terror skip this step."
+      ],
+      "x": 10,
+      "y": 1.5,
+      "dependencies": [
+        "634cff8e619f1b43"
+      ],
+      "tasks": [
+        {
+          "id": "54f635446a942899",
+          "type": "advancement",
+          "title": "Hold On",
+          "advancement": "bookofdragons:dragon_rider"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6ef4ca6d56510c42",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "152963d6d1ba1fbe",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "23a979d909dc4809",
+      "title": "Dragon Tamer",
+      "subtitle": "The first one stays",
+      "description": [
+        "When a dragon has received everything it asked for, it is yours. The archive has opened a new category for it.",
+        "",
+        "The &eGronckle&r is a good first choice: slow, strong and fond of company. Use the book on your dragon with shift and right-click to see its details.",
+        "",
+        "A tamed dragon with little health collapses and recovers. Its wounds need some days to mend."
+      ],
+      "x": 12,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "634cff8e619f1b43"
+      ],
+      "tasks": [
+        {
+          "id": "1a94f64209b6492b",
+          "type": "advancement",
+          "title": "Dragon Tamer",
+          "advancement": "bookofdragons:dragon_tamer"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5bd5fb6cb8ff908a",
+          "type": "item",
+          "item": "minecraft:saddle"
+        },
+        {
+          "id": "3a49d97aff62fc70",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "7b8bc4c195c48a58",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "rancher"
+                }
+              },
+              "minecraft:custom_model_data": 10,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.rancher_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "1da5a52d10838961",
+      "title": "Take Off",
+      "subtitle": "Off the ground again",
+      "description": [
+        "This is the first flight since the landing, and the first without instruments. Saddle your dragon, climb on and take off.",
+        "",
+        "The controls for flying, braking and diving are in the &eDragon Rider's Manual&r of the book. Beating hard makes you faster but tires the dragon.",
+        "",
+        "To land, fly low over open ground."
+      ],
+      "x": 14,
+      "dependencies": [
+        "23a979d909dc4809",
+        "11f008054a4069d5"
+      ],
+      "tasks": [
+        {
+          "id": "162c7596c1d0ec2f",
+          "type": "advancement",
+          "title": "Take Off",
+          "advancement": "bookofdragons:nice_and_slow"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "584ed64c197f36e2",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "52ea94f94ceeb88d",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "449c4b71f67bc59c",
+      "title": "Not So Fireproof",
+      "subtitle": "Fire from the saddle",
+      "description": [
+        "A heat source that aims by itself. Use the breath of your dragon while you ride it.",
+        "",
+        "Each species has its own: a Gronckle spits molten rock, a Night Fury a bolt that explodes. Practise away from your base."
+      ],
+      "x": 14,
+      "y": 2,
+      "dependencies": [
+        "1da5a52d10838961"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1462366f38778086",
+          "type": "advancement",
+          "title": "Not So Fireproof",
+          "advancement": "bookofdragons:not_so_fireproof"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "795388b253c6600a",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "1e10e9d8d58a336b",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "3e99cdcb66a5f197",
+      "title": "Dodge",
+      "subtitle": "A move for bad moments",
+      "description": [
+        "Two bodies cannot be in one place, which is a good reason to leave it quickly. Dodge once in the air while you ride.",
+        "",
+        "The key is in the Dragon Rider's Manual. You will need it when a wild Skrill or a Monstrous Nightmare takes offence."
+      ],
+      "x": 16,
+      "y": 2,
+      "dependencies": [
+        "1da5a52d10838961"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2d5ae896d326479a",
+          "type": "advancement",
+          "title": "Dodge",
+          "advancement": "bookofdragons:position_four"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "365f2eba10f1fccf",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "3ece0619ce4cf8dc",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "2bda0c2a18a16681",
+      "title": "Dragon Whistle",
+      "subtitle": "It comes when you call",
+      "description": [
+        "A signal, a listener and no wiring between them. Two bones and an iron nugget make a &eDragon Whistle&r.",
+        "",
+        "Right-click your tamed dragon to bind it, then blow to call it. This works only outside in the Overworld, and one whistle holds one dragon.",
+        "",
+        "A dragon with a stronger bond hears the whistle from farther away."
+      ],
+      "x": 12,
+      "y": -2,
+      "dependencies": [
+        "23a979d909dc4809"
+      ],
+      "tasks": [
+        {
+          "id": "1ec6c6150a7c8755",
+          "type": "item",
+          "item": "bookofdragons:dragon_whistle"
+        },
+        {
+          "id": "4b902ce6546e498c",
+          "type": "advancement",
+          "title": "Dragon Whistle",
+          "advancement": "bookofdragons:i_alone_control"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "73e7f7890b05311c",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "13aa126efa6b6e22",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "3d3eb6d9f1645ec9",
+      "title": "Rattle-Staff",
+      "subtitle": "Orders for a group",
+      "description": [
+        "One operator, several units: the archive knows this from every control room. The &eRattle-Staff&r gives orders to several dragons at once.",
+        "",
+        "Shift and right-click a dragon to bind it. A click lets the group follow you or move to a place, and holding the button makes it sit or attack a target."
+      ],
+      "x": 14,
+      "y": -2,
+      "dependencies": [
+        "2bda0c2a18a16681"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "469cc7b7876fb475",
+          "type": "item",
+          "item": "bookofdragons:rattlestaff"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5dcd752a1e070d3a",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "59fcdc9d3080a576",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "40d692993224cbf9",
+      "title": "Shed Scales",
+      "subtitle": "Shears, not swords",
+      "description": [
+        "The scans place this material above every fireproof cloth on file. The dragons simply drop it.",
+        "",
+        "Use shears on your dragon to take its shed scales. Eight scales of any kind around a slime ball make a &eFireproof Scalemail&r. Fire and lava do not harm it."
+      ],
+      "x": 12,
+      "y": 2,
+      "dependencies": [
+        "23a979d909dc4809"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5dfe2de3618f261b",
+          "type": "item",
+          "item": "bookofdragons:fireproof_scalemail"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6e462f33199ca857",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "1b31a1e3d57346fd",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "31b688ae8a0b59b7",
+      "title": "Gronckle Iron",
+      "subtitle": "A smelter that eats",
+      "description": [
+        "The archive lists many ways to make an alloy. This one is digestion.",
+        "",
+        "Feed a &eGronckle&r these blocks: 6 dripstone, 4 sandstone, 2 raw iron blocks and 2 magma blocks. It returns 2 to 4 pieces of &eGronckle Iron&r and then needs a rest before the next batch."
+      ],
+      "x": 10,
+      "y": -2,
+      "dependencies": [
+        "23a979d909dc4809"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "445b2889e97a4997",
+          "type": "item",
+          "item": "bookofdragons:gronckle_iron"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "438944c7fcfb1032",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "5a33ef95eda15615",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "44f6893ff06ee551",
+      "title": "True Bond",
+      "subtitle": "Time, food and company",
+      "description": [
+        "Trust cannot be measured, but the book does it anyway. Feed your dragon, play with it when it wants to, and fly together. The bond rises in steps from Wild to &eBonded&r.",
+        "",
+        "Each step gives something: it takes orders, hears the whistle farther, uses a second ability and carries a chest. A close friend even catches you when you fall."
+      ],
+      "x": 16,
+      "size": 1.25,
+      "dependencies": [
+        "1da5a52d10838961"
+      ],
+      "tasks": [
+        {
+          "id": "1073f839ac572fca",
+          "type": "advancement",
+          "title": "True Bond",
+          "advancement": "bookofdragons:true_bond"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "506d4f0c63e9d675",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "53017e90b3607f07",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "74280aa0e77b8c29",
+      "title": "Night Fury",
+      "subtitle": "The rarest signal",
+      "description": [
+        "One contact on the scans is always gone before it can be measured. The book calls it &6Night Fury&r.",
+        "",
+        "Search cold regions: high in the sky, on peaks and on sea cliffs. It does not appear in the first twenty days, and a new moon or a thunderstorm improves your chances.",
+        "",
+        "Come slowly. It has nine wishes, more than most species. Bring salmon, and leave pufferfish at home."
+      ],
+      "x": 18,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "44f6893ff06ee551"
+      ],
+      "tasks": [
+        {
+          "id": "193ec9f3c05dc2fd",
+          "type": "advancement",
+          "title": "Night Fury",
+          "advancement": "bookofdragons:lightning_and_death"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "51556e9afa75d3c9",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "3f4b8d974351af07",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "3bf4a930f6d3d8a2",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "rancher"
+                }
+              },
+              "minecraft:custom_model_data": 10,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.rancher_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2d6760c9431ca32a",
+      "title": "Roost Map",
+      "subtitle": "Paid in emeralds",
+      "description": [
+        "The archive has charts of the old world and none of this one. The Hooligans draw their own.",
+        "",
+        "A &eCave Roost Map&r costs 20 emeralds and 16 stone. Right-click it to locate a roost. Hooligans with more experience sell maps for glades, wetlands, barrens and cliffs."
+      ],
+      "x": 4,
+      "y": -2,
+      "dependencies": [
+        "2c015f63c05dd3c8"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "484172543b729975",
+          "type": "item",
+          "item": "bookofdragons:cave_roost_map"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1a9390241bdb8d60",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "1965600d012a57f2",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "154ec0d96756c8cc",
+      "title": "On the Trail",
+      "subtitle": "Close to a roost",
+      "description": [
+        "Many heat sources in one place, and none of them a machine. That is a &eroost&r, the place where dragons rest.",
+        "",
+        "Use a map or search yourself: cave roosts are in windswept hills and meadows, wetland roosts in swamps, barrens roosts in deserts and savannas, and glade roosts in old forests and jungles."
+      ],
+      "x": 6,
+      "y": -2,
+      "dependencies": [
+        "2c015f63c05dd3c8"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4b0a01cc74cb6ff4",
+          "type": "advancement",
+          "title": "On the Trail",
+          "advancement": "bookofdragons:trail_tracker"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "239177ae98fdc4a5",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "3948948de472f2b1",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "1ad5fef8dafbd9ad",
+      "title": "Inside the Roost",
+      "subtitle": "Someone is at home",
+      "description": [
+        "The archive advises against entering occupied dwellings. It also has a gap in its records.",
+        "",
+        "Go into a roost. You find dragons there and sometimes a chest. &cLeave yourself a way out&r before you go in."
+      ],
+      "x": 8,
+      "y": -2,
+      "dependencies": [
+        "154ec0d96756c8cc"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6ee16928bf86baba",
+          "type": "advancement",
+          "title": "Inside the Roost",
+          "advancement": "bookofdragons:roost_discoverer"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1373e7a2983d2575",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "5e9fa6144405424f",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "4e31cf3d0923cd70",
+      "title": "Every Class",
+      "subtitle": "Order in the catalogue",
+      "description": [
+        "A catalogue needs categories, and the book already has them. See a dragon of every class.",
+        "",
+        "The Gronckle is a Boulder, the Terrible Terror a Stoker, the Deadly Nadder a Tracker and the Night Fury a Strike dragon. The book shows which classes you still miss."
+      ],
+      "x": 6,
+      "y": 2,
+      "dependencies": [
+        "73945baf562a78d2"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "33f34e5a32f89438",
+          "type": "advancement",
+          "title": "Every Class",
+          "advancement": "bookofdragons:class_collector"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5a14c8d2cefcaa78",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "14bd18ea115715de",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "4ddc6bae3bb54ebd",
+      "title": "Field Study",
+      "subtitle": "Know one of them well",
+      "description": [
+        "One good entry is worth more than ten guesses. Choose one species and learn most of what there is to know about it.",
+        "",
+        "Your own dragon is the easiest one to study, because it stays close. Watch it hunt, rest, play and fight, and open its page to see what is missing."
+      ],
+      "x": 8,
+      "y": 3.5,
+      "dependencies": [
+        "7e841533a5b1ed67"
+      ],
+      "tasks": [
+        {
+          "id": "5fc0e8636aba62cb",
+          "type": "advancement",
+          "title": "Field Study",
+          "advancement": "bookofdragons:kill_on_sight"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "122340a4b9490192",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "7ce102973ab1edf1",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "240e9e51fb5c7479",
+      "title": "Every Dragon We Know Of",
+      "subtitle": "Ten species",
+      "description": [
+        "The scans separate ten species. Learn most of what there is to know about each of them.",
+        "",
+        "Some need a special trip: the &eHideous Zippleback&r lives in swamps, &eSpeed Stingers&r in cold and dark forests, the &eWhispering Death&r deep underground, and the &eSkrill&r comes with thunderstorms."
+      ],
+      "x": 18,
+      "y": 3.5,
+      "dependencies": [
+        "4ddc6bae3bb54ebd"
+      ],
+      "tasks": [
+        {
+          "id": "4e17bc1832e371f9",
+          "type": "advancement",
+          "title": "Every Dragon We Know Of",
+          "advancement": "bookofdragons:every_dragon_we_know_of"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2fc1ae40aba16b1e",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "768f6bff76fd59f6",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "42a7d480720f69db",
+      "title": "Dragon Master",
+      "subtitle": "No gaps left",
+      "description": [
+        "The archive has waited a long time for a complete file. Fill every entry of the &6Book of Dragons&r.",
+        "",
+        "Go through the book page by page and look for empty lines. What is left are mostly rare species and rare habits.",
+        "",
+        "When you are done, this is the only full record of these animals. The archive asks for a copy."
+      ],
+      "x": 20,
+      "shape": "hexagon",
+      "size": 2,
+      "dependencies": [
+        "74280aa0e77b8c29",
+        "240e9e51fb5c7479"
+      ],
+      "tasks": [
+        {
+          "id": "73e9ab79db51a1ce",
+          "type": "advancement",
+          "title": "Dragon Master",
+          "advancement": "bookofdragons:dragon_master"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "504a4853f920d70c",
+          "type": "xp",
+          "xp": 500
+        },
+        {
+          "id": "75636c6e88278707",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "7c4c02394f485edb",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "rancher"
+                }
+              },
+              "minecraft:custom_model_data": 10,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.rancher_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "3776887363382c5e",
+      "title": "Animal Dictionary",
+      "subtitle": "Know them before you meet them",
+      "description": [
+        "A printed catalogue. The archive has compared it with its own and found few errors.",
+        "",
+        "Craft the &eAnimal Dictionary&r from a book, green dye and an animal part, for example bear fur.",
+        "",
+        "Look up an animal before you go near it. The book tells you what it eats, what it drops and how it can be tamed."
+      ],
+      "x": 2,
+      "y": 7.5,
+      "size": 1.25,
+      "dependencies": [
+        "7b42757ac8f6da89"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2a7560ec6482721b",
+          "type": "item",
+          "item": "alexsmobs:animal_dictionary"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "30dc0bad2061eac5",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "10abdb2c4b3bf5a8",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "7352468fc097e911",
+      "title": "Grizzly Bear",
+      "subtitle": "Honey first, then salmon",
+      "description": [
+        "Ursus arctos. The old advice still stands: do not run, and do not come near without a reason.",
+        "",
+        "Grizzlies live in forests. Give the bear honey first, and it lets you come close for a while. Then feed it salmon until it trusts you. A tame grizzly can be ridden."
+      ],
+      "x": 4,
+      "y": 4.5,
+      "dependencies": [
+        "3776887363382c5e"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6210460ec57e818c",
+          "type": "advancement",
+          "title": "Grizzly Bear",
+          "advancement": "alexsmobs:alexsmobs/tame_grizzly_bear"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "785e68a1cfb60c4f",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "15be03bb0af72d2a",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "236199a496a9b2ff",
+      "title": "Gorilla",
+      "subtitle": "Paid in bananas",
+      "description": [
+        "Gorillas were peaceful in the old world, as long as nobody disturbed the family. This has not changed.",
+        "",
+        "Break jungle leaves until you have some &eBananas&r and feed them to a gorilla in the jungle. A tame gorilla defends you."
+      ],
+      "x": 4,
+      "y": 5.7,
+      "dependencies": [
+        "3776887363382c5e"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7b86df4609b797f9",
+          "type": "advancement",
+          "title": "Gorilla",
+          "advancement": "alexsmobs:alexsmobs/tame_gorilla"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "26ec46d2312997f9",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "1c8e94833e9cb9d5",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "1c2ad309b54512ae",
+      "title": "Roadrunner Boots",
+      "subtitle": "Fast on sand",
+      "description": [
+        "A small bird that prefers walking to flying and is good at it. Roadrunners live in deserts and badlands.",
+        "",
+        "Collect four feathers. With one leather and two chiseled sandstone they become &eRoadrunner Boots&r, which make you faster on sand."
+      ],
+      "x": 4,
+      "y": 8.1,
+      "dependencies": [
+        "3776887363382c5e"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "43ea16c8ba8cab33",
+          "type": "item",
+          "item": "alexsmobs:roadrunner_boots"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "28c630948e58421c",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "15f0d4ba011d9a9a",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "7b7da1ecad672aa1",
+      "title": "Crocodile Chestplate",
+      "subtitle": "Better in water",
+      "description": [
+        "Crocodiles have hardly changed in many millions of years. They saw no need.",
+        "",
+        "They live in rivers and swamps and attack without warning. A shield that blocks the lunge stuns the animal for a moment. Eight scutes make the &eCrocodile Chestplate&r, and you swim faster with it."
+      ],
+      "x": 4,
+      "y": 9.3,
+      "dependencies": [
+        "3776887363382c5e"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "195aeeb953818b04",
+          "type": "item",
+          "item": "alexsmobs:crocodile_chestplate"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2512bf00bab46185",
+          "type": "xp",
+          "xp": 60
+        },
+        {
+          "id": "55941c8c444749a5",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "1b2285115521062a",
+      "title": "A Stranded Whale",
+      "subtitle": "Push, do not hit",
+      "description": [
+        "Strandings after heavy storms are well recorded, and so is the only remedy: water.",
+        "",
+        "After a strong thunderstorm, look for a &eCachalot Whale&r on the beach. Push it back into the sea without hurting it. It may thank you with &eAmbergris&r.",
+        "",
+        "Do not attack one at sea. It breaks boats."
+      ],
+      "x": 4,
+      "y": 6.9,
+      "dependencies": [
+        "3776887363382c5e"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4c2a81d21f9c89ab",
+          "type": "advancement",
+          "title": "A Stranded Whale",
+          "advancement": "alexsmobs:alexsmobs/save_cachalot_whale"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "41891566ecb44b9b",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "1321bb8ab606f7eb",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "17806f0a868c22f7",
+      "title": "Echolocator",
+      "subtitle": "Hear the caves",
+      "description": [
+        "Sound goes out, sound comes back, and the difference is a map. The ships of the old world used the same principle.",
+        "",
+        "Craft the &eEcholocator&r from the ambergris, two whale teeth and iron. It sends a sound wave towards caves nearby. It wears out, so use it with care."
+      ],
+      "x": 6,
+      "y": 6.9,
+      "dependencies": [
+        "1b2285115521062a"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "47981ca6c8bdc5a7",
+          "type": "item",
+          "item": "alexsmobs:echolocator"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4109b056ccf240e7",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "3824d235a95fc9c2",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "54211dea0dfaf553",
+      "title": "The Void Worm",
+      "subtitle": "Bait for the End",
+      "description": [
+        "Below the End the scans show nothing, and then something very long. The archive does not recommend this step.",
+        "",
+        "Get a &eCapsid&r from an Enderiophage in the End. Then craft a &eCrimson Mosquito Larva&r from a maggot and the proboscis of a Crimson Mosquito. Put the larva into the Capsid, and it becomes a &eMysterious Worm&r. Throw it into the void of the End.",
+        "",
+        "&cHit only the head.&r If you destroy a part of the body, the &6Void Worm&r splits into two."
+      ],
+      "x": 4,
+      "y": 10.5,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "3776887363382c5e"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "62de6f396e952ff5",
+          "type": "item",
+          "item": "alexsmobs:mysterious_worm"
+        },
+        {
+          "id": "60d1815044086706",
+          "type": "advancement",
+          "title": "The Void Worm",
+          "advancement": "alexsmobs:alexsmobs/void_worm_kill"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6ef6eb66b30a0dcf",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "74d653eea70ce380",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "117dccfe21c703fa",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "77defa0f15bfca7f",
+      "title": "Capture Net",
+      "subtitle": "For small animals",
+      "description": [
+        "Collecting insects was once a respected hobby. The equipment is the same: bamboo and string.",
+        "",
+        "With the &eCapture Net&r you catch small animals such as butterflies and carry them home as an item."
+      ],
+      "x": -2,
+      "y": 3,
+      "dependencies": [
+        "7b42757ac8f6da89"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4a5379997257b997",
+          "type": "item",
+          "item": "naturalist:capture_net"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "138462d22cf9136a",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "59b4736d24db9ef0",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "18b3f18644d2a699",
+      "title": "Butterfly",
+      "subtitle": "A colourful collection",
+      "description": [
+        "The colours of a butterfly wing are partly pigment and partly optics. Catch one with the net.",
+        "",
+        "There are several species, among them the Monarch and the Blue Morpho. Hold the item to read which one you have."
+      ],
+      "x": -4,
+      "y": 3,
+      "dependencies": [
+        "77defa0f15bfca7f"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1434403612f19b27",
+          "type": "item",
+          "item": "naturalist:butterfly"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5f6e547c23adecc3",
+          "type": "item",
+          "item": "minecraft:poppy",
+          "count": 8
+        },
+        {
+          "id": "1fe11f6ea27b74b4",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "6ad4d55ea8e5b037",
+      "title": "Hippo",
+      "subtitle": "Melon, from a safe side",
+      "description": [
+        "In the old world the hippo was among the most dangerous large animals of its continent. It also likes melons.",
+        "",
+        "Find a hippo near water and feed it a whole &eMelon&r block. Stay on land, and do not go near its young."
+      ],
+      "x": -4,
+      "y": 4.2,
+      "dependencies": [
+        "77defa0f15bfca7f"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "24c83ec043cd6509",
+          "type": "advancement",
+          "title": "Hippo",
+          "advancement": "naturalist:husbandry/feed_hippo_melon"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "18a6e61c1db27866",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "3b5fb1a742e21b4b",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "63ae4e6e027e4730",
+      "title": "The View from Above",
+      "subtitle": "A map and a giraffe",
+      "description": [
+        "Before there were satellites, people climbed something tall. Giraffes live in the savanna and are tall enough.",
+        "",
+        "Climb onto a giraffe and hold a filled &eMap&r in your hand. Apples and hay bales are its favourite food."
+      ],
+      "x": -4,
+      "y": 5.4,
+      "dependencies": [
+        "77defa0f15bfca7f"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "77b220de36401fe8",
+          "type": "advancement",
+          "title": "The View from Above",
+          "advancement": "naturalist:husbandry/ride_giraffe_with_map"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "59d0196b20ceaabe",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "1416c880dbbe6ec6",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "7ac71650a8b64b05",
+      "title": "Bee Cage",
+      "subtitle": "Carry a bee",
+      "description": [
+        "Without bees, many harvests of the old world would have failed. The archive treats them as infrastructure.",
+        "",
+        "First take honey bottles and honeycombs from a normal bee nest, with a campfire below it. A honey bottle between two planks makes four &eBee Cages&r.",
+        "",
+        "Right-click a bee to catch it, and right-click the ground to let it go."
+      ],
+      "x": -2.5,
+      "size": 1.25,
+      "dependencies": [
+        "7b42757ac8f6da89"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "250b8fb0c3171048",
+          "type": "item",
+          "item": "productivebees:bee_cage",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1aad09b9d24d1fe6",
+          "type": "item",
+          "item": "minecraft:honeycomb",
+          "count": 4
+        },
+        {
+          "id": "3f6d2d0b7d2496d1",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "259fd0aac49659cc",
+      "title": "Honey Treat",
+      "subtitle": "An invitation",
+      "description": [
+        "Sugar has always been a good argument. A honeycomb and a honey bottle make a &eHoney Treat&r.",
+        "",
+        "Many bees here live alone in small nests in wood, sand, stone or mud. Use a treat on an empty nest, and after a while a new bee moves in. A treat also calms an angry bee."
+      ],
+      "x": -4.5,
+      "dependencies": [
+        "7ac71650a8b64b05"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "66cbfe3a08c83064",
+          "type": "item",
+          "item": "productivebees:honey_treat",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3a28371929870282",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "38942e75f3d32d86",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "161c190f1f54cfa8",
+      "title": "Nest Locator",
+      "subtitle": "Follow the buzzing",
+      "description": [
+        "A receiver for very quiet sounds. The &eNest Locator&r finds the nests of wild bees.",
+        "",
+        "Shift and right-click a nest, or the block that such a nest is made of. After that, a right-click looks for this kind of nest nearby."
+      ],
+      "x": -4.5,
+      "y": 1.5,
+      "dependencies": [
+        "7ac71650a8b64b05"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "19809705f2eecede",
+          "type": "item",
+          "item": "productivebees:nest_locator"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "716b8974d944d3cf",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "5acc38e4006ad9de",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "4db7da97bdb0a47a",
+      "title": "Advanced Beehive",
+      "subtitle": "A hive with a door",
+      "description": [
+        "The archive prefers hives that can be read without smoke. The &eAdvanced Beehive&r shows the bees inside and stores what they produce. You need no campfire to harvest it.",
+        "",
+        "It holds three bees. Put a flower nearby that your bees like. With an &eexpansion box&r it holds five and accepts upgrades."
+      ],
+      "x": -6.5,
+      "dependencies": [
+        "259fd0aac49659cc"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "786bf9293472c13c",
+          "type": "item",
+          "item": "productivebees:advanced_oak_beehive"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "612ac2d154a5c086",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "539066139f4888e9",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "3b66992bb9446497",
+      "title": "Centrifuge",
+      "subtitle": "Comb in, resource out",
+      "description": [
+        "Fast rotation separates heavy from light. The old world used it for milk, blood and uranium. Here it is honeycomb.",
+        "",
+        "Craft the &eCentrifuge&r from iron and a grindstone. It turns the combs of special bees into their resource and honey."
+      ],
+      "x": -8.5,
+      "dependencies": [
+        "4db7da97bdb0a47a"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "35ebf15f7f63e65d",
+          "type": "item",
+          "item": "productivebees:centrifuge"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "545928ec58efd61d",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "3e2eb5573a7e7ca2",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "1216328ad8c84b7a",
+      "title": "Breeding Chamber",
+      "subtitle": "Two parents, one cage",
+      "description": [
+        "Selective breeding is older than writing. The &eBreeding Chamber&r only makes it faster.",
+        "",
+        "Give it two bees in cages, the item each of them likes, empty cages for the young, and power. JEI shows which parents make which bee."
+      ],
+      "x": -10.5,
+      "dependencies": [
+        "3b66992bb9446497"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7ba160b30b4e66f3",
+          "type": "item",
+          "item": "productivebees:breeding_chamber"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1f862f88da4f5435",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "7eecd6ce0e1db504",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "61a03013776fb815",
+      "title": "Iron Bee",
+      "icon": "minecraft:iron_ingot",
+      "subtitle": "Metal from a hive",
+      "description": [
+        "The archive has checked this entry twice. The bee makes iron.",
+        "",
+        "Catch a &eCrystalline Bee&r in a quartz nest in the Nether and an &eAshy Mining Bee&r in the Overworld. Breed them to get the &6Iron Bee&r, and put its combs into the centrifuge.",
+        "",
+        "Confirm this quest yourself when the bee lives in your hive."
+      ],
+      "x": -12.5,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "1216328ad8c84b7a"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3fdf35f24c401ff6",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "14b6870ddf8e85f1",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "7d219fff2d55728d",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "397f4ee1bd032858",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "rancher"
+                }
+              },
+              "minecraft:custom_model_data": 9,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.rancher_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "1edb9b11db50bbbe",
+      "title": "Starcatcher's Rod",
+      "subtitle": "More than waiting",
+      "description": [
+        "Fishing is one of the few skills that never needed an update. The rod did.",
+        "",
+        "Craft an &eIron Hook&r and a &eBobber&r and combine both with a fishing rod. When a fish bites, press the key each time the pointer is over a marked spot."
+      ],
+      "x": -2,
+      "y": -2,
+      "size": 1.25,
+      "dependencies": [
+        "7b42757ac8f6da89"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2af97571757a6ec4",
+          "type": "item",
+          "item": "starcatcher:starcatcher_rod"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6f5e0b5cd1b39e90",
+          "type": "item",
+          "item": "starcatcher:worm",
+          "count": 8
+        },
+        {
+          "id": "170862cf1d42b49d",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "5b7a19e001898e06",
+      "title": "Starcatcher's Guide",
+      "subtitle": "Every fish has a page",
+      "description": [
+        "The fish catalogue of the archive ends at the coast of the old world. This one continues.",
+        "",
+        "Combine the rod with a book. The &eStarcatcher's Guide&r keeps a list of the fish you have caught and of those you still miss. Open it to choose your next fish."
+      ],
+      "x": -4,
+      "y": -2,
+      "dependencies": [
+        "1edb9b11db50bbbe"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "170a539bfc7a8ffc",
+          "type": "item",
+          "item": "starcatcher:starcatcher_guide"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7c73610ffc5baff1",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "1b59125dc1677a04",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    },
+    {
+      "id": "73be7fed41a8f8b0",
+      "title": "Fish Radar",
+      "subtitle": "A legendary part",
+      "description": [
+        "Sonar with a living component. The archive has questions about the design, but it works.",
+        "",
+        "Catch a &6legendary fish&r. With an echo shard and iron it becomes a &eFish Radar&r. The guide tells you where and when the legendary ones bite. Better hooks, bobbers and baits help."
+      ],
+      "x": -6,
+      "y": -2,
+      "dependencies": [
+        "5b7a19e001898e06"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "638bfcf666a650ae",
+          "type": "item",
+          "item": "starcatcher:fish_radar"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1f5bc2fa6794e96e",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "59fd01e2d6429e66",
+          "type": "fabcore:coins",
+          "coins": 10
+        },
+        {
+          "id": "0285e6d528574124",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:commonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "trash"
+                }
+              },
+              "minecraft:custom_model_data": 14,
+              "minecraft:item_name": "{\"color\":\"#b9a98c\",\"translate\":\"item.fabcraft.loot_bag.trash\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "476adfba205b9b6e",
+      "title": "Aquarium",
+      "subtitle": "Look, but dry",
+      "description": [
+        "The best records are alive. Eight glass panes make an &eAquarium&r, in which you can show your favourite catch.",
+        "",
+        "Place it where you pass by often."
+      ],
+      "x": -6,
+      "y": -3.5,
+      "dependencies": [
+        "5b7a19e001898e06"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3f3b6076cbcecae5",
+          "type": "item",
+          "item": "starcatcher:aquarium"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "78e909f330dfa116",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "10e66bb7469fa39e",
+          "type": "fabcore:coins",
+          "coins": 10
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "images": []
+}

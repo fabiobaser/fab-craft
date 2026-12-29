@@ -1,0 +1,999 @@
+{
+  "id": "malum",
+  "title": "Malum",
+  "icon": "malum:encyclopedia_arcana",
+  "subtitle": [
+    "The craft of souls"
+  ],
+  "group": "5c694180dfccd486",
+  "quests": [
+    {
+      "id": "3ea2a26b5cfd5234",
+      "title": "Malum",
+      "icon": "malum:encyclopedia_arcana",
+      "subtitle": "A magic without an entry",
+      "description": [
+        "The old world discussed the soul for a very long time and never measured one. Someone on this planet has.",
+        "",
+        "Malum collects &espirits&r: small crystals that a soul leaves behind when a scythe breaks it. With them you improve metals, build totems and wear trinkets. This chapter leads you from the first ore to the &6Weeping Well&r.",
+        "",
+        "&eNote:&r this information is not from the archive. It was reconstructed from sensor scans and may contain errors."
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "tasks": [
+        {
+          "id": "15c9bd05eb52221b",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "347ec38c505ba20b",
+          "type": "item",
+          "item": "minecraft:book"
+        },
+        {
+          "id": "5e6a941802ae8f34",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "6554ac5dd4bd06e9",
+      "title": "Soulstone",
+      "subtitle": "An ore that is only half here",
+      "description": [
+        "The sensors see this ore twice, once as stone and once as something else. The archive kept both readings.",
+        "",
+        "Look for &eSoulstone Ore&r below the surface and in the deepslate. Smelt it, and each piece gives two &eRefined Soulstone&r."
+      ],
+      "x": 2,
+      "dependencies": [
+        "3ea2a26b5cfd5234"
+      ],
+      "tasks": [
+        {
+          "id": "5fa0bca19ad44cf0",
+          "type": "item",
+          "item": "malum:refined_soulstone",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "58d86933a2693e63",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "53aa97198d088123",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "22687133a4ca1d86",
+      "title": "Encyclopedia Arcana",
+      "subtitle": "Notes from a stranger",
+      "description": [
+        "The author signs no name, doubts often and corrects themselves. The archive considers them reliable.",
+        "",
+        "Craft the &eEncyclopedia Arcana&r from a book and a Refined Soulstone. It explains every spirit, every infusion and every rite. Read its first pages now."
+      ],
+      "x": 4,
+      "y": -2,
+      "dependencies": [
+        "6554ac5dd4bd06e9"
+      ],
+      "tasks": [
+        {
+          "id": "12e3e8527c7b2066",
+          "type": "item",
+          "item": "malum:encyclopedia_arcana"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "11b6300f4eaac257",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "1af83c68cd8bc32b",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "3cbd1f32b047a84c",
+      "title": "Crude Scythe",
+      "subtitle": "A blade for both halves",
+      "description": [
+        "In the old world the scythe was a symbol for this. Here it is the tool.",
+        "",
+        "Craft the &eCrude Scythe&r from three iron ingots, two sticks and a Refined Soulstone. Only kills with a scythe like this give you spirits."
+      ],
+      "x": 4,
+      "dependencies": [
+        "6554ac5dd4bd06e9"
+      ],
+      "tasks": [
+        {
+          "id": "1753e9028f177289",
+          "type": "item",
+          "item": "malum:crude_scythe"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7657a64041f68578",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "11e46d68a69739b0",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "77b0458febd1526b",
+      "title": "The First Spirits",
+      "subtitle": "Every creature leaves its own",
+      "description": [
+        "The scans separate several kinds of spirit, and each creature carries its own mixture.",
+        "",
+        "Peaceful animals such as cows and chickens give &eSacred Spirits&r, zombies and other undead give &eWicked Spirits&r, and witches also give &eArcane Spirits&r. Collect a small stock of every kind you meet."
+      ],
+      "x": 6,
+      "dependencies": [
+        "3cbd1f32b047a84c"
+      ],
+      "tasks": [
+        {
+          "id": "112fa76daaa96d66",
+          "type": "item",
+          "item": "malum:sacred_spirit",
+          "count": 2
+        },
+        {
+          "id": "456b0be8c457e485",
+          "type": "item",
+          "item": "malum:wicked_spirit",
+          "count": 2
+        },
+        {
+          "id": "5bb7044ff38ac3b1",
+          "type": "item",
+          "item": "malum:arcane_spirit",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "467d02ecc402fafd",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "7134e927b6c161b2",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "64702d220e8bfefe",
+      "title": "Runewood",
+      "subtitle": "Orange leaves on the plain",
+      "description": [
+        "A tree with a weak signal of its own. You recognise the &eRunewood&r by its orange and yellow leaves.",
+        "",
+        "It grows mostly on open plains and sometimes in forests. Take the wood and some saplings home, because nearly every device of this chapter uses it."
+      ],
+      "x": 6,
+      "y": 2,
+      "dependencies": [
+        "3ea2a26b5cfd5234"
+      ],
+      "tasks": [
+        {
+          "id": "3427ee05d8b790b4",
+          "type": "item",
+          "item": "malum:runewood_planks",
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6f72964c82ffa27d",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "7075acb6ba38d2f2",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "7819777d18281639",
+      "title": "Spirit Altar",
+      "subtitle": "Spirits into matter",
+      "description": [
+        "A workbench that asks for more than material. Craft the &eSpirit Altar&r from Runewood Planks, two gold ingots and a Refined Soulstone.",
+        "",
+        "Lay the main item on it, add the spirits of the recipe and wait. Be patient, it is slow."
+      ],
+      "x": 8,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "77b0458febd1526b",
+        "64702d220e8bfefe"
+      ],
+      "tasks": [
+        {
+          "id": "136c6aca630bdce2",
+          "type": "item",
+          "item": "malum:spirit_altar"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "46978179d4eefbf0",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "3bb0464e463d48f0",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "72e5cc7fd37581ef",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 1,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.magic_novice\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "6138e90000dea793",
+      "title": "Runewood Pedestals",
+      "subtitle": "Room for ingredients",
+      "description": [
+        "Many infusions need more than one item. The others lie on &eRunewood Pedestals&r within four blocks of the altar.",
+        "",
+        "Four are a good start. The altar takes the items from them by itself."
+      ],
+      "x": 10,
+      "y": 2,
+      "dependencies": [
+        "7819777d18281639"
+      ],
+      "tasks": [
+        {
+          "id": "5377d4626a6a2de3",
+          "type": "item",
+          "item": "malum:runewood_item_pedestal",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1597cb5cbccb0689",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "1d92463a47b7f828",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "638c532d213c6d1d",
+      "title": "Hex Ash",
+      "subtitle": "The first product",
+      "description": [
+        "Gunpowder goes in, and something calmer comes out. One Arcane Spirit turns one gunpowder into &eHex Ash&r on the altar.",
+        "",
+        "It is the easiest infusion and a part of many later ones, so make a few more."
+      ],
+      "x": 10,
+      "dependencies": [
+        "7819777d18281639"
+      ],
+      "tasks": [
+        {
+          "id": "21d5e04f70ebabdd",
+          "type": "item",
+          "item": "malum:hex_ash",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "71ae19f8db1ff8ad",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "591134e580143007",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "100aeae6126568cc",
+      "title": "Hallowed Gold",
+      "subtitle": "A conductor for spirits",
+      "description": [
+        "Gold already conducted electricity well. With two Sacred Spirits, an Arcane Spirit and four quartz it conducts something else.",
+        "",
+        "&eHallowed Gold&r leads spirits without loss. You need it for jars, trinkets and most devices."
+      ],
+      "x": 12,
+      "dependencies": [
+        "638c532d213c6d1d",
+        "6138e90000dea793"
+      ],
+      "tasks": [
+        {
+          "id": "18136356205ada92",
+          "type": "item",
+          "item": "malum:hallowed_gold_ingot",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "17cf8e978277f462",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "5fec2ee8a806e41f",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "1967673b1582708d",
+      "title": "Spirit Jar",
+      "subtitle": "Nearly endless storage",
+      "description": [
+        "The archive envies this storage. A &eSpirit Jar&r of Hallowed Gold and glass holds almost any amount, but only one kind of spirit.",
+        "",
+        "Build one for each kind you collect. Your inventory will thank you."
+      ],
+      "x": 14,
+      "y": -1.5,
+      "dependencies": [
+        "100aeae6126568cc"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "160c4b44d0cda8f9",
+          "type": "item",
+          "item": "malum:spirit_jar"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7948f0a3a18a016c",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "7bd2472834522002",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "1423aea82583ba73",
+      "title": "Gilded Ring",
+      "subtitle": "The first trinket",
+      "description": [
+        "Jewellery with a measurable effect. The &eGilded Ring&r of Hallowed Gold and leather protects you like a light armour.",
+        "",
+        "It is also the base for stronger rings, which you infuse on the altar. The codex lists what each one does."
+      ],
+      "x": 14,
+      "y": -3,
+      "dependencies": [
+        "100aeae6126568cc"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1f3dde4eadd00d53",
+          "type": "item",
+          "item": "malum:gilded_ring"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "24b9c0c4a82c6ec9",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "5569de4c8bc31209",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "66b00fd03ce4e736",
+      "title": "Soulwoven Silk",
+      "subtitle": "Cloth that insulates",
+      "description": [
+        "A textile that keeps magic out, or in. Infuse wool and string with Aerial and Earthen Spirits.",
+        "",
+        "&eAerial Spirits&r come from quick creatures and &eEarthen Spirits&r from sturdy ones. The silk is needed for pouches, cloaks and the workbench for runes."
+      ],
+      "x": 16,
+      "y": -3,
+      "dependencies": [
+        "1423aea82583ba73"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2bbcdfa6d8f2a659",
+          "type": "item",
+          "item": "malum:soulwoven_silk",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "48bda8a1555f8c7b",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "7f44eea0d993cec3",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "5de03b5683ce4797",
+      "title": "Runic Workbench",
+      "subtitle": "Effects without the jewellery",
+      "description": [
+        "Why carry a ring when a sign is enough? On the &eRunic Workbench&r you carve runes that keep one effect each.",
+        "",
+        "You wear them on a &eRunic Brooch&r. Choose the runes that suit your work, for the slots are few."
+      ],
+      "x": 18,
+      "y": -3,
+      "dependencies": [
+        "66b00fd03ce4e736"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "68f60ae272ca7f28",
+          "type": "item",
+          "item": "malum:runic_workbench"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7469c61a39aedd77",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "75a66c1f889adc38",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "7776f4c2df082e55",
+      "title": "Soulstained Steel",
+      "subtitle": "Iron with a shadow",
+      "description": [
+        "This metal exists in both readings of the sensors at once. That is unusual for iron.",
+        "",
+        "Infuse an iron ingot with four Refined Soulstone, three Wicked Spirits, an Earthen and an Arcane Spirit to get &eSoulstained Steel&r."
+      ],
+      "x": 14,
+      "dependencies": [
+        "100aeae6126568cc"
+      ],
+      "tasks": [
+        {
+          "id": "3aafa0c78a8f30a2",
+          "type": "item",
+          "item": "malum:soul_stained_steel_ingot",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1e42d4c573bb035a",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "7ea876cde388092a",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "11ff5eb68c1f4961",
+      "title": "Soulstained Scythe",
+      "subtitle": "The better harvest",
+      "description": [
+        "The first scythe was a proof, and this one is a tool. Lay your Crude Scythe on the altar with four Soulstained Steel, Hex Ash and Refined Soulstone.",
+        "",
+        "It hits harder and lasts longer. Your enchantments stay on it."
+      ],
+      "x": 16,
+      "y": -1.2,
+      "dependencies": [
+        "7776f4c2df082e55"
+      ],
+      "tasks": [
+        {
+          "id": "3124029536ec4bd6",
+          "type": "item",
+          "item": "malum:soul_stained_steel_scythe"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4edad378eb5cfc60",
+          "type": "xp",
+          "xp": 60
+        },
+        {
+          "id": "70703ec8a3b621d3",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "60395f037dfc9940",
+      "title": "Twisted and Tainted Rock",
+      "subtitle": "Stone with a direction",
+      "description": [
+        "Two stones of the same origin with opposite effects. One accepts magic and one rejects it.",
+        "",
+        "Infuse sixteen cobblestone with a Wicked and an Arcane Spirit for &eTwisted Rock&r, or with a Sacred and an Arcane Spirit for &eTainted Rock&r."
+      ],
+      "x": 14,
+      "y": 2,
+      "dependencies": [
+        "6138e90000dea793"
+      ],
+      "tasks": [
+        {
+          "id": "550ac9bc53a37340",
+          "type": "item",
+          "item": "malum:twisted_rock",
+          "count": 16
+        },
+        {
+          "id": "309bae037bd5ce57",
+          "type": "item",
+          "item": "malum:tainted_rock",
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4931395b49e0c634",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "7adfc617a64fd7c1",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "686903b724dbc123",
+      "title": "Spirit Crucible",
+      "subtitle": "Metal from spirits",
+      "description": [
+        "A furnace that is fed with something other than coal. The &eSpirit Crucible&r needs both rocks, Hex Ash and a furnace, together with Infernal and Aqueous Spirits.",
+        "",
+        "Put an &eAlchemical Impetus&r into it and add spirits. It slowly makes powders and other materials, and a metal impetus makes nodes of that metal. The impetus wears out as it works."
+      ],
+      "x": 16,
+      "y": 1.2,
+      "dependencies": [
+        "60395f037dfc9940"
+      ],
+      "tasks": [
+        {
+          "id": "1f5c2becdeb97176",
+          "type": "item",
+          "item": "malum:spirit_crucible"
+        },
+        {
+          "id": "1278fc7096116f8f",
+          "type": "item",
+          "item": "malum:alchemical_impetus"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "697254561ec86578",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "156bfd77eb5690a4",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "5f5d1c8a53abbbb2",
+      "title": "Repair Pylon",
+      "subtitle": "It mends what it uses",
+      "description": [
+        "Maintenance without a third shift. The &eRepair Pylon&r repairs damaged items on pedestals and in the crucible nearby.",
+        "",
+        "It asks for spirits and for the right repair material. With it, an impetus can work for a very long time."
+      ],
+      "x": 18,
+      "y": 2,
+      "dependencies": [
+        "686903b724dbc123"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "168a4bf2779a43f6",
+          "type": "item",
+          "item": "malum:repair_pylon"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "177c6d89498f5535",
+          "type": "xp",
+          "xp": 60
+        },
+        {
+          "id": "3b571cb4f32be69a",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "5cd765cecc929577",
+      "title": "Runewood Totem",
+      "subtitle": "Magic for a whole place",
+      "description": [
+        "So far you changed items. A totem changes its surroundings.",
+        "",
+        "Infuse a &eRunewood Totem Base&r. It needs &eEldritch Spirits&r too, which come from beings that defy every explanation, such as Endermen. Put Runewood Logs above the base and use spirits on them to carve runes.",
+        "",
+        "The order of the runes decides the rite. The codex lists them all, from healing to growing plants."
+      ],
+      "x": 16,
+      "y": 3,
+      "size": 1.25,
+      "dependencies": [
+        "60395f037dfc9940"
+      ],
+      "tasks": [
+        {
+          "id": "1d2d0895c80436c0",
+          "type": "item",
+          "item": "malum:runewood_totem_base"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2af0d9f9f6d84f28",
+          "type": "xp",
+          "xp": 60
+        },
+        {
+          "id": "527983b4a239081a",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "617e9af37393967a",
+      "title": "Soulwood",
+      "subtitle": "The rite without a target",
+      "description": [
+        "The author calls this experiment a mistake with useful results. Carve five Arcane runes into a totem, and the energy has nowhere to go.",
+        "",
+        "&cThe rite burns the totem and spreads blight around it.&r Keep away from your base. What remains is &eSoulwood&r, and totems of it perform changed versions of every rite."
+      ],
+      "x": 18,
+      "y": 3,
+      "dependencies": [
+        "5cd765cecc929577"
+      ],
+      "tasks": [
+        {
+          "id": "6305bd71ee6ccb5f",
+          "type": "item",
+          "item": "malum:soulwood_log",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1172f39439055985",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "1365e8f710d53eeb",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "52774a29b328bc34",
+      "title": "Geasa",
+      "subtitle": "Power for a price",
+      "description": [
+        "A contract, in the strict sense: you gain something, and you give something up. Find &eCthonic Gold&r deep in the deepslate and build the &eSoulbinding Brazier&r with it.",
+        "",
+        "Each geas needs its own offering. Read the conditions before you light the fire, because a soul carries only two of them and does not give them back easily."
+      ],
+      "x": 20,
+      "y": 3,
+      "dependencies": [
+        "617e9af37393967a"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3ecd4e9df0bab54d",
+          "type": "item",
+          "item": "malum:cthonic_gold"
+        },
+        {
+          "id": "3e32385ec0810a5b",
+          "type": "item",
+          "item": "malum:soulbinding_brazier"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1bd79196a1207b8e",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "1cf1dca770b44900",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "4a66a8ead49ee6be",
+      "title": "The Weeping Well",
+      "subtitle": "Somebody was here before",
+      "description": [
+        "The scans show old masonry deep underground, and in its middle a surface that reflects nothing. The author of the codex did not build it.",
+        "",
+        "Search the deep caves for the &6Weeping Well&r. Throw your &eEncyclopedia Arcana&r in, and it comes back as the &eEncyclopedia Esoterica&r. Craft a new Arcana afterwards.",
+        "",
+        "&cDo not jump in.&r The archive has no data on what follows."
+      ],
+      "x": 20,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "11ff5eb68c1f4961",
+        "686903b724dbc123"
+      ],
+      "tasks": [
+        {
+          "id": "796e35daa187cfdf",
+          "type": "item",
+          "item": "malum:encyclopedia_esoterica"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "10fc9f01f6be632a",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "52bf73e300151fa0",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "3395e3a718f744a1",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 2,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.magic_adept\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "51dfb212af2f83b8",
+      "title": "What the Well Returns",
+      "subtitle": "An exchange",
+      "description": [
+        "The well takes matter and gives other matter back. No balance of energy explains it.",
+        "",
+        "Throw in Refined Soulstone to get &eNull Slate&r and Cthonic Gold to get &eMalignant Lead&r. Bring enough of both, as the way down is long."
+      ],
+      "x": 22,
+      "dependencies": [
+        "4a66a8ead49ee6be"
+      ],
+      "tasks": [
+        {
+          "id": "7aae1eb6040c5d89",
+          "type": "item",
+          "item": "malum:null_slate",
+          "count": 8
+        },
+        {
+          "id": "6f03c0eaa7207681",
+          "type": "item",
+          "item": "malum:malignant_lead"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3097fcc67675b7b5",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "3ffce374e69b6111",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "1a4ab6e3f64b88d5",
+      "title": "Tyrving",
+      "subtitle": "A blade against souls",
+      "description": [
+        "The sword bears a name from old northern legends, in which every drawing of it cost a life. The archive assumes a coincidence.",
+        "",
+        "Infuse a Soulstained Steel Sword with Twisted Rock, Soulwood Planks and a &eParacausal Flame&r. The more complex the soul of your enemy, the harder &eTyrving&r hits."
+      ],
+      "x": 22,
+      "y": -2,
+      "dependencies": [
+        "4a66a8ead49ee6be"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1a916d4918c3352b",
+          "type": "item",
+          "item": "malum:tyrving"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1c66a36dd9e5d7e6",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "7dab305b6e947c07",
+          "type": "fabcore:coins",
+          "coins": 15
+        }
+      ]
+    },
+    {
+      "id": "14870bf238f0cf06",
+      "title": "Malignant Pewter",
+      "subtitle": "The strongest metal of this craft",
+      "description": [
+        "The archive has reached the last page of the codex, and the author still has questions.",
+        "",
+        "Infuse iron with eight Null Slate, Malignant Lead, two netherite scrap and many Earthen and Eldritch Spirits to get &6Malignant Pewter&r. The strongest armour and weapons of this craft are made of it."
+      ],
+      "x": 24,
+      "shape": "hexagon",
+      "size": 2,
+      "dependencies": [
+        "51dfb212af2f83b8"
+      ],
+      "tasks": [
+        {
+          "id": "37b7857c217e23c5",
+          "type": "item",
+          "item": "malum:malignant_pewter_ingot"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "753b5cc19d7838a1",
+          "type": "xp",
+          "xp": 300
+        },
+        {
+          "id": "75fcaebb635c79ed",
+          "type": "fabcore:coins",
+          "coins": 60
+        },
+        {
+          "id": "5441d6fb8c1832aa",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "magic"
+                }
+              },
+              "minecraft:custom_model_data": 3,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.magic_master\"}"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "images": []
+}

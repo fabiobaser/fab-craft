@@ -1,0 +1,2210 @@
+{
+  "id": "stage_4_steel",
+  "title": "Stage 4: Steel",
+  "icon": "fabcore:bessemer_converter",
+  "subtitle": [
+    "The steam era"
+  ],
+  "group": "1dfb26784c8484f1",
+  "quests": [
+    {
+      "id": "48b4d944d1f55e8f",
+      "title": "Steel",
+      "icon": "ftbmaterials:steel_ingot",
+      "subtitle": "The fourth tech stage",
+      "description": [
+        "Now the age of steam begins, in heavy riveted iron. Nothing in it needs electricity: the &eBoiler&r burns coal or coke and makes steam, and the &eBlowing Engine&r turns steam into Compressed Air.",
+        "",
+        "It makes steel the way steel works made it in the 19th century: crush the ore, bake fine ore into sinter, make coke from coal, smelt pig iron in the blast furnace and blow its carbon out with air in the &eBessemer Converter&r. At the end of this stage the steel and the first electricity go into the &6Orbital Anchor&r, which calls the ship.",
+        "",
+        "From now on the casings of a formed machine join up, and a casing may be replaced by a &ehatch&r.",
+        "",
+        "{\"text\":\"» Guide: Steel\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/steel.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2.125,
+      "shape": "circle",
+      "size": 1.0625,
+      "dependencies": [
+        "145107d6a93a8d69"
+      ],
+      "tasks": [
+        {
+          "id": "667d5f755631b86d",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2a6e3985bfc67026",
+          "type": "item",
+          "item": "minecraft:coal",
+          "count": 16
+        },
+        {
+          "id": "3f7add54d1bd1e94",
+          "type": "fabcore:coins",
+          "coins": 20
+        },
+        {
+          "id": "36e7cdcd5e8ed28f",
+          "type": "stage",
+          "stage": "fabrica_stage_4",
+          "silent": true
+        }
+      ]
+    },
+    {
+      "id": "2ea22369e969c6f1",
+      "subtitle": "Water in",
+      "description": [
+        "You have carried everything by hand so far. The archive has added it up and suggests pipes.",
+        "",
+        "Before steel you move items into and out of a controller by hand, but water, steam and Compressed Air cannot be carried. The &eCrude Fluid Input Hatch&r (Riveted Iron Casing and a bucket) holds 1,000 mB.",
+        "",
+        "A hatch may replace any casing of a machine. Its screen, or a wrench, turns it into an output.",
+        "",
+        "Your first one belongs on the Boiler, for its water.",
+        "",
+        "{\"text\":\"» Guide: Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 4,
+      "y": -2,
+      "dependencies": [
+        "48b4d944d1f55e8f"
+      ],
+      "tasks": [
+        {
+          "id": "235608c5f486c8fc",
+          "type": "item",
+          "item": "fabcore:crude_fluid_input_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "089a55f4676eb9cf",
+          "type": "item",
+          "item": "minecraft:bucket",
+          "count": 2
+        },
+        {
+          "id": "10abd1f90b2566e8",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "0b9412e32b046d43",
+      "subtitle": "Steam in and out",
+      "description": [
+        "Steam does not stay in a bucket. Several people have tried.",
+        "",
+        "Steam is a gas. The &eCrude Chemical Input Hatch&r (Riveted Iron Casing and glass) holds 1,000 mB of it.",
+        "",
+        "There are no steam pipes yet: put a crude chemical &eoutput&r hatch of the Boiler right next to a crude chemical input hatch of another machine. Auto IO moves the steam from one to the other once a second.",
+        "",
+        "Make at least two: one lets the steam out of the Boiler, the other lets it into the next machine.",
+        "",
+        "{\"text\":\"» Guide: Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 4,
+      "y": 2,
+      "dependencies": [
+        "48b4d944d1f55e8f"
+      ],
+      "tasks": [
+        {
+          "id": "21198f07619f96f4",
+          "type": "item",
+          "item": "fabcore:crude_chemical_input_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "02be1ca5c09bd982",
+          "type": "item",
+          "item": "minecraft:glass",
+          "count": 8
+        },
+        {
+          "id": "30fafe483bf9b0dc",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "6de953fd2bd7824f",
+      "subtitle": "Water → steam",
+      "description": [
+        "Water, a fire and a closed vessel. Most of an age was built on this.",
+        "",
+        "The &eBoiler&r burns coal, charcoal or coke and turns water into steam. It is 5 × 5 blocks and hollow inside; each of its 1 to 4 middle layers makes 20 mB every tick. The smallest one runs a Blowing Engine, a Steam Hammer and a Jaw Crusher.",
+        "",
+        "It is built of Riveted Iron Casing. Give it a crude fluid input hatch for water and a crude chemical hatch, switched to output, for the steam.",
+        "",
+        "Its seals are Raw Rubber.",
+        "",
+        "Leave room beside it. Everything that runs on steam wants to stand next to it.",
+        "",
+        "{\"text\":\"» Guide: Boiler\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/boiler.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 6,
+      "dependencies": [
+        "2ea22369e969c6f1",
+        "0b9412e32b046d43"
+      ],
+      "tasks": [
+        {
+          "id": "1f435b82a8ecd692",
+          "type": "item",
+          "item": "fabcore:boiler"
+        },
+        {
+          "id": "25053b4681ae24fb",
+          "type": "advancement",
+          "title": "Build the Boiler",
+          "advancement": "fabcore:machine/boiler"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "53c0472c3f9ae38f",
+          "type": "item",
+          "item": "minecraft:coal",
+          "count": 32
+        },
+        {
+          "id": "5a5518046d6a9094",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "105b15d152847f6e",
+          "type": "item",
+          "item": "mob_loot_bags:rarelootbag"
+        }
+      ]
+    },
+    {
+      "id": "408c5fd123ca8f4e",
+      "subtitle": "Raw ore → chunks and fines",
+      "description": [
+        "Two iron jaws, one of which moves. It replaces the Stamp Mill and does not get tired.",
+        "",
+        "The &eJaw Crusher&r runs on steam. Raw iron and 50 mB of steam give an iron chunk and &eIron Ore Fines&r in 5 seconds; a sulfur gem gives two sulfur dust. It also breaks raw platinum, bauxite ore and the raw ore of seven more metals.",
+        "",
+        "{\"text\":\"» Guide: Jaw Crusher\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/jaw_crusher.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 8,
+      "dependencies": [
+        "6de953fd2bd7824f"
+      ],
+      "tasks": [
+        {
+          "id": "4488e324fea5a048",
+          "type": "item",
+          "item": "fabcore:jaw_crusher"
+        },
+        {
+          "id": "0edc68a8fae45074",
+          "type": "advancement",
+          "title": "Build the Jaw Crusher",
+          "advancement": "fabcore:machine/jaw_crusher"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6b24afea30c1010d",
+          "type": "item",
+          "item": "minecraft:raw_iron",
+          "count": 16
+        },
+        {
+          "id": "1507c75ea802bc3b",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "7953cddfa84487fb",
+          "type": "item",
+          "item": "mob_loot_bags:rarelootbag"
+        }
+      ]
+    },
+    {
+      "id": "1415c9dc273f558b",
+      "subtitle": "Jaw Crusher: ore → fines",
+      "description": [
+        "Dust has the same iron in it as a lump. Thrown straight into the furnace, it would choke it.",
+        "",
+        "&eIron Ore Fines&r are too fine for the Blast Furnace. The Sinter Plant bakes them into lumps.",
+        "",
+        "Keep all of it. The Sinter Plant turns what looks like waste into the best ore you have.",
+        "",
+        "{\"text\":\"» Guide: Steel\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/steel.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10,
+      "dependencies": [
+        "408c5fd123ca8f4e"
+      ],
+      "tasks": [
+        {
+          "id": "670efb60525eab6a",
+          "type": "item",
+          "item": "fabcore:iron_ore_fines",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "751caf3d3163bb62",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "1c03f37fe85e8706",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "1c1ed7eb5e1259ea",
+      "subtitle": "Ingots → plates",
+      "description": [
+        "James Nasmyth drew this hammer in 1839 because no other could forge the shaft of a large ship. You need it for plates.",
+        "",
+        "The &eSteam Hammer&r forges ingots into plates with 250 mB of steam each: iron, steel and aluminium. Two steel plates and 500 mB of steam make a steel beam.",
+        "",
+        "From now on your plates come from here.",
+        "",
+        "{\"text\":\"» Guide: Steam Hammer\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/steam_hammer.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 5,
+      "y": -12.5,
+      "dependencies": [
+        "6de953fd2bd7824f"
+      ],
+      "tasks": [
+        {
+          "id": "4b2ac71d85bc310a",
+          "type": "item",
+          "item": "fabcore:steam_hammer"
+        },
+        {
+          "id": "3b91b898b72f79f4",
+          "type": "advancement",
+          "title": "Build the Steam Hammer",
+          "advancement": "fabcore:machine/steam_hammer"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "347af293765f781b",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "3f7fad172abea7c0",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "5391345a2c87697d",
+          "type": "item",
+          "item": "mob_loot_bags:rarelootbag"
+        }
+      ]
+    },
+    {
+      "id": "41b73fba9e70be95",
+      "subtitle": "Steam → Compressed Air",
+      "description": [
+        "A fire is as hot as the air you give it. This engine gives it a great deal.",
+        "",
+        "The &eBlowing Engine&r turns 100 mB of steam into 200 mB of &eCompressed Air&r every second. One Blowing Engine runs a Bessemer Converter, a Blast Furnace and a Sinter Plant.",
+        "",
+        "Compressed Air also makes the furnaces of stages 2 and 3 faster.",
+        "",
+        "Place it beside the Boiler, then lead its air to the machines that make steel.",
+        "",
+        "{\"text\":\"» Guide: Blowing Engine\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/blowing_engine.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 7.5,
+      "y": -5,
+      "dependencies": [
+        "6de953fd2bd7824f"
+      ],
+      "tasks": [
+        {
+          "id": "49c73451737d4242",
+          "type": "item",
+          "item": "fabcore:blowing_engine"
+        },
+        {
+          "id": "15c14979adc4b5ad",
+          "type": "advancement",
+          "title": "Build the Blowing Engine",
+          "advancement": "fabcore:machine/blowing_engine"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0e50e9bf93ad497f",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "3f1d7c0b413eb5ce",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "52aee5a1174c93ba",
+          "type": "item",
+          "item": "mob_loot_bags:rarelootbag"
+        }
+      ]
+    },
+    {
+      "id": "3fb253636c6846ce",
+      "subtitle": "Coal → coke",
+      "description": [
+        "Coal burns. Coke burns hotter and cleaner, and it carries the ore above it without crumbling.",
+        "",
+        "The &eCoking Oven&r is built of Refractory Bricks alone, so its bricks take the hatches. It needs no fuel: the coal heats itself.",
+        "",
+        "{\"text\":\"» Guide: Coking Oven\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/coking_oven.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 16,
+      "y": 6,
+      "dependencies": [
+        "70fb8143e5669453"
+      ],
+      "tasks": [
+        {
+          "id": "36a04bd117252f8e",
+          "type": "item",
+          "item": "fabcore:coking_oven"
+        },
+        {
+          "id": "0a03e8b75530d843",
+          "type": "advancement",
+          "title": "Build the Coking Oven",
+          "advancement": "fabcore:machine/coking_oven"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0fc299cb981cccf0",
+          "type": "item",
+          "item": "minecraft:coal",
+          "count": 32
+        },
+        {
+          "id": "32776c6d531e926a",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "7a230e19b8e0c770",
+          "type": "item",
+          "item": "mob_loot_bags:rarelootbag"
+        }
+      ]
+    },
+    {
+      "id": "70c4e8e48725c594",
+      "subtitle": "Coking Oven: coal → coke",
+      "description": [
+        "The forests of our ancestors were almost gone when they learned to do this. You are earlier.",
+        "",
+        "Coal bakes into &eCoal Coke&r in 15 seconds, with a 25 % chance of carbon black. Coke is the fuel and the reducing agent of the Blast Furnace.",
+        "",
+        "You need it in three places: in the Blast Furnace, as dust in the Sinter Plant, and as fuel. Let the oven run all the time.",
+        "",
+        "{\"text\":\"» Guide: Steel\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/steel.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 15,
+      "y": -7.5,
+      "dependencies": [
+        "3fb253636c6846ce"
+      ],
+      "tasks": [
+        {
+          "id": "10860160f75a9ce0",
+          "type": "item",
+          "item": "ftbmaterials:coal_coke_gem",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "700db8769e034dda",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "791da719c149ac2e",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "03609474fe1525f1",
+      "subtitle": "Fines → sinter",
+      "description": [
+        "Fine ore is baked into lumps here, so that the blast can find its way between them.",
+        "",
+        "The &eSinter Plant&r bakes fine ore into lumps that let the air of the Blast Furnace through. It runs on Compressed Air.",
+        "",
+        "{\"text\":\"» Guide: Sinter Plant\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/sinter_plant.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 12.5,
+      "y": -2.5,
+      "dependencies": [
+        "41b73fba9e70be95",
+        "408c5fd123ca8f4e",
+        "16f0777c3103e99b",
+        "566b36e65160f3c2"
+      ],
+      "tasks": [
+        {
+          "id": "02a7d2d27586eede",
+          "type": "item",
+          "item": "fabcore:sinter_plant"
+        },
+        {
+          "id": "3d9f7395b5ba5d44",
+          "type": "advancement",
+          "title": "Build the Sinter Plant",
+          "advancement": "fabcore:machine/sinter_plant"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "55b331c084f541cb",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "53d4dbd993299b63",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "7a57e2ffe49b849b",
+          "type": "item",
+          "item": "mob_loot_bags:rarelootbag"
+        }
+      ]
+    },
+    {
+      "id": "59810f0ff30937ae",
+      "subtitle": "Sinter Plant: fines → sinter",
+      "description": [
+        "A grey, porous lump. The Blast Furnace prefers it to any ore you could dig up.",
+        "",
+        "Four Iron Ore Fines, a Quicklime, a Coal Coke Dust and 200 mB of Compressed Air give three &eIron Sinter&r in 10 seconds.",
+        "",
+        "Two of them make two Pig Iron, and faster than chunks do.",
+        "",
+        "{\"text\":\"» Guide: Steel\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/steel.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 14,
+      "dependencies": [
+        "03609474fe1525f1",
+        "1415c9dc273f558b"
+      ],
+      "tasks": [
+        {
+          "id": "426b522a670c42a8",
+          "type": "item",
+          "item": "fabcore:iron_sinter",
+          "count": 6
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0fcbfc203ea70da9",
+          "type": "item",
+          "item": "fabcore:quicklime",
+          "count": 8
+        },
+        {
+          "id": "1c910912f920d153",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "0c815b8a9ef5db0f",
+      "subtitle": "Ore → pig iron",
+      "description": [
+        "Once lit, such furnaces burned for years, and nobody wanted to be the one who let them go out.",
+        "",
+        "The &eBlast Furnace&r smelts iron with coke and a hot blast of Compressed Air. Its lower layers are Refractory Bricks.",
+        "",
+        "It needs coke, quicklime and air at the same time. Have a stock of all three before you light it.",
+        "",
+        "{\"text\":\"» Guide: Blast Furnace\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/blast_furnace.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 15,
+      "y": -10,
+      "dependencies": [
+        "41b73fba9e70be95",
+        "70c4e8e48725c594",
+        "566b36e65160f3c2"
+      ],
+      "tasks": [
+        {
+          "id": "6c40c04cf7e1449f",
+          "type": "item",
+          "item": "fabcore:blast_furnace"
+        },
+        {
+          "id": "05a823f01ea4d32e",
+          "type": "advancement",
+          "title": "Build the Blast Furnace",
+          "advancement": "fabcore:machine/blast_furnace"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6ab7f0ad8b6a17d0",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "1d17dc6cb64aab7c",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "337403f862ad7e58",
+          "type": "item",
+          "item": "mob_loot_bags:rarelootbag"
+        }
+      ]
+    },
+    {
+      "id": "1684e3fd9f047175",
+      "subtitle": "Blast Furnace: sinter → pig iron",
+      "description": [
+        "For the first time on this planet, iron runs like water. Unfortunately it also breaks like glass.",
+        "",
+        "Two Iron Sinter, a Coal Coke, a Quicklime and 500 mB of Compressed Air give two &ePig Iron&r and slag in 15 seconds. Iron chunks work too, but take 20 seconds.",
+        "",
+        "Pig iron holds too much carbon to be forged.",
+        "",
+        "Collect it for the Bessemer Converter, which takes four at a time.",
+        "",
+        "{\"text\":\"» Guide: Steel\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/steel.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 20,
+      "y": -2.5,
+      "dependencies": [
+        "59810f0ff30937ae",
+        "0c815b8a9ef5db0f"
+      ],
+      "tasks": [
+        {
+          "id": "0c1fce57314c56f9",
+          "type": "item",
+          "item": "fabcore:pig_iron",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3303b64eb08cebdc",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "16eb380026fa761d",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "1ff22dd368c0c581",
+      "subtitle": "Pig iron → steel",
+      "description": [
+        "Air blown through molten iron burns out what makes it brittle. It needs no fuel, because the carbon is the fuel. Keep your distance while it works.",
+        "",
+        "The &6Bessemer Converter&r blows air through molten pig iron and burns its carbon out. Four Pig Iron and 2,000 mB of Compressed Air give four steel ingots and slag in 20 seconds.",
+        "",
+        "Its controller takes a &eBreeze Rod&r, which only an expedition brings home.",
+        "",
+        "Its steel builds the &6Orbital Anchor&r, the gate to stage 5.",
+        "",
+        "{\"text\":\"» Guide: Bessemer Converter\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/bessemer_converter.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 22.5,
+      "y": -2.5,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "1684e3fd9f047175",
+        "1402e30d3dce6296"
+      ],
+      "tasks": [
+        {
+          "id": "2a8045fbb46ff1f8",
+          "type": "item",
+          "item": "fabcore:bessemer_converter"
+        },
+        {
+          "id": "502687875103279c",
+          "type": "advancement",
+          "title": "Build the Bessemer Converter",
+          "advancement": "fabcore:machine/bessemer_converter"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0ab988680974e0a1",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "5df4cc51ba18a7f4",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "3708f834ebd14caf",
+          "type": "item",
+          "item": "mob_loot_bags:rarelootbag"
+        },
+        {
+          "id": "35adf6dccae2a5b7",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:rarelootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 22,
+              "minecraft:item_name": "{\"color\":\"#4a8cff\",\"translate\":\"item.fabcraft.loot_bag.gems_flawed\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "1efe62e9aa12b5e5",
+      "subtitle": "Bessemer Converter: pig iron → steel",
+      "description": [
+        "Bridges, rails, ships: the archive needs several rooms for what was built from this metal. You have the first piece.",
+        "",
+        "Your first &eSteel&r. With it come the plain hatches and Mekanism's pipes.",
+        "",
+        "Turn it into plates and rods on the Steam Hammer and at your crafting table. The Steel Casing needs both.",
+        "",
+        "{\"text\":\"» Guide: Steel\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/steel.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 25,
+      "y": -2.5,
+      "dependencies": [
+        "1ff22dd368c0c581"
+      ],
+      "tasks": [
+        {
+          "id": "6c843f236dd912e0",
+          "type": "item",
+          "item": "ftbmaterials:steel_ingot",
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "159096cb90cb26ec",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "5665ae5fb8864fc0",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "26050be256084762",
+      "subtitle": "Steam Hammer: ingot → plate",
+      "description": [
+        "An iron plate bends under the pressure of the machines to come. This one does not.",
+        "",
+        "The Steam Hammer forges a steel ingot and 250 mB of steam into a &eSteel Plate&r in 5 seconds.",
+        "",
+        "Four plates and four rods make four casings. Stage 5 needs hundreds, so automate the hammer if you can.",
+        "",
+        "{\"text\":\"» Guide: Steel\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/steel.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 30,
+      "y": -12.5,
+      "dependencies": [
+        "1c1ed7eb5e1259ea"
+      ],
+      "tasks": [
+        {
+          "id": "51622e55324c4afe",
+          "type": "item",
+          "item": "ftbmaterials:steel_plate",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "138b3acf6d66b9b0",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "3ecb8140f4c18742",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "3ffef6c5f44ebef8",
+      "subtitle": "Two plates → a beam",
+      "description": [
+        "A beam carries more than the two plates it is made of. The shape does the work.",
+        "",
+        "Two steel plates and 500 mB of steam make a &eSteel Beam&r.",
+        "",
+        "Keep a few in stock. The gate machines of stages 5 and 6, the Electrolytic Cell and the Vacuum Remelter, need them for their controllers.",
+        "",
+        "{\"text\":\"» Guide: Steel\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/steel.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 32.5,
+      "y": -12.5,
+      "dependencies": [
+        "26050be256084762"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5ceddb6994823c6a",
+          "type": "item",
+          "item": "fabcore:steel_beam",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "747f5c5c9644ac75",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "5289ad6090c2dbb8",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "780a37b4371e2de8",
+      "subtitle": "For the Steel Casing",
+      "description": [
+        "Rods hold the plates of a casing together, and the plates hold everything else.",
+        "",
+        "The Steel Casing needs &eSteel Rods&r.",
+        "",
+        "EMI shows how to make them. You need as many rods as plates, so divide your steel evenly.",
+        "",
+        "{\"text\":\"» Guide: Steel\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/steel.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 27.5,
+      "y": -2.5,
+      "dependencies": [
+        "1efe62e9aa12b5e5"
+      ],
+      "tasks": [
+        {
+          "id": "513a0d22f3ce0603",
+          "type": "item",
+          "item": "ftbmaterials:steel_rod",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1966fd743a29f80d",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "1eb61053ecc0c94a",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "027039815b703583",
+      "subtitle": "Building block of stage 5",
+      "description": [
+        "Riveted iron leaks a little. That was acceptable for steam. The next stage works with things you do not want to breathe.",
+        "",
+        "Four steel plates and four steel rods make one &eSteel Casing&r, the casing of the machines of stage 5 and of the plain hatches.",
+        "",
+        "With these casings you can build the first electric machines. Before that, you need electricity.",
+        "",
+        "{\"text\":\"» Guide: Materials and Blocks\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:materials.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 30,
+      "y": -2.5,
+      "dependencies": [
+        "780a37b4371e2de8",
+        "26050be256084762"
+      ],
+      "tasks": [
+        {
+          "id": "54ec3e803f9718af",
+          "type": "item",
+          "item": "fabcore:steel_casing",
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6bc8a8dc55c5b1c1",
+          "type": "item",
+          "item": "ftbmaterials:steel_ingot",
+          "count": 8
+        },
+        {
+          "id": "3bcd5d172714630b",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "2c7e41b80d5a9f36",
+      "subtitle": "Steam → electricity",
+      "description": [
+        "On the evening this machine first turns, there will be electric light on this planet. Look up. If they could see you, they would see it.",
+        "",
+        "The &eJumbo Dynamo&r turns steam into the first electricity: 40 mB of steam every tick make 1,024 FE/t, and less steam makes less power. It is named after the steam dynamos of Edison's first power stations.",
+        "",
+        "All of the steam comes back as water. Pipe it back into the Boiler and the two run in a closed loop. A Boiler with 2 middle layers runs one Jumbo Dynamo, the largest one runs two.",
+        "",
+        "It is 7 × 3 × 3 blocks of Riveted Iron Casing, with 15 copper blocks as its field magnets.",
+        "",
+        "{\"text\":\"» Guide: Jumbo Dynamo\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/jumbo_dynamo.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 32.5,
+      "y": -2.5,
+      "dependencies": [
+        "027039815b703583"
+      ],
+      "tasks": [
+        {
+          "id": "3a95d2607f1c4e8b",
+          "type": "item",
+          "item": "fabcore:jumbo_dynamo"
+        },
+        {
+          "id": "1d375390d48e1ec8",
+          "type": "advancement",
+          "title": "Build the Jumbo Dynamo",
+          "advancement": "fabcore:machine/jumbo_dynamo"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4d1b86f3529e07ca",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "7b8964c0f0a999a9",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "7f3761739dff9f39",
+          "type": "item",
+          "item": "mob_loot_bags:rarelootbag"
+        }
+      ]
+    },
+    {
+      "id": "41d801f6edf02311",
+      "subtitle": "Jaw Crusher: sulfur → dust",
+      "description": [
+        "Sulfur was once called brimstone and had a poor reputation. Rubber cannot do without it.",
+        "",
+        "The Jaw Crusher grinds a sulfur gem and 50 mB of steam into two &eSulfur Dust&r in 4 seconds.",
+        "",
+        "Mix it into raw rubber in the Rubber Mixing Mill.",
+        "",
+        "{\"text\":\"» Guide: Rubber\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/rubber.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10,
+      "y": 2,
+      "dependencies": [
+        "408c5fd123ca8f4e"
+      ],
+      "tasks": [
+        {
+          "id": "5c633c97f9d464a4",
+          "type": "item",
+          "item": "ftbmaterials:sulfur_dust",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "31d6bcc593aa4c2b",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "3627f56bd28c512e",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "20e80907659c46f1",
+      "subtitle": "A by-product of coking",
+      "description": [
+        "Soot, in other words. It makes rubber tough, and it is the reason tyres were black.",
+        "",
+        "The Coking Oven gives &eCarbon Black&r now and then, a 25 % chance for each coal.",
+        "",
+        "You do not have to work for it. Keep the Coking Oven busy and empty it now and then.",
+        "",
+        "{\"text\":\"» Guide: Rubber\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/rubber.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 14,
+      "y": 6,
+      "dependencies": [
+        "3fb253636c6846ce"
+      ],
+      "tasks": [
+        {
+          "id": "5c9282d55a3b6760",
+          "type": "item",
+          "item": "fabcore:carbon_black",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5d8f621421d1bcc4",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "388e2a81e54bea71",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "6a44f5fe0afb7a79",
+      "subtitle": "Raw rubber → compound",
+      "description": [
+        "Rubber does not like to mix with anything. Two heavy rolls turning at different speeds do not ask.",
+        "",
+        "The &eRubber Mixing Mill&r runs on steam and works sulfur and carbon black into raw rubber.",
+        "",
+        "{\"text\":\"» Guide: Rubber Mixing Mill\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/rubber_mixing_mill.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10,
+      "y": 4,
+      "dependencies": [
+        "6de953fd2bd7824f",
+        "41d801f6edf02311"
+      ],
+      "tasks": [
+        {
+          "id": "7f9bc5c8d6003070",
+          "type": "item",
+          "item": "fabcore:rubber_mixing_mill"
+        },
+        {
+          "id": "71b817731d8fdd64",
+          "type": "advancement",
+          "title": "Build the Rubber Mixing Mill",
+          "advancement": "fabcore:machine/rubber_mixing_mill"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "72fe5051e30d91eb",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "72ae4daddef0f866",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "149efcc5850d9ddd",
+          "type": "item",
+          "item": "mob_loot_bags:rarelootbag"
+        }
+      ]
+    },
+    {
+      "id": "2046fc3056499995",
+      "subtitle": "Mixed, not yet cured",
+      "description": [
+        "It looks finished and is not. In the heat it would still turn sticky.",
+        "",
+        "Two Raw Rubber, a Sulfur Dust, a Carbon Black and 250 mB of steam give two &eRubber Compound&r in 10 seconds.",
+        "",
+        "Take it to the Vulcanizer.",
+        "",
+        "{\"text\":\"» Guide: Rubber\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/rubber.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 12,
+      "y": 4,
+      "dependencies": [
+        "6a44f5fe0afb7a79",
+        "7e88b2a7b7a34f20"
+      ],
+      "tasks": [
+        {
+          "id": "739b83e967c62e74",
+          "type": "item",
+          "item": "fabcore:rubber_compound",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0d0d21966769ed7c",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "76188b16ae41db0c",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "405be97ef37efb48",
+      "subtitle": "Compound → vulcanized rubber",
+      "description": [
+        "In 1839 Charles Goodyear found out what heat and sulfur do to rubber. He died in debt. The process stayed.",
+        "",
+        "The &eVulcanizer&r cures rubber compound with steam.",
+        "",
+        "Steam is all it needs, so put it near the Boiler. Give it the compound from the Rubber Mixing Mill.",
+        "",
+        "{\"text\":\"» Guide: Vulcanizer\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/vulcanizer.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10,
+      "y": 6,
+      "dependencies": [
+        "6de953fd2bd7824f",
+        "2046fc3056499995",
+        "20e80907659c46f1"
+      ],
+      "tasks": [
+        {
+          "id": "5b49a71eac2ce1fa",
+          "type": "item",
+          "item": "fabcore:vulcanizer"
+        },
+        {
+          "id": "1a338cddeeb6e48d",
+          "type": "advancement",
+          "title": "Build the Vulcanizer",
+          "advancement": "fabcore:machine/vulcanizer"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1b4ce9ed0be50f10",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "5fa47e7646a4b407",
+          "type": "fabcore:coins",
+          "coins": 40
+        },
+        {
+          "id": "342a639f8e54c4f9",
+          "type": "item",
+          "item": "mob_loot_bags:rarelootbag"
+        }
+      ]
+    },
+    {
+      "id": "7dc921aa831fcd35",
+      "subtitle": "Real rubber",
+      "description": [
+        "Firm, elastic, and indifferent to the weather.",
+        "",
+        "A Rubber Compound and 500 mB of steam cure into &eVulcanized Rubber&r in 15 seconds.",
+        "",
+        "Its main task comes in stage 5: it goes around copper wire, and without insulated wire no electric machine gets a controller.",
+        "",
+        "{\"text\":\"» Guide: Rubber\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/rubber.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10,
+      "y": 8,
+      "dependencies": [
+        "405be97ef37efb48"
+      ],
+      "tasks": [
+        {
+          "id": "7f4eabb9b707ddbe",
+          "type": "item",
+          "item": "fabcore:vulcanized_rubber",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "118277d7ba3eebeb",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "3cc79a379934c5e3",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "16f0777c3103e99b",
+      "subtitle": "The fuel of the sinter",
+      "description": [
+        "Fine ore needs fine fuel. A whole lump of coke would only burn a hole into the bed.",
+        "",
+        "The Sinter Plant needs &eCoal Coke Dust&r to burn the fines together.",
+        "",
+        "The Jaw Crusher grinds a Coal Coke into one dust in 4 seconds, with 50 mB of steam. One dust serves four Iron Ore Fines.",
+        "",
+        "{\"text\":\"» Guide: Steel\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/steel.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 15,
+      "y": -5,
+      "dependencies": [
+        "70c4e8e48725c594"
+      ],
+      "tasks": [
+        {
+          "id": "44b5c6991cb4c0f0",
+          "type": "item",
+          "item": "ftbmaterials:coal_coke_dust",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3755052c5e2b5194",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "7882513ae964cc7e",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "26b7c2841bc8412d",
+      "subtitle": "Read it before it bursts",
+      "description": [
+        "Early boilers had no gauge. The archive keeps the list of their operators in a separate room.",
+        "",
+        "A glass pane, a Spring and two copper plates make a &ePressure Gauge&r.",
+        "",
+        "Nearly every controller of this stage has one built in, beginning with the Boiler. Make a handful before you build anything else.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2.5,
+      "y": -1.5,
+      "dependencies": [
+        "48b4d944d1f55e8f"
+      ],
+      "tasks": [
+        {
+          "id": "672b4895866fe776",
+          "type": "item",
+          "item": "fabcore:pressure_gauge"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1789ffd74126b55e",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "1d612bb92b0f95bb",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "128bb540b5afb193",
+      "subtitle": "A machine that pays attention",
+      "description": [
+        "It compares what it is told with what it sees, and then it switches. Some crews managed only the first part.",
+        "",
+        "A comparator, two redstone, a Pressure Gauge and three iron plates make the &eRedstone Control Module&r.",
+        "",
+        "The Blast Furnace and the Bessemer Converter need it now, then the Orbital Anchor takes several, and in stage 5 the Calciner.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2.5,
+      "y": -3,
+      "dependencies": [
+        "26b7c2841bc8412d"
+      ],
+      "tasks": [
+        {
+          "id": "6c9f0f597eb48d2c",
+          "type": "item",
+          "item": "fabcore:redstone_control_module"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "42e3d7355e55a147",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "3ca62f1fb9486f13",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "5e68a3c21f940e4c",
+      "subtitle": "Air, but more of it",
+      "description": [
+        "The bucket looks empty. Hold it upright anyway.",
+        "",
+        "The Blowing Engine presses &eCompressed Air&r into its tank, 200 mB for every 100 mB of steam. It counts as a fluid, so the crude fluid hatches carry it.",
+        "",
+        "The Sinter Plant, the Blast Furnace and the Bessemer Converter cannot work without it, and the furnaces of stages 2 and 3 are faster with it.",
+        "",
+        "{\"text\":\"» Guide: Blowing Engine\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/blowing_engine.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 7.5,
+      "y": -6.5,
+      "dependencies": [
+        "41b73fba9e70be95"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4ff9f06117b259a4",
+          "type": "item",
+          "item": "fabcore:compressed_air_bucket"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1fab254e07c11187",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "111fa31e8c0b5cbb",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "5a5a6e609ac62c5d",
+      "subtitle": "The way out for fluids",
+      "description": [
+        "Whatever goes in has to come out somewhere. Decide where before the machine does.",
+        "",
+        "There is no recipe for the &eCrude Fluid Output Hatch&r. Place an input hatch, turn it with a wrench or in its screen, and it is one. If you break it now, it stays an output hatch.",
+        "",
+        "The Blowing Engine wants one for its Compressed Air. It pushes into the block beside it once a second.",
+        "",
+        "{\"text\":\"» Guide: Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 4,
+      "y": -3.5,
+      "dependencies": [
+        "2ea22369e969c6f1"
+      ],
+      "tasks": [
+        {
+          "id": "26f7f8e888e0990e",
+          "type": "item",
+          "item": "fabcore:crude_fluid_output_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "69d1be4c77017699",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "58100bc58a04f8e7",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "71f29fd170387c91",
+      "subtitle": "The way out for steam",
+      "description": [
+        "Steam always finds an exit. It is better if you have built one.",
+        "",
+        "Turn a Crude Chemical Input Hatch with a wrench or in its screen to get the &eCrude Chemical Output Hatch&r. Break it, and you can carry it as it is.",
+        "",
+        "Put it into the wall of the Boiler, right against the input hatch of the next machine. The steam then moves by itself.",
+        "",
+        "{\"text\":\"» Guide: Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 4,
+      "y": 0.5,
+      "dependencies": [
+        "0b9412e32b046d43"
+      ],
+      "tasks": [
+        {
+          "id": "3dac35c46acd2c6e",
+          "type": "item",
+          "item": "fabcore:crude_chemical_output_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4415c678da6c0b3c",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "169df442002aaa63",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "75eef30a5f65a2fc",
+      "subtitle": "Black, sticky, useful",
+      "description": [
+        "For a long time this was poured into rivers. Then somebody looked closer and found an entire industry in it.",
+        "",
+        "The Coking Oven gives 100 mB of &eCoal Tar&r for every coal, into its own tank. Lead it off through a hatch, or the oven stops when the tank is full.",
+        "",
+        "Do not throw it away. In stage 5 it hardens paper into the Phenolic Board, the first circuit board.",
+        "",
+        "{\"text\":\"» Guide: Coking Oven\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/coking_oven.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 16,
+      "y": 7.5,
+      "dependencies": [
+        "3fb253636c6846ce"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "23d62e011b0b7e73",
+          "type": "item",
+          "item": "fabcore:coal_tar_bucket"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "29327339f6272dd9",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "56cbf702cd3da7c7",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "3d12590758aeeb59",
+      "subtitle": "One rubber gives four",
+      "description": [
+        "The smallest part of the machine, and the first one people look for when the floor is wet.",
+        "",
+        "Cut one Vulcanized Rubber into four &eGaskets&r in the crafting grid.",
+        "",
+        "They seal every valve, piston, pump and heat exchanger from here to the last stage.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10,
+      "y": 9.5,
+      "dependencies": [
+        "7dc921aa831fcd35"
+      ],
+      "tasks": [
+        {
+          "id": "5e942fdfb408f2f5",
+          "type": "item",
+          "item": "fabcore:gasket",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1f9e071c92d05f89",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "5fa820d33d7b54f9",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "77d972cab2e37439",
+      "subtitle": "It opens when you say so",
+      "description": [
+        "Pressure is useful as long as somebody can say no to it.",
+        "",
+        "Two bronze plates, a Gasket and a steel rod make two &ePressure Valves&r. So the bronze casting of stage 2 is still needed.",
+        "",
+        "They go into the Leaching Plant, the Chlorinator and every pump.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10,
+      "y": 11,
+      "dependencies": [
+        "3d12590758aeeb59"
+      ],
+      "tasks": [
+        {
+          "id": "2a5a9144fb547a56",
+          "type": "item",
+          "item": "fabcore:pressure_valve"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1f925556640bbd8e",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "3949a29764a285b5",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "11ecb8376974f192",
+      "subtitle": "Warm here, cold there",
+      "description": [
+        "Two streams that never meet and still pass something on. The archive finds this almost polite.",
+        "",
+        "Six copper plates, a Pressure Valve and two Gaskets make a &eSmall Heat Exchanger&r.",
+        "",
+        "The Calciner of stage 5 needs it first. In stage 6 the Slag Furnace and the Kroll Reactor follow, and two of these make the next larger one.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10,
+      "y": 12.5,
+      "dependencies": [
+        "77d972cab2e37439"
+      ],
+      "tasks": [
+        {
+          "id": "1b2c323896492150",
+          "type": "item",
+          "item": "fabcore:small_heat_exchanger"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1d0b3826da62f266",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "7793c2206520f12a",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "124fd21b0852fe2d",
+      "subtitle": "Back and forth",
+      "description": [
+        "Pressure pushes it out, a spring brings it back. The whole age of steam can be explained with this part.",
+        "",
+        "A steel plate, a steel rod, a Spring, a Gasket and two Iron Bolts make two &eSmall Pistons&r.",
+        "",
+        "The Extrusion Press of stage 5 presses with them, and later they move the Robot Arm.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 11.5,
+      "y": 9.5,
+      "dependencies": [
+        "3d12590758aeeb59"
+      ],
+      "tasks": [
+        {
+          "id": "420534036cb82690",
+          "type": "item",
+          "item": "fabcore:small_piston"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2d937f63e13fe389",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "7807e36772e31c3c",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "5fdbb6be53d4e6d6",
+      "subtitle": "Fast in, strong out",
+      "description": [
+        "You cannot have speed and force at the same time. This box lets you choose.",
+        "",
+        "A steel gear, two steel rods and two Iron Bolts make a &eGearbox&r. Make the gear on the Metalworking Bench: four ingots and the Hammer.",
+        "",
+        "The Jumbo Dynamo needs one now. In stage 5 every Motor and the Ball Mill ask for their own.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 27.5,
+      "y": -4,
+      "dependencies": [
+        "780a37b4371e2de8"
+      ],
+      "tasks": [
+        {
+          "id": "18d8c32eeb6ab302",
+          "type": "item",
+          "item": "fabcore:gearbox"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1c65ead256e2468c",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "3191ca8625416546",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "75d8aaff33ae1dad",
+      "subtitle": "Steel with a direction",
+      "description": [
+        "Iron forgets magnetism at once. Steel remembers, and that made electric machines possible.",
+        "",
+        "A steel rod and four redstone make a &eMagnetic Steel Rod&r.",
+        "",
+        "Turn it inside a coil and you get current. Send current through the coil and it turns. The first is the Jumbo Dynamo, the second is the Motor.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 27.5,
+      "y": -1,
+      "dependencies": [
+        "780a37b4371e2de8"
+      ],
+      "tasks": [
+        {
+          "id": "77a108c485a3207e",
+          "type": "item",
+          "item": "fabcore:magnetic_steel_rod"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "62040655f5b727a7",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "5482d82e206d51b7",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "1770372c914e91bb",
+      "subtitle": "Eight wires around iron",
+      "description": [
+        "Wire wound around iron does what neither of them can do alone. It took until 1825 for somebody to try.",
+        "",
+        "Wind eight copper wires around an iron rod for a &eCopper Coil&r. The wire comes from the Draw Plate on the Metalworking Bench.",
+        "",
+        "The Jumbo Dynamo takes several, and each Motor needs two. You will be glad of a machine for wire later.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 29,
+      "y": -4,
+      "dependencies": [
+        "780a37b4371e2de8"
+      ],
+      "tasks": [
+        {
+          "id": "1496ad1b88c453b9",
+          "type": "item",
+          "item": "fabcore:copper_coil"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "503f2d65d4bb39b3",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "1a8fad83e39beca2",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "5cc98d5c83d77afc",
+      "subtitle": "No more carrying",
+      "description": [
+        "The archive has counted your trips between the chests and the machines. It will not tell you the number.",
+        "",
+        "A Steel Casing and a Mekanism Basic Logistical Transporter make the &eItem Input Hatch&r. Put it into the wall of a machine and let a transporter or a hopper fill it.",
+        "",
+        "It fits every machine from stage 4 on. The furnaces before that still need your hands.",
+        "",
+        "{\"text\":\"» Guide: Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 30,
+      "y": -1,
+      "dependencies": [
+        "027039815b703583"
+      ],
+      "tasks": [
+        {
+          "id": "58cf9525f0272976",
+          "type": "item",
+          "item": "fabcore:item_input_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "702278b37a917f7f",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "7729805e23bb9fb6",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "707fa888f5f36fd3",
+      "subtitle": "And no more emptying",
+      "description": [
+        "A machine that is never emptied stops. So does an engineer who has to do it at night.",
+        "",
+        "Turn an Item Input Hatch with a wrench or in its screen, and it is an &eItem Output Hatch&r. Break it, and it keeps its direction.",
+        "",
+        "Put a chest beside it: the hatch pushes the products over by itself, once a second.",
+        "",
+        "{\"text\":\"» Guide: Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 30,
+      "y": 0.5,
+      "dependencies": [
+        "5cc98d5c83d77afc"
+      ],
+      "tasks": [
+        {
+          "id": "654ac30f98bec95e",
+          "type": "item",
+          "item": "fabcore:item_output_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5d040b3bf42cb96d",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "14fa0b0fc4de9835",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "220c4a77fdd893b0",
+      "subtitle": "Heat through a pipe",
+      "description": [
+        "Heat travels too, if you give it a road.",
+        "",
+        "A Steel Casing and a Mekanism Basic Thermodynamic Conductor make the &eHeat Input Hatch&r. It takes heat from Mekanism's heat network.",
+        "",
+        "No machine in this archive asks for it yet. It is entered here because the plans contain it, and because the archive does not like gaps.",
+        "",
+        "{\"text\":\"» Guide: Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 31,
+      "y": -4,
+      "dependencies": [
+        "027039815b703583"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7cfc069ae8eb1bd1",
+          "type": "item",
+          "item": "fabcore:heat_input_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "13bdc83d01b1c364",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "176b3cd7c2377c4c",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "554d424e8cfab230",
+      "subtitle": "Heat on its way out",
+      "description": [
+        "Every machine has too much heat somewhere. This is the door for it.",
+        "",
+        "Turn a Heat Input Hatch with a wrench or in its screen to get the &eHeat Output Hatch&r. Broken, it stays what it is.",
+        "",
+        "Like its counterpart it is not needed for any machine of the protocol so far. You may leave this one out.",
+        "",
+        "{\"text\":\"» Guide: Hatches\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/hatches.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 31,
+      "y": -5.5,
+      "dependencies": [
+        "220c4a77fdd893b0"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "12186e6fd9dd671a",
+          "type": "item",
+          "item": "fabcore:heat_output_hatch"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "69c9c340daf5311e",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "59aa1fc43fd1ca30",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "478fbc3d541a6df4",
+      "subtitle": "Jaw Crusher: raw osmium → chunk",
+      "description": [
+        "The densest metal there is. A bucket full of it weighs more than you do.",
+        "",
+        "The Jaw Crusher breaks &eRaw Osmium&r into chunks, with 50 mB of steam for each. The Stamp Mill only bounces off.",
+        "",
+        "Mekanism's osmium ore gives the raw metal. Collect the chunks for the Sinter Plant.",
+        "",
+        "{\"text\":\"» Guide: Jaw Crusher\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/jaw_crusher.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 7.5,
+      "y": -2,
+      "dependencies": [
+        "408c5fd123ca8f4e"
+      ],
+      "tasks": [
+        {
+          "id": "3fb2638a80db936a",
+          "type": "item",
+          "item": "ftbmaterials:osmium_chunk",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7a6ae3620ef5c75d",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "31acd59c985198fe",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "5a909e68d75c613c",
+      "subtitle": "Sinter Plant: chunks → ingots",
+      "description": [
+        "It melts at about 3,000 degrees. No furnace on this planet gets that hot, so do not melt it.",
+        "",
+        "The Sinter Plant bakes the grains together instead: two osmium chunks, a Quicklime, a coal coke dust and 200 mB of Compressed Air give two &eOsmium Ingots&r in 10 seconds.",
+        "",
+        "This metal opens Mekanism. The Metallurgic Infuser, the basic control circuit and the steel casing all need it.",
+        "",
+        "{\"text\":\"» Guide: Zinc, Lead, Osmium and Uranium\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/other_metals.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 12.5,
+      "y": -1,
+      "dependencies": [
+        "478fbc3d541a6df4",
+        "03609474fe1525f1"
+      ],
+      "tasks": [
+        {
+          "id": "1acb9467aed2f8ab",
+          "type": "item",
+          "item": "ftbmaterials:osmium_ingot",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "170cbccc13075e41",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "5b2e3da939ff33ff",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "683d9cbb094aeb2b",
+      "subtitle": "Gate machine of stage 4",
+      "description": [
+        "The archive has kept these plans under lock until now. There is current on the ground, so there is somebody to call.",
+        "",
+        "The &6Orbital Anchor&r stands on a plate of 21 × 21 blocks. Almost all of it is &eStone Bricks&r and &eLight Gray Concrete&r; only the core and the footings take 44 &eSteel Casing&r. The mast is built from Create's Metal Girders or from Iron Bars, with a Redstone Lamp at the tip.",
+        "",
+        "Choose a place under open sky, near your Jumbo Dynamo. The Anchor stays there for good and grows in later stages. The rest of the plate is yours to build on.",
+        "",
+        "{\"text\":\"» Guide: Orbital Anchor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/orbital_anchor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 35,
+      "y": -2.5,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "2c7e41b80d5a9f36",
+        "3ffef6c5f44ebef8"
+      ],
+      "tasks": [
+        {
+          "id": "76574865d10402c4",
+          "type": "item",
+          "item": "fabcore:orbital_anchor"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1c57a1cf73b3257e",
+          "type": "item",
+          "item": "minecraft:light_gray_concrete",
+          "count": 32
+        },
+        {
+          "id": "79ab794b8fc1d6cb",
+          "type": "fabcore:coins",
+          "coins": 80
+        },
+        {
+          "id": "35c43cf89f435844",
+          "type": "item",
+          "item": "mob_loot_bags:rarelootbag"
+        },
+        {
+          "id": "56dfeb08d68ec663",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2db16c292f47db50",
+      "title": "Signal",
+      "icon": "minecraft:redstone_lamp",
+      "subtitle": "Somebody is down here",
+      "description": [
+        "One steady tone, sent upward until the ship has measured where it comes from. She has had time. She has had nothing but time.",
+        "",
+        "Bring 32 &eSteel Beams&r, 16 &eCopper Coils&r, 8 &eMagnetic Steel Rods&r and 4 &eRedstone Control Modules&r. Add a trophy of the &6Naga&r or the &6Twilight Lich&r and one &eSoulstained Steel&r from Malum. Then press &eDeliver&r on the Anchor's screen, or use an Item Input Hatch.",
+        "",
+        "Then charge it with 50M FE, at no less than 1,024 FE/t. For that, put an &eEnergy Input Hatch&r into its core: a Steel Casing and a Mekanism Basic Universal Cable. One Jumbo Dynamo needs about 40 minutes, two need 20. What is charged stays charged.",
+        "",
+        "The archive closes this entry by itself as soon as the ship has answered.",
+        "",
+        "{\"text\":\"» Guide: Orbital Anchor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/orbital_anchor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 37.5,
+      "y": -2.5,
+      "dependencies": [
+        "683d9cbb094aeb2b",
+        "728d28a4ce484978",
+        "7776f4c2df082e55"
+      ],
+      "tasks": [
+        {
+          "id": "4b7a662507bce6c7",
+          "type": "advancement",
+          "title": "The ship has answered",
+          "advancement": "fabcore:anchor/signal"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5d024417c8a30409",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "775ac96f6f74f487",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "21cdd9fc888a6bde",
+      "subtitle": "The first supply capsule",
+      "description": [
+        "She answered, and she has something for you. It falls when you ask for it, not before.",
+        "",
+        "Press &eCall&r on the Anchor's screen. The first capsule of each phase is free. It lands 150 to 300 blocks away. The Anchor's screen then tells you roughly where. Walk there and look for the column of smoke.",
+        "",
+        "Inside is a &ePower Regulator&r, made in a workshop you do not have. It opens &6Stage 5: Aluminium&r. Later you need a second one: each further capsule costs 5M FE, as often as you ask.",
+        "",
+        "{\"text\":\"» Guide: Orbital Anchor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/orbital_anchor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 40,
+      "y": -2.5,
+      "dependencies": [
+        "2db16c292f47db50"
+      ],
+      "tasks": [
+        {
+          "id": "6bba28f218a65791",
+          "type": "item",
+          "item": "fabcore:power_regulator"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "194e419ad2d4522e",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "768ac5cfa3b494b7",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "1402e30d3dce6296",
+      "title": "Breeze Rod",
+      "icon": "minecraft:breeze_rod",
+      "subtitle": "The first expedition",
+      "description": [
+        "Something under the ground moves air without a machine. The archive has no entry for it. It has one for what happens to people who go down there unprepared.",
+        "",
+        "The Bessemer Converter needs a &eBreeze Rod&r, and no machine makes one. It comes from the &eBreeze&r, which lives in &6Trial Chambers&r: halls of copper and tuff, deep below the surface. A Cartographer of the third level sells a map to one.",
+        "",
+        "Wear a full set of armor from Forgeweave, in bronze or iron, and take a sword, a shield and food. Arrows bounce off the Breeze, so you have to get close.",
+        "",
+        "{\"text\":\"» Guide: Expeditions\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:expeditions.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 22.5,
+      "y": -5,
+      "shape": "diamond",
+      "size": 1.25,
+      "dependencies": [
+        "3461368d5109289e"
+      ],
+      "tasks": [
+        {
+          "id": "1accde72523a3a84",
+          "type": "item",
+          "item": "minecraft:breeze_rod"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3bef80fc70d70567",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "361981d1d2964094",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    },
+    {
+      "id": "728d28a4ce484978",
+      "title": "The First Trophy",
+      "icon": "twilightforest:naga_trophy",
+      "subtitle": "Naga or Twilight Lich",
+      "description": [
+        "The archive does not know these creatures. Its sensors measure something in their remains that also keeps the Anchor's field steady, so it asks for some.",
+        "",
+        "The phase Signal takes one &6Naga Trophy&r or one &6Twilight Lich Trophy&r. Both creatures live in the &eTwilight Forest&r: plant flowers around a pool of 2 × 2 water and throw a diamond in.",
+        "",
+        "The Naga waits in a courtyard and has 120 health. The Lich stands on top of a tower and lets you in only after the Naga. One of the two is enough.",
+        "",
+        "Steel is the metal for this trip: a steel blade and steel armor from Forgeweave, and food for the way.",
+        "",
+        "{\"text\":\"» Guide: Expeditions\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:expeditions.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 37.5,
+      "y": -5,
+      "shape": "diamond",
+      "size": 1.25,
+      "dependencies": [
+        "683d9cbb094aeb2b"
+      ],
+      "tasks": [
+        {
+          "id": "333bcdd08eedc75b",
+          "type": "advancement",
+          "title": "The trophy of the Naga or of the Twilight Lich",
+          "advancement": "fabcraft:expedition/phase_1"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1c3e8666db5395b8",
+          "type": "xp",
+          "xp": 200
+        },
+        {
+          "id": "74b73dad5e9fb4d4",
+          "type": "fabcore:coins",
+          "coins": 20
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "51552ba6ca2d9184",
+      "quest": "145107d6a93a8d69"
+    },
+    {
+      "id": "7b6cca4ed360094a",
+      "quest": "70fb8143e5669453",
+      "x": 18,
+      "y": 6
+    },
+    {
+      "id": "234c59ae618c99d3",
+      "quest": "566b36e65160f3c2",
+      "x": 12.5,
+      "y": -5
+    },
+    {
+      "id": "6e717cb864e9175f",
+      "quest": "7e88b2a7b7a34f20",
+      "x": 14,
+      "y": 4
+    },
+    {
+      "id": "3cc9bb652158afbe",
+      "quest": "3461368d5109289e",
+      "x": 22.5,
+      "y": -7.5
+    },
+    {
+      "id": "737d13ac89cd4e9e",
+      "quest": "7776f4c2df082e55",
+      "x": 37.5
+    }
+  ],
+  "images": []
+}

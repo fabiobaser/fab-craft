@@ -1,0 +1,1228 @@
+{
+  "id": "gearing_up",
+  "title": "Gearing Up",
+  "icon": "forgeweave:pickaxe",
+  "subtitle": [
+    "Tools, weapons and armour from Forgeweave"
+  ],
+  "group": "79022b624e8d35ab",
+  "quests": [
+    {
+      "id": "7f9db02775230c88",
+      "title": "Gearing Up",
+      "icon": "forgeweave:tool_station",
+      "subtitle": "Your own workshop",
+      "description": [
+        "The ship carried a full set of tools. The Anchor did not. The archive therefore recommends the oldest solution: make them yourself.",
+        "",
+        "The usual pickaxes, swords and armour cannot be crafted here. Everything comes from &6Forgeweave&r: you shape single parts from a material you choose, then join them to a tool.",
+        "",
+        "Start with wood and stone on the first day. Metal parts follow as soon as you have your first ingots. The guide book of Forgeweave, crafted from a book and a &eBlank Pattern&r, explains every material and every tool."
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "tasks": [
+        {
+          "id": "38bc7d79d634984d",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "15e14c9f62fcea70",
+          "type": "item",
+          "item": "minecraft:oak_log",
+          "count": 8
+        },
+        {
+          "id": "5f1fba28691b7c06",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "78d625fe46949746",
+      "title": "Blank Pattern",
+      "subtitle": "Planks and sticks",
+      "description": [
+        "Every workshop of the old world started with a template. Two planks and two sticks make four &eBlank Patterns&r.",
+        "",
+        "You need them for the three tables of the workshop and for every new part."
+      ],
+      "x": 2,
+      "dependencies": [
+        "7f9db02775230c88"
+      ],
+      "tasks": [
+        {
+          "id": "117d30efb054a312",
+          "type": "item",
+          "item": "forgeweave:pattern_blank",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "18a2cc3a7dc21e19",
+          "type": "xp",
+          "xp": 5
+        },
+        {
+          "id": "1f329af9ce13da2d",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "19bfc5333c4d364e",
+      "title": "Stencil Table",
+      "subtitle": "Choose a shape",
+      "description": [
+        "A pattern without a shape is only a board. Put a blank pattern above planks to craft the &eStencil Table&r.",
+        "",
+        "Lay a blank pattern in it and choose the part you want, for example a pickaxe head. A pattern can be used again."
+      ],
+      "x": 4,
+      "y": -1.5,
+      "dependencies": [
+        "78d625fe46949746"
+      ],
+      "tasks": [
+        {
+          "id": "1dddf76d692f1ca2",
+          "type": "item",
+          "item": "forgeweave:stencil_table"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4f1e47ca8ba7eb3b",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "13a54e41d6face68",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "2ba0806e0ca5b6bc",
+      "title": "Part Builder",
+      "subtitle": "Carve the parts",
+      "description": [
+        "Subtractive manufacturing: you begin with too much and stop in time. Put a blank pattern above a log to craft the &ePart Builder&r.",
+        "",
+        "It needs a stamped pattern and a material such as wood, stone, flint or bone. It shows the values of the part before you carve it. It cannot work metal."
+      ],
+      "x": 4,
+      "dependencies": [
+        "78d625fe46949746"
+      ],
+      "tasks": [
+        {
+          "id": "3b8ef4bb0468912b",
+          "type": "item",
+          "item": "forgeweave:part_builder"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "39d862a272447891",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "12b3d2c7514a5934",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "16331963abb30ecb",
+      "title": "Tool Station",
+      "subtitle": "Join the parts",
+      "description": [
+        "The final assembly. Put a blank pattern above a crafting table to craft the &eTool Station&r.",
+        "",
+        "Choose a tool on the left, lay in its parts and read the result before you take it. The station also repairs, renames and improves your gear."
+      ],
+      "x": 4,
+      "y": 1.5,
+      "dependencies": [
+        "78d625fe46949746"
+      ],
+      "tasks": [
+        {
+          "id": "2bde2486482ee7d8",
+          "type": "item",
+          "item": "forgeweave:tool_station"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "18a6866ae7e25c60",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "7daee3acfa7b38de",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "19987fa345850526",
+      "title": "Your First Pickaxe",
+      "subtitle": "Head, handle, binding",
+      "description": [
+        "The protocol records eleven pickaxes in use on this planet so far. This is the first with your own work in it.",
+        "",
+        "Stamp three patterns: pickaxe head, tool handle and tool binding. Carve the head from two cobblestone and the other two parts from one each. Join them in the Tool Station.",
+        "",
+        "The head decides what the pickaxe can mine. A stone head is enough for copper and iron ore."
+      ],
+      "x": 6,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "19bfc5333c4d364e",
+        "2ba0806e0ca5b6bc",
+        "16331963abb30ecb"
+      ],
+      "tasks": [
+        {
+          "id": "1af01a3726236af8",
+          "type": "item",
+          "item": "forgeweave:pickaxe"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "17f372cda77d7390",
+          "type": "item",
+          "item": "minecraft:torch",
+          "count": 16
+        },
+        {
+          "id": "5f2c2bb612185cce",
+          "type": "fabcore:coins",
+          "coins": 32
+        },
+        {
+          "id": "101db859b40a0f6c",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 5,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2bdf5fda5db7d775",
+      "title": "Hatchet and Shovel",
+      "subtitle": "Wood and earth",
+      "description": [
+        "One tool for every task is a compromise. Two more save you a lot of time.",
+        "",
+        "Build a &eHatchet&r for wood and a &eShovel&r for earth, sand and gravel. You will need plenty of sand, gravel and clay for the smeltery."
+      ],
+      "x": 8,
+      "y": -3,
+      "dependencies": [
+        "19987fa345850526"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "74cdcba4154b508e",
+          "type": "item",
+          "item": "forgeweave:hatchet"
+        },
+        {
+          "id": "1eebef7659c369da",
+          "type": "item",
+          "item": "forgeweave:shovel"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "764b68b5b73796ae",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "729d60c19399bdf7",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "22c5432a895a95e2",
+      "title": "Broadsword",
+      "subtitle": "For the nights",
+      "description": [
+        "Combat training: none. The archive suggests a long blade and a short fight.",
+        "",
+        "Build a &eBroadsword&r in the Tool Station. Its sweep hits several enemies at once. A head of flint or bone is a good start."
+      ],
+      "x": 8,
+      "y": -1.5,
+      "dependencies": [
+        "19987fa345850526"
+      ],
+      "tasks": [
+        {
+          "id": "5fbdfc44313427a1",
+          "type": "item",
+          "item": "forgeweave:broadsword"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "56595a50a5de81af",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "5404fcd414ce25d6",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "2f35d34b89957279",
+      "title": "Bow",
+      "subtitle": "Keep your distance",
+      "description": [
+        "The safest place in a fight is somewhere else. Two bow limbs and a bowstring make a &eShortbow&r in the Tool Station.",
+        "",
+        "All bows shoot normal arrows. The Longbow and the Crossbow are stronger but need the Tool Forge."
+      ],
+      "x": 10,
+      "y": -3,
+      "dependencies": [
+        "22c5432a895a95e2"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "10d36913858cb1d7",
+          "type": "advancement",
+          "title": "Bow",
+          "advancement": "forgeweave:ranged/bow"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "39401a0d9852de03",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "56c96b63e13249e6",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "6b7c9d07ad4f90e1",
+      "title": "Shield",
+      "subtitle": "Something in between",
+      "description": [
+        "The principle has not changed in five thousand years: put something solid between yourself and the problem.",
+        "",
+        "Build a &eShield&r in the Tool Station and hold it in your off hand."
+      ],
+      "x": 10,
+      "y": -1.5,
+      "dependencies": [
+        "22c5432a895a95e2"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4750638bb4359c9f",
+          "type": "advancement",
+          "title": "Shield",
+          "advancement": "forgeweave:armor/shield"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1b89d7373f3d992b",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "50279a7a2b7afaa0",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "72b4012e1f2661b7",
+      "title": "Good as New",
+      "subtitle": "Repair before it breaks",
+      "description": [
+        "Maintenance, third shift, will not need this explained. Lay a worn tool in the Tool Station and add the material of its head.",
+        "",
+        "Repair it before it breaks. The tool keeps its name, its improvements and its experience, so one good tool can stay with you for a long time."
+      ],
+      "x": 8,
+      "y": 1.5,
+      "dependencies": [
+        "19987fa345850526"
+      ],
+      "tasks": [
+        {
+          "id": "5fb579a3a3a3cf44",
+          "type": "advancement",
+          "title": "Good as New",
+          "advancement": "forgeweave:tools/repair"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1d343738bacb83be",
+          "type": "xp",
+          "xp": 15
+        },
+        {
+          "id": "5f9cca6fe1704b23",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "532e05132b660ce6",
+      "title": "Swap a Part",
+      "subtitle": "Better, not new",
+      "description": [
+        "The old question whether a ship stays the same when every plank is replaced has a practical answer here: yes, it keeps its experience.",
+        "",
+        "Put a tool in the station together with a part of the same shape and another material. The station swaps the parts. This is how a stone pickaxe becomes an iron one."
+      ],
+      "x": 10,
+      "y": 1.5,
+      "dependencies": [
+        "72b4012e1f2661b7"
+      ],
+      "tasks": [
+        {
+          "id": "61bdd60c78972c99",
+          "type": "advancement",
+          "title": "Swap a Part",
+          "advancement": "forgeweave:tools/part_exchange"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1251699510d61b27",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "5770e0230f928ba4",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "12fb774da5df1659",
+      "title": "Well Used",
+      "subtitle": "Tools that learn",
+      "description": [
+        "The archive cannot explain this with the metallurgy it knows. Tools improve through use.",
+        "",
+        "Mine, fight or dig with the same tool until it reaches its first level. Each level gives one more &emodifier slot&r. Armour gains experience from the damage it keeps off you."
+      ],
+      "x": 10,
+      "y": 3,
+      "dependencies": [
+        "72b4012e1f2661b7"
+      ],
+      "tasks": [
+        {
+          "id": "277d7899323dd711",
+          "type": "advancement",
+          "title": "Well Used",
+          "advancement": "forgeweave:leveling/first_level"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "222c2c8b316d4f5e",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "146996a7936be8e4",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "3c3a8ad538dddfd6",
+      "title": "First Modifier",
+      "subtitle": "Three free slots",
+      "description": [
+        "Every tool starts with three free slots. In the Tool Station you fill them with ordinary materials.",
+        "",
+        "&eRedstone&r makes a tool faster, and &equartz&r makes a weapon stronger. One &ediamond&r gives more durability and lets the tool mine one step harder materials.",
+        "",
+        "Slots are limited, so decide what the tool is for."
+      ],
+      "x": 12,
+      "y": 3,
+      "dependencies": [
+        "12fb774da5df1659"
+      ],
+      "tasks": [
+        {
+          "id": "2d10261e642c42b3",
+          "type": "advancement",
+          "title": "First Modifier",
+          "advancement": "forgeweave:smeltery/first_modifier"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4e6806a82ed315a4",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "1de5a039d48b03bc",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "19decba30cb3fa63",
+      "title": "Modifier Worktable",
+      "subtitle": "Change your mind",
+      "description": [
+        "Every good process has a way back. The &eModifier Worktable&r takes a modifier off a tool again.",
+        "",
+        "Use a wet sponge there: it removes one level and returns the slot. The material you spent is lost."
+      ],
+      "x": 14,
+      "y": 3,
+      "dependencies": [
+        "3c3a8ad538dddfd6"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2a97c402bccb8e44",
+          "type": "item",
+          "item": "forgeweave:modifier_worktable"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "15961586224c1c32",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "3aacd707db14fb5b",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "1fc068e7ff6d31a6",
+      "title": "Seared Bricks",
+      "subtitle": "The oven runs for a while",
+      "description": [
+        "Fireproof ceramic from what lies on the river bank. One clay ball, one sand and one gravel make two &eGrout&r, and a furnace bakes grout to &eSeared Bricks&r.",
+        "",
+        "A small smeltery with everything around it needs about 56 bricks. Start the furnace early and let it work."
+      ],
+      "x": 8,
+      "dependencies": [
+        "19987fa345850526"
+      ],
+      "tasks": [
+        {
+          "id": "14b4da09b51609fe",
+          "type": "item",
+          "item": "forgeweave:seared_brick",
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "10959439395333fb",
+          "type": "item",
+          "item": "minecraft:clay_ball",
+          "count": 16
+        },
+        {
+          "id": "5b4bd62e924877fc",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "6fc31be229eab882",
+      "title": "First Armour",
+      "subtitle": "Bricks to wear",
+      "description": [
+        "Ceramic armour was once a high technology. This version is simpler.",
+        "",
+        "Armour has two parts: the &eplating&r outside and the &emaille&r below. Carve both from seared bricks in the Part Builder and join them in the Tool Station. You need no metal, and the set protects you from fire."
+      ],
+      "x": 12,
+      "y": -1.5,
+      "dependencies": [
+        "1fc068e7ff6d31a6"
+      ],
+      "tasks": [
+        {
+          "id": "76043bbfb1e8291c",
+          "type": "advancement",
+          "title": "First Armour",
+          "advancement": "forgeweave:armor/first_piece"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7389d2df148ea6a0",
+          "type": "xp",
+          "xp": 30
+        },
+        {
+          "id": "5c06a5d227b49775",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "3461368d5109289e",
+      "title": "Head to Toe",
+      "subtitle": "All four pieces",
+      "description": [
+        "The accident reports of the old world agree on one point: it was always the part without protection.",
+        "",
+        "Build helmet, chestplate, leggings and boots. For a complete set of seared stone you need 24 bricks. Later you replace the plating with metal."
+      ],
+      "x": 14,
+      "y": -1.5,
+      "dependencies": [
+        "6fc31be229eab882"
+      ],
+      "tasks": [
+        {
+          "id": "62de0e0e1c114db1",
+          "type": "advancement",
+          "title": "Head to Toe",
+          "advancement": "forgeweave:armor/full_set"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "65e4ceb4a8cea873",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "72c2de1299d245b7",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "474ff3818744ce3d",
+      "title": "The Smeltery",
+      "subtitle": "Metal becomes liquid",
+      "description": [
+        "The Part Builder cannot carve metal, so metal has to flow. Build a closed floor and walls of seared blocks. A &eStandard Core&r, a &eSeared Tank&r and a &eSeared Drain&r go into the wall. It needs no roof.",
+        "",
+        "Fill the tank with lava. That is hot enough for all common metals.",
+        "",
+        "&cThe smeltery does not melt ores of common metals such as iron, copper or gold here.&r Make ingots with the machines of the tech stages first and put the ingots in."
+      ],
+      "x": 10,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "1fc068e7ff6d31a6"
+      ],
+      "tasks": [
+        {
+          "id": "3d956751045f6545",
+          "type": "item",
+          "item": "forgeweave:standard_core"
+        },
+        {
+          "id": "728f3fa35bf8948c",
+          "type": "item",
+          "item": "forgeweave:seared_tank"
+        },
+        {
+          "id": "7c7a4acab11e4a35",
+          "type": "advancement",
+          "title": "The Smeltery",
+          "advancement": "forgeweave:smeltery/build_smeltery"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "61e61533c8a5985f",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "1fc0360e0a86944d",
+          "type": "fabcore:coins",
+          "coins": 32
+        },
+        {
+          "id": "1b2827bfd124606f",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:uncommonlootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 5,
+              "minecraft:item_name": "{\"color\":\"#55c04a\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_basic\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "1a762859ebb00d66",
+      "title": "Casting Table",
+      "subtitle": "Tap, table, patience",
+      "description": [
+        "What is liquid needs a direction. Put a &eFaucet&r on the drain and a &eCasting Table&r below it.",
+        "",
+        "A right-click on the faucet starts the flow. The table is for parts and ingots, and a Casting Basin is for whole blocks."
+      ],
+      "x": 12,
+      "dependencies": [
+        "474ff3818744ce3d"
+      ],
+      "tasks": [
+        {
+          "id": "16c784cb1cbd687f",
+          "type": "item",
+          "item": "forgeweave:faucet"
+        },
+        {
+          "id": "7c2f71a0b9e9595c",
+          "type": "item",
+          "item": "forgeweave:casting_table"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "33cb158ad2e2f1a9",
+          "type": "xp",
+          "xp": 20
+        },
+        {
+          "id": "71b3c5ce6684740f",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "55edde8d622a2d7b",
+      "title": "Cast in Gold",
+      "subtitle": "A mould for ever",
+      "description": [
+        "Gold does not rust and does not forget its shape. Lay a finished part, for example a stone pickaxe head, on the Casting Table and pour two ingots of molten gold over it.",
+        "",
+        "The part is lost, and the &eGold Cast&r stays. It works as often as you like. If gold is short, clay makes a cast for a single use."
+      ],
+      "x": 14,
+      "dependencies": [
+        "1a762859ebb00d66"
+      ],
+      "tasks": [
+        {
+          "id": "3b3bfb50ff73db80",
+          "type": "advancement",
+          "title": "Cast in Gold",
+          "advancement": "forgeweave:smeltery/cast"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7a13383a622aaf86",
+          "type": "item",
+          "item": "minecraft:gold_ingot",
+          "count": 2
+        },
+        {
+          "id": "757d717000d42c43",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "37e600eb5f9dc0eb",
+      "title": "The First Metal Part",
+      "subtitle": "Iron in shape",
+      "description": [
+        "This is the step from the Stone Age to the Iron Age. It once took a few thousand years.",
+        "",
+        "Put the cast on the table, melt two iron ingots and pour. Let the part cool, then build it into your pickaxe in the Tool Station. With an iron head you can mine gold, redstone and diamonds."
+      ],
+      "x": 16,
+      "dependencies": [
+        "55edde8d622a2d7b"
+      ],
+      "tasks": [
+        {
+          "id": "41e9faa501afaf2f",
+          "type": "advancement",
+          "title": "The First Metal Part",
+          "advancement": "forgeweave:smeltery/first_cast"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "531a48c7191bd288",
+          "type": "xp",
+          "xp": 40
+        },
+        {
+          "id": "14969f2e09eb4c1d",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "4fab09768f9528b5",
+      "title": "Mixed Metals",
+      "subtitle": "Two become one",
+      "description": [
+        "An alloy is often better than each of its parts. The old world built its ages on this.",
+        "",
+        "Melt copper and gold together, and you get &eRose Gold&r: very fast, but it wears out soon. Steel, bronze and brass do not mix here. They come from the machines of the tech stages."
+      ],
+      "x": 18,
+      "dependencies": [
+        "37e600eb5f9dc0eb"
+      ],
+      "tasks": [
+        {
+          "id": "2f44108fa34e3462",
+          "type": "advancement",
+          "title": "Mixed Metals",
+          "advancement": "forgeweave:smeltery/first_alloy"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5c819fe54b1914a4",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "17636d0166cdc429",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "39e089baf700e10b",
+      "title": "Tool Forge",
+      "subtitle": "For the big tools",
+      "description": [
+        "Some tools are too heavy for a wooden table. The &eTool Forge&r needs a Tool Station, three blocks of seared bricks and four metal blocks, so save up 36 ingots.",
+        "",
+        "It does everything the station does, and it alone builds the large tools and the heavy armour."
+      ],
+      "x": 18,
+      "y": -2,
+      "dependencies": [
+        "37e600eb5f9dc0eb"
+      ],
+      "tasks": [
+        {
+          "id": "2acecf9fbee976be",
+          "type": "item",
+          "item": "forgeweave:tool_forge"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "11b20a5ea0f41aa6",
+          "type": "xp",
+          "xp": 60
+        },
+        {
+          "id": "34f0d8217a76e266",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "279ba0c98127c859",
+      "title": "Go Big",
+      "subtitle": "Hammer, excavator, lumberaxe",
+      "description": [
+        "The archive has no objection to efficiency. Build a large tool in the Tool Forge.",
+        "",
+        "The &eHammer&r mines a wide area at once, the &eExcavator&r does the same with earth, and the &eLumberaxe&r fells whole trees. Large heads need a cast and eight ingots."
+      ],
+      "x": 20,
+      "y": -2,
+      "dependencies": [
+        "39e089baf700e10b"
+      ],
+      "tasks": [
+        {
+          "id": "3a5566ed1eb0dfbf",
+          "type": "advancement",
+          "title": "Go Big",
+          "advancement": "forgeweave:smeltery/large_tool"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6cba2e1ab61d9844",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "3d34009c25c28081",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "503fe8fa92de0595",
+      "title": "Best of Both",
+      "subtitle": "One extra trait",
+      "description": [
+        "Every material has its own character. Embossing gives a finished tool the traits of one more part and leaves its values as they are.",
+        "",
+        "Lay the tool, a spare part, three slime crystals (green, blue and magma) and a gold block in the station. &cThis works only once per tool&r, so choose well."
+      ],
+      "x": 22,
+      "y": -2,
+      "dependencies": [
+        "279ba0c98127c859"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "20aefdfbaa1cd881",
+          "type": "advancement",
+          "title": "Best of Both",
+          "advancement": "forgeweave:smeltery/emboss"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "10a94f7fb8a0ece0",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "1e66bc2729afe727",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "7905136558c26c82",
+      "title": "Cobalt and Ardite",
+      "subtitle": "Two metals from the Nether",
+      "description": [
+        "Cobalt is on file. Ardite is not, and the archive has opened a new entry for it.",
+        "",
+        "Both ores are in the Nether and need a pickaxe with a head of obsidian or netherite. An iron pickaxe can also climb the steps with modifiers such as the diamond.",
+        "",
+        "These two ores you may melt directly in the smeltery."
+      ],
+      "x": 20,
+      "dependencies": [
+        "4fab09768f9528b5"
+      ],
+      "tasks": [
+        {
+          "id": "15bca41c693fe16e",
+          "type": "item",
+          "item": "forgeweave:cobalt_ingot",
+          "count": 2
+        },
+        {
+          "id": "2ed16ad560dc81ba",
+          "type": "item",
+          "item": "forgeweave:ardite_ingot",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "160ca89a5104d7f3",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "3580714909698b63",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "6e2ad249dd2b0826",
+      "title": "Manyullyn",
+      "subtitle": "Hits harder",
+      "description": [
+        "The name does not appear in any table of the old world. The metal does what it promises all the same.",
+        "",
+        "Melt cobalt and ardite in equal parts to get &6Manyullyn&r. A weapon head of it hits harder than most other metals you can reach now. The pickaxe head mines ores that nothing earlier can."
+      ],
+      "x": 22,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "7905136558c26c82"
+      ],
+      "tasks": [
+        {
+          "id": "46dfbb82ad0a7995",
+          "type": "item",
+          "item": "forgeweave:manyullyn_ingot",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5be623bc85ce7fd3",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "1b54e4385375449d",
+          "type": "fabcore:coins",
+          "coins": 32
+        },
+        {
+          "id": "1278afc422e0b21d",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4611212d67cd0c2e",
+      "title": "Past Lava",
+      "subtitle": "More heat",
+      "description": [
+        "Lava reaches 1300 degrees. Some alloys ask for more.",
+        "",
+        "Blazes that stand in a running smeltery give &eBlazing Blood&r, which burns at 1500 degrees. &eMolten Magma&r from magma blocks reaches 1700. Fill a bucket with one of them and pour it into the tank."
+      ],
+      "x": 22,
+      "y": 2,
+      "dependencies": [
+        "4fab09768f9528b5"
+      ],
+      "tasks": [
+        {
+          "id": "26d76dc5007b30af",
+          "type": "advancement",
+          "title": "Past Lava",
+          "advancement": "forgeweave:smeltery/hotter_fuel"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "12b0df17500533df",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "772e88c470e3b170",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "2577c0a77bb8acd7",
+      "title": "A Better Core",
+      "subtitle": "For ores of the depth",
+      "description": [
+        "The core decides how much metal the smeltery gets from an ore that it may melt.",
+        "",
+        "Put a faucet above the Standard Core and pour half a bucket of Blazing Blood over it. It becomes a &eNether Core&r. The End Core and the Deep Core follow in the same way."
+      ],
+      "x": 24,
+      "y": 2,
+      "dependencies": [
+        "4611212d67cd0c2e"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "id": "611881de75bba112",
+          "type": "advancement",
+          "title": "A Better Core",
+          "advancement": "forgeweave:smeltery/core_tier"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7d668118c7be3f66",
+          "type": "xp",
+          "xp": 75
+        },
+        {
+          "id": "16bc51f59db649b5",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "203b472a93086ced",
+      "title": "Alloy of an Alloy",
+      "subtitle": "Two rounds",
+      "description": [
+        "The process is no longer new, only longer. Mix a metal from another alloy and cast an ingot of it.",
+        "",
+        "The guide book of Forgeweave shows every chain in its chapter on alloys. Follow one chain from start to end and prepare all inputs first."
+      ],
+      "x": 24,
+      "dependencies": [
+        "6e2ad249dd2b0826",
+        "4611212d67cd0c2e"
+      ],
+      "tasks": [
+        {
+          "id": "3ee22c4f5a1a0c8e",
+          "type": "advancement",
+          "title": "Alloy of an Alloy",
+          "advancement": "forgeweave:alloys/deep"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1f305dad2b2e5950",
+          "type": "xp",
+          "xp": 150
+        },
+        {
+          "id": "300dabf367a5df82",
+          "type": "fabcore:coins",
+          "coins": 8
+        }
+      ]
+    },
+    {
+      "id": "68739a0b7930943c",
+      "title": "Deep Metallurgy",
+      "subtitle": "The end of the chain",
+      "description": [
+        "The catalogue of the old world ends far before this point. Cast an ingot of a metal that needs three rounds of alloying.",
+        "",
+        "At the end of the longest chain waits &6Truesteel&r. A tool of it is the last one you have to build. The archive has heard this before."
+      ],
+      "x": 26,
+      "shape": "hexagon",
+      "size": 2,
+      "dependencies": [
+        "203b472a93086ced"
+      ],
+      "tasks": [
+        {
+          "id": "489af47f42f81bf8",
+          "type": "advancement",
+          "title": "Deep Metallurgy",
+          "advancement": "forgeweave:alloys/deepest"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6128a8e8225b2455",
+          "type": "xp",
+          "xp": 300
+        },
+        {
+          "id": "7479c7dd9a65492f",
+          "type": "fabcore:coins",
+          "coins": 32
+        },
+        {
+          "id": "5e8ae20e61d82a08",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "monster_hunter"
+                }
+              },
+              "minecraft:custom_model_data": 6,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.monster_hunter_expert\"}"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "images": []
+}

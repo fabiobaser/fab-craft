@@ -1,0 +1,2375 @@
+{
+  "id": "stage_7_composites",
+  "title": "Stage 7: Composites \\& Chips",
+  "icon": "fabcore:crystal_puller",
+  "subtitle": [
+    "Silicon and carbon fibre"
+  ],
+  "group": "1dfb26784c8484f1",
+  "quests": [
+    {
+      "id": "0516ca6a44ff7943",
+      "title": "Composites \\& Chips",
+      "icon": "fabcore:carbon_composite",
+      "subtitle": "The seventh tech stage",
+      "description": [
+        "Fibre baked into carbon, and sand turned into thought. The Anchor has to hold a falling ship steady, faster than any hand could steer, and for that you need both chains of this last stage.",
+        "",
+        "&eSilicon&r for chips: the Metallurgical Silicon of stage 6 (Arc Furnace) is purified into polysilicon in the Siemens Reactor, and the Crystal Puller grows a single crystal from the melt.",
+        "",
+        "&eCarbon composites&r: the Resin Reactor makes epoxy resin and precursor fibre, the Carbon Oven bakes the fibre into carbon fibre, and the Autoclave cures fibre and resin into a composite.",
+        "",
+        "&eChips&r: nine machines turn the boule into wafers and the wafers into Logic Gates, Memory Chips, Processing Units and Quantum Chips. The Assembler builds them into circuits.",
+        "",
+        "The machines are built from &eTitanium Casing&r. Many of them need gases: hydrogen, hydrogen chloride, oxygen, ethene and argon.",
+        "",
+        "{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "shape": "circle",
+      "size": 1.5,
+      "dependencies": [
+        "2e6d90a4f7135bc8"
+      ],
+      "tasks": [
+        {
+          "id": "0ec97a2bd7d0b150",
+          "type": "checkmark"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "67a5fb3e5506c46c",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "5670a7b339b66142",
+          "type": "fabcore:coins",
+          "coins": 50
+        },
+        {
+          "id": "56c1a3bb0f00eb5c",
+          "type": "stage",
+          "stage": "fabrica_stage_7",
+          "silent": true
+        }
+      ]
+    },
+    {
+      "id": "2ed2a8e23771afcd",
+      "subtitle": "Silicon → polysilicon",
+      "description": [
+        "Ninety-nine percent was not enough. This reactor turns silicon into a gas and back, and leaves the dirt behind.",
+        "",
+        "The &eSiemens Reactor&r purifies silicon: a Metallurgical Silicon, 300 mB of hydrogen chloride and 200 mB of hydrogen give Polysilicon in 15 seconds, at 16,384 FE/t.",
+        "",
+        "Hydrogen comes from the Electrolyzer, hydrogen chloride from the Chemical Reactor.",
+        "",
+        "It is 3 × 5 × 3 blocks of Titanium Casing; the centre blocks of the second, third and fourth layer may be anything.",
+        "",
+        "{\"text\":\"» Guide: Siemens Reactor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/siemens_reactor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2.5,
+      "dependencies": [
+        "0516ca6a44ff7943",
+        "14cf58a607cdb0cd"
+      ],
+      "tasks": [
+        {
+          "id": "5a501b5d2a19f5c8",
+          "type": "item",
+          "item": "fabcore:siemens_reactor"
+        },
+        {
+          "id": "222d488712d506fd",
+          "type": "advancement",
+          "title": "Build the Siemens Reactor",
+          "advancement": "fabcore:machine/siemens_reactor"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0794a637d68ff2c6",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "18eb78c37692632f",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "5bc9bb709193e797",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "043a66ca06da5385",
+      "subtitle": "Siemens Reactor: silicon → polysilicon",
+      "description": [
+        "Of a billion atoms, hardly one is wrong. The archive has checked the number.",
+        "",
+        "Make four &ePolysilicon&r, enough for one crystal.",
+        "",
+        "The Crystal Puller takes exactly four for one boule. Keep the reactor running, because every boule starts here.",
+        "",
+        "{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 4.5,
+      "dependencies": [
+        "2ed2a8e23771afcd"
+      ],
+      "tasks": [
+        {
+          "id": "2c088ae54b75df86",
+          "type": "item",
+          "item": "fabcore:polysilicon",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "20dbed27daf4fb5f",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "747b1ca0e90a5ee4",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "58dcd09befab84dc",
+      "subtitle": "Polysilicon → boule",
+      "description": [
+        "In 1916, so the story goes, Jan Czochralski dipped his pen into molten tin instead of the ink and pulled out a crystal. This machine does it on purpose.",
+        "",
+        "The &eCrystal Puller&r grows a single crystal from molten silicon under argon: four Polysilicon and 100 mB of argon give a Silicon Boule in 30 seconds, at 16,384 FE/t.",
+        "",
+        "It is 3 × 5 × 3 blocks of Titanium Casing; the centre blocks of the second, third and fourth layer may be anything.",
+        "",
+        "{\"text\":\"» Guide: Crystal Puller\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/crystal_puller.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 6.5,
+      "dependencies": [
+        "043a66ca06da5385"
+      ],
+      "tasks": [
+        {
+          "id": "3a90e1d45089a67d",
+          "type": "item",
+          "item": "fabcore:crystal_puller"
+        },
+        {
+          "id": "3213cefcea6cfc81",
+          "type": "advancement",
+          "title": "Build the Crystal Puller",
+          "advancement": "fabcore:machine/crystal_puller"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "41f30fcd24b27738",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "1b75dd6dddd6d06e",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "55725394ea105ed1",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "0c11ac0c35e23587",
+      "subtitle": "Goal: silicon",
+      "description": [
+        "There is not a single fault in the order of its atoms. Please do not drop it.",
+        "",
+        "A &eSilicon Boule&r: one flawless crystal of silicon, the stuff of chips.",
+        "",
+        "This completes the silicon chain. The Wafer Saw cuts it into the plates on which chips are made.",
+        "",
+        "{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 9,
+      "shape": "hexagon",
+      "size": 2,
+      "dependencies": [
+        "58dcd09befab84dc"
+      ],
+      "tasks": [
+        {
+          "id": "6ddb59260ce84284",
+          "type": "item",
+          "item": "fabcore:silicon_boule"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "05f12c449a176064",
+          "type": "xp",
+          "xp": 300
+        },
+        {
+          "id": "33546cbb41187f80",
+          "type": "fabcore:coins",
+          "coins": 200
+        },
+        {
+          "id": "3cfeb10fc74afc94",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        },
+        {
+          "id": "1d428b11d874c8f0",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:mythiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 25,
+              "minecraft:item_name": "{\"color\":\"#ff4f8b\",\"translate\":\"item.fabcraft.loot_bag.gems_perfect\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "305ff5d97cc73b04",
+      "subtitle": "Ethene → resin and fibre",
+      "description": [
+        "Two products from one gas: a resin that never comes loose again, and a thread that has a career ahead of it.",
+        "",
+        "The &eResin Reactor&r makes two things from ethene: with 100 mB of oxygen, 200 mB of ethene give 250 mB of Epoxy Resin; with a string, two Precursor Fibre.",
+        "",
+        "Ethene comes from the Steam Cracker, oxygen from the Air Separator or the Electrolyzer.",
+        "",
+        "Its controller takes the &eProcess Computer&r from the third capsule.",
+        "",
+        "It is 3 × 4 × 3 blocks of Titanium Casing; the centre blocks of the second and third layer may be anything.",
+        "",
+        "{\"text\":\"» Guide: Resin Reactor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/resin_reactor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "y": 5,
+      "dependencies": [
+        "0516ca6a44ff7943"
+      ],
+      "tasks": [
+        {
+          "id": "6db24d9fc4b04af7",
+          "type": "item",
+          "item": "fabcore:resin_reactor"
+        },
+        {
+          "id": "631d39cdef9bfeb3",
+          "type": "advancement",
+          "title": "Build the Resin Reactor",
+          "advancement": "fabcore:machine/resin_reactor"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "298a33d6c499bf57",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "1c39076c3861ff74",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "1a10d0f09716e387",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "4bdff7fa9ce9a3e9",
+      "subtitle": "Plastic fibre",
+      "description": [
+        "For now it is an ordinary plastic thread. It will not stay that way.",
+        "",
+        "&ePrecursor Fibre&r is the plastic fibre that becomes carbon fibre.",
+        "",
+        "One goes into the Carbon Oven for each Carbon Fibre. Four of those make a composite.",
+        "",
+        "{\"text\":\"» Guide: Carbon Composites\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/carbon_composites.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "y": 7.5,
+      "dependencies": [
+        "305ff5d97cc73b04"
+      ],
+      "tasks": [
+        {
+          "id": "4c478aeb72202f49",
+          "type": "item",
+          "item": "fabcore:precursor_fibre",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "19910e09dabe6a10",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "3f5fa1e9516bb52f",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "2ca1a23a34e9513e",
+      "subtitle": "Fibre → carbon fibre",
+      "description": [
+        "Heat drives out everything that is not carbon. Without air, the fibre cannot burn, so it has to become stronger.",
+        "",
+        "The &eCarbon Oven&r bakes the fibre under argon until only carbon is left: a Precursor Fibre and 50 mB of argon give Carbon Fibre in 10 seconds, at 8,192 FE/t.",
+        "",
+        "It is 5 × 3 × 3 blocks of Titanium Casing; the three middle blocks of the middle layer may be anything.",
+        "",
+        "{\"text\":\"» Guide: Carbon Oven\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/carbon_oven.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2.5,
+      "y": 10,
+      "dependencies": [
+        "4bdff7fa9ce9a3e9"
+      ],
+      "tasks": [
+        {
+          "id": "057ce044b2ef5ce8",
+          "type": "item",
+          "item": "fabcore:carbon_oven"
+        },
+        {
+          "id": "2c22432d02ca7db1",
+          "type": "advancement",
+          "title": "Build the Carbon Oven",
+          "advancement": "fabcore:machine/carbon_oven"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7bdda73a534dc468",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "754e6273dab2543f",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "73b94619190e9289",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "5659eeb4bffc6074",
+      "subtitle": "Carbon Oven: precursor → carbon fibre",
+      "description": [
+        "Thinner than a hair, and stronger than steel of the same weight. On its own it is still only a thread.",
+        "",
+        "Make four &eCarbon Fibre&r for one composite.",
+        "",
+        "You need Epoxy Resin to hold the fibres together, and the Autoclave to harden it.",
+        "",
+        "{\"text\":\"» Guide: Carbon Composites\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/carbon_composites.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 5,
+      "y": 10,
+      "dependencies": [
+        "2ca1a23a34e9513e"
+      ],
+      "tasks": [
+        {
+          "id": "27d21b6f71f13134",
+          "type": "item",
+          "item": "fabcore:carbon_fibre",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "41d2dc57cb4c12b8",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "3579fa949e1b3854",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "11e707ace6221a4c",
+      "subtitle": "Fibre + resin → composite",
+      "description": [
+        "Heat and pressure together leave no room for bubbles, and a bubble is where a composite breaks.",
+        "",
+        "The &eAutoclave&r cures fibre and resin under heat and pressure: four Carbon Fibre and 250 mB of Epoxy Resin give a Carbon Composite in 20 seconds, at 8,192 FE/t.",
+        "",
+        "It is 5 × 3 × 3 blocks of Titanium Casing; the three middle blocks of the middle layer may be anything.",
+        "",
+        "{\"text\":\"» Guide: Autoclave\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/autoclave.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 7.5,
+      "y": 7.5,
+      "dependencies": [
+        "5659eeb4bffc6074",
+        "305ff5d97cc73b04"
+      ],
+      "tasks": [
+        {
+          "id": "1f2e1b12eaa24bb2",
+          "type": "item",
+          "item": "fabcore:autoclave"
+        },
+        {
+          "id": "165716792d1facb1",
+          "type": "advancement",
+          "title": "Build the Autoclave",
+          "advancement": "fabcore:machine/autoclave"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7fe470e73e679729",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "5d4e49316236e471",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "350936e92b9fd6fd",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "7190ff2419c37214",
+      "subtitle": "Goal: composites",
+      "description": [
+        "Aircraft were built from this, and so was a good part of the ship above you.",
+        "",
+        "A &eCarbon Composite&r: lighter than aluminium and stronger than steel.",
+        "",
+        "This completes the carbon chain. The same fibre also goes into the Epoxy Boards of your digital circuits.",
+        "",
+        "{\"text\":\"» Guide: Carbon Composites\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/carbon_composites.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10.5,
+      "y": 10,
+      "shape": "hexagon",
+      "size": 2,
+      "dependencies": [
+        "11e707ace6221a4c"
+      ],
+      "tasks": [
+        {
+          "id": "33e3998ee3d42560",
+          "type": "item",
+          "item": "fabcore:carbon_composite"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "66899812c0077453",
+          "type": "xp",
+          "xp": 300
+        },
+        {
+          "id": "5b0a055fa646ffe4",
+          "type": "fabcore:coins",
+          "coins": 200
+        },
+        {
+          "id": "747b824f4bae21a3",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        },
+        {
+          "id": "5d487a8e25e8ada8",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:mythiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 25,
+              "minecraft:item_name": "{\"color\":\"#ff4f8b\",\"translate\":\"item.fabcraft.loot_bag.gems_perfect\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "5783894232d20239",
+      "subtitle": "Ethene + oxygen",
+      "description": [
+        "A liquid that becomes hard once and stays hard. Wash your hands before, not after.",
+        "",
+        "The &eResin Reactor&r makes 250 mB of Epoxy Resin from 200 mB of ethene and 100 mB of oxygen. Fill a bucket from its output.",
+        "",
+        "Epoxy Resin packs the chips and holds the carbon fibre together.",
+        "",
+        "Pipe it if you can. The Packaging Line and the Autoclave both want it all the time.",
+        "",
+        "{\"text\":\"» Guide: Resin Reactor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/resin_reactor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 45.5,
+      "y": 5,
+      "dependencies": [
+        "305ff5d97cc73b04"
+      ],
+      "tasks": [
+        {
+          "id": "5236f2754adfe344",
+          "type": "item",
+          "item": "fabcore:epoxy_resin_bucket"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "04291c387e8d9ae1",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "162e057f8a6dfb08",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "4cf98634ce661e21",
+      "subtitle": "Resin + glowstone",
+      "description": [
+        "A material that remembers where the light fell. The whole art of making chips rests on it.",
+        "",
+        "In the &eResin Reactor&r, 100 mB of Epoxy Resin and a Glowstone Dust give 100 mB of Photoresist: a resin that hardens where light falls on it.",
+        "",
+        "The Spin Coater uses 50 mB for four wafers, so one bucket goes a long way.",
+        "",
+        "{\"text\":\"» Guide: Resin Reactor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/resin_reactor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 23.5,
+      "y": 2.5,
+      "dependencies": [
+        "5783894232d20239"
+      ],
+      "tasks": [
+        {
+          "id": "25e6834640bca0ab",
+          "type": "item",
+          "item": "fabcore:photoresist_bucket"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0088be1e2c45897e",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "727af418a7a1a15b",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "0d58d4deda2669c4",
+      "subtitle": "The legs of a chip",
+      "description": [
+        "A chip is too small to be touched. These legs are how the rest of the world talks to it.",
+        "",
+        "The &eAssembler&r makes eight Lead Frames from two copper plates and a tin nugget. Each chip needs one.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 45.5,
+      "y": -2.5,
+      "dependencies": [
+        "713f65e6d5c138aa"
+      ],
+      "tasks": [
+        {
+          "id": "09bcbec3815141f8",
+          "type": "item",
+          "item": "fabcore:lead_frame",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6c0ea45cc23bd63c",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "5480d03732e53670",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "19eaf6a85045f98b",
+      "subtitle": "Board of the digital circuits",
+      "description": [
+        "Copper on carbon and resin. It does not burn easily, and it does not bend.",
+        "",
+        "With four copper plates in it, the &eAutoclave&r presses two Carbon Fibre and 100 mB of Epoxy Resin into two Epoxy Boards.",
+        "",
+        "Every circuit above the Electronic Circuit is built on one.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 51.5,
+      "y": 7.5,
+      "dependencies": [
+        "11e707ace6221a4c"
+      ],
+      "tasks": [
+        {
+          "id": "43d48c0eff8d6e18",
+          "type": "item",
+          "item": "fabcore:epoxy_board",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "104c9c348aca01d5",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "1cca86a0966ae068",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "092deefabc1533d2",
+      "subtitle": "Boule → wafers",
+      "description": [
+        "A crystal that took this much care to grow is now cut into slices. There is no other way.",
+        "",
+        "The &eWafer Saw&r slices a Silicon Boule with 250 mB of water into eight Silicon Wafers. At the end of the chip production it cuts the finished wafers into dies.",
+        "",
+        "It is 5 × 3 × 3 blocks of Titanium Casing; the 3 blocks inside may be anything.",
+        "",
+        "{\"text\":\"» Guide: Wafer Saw\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/wafer_saw.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 11.5,
+      "dependencies": [
+        "0c11ac0c35e23587"
+      ],
+      "tasks": [
+        {
+          "id": "0b9e3bc966bfaf4c",
+          "type": "item",
+          "item": "fabcore:wafer_saw"
+        },
+        {
+          "id": "6e010453e24d5917",
+          "type": "advancement",
+          "title": "Build the Wafer Saw",
+          "advancement": "fabcore:machine/wafer_saw"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0e47d7d285af0ffe",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "7742b5f11ea1deff",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "3ae21c0379c673eb",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "5d84174e6a517626",
+      "subtitle": "Wafer Saw: boule → 8 wafers",
+      "description": [
+        "A slice as thin as a coin. From here on, dust is your enemy.",
+        "",
+        "Each machine of the chip production works on four wafers at once.",
+        "",
+        "Eight wafers are two batches. Next they are ground flat.",
+        "",
+        "{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 13.5,
+      "dependencies": [
+        "092deefabc1533d2"
+      ],
+      "tasks": [
+        {
+          "id": "29e83670153fcfc9",
+          "type": "item",
+          "item": "fabcore:silicon_wafer",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "13bb716a703d7959",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "16a105023cd7f465",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "61df05cca460fb39",
+      "subtitle": "Step 2: polishing",
+      "description": [
+        "To you the wafer looks flat already. To a chip it looks like a mountain range.",
+        "",
+        "The &eLapping Machine&r polishes four Silicon Wafers flat with an Alumina and 200 mB of water.",
+        "",
+        "It is 5 × 3 × 4 blocks of Titanium Casing; the 6 blocks inside may be anything.",
+        "",
+        "{\"text\":\"» Guide: Lapping Machine\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/lapping_machine.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 15.5,
+      "dependencies": [
+        "5d84174e6a517626"
+      ],
+      "tasks": [
+        {
+          "id": "2d947f0d9da85a50",
+          "type": "item",
+          "item": "fabcore:lapping_machine"
+        },
+        {
+          "id": "6ace79b817f37b87",
+          "type": "advancement",
+          "title": "Build the Lapping Machine",
+          "advancement": "fabcore:machine/lapping_machine"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "179d6ab6d08167eb",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "5885f695b1300e04",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "5ec6f3ab5ebc1f72",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "00b980679161de20",
+      "subtitle": "Step 5: Lapping Machine",
+      "description": [
+        "You can see your face in it. The archive hopes it looks confident.",
+        "",
+        "The Lapping Machine grinds four Silicon Wafers flat with an Alumina and 200 mB of water: four &ePolished Wafers&r.",
+        "",
+        "Next, the Oxidation Furnace gives them a layer of glass.",
+        "",
+        "{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 17.5,
+      "dependencies": [
+        "61df05cca460fb39"
+      ],
+      "tasks": [
+        {
+          "id": "4cbde980a06b5e57",
+          "type": "item",
+          "item": "fabcore:polished_wafer",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "52e6828bfc7c4fc4",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "5d0b1155bebb6e09",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "1224eb18730d9126",
+      "subtitle": "Step 3: a glass layer",
+      "description": [
+        "Silicon grows its own insulation if you heat it in oxygen. No other material makes it this easy.",
+        "",
+        "The &eOxidation Furnace&r grows a thin layer of glass on four Polished Wafers with 100 mB of oxygen.",
+        "",
+        "It is 7 × 3 × 3 blocks of Titanium Casing; the 5 blocks inside may be anything.",
+        "",
+        "{\"text\":\"» Guide: Oxidation Furnace\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/oxidation_furnace.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 19.5,
+      "dependencies": [
+        "00b980679161de20"
+      ],
+      "tasks": [
+        {
+          "id": "334babe9bc543b8f",
+          "type": "item",
+          "item": "fabcore:oxidation_furnace"
+        },
+        {
+          "id": "1d8d45336f0b1a2c",
+          "type": "advancement",
+          "title": "Build the Oxidation Furnace",
+          "advancement": "fabcore:machine/oxidation_furnace"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7f991c4e2d28179e",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "7c9120c1a8f24588",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "5d1eb5e4348ce9fa",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "00ea442969e1118a",
+      "subtitle": "Step 6: Oxidation Furnace",
+      "description": [
+        "The colours on the surface come from the glass. They show how thick it is.",
+        "",
+        "The Oxidation Furnace grows an oxide layer on four Polished Wafers with 100 mB of oxygen: four &eOxidized Wafers&r.",
+        "",
+        "Next, the Spin Coater adds the photoresist.",
+        "",
+        "{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 21.5,
+      "dependencies": [
+        "1224eb18730d9126"
+      ],
+      "tasks": [
+        {
+          "id": "045777e58d852cc2",
+          "type": "item",
+          "item": "fabcore:oxidized_wafer",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "76decf8e9167f193",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "76e00166be0e4715",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "7172dbaf136fa52a",
+      "subtitle": "Step 4: photoresist",
+      "description": [
+        "A drop in the middle and a great many turns. What remains is a film of the same thickness everywhere.",
+        "",
+        "The &eSpin Coater&r spins 50 mB of Photoresist into an even film on four Oxidized Wafers.",
+        "",
+        "It is 3 × 4 × 3 blocks of Titanium Casing; the 2 blocks inside may be anything.",
+        "",
+        "{\"text\":\"» Guide: Spin Coater\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/spin_coater.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 23.5,
+      "dependencies": [
+        "00ea442969e1118a",
+        "4cf98634ce661e21"
+      ],
+      "tasks": [
+        {
+          "id": "3eae89c7796fbe54",
+          "type": "item",
+          "item": "fabcore:spin_coater"
+        },
+        {
+          "id": "0ee2f996c13391af",
+          "type": "advancement",
+          "title": "Build the Spin Coater",
+          "advancement": "fabcore:machine/spin_coater"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "420fe6bc66a84ff6",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "3983e68bd349dba7",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "5257dbfeff80bb5e",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "45a6895028057f6c",
+      "subtitle": "Step 7: Spin Coater",
+      "description": [
+        "From this moment on, light leaves a mark on them. Daylight is not invited.",
+        "",
+        "The Spin Coater spreads 50 mB of Photoresist over four Oxidized Wafers: four &eCoated Wafers&r.",
+        "",
+        "For the next step you need a photomask, so craft the Logic Photomask now.",
+        "",
+        "{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 25.5,
+      "dependencies": [
+        "7172dbaf136fa52a"
+      ],
+      "tasks": [
+        {
+          "id": "4062c10aa03fbeb8",
+          "type": "item",
+          "item": "fabcore:coated_wafer",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6daa47db803da586",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "30a3964900cfd1b8",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "0c065d3fde08baa3",
+      "subtitle": "The first pattern",
+      "description": [
+        "A drawing on glass. Whatever is on it will be on every chip.",
+        "",
+        "A &ePhotomask&r holds the pattern of a chip and decides what the wafer becomes. The Logic Photomask is crafted from four glass panes, four quartz and an Electronic Circuit.",
+        "",
+        "The Lithography Stepper does not use it up.",
+        "",
+        "Start with this one, because all other masks are built from chips it has made.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 27.5,
+      "y": -2.5,
+      "dependencies": [
+        "2eb59dbb52d79a64"
+      ],
+      "tasks": [
+        {
+          "id": "62f0392ff6bfb030",
+          "type": "item",
+          "item": "fabcore:logic_photomask"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "45b4e6f275f270d1",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "789969e6abc97be5",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "357deaa43bd32aed",
+      "subtitle": "Step 5: exposing",
+      "description": [
+        "A camera in reverse: it takes a large picture and makes it very small. It has to stand perfectly still while it does.",
+        "",
+        "The &eLithography Stepper&r shines the pattern of a photomask onto four Coated Wafers. From here on, the wafers keep the type of the mask: Logic, Memory, Processor or Quantum.",
+        "",
+        "Its controller takes a &eProcess Computer&r: call another capsule with the Orbital Anchor.",
+        "",
+        "It is 5 × 5 × 5 blocks of Titanium Casing; the 27 blocks inside may be anything.",
+        "",
+        "{\"text\":\"» Guide: Lithography Stepper\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/lithography_stepper.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 27.5,
+      "dependencies": [
+        "45a6895028057f6c",
+        "0c065d3fde08baa3"
+      ],
+      "tasks": [
+        {
+          "id": "691eb4c134cce641",
+          "type": "item",
+          "item": "fabcore:lithography_stepper"
+        },
+        {
+          "id": "6cea448025534c09",
+          "type": "advancement",
+          "title": "Build the Lithography Stepper",
+          "advancement": "fabcore:machine/lithography_stepper"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "24bff8f826f6e6ba",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "55003015ad7aa969",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "30b4dcd804b6d728",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "271db966cc0c291d",
+      "subtitle": "Step 8: Lithography Stepper",
+      "description": [
+        "The pattern is there, but nobody can see it yet.",
+        "",
+        "The Lithography Stepper exposes four Coated Wafers through a photomask, which is not used up. You get four &eExposed Wafers&r of the photomask's type: Logic, Memory, Processor or Quantum.",
+        "",
+        "The Wet Bench brings it out.",
+        "",
+        "{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 29.5,
+      "dependencies": [
+        "357deaa43bd32aed"
+      ],
+      "tasks": [
+        {
+          "id": "000c367a9701c312",
+          "type": "item",
+          "item": "fabcore:exposed_wafer",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "51946fbf07897566",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "75c6ad81f3a4cb06",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "4dd84f466e6f8dd9",
+      "subtitle": "Step 6: etching",
+      "description": [
+        "Acid removes what the light has released. Hydrofluoric acid even dissolves glass, so it does not belong in a bottle of glass, or near you.",
+        "",
+        "The &eWet Bench&r etches the exposed pattern into four wafers with 50 mB of hydrofluoric acid from Mekanism.",
+        "",
+        "It is 7 × 3 × 3 blocks of Titanium Casing; the 5 blocks inside may be anything.",
+        "",
+        "{\"text\":\"» Guide: Wet Bench\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/wet_bench.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 31.5,
+      "dependencies": [
+        "271db966cc0c291d"
+      ],
+      "tasks": [
+        {
+          "id": "1c460efc3199901a",
+          "type": "item",
+          "item": "fabcore:wet_bench"
+        },
+        {
+          "id": "09055dca4c632fe4",
+          "type": "advancement",
+          "title": "Build the Wet Bench",
+          "advancement": "fabcore:machine/wet_bench"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "09038c79fec4aab4",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "721222827a30a646",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "7f24de6d0f0a75eb",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "25b56653feaa761c",
+      "subtitle": "Step 9: Wet Bench",
+      "description": [
+        "Now the pattern is cut into the surface: grooves far too fine for any eye.",
+        "",
+        "The Wet Bench etches four Exposed Wafers with 50 mB of hydrofluoric acid: four &eEtched Wafers&r.",
+        "",
+        "Next, the Ion Implanter gives the silicon its electrical character.",
+        "",
+        "{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 33.5,
+      "dependencies": [
+        "4dd84f466e6f8dd9"
+      ],
+      "tasks": [
+        {
+          "id": "509f306c75ea8bce",
+          "type": "item",
+          "item": "fabcore:etched_wafer",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "05511864432e223f",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "7f54008b47919b91",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "0f2747b401059a7c",
+      "subtitle": "Step 7: doping",
+      "description": [
+        "Single atoms are fired into the crystal at great speed. It is the most precise use of violence the archive knows.",
+        "",
+        "The &eIon Implanter&r shoots Phosphorus and Boron into four Etched Wafers. Quantum wafers also need two platinum nuggets.",
+        "",
+        "It is 7 × 4 × 4 blocks of Titanium Casing; the 20 blocks inside may be anything.",
+        "",
+        "{\"text\":\"» Guide: Ion Implanter\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/ion_implanter.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 35.5,
+      "dependencies": [
+        "25b56653feaa761c",
+        "412209d552e939df",
+        "5d43ee5d7e01c34d"
+      ],
+      "tasks": [
+        {
+          "id": "6c63cd9ea65d0aae",
+          "type": "item",
+          "item": "fabcore:ion_implanter"
+        },
+        {
+          "id": "50c15fe686cca23d",
+          "type": "advancement",
+          "title": "Build the Ion Implanter",
+          "advancement": "fabcore:machine/ion_implanter"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6b273ac4005f3cef",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "3f262485b5cdd7d1",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "722735b563dd2377",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "15fae6e0fa1ce12f",
+      "subtitle": "Step 10: Ion Implanter",
+      "description": [
+        "The same phosphorus and boron as in your first transistor, only in places a thousand times smaller.",
+        "",
+        "The Ion Implanter dopes four Etched Wafers with a Phosphorus and a Boron: four &eDoped Wafers&r. Quantum wafers also need two platinum nuggets.",
+        "",
+        "Next, the Sputter Chamber connects them.",
+        "",
+        "{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 37.5,
+      "dependencies": [
+        "0f2747b401059a7c"
+      ],
+      "tasks": [
+        {
+          "id": "111d44f889a257d9",
+          "type": "item",
+          "item": "fabcore:doped_wafer",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "39dcaf2f3282c321",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "38df8b10039d1a8e",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "44b5c45fa6bc0d14",
+      "subtitle": "Step 8: wiring",
+      "description": [
+        "Millions of switches are of little use as long as none of them knows the others.",
+        "",
+        "The &eSputter Chamber&r lays the metal wiring on four Doped Wafers: an aluminium nugget and 10 mB of argon.",
+        "",
+        "It is 5 × 4 × 5 blocks of Titanium Casing; the 18 blocks inside may be anything.",
+        "",
+        "{\"text\":\"» Guide: Sputter Chamber\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/sputter_chamber.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 39.5,
+      "dependencies": [
+        "15fae6e0fa1ce12f"
+      ],
+      "tasks": [
+        {
+          "id": "0e0355be429926f6",
+          "type": "item",
+          "item": "fabcore:sputter_chamber"
+        },
+        {
+          "id": "6f68b97cb9da696d",
+          "type": "advancement",
+          "title": "Build the Sputter Chamber",
+          "advancement": "fabcore:machine/sputter_chamber"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "74ce3f1244958dbe",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "56493461fb18493d",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "5b052a8a112bdd52",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "455d5047c61a70d3",
+      "subtitle": "The finished wafer",
+      "description": [
+        "Look at it from the side. Every small square is a complete machine.",
+        "",
+        "A finished wafer holds many chips side by side.",
+        "",
+        "Take the four wafers back to the Wafer Saw, which cuts them apart.",
+        "",
+        "{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 41.5,
+      "dependencies": [
+        "44b5c45fa6bc0d14"
+      ],
+      "tasks": [
+        {
+          "id": "17c7bb92d3e6f86e",
+          "type": "item",
+          "item": "fabcore:metallized_wafer",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "37ac4fca5055e480",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "51a68ad9ff5b605a",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "384a61947cbe4c47",
+      "subtitle": "Back to the Wafer Saw",
+      "description": [
+        "The machine that began this line also ends it.",
+        "",
+        "The &eWafer Saw&r cuts a Metallized Wafer with 100 mB of water into eight Dies, one chip each.",
+        "",
+        "The die keeps the type of its mask. Build the Packaging Line to turn it into a chip.",
+        "",
+        "{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 43.5,
+      "dependencies": [
+        "455d5047c61a70d3"
+      ],
+      "tasks": [
+        {
+          "id": "2019b26e0f33d784",
+          "type": "item",
+          "item": "fabcore:die",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5028d4d681d52c26",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "7b10861ee10c75a4",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "2f251d0afdf021dd",
+      "subtitle": "Step 9: packing",
+      "description": [
+        "A bare die would not survive a fingerprint. Here it gets legs and a coat.",
+        "",
+        "The &ePackaging Line&r bonds a Die onto a Lead Frame and casts it in 50 mB of Epoxy Resin. What chip it makes depends on the type of the die.",
+        "",
+        "It is 7 × 3 × 3 blocks of Titanium Casing; the 5 blocks inside may be anything.",
+        "",
+        "{\"text\":\"» Guide: Packaging Line\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/packaging_line.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 45.5,
+      "dependencies": [
+        "384a61947cbe4c47",
+        "0d58d4deda2669c4",
+        "5783894232d20239"
+      ],
+      "tasks": [
+        {
+          "id": "4681b75c7cc84c80",
+          "type": "item",
+          "item": "fabcore:packaging_line"
+        },
+        {
+          "id": "1b8a15774d2ceb14",
+          "type": "advancement",
+          "title": "Build the Packaging Line",
+          "advancement": "fabcore:machine/packaging_line"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "19f670353eeea578",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "15a75838c763fe61",
+          "type": "fabcore:coins",
+          "coins": 100
+        },
+        {
+          "id": "799d7eb134921d22",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        }
+      ]
+    },
+    {
+      "id": "7eba1b936e237c2b",
+      "subtitle": "The first chip",
+      "description": [
+        "Sand has learned to decide between yes and no. Everything else is repetition.",
+        "",
+        "Dies of the Logic type become &eLogic Gates&r. One boule gives 64 chips.",
+        "",
+        "Use the first ones for the Memory Photomask and keep the rest for Digital Circuits.",
+        "",
+        "{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 47.5,
+      "dependencies": [
+        "2f251d0afdf021dd"
+      ],
+      "tasks": [
+        {
+          "id": "52f277392da657c3",
+          "type": "item",
+          "item": "fabcore:logic_gates"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "19e8eb5492f1f0f7",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "306dc479d01ae78b",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "56e31ef1df1168f1",
+      "subtitle": "The second photomask",
+      "description": [
+        "The first chips help to draw the second ones. From here on, the line improves itself.",
+        "",
+        "The &eMemory Photomask&r: four glass panes, four quartz and Logic Gates.",
+        "",
+        "Put it into the Lithography Stepper in place of the Logic Photomask and send new wafers through.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 49.5,
+      "dependencies": [
+        "7eba1b936e237c2b"
+      ],
+      "tasks": [
+        {
+          "id": "06d82a641f36d845",
+          "type": "item",
+          "item": "fabcore:memory_photomask"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3477a005ff28a1e5",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "78202a52ecb8ff06",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "7eca87217a947d0d",
+      "subtitle": "Memory wafers → memory chips",
+      "description": [
+        "It keeps what it is told, which cannot be said of every crew.",
+        "",
+        "Run wafers through the line with the Memory Photomask in the Lithography Stepper to get &eMemory Chips&r.",
+        "",
+        "You need them for the Processor Photomask, and four for each batch of Advanced Digital Circuits.",
+        "",
+        "{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 51.5,
+      "dependencies": [
+        "56e31ef1df1168f1"
+      ],
+      "tasks": [
+        {
+          "id": "4c2c5edbaff00cd9",
+          "type": "item",
+          "item": "fabcore:memory_chip"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3def15e2b424fd53",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "18f39f437df11b25",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "1f5787250130da00",
+      "subtitle": "The third photomask",
+      "description": [
+        "Deciding and remembering, on one drawing. That is all a processor is.",
+        "",
+        "The &eProcessor Photomask&r: four glass panes, two quartz, two Logic Gates and a Memory Chip.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 53.5,
+      "dependencies": [
+        "7eca87217a947d0d"
+      ],
+      "tasks": [
+        {
+          "id": "3758201e359b6009",
+          "type": "item",
+          "item": "fabcore:processor_photomask"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6246de0bb40b35fb",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "798d99089b100ffa",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "6399644cf913b3d8",
+      "subtitle": "Processor wafers → processing units",
+      "description": [
+        "It adds numbers and does nothing else. It is just very quick about it.",
+        "",
+        "The Processor Photomask makes &eProcessing Units&r.",
+        "",
+        "Run the line with the Processor Photomask to get them. They go into the Advanced Digital Circuit and into the last photomask.",
+        "",
+        "{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 55.5,
+      "dependencies": [
+        "1f5787250130da00"
+      ],
+      "tasks": [
+        {
+          "id": "13c9a1c49eb40de0",
+          "type": "item",
+          "item": "fabcore:processing_unit"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1c651b059d313f38",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "1690b6ee677a0f6e",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "02e6ddcee4747d8e",
+      "subtitle": "For the Quantum Photomask",
+      "description": [
+        "Light has a size too. For the finest pattern, visible light is simply too thick.",
+        "",
+        "The &eAssembler&r makes a UV Emitter from a glass pane, two glowstone dust, an Electronic Circuit and two Conductors.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 59.5,
+      "y": -2.5,
+      "dependencies": [
+        "2eb59dbb52d79a64"
+      ],
+      "tasks": [
+        {
+          "id": "1184ed70806307d2",
+          "type": "item",
+          "item": "fabcore:uv_emitter"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "291917fba1e1da7e",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "3aa7f032df8cb196",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "0a215594783be2ab",
+      "subtitle": "The last photomask",
+      "description": [
+        "The archive holds the plans of this pattern but admits that it does not fully understand them.",
+        "",
+        "The &eQuantum Photomask&r: four glass panes, three quartz, a UV Emitter and a Processing Unit.",
+        "",
+        "Before you use it, check your stock of platinum nuggets.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 57.5,
+      "dependencies": [
+        "6399644cf913b3d8",
+        "02e6ddcee4747d8e"
+      ],
+      "tasks": [
+        {
+          "id": "1a13ee39ef0b1a3b",
+          "type": "item",
+          "item": "fabcore:quantum_photomask"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "61f209c2218ebf91",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "1bdf6f700184b17b",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "7d88caf45caafdc0",
+      "subtitle": "Needs platinum",
+      "description": [
+        "It holds yes and no at the same time. Please do not ask the archive which one it is.",
+        "",
+        "The Quantum Photomask makes &eQuantum Chips&r. Their wafers need two platinum nuggets in the Ion Implanter for every four: platinum comes from the platinum line of stage 6.",
+        "",
+        "{\"text\":\"» Guide: Silicon and Chips\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/chips.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 59.5,
+      "dependencies": [
+        "0a215594783be2ab"
+      ],
+      "tasks": [
+        {
+          "id": "240f269369fe0714",
+          "type": "item",
+          "item": "fabcore:quantum_chip"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "340a8dd5b447ef65",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "17891aa35a9f05e2",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "5baeee059df3749f",
+      "subtitle": "Goal: digital circuits",
+      "description": [
+        "For the first time, your own chips sit on your own board.",
+        "",
+        "The &eDigital Circuit&r: an Epoxy Board, an Electronic Circuit, two Logic Gates, a Memory Chip, two Transistors and two Capacitors in the Assembler.",
+        "",
+        "Two of them go into the next circuit.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 51.5,
+      "y": 3.5,
+      "shape": "hexagon",
+      "size": 2,
+      "dependencies": [
+        "19eaf6a85045f98b",
+        "7eca87217a947d0d"
+      ],
+      "tasks": [
+        {
+          "id": "3fa68febd88bf5bc",
+          "type": "item",
+          "item": "fabcore:digital_circuit"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "42685e7b9743ec2e",
+          "type": "xp",
+          "xp": 300
+        },
+        {
+          "id": "3ad4c96012108af1",
+          "type": "fabcore:coins",
+          "coins": 200
+        },
+        {
+          "id": "53ada95f5bf01774",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        },
+        {
+          "id": "1fe50b708d8d9b85",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:mythiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 25,
+              "minecraft:item_name": "{\"color\":\"#ff4f8b\",\"translate\":\"item.fabcraft.loot_bag.gems_perfect\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "338a60cc9c7fc686",
+      "subtitle": "Assembler: the next circuit",
+      "description": [
+        "Computers of this class once filled a hall. The hall had better coffee.",
+        "",
+        "The &eAdvanced Digital Circuit&r: an Epoxy Board, two Digital Circuits, a Processing Unit and four Memory Chips in the Assembler.",
+        "",
+        "Two of them go into the Quantum Circuit.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 55.5,
+      "y": 3.5,
+      "dependencies": [
+        "5baeee059df3749f",
+        "6399644cf913b3d8"
+      ],
+      "tasks": [
+        {
+          "id": "2088075667d67d01",
+          "type": "item",
+          "item": "fabcore:advanced_digital_circuit"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6eb59313f4441229",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "17b5152342a7d5ef",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "7bf128685580af65",
+      "subtitle": "Goal: quantum",
+      "description": [
+        "Fast enough to hold a falling ship. This is what the archive meant when it said that sand would be turned into thought.",
+        "",
+        "The &eQuantum Circuit&r, the best circuit of Fab Core: an Epoxy Board, two Quantum Chips, a Processing Unit, a UV Emitter and two Advanced Digital Circuits in the Assembler.",
+        "",
+        "You have walked the road that took your ancestors thousands of years.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 62,
+      "shape": "hexagon",
+      "size": 2,
+      "dependencies": [
+        "7d88caf45caafdc0",
+        "338a60cc9c7fc686",
+        "02e6ddcee4747d8e"
+      ],
+      "tasks": [
+        {
+          "id": "36241cf8d93794e2",
+          "type": "item",
+          "item": "fabcore:quantum_circuit"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "087eeaf1c4aad801",
+          "type": "xp",
+          "xp": 300
+        },
+        {
+          "id": "1c3a54995a4fea90",
+          "type": "fabcore:coins",
+          "coins": 200
+        },
+        {
+          "id": "7ffcd159866a9455",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        },
+        {
+          "id": "7d1c0722ea637b3c",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:mythiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 25,
+              "minecraft:item_name": "{\"color\":\"#ff4f8b\",\"translate\":\"item.fabcraft.loot_bag.gems_perfect\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "41c762579a543192",
+      "subtitle": "A skeleton of carbon and titanium",
+      "description": [
+        "You can lift it with one finger, and it will carry you, the machine and the floor.",
+        "",
+        "Four Carbon Composites and four titanium rods make two &eLightweight Frames&r.",
+        "",
+        "The three largest components of this archive are built around one. The big engines of the chapter &ePower&r use it too, in their compressors.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10.5,
+      "y": 8.5,
+      "dependencies": [
+        "7190ff2419c37214"
+      ],
+      "tasks": [
+        {
+          "id": "19379003a5d5c92f",
+          "type": "item",
+          "item": "fabcore:lightweight_frame"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "19510c5d44f46224",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "5b88db2143122502",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "1eed3f2a3c8ca4e9",
+      "subtitle": "Carbon that cuts the air",
+      "description": [
+        "Titanium is light. For the end of a long blade it was still too heavy.",
+        "",
+        "Three Carbon Composites and a titanium rod make a &eRotor Blade&r.",
+        "",
+        "It has one task: the Large Advanced Pump turns with two of them. Make them together with the frame, while the Autoclave is running.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10.5,
+      "y": 11.5,
+      "dependencies": [
+        "7190ff2419c37214"
+      ],
+      "tasks": [
+        {
+          "id": "2155481c9523f2f2",
+          "type": "item",
+          "item": "fabcore:rotor_blade"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "564977f9ff467a54",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "348d0b591db55351",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "6bc9373a94bd5d5a",
+      "subtitle": "The largest of its kind",
+      "description": [
+        "Three sizes, one principle, and the smallest of them still inside the largest. The archive likes this kind of order.",
+        "",
+        "Two Medium Heat Exchangers, a Lightweight Frame and six titanium plates make a &eLarge Heat Exchanger&r.",
+        "",
+        "No machine of the protocol asks for it so far. Whatever is going to need this much cooling, you will be prepared.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 12,
+      "y": 8.5,
+      "dependencies": [
+        "41c762579a543192"
+      ],
+      "tasks": [
+        {
+          "id": "1c284284bbdb2d17",
+          "type": "item",
+          "item": "fabcore:large_heat_exchanger"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2526c2d82e059be2",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "7d536bc70935c066",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "44bdbe959e3e8e6c",
+      "subtitle": "Strong and exact",
+      "description": [
+        "Until now you had to choose between force and precision. That time is over.",
+        "",
+        "Two Advanced Motors, a Digital Circuit, a Lightweight Frame, two Insulated Copper Wire and three titanium plates make a &eLarge Advanced Motor&r.",
+        "",
+        "It is the best motor in this archive, and no machine needs it yet. It proves that you command everything from the first coil to your own chips.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 50,
+      "y": 3.5,
+      "dependencies": [
+        "5baeee059df3749f"
+      ],
+      "tasks": [
+        {
+          "id": "5fc2da3174abf953",
+          "type": "item",
+          "item": "fabcore:large_advanced_motor"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5e1200b372da82fb",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "51670fde9970de85",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "3fb0ab15c3cb515b",
+      "subtitle": "The last pump",
+      "description": [
+        "It moves a lake and counts it at the same time.",
+        "",
+        "Two Advanced Pumps, two Rotor Blades, a Lightweight Frame, a Digital Circuit and three titanium plates make a &eLarge Advanced Pump&r.",
+        "",
+        "It has no place in a machine yet. Your factory has nevertheless earned one for the display case.",
+        "",
+        "{\"text\":\"» Guide: Components\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:components.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 52.5,
+      "y": 2,
+      "dependencies": [
+        "5baeee059df3749f"
+      ],
+      "tasks": [
+        {
+          "id": "69636f3552eb7b74",
+          "type": "item",
+          "item": "fabcore:large_advanced_pump"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5bac8d9cbb1bf871",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "3db989fc6ff16b15",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "68c3a7195e0b2d4f",
+      "subtitle": "The light in the crown",
+      "description": [
+        "Carbon around a lamp nobody can look into. Fifty-two of them together will hold a ship.",
+        "",
+        "Three &eCarbon Composites&r and a UV Emitter, with titanium plates and a Copper Coil, give four &eField Emitters&r.",
+        "",
+        "The crown of the Orbital Anchor takes 52.",
+        "",
+        "{\"text\":\"» Guide: Orbital Anchor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/orbital_anchor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 62,
+      "y": -2.5,
+      "dependencies": [
+        "02e6ddcee4747d8e"
+      ],
+      "tasks": [
+        {
+          "id": "26da4f180b95e7c3",
+          "type": "item",
+          "item": "fabcore:field_emitter"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6f1e83c5a2704bd9",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "35e79ac5cdbb3e85",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    },
+    {
+      "id": "1f74d2b86a9e503c",
+      "title": "Landing",
+      "icon": "fabcore:orbital_anchor",
+      "subtitle": "The last phase",
+      "description": [
+        "Protocol 4718 ends here. Everything you have built was built for this.",
+        "",
+        "Close the pylons with the crown: 88 &eTitanium Casing&r, 52 &eField Emitters&r and 16 Metal Girders or Iron Bars.",
+        "",
+        "Deliver 4 &eQuantum Circuits&r, 16 &eLightweight Frames&r and 10,000 Wheat, Carrots, Potatoes or Beetroot in any mix. That is one meal for everyone who is asleep up there. The last trophy and a &eMagus Orb&r from Neo Vitae go with them.",
+        "",
+        "Then charge 973.95G FE, at no less than 5,000,000 FE/t. It is more than everything before put together. Fusion makes it short, a great many engines make it possible.",
+        "",
+        "The archive will know when the last charge is in. Go outside then.",
+        "",
+        "{\"text\":\"» Guide: Orbital Anchor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/orbital_anchor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 65,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "7bf128685580af65",
+        "68c3a7195e0b2d4f",
+        "2993072891452b1b",
+        "5b48e77405bf9122"
+      ],
+      "tasks": [
+        {
+          "id": "390c5bd7f4e8162a",
+          "type": "advancement",
+          "title": "The last charge is in",
+          "advancement": "fabcore:anchor/landing"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "44f7a06e1d3b95c8",
+          "type": "xp",
+          "xp": 1000
+        },
+        {
+          "id": "7cd673b8e43d878e",
+          "type": "fabcore:coins",
+          "coins": 200
+        },
+        {
+          "id": "3e871401b153a828",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        },
+        {
+          "id": "3825145b5f645c90",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:epiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "relics"
+                }
+              },
+              "minecraft:custom_model_data": 4,
+              "minecraft:item_name": "{\"color\":\"#b45cff\",\"translate\":\"item.fabcraft.loot_bag.relic_collector\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "70a5e93b1c48d627",
+      "title": "The Fabrica",
+      "icon": "fabcore:quantum_circuit",
+      "subtitle": "Look up",
+      "description": [
+        "There she is.",
+        "",
+        "She comes down slowly, for the first and last time, and the beam holds her over the crown. Somewhere inside a light goes on, and then ten thousand.",
+        "",
+        "They will ask who brought them down.",
+        "",
+        "The archive has one correction to make. Your record said: none worth noting. The entry has been deleted.",
+        "",
+        "{\"text\":\"» Guide: Orbital Anchor\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/orbital_anchor.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 68,
+      "shape": "hexagon",
+      "size": 2,
+      "dependencies": [
+        "1f74d2b86a9e503c"
+      ],
+      "tasks": [
+        {
+          "id": "5d92e6b80c71f4a3",
+          "type": "advancement",
+          "title": "She is down",
+          "advancement": "fabcore:anchor/fabrica"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "18a3c7f92e5d604b",
+          "type": "xp",
+          "xp": 2000
+        },
+        {
+          "id": "7a1868e0325e0c56",
+          "type": "fabcore:coins",
+          "coins": 200
+        },
+        {
+          "id": "7f370b364afd1850",
+          "type": "item",
+          "item": "mob_loot_bags:mythiclootbag"
+        },
+        {
+          "id": "3a1c94fbc93e3670",
+          "type": "item",
+          "item": {
+            "id": "mob_loot_bags:mythiclootbag",
+            "components": {
+              "minecraft:custom_data": {
+                "mob_loot_bags": {
+                  "theme": "gems"
+                }
+              },
+              "minecraft:custom_model_data": 25,
+              "minecraft:item_name": "{\"color\":\"#ff4f8b\",\"translate\":\"item.fabcraft.loot_bag.gems_perfect\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2993072891452b1b",
+      "title": "The Last Trophy",
+      "icon": "remnant_bosses:crypt_sigil",
+      "subtitle": "Under the eclipse",
+      "description": [
+        "There is a sky that has not moved since its last eclipse. The archive cannot say where it is. It can say that something there still gives orders.",
+        "",
+        "The phase Landing takes one of these: the &6Crypt Sigil&r of the Gravebound Warden (520 health), the &6Watcher's Eye&r of the Forgotten Watcher (680) or the &6Sovereign's Sigil&r of the Hollow Sovereign (720).",
+        "",
+        "Build a &eWaygate&r and use an &eEclipse Shard&r on it to enter the &eEclipsed Realm&r. The three are called at an Ancient Altar there. The Boss Hunts journal names the offerings.",
+        "",
+        "This is the last expedition. Take the best you have.",
+        "",
+        "{\"text\":\"» Guide: Expeditions\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:expeditions.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 65,
+      "y": -2.5,
+      "shape": "diamond",
+      "size": 1.25,
+      "dependencies": [
+        "68c3a7195e0b2d4f"
+      ],
+      "tasks": [
+        {
+          "id": "5102de4d46502d73",
+          "type": "advancement",
+          "title": "The seal or the eye of one of the three",
+          "advancement": "fabcraft:expedition/phase_4"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4e963d18ccb80b7a",
+          "type": "xp",
+          "xp": 600
+        },
+        {
+          "id": "36a4e034b04699f9",
+          "type": "fabcore:coins",
+          "coins": 50
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "5fca871e765469ed",
+      "quest": "2e6d90a4f7135bc8",
+      "x": -3
+    },
+    {
+      "id": "7db39c3e4adab56c",
+      "quest": "2eb59dbb52d79a64",
+      "x": 43.5,
+      "y": -7.5
+    },
+    {
+      "id": "19701a848fbe9b88",
+      "quest": "14cf58a607cdb0cd",
+      "x": 2.5,
+      "y": -2.5
+    },
+    {
+      "id": "174c2c28ea4e2aa5",
+      "quest": "713f65e6d5c138aa",
+      "x": 47.5,
+      "y": -2.5
+    },
+    {
+      "id": "7427646af7076599",
+      "quest": "412209d552e939df",
+      "x": 34.5,
+      "y": -2.5
+    },
+    {
+      "id": "2ce302f1732ee35b",
+      "quest": "5d43ee5d7e01c34d",
+      "x": 36.5,
+      "y": -2.5
+    },
+    {
+      "id": "2e833eb70bb33df8",
+      "quest": "5b48e77405bf9122",
+      "x": 65,
+      "y": 2.5
+    }
+  ],
+  "images": []
+}

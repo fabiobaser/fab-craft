@@ -58,6 +58,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Configured](https://www.curseforge.com/minecraft/mc-mods/configured) | configured-neoforge-1.21.1-2.6.3.jar |
 | [Controlling](https://www.curseforge.com/minecraft/mc-mods/controlling) | Controlling-neoforge-1.21.1-19.0.7.jar |
 | [CoolCatLib](https://www.curseforge.com/minecraft/mc-mods/coolcatlib) | coolcatlib-neoforge-9.0.1-1.21.1.jar |
+| [Core RPG - Quests Engine](https://www.curseforge.com/minecraft/mc-mods/core-rpg-quests-engine) | corerpg_quests-neoforge-1.21.1-1.1.0.jar |
 | [Create](https://www.curseforge.com/minecraft/mc-mods/create) | create-1.21.1-6.0.10.jar |
 | [Create Aeronautics](https://www.curseforge.com/minecraft/mc-mods/create-aeronautics) | create-aeronautics-bundled-1.21.1-1.3.3.jar |
 | [Create Aeronautics: Gadgets & Gizmos](https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-gadgets-and-gizmos) | gadgets-and-gizmos-bundled-2.2.4.jar |
@@ -105,9 +106,6 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [FTB Filter System](https://www.curseforge.com/minecraft/mc-mods/ftb-filter-system) | ftb-filter-system-neoforge-21.1.5.jar |
 | [FTB Library (NeoForge)](https://www.curseforge.com/minecraft/mc-mods/ftb-library-forge) | ftb-library-neoforge-2101.1.41.jar |
 | [FTB Materials](https://www.curseforge.com/minecraft/mc-mods/ftb-materials) | ftb-materials-21.1.4.jar |
-| [FTB Quest Enhance](https://www.curseforge.com/minecraft/mc-mods/quest-enhance) | quest_enhance-1.21.1-neoforge-3.21.jar |
-| [FTB Quests (NeoForge)](https://www.curseforge.com/minecraft/mc-mods/ftb-quests-forge) | ftb-quests-neoforge-2101.1.42.jar |
-| [FTB Quests Search Enhancer](https://www.curseforge.com/minecraft/mc-mods/ftb-quests-search-enhancer) | ftbquestsearch-1.21.1-neoforge-1.0.0.jar |
 | [FTB Teams (NeoForge)](https://www.curseforge.com/minecraft/mc-mods/ftb-teams-forge) | ftb-teams-neoforge-2101.1.12.jar |
 | [FTB Ultimine (NeoForge)](https://www.curseforge.com/minecraft/mc-mods/ftb-ultimine-forge) | ftb-ultimine-neoforge-2101.1.17.jar |
 | [FTB Ultimine Addition (Forge/NeoForge/Fabric)](https://www.curseforge.com/minecraft/mc-mods/ultimine-addition) | ultimine_addition-neoforge-8.1.2-1.21.1.jar |
@@ -235,7 +233,5 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [True Borderless](https://www.curseforge.com/minecraft/mc-mods/true-borderless) | True-Borderless-1.0.jar |
 | [TxniLib](https://www.curseforge.com/minecraft/mc-mods/txnilib) | txnilib-2.1.0-1.21.1-neoforge.jar |
 | [wd's Selling Bin](https://www.curseforge.com/minecraft/mc-mods/wds-selling-bin) | selling_bin-1.6-NEOFORGE-1.21.1.jar |
-| [WE Assist](https://www.curseforge.com/minecraft/mc-mods/we-assist) | weassist-0.2.0-1.21.1-neoforge.jar |
-| [WorldEdit](https://www.curseforge.com/minecraft/mc-mods/worldedit) | worldedit-mod-7.3.8.jar |
 | [Yeetus Experimentus](https://www.curseforge.com/minecraft/mc-mods/yeetusexperimentus) | yeetusexperimentus-neoforge-87.0.0.jar |
 | [Yet Another Gravestone [YAGM]](https://www.curseforge.com/minecraft/mc-mods/yagm) | yagm-1.21.1-0.3.3-NEOFORGE.jar |

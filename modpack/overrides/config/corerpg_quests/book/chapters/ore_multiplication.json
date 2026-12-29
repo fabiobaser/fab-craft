@@ -1,0 +1,333 @@
+{
+  "id": "ore_multiplication",
+  "title": "Ore Multiplication",
+  "icon": "ftbmaterials:copper_crystal",
+  "subtitle": [
+    "More metal out of every raw ore"
+  ],
+  "group": "1dfb26784c8484f1",
+  "quests": [
+    {
+      "id": "5b4c372aa68b93d3",
+      "title": "One for One",
+      "icon": "ftbmaterials:copper_chunk",
+      "subtitle": "Raw ore → chunk",
+      "description": [
+        "One stone in, one ingot out. It is honest work, and most of the metal stays in the waste.",
+        "",
+        "The &eJaw Crusher&r breaks the raw ore of iron, copper, gold, tin, zinc, lead, osmium and uranium into &echunks&r. A chunk gives one ingot, as in the stages before. Iron gives a little more, because the Jaw Crusher keeps its fines.",
+        "",
+        "This chapter goes back for the rest: &6two ingots&r for each raw ore from stage 5 on, and &6five&r in stage 7.",
+        "",
+        "The quests here count copper. The other seven metals take the same steps in the same amounts. Keep some chunks, the Ball Mill wants them next.",
+        "",
+        "{\"text\":\"» Guide: Ore Multiplication\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/ore_multiplication.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "shape": "circle",
+      "dependencies": [
+        "408c5fd123ca8f4e"
+      ],
+      "tasks": [
+        {
+          "id": "06b44909f614edb7",
+          "type": "item",
+          "item": "ftbmaterials:copper_chunk",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3c2f924e99a44f3d",
+          "type": "xp",
+          "xp": 25
+        },
+        {
+          "id": "11203b92040742c4",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "64940b69d9e4b341",
+      "title": "Ground Fine",
+      "icon": "ftbmaterials:copper_dirty_dust",
+      "subtitle": "Ball Mill: chunk → 2 dirty dust",
+      "description": [
+        "A lump hides its metal inside. Dust has no inside.",
+        "",
+        "The &eBall Mill&r grinds a chunk with 250 mB of water into two &edirty dust&r. Here the metal doubles.",
+        "",
+        "The dirt still has to come off. The Washing Trommel does it now, and the Flotation Cell does it better in stage 6.",
+        "",
+        "{\"text\":\"» Guide: Ore Multiplication\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/ore_multiplication.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 2.5,
+      "dependencies": [
+        "5b4c372aa68b93d3",
+        "741e092f0b9f4d3c"
+      ],
+      "tasks": [
+        {
+          "id": "3581837dd29c5870",
+          "type": "item",
+          "item": "ftbmaterials:copper_dirty_dust",
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6c091bafe73c7d03",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "58e7ef190bf3c160",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "0f0d5b80ce530ed5",
+      "title": "Two for One",
+      "icon": "ftbmaterials:copper_dust",
+      "subtitle": "Washing Trommel: dirty dust → dust",
+      "description": [
+        "The trommel from stage 2 is back in service. The archive did not expect that either.",
+        "",
+        "The &eWashing Trommel&r washes each dirty dust with 100 mB of water into a &edust&r, and each dust melts into one ingot. So every raw ore gives &6two ingots&r.",
+        "",
+        "Every metal has its furnace. The Clay Kiln takes copper, gold and zinc, the Smelting Pit copper and tin, the Roasting Kiln iron and lead. The Sinter Plant takes osmium, and iron for steel. Uranium dust goes into the Leaching Plant.",
+        "",
+        "{\"text\":\"» Guide: Ore Multiplication\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/ore_multiplication.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 5,
+      "y": -2.5,
+      "dependencies": [
+        "64940b69d9e4b341"
+      ],
+      "tasks": [
+        {
+          "id": "3995a82fb45d1b8d",
+          "type": "item",
+          "item": "ftbmaterials:copper_dust",
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "70b86c9702641850",
+          "type": "xp",
+          "xp": 50
+        },
+        {
+          "id": "17335b9a5cba1228",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "275b711d6e2bbb9a",
+      "title": "What Floats",
+      "icon": "ftbmaterials:copper_clump",
+      "subtitle": "Flotation Cell: dirty dust → clumps",
+      "description": [
+        "You know the bubbles from the platinum. They are not proud, and carry copper as well.",
+        "",
+        "The &eFlotation Cell&r turns two dirty dust into two &eclumps&r, with 500 mB of water, 25 mB of Frother and 100 mB of Compressed Air. Clumps melt like dust, so the yield stays at two.",
+        "",
+        "It is worth it for two reasons. The cell saves the by-products that the Washing Trommel rinses away, and only clumps lead on to five ingots.",
+        "",
+        "{\"text\":\"» Guide: Ore Multiplication\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/ore_multiplication.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 5,
+      "dependencies": [
+        "64940b69d9e4b341",
+        "06ccdc9e0a46a449"
+      ],
+      "tasks": [
+        {
+          "id": "77d6cfe06b4acc4a",
+          "type": "item",
+          "item": "ftbmaterials:copper_clump",
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "49ce757fa3cdf884",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "3d649da03756ccbe",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "43aa64a7cce11b6e",
+      "title": "Stowaways",
+      "icon": "ftbmaterials:nickel_dirty_dust",
+      "subtitle": "By-products of the Flotation Cell",
+      "description": [
+        "No ore is alone in its rock. Up to now you threw its company away.",
+        "",
+        "Each batch has a chance of a second metal: &enickel&r from iron, gold from copper, &esilver&r from gold and lead, &etungsten&r from tin, lead from zinc and &eiridium&r from osmium. Nickel, silver, tungsten and iridium melt in the Arc Furnace with coal coke.",
+        "",
+        "Minerals come out too: quartz, lapis, sulfur and fluorite, now and then an &aemerald&r from tin or a &bdiamond&r from osmium.",
+        "",
+        "This quest asks for a nickel dirty dust, so put iron through the cell. One batch in five gives one.",
+        "",
+        "{\"text\":\"» Guide: Ore Multiplication\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/ore_multiplication.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 7.5,
+      "y": -2.5,
+      "dependencies": [
+        "275b711d6e2bbb9a"
+      ],
+      "tasks": [
+        {
+          "id": "6592f2811ab62404",
+          "type": "item",
+          "item": "ftbmaterials:nickel_dirty_dust"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0ad7f352f937705e",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "1da1e28727f558d5",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "53dd8811f8cc73bc",
+      "title": "Under Pressure",
+      "icon": "ftbmaterials:copper_shard",
+      "subtitle": "Pressure Leach Vessel: 2 clumps → 5 shards",
+      "description": [
+        "Two clumps go in and five shards come out. The archive has checked the sum twice. The rest was always there, only never dissolved.",
+        "",
+        "The &ePressure Leach Vessel&r takes two clumps with 250 mB of sulfuric acid, 100 mB of oxygen and 250 mB of steam, and gives five &eshards&r. It draws 8,192 FE/t.",
+        "",
+        "Shards do not melt. The Leaching Plant grows them into crystals, and for that it needs the Epoxy Resin of stage 7.",
+        "",
+        "{\"text\":\"» Guide: Ore Multiplication\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/ore_multiplication.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 7.5,
+      "dependencies": [
+        "275b711d6e2bbb9a",
+        "08dab10a4fb1bf7c"
+      ],
+      "tasks": [
+        {
+          "id": "16c424938ea9a410",
+          "type": "item",
+          "item": "ftbmaterials:copper_shard",
+          "count": 10
+        }
+      ],
+      "rewards": [
+        {
+          "id": "72b15ca2163b04bb",
+          "type": "xp",
+          "xp": 100
+        },
+        {
+          "id": "3f92c3639072b7ea",
+          "type": "fabcore:coins",
+          "coins": 30
+        }
+      ]
+    },
+    {
+      "id": "0af087f667de2704",
+      "title": "Five for One",
+      "icon": "ftbmaterials:copper_crystal",
+      "subtitle": "Leaching Plant: shards → crystals",
+      "description": [
+        "There is nothing left in the waste now. The planet has been read to the last page.",
+        "",
+        "The &eLeaching Plant&r grows five shards into five &ecrystals&r with 50 mB of Epoxy Resin and 200 mB of hydrogen chloride. The &eElectrolytic Cell&r turns them into five ingots, without any furnace.",
+        "",
+        "That makes &6five ingots&r for each raw ore. Iron crystals also go into the Sinter Plant, so steel gets all five too.",
+        "",
+        "Both machines draw 8,192 FE/t for this. You will need a lot of metal for what comes down from orbit.",
+        "",
+        "{\"text\":\"» Guide: Ore Multiplication\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:lines/ore_multiplication.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 10,
+      "shape": "hexagon",
+      "dependencies": [
+        "53dd8811f8cc73bc",
+        "5783894232d20239"
+      ],
+      "tasks": [
+        {
+          "id": "3f562000d94a9f8c",
+          "type": "item",
+          "item": "ftbmaterials:copper_crystal",
+          "count": 10
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1836a02b8c43c209",
+          "type": "xp",
+          "xp": 250
+        },
+        {
+          "id": "76ec8f3e5ac90b2d",
+          "type": "fabcore:coins",
+          "coins": 120
+        },
+        {
+          "id": "7bac1d647d3aa770",
+          "type": "item",
+          "item": "mob_loot_bags:epiclootbag"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "0d8c41e1340144f1",
+      "quest": "408c5fd123ca8f4e",
+      "x": -2.5
+    },
+    {
+      "id": "71d31e5460dc3d9d",
+      "quest": "741e092f0b9f4d3c",
+      "x": 2.5,
+      "y": 2.5
+    },
+    {
+      "id": "723ded05dc19163c",
+      "quest": "06ccdc9e0a46a449",
+      "x": 5,
+      "y": 2.5
+    },
+    {
+      "id": "75963ce89a201d83",
+      "quest": "08dab10a4fb1bf7c",
+      "x": 7.5,
+      "y": 2.5
+    },
+    {
+      "id": "65098d78ecc0755c",
+      "quest": "5783894232d20239",
+      "x": 10,
+      "y": 2.5
+    }
+  ],
+  "images": []
+}
