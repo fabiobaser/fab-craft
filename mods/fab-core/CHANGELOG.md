@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The Fab Core Guide has its own icon
+
 ## 0.45.2 (2026-12-30)
 
 - First release on CurseForge
