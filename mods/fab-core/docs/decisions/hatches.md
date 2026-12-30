@@ -21,6 +21,7 @@ List, capacities and intervals: `data/fabcore/hatches/hatches.json` and the hatc
 
 ## Planned
 
+- The hatch screens get the look planned for the [machine screens](multiblocks.md#machine-screen) ([mockup](../design/machine-ui/mockup_hatch_screens.png)). **Open (Claude's choices in the mockup):** the light strips have the colour of the hatch's kind; Auto IO is a tab with a view of its own; the AE2 hatches are not drawn yet.
 - **Debug Hatch** (`fabcore:debug_hatch`): creative tab only, no recipe, own creative look, unlimited. **Open (Claude's proposal):** allowed at every hatch position; slots filled from EMI or by clicking, each supplied without limit; switches for unlimited FE and heat, and one that destroys every output, so a machine can be tested without output hatches.
 
 ## Open
