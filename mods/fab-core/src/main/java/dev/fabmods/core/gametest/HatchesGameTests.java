@@ -205,8 +205,8 @@ public class HatchesGameTests {
     }
 
     /**
-     * The Coking Oven is built of Refractory Bricks alone, so its bricks take the hatches, here a steel one in this stage 4 machine (needs the oven's
-     * definition in the dev run's {@code ldlib2/assets/mbd2}). Its own batch, since it builds beyond the test area.
+     * The Coking Oven is built of Refractory Bricks and an Exhaust Port in its roof, so its bricks take the hatches, here a
+     * steel one in this stage 4 machine. Its own batch, since it builds beyond the test area.
      */
     @GameTest(template = "gametest_empty", batch = "coking_oven")
     public static void cokingOvenTakesHatchesInItsBricks(GameTestHelper helper) {
@@ -221,6 +221,8 @@ public class HatchesGameTests {
                 }
             }
         }
+        level.setBlockAndUpdate(controller.offset(0, 3, 1), net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                .get(FabCore.id("exhaust_port")).defaultBlockState());
         level.setBlockAndUpdate(controller.offset(-1, 1, 0), net.minecraft.core.registries.BuiltInRegistries.BLOCK
                 .get(FabCore.id("item_input_hatch")).defaultBlockState());
         level.setBlockAndUpdate(controller, net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(FabCore.id("coking_oven")).defaultBlockState());

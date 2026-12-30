@@ -12,6 +12,18 @@ neoForge.runs.named('client') {
     additionalRuntimeClasspathConfiguration.extendsFrom configurations.clientRuntime
 }
 
+// The game tests check the machines as they are in the modpack. A game folder of their own, so that they do not depend on what
+// is in run/: a release tests a fresh copy of the commit, which has no run/.
+def gameTestDir = layout.buildDirectory.dir('gametest')
+def gameTestMachines = tasks.register('gameTestMachines', Sync) {
+    from rootProject.file('modpack/overrides/ldlib2')
+    into gameTestDir.map { it.dir('ldlib2') }
+}
+neoForge.runs.named('gameTestServer') {
+    gameDirectory = gameTestDir
+    taskBefore gameTestMachines
+}
+
 dependencies {
     // Required: Fab Core's multiblocks are Multiblocked2 machines. Mods that use Fab Core get these too.
     implementation("com.lowdragmc.multiblocked2:Multiblocked2-1.21-${minecraft_version}:${mbd2_version}:all") { transitive = false }

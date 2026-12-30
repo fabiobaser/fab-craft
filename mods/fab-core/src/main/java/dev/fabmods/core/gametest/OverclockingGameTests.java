@@ -79,7 +79,8 @@ public class OverclockingGameTests {
             energy(mill).receiveEnergy(Integer.MAX_VALUE, false);
             insert(mill, "ftbmaterials:steel_ingot", 64);
             powered(helper, mill, 60);
-            helper.runAfterDelay(12, () -> {
+            // From one recipe to the next the machine may stand still for a tick, and then none runs.
+            whenWorking(helper, mill, 12, 10, () -> {
                 MBDRecipe running = mill.getRecipeLogic().getLastRecipe();
                 helper.assertTrue(running != null && running.duration == 10, "The recipe takes "
                         + (running == null ? "nothing" : running.duration + " ticks"));
@@ -137,6 +138,19 @@ public class OverclockingGameTests {
                         && t.getKey().equals(MachinePower.NOT_ENOUGH_ENERGY), "The mill says " + reason);
                 helper.succeed();
             });
+        });
+    }
+
+    /** Checks after {@code delay} ticks, or in one of the next {@code tries} ticks if the machine is between two recipes. */
+    static void whenWorking(GameTestHelper helper, MBDMultiblockMachine mill, int delay, int tries, Runnable check) {
+        helper.runAfterDelay(delay, () -> {
+            if (mill.getRecipeLogic().isWorking()) {
+                check.run();
+                return;
+            }
+            helper.assertTrue(tries > 0, "The mill does not work: " + mill.getRecipeLogic().getStatus() + ", "
+                    + mill.getRecipeLogic().getWaitingReason());
+            whenWorking(helper, mill, 1, tries - 1, check);
         });
     }
 

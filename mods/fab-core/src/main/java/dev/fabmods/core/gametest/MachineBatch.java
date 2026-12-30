@@ -26,8 +26,8 @@ import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
  * Builds a machine for a game test, puts one batch into it and checks everything that is in it after the recipe. The
- * definitions are in the playground instance, so a test passes unchecked where the development run has no copy in
- * {@code ldlib2/assets/mbd2}.
+ * definitions are in {@code modpack/overrides/ldlib2}, which the task {@code runGameTestServer} copies into its game folder.
+ * A test passes unchecked if its machine is not there.
  */
 final class MachineBatch {
     private MachineBatch() {
