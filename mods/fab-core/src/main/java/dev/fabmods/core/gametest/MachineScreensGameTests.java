@@ -46,7 +46,7 @@ public class MachineScreensGameTests {
         return false;
     }
 
-    /** The Jaw Crusher's screen has the zones of the layout, with its slots and energy bar in the right ones. */
+    /** The Jaw Crusher's screen has the zones of the layout, with its slots and steam tank in the right ones. */
     @GameTest(template = "gametest_empty")
     public static void jawCrusherUsesTheLayout(GameTestHelper helper) {
         MBDMachine machine = place(helper, "jaw_crusher");
@@ -57,8 +57,8 @@ public class MachineScreensGameTests {
         helper.assertTrue(inside(ui, "ui:out_0", "fab-outputs"), "The output slot is not in the outputs zone");
         helper.assertTrue(inside(ui, "fabcore:progress", "fab-progress"), "The progress text is not in the progress zone");
         helper.assertTrue(ui.selectId("ui:progress_bar").findAny().isEmpty(), "The screen still has a progress arrow");
-        boolean energy = ui.getRootElement().select(".fab-energy").findAny().isPresent();
-        helper.assertTrue(energy, "The energy bar is missing");
+        helper.assertTrue(ui.getRootElement().select(".fab-inputs .fab-tank").findAny().isPresent(), "The steam tank is not in the inputs zone");
+        helper.assertTrue(ui.getRootElement().select(".fab-energy").findAny().isEmpty(), "A machine without FE has an energy bar");
         helper.assertTrue(inside(ui, "fabcore:status", "fab-header"), "The status lamp is not in the header");
         helper.assertTrue(ui.getRootElement().select(".fab-inventory").findAny().isPresent(), "The inventory is missing");
         helper.succeed();
@@ -88,11 +88,14 @@ public class MachineScreensGameTests {
         helper.succeed();
     }
 
-    /** A machine that takes FE has the energy tab; an idle one uses nothing. */
+    /** A machine that takes FE has the energy bar and the energy tab, and an idle one uses nothing; one on steam has no such tab. */
     @GameTest(template = "gametest_empty")
-    public static void jawCrusherHasTheEnergyTab(GameTestHelper helper) {
-        MBDMachine machine = place(helper, "jaw_crusher");
+    public static void onlyElectricMachinesHaveTheEnergyTab(GameTestHelper helper) {
+        UI steam = MachineScreens.create(place(helper, "jaw_crusher"), List.of());
+        helper.assertTrue(steam.selectId("fabcore:energy_tab").findAny().isEmpty(), "The Jaw Crusher runs on steam but has the energy tab");
+        MBDMachine machine = place(helper, "rolling_mill");
         UI ui = MachineScreens.create(machine, List.of());
+        helper.assertTrue(ui.getRootElement().select(".fab-energy").findAny().isPresent(), "The energy bar is missing");
         helper.assertTrue(inside(ui, "fabcore:energy_tab", "fab-tabs-left"), "The energy tab is missing");
         helper.assertTrue(MachineEnergy.use(machine) == 0, "An idle machine uses energy");
         helper.succeed();

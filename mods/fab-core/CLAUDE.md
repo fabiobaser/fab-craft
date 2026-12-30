@@ -24,7 +24,7 @@ Library mod for the other mods in this repository: items, blocks and systems tha
 
 | Command | Purpose |
 |---|---|
-| `./gradlew :fab-core:runGameTestServer` | Run the game tests without a window |
+| `./gradlew :fab-core:runGameTestServer` | Run the game tests without a window, with the machine definitions of `modpack/overrides/ldlib2` (game folder: `build/gametest`, not `run/`) |
 | `./gradlew :fab-core:runClient` | Start a development client with Fab Core alone |
 | `./gradlew :fab-core:deploy` | Build the mod and replace the old version in the playground instance |
 | `./gradlew :fab-core:test` | Run the unit tests (the recipe dump's writer); `build` runs them too |

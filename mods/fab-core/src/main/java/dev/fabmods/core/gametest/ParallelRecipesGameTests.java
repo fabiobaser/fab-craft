@@ -165,7 +165,7 @@ public class ParallelRecipesGameTests {
         OverclockingGameTests.rollingMill(helper, circuits.getItem(), circuits.getCount(), true, mill -> {
             OverclockingGameTests.insert(mill, FTB + "steel_ingot", 64);
             OverclockingGameTests.powered(helper, mill, 40);
-            helper.runAfterDelay(15, () -> {
+            OverclockingGameTests.whenWorking(helper, mill, 15, 10, () -> {
                 int running = RepeatedColumns.running(mill);
                 helper.assertTrue(running == expected, "The mill runs " + running + " at once");
                 helper.succeed();
