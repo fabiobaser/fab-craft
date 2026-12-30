@@ -32,6 +32,9 @@ The sluice takes ore chunks and water and gives ore clusters. It is driven by Cr
 chute, and a crank on the shaft rocks the chute from side to side, so the heavy grains settle behind the
 riffles. You hear water and washed gravel. Right-click it to open its screen.
 
+To fill in water, open the screen and click the tank with a <ItemLink id="minecraft:water_bucket" />. The tank holds one
+bucket, so it must be empty for that. You can also connect a fluid pipe to the controller.
+
 ## Crafting
 
 <RecipeFor id="wooden_sluice" />
