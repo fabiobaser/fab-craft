@@ -15,8 +15,9 @@ Invoking this skill is the user's go-ahead to commit on `main`, push, and push t
 
 1. **Check the state.** `git status` and `git fetch`. `main` must not be behind `origin/main`. If there are uncommitted
    changes, show them in short and ask whether they belong into this version (then commit them first, with a message that says
-   what they are) or should stay out (then stop: a tag must not miss or include work by accident). Changes under
-   `modpack/overrides/` come from playing in the instance (configs, quests, KubeJS); look at the diff before you say what they are,
+   what they are) or should stay out (then stop: a tag must not miss or include work by accident). Changes of the
+   instance that are not in the repository do not show here: ask the user whether "Not in repo" in the Workbench of the Fab Launcher is
+   empty. For changes under `modpack/overrides/` look at the diff before you say what they are,
    and leave out files that only a client setting changed (window size, sodium options) unless the user wants them.
    The skill `sync-instance` says how to sort them.
 
