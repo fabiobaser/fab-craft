@@ -18,10 +18,12 @@ Apps that are not mods are in `apps/`:
 
 The modpack is in [modpack](modpack): a CurseForge profile. `manifest.json` lists the CurseForge mods, `overrides/` holds `config/`, `defaultconfigs/`, `kubejs/` and `ldlib2/` (the machine definitions) of the pack. Its [README](modpack/README.md) says how to add mods and export a version. Only CurseForge: no packwiz, no Prism or other launcher; players import a new profile zip for each version.
 
-- The **playground instance** is the CurseForge instance that `playground_mods_dir` points to. Its `config`, `defaultconfigs`, `kubejs` and `ldlib2` folders are links (Windows: junctions, macOS: symlinks) to `modpack/overrides/`, so changes there are changes in the repository.
-- Mods of the pack are added, updated and removed in the CurseForge app, in the playground instance. Then `./gradlew syncModpack` writes `modpack/manifest.json` and `modpack/modlist.md`; commit both.
+- The **playground instance** (master instance) is the CurseForge instance that `playground_mods_dir` points to. Its `config`, `defaultconfigs`, `kubejs` and `ldlib2` folders are copies of `modpack/overrides/`, not links: a change in the repository is not in the instance, and the other way round, until the **Fab Launcher** brings it over.
+- **Repository to instance:** change `modpack/overrides/` or a mod, and commit. The user then clicks "Update instance" in the Workbench of the Fab Launcher; it compares with the last commit, so uncommitted work does not show there. It also builds and installs our mods. Do not copy files into the instance yourself; tell the user what is waiting for them.
+- **Instance to repository:** what the user changed in the game or the CurseForge app shows in the Workbench under "Not in repo". "Save to repo" commits what they tick, "Push" sends it. So `main` can get commits from the launcher while you work: stage by path, and leave no half-done change in `modpack/overrides/` uncommitted, because the launcher refuses such files.
+- Mods of the pack are added, updated and removed in the CurseForge app, in the playground instance. "Save to repo" then writes `modpack/manifest.json` and `modpack/modlist.md`. Without the launcher, `./gradlew syncModpack` writes the same; commit both.
 - `./gradlew exportModpack` builds our mods and the profile zip with them in `overrides/mods/`. A tag `modpack-v<version>` (matching `modpack_version` in `modpack/gradle.properties`) makes the GitHub Action `.github/workflows/modpack.yml` build it and attach it to a GitHub Release. The skill `publish-modpack` does the whole release: sync, raise the version, commit, push, tag, watch the Action.
-- Changes the user made in the instance (mods, configs, quests, machines) come into the repository with the skill `sync-instance`.
+- To have the changes of the instance checked and sorted into commits instead, use the skill `sync-instance`.
 
 ## Releases of the mods
 
@@ -81,7 +83,7 @@ Run them in the repository root; `<mod>` is the folder name in `mods/`, for exam
 
 | Command | Purpose |
 |---|---|
-| `./gradlew :<mod>:deploy` | Build the mod and replace the old version in the playground instance. Close Minecraft first. |
+| `./gradlew :<mod>:deploy` | Build the mod and replace the old version in the playground instance, also with uncommitted changes. Close Minecraft first. For committed changes the Fab Launcher does it. |
 | `./gradlew :<mod>:runGameTestServer` | Run the game tests of the mod without a window |
 | `./gradlew :<mod>:runClient` | Start a development client with the mod |
 | `npm start --prefix apps/wiki` | Start the wiki on http://localhost:3000 (run `npm install --prefix apps/wiki` once) |

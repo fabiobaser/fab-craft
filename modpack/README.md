@@ -13,17 +13,23 @@ The modpack is a CurseForge profile. Players import a new profile zip for each v
 | `build.gradle` | The tasks `syncModpack` and `exportModpack` |
 
 The playground instance is the CurseForge instance that `playground_mods_dir` in `local.properties` points to.
-Its `config`, `defaultconfigs`, `kubejs` and `ldlib2` folders are links (Windows: junctions, macOS: symlinks) to `overrides/`, so changes made in the game
-(quest book editor, KubeJS, configs, machine editor) land directly in the repository.
+Its `config`, `defaultconfigs`, `kubejs` and `ldlib2` folders are copies of `overrides/`. The Fab Launcher (Dev Mode, page Workbench) compares
+them with the last commit and brings changes over, in both directions:
+
+- **Missing in instance:** committed here, but not in the instance yet. "Update instance" writes it there and installs our own mods.
+- **Not in repo:** changed in the game (quest book editor, KubeJS, configs, machine editor) or in the CurseForge app. "Save to repo"
+  commits what is ticked, "Push" sends the commits to GitHub.
+- **Changed on both sides:** choose for each file which version both sides get.
+
+What belongs only to this computer, such as window sizes, can be ignored in the Workbench.
 
 ## Adding, updating or removing a mod
 
 1. Do it in the CurseForge app, in the playground instance.
-2. Run `./gradlew syncModpack` in the repository root. It reads `minecraftinstance.json` of the instance and writes
-   `manifest.json` and `modlist.md`.
-3. Commit both files.
+2. Tick it in the Workbench of the Fab Launcher and click "Save to repo". It writes and commits `manifest.json` and `modlist.md`.
 
-In Claude Code, `/fab-craft:sync-instance` does steps 2 and 3 and also commits what changed in the linked folders.
+Without the launcher, `./gradlew syncModpack` in the repository root reads `minecraftinstance.json` of the instance and writes both files;
+commit them. In Claude Code, `/fab-craft:sync-instance` checks and sorts all changes of the instance before it commits them.
 
 ## Machines
 
@@ -279,20 +285,8 @@ In Claude Code, `/fab-craft:publish-modpack` (optionally `patch`, `minor`, `majo
 The CurseForge app downloads every mod of the manifest itself, also those that other launchers may not download
 (Mekanism Diesel Generator, Nordlogix Automation).
 
-## Setting up the links
+## Setting up a new playground instance
 
-Once per instance, in the repository root, with the game closed. The old folders are renamed first so nothing is lost.
-
-Windows (PowerShell, junctions):
-
-```powershell
-$cf = 'C:\path\to\curseforge\Instances\<instance>'
-foreach ($d in 'config','defaultconfigs','kubejs','ldlib2') { Rename-Item "$cf\$d" "$d.bak"; New-Item -ItemType Junction -Path "$cf\$d" -Target "$PWD\modpack\overrides\$d" }
-```
-
-macOS (symlinks):
-
-```bash
-cf="$HOME/Documents/curseforge/minecraft/Instances/<instance>"
-for d in config defaultconfigs kubejs ldlib2; do [ -e "$cf/$d" ] && mv "$cf/$d" "$cf/$d.bak"; ln -s "$PWD/modpack/overrides/$d" "$cf/$d"; done
-```
+Import the profile zip in the CurseForge app, set `playground_mods_dir` in `local.properties`, and choose the instance and this repository
+in the Workbench of the Fab Launcher. Folders that are links to `overrides/` from earlier must become copies first: the launcher
+compares a linked folder, but writes nothing through the link.
