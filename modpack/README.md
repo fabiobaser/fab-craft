@@ -23,12 +23,20 @@ Its `config`, `defaultconfigs` and `kubejs` folders are links (Windows: junction
    `manifest.json` and `modlist.md`.
 3. Commit both files.
 
-## Main menu
+## Main menu, loading screens and pause menu
 
 FancyMenu draws the main menu: the layout is `overrides/config/fancymenu/customization/fabrica_title_screen.txt`, its pictures and
 the lines of the ship's archive (`archive_lines.txt`, one is shown at random) are in `overrides/config/fancymenu/assets/fabrica/`.
 Ctrl+Alt+C in the game shows FancyMenu's editor bar, which is off for players. The menu buttons of Create and Dungeon Config are
 switched off in their configs, because they would lie on top of the layout.
+
+The other `fabrica_*.txt` layouts in the same folder give these screens the same picture and column: the loading screen at the start
+of the game (`game_loading`, drawn by Drippy Loading Screen), entering a world or server (`level_loading`, `receiving_level`,
+`message`, `progress`, `connect`), a lost connection (`disconnected`) and the pause menu (`pause_screen`). The pause menu leaves out
+Mojang's feedback and bug report buttons and the settings buttons of Create and Profet's Settings; Create's settings are still
+reachable through "Mods". FancyMenu knows the "Mods" button and the button of Profet's Settings only by numbers (`398348`, `606324`) that
+come from their position: if a mod update moves them, look up the new number in the editor. A screen only uses its layout if its
+class is listed in `overrides/config/fancymenu/customizablemenus.txt`.
 
 ## Duplicate materials
 

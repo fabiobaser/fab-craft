@@ -1,0 +1,156 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = drippy_loading_overlay
+  render_custom_elements_behind_vanilla = true
+  last_edited_time = 0
+  is_enabled = true
+  widget_identifier_revision = 2
+  randommode = false
+  randomgroup = 1
+  randomonlyfirsttime = false
+  layout_index = 0
+}
+
+menu_background {
+  instance_identifier = fabrica_space
+  background_type = color_fancymenu
+  show_background = true
+  color = #090B14
+}
+
+element {
+  element_type = image
+  instance_identifier = fabrica_background
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 20
+  height = 20
+  advanced_posx = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-({"placeholder":"guiheight"}*5689/1600)"}}
+  advanced_posy = 0
+  advanced_width = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*5689/1600"}}
+  advanced_height = {"placeholder":"guiheight"}
+  stay_on_screen = false
+  source = [source:local]/config/fancymenu/assets/fabrica/background.jpg
+}
+
+element {
+  element_type = image
+  instance_identifier = fabrica_logo
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 20
+  height = 20
+  advanced_posx = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}
+  advanced_posy = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.09"}}
+  advanced_width = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5"}}
+  advanced_height = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5*650/1700"}}
+  stay_on_screen = false
+  source = [source:local]/config/fancymenu/assets/fabrica/logo.png
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = fabrica_status
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 20
+  height = 20
+  advanced_posx = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}
+  advanced_posy = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.38"}}
+  advanced_width = {"placeholder":"maxnum","values":{"first":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}-{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}+{"placeholder":"guiheight"}*0.03"}}","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5"}}"}}
+  advanced_height = 11
+  stay_on_screen = false
+  source = Waking the archive of the Fabrica
+  source_mode = direct
+  interactable = false
+  enable_scrolling = false
+  auto_line_wrapping = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = fabrica_percent
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 20
+  height = 20
+  advanced_posx = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}+{"placeholder":"maxnum","values":{"first":"{"placeholder":"minnum","values":{"first":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5"}}","second":"280"}}","second":"180"}}+4"}}
+  advanced_posy = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.38+12"}}
+  advanced_width = 36
+  advanced_height = 11
+  stay_on_screen = false
+  source = {"placeholder":"game_loading_progress"}%
+  source_mode = direct
+  interactable = false
+  enable_scrolling = false
+  auto_line_wrapping = true
+}
+
+element {
+  element_type = progress_bar
+  instance_identifier = fabrica_bar
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 20
+  height = 20
+  advanced_posx = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}
+  advanced_posy = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.38+13"}}
+  advanced_width = {"placeholder":"maxnum","values":{"first":"{"placeholder":"minnum","values":{"first":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5"}}","second":"280"}}","second":"180"}}
+  advanced_height = 8
+  stay_on_screen = false
+  progress_source = {"placeholder":"game_loading_progress"}
+  direction = right
+  value_mode = percentage
+  smooth_filling_animation = false
+  bar_texture = [source:local]/config/fancymenu/assets/fabrica/bar.png
+  bar_nine_slice = true
+  background_texture = [source:local]/config/fancymenu/assets/fabrica/bar_background.png
+  background_nine_slice = true
+  bar_nine_slice_border_top = 2
+  bar_nine_slice_border_right = 2
+  bar_nine_slice_border_bottom = 2
+  bar_nine_slice_border_left = 2
+  background_nine_slice_border_top = 2
+  background_nine_slice_border_right = 2
+  background_nine_slice_border_bottom = 2
+  background_nine_slice_border_left = 2
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = fabrica_archive_line
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 20
+  height = 20
+  advanced_posx = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}
+  advanced_posy = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}-46"}}
+  advanced_width = {"placeholder":"maxnum","values":{"first":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}-{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}+{"placeholder":"guiheight"}*0.03"}}","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5"}}"}}
+  advanced_height = 32
+  stay_on_screen = false
+  source = {"placeholder":"randomtext","values":{"interval":"12","source":"[source:local]/config/fancymenu/assets/fabrica/archive_lines.txt"}}
+  source_mode = direct
+  interactable = false
+  enable_scrolling = false
+  auto_line_wrapping = true
+  base_opacity = 1.0
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mojang_logo
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = progress_bar
+  is_hidden = true
+}
