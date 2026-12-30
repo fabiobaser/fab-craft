@@ -17,7 +17,8 @@
 	#If true, armor (helmet, chestplate, leggings and boots, plate and heavy) can be assembled
 	#and obtained.
 	armor = true
-	#If true, gadgets (the Slimesling, in every colour) can be crafted and obtained.
+	#If true, gadgets (the Slimesling in every colour, the Drying Rack, and the small stone, wood
+	#and punji gadgets, and the slime channels) can be crafted and obtained.
 	gadgets = true
 	#If true, the smeltery melts, alloys and casts. With this off its blocks stay placeable
 	#but no melting, alloying or casting recipe resolves, and the smeltery GUI says so.
@@ -65,3 +66,53 @@
 	# Default: 0.92
 	# Range: 0.8 ~ 0.95
 	armorReductionCeiling = 0.92
+	#If true, the Modifier Worktable can be crafted and used. With this off one already
+	#placed still opens and gives back what it holds, but it changes no tool and says so.
+	modifierWorktable = true
+	#If true, borderless clear glass (plain and glinting, in every colour) can be cut at a
+	#stonecutter. With this off blocks already in a world stay, and still cut back into
+	#ordinary clear glass.
+	borderlessGlass = true
+	#How many times faster each smeltery core melts than a Standard Core: Standard, Nether,
+	#End, Deep. Applies on top of meltSpeedMultiplier. Keep all four entries, each from 0.01
+	#to 100. Every core melts at 1.0 while the classic preset is on.
+	coreMeltSpeed = [1.0, 1.25, 1.5, 2.0]
+	#If true, tools and armor can be made of the materials that newer Minecraft versions
+	#brought: amethyst, amethyst bronze, ancient, basalt, chorus, emerald, hepatizon,
+	#nahuatl, necrotic bone, netherite, queen's slime, rose gold, seared stone and slimewood.
+	#It also covers bamboo, leather, phantom membrane and wool, which 1.12 made no parts from.
+	#With this off nothing new is made of them. Tools, armor and parts that already exist
+	#keep working and can be repaired. The vanilla items and seared blocks are not affected.
+	#Recipes in other mods' machines follow after /reload.
+	modernMaterials = true
+	#If true, the Track B ores and alloys can be used: fulmenite, murkiron, warspar, duskspar,
+	#nightshale, hollowstone, voidglass, hardcinder, voltcinder, resonite, starfall stone and
+	#the 19 alloys above them, from ironbrand to atomic matter alloy. With this off the ores
+	#stop generating in new chunks and nothing new is made of these materials. Tools, armor
+	#and parts that already exist keep working and can be repaired. Recipes in other mods'
+	#machines follow after /reload.
+	trackBMaterials = true
+	#If true, the Seared Caster, the Alloy Caster and the Caster Hub can be crafted and work. With
+	#this off a Caster already placed melts and casts nothing and takes nothing in, but it
+	#still opens and gives back what it holds, and a Hub hands out nothing.
+	searedCaster = true
+	#The most items a Seared Caster or an Alloy Caster melts or casts in one cycle. Below this
+	#the size of the smeltery, furnace or reservoir decides.
+	# Default: 576
+	# Range: 1 ~ 576
+	searedCasterMaxBatch = 576
+	#If true, sneaking with the lumber axe breaks only the block it is aimed at, at full speed
+	#and for the durability of one block. With this off it fells the tree either way.
+	lumberAxeSneak = true
+	#If true, clear glass and stained clear glass can be crafted into panes, and clear glass
+	#panes can be dyed. With this off panes already in a world stay, drop themselves and
+	#still melt.
+	clearGlassPanes = true
+	#If true, the 13 decorative seared blocks (long bricks, frame, pillar, runes and the rest)
+	#can be crafted and cut. With this off the ones already in a world stay, still count as
+	#smeltery walls and floor, and still cut back into the older patterns.
+	decorativeSearedBlocks = true
+	#If true, seared blocks can be crafted into the look of any smeltery core. They keep it
+	#next to every core, for walls and for building elsewhere. With this off the ones that
+	#already have a look keep it and grout still takes it off, but no more can be made.
+	searedLooks = true

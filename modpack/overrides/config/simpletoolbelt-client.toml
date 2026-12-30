@@ -21,7 +21,7 @@
 			show_unused_slots = true
 
 	[appearance.hud]
-		#A list of tools recently used that have hotkeys assigned to them.
+		#Shows the belt slots that have hotkeys assigned to them, in belt order.
 		enabled = true
 		# Default: 0
 		# Range: > -2147483648
@@ -29,10 +29,6 @@
 		# Default: 0
 		# Range: > -2147483648
 		y_offset = 0
-		#A constant used to sort tools by how recently they were used. The closer the value is to 0, the more weight is given to recent usage.
-		# Default: 0.97
-		# Range: 0.0 ~ 1.0
-		damping_ratio = 0.97
 		# Default: 3
 		# Range: > 1
 		length = 3
@@ -42,7 +38,7 @@
 		pause_game = false
 		#Remember the last page you opened.
 		remember_page = true
-		#Moves the selected hotbar slot to the specified position when switching tools. 0 = disabled
+		#Moves the selected hotbar slot to the specified position when switching tools. 0 = disabled, or 9 while scroll_access is in effect
 		# Default: 0
 		# Range: 0 ~ 9
 		forced_hotbar_slot = 0
@@ -52,10 +48,18 @@
 
 		[behavior.radial_menu.radial_menu_open_condition]
 			allow_empty_hand = true
-			#Auto switch only when the held item matches. Item id or #tag. Empty = always
+			#Open the radial menu only when the held item matches. Item id or #tag. Empty = always
 			held_item_whitelist = []
 
-	[behavior.auto_switch_condition]
-		allow_empty_hand = false
-		#Auto switch only when the held item matches. Item id or #tag. Empty = always
-		held_item_whitelist = ["#c:tools"]
+	[behavior.hud]
+		#Treat the HUD as an extension of the hotbar, so that its tools can be reached by scrolling. Requires the HUD to be enabled, and only slots with a hotkey assigned appear in the HUD. The hotbar slot set in forced_hotbar_slot is reserved for belt tools and skipped when scrolling, and its tool returns to the belt when another hotbar slot is selected.
+		scroll_access = false
+
+	[behavior.auto_switch]
+		#After an auto switch, puts the tool back in the belt and returns to the previous item as soon as the attack key is released.
+		return_after_auto_switch = true
+
+		[behavior.auto_switch.switch_condition]
+			allow_empty_hand = false
+			#Auto switch only when the held item matches. Item id or #tag. Empty = always
+			held_item_whitelist = ["#c:tools"]

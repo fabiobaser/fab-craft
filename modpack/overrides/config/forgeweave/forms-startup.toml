@@ -1,0 +1,28 @@
+#Which forms of its metals Forgeweave adds. All are on by default.
+#A form that is off is not registered: its items, its recipes and its creative tab entries are gone.
+#Restart the game after a change.
+#The server and its players can have different values:
+#- A form only the player has is hidden while they are on that server.
+#- A form only the server has keeps the player out. The game shows a screen that names it, with
+#  a button that turns it on in this file. The player restarts the game and joins again.
+#A server never turns a form off here, and nothing is written until the player clicks.
+#WARNING: turning a form off deletes its items from existing worlds as they load. Turning it
+#back on does not bring them back.
+#Ingots, nuggets, blocks and raw ores are always there.
+[materialForms]
+	#Dusts. Off also removes the Create, Immersive Engineering, Ender IO and Mekanism recipes that
+	#grind a Forgeweave ore into dust.
+	dusts = true
+	#Small dusts and tiny dusts.
+	smallDusts = true
+	#Plates and double plates. Off also removes the Create and Immersive Engineering pressing recipes.
+	plates = true
+	#Rods. Tool rods are tool parts and stay.
+	rods = true
+	#Gears.
+	gears = true
+	#Wires.
+	wires = true
+	#Clumps, shards and dirty dusts, the steps of Mekanism's 3x and 4x ore processing.
+	#Off removes those recipes for Forgeweave ores.
+	oreProcessing = true

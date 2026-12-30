@@ -16,6 +16,9 @@
 	# Default: 2
 	# Range: 1 ~ 16
 	maxBogeysPerCarriage = 2
+	#Keeps the chunks around every car of a coupled train loaded while a player is near one of them.
+	#Off saves server load, but a long train can unload while a player is still near one end.
+	keepCoupledTrainsLoaded = true
 
 	[train.gearing]
 		#Lets a redstone signal into a Bearing Axle shift it into an overdrive gear. Off, every axle stays in gear 0.
@@ -57,6 +60,7 @@
 	[train.relocation]
 		enabled = true
 		derailedOnly = false
+		creativeOnly = true
 
 [track]
 	# Default: 3
@@ -96,6 +100,8 @@
 		collisionDerailSpeed = 8.0
 		#Lets two Carriages coupled into the same Train derail each other when they hit.
 		coupledCollisionDerail = false
+		#Off, every car rides flat on its rail: no lean on the springs and no wheel lift, so it cannot roll off.
+		carTilt = true
 
 	[track.rerail]
 		autoRerailEnabled = true
@@ -213,6 +219,12 @@
 		# Range: 0.0 ~ 100.0
 		suImpact = 4.0
 
+	[blocks.industrial_pump]
+		#Stress the Industrial Pump costs per RPM, the same as a Mechanical Pump by default.
+		# Default: 4.0
+		# Range: 0.0 ~ 100.0
+		suImpact = 4.0
+
 	[items.steel_cable]
 		# Default: 64.0
 		# Range: 1.0 ~ 10000.0
@@ -241,13 +253,18 @@
 		subLevelPushUpward = 0.3
 
 	[compat.computercraft]
-		#Lets a computer drive any train, signal, point or turntable by id.
+		#Lets a computer drive any signal, point or turntable by id, and any train whose password it knows.
 		#Off keeps control to computers inside the train.
 		remoteControl = true
+		#The hardest a computer can speed up or slow down a train, in blocks per second squared.
+		# Default: 12.0
+		# Range: 0.0 ~ 1000.0
+		maxAcceleration = 12.0
 
 [debug]
 	force = true
 	forceLines = true
+	schedule = true
 
 [patch]
 	enableRollerPatch = true
