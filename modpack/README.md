@@ -70,9 +70,14 @@ lead, uranium, fluorite; Create: zinc, brass and sheets; AE2: silicon). FTB Mate
 - **No shortcuts:** metals and ores are processed in machines. `kubejs/server_scripts/unification.js` removes every
   recipe of FTB Materials except the storage recipes (nugget, ingot and block; raw ore and raw block), so no furnace
   recipes and no crafting of other forms (tiny dust, cluster). It also removes the furnace and blast furnace recipes of
-  other mods whose input is a unified material, such as Mekanism's raw tin to tin ingot. Vanilla recipes stay.
+  other mods whose input is a unified material, such as Mekanism's raw tin to tin ingot.
   Create's crushed ores of the unified metals (`create:crushed_raw_osmium`, `_zinc`, ...) are gone from every recipe:
-  no crushing or milling into them, no smelting, blasting or washing out of them; crushed iron, copper and gold stay.
+  no crushing or milling into them, no smelting, blasting or washing out of them.
+- **Iron, copper and gold:** `kubejs/server_scripts/metal_shortcuts.js` removes vanilla's furnace recipes of their ores,
+  the metal out of Create's crushing and washing (also from gravel, sand and tuff), and the furnace recipes of Neo
+  Vitae's dusts and Thaumaturge's clusters, which melt in Fab Core's machines instead. A furnace still makes one iron
+  nugget out of a raw iron, because the first shafts need Andesite Alloy, and gold gets a way through the machines of
+  stage 1.
 - **Metal from crops and bees:** metal essences of Mystical Agriculture and metal combs of Productive Bees become raw ore
   only in the Flotation Cell of stage 6 (aluminium: bauxite ore; alloys: the raw materials of their metals).
   `kubejs/server_scripts/bees_and_essences.js` has the amounts, removes the crafting recipes to ingots and leaves only

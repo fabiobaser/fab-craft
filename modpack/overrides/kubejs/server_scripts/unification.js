@@ -5,8 +5,8 @@
 // - the furnace and blast furnace recipes of other mods whose input is a material that FTB Materials unifies
 //   (the items of its unifier DB and their FTB Materials counterparts), e.g. Mekanism's raw tin -> tin ingot.
 // - Create's crushed ores of the unified metals: crushing and milling into them, and smelting, blasting and washing
-//   them into ingots or nuggets. Create's crushed iron, copper and gold stay.
-// Vanilla recipes stay. Metal from crops and bees is in bees_and_essences.js. See modpack/README.md, "Duplicate materials".
+//   them into ingots or nuggets.
+// Vanilla recipes and the crushed iron, copper and gold are in metal_shortcuts.js. Metal from crops and bees is in bees_and_essences.js. See modpack/README.md, "Duplicate materials".
 
 const FTBM_UNIFIER_DB = 'config/ftbmaterials/unifier-db.json'
 // The lookahead keeps <metal>_ingot_from_smelting_<metal>_raw_ore out: it ends like a storage recipe.
