@@ -6,15 +6,15 @@ The modpack is a CurseForge profile. Players import a new profile zip for each v
 |---|---|
 | `manifest.json` | Minecraft and NeoForge version and every CurseForge mod (project and file ID); written by `gradlew syncModpack` |
 | `modlist.md` | The same mods with names and links, to read in the Git diff |
-| `overrides/` | `config/`, `defaultconfigs/` and `kubejs/` of the pack |
+| `overrides/` | `config/`, `defaultconfigs/`, `kubejs/` and `ldlib2/` of the pack |
 | `gradle.properties` | Name, author and version of the pack |
 | `logo/` | The pack icon `fabrica.jpeg` (2048×2048), made by Fabio. The other files belong to the earlier icon with the grass block: `fabrica-logo.html` draws it (the render command is at the top of the file), `fabrica.bbmodel` is its 3D scene for Blockbench with the plugin Minecraft Title Generator; `fabrica_bbmodel.py` generates it |
 | `curseforge/` | The page of the CurseForge project, which is called "Fabrica: Protocol 4718" because "Fabrica" was taken: `overview.md` is the text for the Description tab, `fabrica-logo.png` the logo. In the game and in the zip the pack is still "Fabrica" |
 | `build.gradle` | The tasks `syncModpack` and `exportModpack` |
 
 The playground instance is the CurseForge instance that `playground_mods_dir` in `local.properties` points to.
-Its `config`, `defaultconfigs` and `kubejs` folders are links (Windows: junctions, macOS: symlinks) to `overrides/`, so changes made in the game
-(quest book editor, KubeJS, configs) land directly in the repository.
+Its `config`, `defaultconfigs`, `kubejs` and `ldlib2` folders are links (Windows: junctions, macOS: symlinks) to `overrides/`, so changes made in the game
+(quest book editor, KubeJS, configs, machine editor) land directly in the repository.
 
 ## Adding, updating or removing a mod
 
@@ -22,6 +22,16 @@ Its `config`, `defaultconfigs` and `kubejs` folders are links (Windows: junction
 2. Run `./gradlew syncModpack` in the repository root. It reads `minecraftinstance.json` of the instance and writes
    `manifest.json` and `modlist.md`.
 3. Commit both files.
+
+## Machines
+
+`overrides/ldlib2/assets` holds the Multiblocked2 definitions of Fab Core's machines: multiblocks (`.mb`), hatches (`.sm`), Create
+inputs (`.cm`), recipe types (`.rt`) and the predicates and renderers they use. Without this folder the game knows neither the
+machines nor their recipes, and a world opened without it loses the machines placed in it. The Vending Machine and the Orbital Anchor
+are in the jar of Fab Core and the Managed Greenhouse in the jar of Fab Crops. They must not be here too, because a definition in this
+folder wins over the one in a jar.
+
+WorldEdit and WE Assist are only tools for testing: switch them off in the CurseForge app before `syncModpack`.
 
 ## Main menu, loading screens and pause menu
 
@@ -181,7 +191,7 @@ gives it on the first login. The books that other mods hand out are off and stay
 | Alex's Mobs: Animal Dictionary | `giveBookOnStartup` in `config/alexsmobs-common.toml` |
 | Ars Nouveau: Worn Notebook | `spawnBook` in `config/ars_nouveau-common.toml` |
 | Forgeweave: Materials and You | `spawnWithBook` in `config/forgeweave/general-server.toml` |
-| Starcatcher: Starcatcher's Guide | `give_guide` in `config/starcatcher-server.toml` |
+| Starcatcher: Starcatcher's Guide | `give_guide` under `[first_join]` in `config/starcatcher-server.toml` |
 | Remnants: Roguelite Dungeons: Archivist's Journal | no setting: `starting_book.js`; its recipe is in `kubejs/server_scripts/starting_book.js` |
 
 After adding a mod, check the inventory in a new world.
@@ -270,12 +280,12 @@ Windows (PowerShell, junctions):
 
 ```powershell
 $cf = 'C:\path\to\curseforge\Instances\<instance>'
-foreach ($d in 'config','defaultconfigs','kubejs') { Rename-Item "$cf\$d" "$d.bak"; New-Item -ItemType Junction -Path "$cf\$d" -Target "$PWD\modpack\overrides\$d" }
+foreach ($d in 'config','defaultconfigs','kubejs','ldlib2') { Rename-Item "$cf\$d" "$d.bak"; New-Item -ItemType Junction -Path "$cf\$d" -Target "$PWD\modpack\overrides\$d" }
 ```
 
 macOS (symlinks):
 
 ```bash
 cf="$HOME/Documents/curseforge/minecraft/Instances/<instance>"
-for d in config defaultconfigs kubejs; do [ -e "$cf/$d" ] && mv "$cf/$d" "$cf/$d.bak"; ln -s "$PWD/modpack/overrides/$d" "$cf/$d"; done
+for d in config defaultconfigs kubejs ldlib2; do [ -e "$cf/$d" ] && mv "$cf/$d" "$cf/$d.bak"; ln -s "$PWD/modpack/overrides/$d" "$cf/$d"; done
 ```

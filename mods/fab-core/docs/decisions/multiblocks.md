@@ -5,7 +5,7 @@ Multiblocks are made with Multiblocked2 (MBD2): structure and logic in its in-ga
 ## Principles
 
 - They complement MDG: fill gaps in its chains instead of repeating its machines, and look like MDG and Mekanism (grey casings, colour only for function, the same port colours). Models and textures are our own.
-- A new multiblock is first finished in the playground instance and only then moved into Fab Core. A definition in the instance wins over the one in the jar. Most definitions are still only in the instance.
+- A new multiblock is first finished in the playground instance and only then moved into Fab Core. A definition in the instance wins over the one in the jar. Most definitions are in the instance's `ldlib2` folder, which is a link to `modpack/overrides/ldlib2`, so they are in the repository and in the exported pack.
 - **From stage 4 on** formed machines keep their blocks visible, with no formed model: machines should be able to share walls and take hatches freely, which one model per controller cannot show. The look comes from the structure, the controller's front and effects.
 - **Stages 1–3** keep GeckoLib models, share no walls and get no hatches.
 - So that machines do not look alike, patterns mix casings with other blocks, also of other mods. There are no functional building blocks for now; which blocks is chosen per machine.

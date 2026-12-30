@@ -82,6 +82,10 @@ tasks.register('exportModpack', Zip) {
         into 'overrides'
         // the EMI search history, and which shader is on: personal, and also in .gitignore
         exclude 'config/emisearchplus-history.json', 'config/iris.properties'
+        // written by the game, also in .gitignore
+        exclude 'config/**/*.bak', 'config/mallard_guard/.state.json'
+        // WorldEdit is only a tool for testing the pack
+        exclude 'config/worldedit/**', 'config/weassist.json*'
     }
     ownMods.each { mod -> from(mod.tasks.named('jar')) { into 'overrides/mods' } }
 }
