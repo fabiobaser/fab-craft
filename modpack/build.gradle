@@ -21,6 +21,14 @@ def packAuthor = property('modpack_author') as String
 def manifestFile = file('manifest.json')
 def modlistFile = file('modlist.md')
 
+// Our own mods: every project in mods/.
+def ownMods = rootProject.subprojects.findAll { it.projectDir.parentFile == rootProject.file('mods') }
+ownMods.each { evaluationDependsOn(it.path) }
+
+// The export adds our own mods as jars until CurseForge has approved all of them. Until then syncModpack leaves out those the
+// CurseForge app already knows, or they would be in the pack twice.
+def ownProjectIds = ownMods.collect { it.findProperty('curseforge_project_id') as String }.findAll().toSet()
+
 tasks.register('syncModpack') {
     group = 'modpack'
     description = 'Writes the mods of the playground instance to modpack/manifest.json and modpack/modlist.md.'
@@ -32,7 +40,9 @@ tasks.register('syncModpack') {
         def instance = new JsonSlurper().parse(instanceFile, 'UTF-8')
         // The CurseForge app lists jars it does not know, such as our own mods, with the project ID -1. Mods switched off
         // in the app are not part of the modpack.
-        def addons = instance.installedAddons.findAll { it.addonID > 0 && it.isEnabled != false }.sort { it.name.toLowerCase() }
+        def addons = instance.installedAddons.findAll {
+            it.addonID > 0 && it.isEnabled != false && !(it.addonID.toString() in ownProjectIds)
+        }.sort { it.name.toLowerCase() }
         def manifest = [
                 minecraft      : [version: instance.gameVersion, modLoaders: [[id: instance.baseModLoader.name, primary: true]]],
                 manifestType   : 'minecraftModpack',
@@ -52,10 +62,6 @@ tasks.register('syncModpack') {
         logger.lifecycle("${addons.size()} mods written to ${manifestFile}")
     }
 }
-
-// Our own mods: every project in mods/.
-def ownMods = rootProject.subprojects.findAll { it.projectDir.parentFile == rootProject.file('mods') }
-ownMods.each { evaluationDependsOn(it.path) }
 
 // The picture of the profile in the CurseForge app. The app's own export stores it the same way: the file in profileImage/ and
 // its path as "image" in manifest.json.
