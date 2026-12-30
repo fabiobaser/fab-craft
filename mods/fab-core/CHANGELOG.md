@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.45.2 (2026-12-30)
+
 - First release on CurseForge
 - Materials, casings, components, circuits and wafers for technical recipes
 - Metalworking Bench, Machine Projector, Vending Machine and Orbital Anchor

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.31.0 (2026-12-30)
+
 - First release on CurseForge
 - Crop sticks, and crops with genomes that can be bred, crossed and improved
 - Soil with moisture and nutrients, weeds and mulch
