@@ -18,6 +18,10 @@ config="${mod_id}.corequests.mixins.json"
 [[mixins]]
 config="${mod_id}.ultimineaddition.mixins.json"
 
+# Minecraft itself: leaving a world no longer hangs at "Saving worlds".
+[[mixins]]
+config="${mod_id}.minecraft.mixins.json"
+
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
