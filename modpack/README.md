@@ -23,6 +23,8 @@ Its `config`, `defaultconfigs`, `kubejs` and `ldlib2` folders are links (Windows
    `manifest.json` and `modlist.md`.
 3. Commit both files.
 
+In Claude Code, `/fab-craft:sync-instance` does steps 2 and 3 and also commits what changed in the linked folders.
+
 ## Machines
 
 `overrides/ldlib2/assets` holds the Multiblocked2 definitions of Fab Core's machines: multiblocks (`.mb`), hatches (`.sm`), Create
@@ -253,7 +255,7 @@ but gear comes from Forgeweave and metals from the machines.
 
 ## A version for the players
 
-In Claude Code, `/publish-modpack` (optionally `patch`, `minor`, `major` or a version) does all of this.
+In Claude Code, `/fab-craft:publish-modpack` (optionally `patch`, `minor`, `major` or a version) does all of this.
 
 1. Raise `modpack_version` in `gradle.properties`, commit and push.
 2. Tag the commit `modpack-v<version>` and push the tag:

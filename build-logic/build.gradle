@@ -10,6 +10,8 @@ repositories {
 dependencies {
     // ModDevGradle, used by all mods through "fabmods.neoforge-mod".
     implementation 'net.neoforged.moddev:net.neoforged.moddev.gradle.plugin:2.0.150'
+    // Uploads the mods to CurseForge (publishCurseforge).
+    implementation 'me.modmuss50:mod-publish-plugin:2.2.1'
 
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'

@@ -1,0 +1,89 @@
+# Releases our mods on CurseForge.
+# - Push to main: every mod whose mod_version has a section in its CHANGELOG.md but no tag "<folder>-v<version>" yet is built,
+#   uploaded with that section as the changelog, and tagged. Everything else is left alone, so a failed run can be run again.
+# - Run by hand (Actions > Mods > Run workflow): the same; with "dry run" it builds all mods and prints what it would upload.
+# Needs the repository secret CURSEFORGE_TOKEN (https://authors.curseforge.com > API Tokens).
+name: Mods
+
+on:
+  push:
+    branches: [main]
+    paths: ['mods/*/CHANGELOG.md', 'mods/*/gradle.properties']
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Dry run (upload nothing)
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-mods
+
+env:
+  DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # all tags
+
+      - name: Find the mods to release
+        id: mods
+        run: |
+          if [ "$DRY_RUN" = true ]; then all=--all; fi
+          mods=$(python3 .github/scripts/mod_releases.py $all)
+          echo "To release: ${mods:-nothing}"
+          echo "mods=$(echo $mods)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v4
+        if: steps.mods.outputs.mods
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+        if: steps.mods.outputs.mods
+
+      # All of them before the first upload, so a broken mod stops the whole release.
+      - name: Build
+        if: steps.mods.outputs.mods
+        env:
+          MODS: ${{ steps.mods.outputs.mods }}
+        run: |
+          for mod in $MODS; do tasks="$tasks :$mod:build"; done
+          ./gradlew $tasks
+
+      - name: Upload to CurseForge and tag
+        if: steps.mods.outputs.mods
+        env:
+          MODS: ${{ steps.mods.outputs.mods }}
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: |
+          if [ "$DRY_RUN" = true ]; then
+            for mod in $MODS; do ./gradlew ":$mod:publishCurseforge" -Pdry_run; done
+            exit 0
+          fi
+          if [ -z "$CURSEFORGE_TOKEN" ]; then
+            echo "::error::The repository secret CURSEFORGE_TOKEN is missing"
+            exit 1
+          fi
+          for mod in $MODS; do
+            version=$(grep '^mod_version=' "mods/$mod/gradle.properties" | cut -d= -f2 | tr -d '\r')
+            ./gradlew ":$mod:publishCurseforge"
+            git tag "$mod-v$version"
+            # If only this fails, push the tag by hand: without it the next run uploads the same version again.
+            git push origin "$mod-v$version"
+            echo "- $mod $version" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: steps.mods.outputs.mods
+        with:
+          name: mods
+          path: mods/*/build/libs/*.jar

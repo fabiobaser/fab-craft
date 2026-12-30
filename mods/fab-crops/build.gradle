@@ -42,3 +42,11 @@ def mysticalAgriculture = tasks.register('generateMysticalAgriculture', dev.fabm
 }
 sourceSets.main.resources.srcDir mysticalAgriculture
 neoForge.ideSyncTask mysticalAgriculture
+
+// The relations of the file on CurseForge, by the project's name in its address. Keep them in step with neoforge.mods.toml.
+publishMods {
+    curseforge {
+        requires project(':fab-core').property('curseforge_slug') as String, 'multiblocked2', 'ldlib'
+        optional 'emi', 'jade', 'guideme', 'mystical-agriculture', 'farmers-delight'
+    }
+}

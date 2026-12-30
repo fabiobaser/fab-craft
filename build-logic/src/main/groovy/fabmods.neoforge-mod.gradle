@@ -12,11 +12,14 @@
 // - "gradlew :<mod>:deploy" copies the jar into playground_mods_dir from local.properties in the repository root.
 // - Multiblocked2 content is in src/main/mbd2, one folder per machine or recipe type; "gradlew :<mod>:importMultiblocks"
 //   brings the definitions with an ID in the mod's namespace from the playground instance there.
+// - "gradlew :<mod>:publishCurseforge" uploads the jar to CurseForge, with the section of CHANGELOG.md for mod_version.
+//   Only the GitHub Action "Mods" runs it; add -Pdry_run to see what it would upload.
 
 plugins {
     id 'java-library'
     id 'idea'
     id 'net.neoforged.moddev'
+    id 'me.modmuss50.mod-publish-plugin'
 }
 
 def modId = project.property('mod_id') as String
@@ -239,4 +242,56 @@ tasks.register('importMultiblocks', dev.fabmods.build.ImportMbd2Task) {
     instanceAssets = file("${playgroundDir}/ldlib2/assets")
     modAssets = mbd2Dir
     namespace = modId
+}
+
+// "gradlew :<mod>:publishCurseforge" uploads the jar to the CurseForge project curseforge_project_id. The mods it needs or works
+// with are the dependencies in the mod's own build.gradle. "-Pdry_run" uploads nothing and prints what it would upload; it needs
+// neither token nor project ID and shows the section "Unreleased" if mod_version has no section yet.
+def modVersion = project.property('mod_version') as String
+def dryRunRequested = project.hasProperty('dry_run')
+def curseforgeProjectId = (project.findProperty('curseforge_project_id') ?: '') as String
+
+// The text below "## <version>" in the changelog, up to the next heading of that level; null if there is none.
+def changelogSection = { String text, String version ->
+    def lines = text.readLines()
+    def start = lines.findIndexOf { it ==~ /## \Q${version}\E(\s.*)?/ }
+    if (start < 0) {
+        return null
+    }
+    def section = lines.drop(start + 1).takeWhile { !it.startsWith('## ') }.join('\n').trim()
+    return section ?: null
+}
+
+publishMods {
+    dryRun = dryRunRequested
+    file = tasks.named('jar', Jar).flatMap { it.archiveFile }
+    version = modVersion
+    displayName = "${project.property('mod_name')} ${modVersion}"
+    // CurseForge shows a project in its app only once it has a file of the type "Release".
+    type = STABLE
+    modLoaders.add('neoforge')
+    changelog = providers.fileContents(layout.projectDirectory.file('CHANGELOG.md')).asText.map { text ->
+        def section = changelogSection(text, modVersion)
+        if (section == null && dryRunRequested) {
+            section = changelogSection(text, 'Unreleased') ?: '(nothing under "Unreleased")'
+        }
+        if (section == null) {
+            throw new GradleException("CHANGELOG.md of ${modId} has no text for version ${modVersion}")
+        }
+        return section
+    }
+
+    curseforge {
+        accessToken = providers.environmentVariable('CURSEFORGE_TOKEN')
+        projectId = providers.provider {
+            if (!curseforgeProjectId && !dryRunRequested) {
+                throw new GradleException("Set curseforge_project_id in the gradle.properties of ${modId}")
+            }
+            return curseforgeProjectId ?: 'not set'
+        }
+        minecraftVersions.add(project.property('minecraft_version') as String)
+        javaVersions.add(JavaVersion.VERSION_21)
+        client = true
+        server = true
+    }
 }

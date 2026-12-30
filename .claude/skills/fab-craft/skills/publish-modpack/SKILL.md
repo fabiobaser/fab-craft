@@ -18,6 +18,7 @@ Invoking this skill is the user's go-ahead to commit on `main`, push, and push t
    what they are) or should stay out (then stop: a tag must not miss or include work by accident). Changes under
    `modpack/overrides/` come from playing in the instance (configs, quests, KubeJS); look at the diff before you say what they are,
    and leave out files that only a client setting changed (window size, sodium options) unless the user wants them.
+   The skill `sync-instance` says how to sort them.
 
 2. **Sync the mod list.** Run `./gradlew syncModpack`. If `modpack/manifest.json` or `modpack/modlist.md` changed, tell the user
    which mods were added, removed or updated (from the diff of `modlist.md`).
@@ -27,9 +28,10 @@ Invoking this skill is the user's go-ahead to commit on `main`, push, and push t
    Without one, propose a patch raise; minor if mods were added or removed. If the version already exists as a tag, raise it
    anyway (the tag would be rejected). Ask only if the choice is unclear.
 
-4. **Check our mods.** `exportModpack` builds Fab Core and Fab Crops from the current source. For each mod, look at
+4. **Check our mods.** `exportModpack` builds all mods in `mods/` from the current source. For each mod, look at
    `git log <last tag>..HEAD --oneline -- mods/<mod>` and `git diff <last tag> -- mods/<mod>/gradle.properties`. If a mod changed
-   since the last modpack version but its `mod_version` did not, tell the user; it is their call to raise it.
+   since the last modpack version but its `mod_version` did not, tell the user; it is their call to raise it. This does not release the mods
+   on CurseForge; that is the skill `release-mods`.
 
 5. **Commit and push.** Set `modpack_version` in `modpack/gradle.properties`, commit it together with the synced files as
    `Modpack <version>` (with a short list of what changed in the body, and the Co-Authored-By line), then `git push origin main`.

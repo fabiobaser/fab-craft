@@ -20,7 +20,20 @@ The modpack is in [modpack](modpack): a CurseForge profile. `manifest.json` list
 
 - The **playground instance** is the CurseForge instance that `playground_mods_dir` points to. Its `config`, `defaultconfigs`, `kubejs` and `ldlib2` folders are links (Windows: junctions, macOS: symlinks) to `modpack/overrides/`, so changes there are changes in the repository.
 - Mods of the pack are added, updated and removed in the CurseForge app, in the playground instance. Then `./gradlew syncModpack` writes `modpack/manifest.json` and `modpack/modlist.md`; commit both.
-- `./gradlew exportModpack` builds our mods and the profile zip with them in `overrides/mods/`. A tag `modpack-v<version>` (matching `modpack_version` in `modpack/gradle.properties`) makes the GitHub Action `.github/workflows/modpack.yml` build it and attach it to a GitHub Release. The skill `publish-modpack` (`.claude/skills/publish-modpack`) does the whole release: sync, raise the version, commit, push, tag, watch the Action.
+- `./gradlew exportModpack` builds our mods and the profile zip with them in `overrides/mods/`. A tag `modpack-v<version>` (matching `modpack_version` in `modpack/gradle.properties`) makes the GitHub Action `.github/workflows/modpack.yml` build it and attach it to a GitHub Release. The skill `publish-modpack` does the whole release: sync, raise the version, commit, push, tag, watch the Action.
+- Changes the user made in the instance (mods, configs, quests, machines) come into the repository with the skill `sync-instance`.
+
+## Releases of the mods
+
+A mod is released on CurseForge only when the user says so, with the skill `release-mods`. Raising `mod_version` for the playground releases nothing.
+
+- `mods/<mod>/CHANGELOG.md` is the text players read on CurseForge. When a change is something players or pack authors notice, add a line under `## Unreleased` in the same commit. No docs, tests or refactoring.
+- A section `## <version>` in it is the signal for the GitHub Action `.github/workflows/mods.yml`: on a push to `main` it builds and uploads every mod whose `mod_version` has a section but no tag `<mod>-v<version>`, and sets the tag. So never add such a section outside a release.
+- The upload is set up in `fabmods.neoforge-mod.gradle`; the relations (required and optional mods) are at the end of each mod's `build.gradle`. Change them together with `neoforge.mods.toml`.
+
+## Claude Code plugin
+
+The skills for releases are the plugin `fab-craft` in `.claude/skills/fab-craft`. Claude Code loads it by itself in a session started in the repository root: `/fab-craft:sync-instance`, `/fab-craft:release-mods`, `/fab-craft:publish-modpack`.
 
 ## Wiki
 
@@ -41,12 +54,12 @@ All mods share one Gradle build:
 - `gradle.properties`: Gradle settings and the versions all mods share (Minecraft, NeoForge, Parchment, other mods of the modpack)
 - `build-logic/src/main/groovy/fabmods.neoforge-mod.gradle`: the shared setup (ModDevGradle, runs, `neoforge.mods.toml` template, game tests left out of the jar, `deploy`). Change things that apply to every mod here, not in a mod's `build.gradle`.
 - `build-logic/src/main/java/dev/fabmods/build`: Java code for build tasks, such as the import of Multiblocked2 machines. Its unit tests run with `./gradlew -p build-logic test`.
-- `mods/<mod>/gradle.properties`: `mod_id`, `mod_name`, `mod_version`, `mod_group_id`
+- `mods/<mod>/gradle.properties`: `mod_id`, `mod_name`, `mod_version`, `mod_group_id`, and the CurseForge project
 - `mods/<mod>/build.gradle`: applies `fabmods.neoforge-mod` and adds the mod's own dependencies
 
 ### Adding a mod
 
-1. Create `mods/<folder>/` with `build.gradle` (`plugins { id 'fabmods.neoforge-mod' }`), `gradle.properties` and `src/main/templates/META-INF/neoforge.mods.toml`.
+1. Create `mods/<folder>/` with `build.gradle` (`plugins { id 'fabmods.neoforge-mod' }`), `gradle.properties`, `CHANGELOG.md` and `src/main/templates/META-INF/neoforge.mods.toml`.
 2. Put game tests in the package `<mod_group_id>.gametest`.
 3. Add `include '<folder>'` to `settings.gradle` and a row to the table above.
 
@@ -77,6 +90,7 @@ Run them in the repository root; `<mod>` is the folder name in `mods/`, for exam
 | `./gradlew syncModpack` | Write the mods of the playground instance to `modpack/manifest.json` and `modpack/modlist.md` |
 | `./gradlew exportModpack` | Build the CurseForge profile zip of the modpack in `modpack/build/modpack/` |
 | `./gradlew build` | Build all mods |
+| `./gradlew :<mod>:publishCurseforge -Pdry_run` | Print what a release of the mod would upload to CurseForge; without `-Pdry_run` only the GitHub Action runs it |
 
 `deploy` needs the file `local.properties` in the repository root, which is not in version control:
 

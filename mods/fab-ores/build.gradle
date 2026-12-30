@@ -22,3 +22,10 @@ dependencies {
         localRuntime "curse.maven:journeymap-32274:${journeymap_curse_file}"
     }
 }
+
+// The relations of the file on CurseForge, by the project's name in its address. Keep them in step with neoforge.mods.toml.
+publishMods {
+    curseforge {
+        optional project(':fab-core').property('curseforge_slug') as String, 'journeymap', 'emi'
+    }
+}

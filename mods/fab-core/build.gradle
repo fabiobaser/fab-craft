@@ -74,3 +74,11 @@ tasks.named('test', Test).configure {
 }
 
 // Multiblocked2 content (src/main/mbd2, importMultiblocks) is set up by the shared plugin fabmods.neoforge-mod.
+
+// The relations of the file on CurseForge, by the project's name in its address. Keep them in step with neoforge.mods.toml.
+publishMods {
+    curseforge {
+        requires 'multiblocked2', 'ldlib', 'geckolib', 'applied-energistics-2', 'mekanism', 'applied-mekanistics'
+        optional 'create', 'mekanism-diesel-generator', 'ftb-materials', 'ftb-economy', 'core-rpg-quests-engine', 'emi', 'guideme'
+    }
+}
