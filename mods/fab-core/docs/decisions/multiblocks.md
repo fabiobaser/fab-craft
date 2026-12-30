@@ -21,7 +21,8 @@ Mockup: [design/machine-ui](../design/machine-ui/README.md). One layout and one 
 - Side panels: Hatches, Void, Redstone on the right; Rotation above Energy on the left.
 - Void mode per kind (items, fluids, chemicals), recipe lock, power switch.
 - Inputs stay in the hatches; the controller does not pull them in. A shared hatch then keeps feeding every machine, the controller's slots cannot fill with items no recipe wants, and each hatch adds capacity. Only energy is pulled in, for the energy bar.
-- **Planned:** a thin band in the type colour on top of each tank.
+- **Planned:** a look of its own instead of the vanilla one ([mockup](../design/machine-ui/mockup_dark_frame.png), still being refined): a dark metal frame, light strips at the top and bottom, and the progress as a ring that lines from the inputs lead into and lines to the outputs leave. The ring makes the process clearer; it takes the place of the text without an arrow.
+- **Open (Claude's choices in the mockup):** the light strips show the status (orange works, red no power, dark idle), one line for each kind of input, a line in the type colour on slots and tanks, one width for all machines.
 - **Open (Claude's choices):** the four redstone modes of Mekanism; power switch and redstone must both allow work; Void destroys only what does not fit; a pulse allows one recipe; "max" in the Rotation panel is Create's maximum speed and the network's capacity; the lock needs a running recipe.
 - **Open:** a Structure tab ("missing blocks") would never show anything, since the screen opens only while formed; highlighting a hatch in the world from its row; JSON defaults for the settings; whether hatch screens use the stylesheet.
 - **Not tried in game:** the effects of void, redstone and lock on a running machine; the Rotation tab and its su values.
