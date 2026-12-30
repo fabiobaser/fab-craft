@@ -14,7 +14,9 @@ Invoking this skill is the user's go-ahead to commit on `main` and push. Talk to
 
 ## Steps
 
-1. **Compare.** For each of the four folders `git diff --no-index --stat --ignore-cr-at-eol modpack/overrides/<folder> "<instance>/<folder>"`.
+1. **Compare.** `fab status` lists the differences with the side that changed, and `fab diff <name>` shows the lines (see "`fab`" in `CLAUDE.md`).
+   Candidates are under "Not in repo" and "Changed on both sides"; what is under "Missing in instance" stays out.
+   Without `fab`, for each of the four folders `git diff --no-index --stat --ignore-cr-at-eol modpack/overrides/<folder> "<instance>/<folder>"`.
    A difference has two possible reasons, and they need opposite answers:
    - The user or the game changed it in the instance: a candidate for the repository.
    - The repository changed and the instance was not updated yet: leave it, "Update instance" in the launcher brings it over. Look at
@@ -33,7 +35,9 @@ Invoking this skill is the user's go-ahead to commit on `main` and push. Talk to
    - a book on the first login, a new screen button or key conflicts: section "Starting book"
    - runs on a server? Client-only mods must be told to the user, because the pack is also played on a dedicated server
 
-4. **Sort the changes** of step 1, copy what belongs into the repository to `modpack/overrides/`, and check it with `git diff`. If a file already
+4. **Sort the changes** of step 1, copy what belongs into the repository to `modpack/overrides/`, and check it with `git diff`. Files that go in
+   as they are can also be committed with `fab save <name ...> -m "Modpack: ..." --yes`, one call per topic: this skill is the user's yes to
+   that, but not to a side of a conflict, and not to `fab update` or `fab undo`. If a file already
    has uncommitted changes there, they are from someone else: ask before you overwrite it.
    - **Meant by the user:** quests (`config/corerpg_quests/`), `kubejs/`, machines (`ldlib2/`), settings that match what they told you.
    - **Follows from a mod:** new or migrated config files of a mod that was added or updated. A migration can reset a value the

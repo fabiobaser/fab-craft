@@ -25,6 +25,27 @@ The modpack is in [modpack](modpack): a CurseForge profile. `manifest.json` list
 - `./gradlew exportModpack` builds our mods and the profile zip with them in `overrides/mods/`. A tag `modpack-v<version>` (matching `modpack_version` in `modpack/gradle.properties`) makes the GitHub Action `.github/workflows/modpack.yml` build it and attach it to a GitHub Release. The skill `publish-modpack` does the whole release: sync, raise the version, commit, push, tag, watch the Action.
 - To have the changes of the instance checked and sorted into commits instead, use the skill `sync-instance`.
 
+### `fab`: the launcher for agents
+
+`fab.exe` is the Workbench without a window. It is `publish/fab.exe` in the checkout of `fab-launcher` next to this one (`../fab-launcher/publish/fab.exe`); it knows the instance and the repository from the launcher. If it is missing, the user has no launcher checkout on this computer: go on without it.
+
+| Command | Purpose |
+|---|---|
+| `fab status` | What differs and which side changed it, the versions of our mods, whether Minecraft runs |
+| `fab diff [name or folder ...]` | The changed lines |
+| `fab mods [text]`, `fab releases`, `fab backups` | The mods of the instance, what is not released, the updates so far |
+| `fab logs --errors`, `fab crash` | Errors of the last start; the newest crash report with the suspected mods |
+| `fab update [name ...]`, `fab undo` | Bring the last commit into the instance with a backup, or take the last update back |
+| `fab save <name ...> -m "Modpack: ..."` | Commit changes of the instance, and nothing else |
+| `fab export` | Build the CurseForge zip of the last commit |
+
+- Look as often as you like, for example `fab crash` before you ask the user what happened. `--json` gives stable fields. Exit codes: 0 done, 1 error, 2 wrong command line, 3 `status` or `diff` found differences (no failure), 4 refused and nothing written.
+- `update`, `undo`, `save` and `export` only say what they would do, until `--yes` is there. **Use `--yes` with `update`, `undo` or `save` only if the user asked for it in this task.** Otherwise show the preview and leave the click to them. A yes in an earlier task does not count.
+- A conflict needs its exact name and the side (`--take-repo`, `--take-instance`). The side is the user's decision.
+- When it refuses (exit code 4), someone protects something: the game runs, another one writes, or the checkout has other changes. Tell the user; do not copy the files yourself instead.
+- `update` builds our mods, which can take minutes: run it in the background.
+- Push and release are not in `fab`: the user does them in the launcher, or invokes the skill for it.
+
 ## Releases of the mods
 
 A mod is released on CurseForge only when the user says so, with the skill `release-mods`. Raising `mod_version` for the playground releases nothing.
