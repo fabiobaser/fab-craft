@@ -9,13 +9,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * The rotation panel of a machine screen, for machines that take Create rotation: a tab on the left, above the energy
- * tab, with the speed and the stress of the network against their maximum, and a graph of the speed over the last 30
- * seconds, 2 or 10 minutes (the same graph as the energy tab's).
+ * The Rotation view of a machine screen, for machines that take Create rotation: the speed and the stress of the network against their maximum, and a graph of the speed over the last 30
+ * seconds, 2 or 10 minutes (the same graph as in the Energy view).
  * <p>
  * The values come from the machine's custom data, where {@code compat/create/KineticColumns} stores them while the
  * machine is formed: the speed ({@link RepeatedColumns#RPM}), the stress and capacity of the network it is on
@@ -64,17 +62,18 @@ public final class MachineRotation {
         return tag;
     }
 
-    /** Adds the rotation tab (left, above the energy tab) to the screen of a machine that takes rotation. */
+    /** Adds the Rotation tab to the screen of a machine that takes rotation. */
     static void add(UIElement root, MBDMachine machine) {
         if (!takesRotation(machine)) {
             return;
         }
-        MachineEnergy.graphTab(root, "fabcore:rotation_tab", "fabcore.machine.tab.rotation", "fab-rotation-handle",
-                "fab-rotation-panel", "fab-rotation-bar", () -> data(machine), List.of(
-                        (tag, values) -> Component.translatable("fabcore.machine.rotation.speed", tag.getInt("current"),
-                                tag.getInt(MAX_RPM)),
-                        (tag, values) -> Component.translatable("fabcore.machine.rotation.stress",
-                                MachineEnergy.fe(Math.round(tag.getFloat(STRESS))), MachineEnergy.fe(Math.round(tag.getFloat(CAPACITY))))),
-                tag -> Component.translatable("fabcore.machine.rotation.speed", tag.getInt("current"), tag.getInt(MAX_RPM)));
+        MachineEnergy.graphView(root, "fabcore:rotation_tab", "fabcore.machine.tab.rotation", "fab-type-rotation", () -> data(machine), List.of(
+                new MachineEnergy.Stat("fabcore.machine.rotation.speed", "RPM",
+                        (tag, values) -> tag.getInt("current") + " / " + tag.getInt(MAX_RPM),
+                        tag -> (double) tag.getInt("current") / Math.max(1, tag.getInt(MAX_RPM))),
+                new MachineEnergy.Stat("fabcore.machine.rotation.stress", "su",
+                        (tag, values) -> MachineEnergy.fe(Math.round(tag.getFloat(STRESS))) + " / " + MachineEnergy.fe(Math.round(tag.getFloat(CAPACITY))),
+                        tag -> tag.getFloat(STRESS) / Math.max(1, tag.getFloat(CAPACITY)))),
+                null, "fabcore.machine.rotation.graph");
     }
 }

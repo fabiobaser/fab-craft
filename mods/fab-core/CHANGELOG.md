@@ -3,6 +3,8 @@
 ## Unreleased
 
 - The Fab Core Guide has its own icon
+- Machine screens have a new look: a dark metal frame with lights for the status, and a ring with pipes that shows the process
+- Hatches, Void, Redstone, Rotation and Energy are now tabs that change the whole machine screen; the hatch cards show what is inside, and the Energy tab explains overclocking
 
 ## 0.45.2 (2026-12-30)
 

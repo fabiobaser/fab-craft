@@ -30,7 +30,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
@@ -214,6 +216,44 @@ public final class Overclocking {
             return Component.translatable("fabcore.machine.overclock.no_power");
         }
         return Component.translatable("fabcore.machine.overclock", number(speed), number(settings.power(speed)));
+    }
+
+    /** The footer of the machine screen says only the speed; the Energy view has the rest ({@link #data}). */
+    static Component chip(MBDMachine machine) {
+        double speed = speed(machine);
+        return speed <= 1 ? Component.empty()
+                : MachineEnergy.takesEnergy(machine) ? Component.translatable("fabcore.machine.overclock.speed", number(speed))
+                : Component.translatable("fabcore.machine.overclock.no_power");
+    }
+
+    /** What the Energy view tells about the machine's circuits: the stack, speed, power, and what makes up the use now. */
+    static CompoundTag data(MBDMachine machine) {
+        CompoundTag tag = new CompoundTag();
+        double speed = speed(machine);
+        if (speed <= 1 || !(machine instanceof MBDMultiblockMachine controller) || machine.getLevel() == null) {
+            return tag;
+        }
+        for (IMultiPart part : controller.getParts()) {
+            if (part instanceof MBDMachine hatch && isHatch(hatch) && hatchSpeed(hatch) == speed) {
+                for (ITrait trait : hatch.getAdditionalTraits()) {
+                    if (trait instanceof ItemSlotCapabilityTrait items && !items.storage.getStackInSlot(0).isEmpty()) {
+                        tag.put("item", items.storage.getStackInSlot(0).save(machine.getLevel().registryAccess()));
+                    }
+                }
+            }
+        }
+        double power = settings.power(speed);
+        int parallel = Math.max(1, RepeatedColumns.running(machine));
+        tag.putString("speed", number(speed));
+        tag.putString("power", number(power));
+        tag.putInt("parallel", parallel);
+        tag.putInt("base", (int) Math.round(MachineEnergy.use(machine) / power / parallel));
+        if (machine.getRecipeLogic().getWaitingReason() != null
+                && machine.getRecipeLogic().getWaitingReason().getContents() instanceof TranslatableContents t
+                && t.getKey().equals(MachinePower.NOT_ENOUGH_STORAGE)) {
+            tag.putString("problem", Component.Serializer.toJson(machine.getRecipeLogic().getWaitingReason(), machine.getLevel().registryAccess()));
+        }
+        return tag;
     }
 
     private static String number(double value) {

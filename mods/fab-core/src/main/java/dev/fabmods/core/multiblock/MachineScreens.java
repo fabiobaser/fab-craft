@@ -39,14 +39,18 @@ import net.neoforged.neoforge.common.NeoForge;
 /**
  * Builds the screen of every Fab Core machine in one layout (designed in {@code docs/design/machine-ui}):
  * <ol>
- *     <li>header: the machine's name and a status lamp (working, idle, waiting, no power, not formed)</li>
+ *     <li>header: the machine's name, a status lamp (working, idle, waiting, no power, not formed) and the power switch;
+ *     the light strips of the frame show the status too</li>
  *     <li>resources: fuel (flame with the fuel slot under it), energy, heat and other bars</li>
  *     <li>inputs: item slots, then tanks</li>
- *     <li>progress: percent and time left as text, no arrow; a click shows the machine's recipes in EMI</li>
+ *     <li>progress: a ring with percent and time left, and pipes from the inputs and to the outputs
+ *     ({@link MachineProcess}); a click shows the machine's recipes in EMI</li>
  *     <li>outputs, like the inputs</li>
- *     <li>info strip: parallel recipes, columns, RPM; only what the machine has</li>
+ *     <li>footer: parallel recipes, columns, overclocking (only what the machine has) and the recipe lock</li>
  *     <li>the player's inventory</li>
  * </ol>
+ * The tabs on the left ({@link MachineTabs}) show another view in place of zones 2 to 7.
+ * <p>
  * The elements carry classes only ({@code fab-machine}, {@code fab-header}, ...); their look is the stylesheet
  * {@value #STYLESHEET}, so a resource pack can restyle every machine at once. The layout replaces the UI of the
  * machine's MBD2 definition when that UI has a progress bar ({@code ui:progress_bar}), so machines without recipes
@@ -112,7 +116,8 @@ public final class MachineScreens {
         UIElement root = element("fab-machine");
         root.addClass("fab-" + machine.getDefinition().id().getPath().replace('_', '-')); // to style one machine
         MachinePanels.State settings = new MachinePanels.State();
-        root.addChild(header(machine, settings));
+        root.addChildren(element("fab-light-top"), element("fab-light-bottom"));
+        root.addChild(header(machine, settings, root));
 
         UIElement resources = element("fab-resources");
         UIElement inputs = element("fab-inputs");
@@ -121,6 +126,10 @@ public final class MachineScreens {
         UIElement outputItems = element("fab-items");
         inputs.addChild(inputItems);
         outputs.addChild(outputItems);
+        Function<MBDMachine, UIElement> own = CENTERS.get(machine.getDefinition().id());
+        UIElement center = own != null ? own.apply(machine) : progress(machine);
+        MachineProcess process = new MachineProcess(machine, center);
+        List<UIElement> chemicals = new ArrayList<>(); // after the fluids, see MachineProcess
 
         UIElement fuelSlot = null;
         if (machine.getRecipeType().isRequireFuelForWorking()) {
@@ -145,6 +154,8 @@ public final class MachineScreens {
             boolean bar = provider.getTraitUILayoutType() == IUIProviderTrait.TraitUILayoutType.BAR;
             if (fuelSlot != null && items && FUEL.equals(trait.getDefinition().getName())) {
                 fuelSlot.addChild(container);
+                container.getChildren().forEach(slot -> unstyle(slot, "background"));
+                process.input(container, MachineProcess.Kind.FUEL);
             } else if (bar || !(trait.getDefinition() instanceof RecipeCapabilityTraitDefinition)) {
                 for (UIElement child : container.getChildren()) {
                     if (child instanceof ProgressBar progress) {
@@ -156,6 +167,7 @@ public final class MachineScreens {
                 boolean output = ((RecipeCapabilityTraitDefinition) trait.getDefinition()).getRecipeHandlerIO() == IO.OUT;
                 if (items) {
                     int count = container.getChildren().size();
+                    container.getChildren().forEach(slot -> unstyle(slot, "background"));
                     (output ? outputItems : inputItems).addChildren(container.getChildren().toArray(UIElement[]::new));
                     if (output) {
                         outputSlots += count;
@@ -164,31 +176,58 @@ public final class MachineScreens {
                     }
                 } else {
                     container.addClass("fab-tanks");
+                    MachineProcess.Kind kind = MachineProcess.Kind.of(trait.getDefinition().getClass().getSimpleName());
                     for (UIElement child : container.getChildren()) {
                         child.addClass("fab-tank");
-                        unstyle(child, "width", "height");
+                        child.addClass(kind.clazz());
+                        unstyle(child, "width", "height", "background", "overlay", "slot-overlay",
+                                "padding-all", "padding-left", "padding-right", "padding-top", "padding-bottom");
+                        if (output) {
+                            process.output(child, kind);
+                        } else {
+                            process.input(child, kind);
+                        }
                     }
-                    (output ? outputs : inputs).addChild(container);
+                    if (kind == MachineProcess.Kind.FLUID) {
+                        (output ? outputs : inputs).addChild(container);
+                    } else {
+                        container.addClass(output ? "fab-output" : "fab-input");
+                        chemicals.add(container);
+                    }
                 }
             }
         }
+        chemicals.forEach(c -> (c.hasClass("fab-output") ? outputs : inputs).addChild(c));
         columns(inputItems, inputSlots);
         columns(outputItems, outputSlots);
+        if (inputSlots > 0) {
+            process.input(inputItems, MachineProcess.Kind.ITEM);
+        }
+        if (outputSlots > 0) {
+            process.output(outputItems, MachineProcess.Kind.ITEM);
+        }
 
         UIElement body = element("fab-body");
+        if (own == null) {
+            body.addChild(process); // first, so the slots and tanks lie over its pipes
+        }
         if (!resources.getChildren().isEmpty()) {
             body.addChild(resources);
         }
-        Function<MBDMachine, UIElement> center = CENTERS.get(machine.getDefinition().id());
-        body.addChildren(inputs, center != null ? center.apply(machine) : progress(machine, settings), outputs);
-        root.addChild(body);
-        root.addChild(info(machine));
-
+        body.addChildren(inputs, center, outputs);
+        UIElement main = element("fab-main");
+        main.addChild(body);
+        UIElement footer = element("fab-footer");
+        footer.addChildren(info(machine), element("fab-spacer"));
+        main.addChildren(footer, element("fab-line"));
         UIElement inventory = element("fab-inventory");
-        inventory.addChild(new Label().setText(Component.translatable("container.inventory")));
         inventory.addChild(new InventorySlots());
-        root.addChild(inventory);
+        main.addChild(inventory);
+        root.addChild(main);
         if (machine instanceof MBDMultiblockMachine controller) {
+            if (own == null) {
+                footer.addChild(MachinePanels.lock(machine, settings));
+            }
             MachineTabs.add(root, controller, settings);
             root.addChild(settings.element(machine));
         }
@@ -196,9 +235,9 @@ public final class MachineScreens {
         MachineEnergy.add(root, machine);
 
         List<Stylesheet> sheets = new ArrayList<>(stylesheets);
-        Stylesheet own = StylesheetManager.INSTANCE.getStylesheet(STYLESHEET);
-        if (own != null) {
-            sheets.add(own);
+        Stylesheet look = StylesheetManager.INSTANCE.getStylesheet(STYLESHEET);
+        if (look != null) {
+            sheets.add(look);
         }
         UI ui = UI.of(root, sheets);
         // initTraitUI finds the trait's elements by their IDs in the UI, so it runs once the UI exists.
@@ -210,7 +249,8 @@ public final class MachineScreens {
         return ui;
     }
 
-    private static UIElement header(MBDMachine machine, MachinePanels.State settings) {
+    /** {@code root} gets the status as a class too, for the light strips. */
+    private static UIElement header(MBDMachine machine, MachinePanels.State settings, UIElement root) {
         UIElement header = element("fab-header");
         header.addChild(new Label().setText(machine.getMachineName()).addClass("fab-title"));
         header.addChild(element("fab-spacer"));
@@ -222,11 +262,13 @@ public final class MachineScreens {
                 .onRemoteSyncReceived(c -> {
                     for (Status s : Status.values()) {
                         status.removeClass(s.name().toLowerCase(Locale.ROOT));
+                        root.removeClass(s.name().toLowerCase(Locale.ROOT));
                     }
                     if (c.getContents() instanceof TranslatableContents t) {
                         for (Status s : Status.values()) {
                             if (s.key().equals(t.getKey())) {
                                 status.addClass(s.name().toLowerCase(Locale.ROOT));
+                                root.addClass(s.name().toLowerCase(Locale.ROOT));
                             }
                         }
                     }
@@ -246,23 +288,26 @@ public final class MachineScreens {
         return header;
     }
 
-    private static UIElement progress(MBDMachine machine, MachinePanels.State settings) {
-        // Only text, no arrow (decided by the user): percent and time left; a click shows the recipes in EMI.
+    /** The texts in the ring of {@link MachineProcess}; a click shows the recipes in EMI, also while the machine is idle. */
+    private static UIElement progress(MBDMachine machine) {
         UIElement progress = element("fab-progress");
-        Label text = new Label();
-        text.setId(PROGRESS_TEXT);
-        text.addClass("fab-progress-text");
-        text.bind(DataBindingBuilder.componentS2C(() -> progressText(machine)).build());
-        text.style(s -> s.tooltips(Component.translatable("fabcore.machine.show_recipes")));
-        text.addEventListener(UIEvents.CLICK, e -> {
+        progress.addClass("fab-ring-text");
+        Label percent = new Label();
+        percent.setId(PROGRESS_TEXT);
+        percent.addClass("fab-progress-text");
+        percent.bind(DataBindingBuilder.componentS2C(() -> progressText(machine)).build());
+        Label time = new Label();
+        time.addClass("fab-time-text");
+        show(time, false);
+        time.bind(DataBindingBuilder.componentS2C(() -> timeText(machine))
+                .onRemoteSyncReceived(c -> show(time, !c.getString().isEmpty())).build());
+        progress.addChildren(percent, time);
+        progress.style(s -> s.tooltips(Component.translatable("fabcore.machine.show_recipes")));
+        progress.addEventListener(UIEvents.CLICK, e -> {
             if (ModList.get().isLoaded("emi")) {
                 dev.fabmods.core.compat.emi.RecipeLookup.show(machine.getRecipeType());
             }
         });
-        progress.addChild(text);
-        if (machine instanceof MBDMultiblockMachine) {
-            progress.addChild(MachinePanels.lock(machine, settings));
-        }
         return progress;
     }
 
@@ -273,7 +318,7 @@ public final class MachineScreens {
         chip(info, shown, () -> RepeatedColumns.parallelText(machine));
         chip(info, shown, () -> machine instanceof MBDMultiblockMachine c && c.isFormed()
                 ? RepeatedColumns.columnsText(machine) : Component.empty());
-        chip(info, shown, () -> Overclocking.text(machine));
+        chip(info, shown, () -> Overclocking.chip(machine));
         return info;
     }
 
@@ -320,20 +365,21 @@ public final class MachineScreens {
         return logic.isWaiting() && logic.getWaitingReason() != null ? logic.getWaitingReason() : Component.empty();
     }
 
-    /** "62% · 3.1 s" while a recipe runs, "0%" while idle; machines that count strokes show only the percent. */
     static Component progressText(MBDMachine machine) {
         RecipeLogic logic = machine.getRecipeLogic();
-        if (!logic.isWorking() && !logic.isWaiting()) {
-            // Also while idle, so there is always something to click to see the machine's recipes.
-            return Component.translatable("fabcore.machine.progress", 0);
-        }
-        int percent = Math.round(logic.getProgressPercent() * 100);
+        boolean runs = logic.isWorking() || logic.isWaiting();
+        return Component.translatable("fabcore.machine.progress", runs ? Math.round(logic.getProgressPercent() * 100) : 0);
+    }
+
+    /** "3.1 s" while a recipe runs; empty while idle and for machines that count strokes. */
+    static Component timeText(MBDMachine machine) {
+        RecipeLogic logic = machine.getRecipeLogic();
         RepeatedColumns.Settings settings = RepeatedColumns.get(machine.getDefinition().id());
-        if (settings != null && settings.strokesPerTurn() > 0) {
-            return Component.translatable("fabcore.machine.progress", percent);
+        if (!logic.isWorking() && !logic.isWaiting() || settings != null && settings.strokesPerTurn() > 0) {
+            return Component.empty();
         }
         float seconds = Math.max(0, logic.getDuration() - logic.getProgress()) / 20f;
-        return Component.translatable("fabcore.machine.progress_time", percent, String.format(Locale.ROOT, "%.1f", seconds));
+        return Component.translatable("fabcore.machine.time", String.format(Locale.ROOT, "%.1f", seconds));
     }
 
     private static String kind(ITrait trait) {
@@ -385,7 +431,7 @@ public final class MachineScreens {
         element.lss("display", shown ? "flex" : "none", StyleOrigin.INLINE);
     }
 
-    private static UIElement element(String clazz) {
+    static UIElement element(String clazz) {
         UIElement element = new UIElement();
         element.addClass(clazz);
         return element;

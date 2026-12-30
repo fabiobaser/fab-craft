@@ -1,9 +1,14 @@
 package dev.fabmods.core.compat.mekanism;
 
+import com.lowdragmc.mbd2.integration.mekanism.ChemicalSlot;
 import dev.fabmods.core.multiblock.Hatches;
+import dev.fabmods.core.multiblock.MachineProcess;
 import dev.fabmods.core.multiblock.MachineTabs;
+import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.chemical.IChemicalHandler;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.capabilities.BlockCapability;
 
@@ -36,11 +41,19 @@ public final class ChemicalContents {
             }
             long amount = 0;
             long capacity = 0;
+            CompoundTag contents = new CompoundTag();
             for (int i = 0; i < chemicals.getChemicalTanks(); i++) {
-                amount += chemicals.getChemicalInTank(i).getAmount();
+                ChemicalStack chemical = chemicals.getChemicalInTank(i);
+                amount += chemical.getAmount();
+                if (!chemical.isEmpty() && contents.isEmpty()) {
+                    contents.putString("name", Component.Serializer.toJson(chemical.getTextComponent(), level.registryAccess()));
+                    contents.putString("sprite", chemical.getChemical().getIcon().toString());
+                    contents.putInt("tint", chemical.getChemicalTint());
+                }
                 capacity += chemicals.getChemicalTankCapacity(i);
             }
-            return new MachineTabs.Amount(amount, capacity, "mB");
+            return new MachineTabs.Amount(amount, capacity, "mB", contents);
         });
+        MachineProcess.addContentCheck(element -> element instanceof ChemicalSlot slot ? !slot.getValue().isEmpty() : null);
     }
 }

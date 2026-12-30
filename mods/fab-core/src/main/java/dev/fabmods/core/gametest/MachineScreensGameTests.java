@@ -59,6 +59,7 @@ public class MachineScreensGameTests {
         helper.assertTrue(ui.selectId("ui:progress_bar").findAny().isEmpty(), "The screen still has a progress arrow");
         helper.assertTrue(ui.getRootElement().select(".fab-inputs .fab-tank").findAny().isPresent(), "The steam tank is not in the inputs zone");
         helper.assertTrue(ui.getRootElement().select(".fab-energy").findAny().isEmpty(), "A machine without FE has an energy bar");
+        helper.assertTrue(ui.getRootElement().select(".fab-body .fab-process").findAny().isPresent(), "The ring and the pipes are missing");
         helper.assertTrue(inside(ui, "fabcore:status", "fab-header"), "The status lamp is not in the header");
         helper.assertTrue(ui.getRootElement().select(".fab-inventory").findAny().isPresent(), "The inventory is missing");
         helper.succeed();
@@ -69,7 +70,7 @@ public class MachineScreensGameTests {
     public static void jawCrusherHasTheHatchesTab(GameTestHelper helper) {
         MBDMachine machine = place(helper, "jaw_crusher");
         UI ui = MachineScreens.create(machine, List.of());
-        helper.assertTrue(inside(ui, "fabcore:hatches_tab", "fab-tabs"), "The Hatches tab is missing");
+        helper.assertTrue(inside(ui, "fabcore:hatches_tab", "fab-nav"), "The Hatches tab is missing");
         helper.assertTrue(MachineTabs.hatches((MBDMultiblockMachine) machine).isEmpty(), "An unformed machine lists hatches");
         helper.succeed();
     }
@@ -85,6 +86,8 @@ public class MachineScreensGameTests {
         MachineTabs.Amount amount = MachineTabs.contents(helper.getLevel(), pos);
         helper.assertTrue(amount != null && amount.amount() == 12 && amount.capacity() == 64L, // one slot
                 "Contents read as " + amount);
+        var shown = amount.contents().getList("items", net.minecraft.nbt.Tag.TAG_COMPOUND);
+        helper.assertTrue(shown.size() == 1 && shown.getCompound(0).getInt("count") == 12, "The view shows " + shown);
         helper.succeed();
     }
 
@@ -96,7 +99,7 @@ public class MachineScreensGameTests {
         MBDMachine machine = place(helper, "rolling_mill");
         UI ui = MachineScreens.create(machine, List.of());
         helper.assertTrue(ui.getRootElement().select(".fab-energy").findAny().isPresent(), "The energy bar is missing");
-        helper.assertTrue(inside(ui, "fabcore:energy_tab", "fab-tabs-left"), "The energy tab is missing");
+        helper.assertTrue(inside(ui, "fabcore:energy_tab", "fab-nav"), "The energy tab is missing");
         helper.assertTrue(MachineEnergy.use(machine) == 0, "An idle machine uses energy");
         helper.succeed();
     }
@@ -130,11 +133,11 @@ public class MachineScreensGameTests {
         MBDMachine machine = place(helper, "jaw_crusher");
         UI ui = MachineScreens.create(machine, List.of());
         helper.assertTrue(ui.getRootElement().select(".fab-header .fab-power").findAny().isPresent(), "The power switch is missing");
-        helper.assertTrue(ui.getRootElement().select(".fab-progress .fab-lock").findAny().isPresent(), "The lock button is missing");
-        helper.assertTrue(inside(ui, "fabcore:void_tab", "fab-tabs"), "The Void tab is missing");
-        helper.assertTrue(inside(ui, "fabcore:redstone_tab", "fab-tabs-bottom"), "The Redstone tab is missing");
-        helper.assertTrue(ui.getRootElement().select(".fab-mode").count() == 4, "The Redstone tab has not four modes");
-        helper.assertTrue(ui.getRootElement().select(".fab-void-row").count() == 3, "The Void tab has not three rows");
+        helper.assertTrue(ui.getRootElement().select(".fab-footer .fab-lock").findAny().isPresent(), "The lock button is missing");
+        helper.assertTrue(inside(ui, "fabcore:void_tab", "fab-nav"), "The Void tab is missing");
+        helper.assertTrue(inside(ui, "fabcore:redstone_tab", "fab-nav"), "The Redstone tab is missing");
+        helper.assertTrue(ui.getRootElement().select(".fab-redstone-row").count() == 4, "The Redstone view has not four modes");
+        helper.assertTrue(ui.getRootElement().select(".fab-void-row").count() == 3, "The Void view has not three rows");
         helper.succeed();
     }
 

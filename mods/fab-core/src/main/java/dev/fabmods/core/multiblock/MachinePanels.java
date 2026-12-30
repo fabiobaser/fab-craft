@@ -16,8 +16,8 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 
 /**
- * The controls of {@link MachineSettings} on a machine screen: the power switch (header), the lock button (progress
- * zone), and the Void and Redstone panels (side tabs on the right). Buttons act on the server
+ * The controls of {@link MachineSettings} on a machine screen: the power switch (header), the lock button (footer), and
+ * the Void and Redstone views ({@link MachineTabs}). Buttons act on the server
  * ({@link Button#setOnServerClick}); the server sends the settings as one tag, which sets the state of every control.
  */
 final class MachinePanels {
@@ -56,13 +56,13 @@ final class MachinePanels {
         button.setOnServerClick(e -> MachineSettings.togglePower(machine));
         state.listen(tag -> {
             boolean off = tag.getBoolean(MachineSettings.OFF);
-            setClass(button, "fab-off", off);
+            MachineTabs.setClass(button, "fab-off", off);
             button.style(s -> s.tooltips(Component.translatable(off ? "fabcore.machine.power.off" : "fabcore.machine.power.on")));
         });
         return button;
     }
 
-    /** The lock button for the progress zone; shown while a recipe runs or the machine is locked. */
+    /** The lock button for the footer; shown while a recipe runs or the machine is locked. */
     static Button lock(MBDMachine machine, State state) {
         Button button = new Button();
         button.noText();
@@ -72,72 +72,74 @@ final class MachinePanels {
         state.listen(tag -> {
             boolean locked = !tag.getString(MachineSettings.LOCK).isEmpty();
             MachineScreens.show(button, locked || tag.getBoolean(MachineSettings.RUNNING));
-            setClass(button, "fab-locked", locked);
+            MachineTabs.setClass(button, "fab-locked", locked);
             button.style(s -> s.tooltips(Component.translatable(locked ? "fabcore.machine.lock.locked" : "fabcore.machine.lock.unlocked")));
         });
         return button;
     }
 
-    /** The Void tab: one switch for each kind of output. */
-    static UIElement voidTab(MBDMachine machine, State state) {
-        Component title = Component.translatable("fabcore.machine.tab.void");
-        UIElement tab = MachineTabs.tab("fabcore:void_tab", title, "fab-void-handle");
-        UIElement panel = tab.getChildren().get(1);
-        panel.addClass("fab-void-panel");
-        panel.addChild(new Label().setText(title).addClass("fab-tab-title"));
+    /** The Void view: one switch for each kind of output. */
+    static void voidView(UIElement root, MBDMachine machine, State state) {
+        UIElement view = MachineTabs.view(root, "fabcore:void_tab", Component.translatable("fabcore.machine.tab.void"));
+        view.addChildren(new Label().setText(Component.translatable("fabcore.machine.void.title")), MachineScreens.element("fab-rule"));
         for (MachineSettings.Void type : MachineSettings.Void.values()) {
-            Button row = new Button();
-            row.noText();
-            row.addClass("fab-void-row");
-            UIElement box = new UIElement();
-            box.addClass("fab-box");
-            UIElement ring = new UIElement();
-            ring.addClass("fab-ring");
-            ring.addClass("fab-type-" + (type == MachineSettings.Void.ITEMS ? "item" : type == MachineSettings.Void.FLUIDS ? "fluid" : "chemical"));
-            row.addChildren(box, ring, new Label().setText(Component.translatable(type.label())));
+            Button row = card("fab-void-row");
+            row.addClass("fab-type-" + (type == MachineSettings.Void.ITEMS ? "item" : type == MachineSettings.Void.FLUIDS ? "fluid" : "chemical"));
+            Label what = new Label();
+            Label value = new Label();
+            value.addClass("fab-switch-text");
+            what.addClass("fab-dim");
+            row.addChildren(MachineScreens.element("fab-stripe"), text(new Label().setText(Component.translatable(type.label())), what),
+                    value, MachineScreens.element("fab-switch"));
             row.setOnServerClick(e -> MachineSettings.toggleVoid(machine, type));
-            state.listen(tag -> setClass(row, "fab-selected", tag.getBoolean(type.key())));
-            panel.addChild(row);
+            state.listen(tag -> {
+                boolean on = tag.getBoolean(type.key());
+                MachineTabs.setClass(row, "fab-selected", on);
+                what.setText(Component.translatable(on ? "fabcore.machine.void.on.hint" : "fabcore.machine.void.off.hint"));
+                value.setText(Component.translatable(on ? "fabcore.machine.void.on" : "fabcore.machine.void.off"));
+            });
+            view.addChild(row);
         }
-        panel.addChild(new Label().setText(Component.translatable("fabcore.machine.void.hint")).addClass("fab-hint"));
-        return tab;
     }
 
-    /** The Redstone tab: the four modes, and what the selected one does. */
-    static UIElement redstoneTab(MBDMachine machine, State state) {
-        Component title = Component.translatable("fabcore.machine.tab.redstone");
-        UIElement tab = MachineTabs.tab("fabcore:redstone_tab", title, "fab-redstone-handle");
-        UIElement panel = tab.getChildren().get(1);
-        panel.addClass("fab-redstone-panel");
-        panel.addChild(new Label().setText(title).addClass("fab-tab-title"));
-        UIElement modes = new UIElement();
-        modes.addClass("fab-modes");
+    /** The Redstone view: the four modes, each with what it does. */
+    static void redstoneView(UIElement root, MBDMachine machine, State state) {
+        UIElement view = MachineTabs.view(root, "fabcore:redstone_tab", Component.translatable("fabcore.machine.tab.redstone"));
+        view.addChildren(new Label().setText(Component.translatable("fabcore.machine.redstone.title")), MachineScreens.element("fab-rule"));
         Map<MachineSettings.Redstone, Button> buttons = new EnumMap<>(MachineSettings.Redstone.class);
         for (MachineSettings.Redstone mode : MachineSettings.Redstone.values()) {
-            Button button = new Button();
-            button.setText(Component.translatable(mode.key()));
-            button.addClass("fab-mode");
+            Button button = card("fab-redstone-row");
+            UIElement lamp = MachineScreens.element("fab-lamp-well");
+            lamp.addChild(MachineScreens.element("fab-lamp"));
+            Label hint = new Label();
+            hint.setText(Component.translatable(mode.key() + ".hint"));
+            hint.addClass("fab-dim");
+            button.addChildren(MachineScreens.element("fab-stripe"), lamp, text(new Label().setText(Component.translatable(mode.key())), hint));
             button.setOnServerClick(e -> MachineSettings.setRedstone(machine, mode));
             buttons.put(mode, button);
-            modes.addChild(button);
+            view.addChild(button);
         }
-        Label hint = new Label();
-        hint.addClass("fab-hint");
         state.listen(tag -> {
             MachineSettings.Redstone[] all = MachineSettings.Redstone.values();
             MachineSettings.Redstone selected = all[Math.floorMod(tag.getInt(MachineSettings.REDSTONE), all.length)];
-            buttons.forEach((m, b) -> setClass(b, "fab-selected", m == selected));
-            hint.setText(Component.translatable(selected.key() + ".hint"));
+            buttons.forEach((m, b) -> MachineTabs.setClass(b, "fab-selected", m == selected));
         });
-        panel.addChildren(modes, hint);
-        return tab;
     }
 
-    private static void setClass(UIElement element, String clazz, boolean on) {
-        if (on) {
-            element.addClass(clazz);
-        } else {
-            element.removeClass(clazz);
-        }
+    /** A wide button that looks like a card. */
+    private static Button card(String clazz) {
+        Button card = new Button();
+        card.noText();
+        card.addClass("fab-card");
+        card.addClass(clazz);
+        return card;
+    }
+
+    /** A name with a line of text below it. */
+    private static UIElement text(UIElement name, UIElement line) {
+        UIElement text = MachineScreens.element("fab-card-text");
+        name.addClass("fab-card-name");
+        text.addChildren(name, line);
+        return text;
     }
 }
