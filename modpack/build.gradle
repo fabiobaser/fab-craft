@@ -57,17 +57,23 @@ tasks.register('syncModpack') {
 def ownMods = rootProject.subprojects.findAll { it.projectDir.parentFile == rootProject.file('mods') }
 ownMods.each { evaluationDependsOn(it.path) }
 
+// The picture of the profile in the CurseForge app. The app's own export stores it the same way: the file in profileImage/ and
+// its path as "image" in manifest.json.
+def profileImageFile = file('curseforge/fabrica-logo.png')
+def profileImagePath = "profileImage/${profileImageFile.name}" as String
+
 def exportManifestDir = layout.buildDirectory.dir('export-manifest')
 def writeExportManifest = tasks.register('writeExportManifest') {
-    description = 'Writes manifest.json with the name and version from modpack/gradle.properties.'
+    description = 'Writes manifest.json with the name and version from modpack/gradle.properties and the profile image.'
     inputs.file(manifestFile)
-    inputs.properties(name: packName, version: packVersion, author: packAuthor)
+    inputs.properties(name: packName, version: packVersion, author: packAuthor, image: profileImagePath)
     outputs.dir(exportManifestDir)
     doLast {
         def manifest = new JsonSlurper().parse(manifestFile, 'UTF-8')
         manifest.name = packName
         manifest.version = packVersion
         manifest.author = packAuthor
+        manifest.image = profileImagePath
         exportManifestDir.get().file('manifest.json').asFile.setText(JsonOutput.prettyPrint(JsonOutput.toJson(manifest)) + '\n', 'UTF-8')
     }
 }
@@ -78,6 +84,7 @@ tasks.register('exportModpack', Zip) {
     archiveFileName = "${packName.replace(' ', '-')}-${packVersion}.zip"
     destinationDirectory = layout.buildDirectory.dir('modpack')
     from(writeExportManifest)
+    from(profileImageFile) { into 'profileImage' }
     from('overrides') {
         into 'overrides'
         // the EMI search history, and which shader is on: personal, and also in .gitignore
