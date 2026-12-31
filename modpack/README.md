@@ -31,6 +31,19 @@ What belongs only to this computer, such as window sizes, can be ignored in the 
 Without the launcher, `./gradlew syncModpack` in the repository root reads `minecraftinstance.json` of the instance and writes both files;
 commit them. In Claude Code, `/fab-craft:sync-instance` checks and sorts all changes of the instance before it commits them.
 
+## Voxy
+
+Voxy draws the land you have explored far beyond the render distance. It is only on the client; a server needs nothing. It is a Fabric
+mod for newer versions of Minecraft, and the mod Roxy loads it on NeoForge 1.21.1. Roxy is an ordinary CurseForge mod of the pack.
+
+Voxy itself is only on Modrinth. `exportModpack` downloads it, checks its SHA-512 and puts it into `overrides/mods/`, but only if Roxy
+is in `manifest.json`. The version is fixed in `build.gradle`, because each version of Roxy works with one version of Voxy only: check
+Roxy's page before you update either. In the playground instance the jar is put into `mods/` by hand:
+[voxy-0.2.16-beta+1.21.11.jar](https://modrinth.com/mod/voxy/version/H3w2nVdU).
+
+Voxy's author allows it in modpacks if the pack links to [its page on Modrinth](https://modrinth.com/mod/voxy) and uses a file from
+there, no unofficial port. The link is in the credits of `curseforge/overview.md`; keep it there.
+
 ## Machines
 
 `overrides/ldlib2/assets` holds the Multiblocked2 definitions of Fab Core's machines: multiblocks (`.mb`), hatches (`.sm`), Create

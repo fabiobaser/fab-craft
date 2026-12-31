@@ -84,6 +84,35 @@ def writeExportManifest = tasks.register('writeExportManifest') {
     }
 }
 
+// Voxy (far view) is not on CurseForge, so it cannot be in manifest.json. Its author allows it in modpacks if it is an official file
+// from Modrinth and the pack links to the page there (curseforge/overview.md does). Without the mod Roxy, which is on CurseForge and
+// loads it on NeoForge 1.21.1, the game would not know what to do with this Fabric mod: so it is in the zip only if Roxy is in
+// manifest.json. Roxy needs exactly this version.
+def roxyProjectId = 1626949
+def voxyName = 'voxy-0.2.16-beta+1.21.11.jar'
+def voxyUrl = 'https://cdn.modrinth.com/data/fxxUqruK/versions/H3w2nVdU/voxy-0.2.16-beta%2B1.21.11.jar'
+def voxySha512 = 'd5159e2e745a9c50f16c67c54303b8a991dc5a1954e5cd7edc235c6f24ad2a045cb493e128717ed4e97352366ae83b03b3d73815342421e631c2a8995c48cccb'
+def voxyDir = layout.buildDirectory.dir('voxy')
+def downloadVoxy = tasks.register('downloadVoxy') {
+    description = 'Downloads Voxy from Modrinth for the export, if Roxy is in manifest.json.'
+    inputs.file(manifestFile)
+    inputs.properties(name: voxyName, url: voxyUrl, sha512: voxySha512)
+    outputs.dir(voxyDir)
+    doLast {
+        def jar = voxyDir.get().file(voxyName).asFile
+        if (!new JsonSlurper().parse(manifestFile, 'UTF-8').files.any { it.projectID == roxyProjectId }) {
+            jar.delete()
+            return
+        }
+        def bytes = new URI(voxyUrl).toURL().bytes
+        def sum = java.security.MessageDigest.getInstance('SHA-512').digest(bytes).encodeHex().toString()
+        if (sum != voxySha512) {
+            throw new GradleException("${voxyUrl} is not the expected file: its SHA-512 is ${sum}")
+        }
+        jar.bytes = bytes
+    }
+}
+
 tasks.register('exportModpack', Zip) {
     group = 'modpack'
     description = 'Builds the CurseForge profile zip of the modpack in modpack/build/modpack.'
@@ -101,4 +130,5 @@ tasks.register('exportModpack', Zip) {
         exclude 'config/worldedit/**', 'config/weassist.json*'
     }
     ownMods.each { mod -> from(mod.tasks.named('jar')) { into 'overrides/mods' } }
+    from(downloadVoxy) { into 'overrides/mods' }
 }

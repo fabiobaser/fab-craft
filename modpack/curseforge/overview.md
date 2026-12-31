@@ -49,4 +49,6 @@ The goal of the pack is not a single machine at the end. You raise the first pha
 
 Fabrica: Protocol 4718 includes two mods made for this pack by fabiobaser: **Fab Core** (machines, components and the Orbital Anchor) and **Fab Crops** (crop genetics).
 
+The far view is **[Voxy](https://modrinth.com/mod/voxy)** by Cortex, included with the permission on its Modrinth page. Roxy loads it on NeoForge.
+
 Everything else is the work of more than 200 other projects and their authors. Thank you! You find all of them in the Relations tab.
