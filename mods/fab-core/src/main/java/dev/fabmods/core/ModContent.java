@@ -49,6 +49,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.common.crafting.IngredientType;
 import dev.fabmods.core.component.WaferIngredient;
+import dev.fabmods.core.fluid.FluidLadleItem;
+import net.neoforged.neoforge.fluids.SimpleFluidContent;
 
 /** All registrations of Fab Core. */
 public final class ModContent {
@@ -69,6 +71,9 @@ public final class ModContent {
     /** The type of a wafer of the chip production, from the Lithography Stepper on: "logic", "memory", "processor", "quantum" (see WaferItem). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> WAFER_TYPE = DATA_COMPONENTS.registerComponentType(
             "wafer_type", builder -> builder.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
+    /** What the Fluid Ladle holds. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<SimpleFluidContent>> FLUID_CONTENT = DATA_COMPONENTS.registerComponentType(
+            "fluid_content", builder -> builder.persistent(SimpleFluidContent.CODEC).networkSynchronized(SimpleFluidContent.STREAM_CODEC));
     public static final DeferredRegister<IngredientType<?>> INGREDIENT_TYPES =
             DeferredRegister.create(NeoForgeRegistries.Keys.INGREDIENT_TYPES, FabCore.MOD_ID);
     /** The ingredient fabcore:wafer: an item with one wafer type (see WaferIngredient). */
@@ -94,6 +99,9 @@ public final class ModContent {
     public static final DeferredItem<Item> GEAR_MOULD = ITEMS.registerSimpleItem("gear_mould");
     public static final DeferredItem<Item> UNFIRED_BLADE_MOULD = ITEMS.registerSimpleItem("unfired_blade_mould");
     public static final DeferredItem<Item> BLADE_MOULD = ITEMS.registerSimpleItem("blade_mould");
+
+    // Carries liquids between machines by hand, from the end of stage 1 on.
+    public static final DeferredItem<FluidLadleItem> FLUID_LADLE = ITEMS.registerItem("fluid_ladle", FluidLadleItem::new);
 
     // Stage 3 (iron): the bloomery chain. Ground ore is roasted, then reduced to a bloom that the Hammer Mill forges.
     public static final DeferredItem<Item> GROUND_IRON_ORE = ITEMS.registerSimpleItem("ground_iron_ore");

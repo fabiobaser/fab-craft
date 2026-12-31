@@ -99,6 +99,7 @@ public final class HatchScreens {
                 provider.initTraitUI(trait, ui);
             }
         }
+        LadleTanks.addClicks(machine, ui);
         return ui;
     }
 

@@ -12,6 +12,8 @@ import dev.fabmods.core.compat.ftbeconomy.VendingMachine;
 import dev.fabmods.core.compat.mekanism.ChemicalContents;
 import dev.fabmods.core.compat.mekanism.ChemicalOutputs;
 import dev.fabmods.core.compat.mekanism.ModChemicals;
+import dev.fabmods.core.fluid.FluidContentPredicate;
+import dev.fabmods.core.fluid.FluidLadleItem;
 import dev.fabmods.core.fluid.ModFluids;
 import dev.fabmods.core.compat.mdg.MdgExhaust;
 import dev.fabmods.core.compat.mdg.MdgMachines;
@@ -53,6 +55,8 @@ public class FabCore {
     public FabCore(IEventBus modEventBus, ModContainer modContainer) {
         ModFluids.register(modEventBus);
         ModContent.register(modEventBus);
+        FluidLadleItem.register(modEventBus);
+        FluidContentPredicate.register(modEventBus);
         ModSounds.register(modEventBus, modContainer);
         EarProtection.register(modEventBus);
         HiddenItems.register(modEventBus);

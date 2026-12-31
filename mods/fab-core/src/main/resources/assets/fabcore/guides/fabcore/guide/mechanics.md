@@ -21,4 +21,5 @@ crew would know this. The archive assumes nothing.
 | [What Machines Run On](mechanics/drives.md) | fuel, rotation, steam, Compressed Air and electricity |
 | [Gases and Chemicals](mechanics/gases.md) | where each gas and chemical comes from |
 | [Exhaust](mechanics/exhaust.md) | fumes and how to lead them away |
+| [Fluid Ladle](mechanics/fluid_ladle.md) | carrying liquids by hand |
 | [Water](mechanics/water.md) | pumps, and how much water machines need |

@@ -33,7 +33,8 @@ chute, and a crank on the shaft rocks the chute from side to side, so the heavy 
 riffles. You hear water and washed gravel. Right-click it to open its screen.
 
 To fill in water, open the screen and click the tank with a <ItemLink id="minecraft:water_bucket" />. The tank holds one
-bucket, so it must be empty for that. You can also connect a fluid pipe to the controller.
+bucket, so it must be empty for that. The [Fluid Ladle](../mechanics/fluid_ladle.md) fills in any
+amount. You can also connect a fluid pipe to the controller.
 
 ## Crafting
 

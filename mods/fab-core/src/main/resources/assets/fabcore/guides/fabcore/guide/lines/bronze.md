@@ -31,6 +31,7 @@ The number after the machine is its stage.
   one from each, and step 4 goes on from there.
 - **Power:** the Stamp Mill, the Wooden Sluice, the Washing Trommel and the Jig Table turn with Create rotation. The
   Smelting Pit and the Crucible Furnace burn charcoal, coal or coke; Compressed Air makes them faster, but they work without it.
+- **Carrying:** the [Fluid Ladle](../mechanics/fluid_ladle.md) takes the molten metal from machine to machine by hand.
 - **Shapes:** the Foundry casts the molten bronze into plates, rods and gears too, with the other
   [moulds](../materials.md); it casts copper and tin the same way.
 - **By-products:** the gravel from the Jig Table goes back into the Washing Trommel. Sand and flint are left over.

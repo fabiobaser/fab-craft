@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fabcore:smelting_pit"
+    }
+  ],
+  "parent": "fabcore:machine/smelting_pit",
+  "display": {
+    "icon": {
+      "id": "fabcore:molten_copper_bucket"
+    },
+    "title": {
+      "translate": "fluid_type.fabcore.molten_copper"
+    },
+    "description": {
+      "translate": "advancements.fabcore.fluid.molten_copper.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "carried": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "fabcore:fluid": {
+                "fluids": "fabcore:molten_copper"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

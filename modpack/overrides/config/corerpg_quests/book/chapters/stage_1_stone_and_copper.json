@@ -941,6 +941,46 @@
           "coins": 5
         }
       ]
+    },
+    {
+      "id": "5b7e2c91d04fa863",
+      "subtitle": "Carry liquids by hand",
+      "description": [
+        "Pipes come later. Until then, liquid goes where you carry it, and the archive counts the drops.",
+        "",
+        "Four Fire Bricks, two copper plates and a copper rod make the &eFluid Ladle&r. It holds 4,000 mB of one liquid, and any amount below that.",
+        "",
+        "In a machine's screen, click a tank with it: a left click takes up, a right click pours. Without the screen, sneak and right-click the machine. A right click on water takes up a source.",
+        "",
+        "In stage 2 it carries molten metal from furnace to furnace.",
+        "",
+        "{\"text\":\"» Guide: Fluid Ladle\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:mechanics/fluid_ladle.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
+      ],
+      "x": 14.5,
+      "y": -4.5,
+      "dependencies": [
+        "433cea4282d6d602",
+        "27e88bbf750c0540"
+      ],
+      "tasks": [
+        {
+          "id": "2f90ab6de37c1584",
+          "type": "item",
+          "item": "fabcore:fluid_ladle"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7ac1e05b9d2f4836",
+          "type": "xp",
+          "xp": 10
+        },
+        {
+          "id": "13d8f6472bea905c",
+          "type": "fabcore:coins",
+          "coins": 5
+        }
+      ]
     }
   ],
   "links": [],

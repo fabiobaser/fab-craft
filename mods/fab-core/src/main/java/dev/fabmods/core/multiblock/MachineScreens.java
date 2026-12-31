@@ -243,6 +243,7 @@ public final class MachineScreens {
                 provider.initTraitUI(trait, ui);
             }
         }
+        LadleTanks.addClicks(machine, ui);
         return ui;
     }
 

@@ -745,11 +745,11 @@
     },
     {
       "id": "4fcb537fef4c6586",
-      "subtitle": "A bucket of liquid metal",
+      "subtitle": "A ladle of liquid metal",
       "description": [
-        "Copper melts at 1,085 degrees. The archive asks you to carry the bucket with both hands.",
+        "Copper melts at 1,085 degrees. The archive asks you to carry the ladle with both hands.",
         "",
-        "The Smelting Pit collects &eMolten Copper&r in its tank, 144 mB for every cluster or ingot. A full bucket takes seven of them.",
+        "The Smelting Pit collects &eMolten Copper&r in its tank, 144 mB for every cluster or ingot. A full &eFluid Ladle&r takes 27 of them. Hold it in the screen: a left click on the tank takes the metal up, a right click pours it into the next machine. A bucket works too, but only for exactly 1,000 mB.",
         "",
         "Bronze needs three parts of copper for each part of tin, so melt this one first and melt plenty.",
         "",
@@ -764,8 +764,10 @@
       "tasks": [
         {
           "id": "1ffd6ea9eec2f77d",
-          "type": "item",
-          "item": "fabcore:molten_copper_bucket"
+          "type": "advancement",
+          "icon": "fabcore:molten_copper_bucket",
+          "title": "Carry Molten Copper",
+          "advancement": "fabcore:fluid/molten_copper"
         }
       ],
       "rewards": [
@@ -789,7 +791,7 @@
         "",
         "Melt tin clusters or ingots in the Smelting Pit for &eMolten Tin&r, 144 mB from each. Empty the copper out of the tank first.",
         "",
-        "36 mB are enough for a whole ingot of bronze. One bucket goes a long way.",
+        "36 mB are enough for a whole ingot of bronze. One ladle goes a long way.",
         "",
         "{\"text\":\"» Guide: Smelting Pit\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:machines/smelting_pit.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
       ],
@@ -802,8 +804,10 @@
       "tasks": [
         {
           "id": "6663811e9cb47471",
-          "type": "item",
-          "item": "fabcore:molten_tin_bucket"
+          "type": "advancement",
+          "icon": "fabcore:molten_tin_bucket",
+          "title": "Carry Molten Tin",
+          "advancement": "fabcore:fluid/molten_tin"
         }
       ],
       "rewards": [
@@ -823,7 +827,7 @@
       "id": "4232418ec50f06dc",
       "subtitle": "Three to one",
       "description": [
-        "In this bucket, two metals have stopped being two. No tool you own will separate them again.",
+        "In this ladle, two metals have stopped being two. No tool you own will separate them again.",
         "",
         "The Crucible Furnace makes 144 mB of &eMolten Bronze&r from 108 mB of copper and 36 mB of tin.",
         "",
@@ -840,8 +844,10 @@
       "tasks": [
         {
           "id": "58ed9ae8f7fab4d1",
-          "type": "item",
-          "item": "fabcore:molten_bronze_bucket"
+          "type": "advancement",
+          "icon": "fabcore:molten_bronze_bucket",
+          "title": "Carry Molten Bronze",
+          "advancement": "fabcore:fluid/molten_bronze"
         }
       ],
       "rewards": [
