@@ -41,6 +41,7 @@ All code is in `src/main/java/dev/fabmods/core`; the Javadoc of each class says 
 | `ae2` | the MBD2 traits of the ME Output and ME Stocking Input Hatch |
 | `component` | the wafers of the chip production and their ingredient `fabcore:wafer` |
 | `metalworking` | the Metalworking Bench and its recipe type |
+| `gui` | the look of the machine screens for screens without LDLib2: frame, slots, buttons, tabs; Fab Crops uses it too |
 | `projector` | the Machine Projector and its hologram |
 | `sound` | sound events, machine sounds, ear protection |
 | `compat/<mod>` | classes of optional mods are used only here. MDG is not in the development runs (it needs Create, Create Deco and Copycats+) |

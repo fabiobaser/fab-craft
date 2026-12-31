@@ -20,6 +20,12 @@ The hatches (`multiblock/HatchScreens`): a hatch, its Auto IO view, the Overcloc
 
 ![Hatch screens](ingame_hatches.png)
 
+## Other screens
+
+Every screen but the shop has this look: the Machine Projector uses `machine.lss` too, and screens without LDLib2 draw it with
+the package `gui` of Fab Core ([bench](../metalworking-bench/README.md), and the Crop Analyzer and Seed Cabinet of Fab Crops).
+The Deep Scanner of Fab Ores draws it itself, because Fab Ores needs no other mod.
+
 ## Mockups
 
 - Built: [frame](mockup_dark_frame.png), [Hatches and Void](mockup_views.png), [Hatches with contents](mockup_hatches.png),

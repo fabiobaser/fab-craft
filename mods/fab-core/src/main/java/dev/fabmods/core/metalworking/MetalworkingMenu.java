@@ -31,6 +31,9 @@ import net.minecraft.world.level.Level;
  * click handling repeats the quick move while the result stays the same).
  */
 public class MetalworkingMenu extends AbstractContainerMenu {
+    /** The size of the screen in GUI pixels, which the slots are placed in. */
+    public static final int WIDTH = 206;
+    public static final int HEIGHT = 198;
     public static final int MATERIAL_SLOT = 0;
     public static final int TOOL_SLOT = 1;
     public static final int RESULT_SLOT = 2;
@@ -69,8 +72,8 @@ public class MetalworkingMenu extends AbstractContainerMenu {
         super(ModContent.METALWORKING_MENU.get(), id);
         this.access = access;
         this.level = inventory.player.level();
-        materialSlot = addSlot(new Slot(input, 0, 20, 23));
-        toolSlot = addSlot(new Slot(input, 1, 20, 49) {
+        materialSlot = addSlot(new Slot(input, 0, 14, 36));
+        toolSlot = addSlot(new Slot(input, 1, 14, 64) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.is(ModContent.METALWORKING_TOOLS);
@@ -86,7 +89,7 @@ public class MetalworkingMenu extends AbstractContainerMenu {
                 return Pair.of(InventoryMenu.BLOCK_ATLAS, EMPTY_TOOL_SLOT);
             }
         });
-        resultSlot = addSlot(new Slot(result, 0, 143, 33) {
+        resultSlot = addSlot(new Slot(result, 0, 174, 50) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
@@ -101,11 +104,11 @@ public class MetalworkingMenu extends AbstractContainerMenu {
         });
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 94 + row * 18));
+                addSlot(new Slot(inventory, column + row * 9 + 9, 23 + column * 18, 116 + row * 18));
             }
         }
         for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(inventory, column, 8 + column * 18, 152));
+            addSlot(new Slot(inventory, column, 23 + column * 18, 174));
         }
         addDataSlot(selected);
         selected.set(-1);

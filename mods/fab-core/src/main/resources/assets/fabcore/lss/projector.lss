@@ -1,130 +1,111 @@
-// The look of the Machine Projector screen (projector/client/ProjectorScreen builds the elements, this file styles them).
-// Sizes are GUI pixels. A resource pack may replace this file.
+// What the Machine Projector screen has beyond the look of the machine screens (machine.lss, which it also uses).
+// projector/client/ProjectorScreen builds the elements. Sizes are GUI pixels. A resource pack may replace this file.
 
 .fab-projector {
-  background: built-in(ui-mc:RECT);
-  padding-all: 6;
   gap-all: 4;
 }
 
-.fab-projector label {
-  text-color: #404040;
-  text-shadow: false;
-  adaptive-width: true;
-}
+.fab-projector .fab-light-top, .fab-projector .fab-light-bottom { background: sprite(fabcore:textures/gui/machine.png, 0, 93, 82, 4); }
 
-.fab-projector-header {
+.fab-projector-body, .fab-projector-detail {
   flex-direction: row;
-  align-items: center;
-  height: 10;
+  gap-all: 5;
 }
 
-.fab-projector .fab-hint {
-  text-color: #707070;
-}
-
-.fab-spacer {
+.fab-projector-detail, .fab-detail-main {
   flex-grow: 1;
-}
-
-.fab-projector-body {
-  flex-direction: row;
-  gap-all: 4;
+  flex-shrink: 1;
+  flex-basis: 0;
+  min-width: 0;
 }
 
 // the list
+.fab-projector-list, .fab-detail-side {
+  flex-shrink: 0;
+}
+
 .fab-projector-list {
-  width: 124;
+  width: 126;
   gap-all: 3;
 }
 
-.fab-search {
-  height: 14;
+.fab-projector .fab-search {
+  height: 15;
+  padding-horizontal: 4;
+  background: sprite(fabcore:textures/gui/machine.png, 40, 0, 12, 12, 3, 3, 3, 3);
+  focus-overlay: empty;
 }
 
-.fab-machine-list {
+.fab-machine-list, .fab-materials, .fab-layer-column {
   flex-shrink: 0;
-  flex-shrink: 0;
-  background: rect(#8b8b8b);
+  scroller-view-margin: 0;
+}
+
+.fab-projector .__scroller_view_view-port__ {
+  background: sprite(fabcore:textures/gui/machine.png, 40, 0, 12, 12, 3, 3, 3, 3);
   padding-all: 1;
+}
+
+.fab-projector .fab-layer-column .__scroller_view_view-port__ {
+  background: empty;
+  padding-all: 0;
+}
+
+.fab-projector .__scroller_view_vertical-scroller__ {
+  width: 5;
+  margin-left: 1;
+}
+
+.fab-projector .__scroller_scroll_container__ {
+  background: rect(#141418);
+}
+
+.fab-projector .__scroller_scroll_bar__ {
+  base-background: sprite(fabcore:textures/gui/machine.png, 196, 64, 5, 8, 1, 1, 1, 1);
+  hover-background: sprite(fabcore:textures/gui/machine.png, 196, 64, 5, 8, 1, 1, 1, 1);
+  pressed-background: sprite(fabcore:textures/gui/machine.png, 196, 64, 5, 8, 1, 1, 1, 1);
 }
 
 .fab-machine-row {
   flex-direction: row;
   align-items: center;
-  gap-all: 2;
-  height: 20;
-  padding-horizontal: 1;
+  gap-all: 3;
+  height: 22;
+  padding-left: 3;
 }
 
-.fab-machine-row:hover {
-  background: rect(#9d9d9d);
-}
+.fab-machine-row:hover { background: rect(#2e2e35); }
+.fab-machine-row.fab-selected { background: rect(#6b3410); }
 
-.fab-machine-row.fab-selected {
-  background: rect(#b4b4b4);
-}
-
-.fab-machine-icon {
+.fab-projector .fab-machine-icon, .fab-projector .fab-material-icon {
   width: 18;
   height: 18;
+  background: empty;
 }
 
 .fab-machine-text {
   gap-all: 1;
 }
 
-.fab-projector .fab-machine-name {
-  text-color: #ffffff;
-  text-shadow: true;
-}
+.fab-projector .fab-machine-name { text-color: #c9cad1; }
+.fab-projector .fab-selected .fab-machine-name { text-color: #ebebef; }
+.fab-projector .fab-selected .fab-machine-sub { text-color: #ffc27a; }
 
-.fab-projector .fab-machine-sub {
-  text-color: #d6d6d6;
-  text-shadow: false;
-}
-
-.fab-projector .fab-empty {
-  text-color: #ffffff;
-}
-
-.fab-projector .fab-count {
-  text-color: #666666;
-}
-
-// the detail
-.fab-projector-detail {
-  flex-grow: 1;
+// the 3D view
+.fab-detail-main {
   gap-all: 3;
 }
 
 .fab-detail-head {
   flex-direction: row;
   align-items: center;
-  gap-all: 4;
-  height: 12;
-}
-
-.fab-projector .fab-detail-name {
-  text-color: #303030;
-}
-
-.fab-projector .fab-chip {
-  padding-horizontal: 3;
-  background: rect(#6a6a6a);
-  text-color: #ffffff;
-}
-
-.fab-detail-main {
-  flex-direction: row;
-  gap-all: 3;
-  flex-grow: 1;
+  height: 15;
 }
 
 .fab-viewport {
   flex-grow: 1;
-  background: rect(#1b1d22);
   padding-all: 1;
+  background: sprite(fabcore:textures/gui/machine.png, 40, 0, 12, 12, 3, 3, 3, 3);
 }
 
 .fab-scene {
@@ -132,41 +113,52 @@
   height: 100%;
 }
 
-.fab-viewport .fab-view-text {
+.fab-projector .fab-view-text {
   position: absolute;
-  left: 4;
-  top: 3;
-  text-color: #aeb4bf;
-  text-shadow: true;
+  left: 5;
+  bottom: 4;
+  text-color: #8ee9f3;
 }
 
+.fab-projector .fab-creative {
+  position: absolute;
+  right: 2;
+  top: 1;
+  width: 88;
+}
+
+.fab-projector .fab-creative .__toggle_button__ {
+  width: 10;
+  height: 10;
+  base-background: sprite(fabcore:textures/gui/machine.png, 40, 0, 12, 12, 3, 3, 3, 3);
+}
+
+.fab-projector .fab-creative.fab-on .__toggle_label__ { text-color: #8ee9f3; }
+
+// layers and blocks
 .fab-detail-side {
   gap-all: 3;
 }
 
-.fab-panel {
-  background: rect(#b0b0b0);
-  padding-all: 3;
-  gap-all: 3;
-}
-
-.fab-projector .fab-panel-title {
-  text-color: #404040;
-}
+.fab-projector .fab-layer-text { text-color: #8ee9f3; }
 
 .fab-modes {
   flex-direction: row;
+  gap-all: 1;
+  height: 15;
 }
 
-.fab-mode {
+.fab-projector .fab-mode {
   flex-grow: 1;
-  height: 12;
+  flex-shrink: 1;
+  flex-basis: 0;
+  min-width: 0;
+  height: 15;
   padding-all: 1;
 }
 
-.fab-mode.fab-on {
-  base-background: built-in(ui-mc:RECT_1);
-}
+.fab-projector .fab-mode.fab-on { base-background: rect(#1f5a66); }
+.fab-projector .fab-mode.fab-on .__button_text__ { text-color: #8ee9f3; }
 
 .fab-layers {
   flex-direction: row;
@@ -175,87 +167,61 @@
 
 .fab-layer-column {
   flex-grow: 1;
-  flex-shrink: 0;
 }
 
-.fab-layer {
-  height: 10;
+.fab-projector .fab-layer {
+  height: 12;
   flex-shrink: 0;
   margin-bottom: 1;
   padding-all: 0;
+  base-background: sprite(fabcore:textures/gui/machine.png, 40, 0, 12, 12, 3, 3, 3, 3);
 }
 
-.fab-layer .__button_text__ {
-  text-color: #ffffff;
-}
-
-.fab-layer.fab-current .__button_text__ {
-  text-color: #3a2f00;
-}
-
-.fab-layer.fab-shown .__button_text__ {
-  text-color: #0f2a0a;
-}
-
-.fab-layer.fab-shown {
-  base-background: rect(#6fbf5e);
-}
-
-.fab-layer.fab-current {
-  base-background: rect(#ffd84a);
-}
+.fab-projector .fab-layer .__button_text__ { text-color: #5c5c64; }
+.fab-projector .fab-layer.fab-shown { base-background: rect(#1f5a66); }
+.fab-projector .fab-layer.fab-current { base-background: rect(#2a8a98); }
+.fab-projector .fab-layer.fab-shown .__button_text__ { text-color: #ebebef; }
 
 .fab-layer-controls {
-  width: 24;
-  align-items: center;
+  width: 18;
   gap-all: 2;
 }
 
-.fab-step {
-  width: 24;
-  height: 12;
+.fab-projector .fab-step {
+  flex-grow: 1;
   padding-all: 0;
-}
-
-.fab-materials-panel {
-  flex-shrink: 0;
-}
-
-.fab-materials {
-  flex-shrink: 0;
 }
 
 .fab-material {
   flex-direction: row;
   align-items: center;
-  gap-all: 1;
+  gap-all: 2;
   height: 18;
+  padding-right: 3;
 }
 
-.fab-material-icon {
-  width: 18;
-  height: 18;
-}
+.fab-projector .fab-material-text { text-color: #c9cad1; }
 
 // the toolbar
 .fab-toolbar {
   flex-direction: row;
-  gap-all: 3;
-  height: 16;
   align-items: center;
+  gap-all: 4;
+  height: 20;
 }
 
-.fab-projector .__button_text__ {
-  text-shadow: false;
+.fab-projector .fab-place, .fab-projector .fab-clear {
+  height: 20;
 }
 
-.fab-place {
-  base-background: rect(#5fae4e);
-  hover-background: rect(#79c968);
-  padding-horizontal: 8;
+.fab-projector .fab-place {
+  flex-grow: 1;
+  base-background: sprite(fabcore:textures/gui/machine.png, 42, 64, 12, 12, 3, 3, 3, 3);
+  hover-background: sprite(fabcore:textures/gui/machine.png, 42, 64, 12, 12, 3, 3, 3, 3);
 }
 
-.fab-place .__button_text__ {
-  text-color: #ffffff;
-  text-shadow: true;
+.fab-projector .fab-place .__button_text__ { text-color: #ebebef; }
+
+.fab-projector .fab-clear {
+  width: 58;
 }

@@ -4,7 +4,7 @@ Block on which the player makes metal parts (plate, rod, gear, blade, wire) from
 out. A screen like the vanilla Stonecutter. Open [index.html](index.html) in a browser (interactive: choose material and
 tool, click a form, click the result to make a part).
 
-Agreed by the user on 2026-12-20 and **Built** (0.21.0) as proposed; the inventory has no label, the info line takes its place. In game: [ingame.png](ingame.png) (a File in the tool slot, the gear needs the Hammer) and [ingame_block.png](ingame_block.png). See [tools.md](../../decisions/tools.md#metalworking-bench) for the decisions.
+Agreed by the user on 2026-12-20 and **Built** (0.21.0) as proposed; the inventory has no label, the info line takes its place. Since 0.48.0 it has the look of the [machine screens](../machine-ui/README.md) ([mockup](mockup_dark_frame.png), next to the Deep Scanner); index.html shows the old one. In game: [ingame.png](ingame.png) (a form that can be made, and one that needs the File) and [ingame_block.png](ingame_block.png). See [tools.md](../../decisions/tools.md#metalworking-bench) for the decisions.
 
 ## Screen
 

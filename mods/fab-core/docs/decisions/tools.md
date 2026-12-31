@@ -4,6 +4,7 @@
 
 Mockup: [design/metalworking-bench](../design/metalworking-bench/README.md). Recipes: `data/fabcore/recipe/metalworking/`.
 
+- All our screens but the shop have the look of the [machine screens](multiblocks.md#machine-screen) (Fabio, 2026-12-31), so that they belong together.
 - Makes metal parts by hand with no way to automate it (no block entity, no crafting recipes). A screen like the Stonecutter with a tool slot; one click per part, Shift-click for as many as possible.
 - Hammer: plates, gears. File: rods, blades. Draw Plate: wires. One tier of copper tools with 128 uses, so the bench exists from stage 1.
 - It gives less than the machines, so they stay worth building. All metals, steel, aluminium and titanium included; gear and blade only from ingots.

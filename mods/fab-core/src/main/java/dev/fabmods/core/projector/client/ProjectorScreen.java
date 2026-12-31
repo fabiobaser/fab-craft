@@ -18,6 +18,8 @@ import com.lowdragmc.lowdraglib2.gui.ui.style.StylesheetManager;
 import com.lowdragmc.lowdraglib2.utils.data.BlockInfo;
 import com.lowdragmc.lowdraglib2.utils.virtuallevel.TrackedDummyWorld;
 import dev.fabmods.core.FabCore;
+import dev.fabmods.core.gui.FabGui;
+import dev.fabmods.core.multiblock.MachineScreens;
 import dev.fabmods.core.projector.LayerMode;
 import dev.fabmods.core.projector.ProjectorShape;
 import java.util.ArrayList;
@@ -37,7 +39,7 @@ import net.minecraft.world.level.ClipContext;
 /**
  * The screen of the Machine Projector (mockup in {@code docs/design/machine-projector}): a searchable list of every
  * Fab Core multiblock, and for the chosen one a 3D view, the layers, the blocks it needs and the toolbar.
- * The look is {@value #STYLESHEET}.
+ * The look is that of the machine screens ({@link MachineScreens#STYLESHEET}) with {@value #STYLESHEET} on top.
  */
 final class ProjectorScreen {
     static final ResourceLocation STYLESHEET = FabCore.id("lss/projector.lss");
@@ -60,16 +62,18 @@ final class ProjectorScreen {
     private final Label view = new Label();
     private final Label layerText = new Label();
     private final ScrollerView layerColumn = new ScrollerView();
-    private final Label materialsTitle = new Label();
+    private final Label blockCount = new Label();
     private final ScrollerView materials = new ScrollerView();
     private final Map<LayerMode, Button> modeButtons = new HashMap<>();
     private Button place;
 
     // The size of the screen follows the window: 80 % of its height. Sizes in GUI pixels.
+    /** The same as in the stylesheet. */
+    private static final int LIST_WIDTH = 126;
+
     private final int panelWidth;
     private final int panelHeight;
     private final int bodyHeight;
-    private final int mainHeight;
     private final int sideWidth;
     private final int layersHeight;
     private final int materialsHeight;
@@ -87,11 +91,10 @@ final class ProjectorScreen {
         var window = Minecraft.getInstance().getWindow();
         panelHeight = Math.max(200, (int) (window.getGuiScaledHeight() * 0.8F));
         panelWidth = Math.max(320, Math.min((int) (window.getGuiScaledWidth() * 0.85F), (int) (panelHeight * 2.4F)));
-        bodyHeight = panelHeight - 12 - 14;
-        mainHeight = bodyHeight - 34;
-        sideWidth = Math.max(112, (int) (panelWidth * 0.3F));
-        layersHeight = mainHeight / 2;
-        materialsHeight = mainHeight - layersHeight - 3;
+        bodyHeight = panelHeight - 36;
+        sideWidth = Math.max(96, (int) (panelWidth * 0.25F));
+        layersHeight = bodyHeight * 2 / 5;
+        materialsHeight = bodyHeight - layersHeight - 57;
         ProjectorShape last = ProjectorClient.lastShape();
         selected = last != null && shapes.stream().anyMatch(shape -> shape.id().equals(last.id())) ? last
                 : shapes.isEmpty() ? null : shapes.get(0);
@@ -100,14 +103,21 @@ final class ProjectorScreen {
     }
 
     private UI build() {
-        UIElement root = element("fab-projector");
+        UIElement root = element("fab-machine");
+        root.addClass("fab-projector");
         size(root, "width", panelWidth);
         size(root, "height", panelHeight);
 
-        UIElement header = element("fab-projector-header");
-        header.addChild(new Label().setText(Component.translatable("item.fabcore.machine_projector")).addClass("fab-title"));
+        for (String side : List.of("fab-light-top", "fab-light-bottom")) {
+            UIElement light = element(side);
+            size(light, "left", (panelWidth - 82) / 2);
+            root.addChild(light);
+        }
+
+        UIElement header = element("fab-header");
+        header.addChild(new Label().setText(Component.translatable("item.fabcore.machine_projector")));
         header.addChild(element("fab-spacer"));
-        header.addChild(new Label().setText(Component.translatable("fabcore.projector.hint")).addClass("fab-hint"));
+        header.addChild(new Label().setText(Component.translatable("fabcore.projector.hint")).addClass("fab-dim"));
         root.addChild(header);
 
         UIElement body = element("fab-projector-body");
@@ -117,13 +127,11 @@ final class ProjectorScreen {
         root.addChild(body);
 
         List<Stylesheet> sheets = new ArrayList<>();
-        Stylesheet base = StylesheetManager.INSTANCE.getStylesheet(BASE_STYLESHEET);
-        if (base != null) {
-            sheets.add(base);
-        }
-        Stylesheet own = StylesheetManager.INSTANCE.getStylesheet(STYLESHEET);
-        if (own != null) {
-            sheets.add(own);
+        for (ResourceLocation id : List.of(BASE_STYLESHEET, MachineScreens.STYLESHEET, STYLESHEET)) {
+            Stylesheet sheet = StylesheetManager.INSTANCE.getStylesheet(id);
+            if (sheet != null) {
+                sheets.add(sheet);
+            }
         }
         UI ui = UI.of(root, sheets);
         select(selected);
@@ -138,6 +146,7 @@ final class ProjectorScreen {
         TextField search = new TextField();
         search.addClass("fab-search");
         search.setAnyString();
+        search.textFieldStyle(style -> style.placeholder(Component.translatable("fabcore.projector.search")));
         search.setValue("", false);
         search.setTextResponder(text -> {
             query = text.trim().toLowerCase(Locale.ROOT);
@@ -145,9 +154,9 @@ final class ProjectorScreen {
         });
         column.addChild(search);
         list.addClass("fab-machine-list");
-        size(list, "height", bodyHeight - 29);
+        size(list, "height", bodyHeight - 31);
         column.addChild(list);
-        count.addClass("fab-count");
+        count.addClass("fab-dim");
         column.addChild(count);
         return column;
     }
@@ -168,8 +177,8 @@ final class ProjectorScreen {
             icon.addClass("fab-machine-icon");
             icon.setItem(shape.definition().asStack());
             UIElement text = element("fab-machine-text");
-            text.addChild(new Label().setText(shape.name()).addClass("fab-machine-name"));
-            text.addChild(new Label().setText(subtitle(shape)).addClass("fab-machine-sub"));
+            text.addChild(new Label().setText(FabGui.fitting(shape.name(), LIST_WIDTH - 33)).addClass("fab-machine-name"));
+            text.addChild(new Label().setText(subtitle(shape)).addClasses("fab-machine-sub", "fab-dim"));
             row.addChildren(icon, text);
             row.addEventListener(UIEvents.CLICK, e -> {
                 select(shape);
@@ -197,38 +206,35 @@ final class ProjectorScreen {
 
     private UIElement detail() {
         UIElement detail = element("fab-projector-detail");
-
-        UIElement head = element("fab-detail-head");
-        name.addClass("fab-detail-name");
-        info.addClass("fab-chip");
-        head.addChildren(name, info);
-        detail.addChild(head);
-
         UIElement main = element("fab-detail-main");
-        size(main, "height", mainHeight);
+        UIElement head = element("fab-detail-head");
+        info.addClass("fab-dim");
+        head.addChildren(name, element("fab-spacer"), info);
         UIElement viewport = element("fab-viewport");
         scene.addClass("fab-scene");
         // Hovering a block of the preview shows its name as a tooltip.
         scene.setIntractable(true).setShowHoverBlockTips(true).setRenderSelect(true);
         view.addClass("fab-view-text");
         viewport.addChildren(scene, view);
-        main.addChild(viewport);
+        addCreativeBuild(viewport);
+        main.addChildren(head, viewport, toolbar());
 
         UIElement side = element("fab-detail-side");
         size(side, "width", sideWidth);
-        side.addChild(layersPanel());
-        side.addChild(materialsPanel());
-        main.addChild(side);
-        detail.addChild(main);
-
-        detail.addChild(toolbar());
+        UIElement layersHead = element("fab-detail-head");
+        layerText.addClass("fab-layer-text");
+        layersHead.addChildren(new Label().setText(Component.translatable("fabcore.projector.layers")), element("fab-spacer"), layerText);
+        UIElement blocksHead = element("fab-detail-head");
+        blockCount.addClass("fab-dim");
+        blocksHead.addChildren(new Label().setText(Component.translatable("fabcore.projector.blocks")), element("fab-spacer"), blockCount);
+        materials.addClass("fab-materials");
+        size(materials, "height", materialsHeight);
+        side.addChildren(layersHead, modes(), layers(), blocksHead, materials);
+        detail.addChildren(main, side);
         return detail;
     }
 
-    private UIElement layersPanel() {
-        UIElement panel = element("fab-panel");
-        size(panel, "height", layersHeight);
-        panel.addChild(new Label().setText(Component.translatable("fabcore.projector.layers")).addClass("fab-panel-title"));
+    private UIElement modes() {
         UIElement modes = element("fab-modes");
         for (LayerMode each : LayerMode.values()) {
             Button button = new Button();
@@ -238,10 +244,14 @@ final class ProjectorScreen {
             modeButtons.put(each, button);
             modes.addChild(button);
         }
-        panel.addChild(modes);
+        return modes;
+    }
+
+    private UIElement layers() {
         UIElement row = element("fab-layers");
         layerColumn.addClass("fab-layer-column");
-        size(layerColumn, "height", layersHeight - 36);
+        size(row, "height", layersHeight);
+        size(layerColumn, "height", layersHeight);
         UIElement controls = element("fab-layer-controls");
         Button up = new Button();
         up.addClass("fab-step");
@@ -251,23 +261,9 @@ final class ProjectorScreen {
         down.addClass("fab-step");
         down.setText("▼");
         down.setOnClick(e -> step(-1));
-        layerText.addClass("fab-layer-text");
-        controls.addChildren(up, layerText, down);
+        controls.addChildren(up, down);
         row.addChildren(layerColumn, controls);
-        panel.addChild(row);
-        return panel;
-    }
-
-    private UIElement materialsPanel() {
-        UIElement panel = element("fab-panel");
-        panel.addClass("fab-materials-panel");
-        size(panel, "height", materialsHeight);
-        materialsTitle.addClass("fab-panel-title");
-        panel.addChild(materialsTitle);
-        materials.addClass("fab-materials");
-        size(materials, "height", materialsHeight - 21);
-        panel.addChild(materials);
-        return panel;
+        return row;
     }
 
     private UIElement toolbar() {
@@ -288,6 +284,12 @@ final class ProjectorScreen {
         clear.style(s -> s.tooltips(Component.translatable("fabcore.projector.clear.tooltip")));
         clear.setOnClick(e -> ProjectorClient.clear(false));
         bar.addChildren(place, clear);
+        updatePlaceText();
+        return bar;
+    }
+
+    /** Lies on the 3D view, because the toolbar has no room for it in a small window. */
+    private void addCreativeBuild(UIElement viewport) {
         if (Minecraft.getInstance().player != null && Minecraft.getInstance().player.isCreative()) {
             Toggle build = new Toggle();
             build.addClass("fab-creative");
@@ -298,10 +300,8 @@ final class ProjectorScreen {
                 ProjectorClient.creativeBuild(on);
                 updatePlaceText();
             });
-            bar.addChild(build);
+            viewport.addChild(build);
         }
-        updatePlaceText();
-        return bar;
     }
 
     /** Creative Build only counts while the player is in creative mode. */
@@ -422,10 +422,14 @@ final class ProjectorScreen {
             ItemSlot icon = new ItemSlot();
             icon.addClass("fab-material-icon");
             icon.setItem(entry.getKey());
-            row.addChildren(icon, new Label().setText(Component.literal(entry.getValue() + "× ").append(entry.getKey().getHoverName())).addClass("fab-material-text"));
+            // the name gets what the scroll bar, the icon and the amount leave
+            Label block = new Label();
+            block.setText(FabGui.fitting(entry.getKey().getHoverName(), sideWidth - 36 - Minecraft.getInstance().font.width(entry.getValue().toString())));
+            block.addClass("fab-material-text");
+            row.addChildren(icon, block, element("fab-spacer"), new Label().setText(Component.literal(entry.getValue().toString())));
             materials.addScrollViewChild(row);
         }
-        materialsTitle.setText(Component.translatable("fabcore.projector.blocks", total));
+        blockCount.setText(Component.literal(String.valueOf(total)));
     }
 
     /** Sets a size in GUI pixels; the sizes depend on the window, so they cannot be in the stylesheet. */

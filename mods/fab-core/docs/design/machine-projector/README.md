@@ -6,6 +6,11 @@ Item that helps building multiblocks. Right-click in the air opens an LDLib2 scr
 
 **Built** as proposed (see DESIGN.md for what differs: no "Missing only" or "Hatch spots" button, no Pin Materials).
 
+Since 0.48.0 the screen has the look of the [machine screens](../machine-ui/README.md) ([mockup](mockup_dark_frame.png)); index.html
+shows the old colours. "Creative Build" lies on the 3D view, because the toolbar has no room for it in a small window.
+
+![In game](ingame.png)
+
 ## Screen
 
 1. **Title**, same panel look as the [machine screens](../machine-ui/README.md).
