@@ -2,6 +2,7 @@ package dev.fabmods.ores.vein;
 
 import net.minecraft.core.HolderSet;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
@@ -32,12 +33,20 @@ public class VeinFeature extends Feature<NoneFeatureConfiguration> {
                 int blocks = place(level, vein, area, grid.layer().value().replace());
                 placed |= blocks > 0;
                 // Known by the chunk of its middle. A vein that would be in the air there is none.
-                if (blocks > 0 && chunk.equals(new ChunkPos(vein.middle()))) {
+                if (blocks > 0 && generates(level) && chunk.equals(new ChunkPos(vein.middle()))) {
                     GeneratedVeins.add(serverLevel, vein);
                 }
             }
         }
         return placed;
+    }
+
+    /**
+     * Whether chunks are really generated here. Mods that draw far land from the seed, such as Voxy SeedGen, run the features in
+     * a stand-in for the level: its veins are not in the world.
+     */
+    public static boolean generates(WorldGenLevel level) {
+        return level instanceof WorldGenRegion || level instanceof ServerLevel;
     }
 
     /** Places the vein's blocks in this area and returns how many. */

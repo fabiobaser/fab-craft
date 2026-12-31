@@ -18,7 +18,7 @@
 
 - They grow with the stages (Fabio, 2026-12-28): a hammer from stage 2, an electric one from stage 5, the Deep Scanner from stage 7. The recipes of the last two need Fab Core.
 - The hammer names the veins and a rough distance, but no direction, so the player has to walk. The electric one marks them on JourneyMap, on the large map and the minimap.
-- Hammer and Electric Prospector ask a list of the veins that were really generated, not the grid. The grid would be wrong in chunks that are older than the mod or than a change of the veins. The list is saved with every save of the world, also with the chunks that a stopping server still finishes.
+- Hammer and Electric Prospector ask a list of the veins that were really generated, not the grid. The grid would be wrong in chunks that are older than the mod or than a change of the veins. The list is saved with every save of the world, also with the chunks that a stopping server still finishes. Land that a mod only draws from the seed (Voxy SeedGen) does not count.
 - The server saves the marks with the player, so they are the same on every computer.
 - The Deep Scanner looks for one chosen ore in 33×33 chunks for a lot of FE. For land that does not exist yet it asks the grid, elsewhere the list. It reads from the disk whether a chunk exists, so it loads and generates none.
 - Its screen also offers "All ores" (Fabio, 2026-12-31), which marks every vein in range, also the poor ones. It costs as much as one ore; `all_energy` in the data map changes that.

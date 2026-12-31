@@ -11,6 +11,7 @@ import dev.fabmods.ores.vein.VeinFeature;
 import dev.fabmods.ores.vein.VeinGrid;
 import dev.fabmods.ores.vein.VeinSample;
 import dev.fabmods.ores.vein.VeinSearch;
+import java.lang.reflect.Proxy;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -28,6 +29,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -96,6 +98,16 @@ public class VeinGameTests {
             BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())
                     .forEach(block -> helper.getLevel().setBlockAndUpdate(block, Blocks.AIR.defaultBlockState()));
         }
+        helper.succeed();
+    }
+
+    /** Voxy SeedGen runs the features in such a proxy, to draw land that does not exist. */
+    @GameTest(template = "gametest_empty")
+    public static void aStandInForTheLevelListsNoVeins(GameTestHelper helper) {
+        var standIn = (WorldGenLevel) Proxy.newProxyInstance(WorldGenLevel.class.getClassLoader(), new Class<?>[]{WorldGenLevel.class},
+                (proxy, method, args) -> method.invoke(helper.getLevel(), args));
+        helper.assertTrue(VeinFeature.generates(helper.getLevel()), "The level itself generates");
+        helper.assertFalse(VeinFeature.generates(standIn), "A stand-in does not generate");
         helper.succeed();
     }
 

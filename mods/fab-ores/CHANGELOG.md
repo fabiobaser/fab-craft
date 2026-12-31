@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Mods that draw far land from the seed, such as Voxy SeedGen, no longer add veins of land that does not exist yet to what the prospectors find
+
 ## 0.4.0 (2026-12-31)
 
 - The Deep Scanner can search for all ores at once; the new setting `all_energy` can give that its own cost
