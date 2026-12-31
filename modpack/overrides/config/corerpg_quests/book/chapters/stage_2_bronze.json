@@ -71,8 +71,8 @@
         {
           "id": "023e9aeec487e9f2",
           "type": "advancement",
-          "icon": "fabcore:washing_trommel",
           "title": "Build the Washing Trommel",
+          "icon": "fabcore:washing_trommel",
           "advancement": "fabcore:machine/washing_trommel"
         }
       ],
@@ -157,8 +157,8 @@
         {
           "id": "329d6c3f19af26aa",
           "type": "advancement",
-          "icon": "fabcore:jig_table",
           "title": "Build the Jig Table",
+          "icon": "fabcore:jig_table",
           "advancement": "fabcore:machine/jig_table"
         }
       ],
@@ -246,8 +246,8 @@
         {
           "id": "61a8153dfd1c60ad",
           "type": "advancement",
-          "icon": "fabcore:smelting_pit",
           "title": "Build the Smelting Pit",
+          "icon": "fabcore:smelting_pit",
           "advancement": "fabcore:machine/smelting_pit"
         }
       ],
@@ -298,8 +298,8 @@
         {
           "id": "748648b57260f825",
           "type": "advancement",
-          "icon": "fabcore:crucible_furnace",
           "title": "Build the Crucible Furnace",
+          "icon": "fabcore:crucible_furnace",
           "advancement": "fabcore:machine/crucible_furnace"
         }
       ],
@@ -409,8 +409,11 @@
         "",
         "{\"text\":\"» Guide: Materials and Blocks\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/guidemec fabcore:guide open fabcore:materials.md\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens this page of the Fab Core guide\"}}"
       ],
-      "x": 12,
-      "y": 2,
+      "x": 9,
+      "y": 1.5,
+      "dependencies": [
+        "4b2d47e28756394d"
+      ],
       "optional": true,
       "tasks": [
         {
@@ -472,8 +475,8 @@
         {
           "id": "49b5d202dee4a1e3",
           "type": "advancement",
-          "icon": "fabcore:foundry",
           "title": "Build the Foundry",
+          "icon": "fabcore:foundry",
           "advancement": "fabcore:machine/foundry"
         }
       ],
@@ -498,6 +501,7 @@
           "type": "item",
           "item": {
             "id": "mob_loot_bags:commonlootbag",
+            "count": 1,
             "components": {
               "minecraft:custom_data": {
                 "mob_loot_bags": {
@@ -505,7 +509,7 @@
                 }
               },
               "minecraft:custom_model_data": 20,
-              "minecraft:item_name": "{\"color\":\"#b9a98c\",\"translate\":\"item.fabcraft.loot_bag.gems_cracked\"}"
+              "minecraft:item_name": "{\"color\":\"#B9A98C\",\"translate\":\"item.fabcraft.loot_bag.gems_cracked\"}"
             }
           }
         }
@@ -640,6 +644,7 @@
           "type": "item",
           "item": {
             "id": "mob_loot_bags:commonlootbag",
+            "count": 1,
             "components": {
               "minecraft:custom_data": {
                 "mob_loot_bags": {
@@ -647,7 +652,7 @@
                 }
               },
               "minecraft:custom_model_data": 19,
-              "minecraft:item_name": "{\"color\":\"#b9a98c\",\"translate\":\"item.fabcraft.loot_bag.builder\"}"
+              "minecraft:item_name": "{\"color\":\"#B9A98C\",\"translate\":\"item.fabcraft.loot_bag.builder\"}"
             }
           }
         }
@@ -680,8 +685,8 @@
         {
           "id": "736ef2d08d1c8468",
           "type": "advancement",
-          "icon": "fabcore:coagulation_vat",
           "title": "Build the Coagulation Vat",
+          "icon": "fabcore:coagulation_vat",
           "advancement": "fabcore:machine/coagulation_vat"
         }
       ],
@@ -765,8 +770,8 @@
         {
           "id": "1ffd6ea9eec2f77d",
           "type": "advancement",
-          "icon": "fabcore:molten_copper_bucket",
           "title": "Carry Molten Copper",
+          "icon": "fabcore:molten_copper_bucket",
           "advancement": "fabcore:fluid/molten_copper"
         }
       ],
@@ -805,8 +810,8 @@
         {
           "id": "6663811e9cb47471",
           "type": "advancement",
-          "icon": "fabcore:molten_tin_bucket",
           "title": "Carry Molten Tin",
+          "icon": "fabcore:molten_tin_bucket",
           "advancement": "fabcore:fluid/molten_tin"
         }
       ],
@@ -845,8 +850,8 @@
         {
           "id": "58ed9ae8f7fab4d1",
           "type": "advancement",
-          "icon": "fabcore:molten_bronze_bucket",
           "title": "Carry Molten Bronze",
+          "icon": "fabcore:molten_bronze_bucket",
           "advancement": "fabcore:fluid/molten_bronze"
         }
       ],
@@ -1026,6 +1031,5 @@
       "x": 5,
       "y": 4
     }
-  ],
-  "images": []
+  ]
 }
