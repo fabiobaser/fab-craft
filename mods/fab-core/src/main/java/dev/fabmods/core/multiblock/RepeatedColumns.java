@@ -308,7 +308,7 @@ public final class RepeatedColumns {
         return copy;
     }
 
-    private static boolean isRotation(RecipeCapability<?> cap) {
+    static boolean isRotation(RecipeCapability<?> cap) {
         return cap.name.equals("create_rotation");
     }
 

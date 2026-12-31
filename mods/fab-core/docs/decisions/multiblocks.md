@@ -25,7 +25,7 @@ Mockup: [design/machine-ui](../design/machine-ui/README.md). One layout and one 
 - **Open (Claude's choices):** Rotation is such a tab too; a machine shows only the tabs it has a use for; the Energy view explains the use of an overclocked machine (circuits, speed, power, parallel recipes); the light strips show the status; one pipe for each kind of input; a line in the type colour on slots and tanks; one width for all machines.
 - **Open (Claude's choices):** the four redstone modes of Mekanism; power switch and redstone must both allow work; Void destroys only what does not fit; a pulse allows one recipe; "max" in the Rotation view is Create's maximum speed and the network's capacity; the lock needs a running recipe.
 - **Open:** a Structure tab ("missing blocks") would never show anything, since the screen opens only while formed; highlighting a hatch in the world from its row; JSON defaults for the settings.
-- **Not tried in game:** the effects of void, redstone and lock on a running machine; the Rotation tab and its su values.
+- Every machine that takes rotation has the Rotation tab (Fabio, 2026-12-31). Fab Core sees it in the recipes, so a new machine needs no setting.
 
 ## Stamp Mill
 

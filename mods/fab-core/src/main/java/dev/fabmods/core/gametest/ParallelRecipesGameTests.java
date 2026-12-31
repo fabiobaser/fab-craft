@@ -11,6 +11,7 @@ import com.lowdragmc.mbd2.common.machine.MBDMultiblockMachine;
 import com.lowdragmc.mbd2.common.trait.item.ItemSlotCapabilityTrait;
 import dev.fabmods.core.FabCore;
 import dev.fabmods.core.ModContent;
+import dev.fabmods.core.multiblock.MachineRotation;
 import dev.fabmods.core.multiblock.RepeatedColumns;
 import java.util.HashMap;
 import java.util.List;
@@ -65,6 +66,17 @@ public class ParallelRecipesGameTests {
             int amount = (Integer) contents.getFirst().content;
             helper.assertTrue(amount == (cap instanceof Rotation ? 16 : 800), cap.name + " is " + amount);
         });
+        helper.succeed();
+    }
+
+    /** A recipe with rotation gives its machine the Rotation tab; one that only takes energy does not. */
+    @GameTest(template = "gametest_empty")
+    public static void recipesWithRotationAreFound(GameTestHelper helper) {
+        for (RecipeCapability<?> cap : List.of(new Rotation(), ForgeEnergyRecipeCapability.CAP)) {
+            MBDRecipe recipe = new MBDRecipe(null, FabCore.id("test"), Map.of(cap, List.of(content(16))), Map.of(), List.of(),
+                    new CompoundTag(), 20, false, 0);
+            helper.assertTrue(MachineRotation.needsRotation(recipe) == cap instanceof Rotation, cap.name + " is read wrong");
+        }
         helper.succeed();
     }
 

@@ -1,6 +1,8 @@
 package dev.fabmods.core.multiblock;
 
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
+import com.lowdragmc.mbd2.api.recipe.MBDRecipe;
+import com.lowdragmc.mbd2.api.recipe.MBDRecipeType;
 import com.lowdragmc.mbd2.common.machine.MBDMachine;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineTickEvent;
 import dev.fabmods.core.FabCore;
@@ -33,16 +35,30 @@ public final class MachineRotation {
         NeoForge.EVENT_BUS.addListener(MachineTickEvent.class, MachineRotation::onTick);
     }
 
-    /** Whether the machine's rotation is set in {@code data/<namespace>/repeated_columns}. */
+    /**
+     * Whether the machine takes rotation: its settings in {@code data/<namespace>/repeated_columns} say so (the Stamp
+     * Mill), or one of its recipes needs it. Server and client have both, so they build the same screen.
+     */
     public static boolean takesRotation(MBDMachine machine) {
         RepeatedColumns.Settings s = RepeatedColumns.get(machine.getDefinition().id());
-        return s != null && (s.stressPerRpmPerColumn() > 0 || s.strokesPerTurn() > 0);
+        if (s != null && (s.stressPerRpmPerColumn() > 0 || s.strokesPerTurn() > 0)) {
+            return true;
+        }
+        MBDRecipeType type = machine.getRecipeType();
+        return type != null && machine.getLevel() != null && machine.getLevel().getRecipeManager().getAllRecipesFor(type)
+                .stream().anyMatch(holder -> needsRotation(holder.value()));
     }
 
+    /** Whether the recipe needs Create rotation, a speed or a stress. */
+    public static boolean needsRotation(MBDRecipe recipe) {
+        return recipe.inputs.keySet().stream().anyMatch(RepeatedColumns::isRotation);
+    }
+
+    /** Only machines with a Create input have {@link #MAX_RPM}, so this does not look through the recipes on every tick. */
     private static void onTick(MachineTickEvent event) {
         MBDMachine machine = event.getMachine();
         if (machine.getLevel() == null || machine.getLevel().isClientSide()
-                || !MachineNamespaces.covers(machine) || !takesRotation(machine)) {
+                || !MachineNamespaces.covers(machine) || !machine.getCustomData().getCompound(FabCore.MOD_ID).contains(MAX_RPM)) {
             return;
         }
         HISTORIES.computeIfAbsent(machine, m -> new MachineEnergy.History()).tick(Math.round(RepeatedColumns.rpm(machine)));

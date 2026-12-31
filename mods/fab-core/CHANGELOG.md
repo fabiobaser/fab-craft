@@ -9,6 +9,7 @@
 - The Metalworking Bench and the Machine Projector have the new look too
 - Recipe pages in EMI look like the machine screens and show everything a recipe needs: fuel, energy, rotation, chances and tools that are kept
 - The Hatches tab is only there on machines that take hatches, and the Void tab lists only what the machine makes
+- Every machine that takes rotation has the Rotation tab, not only the Stamp Mill
 - Fixed: a machine that was switched off ran again after its structure broke and formed again
 - Fixed: on a server, the screens of machines driven by rotation showed wrong or no values
 - Fixed: on a server, the screens of the ME hatches could not be opened, and Multiblocked2 kept a server with EMI from starting
