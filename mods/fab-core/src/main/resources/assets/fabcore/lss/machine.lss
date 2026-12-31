@@ -290,6 +290,36 @@
   width: 44;
 }
 
+// the page of a recipe in EMI (multiblock/RecipePages), which sets the width and the height
+.fab-machine.fab-recipe {
+  padding-horizontal: 6;
+  padding-top: 4;
+  padding-bottom: 4;
+}
+
+.fab-recipe .fab-body {
+  flex-grow: 1;
+}
+
+.fab-machine.fab-recipe .fab-tank label {
+  display: flex;
+}
+
+.fab-machine .fab-chance {
+  position: absolute;
+  left: 1;
+  top: 1;
+  font-size: 4.5;
+  text-color: #ffdc6a;
+  text-shadow: true;
+}
+
+.fab-recipe .fab-info.fab-corner {
+  position: absolute;
+  right: 5;
+  bottom: 4;
+}
+
 // zone 6: footer
 .fab-footer {
   flex-direction: row;

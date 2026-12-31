@@ -63,7 +63,9 @@ public final class MachineTabs {
     }
 
     static void add(UIElement root, MBDMultiblockMachine machine, MachinePanels.State state) {
-        hatchesView(root, machine);
+        if (Hatches.possible(machine)) {
+            hatchesView(root, machine);
+        }
         MachinePanels.voidView(root, machine, state);
         MachinePanels.redstoneView(root, machine, state);
     }

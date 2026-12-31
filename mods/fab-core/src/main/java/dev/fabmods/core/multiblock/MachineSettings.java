@@ -12,10 +12,13 @@ import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineOnRecipe
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineRecipeModifyEvent;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineTickEvent;
 import com.lowdragmc.mbd2.api.recipe.MBDRecipeType;
+import com.lowdragmc.mbd2.common.trait.ITrait;
+import com.lowdragmc.mbd2.common.trait.RecipeCapabilityTraitDefinition;
 import com.mojang.serialization.Codec;
 import dev.fabmods.core.FabCore;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -87,6 +90,21 @@ public final class MachineSettings {
         public String label() {
             return "fabcore.machine.void." + name().toLowerCase(Locale.ROOT);
         }
+    }
+
+    /** The kinds of outputs the machine makes: those it has an output slot or tank for. */
+    public static Set<Void> outputKinds(MBDMachine machine) {
+        Set<Void> kinds = EnumSet.noneOf(Void.class);
+        for (ITrait trait : machine.getAdditionalTraits()) {
+            if (trait.getDefinition() instanceof RecipeCapabilityTraitDefinition definition && definition.getRecipeHandlerIO() != IO.IN) {
+                for (Void type : Void.values()) {
+                    if (definition.getClass().getSimpleName().contains(type.capability)) {
+                        kinds.add(type);
+                    }
+                }
+            }
+        }
+        return kinds;
     }
 
     private MachineSettings() {
@@ -249,9 +267,12 @@ public final class MachineSettings {
         RecipeLogic logic = machine.getRecipeLogic();
         boolean allowed = allowed(machine);
         boolean held = isHeld(machine);
-        if (!allowed && !held) {
+        if (!allowed && (!held || !logic.isSuspend())) {
+            // Also a machine we already stopped: MBD2 resets the logic when the structure breaks and forms again.
             logic.setWorkingEnabled(false);
-            edit(machine, s -> s.putBoolean(HELD, true));
+            if (!held) {
+                edit(machine, s -> s.putBoolean(HELD, true));
+            }
         } else if (allowed && held) {
             logic.setWorkingEnabled(true);
             edit(machine, s -> s.putBoolean(HELD, false));

@@ -75,8 +75,8 @@ public final class MachineProcess extends UIElement {
     private static final int RADIUS = 27;
     private static final int CENTER_Y = 27;
     /** Height of the highest line of the inputs, below the tanks, and the distance of two lines. */
-    private static final int LINES_Y = 58;
-    private static final int LINE_STEP = 6;
+    static final int LINES_Y = 58;
+    static final int LINE_STEP = 6;
     private static final int SEGMENTS = 24;
 
     private static final List<Function<UIElement, Boolean>> CONTENT_CHECKS = new CopyOnWriteArrayList<>();
@@ -88,11 +88,28 @@ public final class MachineProcess extends UIElement {
     private final List<Vessel> inputs = new ArrayList<>();
     private final List<Vessel> outputs = new ArrayList<>();
     private final UIElement center;
+    private final boolean page;
     private CompoundTag state = new CompoundTag();
+
+    /** How long the ring of a recipe page takes to fill, in milliseconds. */
+    private static final long PAGE_CYCLE = 4000;
+
+    /**
+     * The process of a recipe page ({@link RecipePages}): it runs forever, with the pipes of the recipe lit.
+     * {@code fuel}: whether the machine burns fuel for it.
+     */
+    MachineProcess(MBDRecipe recipe, boolean fuel, UIElement center) {
+        this.center = center;
+        this.page = true;
+        addClass("fab-process");
+        state.putInt("in", kinds(recipe.inputs) | (fuel ? 1 << Kind.FUEL.ordinal() : 0));
+        state.putInt("out", kinds(recipe.outputs));
+    }
 
     /** {@code center}: the element in whose middle the ring is. */
     MachineProcess(MBDMachine machine, UIElement center) {
         this.center = center;
+        this.page = false;
         addClass("fab-process");
         BindableValue<Tag> value = new BindableValue<>();
         MachineScreens.show(value, false);
@@ -172,7 +189,8 @@ public final class MachineProcess extends UIElement {
         drawInputs(context, cx);
         drawOutputs(context, cx);
         BEZEL.forEach((color, runs) -> runs.forEach(r -> rect(context, cx + r[0], CENTER_Y + r[1], r[2], 1, color)));
-        int lit = Math.round(state.getFloat("progress") * SEGMENTS);
+        float progress = page ? Util.getMillis() % PAGE_CYCLE / (float) PAGE_CYCLE : state.getFloat("progress");
+        int lit = Math.round(progress * SEGMENTS);
         for (int i = 0; i < SEGMENTS; i++) {
             int color = i < lit ? 0xFFEE8526 : 0xFF2A2320;
             RING.get(i).forEach(r -> rect(context, cx + r[0], CENTER_Y + r[1], r[2], 1, color));

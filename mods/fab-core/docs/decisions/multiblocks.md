@@ -42,7 +42,14 @@ Mockup: [design/machine-ui](../design/machine-ui/README.md). One layout and one 
 
 - 3 × 3 × 3 of Fire Bricks, forms without a catalyst, charcoal only. The smoke is a Photon effect, not part of the model. The Fire Brick recipe of the vanilla furnace stays.
 
+## Screens and recipe pages
+
+- A machine screen is built on the server and on the client, and its values are matched by their order. So whatever decides which tabs or labels a screen has must be the same on both sides. A client of a server has no data packs: send it the settings, as `RepeatedColumns` does.
+- EMI pages are drawn like the machine screens (`RecipePages`) and show all a recipe takes: fuel, energy, rotation, chances, kept tools.
+- The Hatches tab is there only if the pattern has room for a hatch; the Void tab has only the kinds of output the machine has.
+- **Open (Claude's choice):** fuel is shown with one example fuel in the slot, all fuels are on the machine's own fuel page.
+
 ## Open
 
-- MBD2 21.1.3 does not start on a dedicated server with EMI installed (`AEInterfaceSlot` loads a client class), so a modpack server would fail too, and game tests run without EMI. Not reported to MBD2 yet.
+- MBD2 21.1.3 does not start on a dedicated server with EMI installed (`AEInterfaceSlot` loads a client class). `mixin/mbd2/LDLib2Mixin` works around it: on a dedicated server LDLib2 says that no recipe viewer is there. Game tests run with EMI since then. Not reported to MBD2 yet.
 - **Not yet seen in game:** many generated machines have not been formed by the user; ask before you rely on one.

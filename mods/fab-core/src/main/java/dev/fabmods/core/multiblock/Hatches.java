@@ -6,7 +6,10 @@ import com.google.gson.JsonElement;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
 import com.lowdragmc.lowdraglib2.gui.ui.elements.Button;
 import com.lowdragmc.lowdraglib2.gui.ui.elements.Label;
+import com.lowdragmc.lowdraglib2.utils.data.BlockInfo;
 import com.lowdragmc.mbd2.api.machine.IMachine;
+import com.lowdragmc.mbd2.api.pattern.TraceabilityPredicate;
+import com.lowdragmc.mbd2.api.pattern.predicates.PatternPredicate;
 import com.lowdragmc.mbd2.api.capability.recipe.IO;
 import com.lowdragmc.mbd2.api.capability.recipe.IRecipeHandler;
 import com.lowdragmc.mbd2.api.machine.IMultiPart;
@@ -31,13 +34,16 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.fabmods.core.FabCore;
+import dev.fabmods.core.mixin.mbd2.BlockPatternAccessor;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.BiPredicate;
+import java.util.stream.Stream;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -209,6 +215,26 @@ public final class Hatches {
     @Nullable
     public static Entry get(ResourceLocation block) {
         return byBlock.get(block);
+    }
+
+    /** Whether the structure of this multiblock takes a hatch at any place. The same on both sides. */
+    public static boolean possible(MBDMultiblockMachine controller) {
+        for (TraceabilityPredicate[][] slice : ((BlockPatternAccessor) controller.getPattern()).fabcore$blockMatches()) {
+            for (TraceabilityPredicate[] row : slice) {
+                for (TraceabilityPredicate place : row) {
+                    if (place != null && Stream.concat(place.common.stream(), place.limited.stream()).anyMatch(Hatches::takesHatch)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean takesHatch(PatternPredicate predicate) {
+        BlockInfo[] blocks = predicate.getCandidates(); // null for a place that takes any block
+        return blocks != null && Arrays.stream(blocks)
+                .anyMatch(b -> get(BuiltInRegistries.BLOCK.getKey(b.getBlockState().getBlock())) != null);
     }
 
     @Nullable

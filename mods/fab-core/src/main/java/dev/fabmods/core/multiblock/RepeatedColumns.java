@@ -20,21 +20,31 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.fabmods.core.FabCore;
+import io.netty.buffer.ByteBuf;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
  * Multiblocks whose middle column (the Stamp Mill) or middle layer (the Boiler) is a repeated aisle of the MBD2
@@ -111,7 +121,36 @@ public final class RepeatedColumns {
     private RepeatedColumns() {
     }
 
-    public static void register() {
+    /**
+     * The settings for the clients of a server, which have no data packs. They build the same machine screen as the
+     * server: without the settings the client's had no rotation tab, and all values of the screen went to the wrong place.
+     */
+    public record SettingsPayload(List<Settings> settings) implements CustomPacketPayload {
+        public static final Type<SettingsPayload> TYPE = new Type<>(FabCore.id("repeated_columns"));
+        public static final StreamCodec<ByteBuf, SettingsPayload> CODEC = ByteBufCodecs.fromCodec(Settings.CODEC)
+                .apply(ByteBufCodecs.list()).map(SettingsPayload::new, SettingsPayload::settings);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    private static Map<ResourceLocation, Settings> byMachine(Collection<Settings> list) {
+        Map<ResourceLocation, Settings> map = new HashMap<>();
+        list.forEach(s -> map.put(s.machine(), s));
+        return Map.copyOf(map);
+    }
+
+    public static void register(IEventBus modEventBus) {
+        modEventBus.addListener(RegisterPayloadHandlersEvent.class, event -> event.registrar("1").playToClient(
+                SettingsPayload.TYPE, SettingsPayload.CODEC, (payload, context) -> settings = byMachine(payload.settings())));
+        NeoForge.EVENT_BUS.addListener(OnDatapackSyncEvent.class, e -> {
+            SettingsPayload payload = new SettingsPayload(List.copyOf(settings.values()));
+            // Fake players (game tests) have no connection that takes the payload.
+            e.getRelevantPlayers().filter(p -> p.connection.hasChannel(SettingsPayload.TYPE))
+                    .forEach(p -> PacketDistributor.sendToPlayer(p, payload));
+        });
         NeoForge.EVENT_BUS.addListener(AddReloadListenerEvent.class, e -> e.addListener(new Loader()));
         NeoForge.EVENT_BUS.addListener(MachineStructureFormedEvent.class, RepeatedColumns::onFormed);
         NeoForge.EVENT_BUS.addListener(MachineStructureInvalidEvent.class, RepeatedColumns::onInvalid);
@@ -125,6 +164,12 @@ public final class RepeatedColumns {
     @Nullable
     public static Settings get(ResourceLocation machine) {
         return settings.get(machine);
+    }
+
+    /** Whether the recipes of a machine take a number of strokes instead of ticks (the Stamp Mill). */
+    public static boolean countsStrokes(ResourceLocation machine) {
+        Settings s = get(machine);
+        return s != null && s.strokesPerTurn() > 0;
     }
 
     /**
@@ -201,7 +246,7 @@ public final class RepeatedColumns {
         if (s == null) {
             return;
         }
-        Collection<BlockPos> positions = new java.util.ArrayList<>(controller.getMultiblockState().getCache());
+        Collection<BlockPos> positions = new ArrayList<>(controller.getMultiblockState().getCache());
         positions.add(controller.getPos());
         int columns = count(s, positions, controller.getFrontFacing().orElse(Direction.NORTH));
         put(controller, COLUMNS, columns);
@@ -399,11 +444,11 @@ public final class RepeatedColumns {
 
         @Override
         protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler) {
-            Map<ResourceLocation, Settings> loaded = new HashMap<>();
+            List<Settings> loaded = new ArrayList<>();
             files.forEach((file, json) -> Settings.CODEC.parse(JsonOps.INSTANCE, json)
                     .resultOrPartial(error -> FabCore.LOGGER.error("Cannot read repeated_columns {}: {}", file, error))
-                    .ifPresent(s -> loaded.put(s.machine(), s)));
-            settings = Map.copyOf(loaded);
+                    .ifPresent(loaded::add));
+            settings = byMachine(loaded);
             FabCore.LOGGER.info("Loaded {} repeated column settings", loaded.size());
         }
     }

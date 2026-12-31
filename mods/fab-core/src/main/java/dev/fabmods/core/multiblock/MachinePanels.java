@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Consumer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -78,11 +79,15 @@ final class MachinePanels {
         return button;
     }
 
-    /** The Void view: one switch for each kind of output. */
+    /** The Void view: one switch for each kind of output the machine has; none for a machine without such outputs. */
     static void voidView(UIElement root, MBDMachine machine, State state) {
+        Set<MachineSettings.Void> kinds = MachineSettings.outputKinds(machine);
+        if (kinds.isEmpty()) {
+            return;
+        }
         UIElement view = MachineTabs.view(root, "fabcore:void_tab", Component.translatable("fabcore.machine.tab.void"));
         view.addChildren(new Label().setText(Component.translatable("fabcore.machine.void.title")), MachineScreens.element("fab-rule"));
-        for (MachineSettings.Void type : MachineSettings.Void.values()) {
+        for (MachineSettings.Void type : kinds) {
             Button row = card("fab-void-row");
             row.addClass("fab-type-" + (type == MachineSettings.Void.ITEMS ? "item" : type == MachineSettings.Void.FLUIDS ? "fluid" : "chemical"));
             Label what = new Label();

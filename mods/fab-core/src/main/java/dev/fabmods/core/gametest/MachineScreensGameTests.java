@@ -18,6 +18,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -75,6 +77,33 @@ public class MachineScreensGameTests {
         UI ui = MachineScreens.create(machine, List.of());
         helper.assertTrue(inside(ui, "fabcore:hatches_tab", "fab-nav"), "The Hatches tab is missing");
         helper.assertTrue(MachineTabs.hatches((MBDMultiblockMachine) machine).isEmpty(), "An unformed machine lists hatches");
+        helper.succeed();
+    }
+
+    /** A machine whose structure takes no hatch has no Hatches tab. */
+    @GameTest(template = "gametest_empty")
+    public static void machinesWithoutHatchesHaveNoHatchesTab(GameTestHelper helper) {
+        for (String id : List.of("clay_kiln", "bloomery", "stamp_mill", "washing_trommel")) {
+            UI ui = MachineScreens.create(place(helper, id), List.of());
+            helper.assertTrue(ui.selectId("fabcore:hatches_tab").findAny().isEmpty(), id + " has a Hatches tab");
+            helper.assertTrue(inside(ui, "fabcore:redstone_tab", "fab-nav"), id + " has no Redstone tab");
+        }
+        helper.succeed();
+    }
+
+    /** The Void view has a row for each kind of output the machine has. */
+    @GameTest(template = "gametest_empty")
+    public static void voidRowsFitTheOutputs(GameTestHelper helper) {
+        Map<String, Set<MachineSettings.Void>> expected = Map.of(
+                "electrolyzer", Set.of(MachineSettings.Void.CHEMICALS),
+                "leaching_plant", Set.of(MachineSettings.Void.ITEMS, MachineSettings.Void.FLUIDS),
+                "smelting_pit", Set.of(MachineSettings.Void.FLUIDS));
+        expected.forEach((id, kinds) -> {
+            MBDMachine machine = place(helper, id);
+            helper.assertTrue(MachineSettings.outputKinds(machine).equals(kinds), id + " makes " + MachineSettings.outputKinds(machine));
+            UI ui = MachineScreens.create(machine, List.of());
+            helper.assertTrue(ui.getRootElement().select(".fab-void-row").count() == kinds.size(), id + " has the wrong void rows");
+        });
         helper.succeed();
     }
 
@@ -140,7 +169,7 @@ public class MachineScreensGameTests {
         helper.assertTrue(inside(ui, "fabcore:void_tab", "fab-nav"), "The Void tab is missing");
         helper.assertTrue(inside(ui, "fabcore:redstone_tab", "fab-nav"), "The Redstone tab is missing");
         helper.assertTrue(ui.getRootElement().select(".fab-redstone-row").count() == 4, "The Redstone view has not four modes");
-        helper.assertTrue(ui.getRootElement().select(".fab-void-row").count() == 3, "The Void view has not three rows");
+        helper.assertTrue(ui.getRootElement().select(".fab-void-row").count() == 1, "It makes only items, but the Void view has not one row");
         helper.succeed();
     }
 

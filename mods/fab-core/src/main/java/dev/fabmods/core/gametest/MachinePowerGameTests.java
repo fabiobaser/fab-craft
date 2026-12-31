@@ -10,6 +10,7 @@ import com.lowdragmc.mbd2.common.machine.definition.MultiblockMachineDefinition;
 import com.lowdragmc.mbd2.common.trait.forgeenergy.ForgeEnergyCapabilityTrait;
 import com.lowdragmc.mbd2.common.trait.item.ItemSlotCapabilityTrait;
 import dev.fabmods.core.FabCore;
+import dev.fabmods.core.multiblock.MachineSettings;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -20,6 +21,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -112,6 +114,42 @@ public class MachinePowerGameTests {
             helper.runAfterDelay(150, () -> helper.assertFalse(done.getAsBoolean(), "The plate was done with too little power"));
             helper.runAfterDelay(300, () -> {
                 helper.assertTrue(done.getAsBoolean(), "The Rolling Mill does not finish with too little power");
+                helper.succeed();
+            });
+        });
+    }
+
+    /** MBD2 resets a machine whose structure breaks and forms again; one that is switched off must stay off. */
+    @GameTest(template = "gametest_empty", batch = "machine_power_off", timeoutTicks = 200)
+    public static void switchedOffStaysOffWhenFormedAgain(GameTestHelper helper) {
+        ResourceLocation mill = FabCore.id("rolling_mill");
+        if (!BuiltInRegistries.BLOCK.containsKey(mill)) {
+            helper.succeed();
+            return;
+        }
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 0));
+        BlockState casing = BuiltInRegistries.BLOCK.get(FabCore.id("aluminium_casing")).defaultBlockState();
+        for (int x = -2; x <= 2; x++) {
+            for (int y = 0; y < 3; y++) {
+                for (int z = 0; z < 2; z++) {
+                    helper.getLevel().setBlockAndUpdate(pos.offset(x, y, z), casing);
+                }
+            }
+        }
+        helper.getLevel().setBlockAndUpdate(pos, BuiltInRegistries.BLOCK.get(mill).defaultBlockState());
+        helper.runAfterDelay(40, () -> {
+            MBDMultiblockMachine machine = (MBDMultiblockMachine) IMachine.ofMachine(helper.getLevel(), pos).orElseThrow();
+            helper.assertTrue(machine.isFormed(), "The Rolling Mill does not form");
+            MachineSettings.setOff(machine, true);
+            helper.assertTrue(machine.getRecipeLogic().isSuspend(), "The Rolling Mill is not stopped");
+            helper.getLevel().setBlockAndUpdate(pos.above(), Blocks.AIR.defaultBlockState());
+            helper.runAfterDelay(40, () -> {
+                helper.assertFalse(machine.isFormed(), "The Rolling Mill is formed with a hole");
+                helper.getLevel().setBlockAndUpdate(pos.above(), casing);
+            });
+            helper.runAfterDelay(90, () -> {
+                helper.assertTrue(machine.isFormed(), "The Rolling Mill does not form again");
+                helper.assertTrue(machine.getRecipeLogic().isSuspend(), "The Rolling Mill runs, though it is switched off");
                 helper.succeed();
             });
         });

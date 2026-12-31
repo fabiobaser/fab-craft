@@ -50,6 +50,18 @@ public class RepeatedColumnsGameTests {
         helper.succeed();
     }
 
+    /** The clients of a server get the settings by a packet, or their Stamp Mill has another screen than the server's. */
+    @GameTest(template = "gametest_empty")
+    public static void settingsReachTheClientUnchanged(GameTestHelper helper) {
+        var sent = new RepeatedColumns.SettingsPayload(List.of(RepeatedColumns.get(FabCore.id("stamp_mill")),
+                new RepeatedColumns.Settings(FabCore.id("test"), 4, 1.5f, 3, 0f, RepeatedColumns.Axis.HEIGHT, true)));
+        var buffer = io.netty.buffer.Unpooled.buffer();
+        RepeatedColumns.SettingsPayload.CODEC.encode(buffer, sent);
+        var received = RepeatedColumns.SettingsPayload.CODEC.decode(buffer);
+        helper.assertTrue(received.equals(sent) && !buffer.isReadable(), "Sent " + sent + ", received " + received);
+        helper.succeed();
+    }
+
     @GameTest(template = "gametest_empty")
     public static void stampMillSettingsAreLoaded(GameTestHelper helper) {
         RepeatedColumns.Settings settings = RepeatedColumns.get(FabCore.id("stamp_mill"));

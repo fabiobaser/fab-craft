@@ -27,6 +27,7 @@ import dev.fabmods.core.multiblock.MachineEnergy;
 import dev.fabmods.core.multiblock.MachineNamespaces;
 import dev.fabmods.core.multiblock.MachineRotation;
 import dev.fabmods.core.multiblock.MachineScreens;
+import dev.fabmods.core.multiblock.RecipePages;
 import dev.fabmods.core.multiblock.MachineDefaults;
 import dev.fabmods.core.multiblock.MachineSettings;
 import dev.fabmods.core.multiblock.MachinePower;
@@ -64,7 +65,7 @@ public class FabCore {
         MachineNamespaces.register(modEventBus);
         MachineBuilder.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(MachinesCommand::register);
-        RepeatedColumns.register();
+        RepeatedColumns.register(modEventBus);
         FormedCasings.register();
         HandWorked.register();
         Exhaust.register();
@@ -79,6 +80,7 @@ public class FabCore {
         Moulds.register();
         MachinePower.register();
         MachineScreens.register();
+        RecipePages.register();
         HatchScreens.register();
         MachineEnergy.register();
         MachineSettings.register();
