@@ -14,19 +14,25 @@ import com.lowdragmc.mbd2.api.pattern.MultiblockWorldSavedData;
 import com.lowdragmc.mbd2.common.machine.MBDMachine;
 import com.lowdragmc.mbd2.common.machine.MBDMultiblockMachine;
 import com.lowdragmc.mbd2.common.trait.ITrait;
+import com.lowdragmc.mbd2.common.trait.RecipeCapabilityTrait;
 import com.lowdragmc.mbd2.common.trait.fluid.FluidTankCapabilityTrait;
+import com.lowdragmc.mbd2.integration.mekanism.ChemicalSlot;
+import com.lowdragmc.mbd2.integration.mekanism.trait.chemical.ChemicalTankCapabilityTrait;
+import dev.fabmods.core.compat.mekanism.ChemicalContents;
+import dev.fabmods.core.compat.mekanism.LadleChemicals;
 import dev.fabmods.core.fluid.FluidLadleItem;
 import java.util.LinkedHashSet;
-import java.util.List;
 import java.util.Set;
 import java.util.stream.Stream;
+import mekanism.api.chemical.ChemicalStack;
+import mekanism.api.chemical.IChemicalTank;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * What the {@link FluidLadleItem Fluid Ladle} does with tanks: in the screens of machines and hatches, and on blocks.
@@ -43,26 +49,39 @@ public final class LadleTanks {
     /** Adds the ladle's clicks to the tanks of the machine; after {@code initTraitUI}, on both sides. */
     static void addClicks(MBDMachine machine, UI ui) {
         for (ITrait trait : machine.getAdditionalTraits()) {
-            if (!(trait instanceof FluidTankCapabilityTrait tanks)) {
-                continue;
-            }
-            for (int i = 0; i < tanks.storages.length; i++) {
-                int index = i;
-                ui.selectId(tanks.getDefinition().uiId() + "_" + i).filter(FluidSlot.class::isInstance).map(FluidSlot.class::cast)
-                        .forEach(slot -> addClicks(slot, tanks, index));
+            if (trait instanceof FluidTankCapabilityTrait tanks) {
+                for (int i = 0; i < tanks.storages.length; i++) {
+                    int index = i;
+                    slots(ui, tanks.getDefinition().uiId(), i, FluidSlot.class)
+                            .forEach(slot -> addClicks(slot, (ladle, pour) -> click(ladle, slot, tanks, index, pour)));
+                }
+            } else if (trait instanceof ChemicalTankCapabilityTrait tanks) {
+                for (int i = 0; i < tanks.storages.length; i++) {
+                    int index = i;
+                    slots(ui, tanks.getDefinition().uiId(), i, ChemicalSlot.class)
+                            .forEach(slot -> addClicks(slot, (ladle, pour) -> click(ladle, tanks, index, pour)));
+                }
             }
         }
     }
 
-    private static void addClicks(FluidSlot slot, FluidTankCapabilityTrait tanks, int index) {
-        RPCEmitter click = slot.addRPCEvent(RPCEventBuilder.simple(Boolean.class, pour -> {
+    /** A click on the slot of a tank; returns whether something was moved. */
+    private interface Click {
+        boolean on(ItemStack ladle, boolean pour);
+    }
+
+    private static <S extends UIElement> Stream<S> slots(UI ui, String uiId, int index, Class<S> type) {
+        return ui.selectId(uiId + "_" + index).filter(type::isInstance).map(type::cast);
+    }
+
+    private static void addClicks(UIElement slot, Click click) {
+        RPCEmitter emitter = slot.addRPCEvent(RPCEventBuilder.simple(Boolean.class, pour -> {
             if (slot.getModularUI() != null && slot.getModularUI().getMenu() != null && slot.getModularUI().player != null) {
-                Player player = slot.getModularUI().player;
                 ItemStack ladle = slot.getModularUI().getMenu().getCarried();
-                FluidStack moved = click(ladle, slot, tanks, index, pour);
-                if (!moved.isEmpty()) {
+                ItemStack before = ladle.copy();
+                if (click.on(ladle, pour)) {
                     slot.getModularUI().getMenu().setCarried(ladle);
-                    FluidLadleItem.playSound(player, moved, pour);
+                    FluidLadleItem.playSound(slot.getModularUI().player, pour ? before : ladle, pour);
                 }
             }
         }));
@@ -71,7 +90,7 @@ public final class LadleTanks {
             if (within(e.target, slot) && (e.button == 0 || e.button == 1) && slot.getModularUI() != null
                     && slot.getModularUI().getMenu() != null
                     && slot.getModularUI().getMenu().getCarried().getItem() instanceof FluidLadleItem) {
-                click.send(e.button == 1);
+                emitter.send(e.button == 1);
                 e.stopImmediatePropagation();
             }
         }, true);
@@ -86,17 +105,32 @@ public final class LadleTanks {
         return false;
     }
 
-    /** A click with the held stack on a tank, as far as the tank's slot lets a player fill and empty it. */
-    public static FluidStack click(ItemStack ladle, FluidSlot slot, FluidTankCapabilityTrait tanks, int index, boolean pour) {
+    /**
+     * A click with the held stack on a tank, as far as the tank's slot lets a player fill and empty it; returns whether
+     * something was moved.
+     */
+    public static boolean click(ItemStack ladle, FluidSlot slot, FluidTankCapabilityTrait tanks, int index, boolean pour) {
         if (!(ladle.getItem() instanceof FluidLadleItem)) { // the client chooses when to send the click
-            return FluidStack.EMPTY;
+            return false;
         }
         FluidStorage tank = tanks.storages[index];
         if (pour) {
-            return slot.isAllowClickDrained() && mayPour(tanks, tank, FluidLadleItem.fluid(ladle))
-                    ? FluidLadleItem.pour(ladle, tank) : FluidStack.EMPTY;
+            return slot.isAllowClickDrained() && mayPour(tanks, tank, FluidLadleItem.fluid(ladle)) && !FluidLadleItem.pour(ladle, tank).isEmpty();
         }
-        return slot.isAllowClickFilled() ? FluidLadleItem.take(ladle, tank) : FluidStack.EMPTY;
+        return slot.isAllowClickFilled() && !FluidLadleItem.take(ladle, tank).isEmpty();
+    }
+
+    /** The same for a tank of a chemical, whose slot does not know its direction: MBD2 only sets that of fluid slots. */
+    public static boolean click(ItemStack ladle, ChemicalTankCapabilityTrait tanks, int index, boolean pour) {
+        if (!(ladle.getItem() instanceof FluidLadleItem)) {
+            return false;
+        }
+        IChemicalTank tank = tanks.storages[index];
+        IO io = tanks.getDefinition().getGuiIO();
+        if (pour) {
+            return io.support(IO.IN) && mayPour(tanks, tank, LadleChemicals.chemical(ladle)) && LadleChemicals.pour(ladle, tank);
+        }
+        return io.support(IO.OUT) && LadleChemicals.take(ladle, tank);
     }
 
     /** Not a second tank with the same liquid, where the machine does not want that: it would block the other liquid. */
@@ -105,48 +139,73 @@ public final class LadleTanks {
                 .noneMatch(other -> other != tank && FluidStack.isSameFluidSameComponents(other.getFluid(), fluid));
     }
 
+    private static boolean mayPour(ChemicalTankCapabilityTrait tanks, IChemicalTank tank, ChemicalStack chemical) {
+        return tanks.allowSameChemicals.get() || Stream.of(tanks.storages)
+                .noneMatch(other -> other != tank && ChemicalStack.isSameChemical(other.getStack(), chemical));
+    }
+
     // ---------------------------------------------------------------- blocks
 
-    /** Pours into the input tanks of the machine or hatch at {@code pos}, or into any other block that holds fluids. */
-    public static FluidStack pour(ServerLevel level, BlockPos pos, Direction side, ItemStack ladle) {
+    /** Whether the block is a machine or hatch, or another block that holds fluids or chemicals, if only on another side. */
+    public static boolean hasTanks(ServerLevel level, BlockPos pos) {
+        return !machinesAt(level, pos).isEmpty() || hasTanks(level, pos, null)
+                || Stream.of(Direction.values()).anyMatch(side -> hasTanks(level, pos, side));
+    }
+
+    private static boolean hasTanks(ServerLevel level, BlockPos pos, @Nullable Direction side) {
+        return level.getCapability(Capabilities.FluidHandler.BLOCK, pos, side) != null
+                || level.getCapability(ChemicalContents.CHEMICAL, pos, side) != null;
+    }
+
+    /**
+     * Pours into the input tanks of the machine or hatch at {@code pos}, or into any other block that holds fluids or
+     * chemicals; returns whether something was moved.
+     */
+    public static boolean pour(ServerLevel level, BlockPos pos, Direction side, ItemStack ladle) {
+        if (FluidLadleItem.isEmpty(ladle)) {
+            return false;
+        }
         FluidStack fluid = FluidLadleItem.fluid(ladle);
+        ChemicalStack chemical = LadleChemicals.chemical(ladle);
+        Set<MBDMachine> machines = machinesAt(level, pos);
+        if (!machines.isEmpty()) {
+            return fluid.isEmpty()
+                    ? traits(machines, IO.OUT, ChemicalTankCapabilityTrait.class).anyMatch(tanks -> Stream.<IChemicalTank>of(tanks.storages)
+                            .anyMatch(tank -> mayPour(tanks, tank, chemical) && LadleChemicals.pour(ladle, tank)))
+                    : traits(machines, IO.OUT, FluidTankCapabilityTrait.class).anyMatch(tanks -> Stream.of(tanks.storages)
+                            .anyMatch(tank -> mayPour(tanks, tank, fluid) && !FluidLadleItem.pour(ladle, tank).isEmpty()));
+        }
         if (fluid.isEmpty()) {
-            return FluidStack.EMPTY;
+            var chemicals = level.getCapability(ChemicalContents.CHEMICAL, pos, side);
+            return chemicals != null && LadleChemicals.pour(ladle, chemicals);
         }
-        Set<MBDMachine> machines = machinesAt(level, pos);
-        for (FluidTankCapabilityTrait tanks : tanks(machines, IO.OUT)) {
-            for (FluidStorage tank : tanks.storages) {
-                if (mayPour(tanks, tank, fluid)) {
-                    FluidStack moved = FluidLadleItem.pour(ladle, tank);
-                    if (!moved.isEmpty()) {
-                        return moved;
-                    }
-                }
-            }
-        }
-        var other = machines.isEmpty() ? level.getCapability(Capabilities.FluidHandler.BLOCK, pos, side) : null;
-        return other == null ? FluidStack.EMPTY : FluidLadleItem.pour(ladle, other);
+        var fluids = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, side);
+        return fluids != null && !FluidLadleItem.pour(ladle, fluids).isEmpty();
     }
 
-    /** Takes up from the output tanks of the machine or hatch at {@code pos}, or from any other block that holds fluids. */
-    public static FluidStack take(ServerLevel level, BlockPos pos, Direction side, ItemStack ladle) {
+    /**
+     * Takes up from the output tanks of the machine or hatch at {@code pos}, or from any other block that holds fluids or
+     * chemicals; returns whether something was moved.
+     */
+    public static boolean take(ServerLevel level, BlockPos pos, Direction side, ItemStack ladle) {
         Set<MBDMachine> machines = machinesAt(level, pos);
-        for (FluidTankCapabilityTrait tanks : tanks(machines, IO.IN)) {
-            for (FluidStorage tank : tanks.storages) {
-                FluidStack moved = FluidLadleItem.take(ladle, tank);
-                if (!moved.isEmpty()) {
-                    return moved;
-                }
-            }
+        if (!machines.isEmpty()) {
+            return traits(machines, IO.IN, FluidTankCapabilityTrait.class).flatMap(tanks -> Stream.of(tanks.storages))
+                            .anyMatch(tank -> !FluidLadleItem.take(ladle, tank).isEmpty())
+                    || traits(machines, IO.IN, ChemicalTankCapabilityTrait.class).flatMap(tanks -> Stream.<IChemicalTank>of(tanks.storages))
+                            .anyMatch(tank -> LadleChemicals.take(ladle, tank));
         }
-        var other = machines.isEmpty() ? level.getCapability(Capabilities.FluidHandler.BLOCK, pos, side) : null;
-        return other == null ? FluidStack.EMPTY : FluidLadleItem.take(ladle, other);
+        var fluids = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, side);
+        if (fluids != null && !FluidLadleItem.take(ladle, fluids).isEmpty()) {
+            return true;
+        }
+        var chemicals = level.getCapability(ChemicalContents.CHEMICAL, pos, side);
+        return chemicals != null && LadleChemicals.take(ladle, chemicals);
     }
 
-    private static List<FluidTankCapabilityTrait> tanks(Set<MBDMachine> machines, IO without) {
-        return machines.stream().flatMap(m -> m.getAdditionalTraits().stream())
-                .filter(FluidTankCapabilityTrait.class::isInstance).map(FluidTankCapabilityTrait.class::cast)
-                .filter(t -> t.getDefinition().getRecipeHandlerIO() != without).toList();
+    private static <T extends RecipeCapabilityTrait> Stream<T> traits(Set<MBDMachine> machines, IO without, Class<T> type) {
+        return machines.stream().flatMap(m -> m.getAdditionalTraits().stream()).filter(type::isInstance).map(type::cast)
+                .filter(t -> t.getDefinition().getRecipeHandlerIO() != without);
     }
 
     /** The machine or hatch at the position; for another block of a formed multiblock, its controller. */

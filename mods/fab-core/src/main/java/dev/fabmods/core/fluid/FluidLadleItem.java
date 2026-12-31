@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.fabmods.core.FabCore;
 import dev.fabmods.core.ModContent;
+import dev.fabmods.core.compat.mekanism.LadleChemicals;
 import dev.fabmods.core.fluid.client.FluidLadleClient;
 import dev.fabmods.core.multiblock.LadleTanks;
 import java.util.List;
@@ -14,6 +15,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -30,7 +32,6 @@ import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.common.SoundAction;
 import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
@@ -42,10 +43,10 @@ import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
 /**
- * The Fluid Ladle carries any amount of one liquid between the tanks of machines by hand, before pipes and buckets are
- * affordable. In a machine's screen a left click on a tank takes up and a right click pours ({@link LadleTanks}).
- * Sneak + right-click on a block pours in if the block takes the liquid, and else takes up what it made. A right-click
- * on a source in the world takes it up like a bucket.
+ * The Fluid Ladle carries any amount of one fluid or one Mekanism chemical ({@link LadleChemicals}) between the tanks of
+ * machines by hand, before pipes and buckets are affordable. In a machine's screen a left click on a tank takes up and a right click pours ({@link LadleTanks}).
+ * Sneak + right-click on a block pours in if the block takes it, and else takes up what it made; anywhere else it empties
+ * the ladle. A right-click on a source in the world takes it up like a bucket.
  *
  * <p>Its capacity is the data map {@code data/<namespace>/data_maps/item/fluid_ladle.json}.
  */
@@ -60,6 +61,8 @@ public class FluidLadleItem extends Item {
     public static final DataMapType<Item, Settings> SETTINGS = DataMapType.builder(FabCore.id("fluid_ladle"), Registries.ITEM, Settings.CODEC)
             .synced(Settings.CODEC, false).build();
     private static final int DEFAULT_CAPACITY = 4000;
+    /** Ticks after a click on a tank in which the same click, or the button still held, cannot empty the ladle. */
+    private static final int COOLDOWN = 5;
 
     public FluidLadleItem(Properties properties) {
         super(properties.stacksTo(1));
@@ -69,6 +72,7 @@ public class FluidLadleItem extends Item {
         modEventBus.addListener(RegisterDataMapTypesEvent.class, e -> e.register(SETTINGS));
         modEventBus.addListener(RegisterCapabilitiesEvent.class, e -> e.registerItem(Capabilities.FluidHandler.ITEM,
                 (stack, context) -> new Handler(stack), ModContent.FLUID_LADLE.get()));
+        LadleChemicals.register(modEventBus);
     }
 
     public static int capacity(ItemStack ladle) {
@@ -78,6 +82,20 @@ public class FluidLadleItem extends Item {
 
     public static FluidStack fluid(ItemStack ladle) {
         return ladle.getOrDefault(ModContent.FLUID_CONTENT.get(), SimpleFluidContent.EMPTY).copy();
+    }
+
+    public static boolean isEmpty(ItemStack ladle) {
+        return amount(ladle) == 0;
+    }
+
+    private static long amount(ItemStack ladle) {
+        return fluid(ladle).getAmount() + LadleChemicals.chemical(ladle).getAmount();
+    }
+
+    /** The content is lost. */
+    public static void empty(ItemStack ladle) {
+        ladle.remove(ModContent.FLUID_CONTENT.get());
+        ladle.remove(LadleChemicals.CONTENT.get());
     }
 
     /** Pours as much as fits from the ladle into the tank; returns what was moved. The ladle's stack itself changes. */
@@ -92,10 +110,11 @@ public class FluidLadleItem extends Item {
         return handler == null ? FluidStack.EMPTY : FluidUtil.tryFluidTransfer(handler, tank, Integer.MAX_VALUE, true);
     }
 
-    /** Everyone near hears the fluid's bucket sound, the player too. */
-    public static void playSound(Player player, FluidStack moved, boolean poured) {
-        SoundAction action = poured ? SoundActions.BUCKET_EMPTY : SoundActions.BUCKET_FILL;
-        SoundEvent sound = moved.getFluidType().getSound(moved, action);
+    /** Everyone near hears the bucket sound of what {@code content}, a ladle, holds; the player too. */
+    public static void playSound(Player player, ItemStack content, boolean poured) {
+        FluidStack fluid = fluid(content);
+        SoundEvent sound = fluid.isEmpty() ? poured ? SoundEvents.BOTTLE_EMPTY : SoundEvents.BOTTLE_FILL
+                : fluid.getFluidType().getSound(fluid, poured ? SoundActions.BUCKET_EMPTY : SoundActions.BUCKET_FILL);
         if (sound != null) {
             player.level().playSound(null, player.getX(), player.getY() + 0.5, player.getZ(), sound, SoundSource.BLOCKS, 1, 1);
         }
@@ -113,16 +132,15 @@ public class FluidLadleItem extends Item {
         if (!level.mayInteract(player, pos)) {
             return InteractionResult.PASS;
         }
-        boolean poured = true;
-        FluidStack moved = LadleTanks.pour(level, pos, context.getClickedFace(), ladle);
-        if (moved.isEmpty()) {
-            poured = false;
-            moved = LadleTanks.take(level, pos, context.getClickedFace(), ladle);
+        if (LadleTanks.hasTanks(level, pos)) {
+            player.getCooldowns().addCooldown(this, COOLDOWN);
         }
-        if (moved.isEmpty()) {
+        ItemStack before = ladle.copy();
+        boolean poured = LadleTanks.pour(level, pos, context.getClickedFace(), ladle);
+        if (!poured && !LadleTanks.take(level, pos, context.getClickedFace(), ladle)) {
             return InteractionResult.PASS;
         }
-        playSound(player, moved, poured);
+        playSound(player, poured ? before : ladle, poured);
         player.swing(context.getHand(), true);
         return InteractionResult.CONSUME;
     }
@@ -131,7 +149,7 @@ public class FluidLadleItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack ladle = player.getItemInHand(hand);
         if (player.isSecondaryUseActive()) {
-            return InteractionResultHolder.pass(ladle);
+            return emptyOut(level, player, hand);
         }
         BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
         BlockPos pos = hit.getBlockPos();
@@ -144,34 +162,53 @@ public class FluidLadleItem extends Item {
                 : InteractionResultHolder.pass(ladle);
     }
 
+    /** Sneak + right-click empties the ladle like Mekanism's Gauge Dropper, but not at a tank that takes nothing more. */
+    private static InteractionResultHolder<ItemStack> emptyOut(Level level, Player player, InteractionHand hand) {
+        ItemStack ladle = player.getItemInHand(hand);
+        if (isEmpty(ladle)) {
+            return InteractionResultHolder.pass(ladle);
+        }
+        if (level instanceof ServerLevel server) {
+            BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE);
+            if (hit.getType() == HitResult.Type.BLOCK && LadleTanks.hasTanks(server, hit.getBlockPos())) {
+                return InteractionResultHolder.pass(ladle);
+            }
+            playSound(player, ladle, true);
+            empty(ladle);
+            player.swing(hand, true);
+        }
+        return InteractionResultHolder.consume(ladle);
+    }
+
     @Override
     public boolean isBarVisible(ItemStack stack) {
-        return !fluid(stack).isEmpty();
+        return !isEmpty(stack);
     }
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        return Math.clamp(Math.round(13f * fluid(stack).getAmount() / capacity(stack)), 1, 13);
+        return Math.clamp(Math.round(13f * amount(stack) / capacity(stack)), 1, 13);
     }
 
     @Override
     public int getBarColor(ItemStack stack) {
-        return FluidLadleClient.color(fluid(stack));
+        return FluidLadleClient.color(stack);
     }
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         FluidStack fluid = fluid(stack);
+        Component name = fluid.isEmpty() ? LadleChemicals.chemical(stack).getTextComponent() : fluid.getHoverName();
         String capacity = String.format(Locale.ROOT, "%,d", capacity(stack));
-        tooltip.add((fluid.isEmpty() ? Component.translatable("item.fabcore.fluid_ladle.empty", capacity)
-                : Component.translatable("item.fabcore.fluid_ladle.holds", fluid.getHoverName(),
-                        String.format(Locale.ROOT, "%,d", fluid.getAmount()), capacity)).withStyle(ChatFormatting.GRAY));
-        for (String line : List.of("screen", "block")) {
+        tooltip.add((isEmpty(stack) ? Component.translatable("item.fabcore.fluid_ladle.empty", capacity)
+                : Component.translatable("item.fabcore.fluid_ladle.holds", name,
+                        String.format(Locale.ROOT, "%,d", amount(stack)), capacity)).withStyle(ChatFormatting.GRAY));
+        for (String line : List.of("screen", "block", "dump")) {
             tooltip.add(Component.translatable("item.fabcore.fluid_ladle." + line).withStyle(ChatFormatting.DARK_GRAY));
         }
     }
 
-    /** Liquids only: a gas such as Compressed Air does not stay in an open ladle. */
+    /** No fluid on top of a chemical. */
     private static final class Handler extends FluidHandlerItemStack {
         Handler(ItemStack ladle) {
             super(ModContent.FLUID_CONTENT, ladle, FluidLadleItem.capacity(ladle));
@@ -179,7 +216,7 @@ public class FluidLadleItem extends Item {
 
         @Override
         public boolean canFillFluidType(FluidStack fluid) {
-            return !fluid.getFluidType().isLighterThanAir();
+            return LadleChemicals.chemical(container).isEmpty();
         }
 
         @Override

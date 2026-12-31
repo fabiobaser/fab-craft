@@ -16,7 +16,7 @@ import net.neoforged.neoforge.capabilities.BlockCapability;
 /** Lets {@link Hatches} see Mekanism chemicals (a hatch that holds some keeps its type), and the screens show them and heat. */
 public final class ChemicalContents {
     /** Mekanism's block capability for chemicals (its own class is not in Mekanism's API); create returns the same. */
-    private static final BlockCapability<IChemicalHandler, Direction> CHEMICAL =
+    public static final BlockCapability<IChemicalHandler, Direction> CHEMICAL =
             BlockCapability.createSided(ResourceLocation.parse("mekanism:chemical_handler"), IChemicalHandler.class);
 
     private static final BlockCapability<IHeatHandler, Direction> HEAT =

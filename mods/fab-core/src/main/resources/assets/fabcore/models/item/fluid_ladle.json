@@ -6,5 +6,13 @@
     "fluid": "fabcore:item/fluid_ladle_fluid"
   },
   "fluid": "minecraft:empty",
-  "apply_fluid_luminosity": false
+  "apply_fluid_luminosity": false,
+  "overrides": [
+    {
+      "predicate": {
+        "fabcore:chemical": 1
+      },
+      "model": "fabcore:item/fluid_ladle_chemical"
+    }
+  ]
 }

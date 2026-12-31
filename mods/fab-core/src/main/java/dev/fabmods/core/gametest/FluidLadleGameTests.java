@@ -5,20 +5,33 @@ import com.lowdragmc.lowdraglib2.gui.ui.elements.FluidSlot;
 import com.lowdragmc.mbd2.api.machine.IMachine;
 import com.lowdragmc.mbd2.common.machine.MBDMultiblockMachine;
 import com.lowdragmc.mbd2.common.trait.fluid.FluidTankCapabilityTrait;
+import com.lowdragmc.mbd2.integration.mekanism.ChemicalSlot;
+import com.lowdragmc.mbd2.integration.mekanism.trait.chemical.ChemicalStorage;
+import com.lowdragmc.mbd2.integration.mekanism.trait.chemical.ChemicalTankCapabilityTrait;
 import dev.fabmods.core.FabCore;
 import dev.fabmods.core.ModContent;
+import dev.fabmods.core.compat.mekanism.LadleChemicals;
+import dev.fabmods.core.compat.mekanism.ModChemicals;
 import dev.fabmods.core.fluid.FluidLadleItem;
 import dev.fabmods.core.fluid.ModFluids;
 import dev.fabmods.core.multiblock.LadleTanks;
 import dev.fabmods.core.multiblock.MachineScreens;
 import java.util.Arrays;
 import java.util.List;
+import mekanism.api.Action;
+import mekanism.api.MekanismAPI;
+import mekanism.api.chemical.Chemical;
+import mekanism.api.chemical.ChemicalStack;
+import mekanism.api.chemical.IChemicalTank;
+import mekanism.common.capabilities.Capabilities;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Item;
@@ -64,7 +77,7 @@ public class FluidLadleGameTests {
         ItemStack full = new ItemStack(ModContent.FLUID_LADLE.get());
         FluidLadleItem.take(full, copper);
         holds(helper, full, ModFluids.MOLTEN_COPPER.source().get(), 4000);
-        holds(helper, ladle(ModFluids.COMPRESSED_AIR.source().get(), 500), Fluids.EMPTY, 0);
+        holds(helper, ladle(ModFluids.COMPRESSED_AIR.source().get(), 500), ModFluids.COMPRESSED_AIR.source().get(), 500);
         helper.succeed();
     }
 
@@ -104,7 +117,7 @@ public class FluidLadleGameTests {
         helper.assertTrue(tanks.storages[0].getFluidAmount() == 1500, "The tank has " + tanks.storages[0].getFluidAmount());
         LadleTanks.click(ladle, slot, tanks, 0, false);
         holds(helper, ladle, Fluids.WATER, 1500);
-        helper.assertTrue(LadleTanks.click(new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET), slot, tanks, 0, true).isEmpty(),
+        helper.assertFalse(LadleTanks.click(new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET), slot, tanks, 0, true),
                 "The click is only for the ladle");
         helper.succeed();
     }
@@ -145,6 +158,125 @@ public class FluidLadleGameTests {
                     && held.stream().anyMatch(f -> f.is(tin) && f.getAmount() == 336), "The furnace holds " + held);
             helper.succeed();
         });
+    }
+
+    private static ItemStack chemicalLadle(Holder<Chemical> chemical, long amount) {
+        ItemStack ladle = new ItemStack(ModContent.FLUID_LADLE.get());
+        if (amount == 0) {
+            return ladle;
+        }
+        var tank = new ChemicalStorage(amount);
+        tank.setStack(new ChemicalStack(chemical, amount));
+        LadleChemicals.take(ladle, (IChemicalTank) tank);
+        return ladle;
+    }
+
+    private static void holds(GameTestHelper helper, ItemStack ladle, Holder<Chemical> chemical, long amount) {
+        ChemicalStack held = LadleChemicals.chemical(ladle);
+        helper.assertTrue(held.getAmount() == amount && (amount == 0 || held.is(chemical)), "Holds " + held + ", not " + amount + " of " + chemical);
+    }
+
+    @GameTest(template = "gametest_empty")
+    public static void holdsAFluidOrAChemical(GameTestHelper helper) {
+        ItemStack argon = chemicalLadle(ModChemicals.ARGON, 6000);
+        holds(helper, argon, ModChemicals.ARGON, 4000);
+        FluidTank water = new FluidTank(1000);
+        water.setFluid(new FluidStack(Fluids.WATER, 1000));
+        ItemStack ladle = chemicalLadle(ModChemicals.ARGON, 500);
+        helper.assertTrue(FluidLadleItem.take(ladle, water).isEmpty(), "Mixed water into argon");
+        var nitrogen = new ChemicalStorage(1000);
+        nitrogen.setStack(new ChemicalStack(ModChemicals.NITROGEN, 1000));
+        helper.assertFalse(LadleChemicals.take(ladle, (IChemicalTank) nitrogen), "Mixed nitrogen into argon");
+        helper.assertFalse(LadleChemicals.take(ladle(Fluids.WATER, 10), (IChemicalTank) nitrogen), "Mixed nitrogen into water");
+        Holder<Chemical> waste = MekanismAPI.CHEMICAL_REGISTRY.getHolder(ResourceLocation.parse("mekanism:nuclear_waste")).orElseThrow();
+        ItemStack empty = new ItemStack(ModContent.FLUID_LADLE.get());
+        Capabilities.CHEMICAL.getCapability(empty).insertChemical(new ChemicalStack(waste, 100), Action.EXECUTE);
+        holds(helper, empty, waste, 0);
+        // saved, loaded and compared like any other component
+        var saved = ItemStack.parse(helper.getLevel().registryAccess(), ladle.save(helper.getLevel().registryAccess())).orElseThrow();
+        helper.assertTrue(ItemStack.matches(ladle, saved), "Loaded as " + LadleChemicals.chemical(saved));
+        helper.succeed();
+    }
+
+    /** The Air Separator makes oxygen, nitrogen and argon: taken up in its screen and by sneaking, poured into a Mekanism tank. */
+    @GameTest(template = "gametest_empty")
+    public static void carriesChemicals(GameTestHelper helper) {
+        BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1));
+        helper.getLevel().setBlockAndUpdate(pos, BuiltInRegistries.BLOCK.get(FabCore.id("air_separator")).defaultBlockState());
+        MBDMultiblockMachine machine = (MBDMultiblockMachine) IMachine.ofMachine(helper.getLevel(), pos).orElseThrow();
+        UI ui = MachineScreens.create(machine, List.of());
+        ChemicalTankCapabilityTrait tanks = MachineBatch.traits(machine, ChemicalTankCapabilityTrait.class)
+                .filter(dev.fabmods.core.multiblock.Hatches::isOutput).findFirst().orElseThrow();
+        helper.assertTrue(ui.selectId(tanks.getDefinition().uiId() + "_0").anyMatch(ChemicalSlot.class::isInstance), "No slot in the screen");
+        tanks.storages[0].setStack(new ChemicalStack(ModChemicals.NITROGEN, 1000));
+        ItemStack ladle = chemicalLadle(ModChemicals.NITROGEN, 0);
+        helper.assertTrue(LadleTanks.click(ladle, tanks, 0, false), "The click takes nothing");
+        holds(helper, ladle, ModChemicals.NITROGEN, 1000);
+        helper.assertFalse(LadleTanks.click(ladle, tanks, 0, true), "Poured into an output tank");
+
+        ServerPlayer player = TestPlayers.create(helper.getLevel(), pos);
+        player.setShiftKeyDown(true);
+        tanks.storages[0].setStack(new ChemicalStack(ModChemicals.NITROGEN, 200));
+        use(player, ladle, pos);
+        holds(helper, ladle, ModChemicals.NITROGEN, 1200);
+
+        BlockPos reactor = helper.absolutePos(new BlockPos(3, 1, 1));
+        helper.getLevel().setBlockAndUpdate(reactor, BuiltInRegistries.BLOCK.get(FabCore.id("haber_bosch_converter")).defaultBlockState());
+        ChemicalTankCapabilityTrait inputs = MachineBatch.traits((MBDMultiblockMachine) IMachine.ofMachine(helper.getLevel(), reactor).orElseThrow(),
+                ChemicalTankCapabilityTrait.class).filter(t -> !dev.fabmods.core.multiblock.Hatches.isOutput(t)).findFirst().orElseThrow();
+        helper.assertTrue(LadleTanks.click(ladle, inputs, 0, true), "The input tank takes nothing");
+        holds(helper, ladle, ModChemicals.NITROGEN, 0);
+        helper.assertTrue(LadleTanks.click(ladle, inputs, 0, false), "The input tank gives nothing back");
+        use(player, ladle, reactor);
+        holds(helper, ladle, ModChemicals.NITROGEN, 0);
+        LadleTanks.click(ladle, inputs, 0, false);
+        holds(helper, ladle, ModChemicals.NITROGEN, 1200);
+
+        BlockPos tank = helper.absolutePos(new BlockPos(1, 3, 1));
+        helper.getLevel().setBlockAndUpdate(tank, BuiltInRegistries.BLOCK.get(ResourceLocation.parse("mekanism:basic_chemical_tank")).defaultBlockState());
+        helper.assertFalse(helper.getLevel().getCapability(dev.fabmods.core.compat.mekanism.ChemicalContents.CHEMICAL, tank, Direction.UP) != null,
+                "Without an item all sides of a Mekanism tank are closed");
+        helper.assertTrue(LadleTanks.hasTanks(helper.getLevel(), tank), "A tank with closed sides is no tank: the ladle would be emptied");
+        // as if placed by a player: the item brings the open sides
+        helper.getLevel().getBlockEntity(tank).applyComponentsFromItemStack(new ItemStack(helper.getLevel().getBlockState(tank).getBlock()));
+        helper.runAfterDelay(1, () -> {
+            // its front is the output, all other sides take
+            ladle.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(tank.getCenter(), Direction.UP, tank, false)));
+            holds(helper, ladle, ModChemicals.NITROGEN, 0);
+            use(player, ladle, tank);
+            holds(helper, ladle, ModChemicals.NITROGEN, 1200);
+            helper.succeed();
+        });
+    }
+
+    /** Sneak + right-click empties the ladle, but not at a machine that takes nothing of it. */
+    @GameTest(template = "gametest_empty")
+    public static void isEmptiedBySneaking(GameTestHelper helper) {
+        BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1));
+        ServerPlayer player = TestPlayers.create(helper.getLevel(), pos);
+        // beside the block: one block higher is the barrier that closes the test's room
+        player.setPos(pos.getX() + 0.5, pos.getY() + 0.5 - player.getEyeHeight(), pos.getZ() + 1.8);
+        player.setYRot(180);
+        ItemStack argon = chemicalLadle(ModChemicals.ARGON, 300);
+        useInAir(player, argon);
+        holds(helper, argon, ModChemicals.ARGON, 300);
+        player.setShiftKeyDown(true);
+        helper.getLevel().setBlockAndUpdate(pos, BuiltInRegistries.BLOCK.get(FabCore.id("washing_trommel")).defaultBlockState());
+        useInAir(player, argon);
+        holds(helper, argon, ModChemicals.ARGON, 300);
+        helper.getLevel().setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState());
+        useInAir(player, argon);
+        holds(helper, argon, ModChemicals.ARGON, 0);
+        ItemStack water = ladle(Fluids.WATER, 300);
+        useInAir(player, water);
+        holds(helper, water, Fluids.WATER, 0);
+        helper.assertTrue(ItemStack.matches(water, new ItemStack(ModContent.FLUID_LADLE.get())), "An emptied ladle is not like a new one");
+        helper.succeed();
+    }
+
+    private static void useInAir(ServerPlayer player, ItemStack ladle) {
+        player.setItemInHand(InteractionHand.MAIN_HAND, ladle);
+        ladle.use(player.level(), player, InteractionHand.MAIN_HAND);
     }
 
     private static void use(ServerPlayer player, ItemStack ladle, BlockPos pos) {

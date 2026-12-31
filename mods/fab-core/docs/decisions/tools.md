@@ -13,10 +13,11 @@ Mockup: [design/metalworking-bench](../design/metalworking-bench/README.md). Rec
 ## Fluid Ladle
 
 - Liquids are carried by hand in stages 1 and 2 with an item of our own like Mekanism's Gauge Dropper (Fabio, 2026-12-31), because a bucket needs iron and only moves whole 1,000 mB, while an ingot is 144 mB. No early pipes of our own: these stages are hand work, and Create has pipes. Mekanism's dropper stays the bigger one for later.
-- It exists from the end of stage 1 (fire bricks, copper plates and rod), holds one full tank of the Smelting Pit, and takes no gases.
+- It exists from the end of stage 1 (fire bricks, copper plates and rod), and holds one full tank of the Smelting Pit.
+- It carries Mekanism chemicals too, one content at a time (Fabio, 2026-12-31), and so also gases that are fluids, such as Compressed Air. Nothing radioactive, like Mekanism's own chemical tanks: emptying the ladle would make nuclear waste disappear.
 - In a screen the left button takes up and the right one pours, on a block sneak + right-click does the one that fits (Fabio agreed). LDLib2's own click cannot: it always fills the held container first.
 - The quests for molten copper, tin and bronze are advancements that count a ladle as well as a bucket.
-- Claude's choice, **Open**: crafting the ladle alone empties it.
+- It can be emptied (Fabio, 2026-12-31): sneak + right-click anywhere but at a block with tanks, as with Mekanism's dropper. At a tank that is full nothing is lost, and for a moment after a click on a tank neither. Crafting the ladle alone empties it too.
 
 ## Machine Projector
 
