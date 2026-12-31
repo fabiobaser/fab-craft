@@ -30,21 +30,30 @@ The <ItemLink id="fabcore:process_computer" /> comes from the ship: call another
 
 ## Building it
 
-<GameScene zoom="1.8" interactive={true}>
+<GameScene zoom="1.3" interactive={true}>
   <ImportStructure src="scenes/lithography_stepper_structure.snbt" />
 </GameScene>
 
-The Lithography Stepper is 5 × 5 × 5 blocks (width × height × depth) of <ItemLink id="fabcore:titanium_casing" />. The 27 blocks inside may be anything, also air.
+The Lithography Stepper is 7 × 5 × 5 blocks (width × height × depth):
+
+- the exposure room of <ItemLink id="fabcore:titanium_casing" /> with windows of <ItemLink id="minecraft:yellow_stained_glass" />: the wafers must not see blue light
+- the lens column of <ItemLink id="create:industrial_iron_block" /> inside it
+- the light source of <ItemLink id="create:industrial_iron_block" /> on top
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air. Iron Blocks do instead of the Industrial Iron.
+Any Titanium Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:lithography_stepper" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
 
-<GameScene zoom="1.8" interactive={true}>
+<GameScene zoom="1.3" interactive={true}>
   <ImportStructure src="scenes/lithography_stepper_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="7" y="5" z="5" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Titanium Casing blocks join into one frame: the bevelled edge stays only around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

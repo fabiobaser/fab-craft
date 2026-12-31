@@ -43,27 +43,30 @@ runs up the tower to charge the furnace.
 
 ## Building it
 
-<GameScene zoom="1.3" interactive={true}>
+<GameScene zoom="1.1" interactive={true}>
   <ImportStructure src="scenes/blast_furnace_structure.snbt" />
 </GameScene>
 
-The Blast Furnace is 5 × 7 × 5 blocks (width × height × depth):
+The Blast Furnace is 5 × 8 × 5 blocks (width × height × depth):
 
-- The bottom six layers are <ItemLink id="fabcore:refractory_bricks" />. In the second to sixth layer, the inner
-  3 × 3 blocks may be anything, also air: that is the shaft.
-- The top layer is <ItemLink id="fabcore:riveted_iron_casing" />.
+- the hearth of <ItemLink id="fabcore:refractory_bricks" />, with a ring of <ItemLink id="fabcore:riveted_iron_casing" /> around it: the blast main
+- the shaft of <ItemLink id="fabcore:refractory_bricks" />, between four posts of <ItemLink id="create:metal_girder" />
+- the charging platform of <ItemLink id="fabcore:riveted_iron_casing" /> on the posts, and above it the top with an <ItemLink id="fabcore:exhaust_port" /> in the middle
 
-The middle block of the top layer is an <ItemLink id="fabcore:exhaust_port" />.
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air. Iron Bars do as posts too.
+Any Riveted Iron Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:blast_furnace" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
 
-<GameScene zoom="1.3" interactive={true}>
+<GameScene zoom="1.1" interactive={true}>
   <ImportStructure src="scenes/blast_furnace_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="5" y="8" z="5" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Riveted Iron Casing blocks join into one frame: the bevelled edge stays only
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only
 around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Exhaust

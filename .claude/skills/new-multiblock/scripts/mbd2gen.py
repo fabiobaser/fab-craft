@@ -10,7 +10,8 @@ Usage: see examples/stage2_3_machines.py. A machine is a dict:
                 over x (index 0 = west). One character per block, looked up in `key`.
     key         char -> 'C' (controller), 'any' (any block, also air), 'air' (must stay empty), 'rotation' (the machine's
                 Create input), or a block ID ('fabcore:fire_bricks', 'minecraft:stone_bricks'), proxied while formed; a
-                tuple of block IDs takes any of them (the first one is shown), only for machines with `visible`
+                tuple of block IDs takes any of them (the first one is shown), only for machines with `visible`;
+                a list of block IDs takes them in every block state
     repeat      (y, min, max) (optional): the layer y may be built min to max times. MBD2 matches it greedily, so the
                 layer above must not match it as well: keep its inside 'air' if the next layer is solid
     traits      list of trait dicts: {'type': 'item'|'fluid'|'chemical'|'energy', 'name', 'io': 'IN'|'OUT',
@@ -398,7 +399,15 @@ class Generator:
         visible: the block stays in the world and is drawn while formed (from stage 4 on, no formed model). A block in
         `connected` is a casing with connected textures: Fab Core sets its block state formed=true while it is part of
         a formed structure, so the predicate takes both states."""
-        if visible and block != 'rotation':
+        if visible and isinstance(block, list):  # any state of any of the blocks
+            ns, path = block[0].split(':')
+            file = f'visible_{ns}_{path}_any.predicate.nbt'
+            p = deep(self.templates['pred_blocks'])
+            p['data']['blocks'] = L(8, [S(b) for b in block])
+            p['data']['io'] = S('BOTH')
+            p['data']['maxCount'] = I(-1)
+            p['data']['proxyWhileFormed'] = C({'_enable': B(False)})
+        elif visible and block != 'rotation':
             blocks = block if isinstance(block, tuple) else (block,)
             ns, path = blocks[0].split(':')
             file = f'visible_{ns}_{path}{"_variants" if len(blocks) > 1 else ""}.predicate.nbt'
@@ -638,10 +647,9 @@ class Generator:
         # element) in here at runtime.
         set_children(ui_find(ui, 'trait_bar'), [])
 
-    def multiblock(self, m):
+    def pattern(self, data, m):
+        """Puts the structure of a machine into the data of its .mb: pattern, blocks and repeated layers."""
         name = m['name']
-        mb = deep(self.templates['kiln'])
-        data = mb['data']
         layers = m['layers']
         ys, zs, xs = len(layers), len(layers[0]), len(layers[0][0])
         # placeholders: one holder per key character
@@ -687,6 +695,12 @@ class Generator:
             y, least, most = m['repeat']
             repetitions[2 * y:2 * y + 2] = [least, most]
         data['aisle_repetitions'] = Tag(11, repetitions)
+
+    def multiblock(self, m):
+        name = m['name']
+        mb = deep(self.templates['kiln'])
+        data = mb['data']
+        self.pattern(data, m)
 
         d = data['definition']
         d['id'] = S(f'fabcore:{name}')

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Bessemer Converter, Blast Furnace, Ball Mill, Electrolyzer, Air Separator, Crystal Puller and Lithography Stepper have shapes of their own instead of plain boxes. Machines of these kinds that already stand in a world must be rebuilt
 - The Fab Core Guide has its own icon
 - Machine screens have a new look: a dark metal frame with lights for the status, and a ring with pipes that shows the process
 - Hatch screens have the same look, with lights in the colour of the hatch, what it holds in words, and Auto IO as a tab

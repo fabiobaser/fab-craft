@@ -15,11 +15,11 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public class LaterMachinesGameTests {
     private static final String FTB = "ftbmaterials:";
     private static final String FAB = "fabcore:";
-    private static final MachineBatch.Machine CALCINER = new MachineBatch.Machine("calciner", "fabcore:steel_casing", 3, 5, 2);
-    private static final MachineBatch.Machine PRESS = new MachineBatch.Machine("extrusion_press", "fabcore:steel_casing", 5, 3, 0);
-    private static final MachineBatch.Machine ROLLING_MILL = new MachineBatch.Machine("rolling_mill", "fabcore:aluminium_casing", 5, 3, 0);
-    private static final MachineBatch.Machine ARC_FURNACE = new MachineBatch.Machine("arc_furnace", "fabcore:aluminium_casing", 3, 4, 2, true);
-    private static final MachineBatch.Machine AUTOCLAVE = new MachineBatch.Machine("autoclave", "fabcore:titanium_casing", 5, 3, 0);
+    private static final MachineBatch.Machine CALCINER = new MachineBatch.Machine("calciner");
+    private static final MachineBatch.Machine PRESS = new MachineBatch.Machine("extrusion_press");
+    private static final MachineBatch.Machine ROLLING_MILL = new MachineBatch.Machine("rolling_mill");
+    private static final MachineBatch.Machine ARC_FURNACE = new MachineBatch.Machine("arc_furnace");
+    private static final MachineBatch.Machine AUTOCLAVE = new MachineBatch.Machine("autoclave");
 
     @GameTest(template = "gametest_empty", batch = "later_1", timeoutTicks = 500)
     public static void calcinerBurnsCalcite(GameTestHelper helper) {
@@ -33,7 +33,7 @@ public class LaterMachinesGameTests {
 
     @GameTest(template = "gametest_empty", batch = "later_3", timeoutTicks = 500)
     public static void ballMillGrindsRawOre(GameTestHelper helper) {
-        MachineBatch.run(helper, new MachineBatch.Machine("ball_mill", "fabcore:steel_casing", 5, 3, 0), 240,
+        MachineBatch.run(helper, new MachineBatch.Machine("ball_mill"), 240,
                 Map.of("minecraft:raw_copper", 1, "minecraft:water", 250), Map.of(FTB + "copper_dirty_dust", 2));
     }
 

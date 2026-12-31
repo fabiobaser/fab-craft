@@ -8,6 +8,8 @@ import com.lowdragmc.mbd2.common.trait.item.ItemSlotCapabilityTrait;
 import com.lowdragmc.mbd2.integration.mekanism.trait.chemical.ChemicalTankCapabilityTrait;
 import dev.fabmods.core.FabCore;
 import dev.fabmods.core.multiblock.Hatches;
+import dev.fabmods.core.projector.MachineBuilder;
+import dev.fabmods.core.projector.ProjectorShape;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -16,11 +18,13 @@ import java.util.stream.Stream;
 import mekanism.api.MekanismAPI;
 import mekanism.api.chemical.ChemicalStack;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.fluids.FluidStack;
 
@@ -33,14 +37,20 @@ final class MachineBatch {
     private MachineBatch() {
     }
 
-    /**
-     * A box three blocks deep, with the controller in the middle of the front bottom row. The refractory layers are at the
-     * bottom, and the Exhaust Port is in the middle of the roof.
-     */
-    record Machine(String name, String casing, int width, int height, int refractoryLayers, boolean exhaust) {
-        Machine(String name, String casing, int width, int height, int refractoryLayers) {
-            this(name, casing, width, height, refractoryLayers, false);
-        }
+    /** A machine, built from the shape in its definition like with the Machine Projector. */
+    record Machine(String name) {
+    }
+
+    /** Builds the machine with its controller at {@code pos}, facing north. */
+    static ProjectorShape build(GameTestHelper helper, Machine spec, BlockPos pos) {
+        ProjectorShape shape = ProjectorShape.all().stream().filter(other -> other.id().equals(FabCore.id(spec.name))).findFirst().orElse(null);
+        helper.assertTrue(shape != null, spec.name + " has no shape");
+        // the frame around an empty test is of barriers, which would stand in the open cells of a wide machine
+        int side = shape.width() / 2;
+        BlockPos.betweenClosed(pos.offset(-side, 0, 0), pos.offset(side, shape.height() - 1, shape.depth() - 1))
+                .forEach(cell -> helper.getLevel().setBlockAndUpdate(cell, Blocks.AIR.defaultBlockState()));
+        MachineBuilder.build(helper.getLevel(), shape, pos, Direction.NORTH, null);
+        return shape;
     }
 
     static void run(GameTestHelper helper, Machine spec, int ticks, Map<String, Integer> in, Map<String, Integer> out,
@@ -51,20 +61,7 @@ final class MachineBatch {
             return;
         }
         BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 0));
-        for (int x = -(spec.width / 2); x <= spec.width / 2; x++) {
-            for (int y = 0; y < spec.height; y++) {
-                for (int z = 0; z < 3; z++) {
-                    String block = y < spec.refractoryLayers ? "fabcore:refractory_bricks" : spec.casing;
-                    helper.getLevel().setBlockAndUpdate(pos.offset(x, y, z),
-                            BuiltInRegistries.BLOCK.get(ResourceLocation.parse(block)).defaultBlockState());
-                }
-            }
-        }
-        if (spec.exhaust) {
-            helper.getLevel().setBlockAndUpdate(pos.offset(0, spec.height - 1, 1),
-                    BuiltInRegistries.BLOCK.get(FabCore.id("exhaust_port")).defaultBlockState());
-        }
-        helper.getLevel().setBlockAndUpdate(pos, BuiltInRegistries.BLOCK.get(id).defaultBlockState());
+        build(helper, spec, pos);
         whenFormed(helper, pos, spec.name + " does not form", machine -> {
             // the long recipes need more than the storage holds, so the power keeps coming like from a cable
             for (int delay = 0; delay <= ticks; delay += 20) {

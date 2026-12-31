@@ -7,8 +7,8 @@ GeckoLib exports (geoexport.py), and the block names.
 Stage 4 is the steam stage (DESIGN.md): its machines run on steam from the Boiler (which burns solid fuel) or Compressed Air from the Blowing Engine, or need no energy at all. From stage 5 on every machine runs on electricity (an FE port). The traits (ports) are derived from the recipes: as many
 item slots, fluid tanks and chemical tanks as the largest recipe needs. Everything here is a first proposal (DESIGN.md:
 Open): recipes, durations, power, sizes. The power of a recipe follows its stage (docs/decisions/stages.md).
-The structures are solid boxes of the stage's casing (hot furnaces partly of
-Refractory Bricks) with the controller in the middle of the front bottom row and any block inside. The blocks stay
+The structures are the shapes of machine_shapes.py; machines without one there are still solid boxes of the
+stage's casing (hot furnaces partly of Refractory Bricks) with the controller in the middle of the front bottom row and any block inside. The blocks stay
 visible when the machine is formed (DESIGN.md: way A), and the casings connect their textures.
 """
 import os
@@ -17,6 +17,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
 sys.path.insert(0, HERE)
+import machine_shapes  # noqa: E402
 import ore_chain  # noqa: E402
 import stage2_3_machines  # noqa: E402  (reuses its export of models and names)
 import stage4_5_models  # noqa: E402
@@ -114,6 +115,10 @@ def machine(name, title, stage, size, recipes, refractory_below=0, light=0, smok
     stacks, or around the machine), not from an effect of the machine. `layers`: a pattern of its own instead of the box,
     with further blocks in `key`. `repeat`: see mbd2gen. `sound`: the working sound, for a machine without one of its own
     name."""
+    shaped = name in machine_shapes.SHAPES
+    if shaped:
+        layers, key = machine_shapes.SHAPES[name][1], machine_shapes.key(name)
+        size = len(layers[0][0]), len(layers), len(layers[0])
     w, h, d = size
     layers = layers or box(w, h, d, refractory_below)
     if exhaust:
@@ -123,7 +128,7 @@ def machine(name, title, stage, size, recipes, refractory_below=0, light=0, smok
     m = dict(name=name, title=title, stage=stage, layers=layers,
              key={'X': CASING[stage], 'F': REFRACTORY, 'C': 'C', '.': 'any', 'E': EXHAUST_PORT, **(key or {})}, recipes=recipes,
              traits=traits_for(recipes), sound='metal', light=light,
-             visible=True, connected=(CASING[stage],),
+             visible=True, connected=machine_shapes.connected(name) if shaped else (CASING[stage],),
              hatches={'stage': CASING[stage].split(':')[1].removesuffix('_casing'), 'casing': CASING[stage],
                       'also': (REFRACTORY,) if hatches_in_refractory else ()},
              box=((-(w // 2) - 0.5, -0.5, -0.5), (w // 2 + 1.5, h + 0.5, d + 0.5)))

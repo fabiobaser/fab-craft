@@ -150,14 +150,14 @@ public class ParallelRecipesGameTests {
     /** One mould serves all of them. */
     @GameTest(template = "gametest_empty", batch = "parallel_2", timeoutTicks = 500)
     public static void oneMouldMakesFourGearsAtOnce(GameTestHelper helper) {
-        MachineBatch.run(helper, new MachineBatch.Machine("extrusion_press", "fabcore:steel_casing", 5, 3, 0), 160,
+        MachineBatch.run(helper, new MachineBatch.Machine("extrusion_press"), 160,
                 Map.of("minecraft:iron_ingot", 16, FAB + "gear_mould", 1),
                 Map.of(FTB + "iron_gear", 4, FAB + "gear_mould", 1));
     }
 
     @GameTest(template = "gametest_empty", batch = "parallel_3", timeoutTicks = 700)
     public static void bessemerConverterBlowsEightCharges(GameTestHelper helper) {
-        MachineBatch.run(helper, new MachineBatch.Machine("bessemer_converter", "fabcore:riveted_iron_casing", 3, 4, 0, true), 400,
+        MachineBatch.run(helper, new MachineBatch.Machine("bessemer_converter"), 400,
                 Map.of(FAB + "pig_iron", 32, FAB + "compressed_air", 16000),
                 Map.of(FTB + "steel_ingot", 32, FAB + "slag", 8));
     }

@@ -8,10 +8,33 @@ Multiblocks are made with Multiblocked2 (MBD2): structure and logic in its in-ga
 - A new multiblock is first finished in the playground instance and only then moved into Fab Core. A definition in the instance wins over the one in the jar. Most definitions are in the instance's `ldlib2` folder, which is a link to `modpack/overrides/ldlib2`, so they are in the repository and in the exported pack.
 - **From stage 4 on** formed machines keep their blocks visible, with no formed model: machines should be able to share walls and take hatches freely, which one model per controller cannot show. The look comes from the structure, the controller's front and effects.
 - **Stages 1–3** keep GeckoLib models, share no walls and get no hatches.
-- So that machines do not look alike, patterns mix casings with other blocks, also of other mods. There are no functional building blocks for now; which blocks is chosen per machine.
+- So that machines do not look alike, each has a shape of its own and mixes casings with other blocks, also of other mods, from the block palette below. There are no functional building blocks for now.
 - Each controller has its own block model: one feature that names the machine, not the machine made smaller.
 - Controllers have no auto IO; machines take and give through their hatches.
 - Machine screen, settings and hatches work for every ID namespace in `data/<namespace>/fabcore/machine_namespaces.json`, so other mods can have machines (Fab Crops does).
+
+## Block palette
+
+Agreed with Fabio (2026-12-31): plain boxes of casing look alike, so every machine from stage 4 on gets a recognisable shape, and each block has one meaning in all machines. The shapes are in `machine_shapes.py` of the skill `new-multiblock`.
+
+| Meaning | Block |
+|---|---|
+| Shell, shows the stage | casing of the stage |
+| Heat; visible glow | Refractory Bricks; Magma Block |
+| Electricity | copper blocks, Cut Copper Slabs |
+| Electrodes | Graphite Block |
+| Motors, gears, compressors | Industrial Iron (Create) |
+| Drums, pressure vessels | Steel Block |
+| Cold | Blue Ice |
+| Windows | Glass; yellow only for the lithography |
+| Posts | Metal Girder (Create) |
+| Fumes | Exhaust Port |
+
+- A machine is its casing and at most three further materials (the Exhaust Port does not count), and all of them can be made in its stage.
+- Existing blocks first. Blocks of our own (a glowing furnace window, an insulated cold panel) may replace Magma Block and Blue Ice later.
+- Changing a shape breaks machines that stand in a world until they are rebuilt; that is accepted for this rework.
+- **Open (Claude's choices):** Create's blocks have a vanilla block beside them (Iron Block, Iron Bars), because Create is optional; MDG's Radiator Core for waste heat is left out, because the recipe dump has no recipe for it; Smooth Quartz as the crystal of the Crystal Puller; a lying or second vessel may be Steel Casing.
+- **Planned:** the machines from stage 4 on that are still boxes, once Fabio has seen the first seven in game.
 
 ## Machine screen
 

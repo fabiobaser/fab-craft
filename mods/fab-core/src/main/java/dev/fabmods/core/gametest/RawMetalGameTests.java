@@ -17,63 +17,63 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public class RawMetalGameTests {
     @GameTest(template = "gametest_empty", batch = "metal_lead", timeoutTicks = 600)
     public static void roastingKilnMakesLead(GameTestHelper helper) {
-        MachineBatch.run(helper, new MachineBatch.Machine("roasting_kiln", "minecraft:stone_bricks", 3, 2, 0), 160,
+        MachineBatch.run(helper, new MachineBatch.Machine("roasting_kiln"), 160,
                 Map.of("ftbmaterials:lead_cluster", 1),
                 Map.of("ftbmaterials:lead_ingot", 1));
     }
 
     @GameTest(template = "gametest_empty", batch = "metal_zinc", timeoutTicks = 600)
     public static void clayKilnMakesZinc(GameTestHelper helper) {
-        MachineBatch.run(helper, new MachineBatch.Machine("clay_kiln", "fabcore:fire_bricks", 3, 3, 0), 160,
+        MachineBatch.run(helper, new MachineBatch.Machine("clay_kiln"), 160,
                 Map.of("ftbmaterials:zinc_cluster", 1),
                 Map.of("ftbmaterials:zinc_ingot", 1));
     }
 
     @GameTest(template = "gametest_empty", batch = "metal_osmium_1", timeoutTicks = 600)
     public static void jawCrusherBreaksRawOsmium(GameTestHelper helper) {
-        MachineBatch.run(helper, new MachineBatch.Machine("jaw_crusher", "fabcore:riveted_iron_casing", 3, 3, 0), 100,
+        MachineBatch.run(helper, new MachineBatch.Machine("jaw_crusher"), 100,
                 Map.of("ftbmaterials:osmium_raw_ore", 1, "mekanism:steam", 50),
                 Map.of("ftbmaterials:osmium_chunk", 1));
     }
 
     @GameTest(template = "gametest_empty", batch = "metal_coke", timeoutTicks = 600)
     public static void jawCrusherGrindsCoke(GameTestHelper helper) {
-        MachineBatch.run(helper, new MachineBatch.Machine("jaw_crusher", "fabcore:riveted_iron_casing", 3, 3, 0), 80,
+        MachineBatch.run(helper, new MachineBatch.Machine("jaw_crusher"), 80,
                 Map.of("ftbmaterials:coal_coke_gem", 1, "mekanism:steam", 50),
                 Map.of("ftbmaterials:coal_coke_dust", 1));
     }
 
     @GameTest(template = "gametest_empty", batch = "metal_osmium_2", timeoutTicks = 600)
     public static void sinterPlantMakesOsmium(GameTestHelper helper) {
-        MachineBatch.run(helper, new MachineBatch.Machine("sinter_plant", "fabcore:riveted_iron_casing", 5, 2, 0, true), 200,
+        MachineBatch.run(helper, new MachineBatch.Machine("sinter_plant"), 200,
                 Map.of("ftbmaterials:osmium_chunk", 2, "fabcore:quicklime", 1, "ftbmaterials:coal_coke_dust", 1, "fabcore:compressed_air", 200),
                 Map.of("ftbmaterials:osmium_ingot", 2));
     }
 
     @GameTest(template = "gametest_empty", batch = "metal_bauxite", timeoutTicks = 600)
     public static void jawCrusherBreaksBauxite(GameTestHelper helper) {
-        MachineBatch.run(helper, new MachineBatch.Machine("jaw_crusher", "fabcore:riveted_iron_casing", 3, 3, 0), 100,
+        MachineBatch.run(helper, new MachineBatch.Machine("jaw_crusher"), 100,
                 Map.of("ftbmaterials:bauxite_stone_ore", 1, "mekanism:steam", 50),
                 Map.of("ftbmaterials:bauxite_dust", 1));
     }
 
     @GameTest(template = "gametest_empty", batch = "metal_aluminium", timeoutTicks = 600)
     public static void jawCrusherBreaksRawAluminium(GameTestHelper helper) {
-        MachineBatch.run(helper, new MachineBatch.Machine("jaw_crusher", "fabcore:riveted_iron_casing", 3, 3, 0), 100,
+        MachineBatch.run(helper, new MachineBatch.Machine("jaw_crusher"), 100,
                 Map.of("ftbmaterials:aluminum_raw_ore", 1, "mekanism:steam", 50),
                 Map.of("ftbmaterials:bauxite_dust", 1));
     }
 
     @GameTest(template = "gametest_empty", batch = "metal_uranium_1", timeoutTicks = 600)
     public static void leachingPlantMakesYellowCake(GameTestHelper helper) {
-        MachineBatch.run(helper, new MachineBatch.Machine("leaching_plant", "fabcore:steel_casing", 3, 4, 0), 200,
+        MachineBatch.run(helper, new MachineBatch.Machine("leaching_plant"), 200,
                 Map.of("ftbmaterials:uranium_raw_ore", 1, "mekanism:sulfuric_acid", 250),
                 Map.of("mekanism:yellow_cake_uranium", 1));
     }
 
     @GameTest(template = "gametest_empty", batch = "metal_uranium_2", timeoutTicks = 600)
     public static void krollReactorMakesUranium(GameTestHelper helper) {
-        MachineBatch.run(helper, new MachineBatch.Machine("kroll_reactor", "fabcore:aluminium_casing", 3, 4, 0), 400,
+        MachineBatch.run(helper, new MachineBatch.Machine("kroll_reactor"), 400,
                 Map.of("mekanism:yellow_cake_uranium", 1, "fabcore:magnesium_ingot", 2),
                 Map.of("ftbmaterials:uranium_ingot", 1));
     }
@@ -104,7 +104,7 @@ public class RawMetalGameTests {
     }
 
     private static void arcFurnace(GameTestHelper helper, String metal) {
-        MachineBatch.run(helper, new MachineBatch.Machine("arc_furnace", "fabcore:aluminium_casing", 3, 4, 2, true), 200,
+        MachineBatch.run(helper, new MachineBatch.Machine("arc_furnace"), 200,
                 Map.of("ftbmaterials:" + metal + "_raw_ore", 1, "ftbmaterials:coal_coke_gem", 1),
                 Map.of("ftbmaterials:" + metal + "_ingot", 1));
     }

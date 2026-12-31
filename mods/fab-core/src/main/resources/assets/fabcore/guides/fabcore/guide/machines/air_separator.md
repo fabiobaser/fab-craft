@@ -32,25 +32,32 @@ The Air Separator runs on FE and takes Compressed Air from the [Blowing Engine](
 
 ## Building it
 
-<GameScene zoom="1.3" interactive={true}>
+<GameScene zoom="1.1" interactive={true}>
   <ImportStructure src="scenes/air_separator_structure.snbt" />
 </GameScene>
 
-The Air Separator is 3 × 7 × 3 blocks (width × height × depth) of <ItemLink id="fabcore:aluminium_casing" />. The centre
-blocks of the second to the sixth layer may be anything, also air.
+The Air Separator is 5 × 8 × 3 blocks (width × height × depth):
+
+- a base of <ItemLink id="fabcore:aluminium_casing" />
+- the column of <ItemLink id="fabcore:aluminium_casing" /> with two bands of <ItemLink id="minecraft:blue_ice" />
+- a second, slim column of <ItemLink id="fabcore:steel_casing" /> beside it
+- the compressor of <ItemLink id="create:industrial_iron_block" /> at its foot
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air. Iron Blocks do instead of the Industrial Iron.
+Any Aluminium Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:air_separator" />, in the middle of the front bottom row. It forms by
 itself.
 
 ## Formed
 
-<GameScene zoom="1.3" interactive={true}>
+<GameScene zoom="1.1" interactive={true}>
   <ImportStructure src="scenes/air_separator_formed.snbt" />
   <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="3" y="7" z="3" />
+  <Entity id="minecraft:marker" x="5" y="8" z="3" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Aluminium Casing blocks join into one frame: the bevelled edge stays only
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only
 around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs

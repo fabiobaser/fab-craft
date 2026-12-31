@@ -24,13 +24,13 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public class ChemistryGameTests {
     private static final MachineBatch.Machine ELECTROLYZER =
-            new MachineBatch.Machine("electrolyzer", "fabcore:steel_casing", 5, 3, 0);
+            new MachineBatch.Machine("electrolyzer");
     private static final MachineBatch.Machine REACTOR =
-            new MachineBatch.Machine("chemical_reactor", "fabcore:steel_casing", 3, 5, 0);
+            new MachineBatch.Machine("chemical_reactor");
     private static final MachineBatch.Machine CONVERTER =
-            new MachineBatch.Machine("haber_bosch_converter", "fabcore:aluminium_casing", 3, 6, 0);
+            new MachineBatch.Machine("haber_bosch_converter");
     private static final MachineBatch.Machine CRACKER =
-            new MachineBatch.Machine("steam_cracker", "fabcore:aluminium_casing", 5, 5, 2, true);
+            new MachineBatch.Machine("steam_cracker");
 
     @GameTest(template = "gametest_empty", batch = "chemistry_water", timeoutTicks = 600)
     public static void electrolyzerSplitsWater(GameTestHelper helper) {
@@ -107,10 +107,7 @@ public class ChemistryGameTests {
             return;
         }
         BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 0));
-        var casing = BuiltInRegistries.BLOCK.get(FabCore.id("aluminium_casing")).defaultBlockState();
-        BlockPos.betweenClosed(pos.offset(-1, 0, 0), pos.offset(1, 6, 2))
-                .forEach(p -> helper.getLevel().setBlockAndUpdate(p, casing));
-        helper.getLevel().setBlockAndUpdate(pos, BuiltInRegistries.BLOCK.get(FabCore.id("air_separator")).defaultBlockState());
+        MachineBatch.build(helper, new MachineBatch.Machine("air_separator"), pos);
         MachineBatch.whenFormed(helper, pos, "The Air Separator does not form", machine -> {
             var gases = MachineBatch.traits(machine, ChemicalTankCapabilityTrait.class).filter(Hatches::isOutput)
                     .findFirst().orElseThrow();
