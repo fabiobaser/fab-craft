@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3f;
+import org.lwjgl.opengl.GL11;
 
 /**
  * The crossbreeding setup in a small world of its own, drawn with the scene renderer of LDLib2: each parent ripe on its
@@ -77,6 +78,16 @@ final class SetupScene implements CrossbreedingScene {
         double turn = (System.currentTimeMillis() % TURN_MILLIS) / (double) TURN_MILLIS * 2 * Math.PI;
         renderer.setCameraLookAt(CENTER, 3.6, turn, Math.toRadians(35));
         graphics.flush();
-        renderer.render(graphics.pose(), x, y, width, height, -1, -1);
+        // The renderer of LDLib2 always leaves the scissor test on, behind the back of GlStateManager. Unless it is
+        // restored, everything drawn afterwards, even the world, is cut off at the last scissor area.
+        boolean scissor = GL11.glIsEnabled(GL11.GL_SCISSOR_TEST);
+        try {
+            renderer.drawScene(x, y, width, height, -1, -1);
+        } finally {
+            if (!scissor) {
+                GL11.glDisable(GL11.GL_SCISSOR_TEST);
+            }
+        }
+        renderer.drawAsTexture().draw(graphics, -1, -1, x, y, width, height, partialTick);
     }
 }
