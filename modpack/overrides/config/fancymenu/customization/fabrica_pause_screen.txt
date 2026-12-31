@@ -22,7 +22,7 @@ element {
   height = 20
   advanced_posx = 0
   advanced_posy = 0
-  advanced_width = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}*2+{"placeholder":"maxnum","values":{"first":"{"placeholder":"maxnum","values":{"first":"{"placeholder":"minnum","values":{"first":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5"}}","second":"280"}}","second":"180"}}","second":"204"}}+{"placeholder":"guiheight"}*0.25"}}
+  advanced_width = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}*2+{"placeholder":"maxnum","values":{"first":"{"placeholder":"maxnum","values":{"first":"{"placeholder":"minnum","values":{"first":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5"}}","second":"280"}}","second":"180"}}","second":"204"}}+{"placeholder":"guiheight"}*0.25+24"}}
   advanced_height = {"placeholder":"guiheight"}
   stay_on_screen = false
   source = [source:local]/config/fancymenu/assets/fabrica/panel.png
@@ -262,6 +262,78 @@ vanilla_button {
 
 vanilla_button {
   element_type = vanilla_button
+  instance_identifier = 374300
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 20
+  height = 20
+  advanced_posx = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}+{"placeholder":"maxnum","values":{"first":"{"placeholder":"maxnum","values":{"first":"{"placeholder":"minnum","values":{"first":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5"}}","second":"280"}}","second":"180"}}","second":"204"}}+4"}}
+  advanced_posy = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.38+0"}}
+  advanced_width = 20
+  advanced_height = 20
+  stay_on_screen = false
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/fabrica/button.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/fabrica/button_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/fabrica/button_inactive.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 4
+  nine_slice_border_y = 4
+  label_base_color = #DCE4F2
+  label_hover_color = #FFFFFF
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = 350300
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 20
+  height = 20
+  advanced_posx = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}+{"placeholder":"maxnum","values":{"first":"{"placeholder":"maxnum","values":{"first":"{"placeholder":"minnum","values":{"first":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5"}}","second":"280"}}","second":"180"}}","second":"204"}}+4"}}
+  advanced_posy = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.38+24"}}
+  advanced_width = 20
+  advanced_height = 20
+  stay_on_screen = false
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/fabrica/button.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/fabrica/button_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/fabrica/button_inactive.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 4
+  nine_slice_border_y = 4
+  label_base_color = #DCE4F2
+  label_hover_color = #FFFFFF
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = 606324
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 20
+  height = 20
+  advanced_posx = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.07+{"placeholder":"maxnum","values":{"first":"0","second":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiwidth"}-{"placeholder":"guiheight"}*16/9"}}"}}*0.35"}}+{"placeholder":"maxnum","values":{"first":"{"placeholder":"maxnum","values":{"first":"{"placeholder":"minnum","values":{"first":"{"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.5"}}","second":"280"}}","second":"180"}}","second":"204"}}+4"}}
+  advanced_posy = {"placeholder":"calc","values":{"decimal":"false","expression":"{"placeholder":"guiheight"}*0.38+48"}}
+  advanced_width = 20
+  advanced_height = 20
+  stay_on_screen = false
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/fabrica/button.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/fabrica/button_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/fabrica/button_inactive.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 4
+  nine_slice_border_y = 4
+  label_base_color = #DCE4F2
+  label_hover_color = #FFFFFF
+}
+
+vanilla_button {
+  element_type = vanilla_button
   instance_identifier = pause_send_feedback_button
   is_hidden = true
 }
@@ -287,11 +359,5 @@ vanilla_button {
 vanilla_button {
   element_type = vanilla_button
   instance_identifier = 40
-  is_hidden = true
-}
-
-vanilla_button {
-  element_type = vanilla_button
-  instance_identifier = 606324
   is_hidden = true
 }
