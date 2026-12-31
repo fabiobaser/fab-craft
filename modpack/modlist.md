@@ -154,6 +154,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Loot Journal: Pickup Notifier 🧩 NeoForge](https://www.curseforge.com/minecraft/mc-mods/loot-journal-neoforge) | loot_journal-7.1.0-1.21.1-neoforge.jar |
 | [LootJS: KubeJS Addon](https://www.curseforge.com/minecraft/mc-mods/lootjs) | lootjs-neoforge-1.21.1-3.7.0.jar |
 | [Lootr (Forge & NeoForge)](https://www.curseforge.com/minecraft/mc-mods/lootr) | lootr-neoforge-1.21.1-1.11.38.128.jar |
+| [MakeUp - Ultra Fast | Shaders](https://www.curseforge.com/minecraft/shaders/makeup-ultra-fast-shader) | MakeUp-UltraFast-9.6c.zip |
 | [Mallard Guard - Immersive Parrying](https://www.curseforge.com/minecraft/mc-mods/mallard-guard) | mallardguard-1.57d.jar |
 | [Malum](https://www.curseforge.com/minecraft/mc-mods/malum) | malum-1.21.1-1.8.2.jar |
 | [McJtyLib](https://www.curseforge.com/minecraft/mc-mods/mcjtylib) | mcjtylib-1.21-9.0.24.jar |
@@ -196,6 +197,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Papyrus Config Library](https://www.curseforge.com/minecraft/mc-mods/papyrus-config-lib) | papyrus-1.1.0-neoforge-mc1.21.jar |
 | [Patchouli](https://www.curseforge.com/minecraft/mc-mods/patchouli) | Patchouli-1.21.1-93-NEOFORGE.jar |
 | [Photon](https://www.curseforge.com/minecraft/mc-mods/photon) | photon-neoforge-1.21.1-2.2.15-all.jar |
+| [Photon Shader](https://www.curseforge.com/minecraft/shaders/photon-shader) | photon_v1.4.zip |
 | [Pipe Connector](https://www.curseforge.com/minecraft/mc-mods/pipe-connector) | pipe_connector-neoforge-0.5.30.jar |
 | [Placebo](https://www.curseforge.com/minecraft/mc-mods/placebo) | Placebo-1.21.1-9.9.4.jar |
 | [playerAnimator](https://www.curseforge.com/minecraft/mc-mods/playeranimator) | player-animation-lib-forge-2.0.4+1.21.1.jar |
