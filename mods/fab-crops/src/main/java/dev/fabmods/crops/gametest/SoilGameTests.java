@@ -44,6 +44,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public class SoilGameTests {
     private static final BlockPos STICKS = new BlockPos(1, 2, 1);
     private static final int ONE_MINUTE = 1200;
+    /** So many that the tolerance of the shares is more than five standard deviations. */
+    private static final int CHILDREN = 40_000;
     private static final SoilAdditive WATER = new SoilAdditive(100, 0);
     private static final SoilAdditive FULL = new SoilAdditive(100, 100);
 
@@ -224,7 +226,7 @@ public class SoilGameTests {
     @GameTest(template = "gametest_empty")
     public static void fertilizerDoublesOnlyTheGoodMutations(GameTestHelper helper) {
         Breeding.Plant parent = new Breeding.Plant(potato(helper), genome(5, 1, 1, Trait.NONE));
-        List<Breeding.Plant> children = IntStream.range(0, 100_000)
+        List<Breeding.Plant> children = IntStream.range(0, 2_000_000)
                 .mapToObj(i -> Breeding.attempt(
                         helper.getLevel().registryAccess(),
                         List.of(parent, parent),
@@ -233,8 +235,10 @@ public class SoilGameTests {
                         Blocks.FARMLAND.defaultBlockState(),
                         helper.getLevel().random))
                 .flatMap(Optional::stream)
+                .limit(CHILDREN)
                 .toList();
-        // Chances for each of the two alleles. There are about 10,000 children.
+        helper.assertValueEqual(children.size(), CHILDREN, "number of children");
+        // Chances for each of the two alleles.
         assertShareOfAlleles(helper, "Growth 6", children, child -> child.growth(), 6, 0.1);
         assertShareOfAlleles(helper, "Growth 4", children, child -> child.growth(), 4, 0.05);
         assertShareOfAlleles(helper, "no Trait", children, child -> child.trait(), Trait.NONE, 0.98);

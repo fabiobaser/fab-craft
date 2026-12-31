@@ -32,6 +32,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ComposterBlock;
+import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -42,17 +43,19 @@ public class WeedsGameTests {
     private static final BlockPos STICKS = new BlockPos(1, 2, 1);
     private static final int GROWTH_TICK = 100;
     private static final int WEED_GROWTH_TICKS = 120 * 20;
+    /** So many that the tolerance of the shares is more than five standard deviations. */
+    private static final int CHILDREN = 40_000;
 
     @GameTest(template = "gametest_empty")
     public static void weedsAppearOnlyInEmptySticks(GameTestHelper helper) {
         RandomSource random = helper.getLevel().random;
-        // 0.5 % per 5 seconds: after 5000 growth ticks there are weeds for sure.
+        // 0.2 % per growth tick (0.5 % per 5 seconds): after 20,000 growth ticks there are weeds for sure.
         CropSticksBlockEntity empty = sticks(helper, STICKS, false);
         CropSticksBlockEntity crossed = sticks(helper, STICKS.east(2), true);
         CropSticksBlockEntity planted = plant(helper, STICKS.west(), genome(1, 1));
         CropSticksBlockEntity mulched = sticks(helper, STICKS.north(), false);
         mulched.mulch();
-        for (int i = 0; i < 5000; i++) {
+        for (int i = 0; i < 20_000; i++) {
             Stream.of(empty, crossed, planted, mulched).forEach(sticks -> sticks.spawnWeeds(random));
         }
         helper.assertTrue(empty.hasWeeds(), "Empty sticks must get weeds");
@@ -73,19 +76,9 @@ public class WeedsGameTests {
         helper.succeed();
     }
 
+    /** Rolls just below and just above the chance, instead of counting many random attempts. */
     private static void assertSpawnChance(
             GameTestHelper helper, boolean underfedNeighbor, float nutrients, double expected) {
-        double share = spawnShare(helper, underfedNeighbor, nutrients);
-        // The expected chance is per 5 seconds; the sticks try once per growth tick.
-        expected = Settings.get(helper.getLevel().registryAccess()).growth().chancePerTick(expected);
-        helper.assertTrue(
-                Math.abs(share - expected) < expected * 0.2,
-                "Chance with " + nutrients + " Nutrients and underfed neighbor " + underfedNeighbor + ": " + share
-                        + " instead of " + expected);
-    }
-
-    /** Spawn attempts do not change the nutrients, because the weeds are removed before they take any. */
-    private static double spawnShare(GameTestHelper helper, boolean underfedNeighbor, float nutrients) {
         CropSticksBlockEntity sticks = sticks(helper, STICKS, false);
         sticks.improveSoil(new SoilAdditive(0, nutrients));
         CropSticksBlockEntity neighbor = sticks(helper, STICKS.west(), false);
@@ -94,15 +87,23 @@ public class WeedsGameTests {
             neighbor.plant(potato(helper), genome(10, 1));
             helper.assertTrue(neighbor.isUnderfed(), "The neighbor must be underfed");
         }
-        int trials = 40_000;
-        int spawned = 0;
-        for (int i = 0; i < trials; i++) {
-            sticks.spawnWeeds(helper.getLevel().random);
-            if (sticks.removeWeeds()) {
-                spawned++;
+        // The expected chance is per 5 seconds; the sticks try once per growth tick.
+        double chance = Settings.get(helper.getLevel().registryAccess()).growth().chancePerTick(expected);
+        String name = "with " + nutrients + " Nutrients and underfed neighbor " + underfedNeighbor + ", expected " + chance;
+        sticks.spawnWeeds(rolling(chance * 1.001));
+        helper.assertFalse(sticks.hasWeeds(), "Chance is too high " + name);
+        sticks.spawnWeeds(rolling(chance * 0.999));
+        helper.assertTrue(sticks.hasWeeds(), "Chance is too low " + name);
+    }
+
+    /** A random source whose {@code nextDouble} always gives the same value. */
+    private static RandomSource rolling(double value) {
+        return new LegacyRandomSource(0) {
+            @Override
+            public double nextDouble() {
+                return value;
             }
-        }
-        return (double) spawned / trials;
+        };
     }
 
     @GameTest(template = "gametest_empty")
@@ -126,7 +127,8 @@ public class WeedsGameTests {
         helper.assertTrue(weeds.areWeedsGrown(), "Weeds must be grown after 2 minutes");
         helper.assertValueEqual(weeds.weedStage(), 2, "stage of grown weeds");
 
-        for (int i = 0; i < 2000; i++) {
+        // 0.5 % per growth tick for each side (5 % per 5 seconds for all four).
+        for (int i = 0; i < 10_000; i++) {
             weeds.spreadWeeds(random);
         }
         helper.assertTrue(empty.hasWeeds(), "Empty sticks next to grown weeds must get weeds");
@@ -319,7 +321,7 @@ public class WeedsGameTests {
     @GameTest(template = "gametest_empty")
     public static void infestedParentsMutateMore(GameTestHelper helper) {
         Breeding.Plant parent = new Breeding.Plant(potato(helper), genome(5, 5));
-        List<Breeding.Plant> children = IntStream.range(0, 100_000)
+        List<Breeding.Plant> children = IntStream.range(0, 2_000_000)
                 .mapToObj(i -> Breeding.attempt(
                         helper.getLevel().registryAccess(),
                         List.of(parent, parent),
@@ -328,8 +330,10 @@ public class WeedsGameTests {
                         Blocks.FARMLAND.defaultBlockState(),
                         helper.getLevel().random))
                 .flatMap(Optional::stream)
+                .limit(CHILDREN)
                 .toList();
-        // About 10,000 children: 10 % up, 10 % down and 20 % for a new climate.
+        helper.assertValueEqual(children.size(), CHILDREN, "number of children");
+        // 10 % up, 10 % down and 20 % for a new climate.
         assertShare(helper, "Growth 6", children, g -> g.growth().first() == 6, g -> g.growth().second() == 6, 0.1);
         assertShare(helper, "Growth 4", children, g -> g.growth().first() == 4, g -> g.growth().second() == 4, 0.1);
         assertShare(
