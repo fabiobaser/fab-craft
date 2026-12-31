@@ -203,6 +203,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Powah! (Rearchitected)](https://www.curseforge.com/minecraft/mc-mods/powah-rearchitected) | Powah-6.2.10.jar |
 | [Prickle](https://www.curseforge.com/minecraft/mc-mods/prickle) | prickle-neoforge-1.21.1-21.1.11.jar |
 | [Productive Bees](https://www.curseforge.com/minecraft/mc-mods/productivebees) | productivebees-1.21.1-13.14.0.jar |
+| [project-1772897](https://www.curseforge.com/minecraft/mc-mods/project-1772897) | voxy-0.2.16-beta-1.21.11.jar |
 | [Rechiseled](https://www.curseforge.com/minecraft/mc-mods/rechiseled) | rechiseled-1.3.0-neoforge-mc1.21.jar |
 | [Rechiseled: Applied Energistics 2](https://www.curseforge.com/minecraft/mc-mods/rechiseled-applied-energistics-2) | rechiseledae-1.0.1-neoforge-mc1.21.1.jar |
 | [Relics](https://www.curseforge.com/minecraft/mc-mods/relics-mod) | relics-1.21.1-0.10.7.8.jar |
@@ -221,6 +222,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [RFTools Storage](https://www.curseforge.com/minecraft/mc-mods/rftools-storage) | rftoolsstorage-1.21-6.0.7.jar |
 | [RFTools Utility](https://www.curseforge.com/minecraft/mc-mods/rftools-utility) | rftoolsutility-1.21-7.0.17.jar |
 | [Rhino](https://www.curseforge.com/minecraft/mc-mods/rhino) | rhino-2101.2.7-build.85.jar |
+| [Roxy](https://www.curseforge.com/minecraft/mc-mods/roxy) | roxy-1.21.1-NeoForge-0.5.1.jar |
 | [Sable](https://www.curseforge.com/minecraft/mc-mods/sable) | sable-neoforge-1.21.1-2.0.7.jar |
 | [Schematic Energistics](https://www.curseforge.com/minecraft/mc-mods/schematic-energistics) | schematicenergistics-1.21.1-1.5.6.jar |
 | [Searchables](https://www.curseforge.com/minecraft/mc-mods/searchables) | Searchables-neoforge-1.21.1-1.0.2.jar |
@@ -248,6 +250,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Traveler's Lantern](https://www.curseforge.com/minecraft/mc-mods/travelers-lantern) | travelers_lantern-0.4.37-1.21.1-neoforge.jar |
 | [True Borderless](https://www.curseforge.com/minecraft/mc-mods/true-borderless) | True-Borderless-1.0.jar |
 | [TxniLib](https://www.curseforge.com/minecraft/mc-mods/txnilib) | txnilib-2.1.0-1.21.1-neoforge.jar |
+| [Voxy SeedGen](https://www.curseforge.com/minecraft/mc-mods/voxy-seedgen) | Voxy SeedGen 0.3.0 1.21.1 NeoForge.jar |
 | [wd's Selling Bin](https://www.curseforge.com/minecraft/mc-mods/wds-selling-bin) | selling_bin-2.2-NEOFORGE-1.21.1.jar |
 | [Yeetus Experimentus](https://www.curseforge.com/minecraft/mc-mods/yeetusexperimentus) | yeetusexperimentus-neoforge-87.0.0.jar |
 | [Yet Another Gravestone [YAGM]](https://www.curseforge.com/minecraft/mc-mods/yagm) | yagm-1.21.1-0.3.3-NEOFORGE.jar |
