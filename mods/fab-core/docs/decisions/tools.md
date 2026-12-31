@@ -18,6 +18,11 @@ Mockup: [design/machine-projector](../design/machine-projector/README.md).
 - No "Pin Materials" button for now (the blocks as a goal in EMI's recipe tree). EMI has no API for it; the way would be `dev.emi.emi.bom.BoM.setGoal` with a synthetic recipe, guarded in `compat/emi`. **Open:** whether it replaces the goal or adds favorites.
 - **Open:** whether Creative Build respects the layer mode and can be undone; the hologram's position rules and when it goes; the recipe; the ghosts' look in JSON.
 
+## Test command
+
+- `/fabcore machines <stage>` builds all machines of a stage side by side on one level (Fabio, 2026-12-31), to test them in the game.
+- Claude's choice, **Open**: it builds nothing if a block is in the way, so that a typing error destroys no base; the Orbital Anchor stands only in its first phase, in stage 4.
+
 ## Guide book
 
 - The guide answers "How does X work? How do I make Y?", the quest book "What do I have to do next?". So the guide explains mechanics and production lines and has no pages per stage; a stage is only named as a fact about a machine. Quests link to the page that explains their subject.

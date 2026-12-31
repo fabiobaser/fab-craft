@@ -6,6 +6,7 @@ navigation:
   position: 1
 since_sections:
   The Machine Projector: "0.16.0"
+  All Machines of a Stage: "0.49.0"
 ---
 
 # Building Multiblocks
@@ -47,3 +48,9 @@ the **Clear** button, removes it. The hologram is only a picture: the projector 
 In creative mode the screen has a **Creative Build** switch. With it on, the button reads **Build Machine** and the
 click on a block builds the whole machine at once, whatever layers are shown. The controller faces you. Blocks that
 stand where the machine goes are replaced.
+
+## All Machines of a Stage
+
+For testing, operators can type `/fabcore machines 4`. It builds every machine of stage 4 side by side in front of you, whole,
+on the height you stand on and facing you. The area must be free: if a block is in the way, the command names it and
+builds nothing. The block tags `fabcore:machines/stage_1` to `stage_7` say which machines a stage has.

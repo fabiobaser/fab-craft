@@ -29,6 +29,7 @@ Library mod for the other mods in this repository: items, blocks and systems tha
 | `./gradlew :fab-core:deploy` | Build the mod and replace the old version in the playground instance |
 | `./gradlew :fab-core:test` | Run the unit tests (the recipe dump's writer); `build` runs them too |
 | `/recipedump static` (in game, with EMI) | Export every recipe EMI knows to `<game dir>/recipe-dumps/` for the wiki's Recipe Viewer; see the wiki README |
+| `/fabcore machines <stage>` (in game, operators) | Build all machines of a stage side by side in front of you; a new machine goes into its block tag `fabcore:machines/stage_<n>` |
 | `./gradlew :fab-core:importMultiblocks` | Copy the finished `fabcore:` recipe types and machines of Multiblocked2 from the playground instance into Fab Core |
 
 ## Code
@@ -42,7 +43,8 @@ All code is in `src/main/java/dev/fabmods/core`; the Javadoc of each class says 
 | `component` | the wafers of the chip production and their ingredient `fabcore:wafer` |
 | `metalworking` | the Metalworking Bench and its recipe type |
 | `gui` | the look of the machine screens for screens without LDLib2: frame, slots, buttons, tabs; Fab Crops uses it too |
-| `projector` | the Machine Projector and its hologram |
+| `projector` | the Machine Projector and its hologram, building whole machines |
+| `command` | the command `/fabcore` |
 | `sound` | sound events, machine sounds, ear protection |
 | `compat/<mod>` | classes of optional mods are used only here. MDG is not in the development runs (it needs Create, Create Deco and Copycats+) |
 | `compat/emi/recipedump` | `/recipedump`; its format is also in `apps/wiki/src/lib/recipe-viewer/dump.ts`, change both together |

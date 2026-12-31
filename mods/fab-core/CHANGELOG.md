@@ -7,6 +7,7 @@
 - Hatch screens have the same look, with lights in the colour of the hatch, what it holds in words, and Auto IO as a tab
 - Hatches, Void, Redstone, Rotation and Energy are now tabs that change the whole machine screen; the hatch cards show what is inside, and the Energy tab explains overclocking
 - The Metalworking Bench and the Machine Projector have the new look too
+- For pack authors: `/fabcore machines <stage>` builds all machines of a stage side by side for testing; the block tags `fabcore:machines/stage_1` to `stage_7` say which
 
 ## 0.45.2 (2026-12-30)
 

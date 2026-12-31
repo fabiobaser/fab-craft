@@ -3,6 +3,7 @@ package dev.fabmods.core;
 import com.mojang.logging.LogUtils;
 import dev.fabmods.core.advancement.ModTriggers;
 import dev.fabmods.core.anchor.OrbitalAnchor;
+import dev.fabmods.core.command.MachinesCommand;
 import dev.fabmods.core.compat.corequests.QuestBook;
 import dev.fabmods.core.compat.create.KineticColumns;
 import dev.fabmods.core.compat.create.ShaftInputs;
@@ -41,6 +42,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 
 @Mod(FabCore.MOD_ID)
@@ -57,6 +59,7 @@ public class FabCore {
         Mbd2Definitions.register(modEventBus, modContainer);
         MachineNamespaces.register(modEventBus);
         MachineBuilder.register(modEventBus);
+        NeoForge.EVENT_BUS.addListener(MachinesCommand::register);
         RepeatedColumns.register();
         FormedCasings.register();
         HandWorked.register();
