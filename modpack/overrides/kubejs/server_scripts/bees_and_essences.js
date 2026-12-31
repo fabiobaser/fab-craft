@@ -61,6 +61,17 @@ const COMB_RAW_ORES = {
 // Alloy bee: combs for the raw materials above. The centrifuge gave 4 to 6 nuggets of the alloy, of steel 7 to 12.
 const ALLOY_COMBS = { bronze: 7, brass: 7, constantan: 7, electrum: 7, invar: 7, steel: 4 }
 
+const ESSENCE_RING = ['EEE', 'E E', 'EEE']
+// Essence, recipe, pattern, result, amount: as in Mystical Agriculture.
+const ESSENCES_WITHOUT_RECIPE = [
+  ['sulfur', 'sulfur', ['EEE'], 'ftbmaterials:sulfur_dust', 8],
+  ['saltpeter', 'niter', ['EEE'], 'ftbmaterials:niter_dust', 8],
+  ['graphite', 'graphite_ingot', ESSENCE_RING, 'ftbmaterials:graphite_ingot', 5],
+  ['ruby', 'ruby', ESSENCE_RING, 'ftbmaterials:ruby_gem', 6],
+  ['sapphire', 'sapphire', ESSENCE_RING, 'ftbmaterials:sapphire_gem', 6],
+  ['apatite', 'apatite', ESSENCE_RING, 'ftbmaterials:apatite_gem', 16],
+]
+
 ServerEvents.recipes(event => {
   const added = []
   const missing = []
@@ -97,6 +108,13 @@ ServerEvents.recipes(event => {
   }
   Object.keys(ESSENCE_RAW_ORES).forEach(metal => essence(metal, ESSENCES_PER_METAL, [ESSENCE_RAW_ORES[metal]]))
   Object.keys(ALLOY_RAW_MATERIALS).forEach(alloy => essence(alloy, ESSENCES_PER_ALLOY, ALLOY_RAW_MATERIALS[alloy]))
+
+  // Mystical Agriculture's recipes of these essences do not load: their result is a tag, FTB Materials puts its item
+  // there, and the recipe type cannot read that. The same recipes with the item. Silicon and lumium have the same
+  // problem and are left out: silicon starts in stage 6, and lumium is a metal.
+  ESSENCES_WITHOUT_RECIPE.forEach(([essence, id, pattern, item, count]) => {
+    event.shaped(Item.of(item, count), pattern, { E: `mysticalagriculture:${essence}_essence` }).id(`fabcraft:essence/${id}`)
+  })
 
   // The recipe of each comb in the centrifuge, by its bee.
   const centrifuge = {}
