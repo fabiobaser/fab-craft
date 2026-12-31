@@ -270,6 +270,9 @@ Remnants | RPG Stats, Skills & Progression gives an item at each level. `config/
 potions, food and arrows (Fabio, 2026-12-26). The mod's own list had iron tools, diamond armor, metals and netherite,
 but gear comes from Forgeweave and metals from the machines.
 
+Tools need no level: `items_list` in `config/ras/items_lock.json` is empty (Fabio, 2026-12-31). The mod locked diamond
+and netherite tools, and a locked pickaxe mined nothing.
+
 ## A version for the players
 
 In Claude Code, `/fab-craft:publish-modpack` (optionally `patch`, `minor`, `major` or a version) does all of this.
