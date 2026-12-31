@@ -48,7 +48,7 @@ The Bessemer Converter is 5 × 7 × 3 blocks (width × height × depth):
 
 - a base of <ItemLink id="fabcore:riveted_iron_casing" /> with a bearing block at each end
 - the converter between them: <ItemLink id="fabcore:refractory_bricks" /> with a band of <ItemLink id="fabcore:riveted_iron_casing" />, and <ItemLink id="create:industrial_iron_block" /> as its trunnions
-- on top its glowing mouth, a <ItemLink id="minecraft:magma_block" />, and above it an <ItemLink id="fabcore:exhaust_port" /> between two casings
+- on top its open mouth between two <ItemLink id="fabcore:refractory_bricks" />, and above it an <ItemLink id="fabcore:exhaust_port" /> between two casings
 
 The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air. Iron Blocks do instead of the Industrial Iron.
 Any Riveted Iron Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.

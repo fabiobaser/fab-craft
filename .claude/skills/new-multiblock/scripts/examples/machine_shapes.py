@@ -20,7 +20,7 @@ STEEL = CASING[5]
 # Create is optional for Fab Core, so its blocks have a vanilla block beside them.
 PALETTE = {
     'F': 'fabcore:refractory_bricks',  # heat
-    'M': 'minecraft:magma_block',  # visible glow
+    'M': 'minecraft:magma_block',  # visible glow, only from stage 5 on
     'K': tuple(f'minecraft:{wax}{age}' for wax in ('', 'waxed_')  # electricity
                for age in ('copper_block', 'exposed_copper', 'weathered_copper', 'oxidized_copper')),
     'L': 'minecraft:waxed_cut_copper_slab',  # busbars
@@ -41,7 +41,7 @@ def layers_from(text):
 
 
 SHAPES = {name: (stage, layers_from(text)) for name, stage, text in (
-    # a pear of bricks that hangs between two bearing blocks, its glowing mouth below the exhaust hood
+    # a pear of bricks that hangs between two bearing blocks, its open mouth below the exhaust hood
     ('bessemer_converter', 4, '''
 XXCXX
 XXXXX
@@ -64,7 +64,7 @@ IF.FI
 .XXX.
 
 .....
-.FMF.
+.F.F.
 .....
 
 .....
