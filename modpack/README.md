@@ -166,6 +166,12 @@ later stage. Two things differ from vanilla:
 becomes the matching iron part of Forgeweave and diamond gear a diamond. Mobs keep their gear. To switch it off, set
 `REPLACE_IRON_AND_DIAMOND_GEAR` in `structure_loot.js` to `false` and run `/reload`.
 
+Mekanism Diesel Generators 1.5.0 builds no high voltage lines in the world (`worldgen` under `highVoltage` in
+`config/mekanismdieselgenerators-server.toml`). They are decoration, and planning their routes can stop a server for
+more than two minutes when a player reaches new land: long enough for the server's watchdog to end it. The lines that
+players build are not affected. Before turning them on again, try `/forceload add 20000 20000` and similar places on a
+dedicated server.
+
 ## Applied Energistics 2
 
 `kubejs/server_scripts/ae2.js` ties the key devices of AE2 and its addons to the components of stages 5 to 7. The guide
