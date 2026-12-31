@@ -12,11 +12,16 @@
 // - Fusion Reactor Controller: Quantum Circuits (the last goal of stage 7) instead of ultimate circuits.
 // - Flux Core (every plug, point, controller and storage of Flux Networks): Quantum Circuit and Fission Reactor Casing
 //   instead of an ender eye and obsidian, so wireless power comes with the reactors and not with the first redstone.
+// - Exhaust pipes, stacks, outlets, silencers and wall bulkheads: iron instead of steel, the other way round. The Boiler
+//   and the other early burning machines need them before there is steel.
 // The Inline-6, V8 and V12 keep MDG's recipes: their blocks are the first electricity of stage 5.
 
 const STEEL = '#mekanismdieselgenerators:steel'
 
 ServerEvents.recipes(event => {
+  const IRON = '#c:ingots/iron'
+  const EXHAUST_PIPE = 'mekanismdieselgenerators:exhaust_pipe'
+
   const replace = (id, result, pattern, key) => {
     event.remove({ id: id })
     event.shaped(result, pattern, key).id(id)
@@ -33,6 +38,26 @@ ServerEvents.recipes(event => {
   replace('mekanismdieselgenerators:air_compressor', 'mekanismdieselgenerators:air_compressor',
     ['PBP', 'LSL', 'PPP'],
     { P: STEEL, B: '#c:buckets/empty', L: 'fabcore:lightweight_frame', S: 'create:shaft' })
+
+  replace(EXHAUST_PIPE, Item.of(EXHAUST_PIPE, 8),
+    ['PPP', '   ', 'PPP'],
+    { P: IRON })
+
+  replace('mekanismdieselgenerators:exhaust_stack', 'mekanismdieselgenerators:exhaust_stack',
+    ['P P', 'P P', 'PXP'],
+    { P: IRON, X: EXHAUST_PIPE })
+
+  replace('mekanismdieselgenerators:exhaust_outlet', 'mekanismdieselgenerators:exhaust_outlet',
+    [' P', 'XP', ' P'],
+    { P: IRON, X: EXHAUST_PIPE })
+
+  replace('mekanismdieselgenerators:exhaust_silencer', 'mekanismdieselgenerators:exhaust_silencer',
+    ['PBP', 'XWX', 'PBP'],
+    { P: IRON, B: 'minecraft:iron_bars', X: EXHAUST_PIPE, W: 'minecraft:white_wool' })
+
+  replace('mekanismdieselgenerators:exhaust_bulkhead', Item.of('mekanismdieselgenerators:exhaust_bulkhead', 2),
+    ['PSP', 'SXS', 'PSP'],
+    { P: IRON, S: '#c:stones', X: EXHAUST_PIPE })
 
   replace('mekanismgenerators:fission_reactor/casing', Item.of('mekanismgenerators:fission_reactor_casing', 4),
     [' I ', 'IXI', ' I '],
