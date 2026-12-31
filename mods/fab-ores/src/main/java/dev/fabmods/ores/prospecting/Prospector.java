@@ -3,6 +3,7 @@ package dev.fabmods.ores.prospecting;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.fabmods.ores.FabOres;
+import java.util.Optional;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.StringRepresentable;
@@ -24,8 +25,9 @@ import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
  * @param cooldown ticks between two uses
  * @param minShare for one that searches a single ore: how much of it a vein needs to count, against the vein with the
  *                 largest share of it
+ * @param allEnergy for one that searches a single ore: FE per use when it searches for all of them, {@code energy} if missing
  */
-public record Prospector(int radius, Show show, int step, int energy, int capacity, int cooldown, float minShare) {
+public record Prospector(int radius, Show show, int step, int energy, int capacity, int cooldown, float minShare, Optional<Integer> allEnergy) {
     public enum Show implements StringRepresentable {
         LIST("list"), MAP("map");
 
@@ -49,7 +51,8 @@ public record Prospector(int radius, Show show, int step, int energy, int capaci
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("energy", 0).forGetter(Prospector::energy),
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("capacity", 0).forGetter(Prospector::capacity),
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("cooldown", 20).forGetter(Prospector::cooldown),
-            Codec.floatRange(0, 1).optionalFieldOf("min_share", 0F).forGetter(Prospector::minShare)
+            Codec.floatRange(0, 1).optionalFieldOf("min_share", 0F).forGetter(Prospector::minShare),
+            ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("all_energy").forGetter(Prospector::allEnergy)
     ).apply(i, Prospector::new));
 
     public static final DataMapType<Item, Prospector> DATA_MAP = DataMapType

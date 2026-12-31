@@ -5,15 +5,19 @@ import dev.fabmods.ores.ModContent;
 import dev.fabmods.ores.client.DeepScannerScreen;
 import dev.fabmods.ores.vein.GeneratedVeins;
 import dev.fabmods.ores.vein.OreTypes;
+import dev.fabmods.ores.vein.Vein;
 import dev.fabmods.ores.vein.VeinGrid;
 import dev.fabmods.ores.vein.VeinSearch;
 import io.netty.buffer.ByteBuf;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -29,16 +33,20 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Searches a large area for the veins of one ore, also in land that nobody has seen, and marks them on the map. Sneaking
- * and right-click choose the ore.
+ * Searches a large area for the veins of one ore or of all, also in land that nobody has seen, and marks them on the map.
+ * Sneaking and right-click choose the ore.
  */
 public class DeepScannerItem extends ProspectorItem {
+    /** The choice of all ores instead of one. */
+    public static final Block ALL = Blocks.AIR;
+
     /** From the screen: the player chose an ore for the scanner in this hand. */
     private record Choose(boolean mainHand, Block ore) implements CustomPacketPayload {
         static final Type<Choose> TYPE = new Type<>(FabOres.id("choose_ore"));
@@ -78,6 +86,16 @@ public class DeepScannerItem extends ProspectorItem {
         return stack.get(ModContent.ORE.get());
     }
 
+    /** "Copper Ore", or "All ores" for {@link #ALL}. */
+    public static MutableComponent name(Block ore) {
+        return ore == ALL ? Component.translatable("fabores.deep_scanner.all") : ore.getName();
+    }
+
+    @Override
+    public int cost(ItemStack stack, Prospector settings) {
+        return ore(stack) == ALL ? settings.allEnergy().orElse(settings.energy()) : settings.energy();
+    }
+
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
@@ -94,9 +112,12 @@ public class DeepScannerItem extends ProspectorItem {
     protected boolean prospect(ServerPlayer player, ItemStack stack, Prospector settings) {
         ServerLevel level = player.serverLevel();
         Block ore = ore(stack);
-        Set<ResourceLocation> wanted = OreTypes.richIn(ore, OreTypes.veins(level.registryAccess(), level.dimension()), settings.minShare());
+        List<Holder.Reference<Vein>> all = OreTypes.veins(level.registryAccess(), level.dimension());
+        Set<ResourceLocation> wanted = ore == ALL ? all.stream().map(vein -> vein.key().location()).collect(Collectors.toSet())
+                : OreTypes.richIn(ore, all, settings.minShare());
         if (wanted.isEmpty()) {
-            player.displayClientMessage(Component.translatable("fabores.deep_scanner.not_here", ore.getName()).withStyle(ChatFormatting.RED), true);
+            player.displayClientMessage((ore == ALL ? Component.translatable("fabores.deep_scanner.no_veins")
+                    : Component.translatable("fabores.deep_scanner.not_here", ore.getName())).withStyle(ChatFormatting.RED), true);
             return false;
         }
         level.playSound(null, player.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 0.8F, 1.4F);
@@ -108,9 +129,10 @@ public class DeepScannerItem extends ProspectorItem {
     private static void show(ServerPlayer player, ServerLevel level, Block ore, List<GeneratedVeins.Entry> veins, Prospector settings) {
         KnownVeins.add(player, level.dimension(), veins);
         player.displayClientMessage(veins.stream().mapToDouble(vein -> distance(vein, player)).min().stream()
-                .mapToObj(nearest -> Component.translatable("fabores.deep_scanner.marked", ore.getName(), veins.size(), settings.rounded(nearest)))
+                .mapToObj(nearest -> Component.translatable("fabores.deep_scanner.marked", name(ore), veins.size(), settings.rounded(nearest)))
                 .findFirst()
-                .orElseGet(() -> Component.translatable("fabores.deep_scanner.none", ore.getName(), settings.side(), settings.side())), true);
+                .orElseGet(() -> ore == ALL ? Component.translatable("fabores.prospector.none", settings.side(), settings.side())
+                        : Component.translatable("fabores.deep_scanner.none", ore.getName(), settings.side(), settings.side())), true);
     }
 
     @Override
@@ -121,7 +143,7 @@ public class DeepScannerItem extends ProspectorItem {
         }
         Block ore = ore(stack);
         tooltip.add(ore == null ? Component.translatable("fabores.deep_scanner.no_ore").withStyle(ChatFormatting.GRAY)
-                : Component.translatable("fabores.deep_scanner.ore", ore.getName().withStyle(ChatFormatting.AQUA)).withStyle(ChatFormatting.GRAY));
+                : Component.translatable("fabores.deep_scanner.ore", name(ore).withStyle(ChatFormatting.AQUA)).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("fabores.deep_scanner.tooltip", settings.side(), settings.side()).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("fabores.deep_scanner.tooltip.choose").withStyle(ChatFormatting.GRAY));
         appendEnergy(stack, settings, tooltip);

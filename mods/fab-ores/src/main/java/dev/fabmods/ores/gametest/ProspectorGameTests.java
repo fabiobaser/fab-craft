@@ -116,8 +116,29 @@ public class ProspectorGameTests {
         stack.set(ModContent.ORE.get(), Blocks.COPPER_ORE); // the mod itself has no veins
         stack.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
         helper.assertTrue(ProspectorItem.energy(stack) == settings.capacity(), "A scan for nothing took energy");
+        stack.set(ModContent.ORE.get(), DeepScannerItem.ALL);
+        stack.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        helper.assertTrue(ProspectorItem.energy(stack) == settings.capacity(), "A scan for all ores of no veins took energy");
+        ItemStack all = ItemStack.parse(helper.getLevel().registryAccess(), stack.save(helper.getLevel().registryAccess())).orElseThrow();
+        helper.assertTrue(DeepScannerItem.ore(all) == DeepScannerItem.ALL, "The choice of all ores is not saved");
+        stack.set(ModContent.ORE.get(), Blocks.COPPER_ORE);
         ItemStack loaded = ItemStack.parse(helper.getLevel().registryAccess(), stack.save(helper.getLevel().registryAccess())).orElseThrow();
         helper.assertTrue(DeepScannerItem.ore(loaded) == Blocks.COPPER_ORE, "The ore is not saved");
+        helper.succeed();
+    }
+
+    /** All ores cost as much as one, unless {@code all_energy} says otherwise. */
+    @GameTest(template = "gametest_empty")
+    public static void allOresCanHaveTheirOwnCost(GameTestHelper helper) {
+        var scanner = (DeepScannerItem) ModContent.DEEP_SCANNER.get();
+        ItemStack stack = new ItemStack(scanner);
+        Prospector same = new Prospector(16, Prospector.Show.MAP, 1, 1000, 5000, 20, 0.25F, Optional.empty());
+        Prospector more = new Prospector(16, Prospector.Show.MAP, 1, 1000, 5000, 20, 0.25F, Optional.of(3000));
+        stack.set(ModContent.ORE.get(), Blocks.COPPER_ORE);
+        helper.assertTrue(scanner.cost(stack, more) == 1000, "One ore costs " + scanner.cost(stack, more));
+        stack.set(ModContent.ORE.get(), DeepScannerItem.ALL);
+        helper.assertTrue(scanner.cost(stack, same) == 1000, "All ores cost " + scanner.cost(stack, same));
+        helper.assertTrue(scanner.cost(stack, more) == 3000, "With their own cost they cost " + scanner.cost(stack, more));
         helper.succeed();
     }
 

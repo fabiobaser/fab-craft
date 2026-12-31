@@ -21,7 +21,8 @@
 - Hammer and Electric Prospector ask a list of the veins that were really generated, not the grid. The grid would be wrong in chunks that are older than the mod or than a change of the veins. The list is saved with every save of the world, also with the chunks that a stopping server still finishes.
 - The server saves the marks with the player, so they are the same on every computer.
 - The Deep Scanner looks for one chosen ore in 33×33 chunks for a lot of FE. For land that does not exist yet it asks the grid, elsewhere the list. It reads from the disk whether a chunk exists, so it loads and generates none.
-- **Planned** (Fabio, 2026-12-31): besides one ore, the Deep Scanner's screen offers "All ores", which marks every vein in range. **Open:** whether that costs more FE.
+- Its screen also offers "All ores" (Fabio, 2026-12-31), which marks every vein in range, also the poor ones. It costs as much as one ore; `all_energy` in the data map changes that.
+- The screen has the look of Fab Core's machine screens ([design/deep-scanner](design/deep-scanner/README.md)), but draws it itself, so that Fab Ores still needs no other mod.
 - It leaves out veins that will lie in the void of the End or in a cave. It looks for rock at up to nine places around the middle, so it rather misses a vein than shows one that is not there: in a test world none was wrong, 5 of 34 were missing in the Nether and 2 of 20 in the End.
 - Ores are the same if they share a tag `c:ores/<name>`. It marks only veins with at least a quarter (`min_share`) of the share that the best vein for this ore has. Without that, a search for copper would mark almost every vein.
 - **Open:** ranges, costs and recipes are Claude's proposals.

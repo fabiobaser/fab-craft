@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The Deep Scanner can search for all ores at once; the new setting `all_energy` can give that its own cost
+- The screen of the Deep Scanner has a new look and names the veins of an ore
+
 ## 0.3.1 (2026-12-30)
 
 - First release on CurseForge

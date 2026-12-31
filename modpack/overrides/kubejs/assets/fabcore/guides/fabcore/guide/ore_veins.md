@@ -53,7 +53,7 @@ Three tools tell which veins are near. Hold one and right-click.
 |---|---|---|---|
 | <ItemLink id="fabores:prospector_hammer" /> | 5×5 chunks | the veins and how far away they are, in the chat | 1 durability of 64 |
 | <ItemLink id="fabores:electric_prospector" /> | 11×11 chunks | the veins on the world map | 2,000 FE of 100,000 FE |
-| <ItemLink id="fabores:deep_scanner" /> | 33×33 chunks | the veins with one ore on the world map | 1,000,000 FE of 10,000,000 FE |
+| <ItemLink id="fabores:deep_scanner" /> | 33×33 chunks | the veins with one ore, or all veins, on the world map | 1,000,000 FE of 10,000,000 FE |
 
 - **The hammer** gives no direction and rounds the distance to 16 blocks. Walk a little and use it again: if the number
   falls, the direction is right. The distance is measured to the middle of the vein, and its depth does not count.
@@ -67,14 +67,14 @@ Three tools tell which veins are near. Hold one and right-click.
 
 ## Searching for one ore
 
-The <ItemLink id="fabores:deep_scanner" /> looks for a single ore, up to about 260 blocks away in each direction, and also
+The <ItemLink id="fabores:deep_scanner" /> looks for a single ore or for all, up to about 260 blocks away in each direction, and also
 in land that nobody has explored.
 
 1. **Sneak and right-click** to choose the ore. The list has all ores of the veins in this dimension. Hold the mouse over
-   one to see which veins the scan will mark.
+   one to see which veins the scan will mark. **All ores** marks every vein in range, for the same energy.
 2. **Right-click** to scan. The veins appear on JourneyMap and stay there.
 
-It marks only veins that are worth the way. Osmium veins, for example, hold a little copper, and a scan for copper leaves
+For a single ore it marks only veins that are worth the way. Osmium veins, for example, hold a little copper, and a scan for copper leaves
 them out.
 
 In the caves of the Nether it misses a few veins that nobody has seen yet.

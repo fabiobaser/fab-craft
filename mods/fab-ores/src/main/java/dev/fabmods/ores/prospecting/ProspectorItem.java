@@ -56,20 +56,26 @@ public class ProspectorItem extends Item {
             return InteractionResultHolder.pass(stack);
         }
         boolean free = player.hasInfiniteMaterials();
-        if (!free && energy(stack) < settings.energy()) {
-            player.displayClientMessage(Component.translatable("fabores.prospector.no_energy", settings.energy())
+        int cost = cost(stack, settings);
+        if (!free && energy(stack) < cost) {
+            player.displayClientMessage(Component.translatable("fabores.prospector.no_energy", cost)
                     .withStyle(ChatFormatting.RED), true);
             return InteractionResultHolder.fail(stack);
         }
         if (player instanceof ServerPlayer serverPlayer && prospect(serverPlayer, stack, settings)) {
-            if (!free && settings.energy() > 0) {
-                stack.set(ModContent.ENERGY.get(), energy(stack) - settings.energy());
+            if (!free && cost > 0) {
+                stack.set(ModContent.ENERGY.get(), energy(stack) - cost);
             }
             stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
             player.getCooldowns().addCooldown(this, settings.cooldown());
             player.awardStat(Stats.ITEM_USED.get(this));
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    }
+
+    /** FE for one use. */
+    public int cost(ItemStack stack, Prospector settings) {
+        return settings.energy();
     }
 
     /** Searches, and returns whether that takes energy and durability. */
@@ -120,10 +126,10 @@ public class ProspectorItem extends Item {
         appendEnergy(stack, settings, tooltip);
     }
 
-    static void appendEnergy(ItemStack stack, Prospector settings, List<Component> tooltip) {
+    void appendEnergy(ItemStack stack, Prospector settings, List<Component> tooltip) {
         if (settings.capacity() > 0) {
             tooltip.add(Component.translatable("fabores.prospector.energy", String.format("%,d", energy(stack)),
-                    String.format("%,d", settings.capacity()), String.format("%,d", settings.energy())).withStyle(ChatFormatting.GRAY));
+                    String.format("%,d", settings.capacity()), String.format("%,d", cost(stack, settings))).withStyle(ChatFormatting.GRAY));
         }
     }
 
