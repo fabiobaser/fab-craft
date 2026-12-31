@@ -38,8 +38,13 @@ softly while it cures.
   <ImportStructure src="scenes/autoclave_structure.snbt" />
 </GameScene>
 
-The Autoclave is 5 × 3 × 3 blocks (width × height × depth) of <ItemLink id="fabcore:titanium_casing" />. The three blocks
-in the middle of the middle layer (in the centre row, from left to right) may be anything, also air.
+The Autoclave is 5 × 5 × 4 blocks (width × height × depth):
+
+- the vessel of <ItemLink id="fabcore:titanium_casing" />, hollow inside
+- a round door of <ItemLink id="ftbmaterials:steel_block" /> at the front with a <ItemLink id="minecraft:glass" /> in its middle, and the same plate without the window at the back
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Any Titanium Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:autoclave" />, in the middle of the front bottom row. It forms by itself.
 
@@ -47,9 +52,11 @@ Place the controller, <ItemLink id="fabcore:autoclave" />, in the middle of the 
 
 <GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/autoclave_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="5" y="5" z="4" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Titanium Casing blocks join into one frame: the bevelled edge stays only
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only
 around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs

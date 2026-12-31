@@ -30,24 +30,30 @@ left. A catalyst is not used up, so the iron in the controller lasts.
 
 ## Building it
 
-<GameScene zoom="1.5" interactive={true}>
+<GameScene zoom="1.1" interactive={true}>
   <ImportStructure src="scenes/haber_bosch_converter_structure.snbt" />
 </GameScene>
 
-The Haber-Bosch Converter is 3 × 6 × 3 blocks (width × height × depth) of <ItemLink id="fabcore:aluminium_casing" />. The blocks
-in the middle may be anything, also air.
+The Haber-Bosch Converter is 3 × 8 × 3 blocks (width × height × depth):
+
+- a base of <ItemLink id="fabcore:aluminium_casing" />
+- the tower of <ItemLink id="ftbmaterials:steel_block" />
+- two flanges of <ItemLink id="fabcore:aluminium_casing" /> around it, and a cap of <ItemLink id="fabcore:aluminium_casing" /> on top
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Any Aluminium Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:haber_bosch_converter" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
 
-<GameScene zoom="1.5" interactive={true}>
+<GameScene zoom="1.1" interactive={true}>
   <ImportStructure src="scenes/haber_bosch_converter_formed.snbt" />
   <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="3" y="6" z="3" />
+  <Entity id="minecraft:marker" x="3" y="8" z="3" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Aluminium Casing blocks join into one frame: the bevelled edge stays only around the
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only around the
 outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs

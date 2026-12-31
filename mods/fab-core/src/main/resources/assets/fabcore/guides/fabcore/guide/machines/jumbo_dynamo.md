@@ -37,9 +37,15 @@ It needs steel for the <ItemLink id="fabcore:gearbox" /> and the <ItemLink id="f
   <ImportStructure src="scenes/jumbo_dynamo_structure.snbt" />
 </GameScene>
 
-The Jumbo Dynamo is 7 × 3 × 3 blocks (width × height × depth) of <ItemLink id="fabcore:riveted_iron_casing" />. In the two upper
-layers, the second to fourth block from the left as seen from the front are <ItemLink id="minecraft:copper_block" />s, the field
-magnets: 15 blocks, weathered and waxed ones too. The inside can be any block.
+The Jumbo Dynamo is 7 × 4 × 3 blocks (width × height × depth):
+
+- a base of <ItemLink id="fabcore:riveted_iron_casing" />
+- the field magnets of <ItemLink id="minecraft:copper_block" />, with a yoke of <ItemLink id="fabcore:riveted_iron_casing" /> on top: weathered and waxed blocks do too
+- the shaft of <ItemLink id="create:industrial_iron_block" /> from the magnets to the steam engine of <ItemLink id="fabcore:riveted_iron_casing" />
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Iron Blocks do instead of the Industrial Iron.
+Any Riveted Iron Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:jumbo_dynamo" />, in the middle of the front bottom row. It forms by itself.
 
@@ -48,10 +54,10 @@ Place the controller, <ItemLink id="fabcore:jumbo_dynamo" />, in the middle of t
 <GameScene zoom="1.3" interactive={true}>
   <ImportStructure src="scenes/jumbo_dynamo_formed.snbt" />
   <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="7" y="3" z="3" />
+  <Entity id="minecraft:marker" x="7" y="4" z="3" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Riveted Iron Casing blocks join into one frame, and the controller in front
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame, and the controller in front
 shows which machine it is.
 
 ## A closed loop

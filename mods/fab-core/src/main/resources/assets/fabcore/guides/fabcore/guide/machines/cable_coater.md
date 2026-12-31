@@ -37,24 +37,32 @@ Build it first: the controller of every other electric machine needs two <ItemLi
 
 ## Building it
 
-<GameScene zoom="1.8" interactive={true}>
+<GameScene zoom="1.3" interactive={true}>
   <ImportStructure src="scenes/cable_coater_structure.snbt" />
 </GameScene>
 
-The Cable Coater is 5 × 2 × 2 blocks (width × height × depth), all <ItemLink id="fabcore:steel_casing" />.
+The Cable Coater is 7 × 3 × 3 blocks (width × height × depth):
+
+- a base of <ItemLink id="fabcore:steel_casing" />
+- the coating head of <ItemLink id="fabcore:steel_casing" /> in the middle
+- on the right as seen from the front the reel of <ItemLink id="minecraft:copper_block" /> with the bare wire, on the left the reel of <ItemLink id="create:industrial_iron_block" /> with the finished cable, each between four posts of <ItemLink id="create:metal_girder" />
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Iron Blocks do instead of the Industrial Iron. Iron Bars do instead of the Metal Girders.
+Any Steel Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:cable_coater" />, in the middle of the front bottom row. It forms by
 itself.
 
 ## Formed
 
-<GameScene zoom="1.8" interactive={true}>
+<GameScene zoom="1.3" interactive={true}>
   <ImportStructure src="scenes/cable_coater_formed.snbt" />
   <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="5" y="2" z="2" />
+  <Entity id="minecraft:marker" x="7" y="3" z="3" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Steel Casing blocks join into one frame: the bevelled edge stays only around
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only around
 the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs

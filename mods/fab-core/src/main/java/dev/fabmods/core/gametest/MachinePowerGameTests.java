@@ -82,15 +82,7 @@ public class MachinePowerGameTests {
             return;
         }
         BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 0));
-        BlockState casing = BuiltInRegistries.BLOCK.get(FabCore.id("aluminium_casing")).defaultBlockState();
-        for (int x = -2; x <= 2; x++) {
-            for (int y = 0; y < 3; y++) {
-                for (int z = 0; z < 2; z++) {
-                    helper.getLevel().setBlockAndUpdate(pos.offset(x, y, z), casing);
-                }
-            }
-        }
-        helper.getLevel().setBlockAndUpdate(pos, BuiltInRegistries.BLOCK.get(mill).defaultBlockState());
+        MachineBatch.build(helper, new MachineBatch.Machine("rolling_mill"), pos);
         helper.runAfterDelay(40, () -> {
             MBDMultiblockMachine machine = (MBDMultiblockMachine) IMachine.ofMachine(helper.getLevel(), pos).orElseThrow();
             helper.assertTrue(machine.isFormed(), "The Rolling Mill does not form");
@@ -129,14 +121,7 @@ public class MachinePowerGameTests {
         }
         BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 0));
         BlockState casing = BuiltInRegistries.BLOCK.get(FabCore.id("aluminium_casing")).defaultBlockState();
-        for (int x = -2; x <= 2; x++) {
-            for (int y = 0; y < 3; y++) {
-                for (int z = 0; z < 2; z++) {
-                    helper.getLevel().setBlockAndUpdate(pos.offset(x, y, z), casing);
-                }
-            }
-        }
-        helper.getLevel().setBlockAndUpdate(pos, BuiltInRegistries.BLOCK.get(mill).defaultBlockState());
+        MachineBatch.build(helper, new MachineBatch.Machine("rolling_mill"), pos);
         helper.runAfterDelay(40, () -> {
             MBDMultiblockMachine machine = (MBDMultiblockMachine) IMachine.ofMachine(helper.getLevel(), pos).orElseThrow();
             helper.assertTrue(machine.isFormed(), "The Rolling Mill does not form");

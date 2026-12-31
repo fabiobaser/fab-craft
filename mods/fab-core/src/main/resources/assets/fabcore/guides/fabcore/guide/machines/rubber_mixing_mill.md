@@ -35,24 +35,31 @@ electricity. While it works, its rolls turn.
 
 ## Building it
 
-<GameScene zoom="2.6" interactive={true}>
+<GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/rubber_mixing_mill_structure.snbt" />
 </GameScene>
 
-The Rubber Mixing Mill is 3 × 2 × 2 blocks (width × height × depth), all <ItemLink id="fabcore:riveted_iron_casing" />.
+The Rubber Mixing Mill is 5 × 3 × 3 blocks (width × height × depth):
+
+- a base and two side frames of <ItemLink id="fabcore:riveted_iron_casing" />
+- between them two rolls of <ItemLink id="create:industrial_iron_block" />
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Iron Blocks do instead of the Industrial Iron.
+Any Riveted Iron Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:rubber_mixing_mill" />, in the middle of the front bottom row. It forms by
 itself.
 
 ## Formed
 
-<GameScene zoom="2.6" interactive={true}>
+<GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/rubber_mixing_mill_formed.snbt" />
   <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="3" y="2" z="2" />
+  <Entity id="minecraft:marker" x="5" y="3" z="3" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Riveted Iron Casing blocks join into one frame: the bevelled edge stays only
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only
 around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs

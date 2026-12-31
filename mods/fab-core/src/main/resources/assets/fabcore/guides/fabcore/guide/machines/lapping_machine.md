@@ -29,7 +29,15 @@ The Lapping Machine runs on FE and uses Alumina as the abrasive and water.
   <ImportStructure src="scenes/lapping_machine_structure.snbt" />
 </GameScene>
 
-The Lapping Machine is 5 × 3 × 4 blocks (width × height × depth) of <ItemLink id="fabcore:titanium_casing" />. The 6 blocks inside may be anything, also air.
+The Lapping Machine is 5 × 3 × 5 blocks (width × height × depth):
+
+- a round base of <ItemLink id="fabcore:titanium_casing" />
+- the lapping plate of <ItemLink id="create:industrial_iron_block" /> on it
+- the arm of <ItemLink id="fabcore:titanium_casing" />, which reaches over the plate from behind
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Iron Blocks do instead of the Industrial Iron.
+Any Titanium Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:lapping_machine" />, in the middle of the front bottom row. It forms by itself.
 
@@ -37,9 +45,11 @@ Place the controller, <ItemLink id="fabcore:lapping_machine" />, in the middle o
 
 <GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/lapping_machine_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="5" y="3" z="5" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Titanium Casing blocks join into one frame: the bevelled edge stays only around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

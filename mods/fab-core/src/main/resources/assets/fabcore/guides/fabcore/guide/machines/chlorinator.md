@@ -43,22 +43,30 @@ column flickers with the glow of the bed and the status light pulses.
 
 ## Building it
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.5" interactive={true}>
   <ImportStructure src="scenes/chlorinator_structure.snbt" />
 </GameScene>
 
-The Chlorinator is 3 × 4 × 3 blocks (width × height × depth) of <ItemLink id="fabcore:aluminium_casing" />. The centre
-blocks of the second and third layer may be anything, also air.
+The Chlorinator is 5 × 6 × 3 blocks (width × height × depth):
+
+- a base of <ItemLink id="fabcore:aluminium_casing" />
+- the column: its foot of <ItemLink id="fabcore:refractory_bricks" />, the rest of <ItemLink id="fabcore:aluminium_casing" /> with a sight glass of <ItemLink id="minecraft:glass" /> at the front
+- the condenser of <ItemLink id="ftbmaterials:steel_block" /> beside it, joined to the top of the column by one casing
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Any Aluminium Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:chlorinator" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.5" interactive={true}>
   <ImportStructure src="scenes/chlorinator_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="5" y="6" z="3" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Aluminium Casing blocks join into one frame: the bevelled edge stays only
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only
 around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs

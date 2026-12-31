@@ -50,23 +50,32 @@ rake in the settling tank goes round and the status lamp blinks.
 
 ## Building it
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.3" interactive={true}>
   <ImportStructure src="scenes/leaching_plant_structure.snbt" />
 </GameScene>
 
-The Leaching Plant is 3 × 4 × 3 blocks (width × height × depth) of <ItemLink id="fabcore:steel_casing" />. The centre
-blocks of the second and third layer may be anything, also air.
+The Leaching Plant is 7 × 4 × 3 blocks (width × height × depth):
+
+- a base of <ItemLink id="fabcore:steel_casing" />
+- two tanks of <ItemLink id="fabcore:steel_casing" />, each with a sight glass of <ItemLink id="minecraft:glass" /> at the front
+- the stirrer motors of <ItemLink id="create:industrial_iron_block" /> on the tanks, with a bridge of <ItemLink id="fabcore:steel_casing" /> between them
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Iron Blocks do instead of the Industrial Iron.
+Any Steel Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:leaching_plant" />, in the middle of the front bottom row. It forms by
 itself.
 
 ## Formed
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.3" interactive={true}>
   <ImportStructure src="scenes/leaching_plant_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="7" y="4" z="3" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Steel Casing blocks join into one frame: the bevelled edge stays only around
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only around
 the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs

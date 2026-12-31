@@ -36,25 +36,32 @@ Its seals are <ItemLink id="fabcore:raw_rubber" /> from the [Coagulation Vat](co
 
 ## Building it
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.3" interactive={true}>
   <ImportStructure src="scenes/blowing_engine_structure.snbt" />
 </GameScene>
 
-The Blowing Engine is 3 × 4 × 2 blocks (width × height × depth) of <ItemLink id="fabcore:riveted_iron_casing" />. The
-inside can be any block.
+The Blowing Engine is 7 × 5 × 3 blocks (width × height × depth):
+
+- a base of <ItemLink id="fabcore:riveted_iron_casing" />
+- the air cylinder of <ItemLink id="fabcore:riveted_iron_casing" /> and the steam cylinder of <ItemLink id="create:industrial_iron_block" />
+- above them the beam of <ItemLink id="fabcore:riveted_iron_casing" /> on three posts of <ItemLink id="create:metal_girder" />
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Iron Blocks do instead of the Industrial Iron. Iron Bars do instead of the Metal Girders.
+Any Riveted Iron Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:blowing_engine" />, in the middle of the front bottom row. It forms by
 itself.
 
 ## Formed
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.3" interactive={true}>
   <ImportStructure src="scenes/blowing_engine_formed.snbt" />
   <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="3" y="4" z="2" />
+  <Entity id="minecraft:marker" x="7" y="5" z="3" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Riveted Iron Casing blocks join into one frame: the bevelled edge stays only
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only
 around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs

@@ -7,8 +7,8 @@ GeckoLib exports (geoexport.py), and the block names.
 Stage 4 is the steam stage (DESIGN.md): its machines run on steam from the Boiler (which burns solid fuel) or Compressed Air from the Blowing Engine, or need no energy at all. From stage 5 on every machine runs on electricity (an FE port). The traits (ports) are derived from the recipes: as many
 item slots, fluid tanks and chemical tanks as the largest recipe needs. Everything here is a first proposal (DESIGN.md:
 Open): recipes, durations, power, sizes. The power of a recipe follows its stage (docs/decisions/stages.md).
-The structures are the shapes of machine_shapes.py; machines without one there are still solid boxes of the
-stage's casing (hot furnaces partly of Refractory Bricks) with the controller in the middle of the front bottom row and any block inside. The blocks stay
+The structures are the shapes of machine_shapes.py; the sizes given here only count for a machine without one there,
+which is a solid box of the stage's casing (hot furnaces partly of Refractory Bricks). The blocks stay
 visible when the machine is formed (DESIGN.md: way A), and the casings connect their textures.
 """
 import os
@@ -121,7 +121,9 @@ def machine(name, title, stage, size, recipes, refractory_below=0, light=0, smok
         size = len(layers[0][0]), len(layers), len(layers[0])
     w, h, d = size
     layers = layers or box(w, h, d, refractory_below)
-    if exhaust:
+    if exhaust and shaped:  # the shape has its Exhaust Port
+        smoke = False
+    elif exhaust:
         row = layers[h - 1][d // 2]
         layers[h - 1][d // 2] = row[:w // 2] + 'E' + row[w // 2 + 1:]
         smoke = False
@@ -189,26 +191,6 @@ def shaped_with_moulds():
 # coke burns twice as long as coal. One coal makes 16 000 mB of steam at any size
 BOILER_FUEL = [('minecraft:coal', 800), ('minecraft:charcoal', 800), (COKE, 1600), ('minecraft:coal_block', 8000)]
 
-
-def boiler_layers():
-    """5 x 5 and hollow: two layers of Refractory Bricks for the firebox, a layer of casing, the middle layer that is built
-    1 to 4 times, and the top. The inside must be empty: MBD2 takes the repeated layer as often as it fits, and would
-    take the solid top for one more if its inside could be any block."""
-    layers = box(5, 5, 5, 2)
-    return [[row.replace('.', 'A') for row in layer] for layer in layers]
-
-
-# every stage of weathering, waxed or not
-COPPER = tuple(f'minecraft:{wax}{age}' for wax in ('', 'waxed_')
-               for age in ('copper_block', 'exposed_copper', 'weathered_copper', 'oxidized_copper'))
-
-
-def jumbo_layers():
-    """7 x 3 x 3, long and low like Edison's: the steam engine at one end (west) and the field magnets, copper coils that
-    lie along the machine, at the other, with an iron yoke behind them."""
-    layers = box(7, 3, 3)
-    return [layers[0]] + [[row[:3] + row[3:6].replace('X', 'K') + row[6] for row in layer] for layer in layers[1:]]
-
 MACHINES = [
     # ------------------------------------------------------------ stage 4: steel
     machine('jaw_crusher', 'Jaw Crusher', 4, (3, 3, 3), [
@@ -261,14 +243,14 @@ MACHINES = [
     # one recipe for each middle layer at once (repeated_columns/boiler.json)
     machine('boiler', 'Boiler', 4, (5, 5, 5), [
         r('water', 1, [f('minecraft:water', 20)], [g('mekanism:steam', 20)]),  # 1 tick: steam comes out live, not in batches
-    ], light=12, exhaust=True, layers=boiler_layers(), key={'A': 'air'}, repeat=(3, 1, 4),
+    ], light=12, exhaust=True, repeat=machine_shapes.REPEAT['boiler'],
         fuel={'type': 'boiler_fuel', 'items': [i for i, _ in BOILER_FUEL]}),
     # steam to electricity; up to 8 recipes at once (repeated_columns/jumbo_dynamo.json), so 40 mB/t at full load and
     # less power with less steam. All steam comes back as water; without a pipe for it Fab Core voids it
     # (machine_defaults/jumbo_dynamo.json)
     machine('jumbo_dynamo', 'Jumbo Dynamo', 4, (7, 3, 3), [
         r('steam', 1, [STEAM(5)], [f('minecraft:water', 5), fe(128)]),
-    ], layers=jumbo_layers(), key={'K': COPPER}, sound='fabcore:machine.blowing_engine'),
+    ], sound='fabcore:machine.blowing_engine'),
     # the rubber of the steam stage: steam, no electricity (DESIGN.md: Rubber)
     machine('rubber_mixing_mill', 'Rubber Mixing Mill', 4, (3, 2, 2), [
         r('raw_rubber', 200, [i('fabcore:raw_rubber', 2), i('#c:dusts/sulfur'), i('fabcore:carbon_black'),

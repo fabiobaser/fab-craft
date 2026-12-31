@@ -35,7 +35,7 @@ Agreed with Fabio (2026-12-31): plain boxes of casing look alike, so every machi
 - Existing blocks first. Blocks of our own (a glowing furnace window, an insulated cold panel) may replace Magma Block and Blue Ice later.
 - Changing a shape breaks machines that stand in a world until they are rebuilt; that is accepted for this rework.
 - **Open (Claude's choices):** Create's blocks have a vanilla block beside them (Iron Block, Iron Bars), because Create is optional; MDG's Radiator Core for waste heat is left out, because the recipe dump has no recipe for it; Smooth Quartz as the crystal of the Crystal Puller; a lying or second vessel may be Steel Casing.
-- **Planned:** the machines from stage 4 on that are still boxes, once Fabio has seen the first seven in game.
+- All machines from stage 4 on have such a shape (the designs of the last 38 approved by Fabio, 2026-12-31).
 
 ## Machine screen
 

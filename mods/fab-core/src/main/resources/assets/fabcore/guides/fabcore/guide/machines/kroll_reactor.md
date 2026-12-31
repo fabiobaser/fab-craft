@@ -48,23 +48,31 @@ The <ItemLink id="fabcore:heat_regulator" /> comes from the ship: it lies in the
 
 ## Building it
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/kroll_reactor_structure.snbt" />
 </GameScene>
 
-The Kroll Reactor is 3 × 4 × 3 blocks (width × height × depth) of <ItemLink id="fabcore:aluminium_casing" />. The centre
-blocks of the second and third layer may be anything, also air.
+The Kroll Reactor is 5 × 5 × 5 blocks (width × height × depth):
+
+- a round base of <ItemLink id="fabcore:aluminium_casing" />
+- the furnace of <ItemLink id="fabcore:refractory_bricks" />, with an <ItemLink id="minecraft:magma_block" /> in the front and both sides as fire
+- the round cover of <ItemLink id="fabcore:aluminium_casing" />, with the lid of the retort of <ItemLink id="ftbmaterials:steel_block" /> on top
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Any Aluminium Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:kroll_reactor" />, in the middle of the front bottom row. It forms by
 itself.
 
 ## Formed
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/kroll_reactor_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="5" y="5" z="5" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Aluminium Casing blocks join into one frame: the bevelled edge stays only
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only
 around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs

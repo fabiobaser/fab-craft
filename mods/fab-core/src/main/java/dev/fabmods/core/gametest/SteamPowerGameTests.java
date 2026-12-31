@@ -90,7 +90,10 @@ public class SteamPowerGameTests {
             for (int x = -2; x <= 2; x++) {
                 for (int z = 0; z < 5; z++) {
                     boolean inside = Math.abs(x) < 2 && z > 0 && z < 4 && y > 0 && y < height - 1;
-                    set(helper, pos.offset(x, y, z), inside ? Blocks.AIR : block(y < 2 ? "refractory_bricks" : "riveted_iron_casing"));
+                    boolean corner = Math.abs(x) == 2 && z % 4 == 0;
+                    boolean door = y == 1 && z == 0 && Math.abs(x) == 1;
+                    set(helper, pos.offset(x, y, z), inside ? Blocks.AIR : y < 2 && !door ? block("refractory_bricks")
+                            : !corner ? block("riveted_iron_casing") : y < height - 1 ? Blocks.IRON_BARS : Blocks.AIR);
                 }
             }
         }
@@ -170,18 +173,13 @@ public class SteamPowerGameTests {
             return;
         }
         BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 0));
-        for (int x = -3; x <= 3; x++) {
-            for (int y = 0; y < 3; y++) {
-                for (int z = 0; z < 3; z++) {
-                    boolean inside = Math.abs(x) < 3 && y == 1 && z == 1;
-                    boolean coil = x >= 0 && x < 3 && y > 0;
-                    // Coils that weathered count too.
-                    set(helper, pos.offset(x, y, z), inside ? Blocks.AIR : !coil ? block("riveted_iron_casing")
-                            : z == 0 ? Blocks.WEATHERED_COPPER : Blocks.COPPER_BLOCK);
-                }
+        MachineBatch.build(helper, new MachineBatch.Machine("jumbo_dynamo"), pos);
+        // coils that weathered count too
+        BlockPos.betweenClosed(pos.offset(-3, 1, 0), pos.offset(3, 2, 0)).forEach(cell -> {
+            if (helper.getLevel().getBlockState(cell).is(Blocks.COPPER_BLOCK)) {
+                set(helper, cell, Blocks.WEATHERED_COPPER);
             }
-        }
-        set(helper, pos, block("jumbo_dynamo"));
+        });
         helper.runAfterDelay(40, () -> {
             MBDMultiblockMachine machine = machine(helper, pos);
             helper.assertTrue(machine.isFormed(), "The Jumbo Dynamo does not form");

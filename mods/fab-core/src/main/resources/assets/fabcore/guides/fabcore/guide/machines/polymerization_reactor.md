@@ -35,25 +35,31 @@ the [Vulcanizer](vulcanizer.md). While it works, the stirrer motor turns.
 
 ## Building it
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.5" interactive={true}>
   <ImportStructure src="scenes/polymerization_reactor_structure.snbt" />
 </GameScene>
 
-The Polymerization Reactor is 3 × 4 × 3 blocks (width × height × depth), all
-<ItemLink id="fabcore:aluminium_casing" />. The inside can be any block.
+The Polymerization Reactor is 5 × 6 × 3 blocks (width × height × depth):
+
+- a base of <ItemLink id="fabcore:aluminium_casing" />
+- three tall pipes of <ItemLink id="fabcore:aluminium_casing" />, the outer two with a foot of <ItemLink id="ftbmaterials:steel_block" />
+- a pipe of <ItemLink id="ftbmaterials:steel_block" /> across the top
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Any Aluminium Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:polymerization_reactor" />, in the middle of the front bottom row. It forms
 by itself.
 
 ## Formed
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.5" interactive={true}>
   <ImportStructure src="scenes/polymerization_reactor_formed.snbt" />
   <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="3" y="4" z="3" />
+  <Entity id="minecraft:marker" x="5" y="6" z="3" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Aluminium Casing blocks join into one frame: the bevelled edge stays only
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only
 around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs

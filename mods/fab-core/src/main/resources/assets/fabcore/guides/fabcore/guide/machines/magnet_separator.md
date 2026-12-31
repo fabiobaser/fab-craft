@@ -35,23 +35,33 @@ Most sand holds no ilmenite. While it works, the drum turns and the magnet light
 
 ## Building it
 
-<GameScene zoom="3.0" interactive={true}>
+<GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/magnet_separator_structure.snbt" />
 </GameScene>
 
-The Magnet Separator is 3 × 3 × 3 blocks (width × height × depth) of <ItemLink id="fabcore:aluminium_casing" />. The
-block in the centre may be anything, also air.
+The Magnet Separator is 5 × 4 × 3 blocks (width × height × depth):
+
+- a base of <ItemLink id="fabcore:aluminium_casing" />
+- the belt of <ItemLink id="create:industrial_iron_block" />
+- the magnet of <ItemLink id="minecraft:copper_block" />, an arch over the belt: weathered and waxed blocks do too
+- the hopper of <ItemLink id="fabcore:aluminium_casing" /> at the end of the belt
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Iron Blocks do instead of the Industrial Iron.
+Any Aluminium Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:magnet_separator" />, in the middle of the front bottom row. It forms by
 itself.
 
 ## Formed
 
-<GameScene zoom="3.0" interactive={true}>
+<GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/magnet_separator_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="5" y="4" z="3" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Aluminium Casing blocks join into one frame: the bevelled edge stays only
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only
 around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs

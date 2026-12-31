@@ -36,22 +36,33 @@ the die, and the ram returns.
 
 ## Building it
 
-<GameScene zoom="1.8" interactive={true}>
+<GameScene zoom="1.3" interactive={true}>
   <ImportStructure src="scenes/extrusion_press_structure.snbt" />
 </GameScene>
 
-The Extrusion Press is 5 × 3 × 2 blocks (width × height × depth), all <ItemLink id="fabcore:steel_casing" />.
+The Extrusion Press is 7 × 3 × 3 blocks (width × height × depth):
+
+- a base of <ItemLink id="fabcore:steel_casing" />
+- the press and the frame of the die, both of <ItemLink id="fabcore:steel_casing" />
+- between them the ram of <ItemLink id="create:industrial_iron_block" /> with <ItemLink id="ftbmaterials:steel_block" /> above it
+- the run-out of <ItemLink id="create:industrial_iron_block" /> behind the die
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Iron Blocks do instead of the Industrial Iron.
+Any Steel Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:extrusion_press" />, in the middle of the front bottom row. It forms by
 itself.
 
 ## Formed
 
-<GameScene zoom="1.8" interactive={true}>
+<GameScene zoom="1.3" interactive={true}>
   <ImportStructure src="scenes/extrusion_press_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="7" y="3" z="3" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Steel Casing blocks join into one frame: the bevelled edge stays only around
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only around
 the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs

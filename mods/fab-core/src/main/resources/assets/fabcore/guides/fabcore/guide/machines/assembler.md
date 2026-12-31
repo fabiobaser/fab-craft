@@ -29,7 +29,15 @@ The Assembler runs on FE. Put the ingredients of a component in its input slots,
   <ImportStructure src="scenes/assembler_structure.snbt" />
 </GameScene>
 
-The Assembler is 5 × 3 × 4 blocks (width × height × depth) of <ItemLink id="fabcore:steel_casing" />. The 6 blocks inside may be anything, also air.
+The Assembler is 5 × 4 × 4 blocks (width × height × depth):
+
+- a cabin of <ItemLink id="fabcore:steel_casing" />
+- windows of <ItemLink id="minecraft:glass" /> in the front, both sides and the roof
+- the robot arm of <ItemLink id="create:industrial_iron_block" /> inside
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Iron Blocks do instead of the Industrial Iron.
+Any Steel Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:assembler" />, in the middle of the front bottom row. It forms by itself.
 
@@ -37,9 +45,11 @@ Place the controller, <ItemLink id="fabcore:assembler" />, in the middle of the 
 
 <GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/assembler_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="5" y="4" z="4" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Steel Casing blocks join into one frame: the bevelled edge stays only around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

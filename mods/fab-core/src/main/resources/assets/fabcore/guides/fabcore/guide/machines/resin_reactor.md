@@ -41,23 +41,33 @@ The <ItemLink id="fabcore:process_computer" /> comes from the ship: it lies in t
 
 ## Building it
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/resin_reactor_structure.snbt" />
 </GameScene>
 
-The Resin Reactor is 3 × 4 × 3 blocks (width × height × depth) of <ItemLink id="fabcore:titanium_casing" />. The centre
-blocks of the second and third layer may be anything, also air.
+The Resin Reactor is 5 × 5 × 3 blocks (width × height × depth):
+
+- a base of <ItemLink id="fabcore:titanium_casing" />
+- the kettle of <ItemLink id="fabcore:titanium_casing" />, with a band of <ItemLink id="minecraft:glass" /> around its front and sides
+- the dosing tank of <ItemLink id="ftbmaterials:steel_block" /> beside it, joined to the kettle by one casing
+- on top the motor of the stirrer, an <ItemLink id="create:industrial_iron_block" />
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Iron Blocks do instead of the Industrial Iron.
+Any Titanium Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:resin_reactor" />, in the middle of the front bottom row. It forms by
 itself.
 
 ## Formed
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/resin_reactor_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="5" y="5" z="3" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Titanium Casing blocks join into one frame: the bevelled edge stays only
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only
 around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs

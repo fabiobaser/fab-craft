@@ -41,10 +41,14 @@ Its seals are <ItemLink id="fabcore:raw_rubber" /> from the [Coagulation Vat](co
   <ImportStructure src="scenes/boiler_structure.snbt" />
 </GameScene>
 
-The Boiler is 5 blocks wide and deep and 5 to 8 blocks high. From the bottom up: two layers of
-<ItemLink id="fabcore:refractory_bricks" />, a layer of <ItemLink id="fabcore:riveted_iron_casing" />, 1 to 4 middle
-layers of Riveted Iron Casing, and the top layer of Riveted Iron Casing with an <ItemLink id="fabcore:exhaust_port" /> in
-its middle. The scene shows the smallest one. The inside must be empty.
+The Boiler is 5 blocks wide and deep and 5 to 8 blocks high. From the bottom up:
+
+- the firebox: two layers of <ItemLink id="fabcore:refractory_bricks" />, with two doors of <ItemLink id="fabcore:riveted_iron_casing" /> at the front
+- a layer of Riveted Iron Casing with a post of <ItemLink id="create:metal_girder" /> at each corner; Iron Bars do too
+- 1 to 4 middle layers, built like the layer below them
+- the top of Riveted Iron Casing without its corners, with an <ItemLink id="fabcore:exhaust_port" /> in its middle
+
+The scene shows the smallest one. The inside must be empty. Any Riveted Iron Casing may be a hatch.
 
 Place the controller, <ItemLink id="fabcore:boiler" />, in the middle of the front bottom row. It forms by itself.
 

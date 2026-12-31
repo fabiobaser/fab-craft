@@ -34,25 +34,30 @@ flicker under the electrodes, the electrodes twitch, the sight window glows and 
 
 ## Building it
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/slag_furnace_structure.snbt" />
 </GameScene>
 
-The Slag Furnace is 3 × 4 × 3 blocks (width × height × depth):
+The Slag Furnace is 5 × 5 × 3 blocks (width × height × depth):
 
-- The bottom two layers are <ItemLink id="fabcore:refractory_bricks" />.
-- The top two layers are <ItemLink id="fabcore:aluminium_casing" />.
-- The centre blocks of the second and third layer may be anything, also air.
+- the hearth of <ItemLink id="fabcore:refractory_bricks" />
+- the roof of <ItemLink id="fabcore:aluminium_casing" />
+- three electrodes of <ItemLink id="ftbmaterials:graphite_block" /> on the roof, with a busbar of <ItemLink id="minecraft:waxed_cut_copper_slab" /> on top
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Any Aluminium Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:slag_furnace" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/slag_furnace_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="5" y="5" z="3" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Aluminium Casing blocks join into one frame: the bevelled edge stays only
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only
 around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs

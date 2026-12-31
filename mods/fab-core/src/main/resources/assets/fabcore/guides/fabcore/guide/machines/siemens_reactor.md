@@ -38,23 +38,31 @@ the silicon rods glow and pulse behind the viewing port.
 
 ## Building it
 
-<GameScene zoom="1.8" interactive={true}>
+<GameScene zoom="1.3" interactive={true}>
   <ImportStructure src="scenes/siemens_reactor_structure.snbt" />
 </GameScene>
 
-The Siemens Reactor is 3 × 5 × 3 blocks (width × height × depth) of <ItemLink id="fabcore:titanium_casing" />. The centre
-blocks of the second, third and fourth layer may be anything, also air.
+The Siemens Reactor is 3 × 7 × 3 blocks (width × height × depth):
+
+- a base of <ItemLink id="fabcore:titanium_casing" />, two layers high
+- the bell of <ItemLink id="minecraft:glass" /> with the silicon rod of <ItemLink id="minecraft:smooth_quartz" /> inside
+- the cover of <ItemLink id="fabcore:titanium_casing" />, with a <ItemLink id="minecraft:copper_block" /> on top that feeds the current: weathered and waxed ones do too
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Any Titanium Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:siemens_reactor" />, in the middle of the front bottom row. It forms by
 itself.
 
 ## Formed
 
-<GameScene zoom="1.8" interactive={true}>
+<GameScene zoom="1.3" interactive={true}>
   <ImportStructure src="scenes/siemens_reactor_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="3" y="7" z="3" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Titanium Casing blocks join into one frame: the bevelled edge stays only
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only
 around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs

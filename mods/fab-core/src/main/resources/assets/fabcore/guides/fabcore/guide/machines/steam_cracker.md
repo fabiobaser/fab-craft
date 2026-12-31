@@ -30,25 +30,30 @@ Naphtha, the light part of the oil, cracks best.
 
 ## Building it
 
-<GameScene zoom="1.8" interactive={true}>
+<GameScene zoom="1.5" interactive={true}>
   <ImportStructure src="scenes/steam_cracker_structure.snbt" />
 </GameScene>
 
-The Steam Cracker is 5 × 5 × 3 blocks (width × height × depth): two layers of <ItemLink id="fabcore:refractory_bricks" /> at the bottom and
-<ItemLink id="fabcore:aluminium_casing" /> above. The blocks in the middle may be anything, also air. The middle block of the top layer is an
-<ItemLink id="fabcore:exhaust_port" />.
+The Steam Cracker is 5 × 6 × 3 blocks (width × height × depth):
+
+- the firebox of <ItemLink id="fabcore:refractory_bricks" />, with two burners of <ItemLink id="minecraft:magma_block" /> at the front
+- its roof and the slimmer part above it of <ItemLink id="fabcore:aluminium_casing" />
+- on top the stack: an <ItemLink id="fabcore:exhaust_port" /> between two casings
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Any Aluminium Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:steam_cracker" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
 
-<GameScene zoom="1.8" interactive={true}>
+<GameScene zoom="1.5" interactive={true}>
   <ImportStructure src="scenes/steam_cracker_formed.snbt" />
   <Entity id="minecraft:marker" x="0" y="0" z="0" />
-  <Entity id="minecraft:marker" x="5" y="5" z="3" />
+  <Entity id="minecraft:marker" x="5" y="6" z="3" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Aluminium Casing blocks join into one frame: the bevelled edge stays only around the
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only around the
 outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Exhaust

@@ -34,21 +34,30 @@ electricity. While it works, the tup rises slowly, falls hard on the anvil, and 
 
 ## Building it
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.5" interactive={true}>
   <ImportStructure src="scenes/steam_hammer_structure.snbt" />
 </GameScene>
 
-The Steam Hammer is 3 × 4 × 2 blocks (width × height × depth), all <ItemLink id="fabcore:riveted_iron_casing" />.
+The Steam Hammer is 5 × 6 × 3 blocks (width × height × depth):
+
+- a base with four feet and a frame of <ItemLink id="fabcore:riveted_iron_casing" />
+- in the frame the anvil and the hammer, one <ItemLink id="create:industrial_iron_block" /> each, with a gap between them
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Iron Blocks do instead of the Industrial Iron.
+Any Riveted Iron Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:steam_hammer" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.5" interactive={true}>
   <ImportStructure src="scenes/steam_hammer_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="5" y="6" z="3" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Riveted Iron Casing blocks join into one frame: the bevelled edge stays only
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only
 around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs

@@ -44,25 +44,32 @@ turns and the status lamp blinks.
 
 ## Building it
 
-<GameScene zoom="1.8" interactive={true}>
+<GameScene zoom="1.3" interactive={true}>
   <ImportStructure src="scenes/calciner_structure.snbt" />
 </GameScene>
 
-The Calciner is 3 × 5 × 3 blocks (width × height × depth):
+The Calciner is 7 × 5 × 3 blocks (width × height × depth):
 
-- The bottom two layers are <ItemLink id="fabcore:refractory_bricks" />.
-- The top three layers are <ItemLink id="fabcore:steel_casing" />.
-- The centre blocks of the second, third and fourth layer may be anything, also air.
+- a base of <ItemLink id="fabcore:steel_casing" />, with a support for the high end
+- the kiln of <ItemLink id="fabcore:refractory_bricks" />, whose left half as seen from the front is one block higher
+- three riding rings of <ItemLink id="create:industrial_iron_block" /> around the kiln
+- the burner of <ItemLink id="minecraft:magma_block" /> in the low end
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Iron Blocks do instead of the Industrial Iron.
+Any Steel Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:calciner" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
 
-<GameScene zoom="1.8" interactive={true}>
+<GameScene zoom="1.3" interactive={true}>
   <ImportStructure src="scenes/calciner_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="7" y="5" z="3" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Steel Casing blocks join into one frame: the bevelled edge stays only around
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only around
 the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs

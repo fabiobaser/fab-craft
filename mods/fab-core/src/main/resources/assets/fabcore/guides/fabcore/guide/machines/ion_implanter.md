@@ -29,7 +29,15 @@ The Ion Implanter runs on FE and takes Phosphorus and Boron. Quantum wafers also
   <ImportStructure src="scenes/ion_implanter_structure.snbt" />
 </GameScene>
 
-The Ion Implanter is 7 × 4 × 4 blocks (width × height × depth) of <ItemLink id="fabcore:titanium_casing" />. The 20 blocks inside may be anything, also air.
+The Ion Implanter is 7 × 4 × 4 blocks (width × height × depth):
+
+- a base of <ItemLink id="fabcore:titanium_casing" />
+- on the right as seen from the front the wafer chamber of <ItemLink id="fabcore:titanium_casing" /> with a window of <ItemLink id="minecraft:glass" />
+- on the left the magnet of <ItemLink id="minecraft:copper_block" />, which bends the beam, and behind it the ion source of <ItemLink id="fabcore:titanium_casing" />: weathered and waxed copper does too
+- the beam tube of <ItemLink id="ftbmaterials:steel_block" /> between magnet and chamber
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Any Titanium Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:ion_implanter" />, in the middle of the front bottom row. It forms by itself.
 
@@ -37,9 +45,11 @@ Place the controller, <ItemLink id="fabcore:ion_implanter" />, in the middle of 
 
 <GameScene zoom="1.3" interactive={true}>
   <ImportStructure src="scenes/ion_implanter_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="7" y="4" z="4" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Titanium Casing blocks join into one frame: the bevelled edge stays only around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

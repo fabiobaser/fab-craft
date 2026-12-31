@@ -37,24 +37,27 @@ oven door glow and the peep holes flicker, and its fumes leave through the Exhau
 
 ## Building it
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/coking_oven_structure.snbt" />
 </GameScene>
 
-The Coking Oven is 3 × 4 × 3 blocks (width × height × depth) of <ItemLink id="fabcore:refractory_bricks" />. The centre
-blocks of the second and third layer may be anything, also air.
+The Coking Oven is 5 × 4 × 3 blocks (width × height × depth):
 
-The oven has no casing, so its hatches take the place of Refractory Bricks: any of them may be a hatch
-(for example a <ItemLink id="fabcore:crude_fluid_input_hatch" />), as many as you like, of every kind.
+- the oven of <ItemLink id="fabcore:refractory_bricks" />
+- two doors of <ItemLink id="fabcore:riveted_iron_casing" /> at the front
+- on top the chimney: an <ItemLink id="fabcore:exhaust_port" /> between two bricks
 
-The middle block of the top layer is an <ItemLink id="fabcore:exhaust_port" />.
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Any of the Refractory Bricks and of the casing may be a hatch, as many as you like, of every kind. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:coking_oven" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/coking_oven_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="5" y="4" z="3" />
 </GameScene>
 
 Formed, the machine keeps its blocks. The controller in front shows which machine it is.

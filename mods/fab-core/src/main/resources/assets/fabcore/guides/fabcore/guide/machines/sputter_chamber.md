@@ -29,7 +29,14 @@ The Sputter Chamber runs on FE and takes an aluminium nugget and argon. The plas
   <ImportStructure src="scenes/sputter_chamber_structure.snbt" />
 </GameScene>
 
-The Sputter Chamber is 5 × 4 × 5 blocks (width × height × depth) of <ItemLink id="fabcore:titanium_casing" />. The 18 blocks inside may be anything, also air.
+The Sputter Chamber is 5 × 5 × 5 blocks (width × height × depth):
+
+- a round chamber of <ItemLink id="fabcore:titanium_casing" />, hollow inside
+- windows of <ItemLink id="minecraft:glass" /> in the front and both sides
+- on top the magnetron, a cross of <ItemLink id="minecraft:copper_block" />: weathered and waxed blocks do too
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Any Titanium Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:sputter_chamber" />, in the middle of the front bottom row. It forms by itself.
 
@@ -37,9 +44,11 @@ Place the controller, <ItemLink id="fabcore:sputter_chamber" />, in the middle o
 
 <GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/sputter_chamber_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="5" y="5" z="5" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Titanium Casing blocks join into one frame: the bevelled edge stays only around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 

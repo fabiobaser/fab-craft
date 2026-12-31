@@ -46,23 +46,31 @@ The <ItemLink id="fabcore:power_regulator" /> comes from the ship: call a second
 
 ## Building it
 
-<GameScene zoom="1.8" interactive={true}>
+<GameScene zoom="1.3" interactive={true}>
   <ImportStructure src="scenes/electrolytic_cell_structure.snbt" />
 </GameScene>
 
-The Electrolytic Cell is 5 × 3 × 3 blocks (width × height × depth) of <ItemLink id="fabcore:steel_casing" />. The three
-blocks in the middle of the middle layer (in the centre row, from left to right) may be anything, also air.
+The Electrolytic Cell is 7 × 4 × 3 blocks (width × height × depth):
+
+- a base and the bath of <ItemLink id="fabcore:steel_casing" />, with <ItemLink id="minecraft:magma_block" /> in it as the melt
+- three anodes of <ItemLink id="ftbmaterials:graphite_block" /> that stand in the bath
+- a busbar of <ItemLink id="minecraft:waxed_cut_copper_slab" /> on the anodes, between two posts of <ItemLink id="fabcore:steel_casing" />
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Any Steel Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:electrolytic_cell" />, in the middle of the front bottom row. It forms by
 itself.
 
 ## Formed
 
-<GameScene zoom="1.8" interactive={true}>
+<GameScene zoom="1.3" interactive={true}>
   <ImportStructure src="scenes/electrolytic_cell_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="7" y="4" z="3" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Steel Casing blocks join into one frame: the bevelled edge stays only around
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only around
 the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs

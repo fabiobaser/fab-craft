@@ -18,7 +18,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -57,16 +56,7 @@ public class CoalTarGameTests {
             return;
         }
         BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 0));
-        var casing = BuiltInRegistries.BLOCK.get(FabCore.id("steel_casing")).defaultBlockState();
-        for (int x = -1; x <= 1; x++) {
-            for (int y = 0; y < 4; y++) {
-                for (int z = 0; z < 3; z++) {
-                    boolean inside = x == 0 && z == 1 && y > 0 && y < 3;
-                    helper.getLevel().setBlockAndUpdate(pos.offset(x, y, z), inside ? Blocks.AIR.defaultBlockState() : casing);
-                }
-            }
-        }
-        helper.getLevel().setBlockAndUpdate(pos, BuiltInRegistries.BLOCK.get(LEACHING_PLANT).defaultBlockState());
+        MachineBatch.build(helper, new MachineBatch.Machine("leaching_plant"), pos);
         helper.runAfterDelay(40, () -> {
             MBDMultiblockMachine machine = (MBDMultiblockMachine) IMachine.ofMachine(helper.getLevel(), pos).orElseThrow();
             helper.assertTrue(machine.isFormed(), "The Leaching Plant does not form");

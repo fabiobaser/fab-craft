@@ -212,20 +212,9 @@ public class HatchesGameTests {
     public static void cokingOvenTakesHatchesInItsBricks(GameTestHelper helper) {
         BlockPos controller = helper.absolutePos(new BlockPos(1, 1, 0));
         var level = helper.getLevel();
-        var bricks = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(FabCore.id("refractory_bricks")).defaultBlockState();
-        for (int x = -1; x <= 1; x++) {
-            for (int y = 0; y < 4; y++) {
-                for (int z = 0; z < 3; z++) {
-                    boolean inside = x == 0 && z == 1 && y > 0 && y < 3;
-                    level.setBlockAndUpdate(controller.offset(x, y, z), inside ? Blocks.AIR.defaultBlockState() : bricks);
-                }
-            }
-        }
-        level.setBlockAndUpdate(controller.offset(0, 3, 1), net.minecraft.core.registries.BuiltInRegistries.BLOCK
-                .get(FabCore.id("exhaust_port")).defaultBlockState());
-        level.setBlockAndUpdate(controller.offset(-1, 1, 0), net.minecraft.core.registries.BuiltInRegistries.BLOCK
+        MachineBatch.build(helper, new MachineBatch.Machine("coking_oven"), controller);
+        level.setBlockAndUpdate(controller.offset(-2, 1, 0), net.minecraft.core.registries.BuiltInRegistries.BLOCK
                 .get(FabCore.id("item_input_hatch")).defaultBlockState());
-        level.setBlockAndUpdate(controller, net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(FabCore.id("coking_oven")).defaultBlockState());
         var machine = (com.lowdragmc.mbd2.common.machine.MBDMultiblockMachine) com.lowdragmc.mbd2.api.machine.IMachine
                 .ofMachine(level, controller).orElseThrow();
         helper.assertTrue(machine.getPattern().checkPatternAt(machine.getMultiblockState(), false),
@@ -233,7 +222,7 @@ public class HatchesGameTests {
         // Auto IO: the hatch's sides that face the oven are locked, the two that face out are not.
         machine.onStructureFormed();
         var hatch = (com.lowdragmc.mbd2.common.machine.MBDMachine) com.lowdragmc.mbd2.api.machine.IMachine
-                .ofMachine(level, controller.offset(-1, 1, 0)).orElseThrow();
+                .ofMachine(level, controller.offset(-2, 1, 0)).orElseThrow();
         var locked = dev.fabmods.core.multiblock.HatchAutoIO.locked(hatch);
         helper.assertTrue(locked.equals(java.util.EnumSet.of(Direction.EAST, Direction.UP, Direction.DOWN, Direction.SOUTH)),
                 "The sides facing the oven should be locked, found " + locked);

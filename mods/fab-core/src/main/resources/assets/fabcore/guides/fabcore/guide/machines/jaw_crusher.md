@@ -40,22 +40,31 @@ crushed ore pours down the chute.
 
 ## Building it
 
-<GameScene zoom="3.0" interactive={true}>
+<GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/jaw_crusher_structure.snbt" />
 </GameScene>
 
-The Jaw Crusher is 3 × 3 × 3 blocks (width × height × depth) of <ItemLink id="fabcore:riveted_iron_casing" />. The block
-in the centre may be anything, also air.
+The Jaw Crusher is 5 × 4 × 3 blocks (width × height × depth):
+
+- a base of <ItemLink id="fabcore:riveted_iron_casing" />
+- the crusher of <ItemLink id="fabcore:riveted_iron_casing" />, open at the top
+- a flywheel of <ItemLink id="create:industrial_iron_block" /> on each side
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Iron Blocks do instead of the Industrial Iron.
+Any Riveted Iron Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:jaw_crusher" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
 
-<GameScene zoom="3.0" interactive={true}>
+<GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/jaw_crusher_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="5" y="4" z="3" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Riveted Iron Casing blocks join into one frame: the bevelled edge stays only
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only
 around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs

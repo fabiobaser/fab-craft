@@ -43,27 +43,30 @@ The <ItemLink id="fabcore:heat_regulator" /> comes from the ship: call another c
 
 ## Building it
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/arc_furnace_structure.snbt" />
 </GameScene>
 
-The Arc Furnace is 3 × 4 × 3 blocks (width × height × depth):
+The Arc Furnace is 5 × 5 × 5 blocks (width × height × depth):
 
-- The bottom two layers are <ItemLink id="fabcore:refractory_bricks" />.
-- The top two layers are <ItemLink id="fabcore:aluminium_casing" />.
-- The centre blocks of the second and third layer may be anything, also air.
+- the round furnace of <ItemLink id="fabcore:refractory_bricks" />, with an <ItemLink id="minecraft:magma_block" /> at the front as the melt
+- the round roof of <ItemLink id="fabcore:aluminium_casing" />
+- on the roof an <ItemLink id="fabcore:exhaust_port" />, with three electrodes of <ItemLink id="ftbmaterials:graphite_block" /> around it
 
-The middle block of the top layer is an <ItemLink id="fabcore:exhaust_port" />.
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Any Aluminium Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:arc_furnace" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/arc_furnace_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="5" y="5" z="5" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Aluminium Casing blocks join into one frame: the bevelled edge stays only
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only
 around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Exhaust

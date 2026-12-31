@@ -20,7 +20,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -161,17 +160,9 @@ public class OverclockingGameTests {
             return;
         }
         BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 0));
-        BlockState casing = BuiltInRegistries.BLOCK.get(FabCore.id("aluminium_casing")).defaultBlockState();
-        for (int x = -2; x <= 2; x++) {
-            for (int y = 0; y < 3; y++) {
-                for (int z = 0; z < 2; z++) {
-                    helper.getLevel().setBlockAndUpdate(pos.offset(x, y, z), casing);
-                }
-            }
-        }
-        BlockPos hatch = pos.offset(1, 1, 0);
+        MachineBatch.build(helper, new MachineBatch.Machine("rolling_mill"), pos);
+        BlockPos hatch = pos.offset(2, 1, 0);
         helper.getLevel().setBlockAndUpdate(hatch, BuiltInRegistries.BLOCK.get(FabCore.id(HATCH)).defaultBlockState());
-        helper.getLevel().setBlockAndUpdate(pos, BuiltInRegistries.BLOCK.get(id).defaultBlockState());
         MachineBatch.whenFormed(helper, pos, "The Rolling Mill does not form with an Overclocking Hatch", mill -> {
             hatchItems(mill).setStackInSlot(0, new ItemStack(circuit, count));
             if (charged) {

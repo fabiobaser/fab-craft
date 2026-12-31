@@ -25,21 +25,31 @@ The Spin Coater runs on FE and takes Photoresist.
 
 ## Building it
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/spin_coater_structure.snbt" />
 </GameScene>
 
-The Spin Coater is 3 × 4 × 3 blocks (width × height × depth) of <ItemLink id="fabcore:titanium_casing" />. The 2 blocks inside may be anything, also air.
+The Spin Coater is 3 × 5 × 3 blocks (width × height × depth):
+
+- a base and the bowl of <ItemLink id="fabcore:titanium_casing" />, with the chuck, an <ItemLink id="create:industrial_iron_block" />, in its middle
+- a hood of <ItemLink id="minecraft:yellow_stained_glass" />: Photoresist must not see blue light
+- the cover of <ItemLink id="fabcore:titanium_casing" />, with the resist tank, a <ItemLink id="ftbmaterials:steel_block" />, on top
+
+The picture shows every block. Where it shows none, and in the hidden inside, any block may stand, also air.
+Iron Blocks do instead of the Industrial Iron.
+Any Titanium Casing may be a hatch. The [Machine Projector](../mechanics/multiblocks.md) shows the machine in the world.
 
 Place the controller, <ItemLink id="fabcore:spin_coater" />, in the middle of the front bottom row. It forms by itself.
 
 ## Formed
 
-<GameScene zoom="2.2" interactive={true}>
+<GameScene zoom="1.8" interactive={true}>
   <ImportStructure src="scenes/spin_coater_formed.snbt" />
+  <Entity id="minecraft:marker" x="0" y="0" z="0" />
+  <Entity id="minecraft:marker" x="3" y="5" z="3" />
 </GameScene>
 
-Formed, the machine keeps its blocks. The Titanium Casing blocks join into one frame: the bevelled edge stays only around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
+Formed, the machine keeps its blocks. The casing blocks of each kind join into one frame: the bevelled edge stays only around the outside, and each block keeps its own pattern. The controller in front shows which machine it is.
 
 ## Inputs and outputs
 
