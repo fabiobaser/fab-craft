@@ -52,6 +52,13 @@ ServerEvents.recipes(event => {
   })
 
   removed.forEach(id => event.remove({ id: id }))
+
+  // FTB Materials puts its quartz nugget into Thaumaturge's recipes (all Vis Crystals of the crucible, the elemental
+  // tools), but leaves the result of Thaumaturge's own nugget recipe alone. So quartz gives FTB Materials' nugget, and
+  // Thaumaturge's nuggets from loot can be exchanged.
+  event.shapeless('9x ftbmaterials:quartz_nugget', ['#c:gems/quartz']).id('thaumaturge:nugget_quartz')
+  event.shapeless('ftbmaterials:quartz_nugget', ['thaumaturge:nugget_quartz']).id('fabcraft:quartz_nugget_from_thaumaturge')
+
   const perMod = {}
   removed.forEach(id => { const mod = id.split(':')[0]; perMod[mod] = (perMod[mod] || 0) + 1 })
   console.info(`Removed ${removed.length} material recipes: ${JSON.stringify(perMod)}`)
