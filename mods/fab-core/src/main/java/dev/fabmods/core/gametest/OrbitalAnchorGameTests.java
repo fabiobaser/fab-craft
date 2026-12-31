@@ -160,6 +160,7 @@ public class OrbitalAnchorGameTests {
         UI ui = MachineScreens.create(machine, List.of());
         helper.assertTrue(ui.getRootElement().hasClass("fab-orbital-anchor") && ui.getRootElement().select(".fab-anchor-bar").findAny().isPresent(),
                 "The screen is not the Anchor's");
+        helper.assertValueEqual((int) ui.getRootElement().select(".fab-anchor-delivery").count(), 9, "Items a phase can ask for");
         helper.succeed();
     }
 

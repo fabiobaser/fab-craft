@@ -33,13 +33,25 @@ Five places in the factory ask for them once each, and some upgrades every time.
 
 ## What is needed
 
-| For | From outside | From magic |
-|---|---|---|
-| [Bessemer Converter](machines/bessemer_converter.md) | <ItemLink id="minecraft:breeze_rod" /> | |
-| [Orbital Anchor](machines/orbital_anchor.md), Signal | <ItemLink id="twilightforest:naga_trophy" /> or <ItemLink id="twilightforest:lich_trophy" /> | <ItemLink id="malum:soul_stained_steel_ingot" /> (Malum) |
-| Orbital Anchor, Anchor Field | <ItemLink id="twilightforest:hydra_trophy" />, <ItemLink id="twilightforest:ur_ghast_trophy" /> or <ItemLink id="twilightforest:snow_queen_trophy" /> | <ItemLink id="botania:terrasteel_ingot" /> (Botania) |
-| Orbital Anchor, Orbit Correction | <ItemLink id="cataclysm:monstrous_horn" />, <ItemLink id="cataclysm:ignitium_ingot" />, <ItemLink id="cataclysm:sandstorm_in_a_bottle" /> or <ItemLink id="cataclysm:cursium_ingot" /> | <ItemLink id="thaumaturge:ingot_void" /> (Thaumaturge) |
-| Orbital Anchor, Landing | <ItemLink id="remnant_bosses:crypt_sigil" />, <ItemLink id="remnant_bosses:watchers_eye" /> or <ItemLink id="remnant_bosses:sovereigns_sigil" /> | <ItemLink id="neovitae:blood_orb_master" /> (Neo Vitae) |
+| For | From outside |
+|---|---|
+| [Bessemer Converter](machines/bessemer_converter.md) | <ItemLink id="minecraft:breeze_rod" /> |
+| [Orbital Anchor](machines/orbital_anchor.md), Signal | <ItemLink id="twilightforest:naga_trophy" /> or <ItemLink id="twilightforest:lich_trophy" /> |
+| Orbital Anchor, Anchor Field | <ItemLink id="twilightforest:hydra_trophy" />, <ItemLink id="twilightforest:ur_ghast_trophy" /> or <ItemLink id="twilightforest:snow_queen_trophy" /> |
+| Orbital Anchor, Orbit Correction | <ItemLink id="cataclysm:monstrous_horn" />, <ItemLink id="cataclysm:ignitium_ingot" />, <ItemLink id="cataclysm:sandstorm_in_a_bottle" /> or <ItemLink id="cataclysm:cursium_ingot" /> |
+| Orbital Anchor, Landing | <ItemLink id="remnant_bosses:crypt_sigil" />, <ItemLink id="remnant_bosses:watchers_eye" /> or <ItemLink id="remnant_bosses:sovereigns_sigil" /> |
+
+Each phase of the Anchor also takes one thing of each of four magics, and each phase leads deeper into them:
+
+| Phase | Malum | Botania | Thaumaturge | Neo Vitae |
+|---|---|---|---|---|
+| Signal | <ItemLink id="malum:soul_stained_steel_ingot" /> | <ItemLink id="botania:rune_mana" /> | <ItemLink id="thaumaturge:ingot_thaumium" /> | <ItemLink id="neovitae:blood_orb_apprentice" /> |
+| Anchor Field | <ItemLink id="malum:cthonic_gold" /> | <ItemLink id="botania:terrasteel_ingot" /> | <ItemLink id="thaumaturge:traveller_boots" /> | <ItemLink id="neovitae:blood_orb_magician" /> |
+| Orbit Correction | <ItemLink id="malum:malignant_lead" /> | <ItemLink id="botania:dragonstone" /> | <ItemLink id="thaumaturge:ingot_void" /> | <ItemLink id="neovitae:blood_orb_master" /> |
+| Landing | <ItemLink id="malum:malignant_pewter_ingot" /> | <ItemLink id="botania:gaia_ingot" /> | <ItemLink id="thaumaturge:primordial_pearl" /> | <ItemLink id="neovitae:blood_orb_archmage" /> |
+
+The Anchor keeps them, the boots and the orbs too. If several people build, each can learn one magic. The
+quest chapters of the four lead to every one of these.
 
 Each is needed once in a world. Where several are named, one is enough. The Anchor takes them like its other parts: press
 *Deliver*, or use an Item Input Hatch. Its screen shows the choices in turn.
@@ -83,7 +95,7 @@ These upgrades take a piece of a boss or of its place, each time you build one:
 
 <RecipeFor id="fabcore:high_current_energy_input_hatch" />
 
-Crops do not grow fiery ingots or knightmetal here. Somebody has to go.
+Crops do not grow fiery ingots or knightmetal here, and bees bring no demonite. Somebody has to go.
 
 ## What else a boss carries
 

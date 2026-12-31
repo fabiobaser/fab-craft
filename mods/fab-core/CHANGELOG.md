@@ -15,6 +15,7 @@
 - Fixed: on a server, the screens of machines driven by rotation showed wrong or no values
 - Fixed: on a server, the screens of the ME hatches could not be opened, and Multiblocked2 kept a server with EMI from starting
 - New: the Fluid Ladle carries up to 4,000 mB of a fluid or a Mekanism chemical between machines by hand, from the end of stage 1 on; sneak + right-click away from machines empties it
+- For pack authors: a phase of the Orbital Anchor can ask for up to nine different items instead of six
 - For pack authors: the item predicate `fabcore:fluid` checks in advancements what a bucket, ladle or tank item holds
 - For pack authors: `/fabcore machines <stage>` builds all machines of a stage side by side for testing; the block tags `fabcore:machines/stage_1` to `stage_7` say which
 

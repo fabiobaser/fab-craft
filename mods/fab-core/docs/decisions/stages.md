@@ -66,18 +66,28 @@ Concept with bosses, items and shortcuts: [artifact](https://claude.ai/artifact/
 - Fighting and exploring are required to progress, and the player has to gear up for them. Before, nothing made anyone leave the factory (Fabio, 2026-12-26).
 - Five required gates: the Bessemer Converter and each of the four phases of the Orbital Anchor need something from outside the factory (Fabio, 2026-12-26).
 - Of the magic mods, Botania, Malum, Thaumaturge and Neo Vitae lead to the gates. Ars Nouveau does not and stays optional, because it has too few items that make sense for it (Fabio, 2026-12-26).
-- What they take (Claude's proposal, accepted by Fabio on 2026-12-26), one of each:
+- What they take from outside (Claude's proposal, accepted by Fabio on 2026-12-26), one of each:
 
-| Gate | From outside | From magic |
-|---|---|---|
-| Bessemer Converter | Breeze Rod, in the place of the Pressure Gauge | |
-| Signal | trophy of the Naga or the Twilight Lich | Soulstained Steel (Malum) |
-| Anchor Field | trophy of the Hydra, the Ur-Ghast or the Snow Queen | Terrasteel (Botania) |
-| Orbit Correction | Monstrous Horn, Ignitium Ingot, Sandstorm in a Bottle or Cursium Ingot (Cataclysm) | Void Metal (Thaumaturge) |
-| Landing | Crypt Sigil, Watcher's Eye or Sovereign's Sigil (Remnants, Eclipsed Realm) | Master Blood Orb (Neo Vitae; the game calls it Magus Orb) |
+| Gate | From outside |
+|---|---|
+| Bessemer Converter | Breeze Rod, in the place of the Pressure Gauge |
+| Signal | trophy of the Naga or the Twilight Lich |
+| Anchor Field | trophy of the Hydra, the Ur-Ghast or the Snow Queen |
+| Orbit Correction | Monstrous Horn, Ignitium Ingot, Sandstorm in a Bottle or Cursium Ingot (Cataclysm) |
+| Landing | Crypt Sigil, Watcher's Eye or Sovereign's Sigil (Remnants, Eclipsed Realm) |
 
-- Mystical Agriculture and Productive Bees no longer make breeze rods and terrasteel (`expeditions.js`).
-- The gates are in the modpack, not in Fab Core, which runs without these mods: an unknown item in the Anchor's settings stops the Anchor. `kubejs/data/fabcore/orbital_anchor/settings.json` is a **copy** of Fab Core's file with two more deliveries per phase, so a change of the numbers there has to be made in both.
+- Every phase takes a milestone of each of the four magic mods, deeper into the mod from phase to phase, instead of one mod per phase (Fabio's idea, 2026-12-31; Claude's table, accepted by Fabio). So all four mods are required almost to their end, and players can share them out:
+
+| Phase | Malum | Botania | Thaumaturge | Neo Vitae |
+|---|---|---|---|---|
+| Signal | Soulstained Steel | Rune of Mana | Thaumium | Discipulus Orb |
+| Anchor Field | Cthonic Gold | Terrasteel | Boots of the Traveller | Veneficus Orb |
+| Orbit Correction | Malignant Lead | Dragonstone | Void Metal | Magus Orb |
+| Landing | Malignant Pewter | Gaia Spirit Ingot | Primordial Pearl | Dominus Orb |
+
+- The Dominus Orb and not the Divinus Orb, the real end of Neo Vitae, because the Landing already asks for the Soul of Dimensions.
+- Mystical Agriculture and Productive Bees no longer make breeze rods, terrasteel and demonite (`expeditions.js`). The loot bags hold none of the milestones and no Gaia Spirits or demonite (`GATE_ITEMS` in `loot_bags/bags.py`). The mods' own loot stays, such as the very rare Primordial Pearl in Thaumaturge's loot bags.
+- The gates are in the modpack, not in Fab Core, which runs without these mods: an unknown item in the Anchor's settings stops the Anchor. `kubejs/data/fabcore/orbital_anchor/settings.json` is a **copy** of Fab Core's file with more deliveries per phase, so a change of the numbers there has to be made in both.
 - The trophy quests have an advancement task (`fabcraft:expedition/phase_1` to `4`), because an item task cannot ask for one of several items. The magic quests are linked from their own chapters. The quest Breeze Rod depends on a full set of armor.
 - Old worlds: finished phases and built controllers stay valid. A phase that is under way asks for the new parts and keeps its charge.
 - Checked on a dedicated server with the mods of the pack: recipe, removed recipes, deliveries, advancements and quests load.

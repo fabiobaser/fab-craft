@@ -18,8 +18,8 @@ import net.minecraft.world.item.ItemStack;
  * Built the same on both sides; only the server has the settings, so it sends every text and item.
  */
 final class AnchorScreen {
-    /** Most different items one phase can ask for. */
-    static final int SLOTS = 6;
+    /** Most different items one phase can ask for: one row, also with a wide count such as 9.9k/10k. */
+    static final int SLOTS = 9;
     /** Unopened capsules the screen lists. */
     private static final int CAPSULES = 2;
     private static final String TEXT = OrbitalAnchor.TEXT;
@@ -62,8 +62,10 @@ final class AnchorScreen {
     static UIElement center(MBDMachine machine) {
         UIElement center = element("fab-progress");
         center.addClass("fab-anchor");
-        center.addChild(line(() -> title(view(machine)), "fab-progress-text"));
-
+        // beside the title, because the items need the whole width and another row would make the window too high
+        UIElement title = element("fab-anchor-row");
+        title.addChild(line(() -> title(view(machine)), "fab-progress-text"));
+        center.addChild(title);
         UIElement deliveries = element("fab-anchor-row");
         for (int i = 0; i < SLOTS; i++) {
             deliveries.addChild(delivery(machine, i));
@@ -73,7 +75,7 @@ final class AnchorScreen {
             return v.phase() == null || OrbitalAnchor.delivered(v.state(), v.phase()) ? Component.empty() : Component.translatable(TEXT + "deliver");
         }, "deliver.tooltip");
         deliver.setOnServerClick(e -> OrbitalAnchor.deliverFrom(machine, deliver.getModularUI().player));
-        deliveries.addChild(deliver);
+        title.addChild(deliver);
         center.addChild(deliveries);
 
         ProgressBar bar = new ProgressBar();

@@ -2,12 +2,12 @@
 // mods/fab-core/docs/decisions/stages.md, "Expeditions and magic").
 //
 // - The Bessemer Converter, the gate to stage 4, takes a Breeze Rod from a Trial Chamber instead of the Pressure Gauge.
-// - The four phases of the Orbital Anchor take a boss trophy and an item of a magic mod each. They are in
-//   data/fabcore/orbital_anchor/settings.json, a copy of Fab Core's file with two more deliveries per phase. The last one
+// - The four phases of the Orbital Anchor take a boss trophy and an item of each of the four magic mods. They are in
+//   data/fabcore/orbital_anchor/settings.json, a copy of Fab Core's file with five more deliveries per phase. The last one
 //   also wants to see the Soul of Dimensions, the last talisman, and gives it back.
 // - Upgrades of the factory take materials of bosses, so that one visit is not enough: the Overclocking Hatch Carminite,
 //   the High-Current Energy Input Hatch a Fiery Ingot, the Deep Scanner a trophy of Cataclysm.
-// - Crops and bees no longer make breeze rods, terrasteel, fiery ingots and knightmetal.
+// - Crops and bees no longer make breeze rods, terrasteel, fiery ingots, knightmetal and demonite.
 
 ServerEvents.recipes(event => {
   const BESSEMER = 'fabcore:controller/bessemer_converter'
@@ -44,7 +44,8 @@ ServerEvents.recipes(event => {
     'mysticalagriculture:essence/minecraft/breeze_rod',
     'mysticalagriculture:essence/botania/terrasteel_ingot',
     'productivebees:centrifuge/comb_breeze',
-    'productivebees:centrifuge/botania/honeycomb_terrasteel'
+    'productivebees:centrifuge/botania/honeycomb_terrasteel',
+    'productivebees:centrifuge/neovitae/honeycomb_hellfire'
   ]
   SHORTCUTS.forEach(id => {
     if (!event.containsRecipe({ id: id })) console.warn(`Expeditions: no recipe ${id}, look for its new name`)

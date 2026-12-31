@@ -16,7 +16,8 @@ UPGRADE = {
 
 # What a gate asks for (kubejs/server_scripts/expeditions.js and the Orbital Anchor) must be in no bag.
 GATE_ITEMS = r'''breeze_rod|_trophy$|soul_stained_steel|terrasteel|^cataclysm:|ingot_void|nugget_void|plate_void|void_seed
-|blood_orb_master|crypt_sigil|watchers_eye|sovereigns_sigil|gaia_ingot|nether_star|netherite'''.replace('\n', '')
+|rune_mana|botania:dragonstone|life_essence|gaia_ingot|cthonic_gold|malignant_|ingot_thaumium|traveller_boots|primordial_pearl
+|blood_orb_|demonite|hellforged|crypt_sigil|watchers_eye|sovereigns_sigil|nether_star|netherite'''.replace('\n', '')
 
 # ---------------------------------------------------------------------------------------------------- stage bags
 # supplies: two or three finds, with the supplies of the tier before mixed in. finds: one. highlight: rarely one more.
@@ -432,7 +433,6 @@ THEMED = {
                 botania:mana_diamond 1-3 5
                 botania:mana_quartz 4-8 3
                 botania:pixie_dust 1-3 3
-                botania:rune_mana 1 4
                 botania:rune_spring 1 3
                 botania:rune_summer 1 3
                 botania:rune_autumn 1 3
@@ -452,7 +452,6 @@ THEMED = {
                 neovitae:reagent_sight 1 3
                 neovitae:looting_anointment 1 3
                 neovitae:fortune_anointment 1 3
-                thaumaturge:ingot_thaumium 2-5 6
                 thaumaturge:ingot_brass 3-6 4
                 thaumaturge:fabric 2-4 4
                 thaumaturge:salis_mundus 3-6 4
@@ -491,9 +490,7 @@ THEMED = {
         pools=[
             ('2-3', 1, '''
                 botania:elementium_ingot 3-6 6
-                botania:dragonstone 1-3 5
                 botania:pixie_dust 3-6 4
-                botania:life_essence 1-3 4
                 botania:rune_lust 1 2
                 botania:rune_gluttony 1 2
                 botania:rune_greed 1 2
@@ -502,7 +499,6 @@ THEMED = {
                 botania:rune_envy 1 2
                 botania:rune_pride 1 2
                 malum:hallowed_gold_ingot 4-8 5
-                malum:malignant_lead 1-3 4
                 malum:null_slate 1-3 4
                 malum:mnemonic_fragment 1-3 4
                 malum:auric_embers 1-3 4
@@ -511,9 +507,6 @@ THEMED = {
                 neovitae:rune_2_capacity 1 3
                 neovitae:rune_acceleration 1 4
                 neovitae:rune_orb 1 3
-                neovitae:raw_demonite 1-3 4
-                neovitae:hellforged_dust 1-3 4
-                thaumaturge:ingot_thaumium 6-12 5
                 thaumaturge:mechanism_complex 1-2 4
                 thaumaturge:morphic_resonator 1-2 4
                 thaumaturge:curio_eldritch 1-2 4
