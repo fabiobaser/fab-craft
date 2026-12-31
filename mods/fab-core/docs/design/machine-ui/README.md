@@ -16,8 +16,12 @@ A Leaching Plant in the development client: at work, its hatches, and its energy
 
 ![Energy view](ingame_leaching_plant_energy.png)
 
+The hatches (`multiblock/HatchScreens`): a hatch, its Auto IO view, the Overclocking Hatch and an AE2 hatch.
+
+![Hatch screens](ingame_hatches.png)
+
 ## Mockups
 
 - Built: [frame](mockup_dark_frame.png), [Hatches and Void](mockup_views.png), [Hatches with contents](mockup_hatches.png),
   [Redstone](mockup_redstone.png), [Energy and Rotation](mockup_energy_rotation.png), [Energy with overclocking](mockup_energy_overclocking.png)
-- Planned: [hatch screens](mockup_hatch_screens.png)
+- Built: [hatch screens](mockup_hatch_screens.png)

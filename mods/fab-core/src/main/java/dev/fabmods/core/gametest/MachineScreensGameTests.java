@@ -5,6 +5,9 @@ import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
 import com.lowdragmc.mbd2.api.machine.IMachine;
 import com.lowdragmc.mbd2.common.machine.MBDMachine;
 import dev.fabmods.core.FabCore;
+import dev.fabmods.core.multiblock.HatchAutoIO;
+import dev.fabmods.core.multiblock.HatchScreens;
+import dev.fabmods.core.multiblock.Hatches;
 import dev.fabmods.core.multiblock.MachineEnergy;
 import dev.fabmods.core.multiblock.MachineRotation;
 import dev.fabmods.core.multiblock.MachineScreens;
@@ -251,6 +254,25 @@ public class MachineScreensGameTests {
         MachineSettings.voidWaitingOutputs(machine);
         helper.assertTrue(logic.getLastRecipe().outputs.keySet().stream().noneMatch(c -> c.getClass().getSimpleName().contains("Item")),
                 "With the item void on, the waiting recipe should lose the outputs that do not fit");
+        helper.succeed();
+    }
+
+    /** Every hatch gets the new screen: with a direction also the buttons for it and the Auto IO view. */
+    @GameTest(template = "gametest_empty")
+    public static void hatchesUseTheLayout(GameTestHelper helper) {
+        for (String id : List.of("item_input_hatch", "advanced_item_output_hatch", "fluid_input_hatch", "chemical_output_hatch",
+                "energy_input_hatch", "heat_output_hatch", "overclocking_hatch", "me_output_hatch", "me_stocking_input_hatch",
+                "me_interface_hatch", "me_pattern_provider_hatch")) {
+            MBDMachine hatch = place(helper, id);
+            UI ui = HatchScreens.create(hatch, null, List.of());
+            boolean direction = Hatches.get(FabCore.id(id)).variant().direction().isPresent();
+            helper.assertTrue(ui.getRootElement().hasClass("fab-hatch-screen"), id + " has no hatch screen");
+            helper.assertTrue(ui.selectId(Hatches.CONFIG_ID).findAny().isPresent() == direction, id + ": wrong direction buttons");
+            helper.assertTrue(ui.selectId(HatchAutoIO.TAB_ID).findAny().isPresent() == direction, id + ": wrong Auto IO tab");
+        }
+        MBDMachine advanced = place(helper, "advanced_item_output_hatch");
+        helper.assertTrue(HatchScreens.create(advanced, null, List.of()).getRootElement().select(".fab-hatch-holds item-slot").count() == 9,
+                "The Advanced Item Hatch does not show its nine slots");
         helper.succeed();
     }
 }

@@ -6,17 +6,21 @@ import dev.fabmods.core.multiblock.MachineProcess;
 import dev.fabmods.core.multiblock.MachineTabs;
 import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.chemical.IChemicalHandler;
+import mekanism.api.heat.IHeatHandler;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.capabilities.BlockCapability;
 
-/** Lets {@link Hatches} see Mekanism chemicals (a hatch that holds some keeps its type), and the Hatches tab show them. */
+/** Lets {@link Hatches} see Mekanism chemicals (a hatch that holds some keeps its type), and the screens show them and heat. */
 public final class ChemicalContents {
     /** Mekanism's block capability for chemicals (its own class is not in Mekanism's API); create returns the same. */
     private static final BlockCapability<IChemicalHandler, Direction> CHEMICAL =
             BlockCapability.createSided(ResourceLocation.parse("mekanism:chemical_handler"), IChemicalHandler.class);
+
+    private static final BlockCapability<IHeatHandler, Direction> HEAT =
+            BlockCapability.createSided(ResourceLocation.parse("mekanism:heat_handler"), IHeatHandler.class);
 
     private ChemicalContents() {
     }
@@ -53,6 +57,11 @@ public final class ChemicalContents {
                 capacity += chemicals.getChemicalTankCapacity(i);
             }
             return new MachineTabs.Amount(amount, capacity, "mB", contents);
+        });
+        MachineTabs.addContentText((level, pos) -> {
+            var heat = level.getCapability(HEAT, pos, null);
+            return heat == null || heat.getHeatCapacitorCount() == 0 ? null
+                    : new MachineTabs.Amount(Math.round(heat.getTemperature(0)), 0, "K");
         });
         MachineProcess.addContentCheck(element -> element instanceof ChemicalSlot slot ? !slot.getValue().isEmpty() : null);
     }

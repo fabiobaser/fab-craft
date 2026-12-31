@@ -63,6 +63,14 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.bus.api.IEventBus;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
@@ -78,7 +86,7 @@ public final class Hatches {
     public static final TagKey<Item> WRENCHES = TagKey.create(Registries.ITEM, ResourceLocation.parse("c:tools/wrench"));
     public static final String INPUT = "input";
     public static final String OUTPUT = "output";
-    /** The ID of the row of buttons Fab Core adds to a hatch's screen. */
+    /** The ID of the element with the direction buttons in a hatch's screen. */
     public static final String CONFIG_ID = FabCore.MOD_ID + ":hatch_config";
 
     /**
@@ -161,9 +169,17 @@ public final class Hatches {
     private Hatches() {
     }
 
-    public static void register() {
+    public static void register(IEventBus modEventBus) {
+        // The client builds the hatch screens too, so it needs the list.
+        modEventBus.addListener(RegisterPayloadHandlersEvent.class, event -> event.registrar("1")
+                .playToClient(Sync.TYPE, Sync.CODEC, (payload, context) -> set(payload.files())));
+        NeoForge.EVENT_BUS.addListener(OnDatapackSyncEvent.class, e -> {
+            Sync sync = new Sync(byBlock.values().stream().map(Entry::settings).distinct().toList());
+            // Fake players (game tests) have no connection that takes the payload.
+            e.getRelevantPlayers().filter(p -> p.connection.hasChannel(Sync.TYPE))
+                    .forEach(p -> PacketDistributor.sendToPlayer(p, sync));
+        });
         NeoForge.EVENT_BUS.addListener(AddReloadListenerEvent.class, e -> e.addListener(new Loader()));
-        NeoForge.EVENT_BUS.addListener(MachineUIEvent.class, Hatches::onUI);
         NeoForge.EVENT_BUS.addListener(MachineTickEvent.class, Hatches::onTick);
         NeoForge.EVENT_BUS.addListener(MachineStructureFormedEvent.class, e -> {
             hatchesFirst(e.getMachine());
@@ -200,46 +216,10 @@ public final class Hatches {
         return get(BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()));
     }
 
-    // ---------------------------------------------------------------- the screen
-
-    private static void onUI(MachineUIEvent event) {
-        Entry entry = get(event.getMachine().getDefinition().id());
-        if (event.getUi() == null || entry == null) {
-            return;
-        }
-        MBDMachine machine = event.getMachine();
-        Player player = event.getPlayer();
-        UIElement root = event.getUi().getRootElement();
-        // The trait's own UI, as MBD2's editor would make it: slots, tanks, the energy bar, AE2's slots.
-        int at = TraitUIs.addMissing(machine, event.getUi(), root, Math.min(1, root.getChildren().size())); // under the title
-        if (entry.variant().direction().isEmpty()) {
-            return; // the AE2 hatches serve both
-        }
-        UIElement config = new UIElement().setId(CONFIG_ID);
-        config.lss("flex-direction", "column");
-        config.lss("gap-all", "2");
-        config.addChild(new Label().setText(Component.translatable("fabcore.hatch.direction")));
-        UIElement directions = row();
-        for (String direction : List.of(INPUT, OUTPUT)) {
-            Button b = new Button().setText(Component.translatable("fabcore.hatch." + direction));
-            b.setOnServerClick(e -> later(machine, player, () -> chooseDirection(machine.getLevel(), machine.getPos(), direction)));
-            b.setActive(!entry.variant().direction().get().equals(direction));
-            directions.addChild(b);
-        }
-        config.addChild(directions);
-        root.addChildAt(config, at); // under the trait's UI, above the player's inventory
-    }
-
-    private static UIElement row() {
-        UIElement row = new UIElement();
-        row.lss("flex-direction", "row");
-        row.lss("flex-wrap", "wrap");
-        row.lss("gap-all", "2");
-        return row;
-    }
+    // ---------------------------------------------------------------- the screen (HatchScreens)
 
     /** Runs a swap after the click is handled, then opens the screen of the new hatch. */
-    private static void later(MBDMachine machine, Player player, Runnable swap) {
+    static void later(MBDMachine machine, Player player, Runnable swap) {
         if (machine.getLevel() instanceof ServerLevel level) {
             swapAndReopen(level, machine.getPos().immutable(), player, swap);
         }
@@ -550,6 +530,22 @@ public final class Hatches {
         return CONTENT_CHECKS.stream().anyMatch(check -> check.test(level, pos));
     }
 
+    private static void set(List<Settings> files) {
+        Map<ResourceLocation, Entry> loaded = new HashMap<>();
+        files.forEach(s -> s.variants().forEach(v -> loaded.put(v.block(), new Entry(s, v))));
+        byBlock = Map.copyOf(loaded);
+    }
+
+    private record Sync(List<Settings> files) implements CustomPacketPayload {
+        static final Type<Sync> TYPE = new Type<>(FabCore.id("hatches"));
+        static final StreamCodec<ByteBuf, Sync> CODEC = ByteBufCodecs.fromCodec(Settings.CODEC.listOf()).map(Sync::new, Sync::files);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     private static final class Loader extends SimpleJsonResourceReloadListener {
         Loader() {
             super(GSON, "hatches");
@@ -557,14 +553,12 @@ public final class Hatches {
 
         @Override
         protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler) {
-            Map<ResourceLocation, Entry> loaded = new HashMap<>();
+            List<Settings> loaded = new ArrayList<>();
             files.forEach((file, json) -> Settings.CODEC.parse(JsonOps.INSTANCE, json)
                     .resultOrPartial(error -> FabCore.LOGGER.error("Cannot read hatches {}: {}", file, error))
-                    .ifPresent(s -> {
-                        s.variants().forEach(v -> loaded.put(v.block(), new Entry(s, v)));
-                    }));
-            byBlock = Map.copyOf(loaded);
-            FabCore.LOGGER.info("Loaded {} hatches", loaded.size());
+                    .ifPresent(loaded::add));
+            set(loaded);
+            FabCore.LOGGER.info("Loaded {} hatches", byBlock.size());
         }
     }
 }

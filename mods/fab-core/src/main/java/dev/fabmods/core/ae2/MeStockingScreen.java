@@ -34,6 +34,7 @@ final class MeStockingScreen {
     static void template(UIElement container, String id) {
         container.lss("flex-direction", "column");
         container.lss("gap-all", "2");
+        container.lss("width", "162"); // nine slots
     }
 
     static void init(MeStockingTrait trait, UI ui, String id) {
@@ -62,14 +63,15 @@ final class MeStockingScreen {
         int[] selected = {-1};
         CompoundTag[] state = {new CompoundTag()};
 
-        container.addChild(new Label().setText(Component.translatable("fabcore.me_stocking.keep")));
+        container.addChild(new Label().setText(Component.translatable("fabcore.me_stocking.keep")).addClass("fab-dim"));
         UIElement keepRow = row();
         List<ItemSlot> keep = new ArrayList<>();
-        UIElement amountRow = row();
+        UIElement amountRow = new UIElement();
+        amountRow.lss("gap-all", "2");
         Label amountName = new Label();
         TextField amountField = new TextField();
         amountField.setNumbersOnlyLong(1, Long.MAX_VALUE);
-        amountField.lss("width", "40");
+        amountField.lss("width", "84");
         for (int i = 0; i < MeStockingTrait.SLOTS; i++) {
             int slot = i;
             ItemSlot s = new ItemSlot().xeiPhantom();
@@ -105,7 +107,7 @@ final class MeStockingScreen {
             keepRow.addChild(s);
         }
         container.addChild(keepRow);
-        container.addChild(new Label().setText(Component.translatable("fabcore.me_stocking.holds")));
+        container.addChild(new Label().setText(Component.translatable("fabcore.me_stocking.holds")).addClass("fab-dim"));
         UIElement holdsRow = row();
         List<ItemSlot> holds = new ArrayList<>();
         for (int i = 0; i < MeStockingTrait.SLOTS; i++) {
@@ -131,8 +133,13 @@ final class MeStockingScreen {
                 amountRow.lss("display", "none");
             }
         });
-        amountRow.addChildren(amountName, amountField, set, clear);
-        amountRow.lss("align-items", "center");
+        UIElement amount = row();
+        amount.lss("gap-all", "3");
+        for (Button button : List.of(set, clear)) {
+            button.lss("width", "36");
+        }
+        amount.addChildren(amountField, set, clear);
+        amountRow.addChildren(amountName, amount);
         amountRow.lss("display", "none");
         container.addChild(amountRow);
         Label status = new Label();
@@ -157,7 +164,6 @@ final class MeStockingScreen {
     private static UIElement row() {
         UIElement row = new UIElement();
         row.lss("flex-direction", "row");
-        row.lss("gap-all", "1");
         return row;
     }
 

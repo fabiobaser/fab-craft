@@ -54,7 +54,7 @@ import net.neoforged.neoforge.common.NeoForge;
  * The elements carry classes only ({@code fab-machine}, {@code fab-header}, ...); their look is the stylesheet
  * {@value #STYLESHEET}, so a resource pack can restyle every machine at once. The layout replaces the UI of the
  * machine's MBD2 definition when that UI has a progress bar ({@code ui:progress_bar}), so machines without recipes
- * (the Vending Machine) and the hatches keep theirs. Every trait gets its UI from MBD2
+ * (the Vending Machine) keep theirs; the hatches have {@link HatchScreens}. Every trait gets its UI from MBD2
  * ({@link IUIProviderTrait#createTraitUITemplate}, {@link IUIProviderTrait#initTraitUI}); Fab Core only places it and
  * takes away the inline sizes and backgrounds the stylesheet sets instead.
  */
@@ -178,10 +178,7 @@ public final class MachineScreens {
                     container.addClass("fab-tanks");
                     MachineProcess.Kind kind = MachineProcess.Kind.of(trait.getDefinition().getClass().getSimpleName());
                     for (UIElement child : container.getChildren()) {
-                        child.addClass("fab-tank");
-                        child.addClass(kind.clazz());
-                        unstyle(child, "width", "height", "background", "overlay", "slot-overlay",
-                                "padding-all", "padding-left", "padding-right", "padding-top", "padding-bottom");
+                        restyleTank(child, kind);
                         if (output) {
                             process.output(child, kind);
                         } else {
@@ -382,7 +379,7 @@ public final class MachineScreens {
         return Component.translatable("fabcore.machine.time", String.format(Locale.ROOT, "%.1f", seconds));
     }
 
-    private static String kind(ITrait trait) {
+    static String kind(ITrait trait) {
         String type = trait.getDefinition().getClass().getSimpleName().toLowerCase(Locale.ROOT);
         if (type.contains("energy")) {
             return "fab-energy";
@@ -391,7 +388,7 @@ public final class MachineScreens {
     }
 
     /** A trait's bar in the resources zone: upright and styled by the stylesheet. */
-    private static void restyleBar(ProgressBar bar, String kind) {
+    static void restyleBar(ProgressBar bar, String kind) {
         bar.addClass("fab-bar");
         bar.addClass(kind);
         unstyle(bar, "width", "height");
@@ -403,8 +400,16 @@ public final class MachineScreens {
         bar.addEventListener(UIEvents.MOUSE_MOVE, e -> bar.style(s -> s.tooltips(bar.label.getText())));
     }
 
+    /** A trait's tank, styled by the stylesheet. */
+    static void restyleTank(UIElement tank, MachineProcess.Kind kind) {
+        tank.addClass("fab-tank");
+        tank.addClass(kind.clazz());
+        unstyle(tank, "width", "height", "background", "overlay", "slot-overlay",
+                "padding-all", "padding-left", "padding-right", "padding-top", "padding-bottom");
+    }
+
     /** A progress bar whose look comes from the stylesheet, not from its constructor. */
-    private static ProgressBar bar(String clazz) {
+    public static ProgressBar bar(String clazz) {
         ProgressBar bar = new ProgressBar();
         bar.addClass(clazz);
         unstyle(bar, "width", "height");
@@ -414,9 +419,12 @@ public final class MachineScreens {
     }
 
     /** Item slots in columns: two up to 4 slots, three above (the body is three slots high). */
-    private static void columns(UIElement items, int slots) {
+    static void columns(UIElement items, int slots) {
         int columns = slots <= 2 ? Math.max(slots, 1) : slots <= 4 ? 2 : 3;
         items.lss("width", String.valueOf(columns * 18), StyleOrigin.INLINE);
+        for (int i = 0; i < slots - 1 - (slots - 1) % columns; i++) {
+            items.getChildren().get(i).addClass("fab-upper-row"); // only the last row has the line in the colour of items
+        }
     }
 
     /** Removes the inline values of these properties, so the stylesheet's apply. */

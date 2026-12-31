@@ -18,6 +18,7 @@ import dev.fabmods.core.multiblock.Exhaust;
 import dev.fabmods.core.multiblock.FormedCasings;
 import dev.fabmods.core.multiblock.HandWorked;
 import dev.fabmods.core.multiblock.HatchAutoIO;
+import dev.fabmods.core.multiblock.HatchScreens;
 import dev.fabmods.core.multiblock.Hatches;
 import dev.fabmods.core.multiblock.MachineEnergy;
 import dev.fabmods.core.multiblock.MachineNamespaces;
@@ -64,13 +65,14 @@ public class FabCore {
             MdgExhaust.register();
             MdgMachines.register();
         }
-        Hatches.register();
+        Hatches.register(modEventBus);
         HatchAutoIO.register();
         TraitUIs.register();
         Overclocking.register();
         Moulds.register();
         MachinePower.register();
         MachineScreens.register();
+        HatchScreens.register();
         MachineEnergy.register();
         MachineSettings.register();
         MachineDefaults.register();

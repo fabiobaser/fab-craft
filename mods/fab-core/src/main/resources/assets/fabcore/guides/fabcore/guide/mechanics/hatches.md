@@ -69,7 +69,7 @@ screen shows. If the items for a recipe are there but the energy is not, the mac
 A hatch moves its contents to and from the blocks next to it by itself, once a second: an input hatch pulls from
 them, an output hatch pushes into them. This works for items, fluids, chemicals, energy and heat, so two machines can
 pass steam on when an output hatch of one touches an input hatch of the other, without a pipe (before steel, a
-crude chemical output hatch next to a crude chemical input hatch). The **IO** tab beside
+crude chemical output hatch next to a crude chemical input hatch). The **Auto IO** tab of
 the hatch's screen shows its six sides as seen from where you stood when you placed it; click a side to switch it on
 or off, or use All on and All off. An active side shows the hatch's own port and arrows. Sides that touch the machine
 the hatch belongs to are locked: they never move anything. The AE2 hatches have no auto IO.

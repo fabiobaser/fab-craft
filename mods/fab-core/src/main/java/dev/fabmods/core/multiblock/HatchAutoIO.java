@@ -1,13 +1,10 @@
 package dev.fabmods.core.multiblock;
 
 import com.lowdragmc.lowdraglib2.gui.sync.bindings.impl.DataBindingBuilder;
-import com.lowdragmc.lowdraglib2.gui.ui.UI;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
 import com.lowdragmc.lowdraglib2.gui.ui.elements.BindableValue;
 import com.lowdragmc.lowdraglib2.gui.ui.elements.Button;
 import com.lowdragmc.lowdraglib2.gui.ui.elements.Label;
-import com.lowdragmc.lowdraglib2.gui.ui.style.Stylesheet;
-import com.lowdragmc.lowdraglib2.gui.ui.style.StylesheetManager;
 import com.lowdragmc.mbd2.api.capability.recipe.IO;
 import com.lowdragmc.mbd2.api.machine.IMachine;
 import com.lowdragmc.mbd2.api.machine.IMultiController;
@@ -15,15 +12,12 @@ import com.lowdragmc.mbd2.api.machine.IMultiPart;
 import com.lowdragmc.mbd2.common.machine.MBDMachine;
 import com.lowdragmc.mbd2.common.machine.MBDMultiblockMachine;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineTickEvent;
-import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineUIEvent;
 import com.lowdragmc.mbd2.common.trait.IAutoIOTrait;
 import com.lowdragmc.mbd2.common.trait.IProxyAutoIOTrait;
 import com.lowdragmc.mbd2.common.trait.ITrait;
 import dev.fabmods.core.FabCore;
-import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.EnumSet;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
@@ -37,7 +31,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
@@ -90,8 +83,6 @@ public final class HatchAutoIO {
     public static void register() {
         NeoForge.EVENT_BUS.addListener(MachineTickEvent.class, HatchAutoIO::onTick);
         NeoForge.EVENT_BUS.addListener(BlockEvent.EntityPlaceEvent.class, HatchAutoIO::onPlace);
-        // After Hatches and TraitUIs, which add the trait's UI and the direction buttons to the same screen.
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOW, MachineUIEvent.class, HatchAutoIO::onUI);
     }
 
     // ---------------------------------------------------------------- state
@@ -244,58 +235,38 @@ public final class HatchAutoIO {
         return tag;
     }
 
-    private static void onUI(MachineUIEvent event) {
-        MBDMachine machine = event.getMachine();
+    /** The tab with the six sides of the hatch as a cube net; an active side shows the hatch's own texture. */
+    static void view(UIElement root, MBDMachine machine) {
         IO io = io(machine);
-        if (event.getUi() == null || io == null) {
-            return;
-        }
-        UI ui = event.getUi();
-        UIElement root = ui.getRootElement();
-        UIElement strip = MachineTabs.strip(root, "fab-tabs");
-        strip.addChild(tab(machine, io));
-        // The hatch's screen comes from its MBD2 template: Fab Core's stylesheet is added for the tab.
-        Stylesheet own = StylesheetManager.INSTANCE.getStylesheet(MachineScreens.STYLESHEET);
-        if (own != null && !ui.getStylesheets().contains(own)) {
-            List<Stylesheet> sheets = new ArrayList<>(ui.getStylesheets());
-            sheets.add(own);
-            event.setUi(UI.of(root, sheets, ui.getDynamicSize()));
-        }
-    }
-
-    private static UIElement tab(MBDMachine machine, IO io) {
-        Component title = Component.translatable("fabcore.hatch.auto_io");
-        UIElement tab = MachineTabs.tab(TAB_ID, title, "fab-auto-io-handle");
-        UIElement panel = tab.getChildren().get(1);
-        panel.addClass("fab-auto-io-panel");
-        panel.addChild(new Label().setText(title).addClass("fab-tab-title"));
-        panel.addChild(new Label().setText(Component.translatable(io == IO.IN ? "fabcore.hatch.auto_io.pulls" : "fabcore.hatch.auto_io.pushes"))
-                .addClass("fab-auto-io-text"));
+        UIElement view = MachineTabs.view(root, Component.translatable("fabcore.hatch.tab"), TAB_ID, Component.translatable("fabcore.hatch.auto_io"));
+        int interval = Hatches.get(machine.getDefinition().id()).settings().autoIoInterval();
+        UIElement head = MachineScreens.element("fab-card-row");
+        head.addChildren(new Label().setText(Component.translatable(io == IO.IN ? "fabcore.hatch.auto_io.pulls" : "fabcore.hatch.auto_io.pushes")),
+                MachineScreens.element("fab-spacer"),
+                new Label().setText(Component.translatable("fabcore.hatch.auto_io.interval",
+                        String.format(java.util.Locale.ROOT, "%.2f", interval / 20f).replaceAll("\\.?0+$", ""))).addClass("fab-dim"));
 
         ResourceLocation id = machine.getDefinition().id();
-        String texture = "sprite(" + id.getNamespace() + ":textures/block/hatch/" + id.getPath() + ".png) scale(0.8)";
+        String texture = "sprite(" + id.getNamespace() + ":textures/block/hatch/" + id.getPath() + ".png)";
         Map<Side, Button> buttons = new EnumMap<>(Side.class);
-        UIElement net = new UIElement();
-        net.addClass("fab-net");
+        UIElement net = MachineScreens.element("fab-net");
         Side[][] layout = {
                 {null, Side.TOP, null, null},
                 {Side.LEFT, Side.FRONT, Side.RIGHT, Side.BACK},
                 {null, Side.BOTTOM, null, null}};
         for (Side[] line : layout) {
-            UIElement row = new UIElement();
-            row.addClass("fab-net-row");
+            UIElement row = MachineScreens.element("fab-net-row");
             for (Side side : line) {
                 if (side == null) {
-                    row.addChild(new UIElement().addClass("fab-net-gap"));
+                    row.addChild(MachineScreens.element("fab-net-gap"));
                     continue;
                 }
                 Button button = new Button();
                 button.noText();
                 button.addClass("fab-side");
-                UIElement icon = new UIElement().addClass("fab-side-icon");
+                UIElement icon = MachineScreens.element("fab-side-icon");
                 icon.lss("overlay", texture);
-                UIElement lock = new UIElement().addClass("fab-side-lock");
-                button.addChildren(icon, lock);
+                button.addChildren(icon, MachineScreens.element("fab-side-lock"));
                 button.setOnServerClick(e -> {
                     Direction d = side.in(front(machine));
                     if (!locked(machine).contains(d)) {
@@ -307,21 +278,20 @@ public final class HatchAutoIO {
             }
             net.addChild(row);
         }
-        panel.addChild(net);
+        UIElement all = MachineScreens.element("fab-net-all");
+        for (boolean on : new boolean[]{true, false}) {
+            Button button = new Button().setText(Component.translatable(on ? "fabcore.hatch.auto_io.all_on" : "fabcore.hatch.auto_io.all_off"));
+            button.setOnServerClick(e -> setAll(machine, on));
+            all.addChild(button);
+        }
+        UIElement middle = MachineScreens.element("fab-net-row");
+        middle.addChildren(net, MachineScreens.element("fab-spacer"), all);
 
-        UIElement all = new UIElement();
-        all.addClass("fab-modes");
-        Button on = new Button().setText(Component.translatable("fabcore.hatch.auto_io.all_on"));
-        on.addClass("fab-mode");
-        on.setOnServerClick(e -> setAll(machine, true));
-        Button off = new Button().setText(Component.translatable("fabcore.hatch.auto_io.all_off"));
-        off.addClass("fab-mode");
-        off.setOnServerClick(e -> setAll(machine, false));
-        all.addChildren(on, off);
-        panel.addChild(all);
-        int interval = Hatches.get(machine.getDefinition().id()).settings().autoIoInterval();
-        panel.addChild(new Label().setText(Component.translatable("fabcore.hatch.auto_io.interval",
-                String.format(java.util.Locale.ROOT, "%.2f", interval / 20f).replaceAll("\\.?0+$", ""))).addClass("fab-auto-io-text"));
+        UIElement legend = MachineScreens.element("fab-legend");
+        for (String state : new String[]{"on", "off", "locked"}) {
+            legend.addChildren(MachineScreens.element("fab-legend-" + state),
+                    new Label().setText(Component.translatable("fabcore.hatch.auto_io." + state)).addClass("fab-dim"));
+        }
 
         BindableValue<Tag> value = new BindableValue<>();
         MachineScreens.show(value, false);
@@ -330,8 +300,7 @@ public final class HatchAutoIO {
                 show(buttons, c, io);
             }
         }).build());
-        panel.addChild(value);
-        return tab;
+        view.addChildren(head, MachineScreens.element("fab-rule"), middle, legend, value);
     }
 
     private static void show(Map<Side, Button> buttons, CompoundTag tag, IO io) {
@@ -343,21 +312,13 @@ public final class HatchAutoIO {
             Direction d = side.in(front);
             boolean isLocked = (locked & (1 << d.ordinal())) != 0;
             boolean isOn = !isLocked && (off & (1 << d.ordinal())) == 0;
-            setClass(button, "fab-locked", isLocked);
-            setClass(button, "fab-on", isOn);
+            MachineTabs.setClass(button, "fab-locked", isLocked);
+            MachineTabs.setClass(button, "fab-on", isOn);
             var block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(neighbours.getString(d.ordinal())));
             Component state = isLocked ? Component.translatable("fabcore.hatch.auto_io.locked")
                     : isOn ? Component.translatable(io == IO.IN ? "fabcore.hatch.auto_io.pulling" : "fabcore.hatch.auto_io.pushing")
                     : Component.translatable("fabcore.hatch.auto_io.off");
             button.style(s -> s.tooltips(Component.translatable(side.key()), block.getName(), state));
         });
-    }
-
-    private static void setClass(UIElement element, String clazz, boolean on) {
-        if (on) {
-            element.addClass(clazz);
-        } else {
-            element.removeClass(clazz);
-        }
     }
 }

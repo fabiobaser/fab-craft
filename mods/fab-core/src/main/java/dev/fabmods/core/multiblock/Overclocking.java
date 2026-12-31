@@ -16,7 +16,6 @@ import com.lowdragmc.mbd2.common.machine.MBDMachine;
 import com.lowdragmc.mbd2.common.machine.MBDMultiblockMachine;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineOnRecipeFinishEvent;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineRecipeModifyEvent;
-import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineUIEvent;
 import com.lowdragmc.mbd2.common.trait.ITrait;
 import com.lowdragmc.mbd2.common.trait.forgeenergy.ForgeEnergyCapabilityTrait;
 import com.lowdragmc.mbd2.common.trait.item.ItemSlotCapabilityTrait;
@@ -29,6 +28,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -90,8 +90,6 @@ public final class Overclocking {
         // Before RepeatedColumns, so that it runs only as many recipes at once as the power of the faster ones allows.
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, MachineRecipeModifyEvent.After.class, Overclocking::onRecipeModified);
         NeoForge.EVENT_BUS.addListener(MachineOnRecipeFinishEvent.class, Overclocking::onRecipeFinished);
-        // After Hatches, which puts the slot under the title.
-        NeoForge.EVENT_BUS.addListener(MachineUIEvent.class, Overclocking::onUI);
     }
 
     public static Settings settings() {
@@ -206,18 +204,6 @@ public final class Overclocking {
         return need > room ? (int) Math.min(Integer.MAX_VALUE, need) : 0;
     }
 
-    /** "Speed ×4.5 · Power ×10.8"; why nothing gets faster in a machine without FE; empty without circuits. */
-    static Component text(MBDMachine machine) {
-        double speed = isHatch(machine) ? hatchSpeed(machine) : speed(machine);
-        if (speed <= 1) {
-            return Component.empty();
-        }
-        if (!isHatch(machine) && !MachineEnergy.takesEnergy(machine)) {
-            return Component.translatable("fabcore.machine.overclock.no_power");
-        }
-        return Component.translatable("fabcore.machine.overclock", number(speed), number(settings.power(speed)));
-    }
-
     /** The footer of the machine screen says only the speed; the Energy view has the rest ({@link #data}). */
     static Component chip(MBDMachine machine) {
         double speed = speed(machine);
@@ -261,16 +247,35 @@ public final class Overclocking {
         return text.replaceAll("\\.?0+$", "");
     }
 
-    /** What the circuits do, on the hatch's own screen under its slot. */
-    private static void onUI(MachineUIEvent event) {
-        MBDMachine machine = event.getMachine();
-        if (event.getUi() == null || !isHatch(machine)) {
-            return;
+    /** The hatch's own screen ({@link HatchScreens}): the slot with its count, speed and power, and how the circuits add up. */
+    static void describe(MBDMachine machine, UIElement contents, UIElement body) {
+        contents.addClass("fab-circuits");
+        Label count = new Label();
+        count.addClass("fab-dim");
+        count.bind(DataBindingBuilder.componentS2C(() -> {
+            MachineTabs.Amount amount = MachineTabs.contents(machine.getLevel(), machine.getPos());
+            return amount == null ? Component.empty() : Component.literal(amount.amount() + " / " + amount.capacity());
+        }).build());
+        contents.addChild(count);
+        UIElement stats = MachineScreens.element("fab-stats");
+        stats.addChildren(
+                stat("fab-good", () -> Component.translatable("fabcore.machine.overclock.speed", number(hatchSpeed(machine)))),
+                stat("fab-bad", () -> Component.translatable("fabcore.machine.overclock.power", number(settings.power(hatchSpeed(machine))))));
+        UIElement text = MachineScreens.element("fab-overclocking-text");
+        text.addChild(stats);
+        for (int line = 1; line <= 2; line++) {
+            text.addChild(new Label().setText(Component.translatable("fabcore.hatch.overclocking.line" + line)).addClass("fab-dim"));
         }
-        UIElement root = event.getUi().getRootElement();
+        body.addChild(text);
+    }
+
+    private static UIElement stat(String color, Supplier<Component> text) {
+        UIElement stat = MachineScreens.element("fab-stat");
         Label label = new Label();
-        label.bind(DataBindingBuilder.componentS2C(() -> text(machine)).build());
-        root.addChildAt(label, Math.min(2, root.getChildren().size()));
+        label.addClass(color);
+        label.bind(DataBindingBuilder.componentS2C(text).build());
+        stat.addChild(label);
+        return stat;
     }
 
     private static final class Loader extends SimpleJsonResourceReloadListener {

@@ -143,4 +143,23 @@ for i, (name, colors) in enumerate((
         ('off', ('2c2c30', '1c1c21')), ('orange', ('ffc27a', 'ee8526')))):
     place('led ' + name, 164 + 6 * i, 64, 4, 4, led, *colors)
 place('scroll bar', 196, 64, 5, 8, lambda x, y: (rect(x, y, 5, 8, METAL_LIGHT), rect(x, y, 5, 1, OTHER)))
+# The hatch screens: light strips in the colours of the kinds, and a locked side of the Auto IO view.
+for i, (name, colors) in enumerate((
+        ('item', ('2e1a4a', '5b3491', '9b5de5', 'c9a2ff')),
+        ('fluid', ('0d3a40', '1c7480', '36c3d3', '9af0fa')),
+        ('chemical', ('4a3f0c', '8a7618', 'e3c63a', 'fff09a')),
+        ('energy', ('0d3a18', '1c7a30', '32c849', '93f3be')),
+        ('me', ('262044', '463b74', '7a6bb0', 'b9aeea')))):
+    place('light ' + name, 0, 88 + 5 * i, 82, 4, light, colors)
+
+
+def locked(x, y):
+    well(x, y, 28, 28)
+    for i in range(2, 26):
+        for j in range(2, 26):
+            if (i + j) % 6 < 2:
+                rect(x + i, y + j, 1, 1, '26262b')
+
+
+place('locked side', 90, 88, 28, 28, locked)
 image.save(OUT)

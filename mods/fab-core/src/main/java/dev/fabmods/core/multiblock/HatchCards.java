@@ -151,10 +151,10 @@ final class HatchCards {
                 contents.addChild(row.contains("sprite")
                         ? new Icon(ResourceLocation.parse(row.getString("sprite")), row.getInt("tint")) : new Icon(fluid));
                 UIElement text = MachineScreens.element("fab-hatch-text");
-                text.addChildren(label(shorten(name), "fab-hatch-name"),
+                text.addChildren(label(shorten(name, NAME_WIDTH), "fab-hatch-name"),
                         label(Component.literal(MachineEnergy.fe(amount) + " " + row.getString("unit")), "fab-dim"));
                 contents.addChild(text);
-            } else if (known) {
+            } else if (row.contains("amount")) {
                 contents.addChild(label(Component.literal(MachineEnergy.fe(amount) + " " + row.getString("unit")), null));
             }
 
@@ -174,11 +174,11 @@ final class HatchCards {
     }
 
     /** A long name ends in "..."; the tooltip has all of it. */
-    private static Component shorten(Component name) {
+    static Component shorten(Component name, int width) {
         var font = Minecraft.getInstance().font;
         String text = name.getString();
-        return font.width(text) <= NAME_WIDTH ? name
-                : Component.literal(font.plainSubstrByWidth(text, NAME_WIDTH - font.width("...")).stripTrailing() + "...");
+        return font.width(text) <= width ? name
+                : Component.literal(font.plainSubstrByWidth(text, width - font.width("...")).stripTrailing() + "...");
     }
 
     private static Label label(Component text, String clazz) {

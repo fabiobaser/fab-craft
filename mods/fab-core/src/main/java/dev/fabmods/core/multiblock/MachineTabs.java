@@ -33,6 +33,7 @@ public final class MachineTabs {
     /**
      * What a hatch holds: amount, capacity and unit (empty for items).
      *
+     * @param capacity 0 if there is none (heat)
      * @param contents what the Hatches view draws: {@code items} (a list of {@code item} and {@code count}), a {@code fluid},
      *                 or {@code name} (as JSON), {@code sprite} (in the block atlas) and {@code tint}; empty for only the amount
      */
@@ -72,11 +73,16 @@ public final class MachineTabs {
      * selected. The machine's view keeps its place in the layout, so the screen never changes its size.
      */
     static UIElement view(UIElement root, String id, Component title) {
+        return view(root, Component.translatable("fabcore.machine.tab.machine"), id, title);
+    }
+
+    /** {@code own} is the word on the tab of the screen's own view, which comes with the first other one. */
+    static UIElement view(UIElement root, Component own, String id, Component title) {
         UIElement nav = root.getChildren().stream().filter(c -> c.hasClass("fab-nav")).findFirst().orElse(null);
         if (nav == null) {
             nav = MachineScreens.element("fab-nav");
             root.addChild(nav);
-            Button machine = navTab(root, nav, FabCore.MOD_ID + ":machine_tab", Component.translatable("fabcore.machine.tab.machine"), null);
+            Button machine = navTab(root, nav, FabCore.MOD_ID + ":machine_tab", own, null);
             machine.addClass("fab-on");
         }
         UIElement view = MachineScreens.element("fab-view");
@@ -113,44 +119,6 @@ public final class MachineTabs {
         }
     }
 
-    // ---------------------------------------------------------------- the folding side tab of the hatch screens
-
-    /** The strip of tabs with this class on the screen; made when there is none. */
-    static UIElement strip(UIElement root, String clazz) {
-        for (UIElement child : root.getChildren()) {
-            if (child.hasClass(clazz)) {
-                return child;
-            }
-        }
-        UIElement strip = new UIElement();
-        strip.addClass(clazz);
-        root.addChild(strip);
-        return strip;
-    }
-
-    /** A tab: a handle that folds out its panel on a click ({@link HatchAutoIO}). */
-    static UIElement tab(String id, Component tooltip, String handleClass) {
-        UIElement tab = new UIElement();
-        tab.setId(id);
-        tab.addClass("fab-tab");
-        UIElement panel = new UIElement();
-        panel.addClass("fab-tab-panel");
-        Button handle = new Button();
-        handle.noText();
-        handle.addClass("fab-tab-handle");
-        handle.addClass(handleClass);
-        handle.style(s -> s.tooltips(tooltip));
-        handle.setOnClick(e -> {
-            if (panel.hasClass("fab-open")) {
-                panel.removeClass("fab-open");
-            } else {
-                panel.addClass("fab-open");
-            }
-        });
-        tab.addChildren(handle, panel);
-        return tab;
-    }
-
     // ---------------------------------------------------------------- the Hatches view
 
     private static void hatchesView(UIElement root, MBDMultiblockMachine machine) {
@@ -182,7 +150,9 @@ public final class MachineTabs {
             Amount amount = contents(level, pos);
             if (amount != null) {
                 row.putLong("amount", amount.amount());
-                row.putLong("capacity", amount.capacity());
+                if (amount.capacity() > 0) {
+                    row.putLong("capacity", amount.capacity());
+                }
                 row.putString("unit", amount.unit());
                 row.merge(amount.contents());
             }

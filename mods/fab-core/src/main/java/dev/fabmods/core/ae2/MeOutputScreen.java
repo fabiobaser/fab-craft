@@ -10,6 +10,7 @@ import com.lowdragmc.lowdraglib2.gui.ui.elements.BindableValue;
 import com.lowdragmc.lowdraglib2.gui.ui.elements.ItemSlot;
 import com.lowdragmc.lowdraglib2.gui.ui.elements.Label;
 import com.lowdragmc.lowdraglib2.gui.ui.elements.ProgressBar;
+import dev.fabmods.core.multiblock.MachineScreens;
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -46,17 +47,15 @@ final class MeOutputScreen {
         info.lss("flex-direction", "column");
         info.lss("gap-all", "1");
         info.addChild(new Label().setId(id + "_name"));
-        ProgressBar bar = new ProgressBar();
+        ProgressBar bar = MachineScreens.bar("fab-cell-bar");
         bar.setId(id + "_bar");
         bar.setRange(0, 1);
-        bar.lss("width", "90");
-        bar.lss("height", "5");
         bar.label(l -> l.setText(Component.empty()));
         info.addChild(bar);
-        info.addChild(new Label().setId(id + "_bytes"));
+        info.addChild(new Label().setId(id + "_bytes").addClass("fab-dim"));
         top.addChild(info);
         container.addChild(top);
-        container.addChild(new Label().setText(Component.translatable("fabcore.me_output.in_cell")));
+        container.addChild(new Label().setText(Component.translatable("fabcore.me_output.in_cell")).addClass("fab-dim"));
         UIElement grid = new UIElement();
         grid.lss("flex-direction", "row");
         for (int i = 0; i < SHOWN; i++) {

@@ -15,8 +15,8 @@ import net.neoforged.neoforge.common.NeoForge;
  * Gives every trait of a Fab Core machine a UI, also those the machine's UI template has no element for: Fab Core adds
  * the trait's own UI as MBD2's editor would make it ({@link IUIProviderTrait#createTraitUITemplate}, then
  * {@link IUIProviderTrait#initTraitUI}), so an energy storage gets MBD2's energy bar with its FE, heat its temperature
- * bar, AE2 its slots. A machine's UI puts them into the element with the ID {@value #TRAIT_BAR}; a hatch's under its title
- * ({@link Hatches}).
+ * bar, AE2 its slots. A machine's UI puts them into the element with the ID {@value #TRAIT_BAR}; the hatches have
+ * {@link HatchScreens}.
  */
 public final class TraitUIs {
     public static final String TRAIT_BAR = "trait_bar";

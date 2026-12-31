@@ -197,6 +197,7 @@
 
 .fab-machine item-slot { background: sprite(fabcore:textures/gui/machine.png, 56, 0, 18, 18); }
 .fab-machine .fab-items item-slot { background: sprite(fabcore:textures/gui/machine.png, 76, 0, 18, 18); }
+.fab-machine .fab-items item-slot.fab-upper-row, .fab-machine .fab-circuits .fab-items item-slot { background: sprite(fabcore:textures/gui/machine.png, 56, 0, 18, 18); }
 .fab-machine .fab-fuel item-slot { background: sprite(fabcore:textures/gui/machine.png, 56, 20, 18, 18); }
 
 .fab-tanks {
@@ -661,39 +662,6 @@
   text-color: #ffb056;
 }
 
-// ---------------------------------------------------------------- hatch screens, still in Minecraft's look
-// Their tab: a row of the handle and its panel, which folds out beside it while it has the class fab-open.
-.fab-tabs {
-  position: absolute;
-  left: 100%;
-  top: 4;
-  flex-direction: column;
-  gap-all: 2;
-}
-
-.fab-tab {
-  flex-direction: row;
-  align-items: flex-start;
-  gap-all: 2;
-}
-
-.fab-tab-handle {
-  width: 20;
-  height: 20;
-}
-
-.fab-tab-panel {
-  display: none;
-  min-width: 90;
-  padding-all: 5;
-  gap-all: 3;
-  background: built-in(ui-mc:RECT);
-}
-
-.fab-tab-panel.fab-open {
-  display: flex;
-}
-
 .fab-modes {
   flex-direction: row;
   flex-wrap: wrap;
@@ -704,60 +672,208 @@
   width: 48;
 }
 
-.fab-mode.fab-selected .__button_text__ {
-  text-color: #3fe0a0;
+// ---------------------------------------------------------------- hatch screens (multiblock/HatchScreens)
+.fab-machine.fab-hatch-screen {
+  width: 206;
 }
 
-// hatch screens: the Auto IO tab (multiblock/HatchAutoIO). The six sides of the hatch as a cube net; an active side
-// shows the hatch's own texture (its port and arrows), a locked one (it faces the machine) a lock.
-.fab-auto-io-handle {
-  overlay: sprite(fabcore:textures/gui/auto_io_tab.png) scale(0.8);
+.fab-hatch-screen .fab-light-top, .fab-hatch-screen .fab-light-bottom {
+  left: 62;
 }
 
-.fab-auto-io-panel {
-  width: 98;
+.fab-machine.fab-type-item .fab-light-top, .fab-machine.fab-type-item .fab-light-bottom, .fab-machine.fab-type-advanced_item .fab-light-top, .fab-machine.fab-type-advanced_item .fab-light-bottom { background: sprite(fabcore:textures/gui/machine.png, 0, 88, 82, 4); }
+.fab-type-item .fab-side.fab-on, .fab-type-advanced_item .fab-side.fab-on { base-background: rect(#9b5de5); hover-background: rect(#9b5de5); pressed-background: rect(#9b5de5); }
+.fab-type-item .fab-legend-on, .fab-type-advanced_item .fab-legend-on { background: rect(#9b5de5); }
+.fab-machine.fab-type-fluid .fab-light-top, .fab-machine.fab-type-fluid .fab-light-bottom, .fab-machine.fab-type-crude_fluid .fab-light-top, .fab-machine.fab-type-crude_fluid .fab-light-bottom { background: sprite(fabcore:textures/gui/machine.png, 0, 93, 82, 4); }
+.fab-type-fluid .fab-side.fab-on, .fab-type-crude_fluid .fab-side.fab-on { base-background: rect(#36c3d3); hover-background: rect(#36c3d3); pressed-background: rect(#36c3d3); }
+.fab-type-fluid .fab-legend-on, .fab-type-crude_fluid .fab-legend-on { background: rect(#36c3d3); }
+.fab-machine.fab-type-chemical .fab-light-top, .fab-machine.fab-type-chemical .fab-light-bottom, .fab-machine.fab-type-crude_chemical .fab-light-top, .fab-machine.fab-type-crude_chemical .fab-light-bottom { background: sprite(fabcore:textures/gui/machine.png, 0, 98, 82, 4); }
+.fab-type-chemical .fab-side.fab-on, .fab-type-crude_chemical .fab-side.fab-on { base-background: rect(#e3c63a); hover-background: rect(#e3c63a); pressed-background: rect(#e3c63a); }
+.fab-type-chemical .fab-legend-on, .fab-type-crude_chemical .fab-legend-on { background: rect(#e3c63a); }
+.fab-machine.fab-type-energy .fab-light-top, .fab-machine.fab-type-energy .fab-light-bottom, .fab-machine.fab-type-high_current_energy .fab-light-top, .fab-machine.fab-type-high_current_energy .fab-light-bottom { background: sprite(fabcore:textures/gui/machine.png, 0, 103, 82, 4); }
+.fab-type-energy .fab-side.fab-on, .fab-type-high_current_energy .fab-side.fab-on { base-background: rect(#32c849); hover-background: rect(#32c849); pressed-background: rect(#32c849); }
+.fab-type-energy .fab-legend-on, .fab-type-high_current_energy .fab-legend-on { background: rect(#32c849); }
+.fab-machine.fab-type-heat .fab-light-top, .fab-machine.fab-type-heat .fab-light-bottom { background: sprite(fabcore:textures/gui/machine.png, 0, 40, 82, 4); }
+.fab-type-heat .fab-side.fab-on { base-background: rect(#ee8526); hover-background: rect(#ee8526); pressed-background: rect(#ee8526); }
+.fab-type-heat .fab-legend-on { background: rect(#ee8526); }
+.fab-machine.fab-type-overclocking .fab-light-top, .fab-machine.fab-type-overclocking .fab-light-bottom { background: sprite(fabcore:textures/gui/machine.png, 0, 55, 82, 4); }
+.fab-machine.fab-type-me_output .fab-light-top, .fab-machine.fab-type-me_output .fab-light-bottom, .fab-machine.fab-type-me_stocking_input .fab-light-top, .fab-machine.fab-type-me_stocking_input .fab-light-bottom, .fab-machine.fab-type-me_interface .fab-light-top, .fab-machine.fab-type-me_interface .fab-light-bottom, .fab-machine.fab-type-me_pattern_provider .fab-light-top, .fab-machine.fab-type-me_pattern_provider .fab-light-bottom { background: sprite(fabcore:textures/gui/machine.png, 0, 108, 82, 4); }
+
+.fab-hatch-body {
+  flex-direction: row;
+  align-items: flex-start;
+  gap-all: 6;
+  min-height: 62;
 }
 
-.fab-auto-io-text {
-  text-color: #606060;
+.fab-hatch-wide {
+  width: 100%;
+  align-items: center;
+  padding-bottom: 5;
 }
 
-.fab-net {
-  flex-direction: column;
+.fab-hatch-screen .fab-hatch-wide fluid-slot { background: sprite(fabcore:textures/gui/machine.png, 56, 0, 18, 18); }
+
+.fab-hatch-info {
+  flex-grow: 1;
+  flex-basis: 0;
   gap-all: 2;
+  padding-top: 4;
+}
+
+.fab-hatch-info .fab-meter {
+  margin-top: 4;
+}
+
+.fab-machine.fab-hatch-screen .fab-tank {
+  width: 34;
+}
+
+.fab-machine.fab-hatch-screen .fab-tank.fab-kind-fluid { background: sprite(fabcore:textures/gui/machine.png, 96, 0, 18, 52, 3, 4, 3, 3); }
+.fab-machine.fab-hatch-screen .fab-tank.fab-kind-chemical { background: sprite(fabcore:textures/gui/machine.png, 116, 0, 18, 52, 3, 4, 3, 3); }
+.fab-machine.fab-hatch-screen .fab-tank { overlay: sprite(fabcore:textures/gui/machine.png, 156, 0, 18, 52, 1, 1, 6, 1); }
+
+.fab-directions {
+  width: 58;
+  gap-all: 2;
+}
+
+.fab-machine .fab-direction {
+  width: 58;
+  height: 17;
+  padding-all: 0;
+  padding-top: 2;
+  padding-left: 15;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.fab-machine .fab-direction .__button_text__ { text-color: #8d8f98; }
+.fab-machine .fab-direction .fab-stripe { display: none; }
+
+.fab-direction .fab-lamp {
+  position: absolute;
+  left: 7;
+  top: 6;
+}
+
+.fab-machine .fab-direction.fab-on {
+  base-background: sprite(fabcore:textures/gui/machine.png, 40, 0, 12, 12, 3, 3, 3, 3);
+  hover-background: sprite(fabcore:textures/gui/machine.png, 40, 0, 12, 12, 3, 3, 3, 3);
+  pressed-background: sprite(fabcore:textures/gui/machine.png, 40, 0, 12, 12, 3, 3, 3, 3);
+}
+
+.fab-machine .fab-direction.fab-on .__button_text__ { text-color: #ebebef; }
+.fab-machine .fab-direction.fab-on .fab-stripe { display: flex; }
+.fab-direction.fab-on .fab-lamp { background: sprite(fabcore:textures/gui/machine.png, 188, 64, 4, 4); }
+
+// the Overclocking Hatch
+.fab-circuits {
+  width: 46;
+  height: 54;
+  align-items: center;
+  gap-all: 6;
+  padding-top: 11;
+  background: sprite(fabcore:textures/gui/machine.png, 40, 0, 12, 12, 3, 3, 3, 3);
+}
+
+.fab-overclocking-text {
+  flex-grow: 1;
+  flex-basis: 0;
+  gap-all: 2;
+}
+
+.fab-overclocking-text .fab-stat {
+  height: 19;
+  padding-left: 5;
+  padding-right: 0;
+  padding-top: 6;
+}
+
+// the ME Pattern Provider Hatch's button, whose icon the look of the buttons would hide
+.fab-hatch-wide #return_button {
+  overlay: sprite(ae2:textures/guis/states.png, 16, 48, 16, 16);
+}
+
+// the ME Output Hatch
+.fab-machine .fab-cell-bar {
+  width: 120;
+  height: 5;
+}
+
+.fab-machine .fab-cell-bar .__progress-bar_bar-container__ {
+  background: rect(#26262b);
+  padding-all: 1;
+}
+
+.fab-cell-bar .__progress-bar_bar__ { background: rect(#7a6bb0); }
+
+// the Auto IO view (multiblock/HatchAutoIO): the six sides of the hatch as a cube net
+.fab-net {
+  gap-all: 3;
 }
 
 .fab-net-row {
   flex-direction: row;
-  gap-all: 2;
+  gap-all: 3;
 }
 
 .fab-net-gap {
-  width: 20;
-  height: 20;
+  width: 28;
+  height: 28;
 }
 
-.fab-side {
-  width: 20;
-  height: 20;
+.fab-net-all {
+  width: 55;
+  gap-all: 2;
+}
+
+.fab-machine .fab-net-all button {
+  height: 17;
+  padding-all: 0;
+  padding-top: 2;
+}
+
+.fab-machine .fab-side {
+  width: 28;
+  height: 28;
   padding-all: 2;
+  base-background: sprite(fabcore:textures/gui/machine.png, 40, 0, 12, 12, 3, 3, 3, 3);
+  pressed-background: sprite(fabcore:textures/gui/machine.png, 40, 0, 12, 12, 3, 3, 3, 3);
 }
 
 .fab-side-icon, .fab-side-lock {
   display: none;
-  width: 16;
-  height: 16;
+  width: 24;
+  height: 24;
 }
 
 .fab-side.fab-on .fab-side-icon {
   display: flex;
 }
 
-.fab-side.fab-locked {
-  background: rect(#6b6b6b);
+.fab-machine .fab-side.fab-locked {
+  base-background: sprite(fabcore:textures/gui/machine.png, 90, 88, 28, 28);
+  hover-background: sprite(fabcore:textures/gui/machine.png, 90, 88, 28, 28);
+  pressed-background: sprite(fabcore:textures/gui/machine.png, 90, 88, 28, 28);
 }
 
 .fab-side.fab-locked .fab-side-lock {
   display: flex;
-  overlay: sprite(fabcore:textures/gui/lock_icon.png) scale(0.8);
+  overlay: sprite(fabcore:textures/gui/lock_icon.png) scale(0.5);
 }
+
+.fab-legend {
+  flex-direction: row;
+  align-items: center;
+  gap-all: 4;
+  margin-top: 7;
+}
+
+.fab-legend-on, .fab-legend-off, .fab-legend-locked {
+  width: 7;
+  height: 7;
+}
+
+.fab-legend-off { background: sprite(fabcore:textures/gui/machine.png, 40, 0, 12, 12, 3, 3, 3, 3); }
+.fab-legend-locked { background: sprite(fabcore:textures/gui/machine.png, 94, 92, 7, 7); }
