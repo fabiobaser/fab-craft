@@ -102,7 +102,6 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Forgeweave](https://www.curseforge.com/minecraft/mc-mods/forgeweave) | forgeweave-1.3.3.jar |
 | [Forgified Fabric API](https://www.curseforge.com/minecraft/mc-mods/forgified-fabric-api) | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar |
 | [Fragmentum 🧩 NeoForge](https://www.curseforge.com/minecraft/mc-mods/fragmentum-neoforge) | fragmentum-5.6.0-1.21.1-neoforge.jar |
-| [Framed Block + Building Gadgets Implementation](https://www.curseforge.com/minecraft/mc-mods/framed-block-building-gadgets-implementation) | framedbg2support-0.1.0.jar |
 | [FramedBlocks](https://www.curseforge.com/minecraft/mc-mods/framedblocks) | FramedBlocks-10.6.3.jar |
 | [FTB Backups 3](https://www.curseforge.com/minecraft/mc-mods/ftb-backups-3) | ftb-backups-3-21.1.6.jar |
 | [FTB Economy](https://www.curseforge.com/minecraft/mc-mods/ftb-economy) | ftb-economy-21.1.1.jar |
