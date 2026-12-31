@@ -1,5 +1,9 @@
 package dev.fabmods.crops.client;
 
+import dev.fabmods.core.gui.FabButton;
+import dev.fabmods.core.gui.FabGui;
+import dev.fabmods.core.gui.FabSwitch;
+import dev.fabmods.core.gui.FabTab;
 import dev.fabmods.crops.ModContent;
 import dev.fabmods.crops.cabinet.SeedCabinetMenu;
 import dev.fabmods.crops.cabinet.SeedCabinetPayloads;
@@ -49,72 +53,63 @@ import org.lwjgl.glfw.GLFW;
  * button swaps the table for an editor of a genome of any crop, and Extract for Give.
  */
 public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> {
-    private static final int CASE = 0xFFCF7A56;
-    private static final int CASE_LIGHT = 0xFFEBA583;
-    private static final int CASE_DARK = 0xFF8F4A33;
-    private static final int CASE_BORDER = 0xFF3A170C;
-    private static final int SCREEN = 0xFF12241D;
-    private static final int SCREEN_SHADOW = 0xFF0A1511;
-    private static final int LINE = 0xFF2F5A48;
-    private static final int TRACK = 0xFF1A3329;
-    private static final int SLOT = 0xFFA4553A;
-    private static final int SLOT_SHADOW = 0xFF54271A;
-    private static final int SLOT_LIGHT = 0xFFE69A78;
-    private static final int SECOND_ROW = 0x1A8FF09A;
-    private static final int HOVERED_ROW = 0x408FF09A;
-    private static final int SELECTED_ROW = 0xFF2F5A48;
     private static final int COLD = 0xFF7FB8E8;
     private static final int HOT = 0xFFD98A4B;
-    private static final int TRAIT = 0xFFC9B458;
+    private static final int TRAIT = 0xFFE3C63A;
 
-    private static final int TOP_PANELS = 18;
-    private static final int BOTTOM_PANELS = 143;
-    private static final int NAV_LEFT = 5;
-    private static final int NAV_RIGHT = 75;
-    private static final int NAV_TOP = 31;
+    /** The panels with the list and the table. */
+    private static final int PANELS_TOP = 28;
+    private static final int PANELS_HEIGHT = 120;
+    private static final int NAV_LEFT = 9;
+    private static final int NAV_RIGHT = 85;
+    private static final int NAV_SCROLL_BAR_LEFT = NAV_RIGHT - 7;
+    private static final int NAV_TOP = 33;
     private static final int NAV_HEIGHT = 10;
     private static final int NAV_ROWS = 11;
-    private static final int TABLE_LEFT = 77;
-    private static final int TABLE_RIGHT = 243;
-    private static final int HEADER_TOP = 31;
-    private static final int ROWS_LEFT = 79;
-    private static final int ROWS_RIGHT = 236;
-    private static final int ROWS_TOP = 42;
+    private static final int TABLE_LEFT = 89;
+    private static final int TABLE_RIGHT = 261;
+    private static final int TITLE_TOP = 32;
+    private static final int HEADER_TOP = 43;
+    private static final int ROWS_LEFT = 90;
+    private static final int ROWS_RIGHT = 254;
+    private static final int ROWS_TOP = 55;
     private static final int ROW_HEIGHT = 9;
-    private static final int ROWS = 11;
-    private static final int SCROLL_BAR_LEFT = 238;
+    private static final int ROWS = 10;
+    private static final int SCROLL_BAR_LEFT = TABLE_RIGHT - 7;
 
-    private static final int DEPOSIT_LABEL_TOP = 144;
-    private static final int EXTRACT_LABEL_TOP = 172;
-    private static final int EXTRACT_SLOT_LEFT = 8;
-    private static final int EXTRACT_SLOT_TOP = 180;
-    private static final int AMOUNT_LEFT = 42;
-    private static final int AMOUNT_TOP = 180;
-    private static final int AMOUNT_WIDTH = 24;
+    private static final int DEPOSIT_LABEL_TOP = 155;
+    private static final int EXTRACT_LABEL_TOP = 184;
+    private static final int EXTRACT_SLOT_LEFT = 9;
+    private static final int EXTRACT_SLOT_TOP = 193;
+    private static final int AMOUNT_LEFT = 43;
+    private static final int AMOUNT_TOP = 193;
+    private static final int AMOUNT_WIDTH = 29;
+    private static final int QUICK_TOP = 206;
+    private static final int MAIN_TOP = 218;
 
-    private static final int CHEAT_LEFT = 112;
-    private static final int GENE_LABEL_LEFT = 81;
-    private static final int GENE_HEADER_TOP = 32;
-    private static final int GENE_TOP = 43;
+    private static final int GENE_LABEL_LEFT = 94;
+    private static final int GENE_HEADER_TOP = 45;
+    private static final int GENE_TOP = 57;
     private static final int GENE_STEP = 13;
-    private static final int[] ALLELE_LEFT = {134, 178};
-    private static final int ALLELE_WIDTH = 33;
-    private static final int EXPRESSED_CENTER = 230;
+    private static final int[] ALLELE_LEFT = {149, 192};
+    private static final int ALLELE_WIDTH = 40;
+    private static final int BOTH_LEFT = 164;
+    private static final int EXPRESSED_CENTER = 246;
     private static final String[] NUMERIC_GENES = {"growth", "yield", "fertility", "resilience"};
 
-    private static final int SEARCH_LEFT = 144;
-    private static final int SEARCH_TOP = 4;
-    private static final int SEARCH_RIGHT = 243;
+    private static final int SEARCH_LEFT = 155;
+    private static final int SEARCH_TOP = 6;
+    private static final int SEARCH_RIGHT = TABLE_RIGHT;
 
     /** A column of the table, which the table can be sorted by. */
     private enum Column {
-        AMOUNT("amount", 88, 110, Align.RIGHT, 109),
-        GROWTH("growth", 110, 124, Align.CENTER, 117),
-        YIELD("yield", 124, 138, Align.CENTER, 131),
-        FERTILITY("fertility", 138, 152, Align.CENTER, 145),
-        RESILIENCE("resilience", 152, 166, Align.CENTER, 159),
-        CLIMATE("climate", 166, 193, Align.LEFT, 168),
-        TRAIT("trait", 193, 236, Align.LEFT, 196);
+        AMOUNT("amount", 100, 124, Align.RIGHT, 123),
+        GROWTH("growth", 125, 139, Align.CENTER, 132),
+        YIELD("yield", 139, 153, Align.CENTER, 146),
+        FERTILITY("fertility", 153, 167, Align.CENTER, 160),
+        RESILIENCE("resilience", 167, 181, Align.CENTER, 174),
+        CLIMATE("climate", 183, 211, Align.LEFT, 185),
+        TRAIT("trait", 211, 253, Align.LEFT, 212);
 
         final String id;
         final int left;
@@ -194,30 +189,29 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
     private int cheatAmount = 64;
     private final List<AbstractWidget> extractWidgets = new ArrayList<>();
     private final List<AbstractWidget> cheatWidgets = new ArrayList<>();
-    private final CabinetButton[][] cyclers = new CabinetButton[2][2];
-    private @Nullable CabinetButton cheatButton;
-    private CabinetButton bothButton;
-    private CabinetButton giveButton;
+    private final FabButton[][] cyclers = new FabButton[2][2];
+    /** Whether the Cheat tab is there. */
+    private boolean cheatTab;
+    private FabSwitch bothSwitch;
+    private FabButton giveButton;
 
     private EditBox search;
-    private CabinetButton extractButton;
+    private FabButton extractButton;
     private boolean rendersOwnTooltip;
 
     public SeedCabinetScreen(SeedCabinetMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         imageWidth = SeedCabinetMenu.WIDTH;
         imageHeight = SeedCabinetMenu.HEIGHT;
-        titleLabelX = 8;
-        titleLabelY = 6;
-        inventoryLabelX = SeedCabinetMenu.INVENTORY_LEFT - 1;
-        inventoryLabelY = DEPOSIT_LABEL_TOP;
+        titleLabelX = 9;
+        titleLabelY = 9;
     }
 
     @Override
     protected void init() {
         super.init();
         families = CropFamily.all(registries());
-        search = new EditBox(font, leftPos + SEARCH_LEFT + 3, topPos + SEARCH_TOP + 3, SEARCH_RIGHT - SEARCH_LEFT - 5, 9,
+        search = new EditBox(font, leftPos + SEARCH_LEFT + 4, topPos + SEARCH_TOP + 4, SEARCH_RIGHT - SEARCH_LEFT - 5, 9,
                 label("search"));
         search.setBordered(false);
         search.setMaxLength(50);
@@ -226,22 +220,22 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
         search.setResponder(text -> rebuild());
         addRenderableWidget(search);
 
-        addRenderableWidget(button(29, 153, 50, 14, label("deposit_all"), CabinetButton.Look.CASE,
+        addRenderableWidget(button(31, 165, 54, 16, label("deposit_all"),
                 () -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, SeedCabinetMenu.DEPOSIT_ALL)));
         extractWidgets.clear();
         cheatWidgets.clear();
-        extractWidgets.add(addRenderableWidget(button(29, 180, 12, 12, Component.literal("-"),
-                CabinetButton.Look.SCREEN, () -> setAmount(amount() - (hasShiftDown() ? 16 : 1)))));
-        extractWidgets.add(addRenderableWidget(button(67, 180, 12, 12, Component.literal("+"),
-                CabinetButton.Look.SCREEN, () -> setAmount(amount() + (hasShiftDown() ? 16 : 1)))));
-        extractWidgets.add(addRenderableWidget(button(29, 194, 15, 11, Component.literal("1"),
-                CabinetButton.Look.SCREEN, () -> setAmount(1))));
-        extractWidgets.add(addRenderableWidget(button(45, 194, 15, 11, Component.literal("64"),
-                CabinetButton.Look.SCREEN, () -> setAmount(64))));
-        extractWidgets.add(addRenderableWidget(button(61, 194, 18, 11, label("all"),
-                CabinetButton.Look.SCREEN, () -> setAmount(Integer.MAX_VALUE))));
-        extractButton = addRenderableWidget(button(8, 208, 71, 14, Component.empty(), CabinetButton.Look.CASE,
-                () -> extract(amount())));
+        extractWidgets.add(addRenderableWidget(button(31, AMOUNT_TOP, 12, 12, Component.literal("-"),
+                () -> setAmount(amount() - (hasShiftDown() ? 16 : 1)))));
+        extractWidgets.add(addRenderableWidget(button(73, AMOUNT_TOP, 12, 12, Component.literal("+"),
+                () -> setAmount(amount() + (hasShiftDown() ? 16 : 1)))));
+        extractWidgets.add(addRenderableWidget(button(31, QUICK_TOP, 17, 11, Component.literal("1"),
+                () -> setAmount(1))));
+        extractWidgets.add(addRenderableWidget(button(49, QUICK_TOP, 17, 11, Component.literal("64"),
+                () -> setAmount(64))));
+        extractWidgets.add(addRenderableWidget(button(67, QUICK_TOP, 18, 11, label("all"),
+                () -> setAmount(Integer.MAX_VALUE))));
+        extractButton = addRenderableWidget(button(9, MAIN_TOP, 76, 13, Component.empty(),
+                () -> extract(amount())).primary());
         extractWidgets.add(extractButton);
         initCheat();
         rebuild();
@@ -252,29 +246,29 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
     }
 
     private void initCheat() {
-        cheatButton = null;
-        if (!creative()) {
+        cheatTab = creative();
+        if (!cheatTab) {
             cheating = false;
             return;
         }
-        cheatButton = addRenderableWidget(button(CHEAT_LEFT, SEARCH_TOP, 30, 12, label("cheat"),
-                CabinetButton.Look.CASE, () -> setCheating(!cheating)));
-        cheatButton.setTooltip(Tooltip.create(label("cheat.tooltip")));
-        cheatWidgets.add(addRenderableWidget(button(29, 180, 12, 12, Component.literal("-"),
-                CabinetButton.Look.SCREEN, () -> setCheatAmount(cheatAmount - (hasShiftDown() ? 16 : 1)))));
-        cheatWidgets.add(addRenderableWidget(button(67, 180, 12, 12, Component.literal("+"),
-                CabinetButton.Look.SCREEN, () -> setCheatAmount(cheatAmount + (hasShiftDown() ? 16 : 1)))));
-        cheatWidgets.add(addRenderableWidget(button(29, 194, 15, 11, Component.literal("1"),
-                CabinetButton.Look.SCREEN, () -> setCheatAmount(1))));
-        cheatWidgets.add(addRenderableWidget(button(45, 194, 15, 11, Component.literal("16"),
-                CabinetButton.Look.SCREEN, () -> setCheatAmount(16))));
-        cheatWidgets.add(addRenderableWidget(button(61, 194, 18, 11, Component.literal("64"),
-                CabinetButton.Look.SCREEN, () -> setCheatAmount(64))));
-        giveButton = addRenderableWidget(button(8, 208, 71, 14, Component.empty(), CabinetButton.Look.CASE,
-                this::give));
+        addRenderableWidget(new FabTab(leftPos, topPos, 0, label("seeds_tab"), () -> !cheating, () -> setCheating(false)));
+        FabTab tab = addRenderableWidget(new FabTab(leftPos, topPos, 1, label("cheat"), () -> cheating, () -> setCheating(true)));
+        tab.setTooltip(Tooltip.create(label("cheat.tooltip")));
+        cheatWidgets.add(addRenderableWidget(button(31, AMOUNT_TOP, 12, 12, Component.literal("-"),
+                () -> setCheatAmount(cheatAmount - (hasShiftDown() ? 16 : 1)))));
+        cheatWidgets.add(addRenderableWidget(button(73, AMOUNT_TOP, 12, 12, Component.literal("+"),
+                () -> setCheatAmount(cheatAmount + (hasShiftDown() ? 16 : 1)))));
+        cheatWidgets.add(addRenderableWidget(button(31, QUICK_TOP, 17, 11, Component.literal("1"),
+                () -> setCheatAmount(1))));
+        cheatWidgets.add(addRenderableWidget(button(49, QUICK_TOP, 17, 11, Component.literal("16"),
+                () -> setCheatAmount(16))));
+        cheatWidgets.add(addRenderableWidget(button(67, QUICK_TOP, 18, 11, Component.literal("64"),
+                () -> setCheatAmount(64))));
+        giveButton = addRenderableWidget(button(9, MAIN_TOP, 76, 13, Component.empty(),
+                this::give).primary());
         cheatWidgets.add(giveButton);
-        CabinetButton reset = addRenderableWidget(button(198, TOP_PANELS + 2, 41, 11, label("cheat.reset"),
-                CabinetButton.Look.CASE, () -> resetGenome()));
+        FabButton reset = addRenderableWidget(button(TABLE_RIGHT - 44, PANELS_TOP + 2, 42, 13, label("cheat.reset"),
+                () -> resetGenome()));
         reset.setTooltip(Tooltip.create(label("cheat.reset.tooltip")));
         cheatWidgets.add(reset);
         for (int gene = 0; gene < NUMERIC_GENES.length; gene++) {
@@ -283,10 +277,10 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
                 int left = ALLELE_LEFT[allele];
                 int g = gene;
                 int a = allele;
-                cheatWidgets.add(addRenderableWidget(button(left, top, 9, 11, Component.literal("-"),
-                        CabinetButton.Look.SCREEN, () -> stepAllele(g, a, -1))));
-                cheatWidgets.add(addRenderableWidget(button(left + ALLELE_WIDTH - 9, top, 9, 11, Component.literal("+"),
-                        CabinetButton.Look.SCREEN, () -> stepAllele(g, a, 1))));
+                cheatWidgets.add(addRenderableWidget(button(left, top, 11, 12, Component.literal("-"),
+                        () -> stepAllele(g, a, -1))));
+                cheatWidgets.add(addRenderableWidget(button(left + ALLELE_WIDTH - 11, top, 11, 12, Component.literal("+"),
+                        () -> stepAllele(g, a, 1))));
             }
         }
         for (int row = 0; row < 2; row++) {
@@ -294,29 +288,23 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
             for (int allele = 0; allele < 2; allele++) {
                 int r = row;
                 int a = allele;
-                CabinetButton cycler = addRenderableWidget(button(ALLELE_LEFT[allele], top, ALLELE_WIDTH, 11,
-                        Component.empty(), CabinetButton.Look.SCREEN, () -> cycle(r, a, 1)))
+                FabButton cycler = addRenderableWidget(button(ALLELE_LEFT[allele], top, ALLELE_WIDTH, 12,
+                        Component.empty(), () -> cycle(r, a, 1)))
                         .onBack(() -> cycle(r, a, -1));
                 cycler.setTooltip(Tooltip.create(label("cheat.cycle.tooltip")));
                 cyclers[row][allele] = cycler;
                 cheatWidgets.add(cycler);
             }
         }
-        bothButton = addRenderableWidget(button(GENE_LABEL_LEFT, GENE_TOP + 6 * GENE_STEP + 3, 80, 12,
-                Component.empty(), CabinetButton.Look.SCREEN, () -> {
-                    bothAlleles = !bothAlleles;
-                    updateCheatWidgets();
-                }));
-        bothButton.setTooltip(Tooltip.create(label("cheat.both.tooltip")));
-        cheatWidgets.add(bothButton);
+        bothSwitch = addRenderableWidget(new FabSwitch(leftPos + BOTH_LEFT, topPos + PANELS_TOP + PANELS_HEIGHT - 15,
+                label("cheat.both"), bothAlleles, on -> bothAlleles = on));
+        bothSwitch.setTooltip(Tooltip.create(label("cheat.both.tooltip")));
+        cheatWidgets.add(bothSwitch);
         setCheating(cheating);
     }
 
     private void setCheating(boolean on) {
-        cheating = on && cheatButton != null;
-        if (cheatButton != null) {
-            cheatButton.setPressed(cheating);
-        }
+        cheating = on && cheatTab;
         extractWidgets.forEach(widget -> widget.visible = !cheating);
         cheatWidgets.forEach(widget -> widget.visible = cheating);
         navScroll = 0;
@@ -415,13 +403,10 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
             cyclers[1][allele].setMessage(
                     fitting(trait == Trait.NONE ? Component.literal("-") : trait.displayName(), ALLELE_WIDTH - 4));
         }
-        bothButton.setMessage(Component.literal(bothAlleles ? "[x] " : "[ ] ").append(label("cheat.both")));
         for (AbstractWidget widget : cheatWidgets) {
-            if (widget != giveButton && widget != bothButton && cheatCrop == null) {
-                widget.active = false;
-            } else {
-                widget.active = widget != giveButton || cheatCrop != null;
-            }
+            widget.active = cheatCrop != null;
+            // The genome editor is empty until a crop is picked.
+            widget.visible = cheating && (cheatCrop != null || widget.getX() < leftPos + TABLE_LEFT);
         }
     }
 
@@ -432,9 +417,9 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
         }
     }
 
-    private CabinetButton button(
-            int left, int top, int width, int height, Component text, CabinetButton.Look look, Runnable onPress) {
-        return new CabinetButton(leftPos + left, topPos + top, width, height, text, look, onPress);
+    private FabButton button(
+            int left, int top, int width, int height, Component text, Runnable onPress) {
+        return new FabButton(leftPos + left, topPos + top, width, height, text, onPress);
     }
 
     private HolderLookup.Provider registries() {
@@ -443,8 +428,8 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
 
     @Override
     protected void containerTick() {
-        if ((cheatButton != null) != creative()) {
-            // The game mode changed: the Cheat button comes or goes.
+        if (cheatTab != creative()) {
+            // The game mode changed: the Cheat tab comes or goes.
             rebuildWidgets();
             return;
         }
@@ -681,7 +666,7 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
 
     private int navAt(double mouseX, double mouseY) {
         for (int i = 0; i < NAV_ROWS && navScroll + i < nav.size(); i++) {
-            if (isHovering(NAV_LEFT + 2, NAV_TOP + i * NAV_HEIGHT + 1, NAV_RIGHT - NAV_LEFT - 4, NAV_HEIGHT - 2,
+            if (isHovering(NAV_LEFT + 2, NAV_TOP + i * NAV_HEIGHT + 1, NAV_SCROLL_BAR_LEFT - NAV_LEFT - 3, NAV_HEIGHT - 2,
                     mouseX, mouseY)) {
                 return navScroll + i;
             }
@@ -763,41 +748,29 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         int left = leftPos;
         int top = topPos;
-        int right = left + imageWidth;
-        int bottom = top + imageHeight;
-        graphics.fill(left, top, right, bottom, CASE_BORDER);
-        graphics.fill(left + 1, top + 1, right - 1, bottom - 1, CASE_DARK);
-        graphics.fill(left + 1, top + 1, right - 3, bottom - 3, CASE_LIGHT);
-        graphics.fill(left + 3, top + 3, right - 3, bottom - 3, CASE);
-        screenPanel(graphics, left + NAV_LEFT, top + TOP_PANELS, left + NAV_RIGHT, top + BOTTOM_PANELS);
-        screenPanel(graphics, left + TABLE_LEFT, top + TOP_PANELS, left + TABLE_RIGHT, top + BOTTOM_PANELS);
-        graphics.fill(left + SEARCH_LEFT, top + SEARCH_TOP, left + SEARCH_RIGHT, top + SEARCH_TOP + 12, CASE_BORDER);
-        graphics.fill(left + SEARCH_LEFT + 1, top + SEARCH_TOP + 1, left + SEARCH_RIGHT - 1, top + SEARCH_TOP + 11,
-                SCREEN);
+        FabGui.frame(graphics, left, top, imageWidth, imageHeight);
+        FabGui.lights(graphics, left, top, imageWidth, imageHeight, FabGui.Light.ENERGY);
+        FabGui.header(graphics, left, top, imageWidth);
+        FabGui.well(graphics, left + SEARCH_LEFT, top + SEARCH_TOP, SEARCH_RIGHT - SEARCH_LEFT, 15);
+        FabGui.well(graphics, left + NAV_LEFT, top + PANELS_TOP, NAV_RIGHT - NAV_LEFT, PANELS_HEIGHT);
+        FabGui.well(graphics, left + TABLE_LEFT, top + PANELS_TOP, TABLE_RIGHT - TABLE_LEFT, PANELS_HEIGHT);
+        FabGui.divider(graphics, left, top + PANELS_TOP + PANELS_HEIGHT + 2, imageWidth);
         for (Slot slot : menu.slots) {
-            slotBackground(graphics, left + slot.x - 1, top + slot.y - 1);
+            if (slot.index == 0) {
+                FabGui.slot(graphics, left + slot.x - 1, top + slot.y - 1, AnalyzerText.GREEN);
+            } else {
+                FabGui.slot(graphics, left + slot.x - 1, top + slot.y - 1);
+            }
         }
-        slotBackground(graphics, left + EXTRACT_SLOT_LEFT, top + EXTRACT_SLOT_TOP);
-    }
-
-    private static void screenPanel(GuiGraphics graphics, int left, int top, int right, int bottom) {
-        graphics.fill(left, top, right, bottom, CASE_BORDER);
-        graphics.fill(left + 1, top + 1, right - 1, bottom - 1, SCREEN_SHADOW);
-        graphics.fill(left + 3, top + 3, right - 1, bottom - 1, SCREEN);
-    }
-
-    private static void slotBackground(GuiGraphics graphics, int left, int top) {
-        graphics.fill(left, top, left + 18, top + 18, SLOT_LIGHT);
-        graphics.fill(left, top, left + 17, top + 17, SLOT_SHADOW);
-        graphics.fill(left + 1, top + 1, left + 17, top + 17, SLOT);
+        FabGui.slot(graphics, left + EXTRACT_SLOT_LEFT, top + EXTRACT_SLOT_TOP, AnalyzerText.GREEN);
+        FabGui.well(graphics, left + AMOUNT_LEFT, top + AMOUNT_TOP, AMOUNT_WIDTH + 1, 12);
     }
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        draw(graphics, title, titleLabelX, titleLabelY, CASE_BORDER);
-        draw(graphics, playerInventoryTitle, inventoryLabelX, inventoryLabelY, CASE_BORDER);
-        draw(graphics, label("deposit"), 8, DEPOSIT_LABEL_TOP, CASE_BORDER);
-        draw(graphics, label(cheating ? "cheat.title" : "extract.title"), 8, EXTRACT_LABEL_TOP, CASE_BORDER);
+        graphics.drawString(font, title, titleLabelX, titleLabelY, AnalyzerText.BRIGHT, true);
+        draw(graphics, label("deposit"), NAV_LEFT, DEPOSIT_LABEL_TOP, AnalyzerText.DIM);
+        draw(graphics, label(cheating ? "cheat.title" : "extract.title"), NAV_LEFT, EXTRACT_LABEL_TOP, AnalyzerText.DIM);
         renderNav(graphics, mouseX, mouseY);
         if (cheating) {
             renderGenomeEditor(graphics);
@@ -809,19 +782,18 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
     }
 
     private void renderNav(GuiGraphics graphics, int mouseX, int mouseY) {
-        draw(graphics, label(cheating ? "cheat.crops" : "families"), NAV_LEFT + 4, 21, AnalyzerText.DIM);
         int hovered = navAt(mouseX, mouseY);
         for (int i = 0; i < NAV_ROWS && navScroll + i < nav.size(); i++) {
             NavLine line = nav.get(navScroll + i);
             int top = NAV_TOP + i * NAV_HEIGHT;
             int textTop = top + 1;
             if (line.selected()) {
-                graphics.fill(NAV_LEFT + 2, top, NAV_RIGHT - 2, top + NAV_HEIGHT, SELECTED_ROW);
+                selection(graphics, NAV_LEFT + 1, top, NAV_SCROLL_BAR_LEFT, top + NAV_HEIGHT);
             } else if (navScroll + i == hovered) {
-                graphics.fill(NAV_LEFT + 2, top, NAV_RIGHT - 2, top + NAV_HEIGHT, HOVERED_ROW);
+                graphics.fill(NAV_LEFT + 1, top, NAV_SCROLL_BAR_LEFT, top + NAV_HEIGHT, FabGui.HOVERED_ROW);
             }
             Component count = Component.literal(compact(line.count()));
-            int countLeft = NAV_RIGHT - 3 - font.width(count);
+            int countLeft = NAV_SCROLL_BAR_LEFT - 2 - font.width(count);
             int labelLeft;
             if (line.group()) {
                 arrow(graphics, NAV_LEFT + 4, top + 2, line.open());
@@ -830,7 +802,7 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
                 if (labelLeft + font.width(line.label()) + 3 <= countLeft) {
                     draw(graphics, count, countLeft, textTop, AnalyzerText.DIM);
                 } else {
-                    countLeft = NAV_RIGHT - 2;
+                    countLeft = NAV_SCROLL_BAR_LEFT;
                 }
             } else {
                 graphics.pose().pushPose();
@@ -839,12 +811,12 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
                 graphics.renderItem(SeedItem.of(line.crop()), 0, 0);
                 graphics.pose().popPose();
                 labelLeft = NAV_LEFT + 20;
-                countLeft = NAV_RIGHT - 2;
+                countLeft = NAV_SCROLL_BAR_LEFT;
             }
             draw(graphics, fitting(line.label(), countLeft - labelLeft - 2), labelLeft, textTop,
                     line.group() ? AnalyzerText.BRIGHT : AnalyzerText.NORMAL);
         }
-        scrollBar(graphics, NAV_RIGHT - 3, NAV_TOP, NAV_ROWS * NAV_HEIGHT, nav.size(), NAV_ROWS, navScroll);
+        FabGui.scrollBar(graphics, NAV_SCROLL_BAR_LEFT, PANELS_TOP, PANELS_HEIGHT, nav.size(), NAV_ROWS, navScroll);
     }
 
     /** A small triangle: pointing right when closed, down when open. */
@@ -869,9 +841,9 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
         }
         long seeds = rows.stream().mapToLong(Row::count).sum();
         Component subtitle = label("seeds", String.format(Locale.ROOT, "%,d", seeds));
-        int subtitleLeft = TABLE_RIGHT - 4 - font.width(subtitle);
-        draw(graphics, subtitle, subtitleLeft, 21, AnalyzerText.DIM);
-        draw(graphics, fitting(title, subtitleLeft - (TABLE_LEFT + 4) - 4), TABLE_LEFT + 4, 21, AnalyzerText.BRIGHT);
+        int subtitleLeft = SCROLL_BAR_LEFT - 4 - font.width(subtitle);
+        draw(graphics, subtitle, subtitleLeft, TITLE_TOP, AnalyzerText.DIM);
+        draw(graphics, fitting(title, subtitleLeft - (TABLE_LEFT + 4) - 4), TABLE_LEFT + 5, TITLE_TOP, AnalyzerText.BRIGHT);
 
         for (Column column : Column.values()) {
             boolean active = column == sortColumn;
@@ -882,16 +854,16 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
                 case CENTER -> column.anchor - width / 2;
                 case RIGHT -> column.anchor - font.width(name);
             };
-            draw(graphics, name, textLeft, HEADER_TOP, active ? AnalyzerText.BRIGHT : AnalyzerText.DIM);
+            draw(graphics, name, textLeft, HEADER_TOP, active ? FabGui.ACTIVE : AnalyzerText.DIM);
             if (active) {
                 int arrowLeft = textLeft + font.width(name) + 1;
                 for (int i = 0; i < 2; i++) {
                     int y = HEADER_TOP + 3 + (descending ? i : 1 - i);
-                    graphics.fill(arrowLeft + i, y, arrowLeft + 3 - i, y + 1, AnalyzerText.BRIGHT);
+                    graphics.fill(arrowLeft + i, y, arrowLeft + 3 - i, y + 1, FabGui.ACTIVE);
                 }
             }
         }
-        graphics.fill(ROWS_LEFT, ROWS_TOP - 2, ROWS_RIGHT, ROWS_TOP - 1, LINE);
+        graphics.fill(ROWS_LEFT, ROWS_TOP - 2, ROWS_RIGHT, ROWS_TOP - 1, FabGui.RULE);
 
         if (rows.isEmpty()) {
             draw(graphics, label(menu.contents().isEmpty() ? "empty" : "no_match"), ROWS_LEFT + 2, ROWS_TOP + 2,
@@ -902,21 +874,21 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
             Row row = rows.get(rowScroll + i);
             int top = ROWS_TOP + i * ROW_HEIGHT;
             if (selectedSeed != null && ItemStack.isSameItemSameComponents(row.seed(), selectedSeed)) {
-                graphics.fill(ROWS_LEFT, top, ROWS_RIGHT, top + ROW_HEIGHT, SELECTED_ROW);
+                selection(graphics, ROWS_LEFT, top, ROWS_RIGHT, top + ROW_HEIGHT);
             } else if (rowScroll + i == hovered) {
-                graphics.fill(ROWS_LEFT, top, ROWS_RIGHT, top + ROW_HEIGHT, HOVERED_ROW);
+                graphics.fill(ROWS_LEFT, top, ROWS_RIGHT, top + ROW_HEIGHT, FabGui.HOVERED_ROW);
             } else if (i % 2 == 1) {
-                graphics.fill(ROWS_LEFT, top, ROWS_RIGHT, top + ROW_HEIGHT, SECOND_ROW);
+                graphics.fill(ROWS_LEFT, top, ROWS_RIGHT, top + ROW_HEIGHT, FabGui.SECOND_ROW);
             }
             renderRow(graphics, row, top);
         }
-        scrollBar(graphics, SCROLL_BAR_LEFT, ROWS_TOP, ROWS * ROW_HEIGHT, rows.size(), ROWS, rowScroll);
+        FabGui.scrollBar(graphics, SCROLL_BAR_LEFT, PANELS_TOP, PANELS_HEIGHT, rows.size(), ROWS, rowScroll);
     }
 
     private void renderRow(GuiGraphics graphics, Row row, int top) {
         int textTop = top + 1;
         graphics.pose().pushPose();
-        graphics.pose().translate(ROWS_LEFT + 1, top + 0.5F, 0);
+        graphics.pose().translate(ROWS_LEFT + 3, top + 0.5F, 0);
         graphics.pose().scale(0.5F, 0.5F, 1);
         graphics.renderItem(row.seed(), 0, 0);
         graphics.pose().popPose();
@@ -926,9 +898,7 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
         }
         for (Column column : List.of(Column.GROWTH, Column.YIELD, Column.FERTILITY, Column.RESILIENCE)) {
             int value = row.value(column);
-            int color = NumericGene.isRecessive(value)
-                    ? AnalyzerText.BRIGHT
-                    : value <= 2 ? AnalyzerText.DIM : AnalyzerText.NORMAL;
+            int color = geneColor(value);
             cell(graphics, column, Component.literal(Integer.toString(value)), textTop, color);
         }
         Climate climate = Climate.express(row.genome().get().climate());
@@ -954,23 +924,18 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
         draw(graphics, shown, left, top, color);
     }
 
-    private static void scrollBar(GuiGraphics graphics, int left, int top, int height, int lines, int shown, int scroll) {
-        if (lines <= shown) {
-            return;
-        }
-        int thumbHeight = Math.max(4, height * shown / lines);
-        int thumbTop = top + (height - thumbHeight) * scroll / (lines - shown);
-        graphics.fill(left, top, left + 2, top + height, TRACK);
-        graphics.fill(left, thumbTop, left + 2, thumbTop + thumbHeight, AnalyzerText.DIM);
+    private static void selection(GuiGraphics graphics, int left, int top, int right, int bottom) {
+        graphics.fill(left, top, right, bottom, AnalyzerText.SELECTED_ROW);
+        graphics.fill(left, top, left + 2, bottom, AnalyzerText.GREEN);
     }
 
     private void renderGenomeEditor(GuiGraphics graphics) {
         if (cheatCrop == null) {
-            draw(graphics, label("cheat.no_crop"), TABLE_LEFT + 4, 21, AnalyzerText.DIM);
+            draw(graphics, label("cheat.no_crop"), TABLE_LEFT + 5, TITLE_TOP, AnalyzerText.DIM);
             return;
         }
         draw(graphics, fitting(Component.literal(shortName(Crop.displayName(cheatCrop).getString())), 112),
-                TABLE_LEFT + 4, 21, AnalyzerText.BRIGHT);
+                TABLE_LEFT + 5, TITLE_TOP, AnalyzerText.BRIGHT);
         for (int allele = 0; allele < 2; allele++) {
             Component header = label("cheat.allele", allele + 1);
             draw(graphics, header, ALLELE_LEFT[allele] + (ALLELE_WIDTH - font.width(header)) / 2, GENE_HEADER_TOP,
@@ -979,7 +944,7 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
         Component expressedHeader = label("cheat.expressed");
         draw(graphics, expressedHeader, EXPRESSED_CENTER - font.width(expressedHeader) / 2, GENE_HEADER_TOP,
                 AnalyzerText.DIM);
-        graphics.fill(ROWS_LEFT, GENE_TOP - 2, SCROLL_BAR_LEFT + 2, GENE_TOP - 1, LINE);
+        graphics.fill(ROWS_LEFT, GENE_TOP - 2, TABLE_RIGHT - 2, GENE_TOP - 1, FabGui.RULE);
         Genome genome = cheatGenome();
         List<AllelePair<Integer>> numeric =
                 List.of(genome.growth(), genome.yield(), genome.fertility(), genome.resilience());
@@ -997,6 +962,7 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
             Component text = Component.literal(Integer.toString(expressed));
             draw(graphics, text, EXPRESSED_CENTER - font.width(text) / 2, top + 2, geneColor(expressed));
         }
+        draw(graphics, label("cheat.both"), GENE_LABEL_LEFT, PANELS_TOP + PANELS_HEIGHT - 12, bothAlleles ? FabGui.GOOD : AnalyzerText.DIM);
         int climateTop = GENE_TOP + NUMERIC_GENES.length * GENE_STEP;
         draw(graphics, label("column.climate.full"), GENE_LABEL_LEFT, climateTop + 2, AnalyzerText.NORMAL);
         Climate climate = Climate.express(genome.climate());
@@ -1018,7 +984,7 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
     }
 
     private static int geneColor(int value) {
-        return NumericGene.isRecessive(value) ? AnalyzerText.BRIGHT
+        return NumericGene.isRecessive(value) ? FabGui.GOOD
                 : value <= 2 ? AnalyzerText.DIM : AnalyzerText.NORMAL;
     }
 
@@ -1027,10 +993,8 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
         if (!seed.isEmpty()) {
             graphics.renderItem(seed, EXTRACT_SLOT_LEFT + 1, EXTRACT_SLOT_TOP + 1);
         }
-        graphics.fill(AMOUNT_LEFT, AMOUNT_TOP, AMOUNT_LEFT + AMOUNT_WIDTH, AMOUNT_TOP + 12, CASE_BORDER);
-        graphics.fill(AMOUNT_LEFT + 1, AMOUNT_TOP + 1, AMOUNT_LEFT + AMOUNT_WIDTH - 1, AMOUNT_TOP + 11, SCREEN);
         Component text = Component.literal(compact(cheatAmount));
-        draw(graphics, text, AMOUNT_LEFT + (AMOUNT_WIDTH - font.width(text) + 1) / 2, AMOUNT_TOP + 2,
+        draw(graphics, text, AMOUNT_LEFT + (AMOUNT_WIDTH - font.width(text) + 2) / 2, AMOUNT_TOP + 2,
                 cheatCrop == null ? AnalyzerText.DIM : AnalyzerText.BRIGHT);
     }
 
@@ -1038,10 +1002,8 @@ public class SeedCabinetScreen extends AbstractContainerScreen<SeedCabinetMenu> 
         if (selectedSeed != null) {
             graphics.renderItem(selectedSeed, EXTRACT_SLOT_LEFT + 1, EXTRACT_SLOT_TOP + 1);
         }
-        graphics.fill(AMOUNT_LEFT, AMOUNT_TOP, AMOUNT_LEFT + AMOUNT_WIDTH, AMOUNT_TOP + 12, CASE_BORDER);
-        graphics.fill(AMOUNT_LEFT + 1, AMOUNT_TOP + 1, AMOUNT_LEFT + AMOUNT_WIDTH - 1, AMOUNT_TOP + 11, SCREEN);
         Component text = Component.literal(compact(amount()));
-        draw(graphics, text, AMOUNT_LEFT + (AMOUNT_WIDTH - font.width(text) + 1) / 2, AMOUNT_TOP + 2,
+        draw(graphics, text, AMOUNT_LEFT + (AMOUNT_WIDTH - font.width(text) + 2) / 2, AMOUNT_TOP + 2,
                 selectedSeed == null ? AnalyzerText.DIM : AnalyzerText.BRIGHT);
     }
 

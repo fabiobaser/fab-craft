@@ -1,6 +1,14 @@
 # Seed Cabinet: screen mockups
 
-**Version A is chosen and built** (0.26.0); [game-screen.png](game-screen.png) is a screenshot of the game. What the block does is described in the guide book (page `seed-cabinet.md`), the decisions are in [DESIGN.md](../../DESIGN.md#seed-cabinet).
+**Since 0.32.0 the screen has the dark frame of Fab Core's machine screens** ([mockup](mockup_dark_frame.png)):
+
+![In game](ingame.png)
+
+Layout and functions are those of version A below. "Cheat" is a tab at the left, only in creative mode, and high values are
+green. The screen is 270 × 238 pixels, more than the old limit: at 1080p with GUI scale 4, EMI's search field covers the
+lowest edge of the frame, but no control.
+
+Before that: version A (0.26.0); [game-screen.png](game-screen.png) is a screenshot of it. What the block does is described in the guide book (page `seed-cabinet.md`), the decisions are in [DESIGN.md](../../DESIGN.md#seed-cabinet).
 
 ## Version A: families and table
 

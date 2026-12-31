@@ -21,13 +21,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * selected in the world take the place of missing seeds.
  */
 public class AnalyzerMenu extends AbstractContainerMenu {
-    public static final int WIDTH = 248;
-    public static final int HEIGHT = 229;
-    public static final int PARENTS_TOP = 23;
-    public static final int FIRST_PARENT_LEFT = 9;
-    public static final int SECOND_PARENT_LEFT = 45;
-    public static final int INVENTORY_LEFT = 44;
-    public static final int INVENTORY_TOP = 147;
+    public static final int WIDTH = 250;
+    public static final int HEIGHT = 231;
+    public static final int PARENTS_TOP = 29;
+    public static final int FIRST_PARENT_LEFT = 11;
+    public static final int SECOND_PARENT_LEFT = 42;
+    public static final int INVENTORY_LEFT = 45;
+    public static final int INVENTORY_TOP = 149;
 
     public static final int PARENTS = 2;
 

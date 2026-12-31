@@ -34,7 +34,7 @@ only its seeds. **All seeds** lists every crop, also those without a family. The
 name of the crop.
 
 On the right is one line for each genome, with the amount and the expressed genes: Growth (Gr), Yield (Yi), Fertility
-(Fe), Resilience (Re), Climate and Trait. Values of 8 and more are bright. Click a column head to sort by it, and click
+(Fe), Resilience (Re), Climate and Trait. Values of 8 and more are green. Click a column head to sort by it, and click
 it again to turn the order around. Hover over a line to see the whole genome with both [alleles](genetics.md).
 
 ## Taking Seeds Out
@@ -47,8 +47,8 @@ Shift-click a line to take one stack at once.
 
 ## Cheating Seeds
 
-In creative mode, the screen has a **Cheat** button next to the search field. It swaps the table for an editor of a
-genome, and Extract for Give. Press it again to go back.
+In creative mode, the screen has a **Cheat** tab at the left. It swaps the table for an editor of a
+genome, and Extract for Give. The tab **Seeds** goes back.
 
 1. Pick a crop on the left. The list has every crop of the game, also those not stored; the search field filters it.
 2. Set the two alleles of each gene with **-** and **+**. Climate and Trait step forward with a click and back with a

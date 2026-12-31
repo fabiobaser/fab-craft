@@ -1,6 +1,8 @@
 package dev.fabmods.crops.client;
 
-import dev.fabmods.crops.FabCrops;
+import dev.fabmods.core.gui.FabGui;
+import dev.fabmods.core.gui.FabSwitch;
+import dev.fabmods.core.gui.FabTab;
 import dev.fabmods.crops.Settings;
 import dev.fabmods.crops.analyzer.AnalyzerMenu;
 import dev.fabmods.crops.breeding.Breeding;
@@ -24,7 +26,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
@@ -38,66 +39,52 @@ import net.neoforged.neoforge.client.event.RenderTooltipEvent;
  * comes from crossed sticks between the two selected plants.
  */
 public class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu> {
-    private static final ResourceLocation BACKGROUND = FabCrops.id("textures/gui/crop_analyzer.png");
-
-    private static final int LEFT = 9;
-    private static final int RIGHT = AnalyzerMenu.WIDTH - 9;
+    private static final int LEFT = 15;
+    private static final int RIGHT = AnalyzerMenu.WIDTH - 15;
     private static final int CENTER = AnalyzerMenu.WIDTH / 2;
 
-    private static final int FERTILIZER_LEFT = 131;
-    private static final int FERTILIZER_TOP = 4;
-    private static final int FERTILIZER_WIDTH = 109;
-    private static final int FERTILIZER_HEIGHT = 13;
+    private static final int SWITCH_LEFT = AnalyzerMenu.WIDTH - 43;
+    private static final int SWITCH_TOP = 6;
     private static final int FERTILIZER_TOOLTIP_WIDTH = 190;
 
-    private static final int PLUS_LEFT = 33;
-    private static final int PLUS_TOP = 28;
-    private static final int SOIL_LEFT = 96;
-    private static final int SOIL_TOP = 22;
-    private static final int SOIL_LINE_HEIGHT = 9;
+    private static final int PLUS_LEFT = 32;
+    private static final int PLUS_TOP = 34;
+    private static final int SOIL_LEFT = 90;
+    private static final int SOIL_TOP = 28;
+    private static final int SOIL_LINE_HEIGHT = 10;
     private static final int SOIL_TOOLTIP_WIDTH = 190;
-    private static final int TIME_TOP = 44;
-    private static final int COPY_TOP = 26;
+    private static final int COPY_TOP = 33;
 
-    private static final int TAB_TOP = 41;
-    private static final int TAB_HEIGHT = 12;
-    private static final int GENES_TAB_LEFT = 128;
-    private static final int GENES_TAB_WIDTH = 40;
-    private static final int CROPS_TAB_LEFT = GENES_TAB_LEFT + GENES_TAB_WIDTH + 1;
-    private static final int CROPS_TAB_WIDTH = RIGHT - CROPS_TAB_LEFT;
+    private static final int TABLE_LEFT = 10;
+    private static final int TABLE_TOP = 52;
+    private static final int TABLE_HEIGHT = 84;
 
     private static final int ROWS = 6;
     private static final int ICON_SIZE = 8;
     private static final int NAME_LEFT = LEFT + ICON_SIZE + 2;
-    private static final int NEEDS_LEFT = 76;
-    private static final int BAR_RIGHT = RIGHT - 30;
-    private static final int SCROLL_BAR_LEFT = RIGHT + 1;
+    private static final int NEEDS_LEFT = 82;
+    private static final int BAR_RIGHT = RIGHT - 32;
+    private static final int SCROLL_BAR_LEFT = AnalyzerMenu.WIDTH - TABLE_LEFT - 3;
     private static final int NEW_CROP = 0xFF62C45C;
     private static final int PARENT_CROP = 0xFF9FB3A8;
     private static final int OTHER_SOIL = 0xFFC9B458;
 
-    private static final int HEADER_TOP = 54;
-    private static final int GENES_TOP = 64;
+    private static final int HEADER_TOP = 56;
+    private static final int GENES_TOP = 67;
     private static final int GENE_HEIGHT = 11;
-    private static final int PARENTS_LEFT = 62;
-    private static final int PARENT_WIDTH = 38;
+    private static final int PARENTS_LEFT = 74;
+    private static final int PARENT_WIDTH = 35;
     private static final int CHILD_LEFT = PARENTS_LEFT + AnalyzerMenu.PARENTS * PARENT_WIDTH;
-    private static final int CHILD_WIDTH = 66;
+    private static final int CHILD_WIDTH = 54;
 
-    private static final int HINT_TOP = 60;
-    private static final int HINT_HEIGHT = 64;
+    private static final int HINT_TOP = TABLE_TOP;
+    private static final int HINT_HEIGHT = TABLE_HEIGHT;
     private static final int HINT_LINE_HEIGHT = 13;
 
     /** Less likely values are too small for the bar. The tooltip has them. */
     private static final double MIN_CHANCE_IN_BAR = 0.004;
 
-    private static final int CASE_TEXT = 0xFF3A170C;
-    private static final int LINE = 0xFF2F5A48;
-    private static final int HINT_SHADOW = 0xFF0A1511;
-    private static final int HINT_FILL = 0xFF1A3329;
-    private static final int SECOND_ROW = 0x1A8FF09A;
-    private static final int HOVERED_ROW = 0x408FF09A;
-    private static final int PALE = 0x801D382D;
+    private static final int PALE = 0x80141418;
 
     private boolean fertilized;
     /** What the selected plants say. The player can choose something else until this changes. */
@@ -105,7 +92,7 @@ public class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu> {
     /** Whether an infested plant is a parent. There is no button for it yet. */
     private boolean infested;
 
-    private FertilizerButton fertilizerButton;
+    private FabSwitch fertilizerSwitch;
     private List<Breeding.Plant> parents = List.of();
     private List<Map.Entry<Holder.Reference<Crop>, Double>> crops = List.of();
     private Optional<BlockState> soil = Optional.empty();
@@ -121,20 +108,19 @@ public class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu> {
         super(menu, inventory, title);
         imageWidth = AnalyzerMenu.WIDTH;
         imageHeight = AnalyzerMenu.HEIGHT;
-        titleLabelX = LEFT;
-        titleLabelY = 7;
-        inventoryLabelX = AnalyzerMenu.INVENTORY_LEFT - 1;
-        inventoryLabelY = AnalyzerMenu.INVENTORY_TOP - 10;
+        titleLabelX = 9;
+        titleLabelY = 9;
     }
 
     @Override
     protected void init() {
         super.init();
-        fertilizerButton = addRenderableWidget(new FertilizerButton(
-                leftPos + FERTILIZER_LEFT,
-                topPos + FERTILIZER_TOP,
-                FERTILIZER_WIDTH,
-                FERTILIZER_HEIGHT,
+        addRenderableWidget(new FabTab(leftPos, topPos, 0, label("tab.genes"), () -> !cropsTab, () -> cropsTab = false));
+        addRenderableWidget(new FabTab(leftPos, topPos, 1, label("tab.crops"), () -> cropsTab, () -> cropsTab = true));
+        fertilizerSwitch = addRenderableWidget(new FabSwitch(
+                leftPos + SWITCH_LEFT,
+                topPos + SWITCH_TOP,
+                label("fertilizer"),
                 fertilized,
                 value -> {
                     fertilized = value;
@@ -162,7 +148,7 @@ public class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu> {
         if (menu.fertilized() != plantsFertilized) {
             plantsFertilized = menu.fertilized();
             fertilized = plantsFertilized;
-            fertilizerButton.setOn(fertilized);
+            fertilizerSwitch.setOn(fertilized);
         }
     }
 
@@ -231,28 +217,6 @@ public class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu> {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (!parents.isEmpty() && button == 0) {
-            if (isHovering(GENES_TAB_LEFT, TAB_TOP, GENES_TAB_WIDTH, TAB_HEIGHT, mouseX, mouseY)) {
-                selectTab(false);
-                return true;
-            }
-            if (isHovering(CROPS_TAB_LEFT, TAB_TOP, CROPS_TAB_WIDTH, TAB_HEIGHT, mouseX, mouseY)) {
-                selectTab(true);
-                return true;
-            }
-        }
-        return super.mouseClicked(mouseX, mouseY, button);
-    }
-
-    private void selectTab(boolean crops) {
-        if (cropsTab != crops) {
-            cropsTab = crops;
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1));
-        }
-    }
-
-    @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         if (cropsTab && isHovering(LEFT, GENES_TOP, RIGHT - LEFT, ROWS * GENE_HEIGHT, mouseX, mouseY)) {
             scroll = Math.clamp(scroll - (int) Math.signum(scrollY), 0, maxScroll());
@@ -278,7 +242,7 @@ public class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu> {
     }
 
     private void renderOwnTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
-        if (fertilizerButton.isHovered()) {
+        if (fertilizerSwitch.isHovered()) {
             float cost = Settings.get(minecraft.level.registryAccess()).breeding().fertilizerCost();
             Component text = Component.translatable(
                     "screen.fabcrops.analyzer.fertilizer.tooltip", AnalyzerText.percent(cost / SoilValues.MAX));
@@ -296,7 +260,7 @@ public class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu> {
             }
         }
         if (parents.size() == AnalyzerMenu.PARENTS
-                && isHovering(SOIL_LEFT, SOIL_TOP, RIGHT - SOIL_LEFT, 2 * SOIL_LINE_HEIGHT, mouseX, mouseY)) {
+                && isHovering(SOIL_LEFT, SOIL_TOP, AnalyzerMenu.WIDTH - TABLE_LEFT - SOIL_LEFT, 2 * SOIL_LINE_HEIGHT, mouseX, mouseY)) {
             graphics.renderTooltip(
                     font, font.split(label("soil.tooltip"), SOIL_TOOLTIP_WIDTH), mouseX, mouseY);
         }
@@ -357,7 +321,19 @@ public class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu> {
 
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        graphics.blit(BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight);
+        FabGui.frame(graphics, leftPos, topPos, imageWidth, imageHeight);
+        FabGui.lights(graphics, leftPos, topPos, imageWidth, imageHeight, FabGui.Light.ENERGY);
+        FabGui.header(graphics, leftPos, topPos, imageWidth);
+        FabGui.well(graphics, leftPos + TABLE_LEFT, topPos + TABLE_TOP, imageWidth - 2 * TABLE_LEFT, TABLE_HEIGHT);
+        FabGui.divider(graphics, leftPos, topPos + AnalyzerMenu.INVENTORY_TOP - 8, imageWidth);
+        for (Slot slot : menu.slots) {
+            if (slot.index < AnalyzerMenu.PARENTS) {
+                FabGui.slot(graphics, leftPos + slot.x - 1, topPos + slot.y - 1, AnalyzerText.GREEN);
+            } else {
+                FabGui.slot(graphics, leftPos + slot.x - 1, topPos + slot.y - 1);
+            }
+        }
+        FabGui.pipe(graphics, leftPos + 64, topPos + AnalyzerMenu.PARENTS_TOP + 6, 20, FabGui.GOOD, !parents.isEmpty());
         // Selected plants look pale, because their seeds are not really in the slots.
         for (int i = 0; i < AnalyzerMenu.PARENTS; i++) {
             int left = leftPos + menu.getSlot(i).x;
@@ -371,15 +347,15 @@ public class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        draw(graphics, title, titleLabelX, titleLabelY, CASE_TEXT);
-        draw(graphics, playerInventoryTitle, inventoryLabelX, inventoryLabelY, CASE_TEXT);
+        graphics.drawString(font, title, titleLabelX, titleLabelY, AnalyzerText.BRIGHT, true);
+        Component fertilizer = label("fertilizer");
+        draw(graphics, fertilizer, SWITCH_LEFT - 5 - font.width(fertilizer), titleLabelY, fertilized ? FabGui.GOOD : AnalyzerText.DIM);
         draw(graphics, Component.literal("+"), PLUS_LEFT, PLUS_TOP, AnalyzerText.DIM);
         if (parents.isEmpty()) {
             renderHint(graphics);
             return;
         }
         renderTop(graphics);
-        renderTabs(graphics);
         if (cropsTab) {
             renderCropList(graphics, mouseX, mouseY);
             return;
@@ -388,19 +364,15 @@ public class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu> {
         for (int i = 0; i < genes.size(); i++) {
             int top = GENES_TOP + i * GENE_HEIGHT;
             if (isOverGene(i, mouseX, mouseY)) {
-                graphics.fill(LEFT, top, RIGHT, top + GENE_HEIGHT, HOVERED_ROW);
+                graphics.fill(LEFT, top, RIGHT, top + GENE_HEIGHT, FabGui.HOVERED_ROW);
             } else if (i % 2 == 1) {
-                graphics.fill(LEFT, top, RIGHT, top + GENE_HEIGHT, SECOND_ROW);
+                graphics.fill(LEFT, top, RIGHT, top + GENE_HEIGHT, FabGui.SECOND_ROW);
             }
             renderGene(graphics, genes.get(i), top);
         }
     }
 
     private void renderHint(GuiGraphics graphics) {
-        int bottom = HINT_TOP + HINT_HEIGHT;
-        graphics.fill(LEFT, HINT_TOP, RIGHT, bottom, HINT_SHADOW);
-        graphics.fill(LEFT + 1, HINT_TOP + 1, RIGHT, bottom, LINE);
-        graphics.fill(LEFT + 1, HINT_TOP + 1, RIGHT - 1, bottom - 1, HINT_FILL);
         int top = HINT_TOP + (HINT_HEIGHT - 2 * HINT_LINE_HEIGHT - font.lineHeight) / 2 + 1;
         drawCentered(graphics, label("hint.plants"), CENTER, top, AnalyzerText.NORMAL);
         drawCentered(graphics, label("hint.or"), CENTER, top + HINT_LINE_HEIGHT, AnalyzerText.DIM);
@@ -413,38 +385,28 @@ public class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu> {
             draw(graphics, label("copy"), SOIL_LEFT, COPY_TOP, AnalyzerText.DIM);
             return;
         }
-        draw(graphics, label("time", Math.round(averageSeconds)), LEFT, TIME_TOP, AnalyzerText.DIM);
-        int width = RIGHT - SOIL_LEFT;
+        Component time = label("time", Math.round(averageSeconds));
+        int timeLeft = AnalyzerMenu.WIDTH - TABLE_LEFT - font.width(time);
+        draw(graphics, time, timeLeft, SOIL_TOP, FabGui.GOOD);
+        int width = AnalyzerMenu.WIDTH - TABLE_LEFT - SOIL_LEFT;
+        int soilWidth = timeLeft - SOIL_LEFT - 4;
         Component soilName = soil.map(state -> (Component) state.getBlock().getName()).orElse(label("soil.unknown"));
-        draw(graphics, fitting(label("soil", soilName), width), SOIL_LEFT, SOIL_TOP, AnalyzerText.BRIGHT);
+        Component soilText = label("soil", soilName);
+        // A long name goes without "Soil:".
+        draw(graphics, fitting(font.width(soilText) <= soilWidth ? soilText : soilName, soilWidth), SOIL_LEFT, SOIL_TOP, AnalyzerText.BRIGHT);
         Component hint = label(soil.isPresent() ? "soil.known" : "soil.hint");
         draw(graphics, fitting(hint, width), SOIL_LEFT, SOIL_TOP + SOIL_LINE_HEIGHT, AnalyzerText.DIM);
     }
 
-    private void renderTabs(GuiGraphics graphics) {
-        graphics.fill(LEFT, TAB_TOP + TAB_HEIGHT - 1, RIGHT, TAB_TOP + TAB_HEIGHT, LINE);
-        renderTab(graphics, label("tab.genes"), GENES_TAB_LEFT, GENES_TAB_WIDTH, !cropsTab);
-        renderTab(graphics, label("tab.crops", crops.size()), CROPS_TAB_LEFT, CROPS_TAB_WIDTH, cropsTab);
-    }
-
-    private void renderTab(GuiGraphics graphics, Component name, int left, int width, boolean active) {
-        int right = left + width;
-        int bottom = TAB_TOP + TAB_HEIGHT;
-        graphics.fill(left, TAB_TOP, right, active ? bottom : bottom - 1, LINE);
-        graphics.fill(left + 1, TAB_TOP + 1, right - 1, bottom - (active ? 0 : 1), active ? HINT_FILL : HINT_SHADOW);
-        drawCentered(graphics, fitting(name, width - 4), left + width / 2, TAB_TOP + 2,
-                active ? AnalyzerText.BRIGHT : AnalyzerText.DIM);
-    }
-
     private void renderCropList(GuiGraphics graphics, int mouseX, int mouseY) {
         boolean needs = soil.isEmpty() && parents.size() == AnalyzerMenu.PARENTS;
-        int barLeft = needs ? 172 : 110;
+        int barLeft = needs ? 160 : 112;
         draw(graphics, label("header.crop"), LEFT, HEADER_TOP, AnalyzerText.DIM);
         if (needs) {
             draw(graphics, label("header.needs"), NEEDS_LEFT, HEADER_TOP, AnalyzerText.DIM);
         }
         draw(graphics, label("header.chance"), barLeft, HEADER_TOP, AnalyzerText.DIM);
-        graphics.fill(LEFT, GENES_TOP - 1, RIGHT, GENES_TOP, LINE);
+        graphics.fill(LEFT, GENES_TOP - 1, RIGHT, GENES_TOP, FabGui.RULE);
         for (int row = 0; row < ROWS && scroll + row < cropLines.size(); row++) {
             CropLine line = cropLines.get(scroll + row);
             int top = GENES_TOP + row * GENE_HEIGHT;
@@ -454,9 +416,9 @@ public class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu> {
                 continue;
             }
             if (isOverGene(row, mouseX, mouseY)) {
-                graphics.fill(LEFT, top, RIGHT, top + GENE_HEIGHT, HOVERED_ROW);
+                graphics.fill(LEFT, top, RIGHT, top + GENE_HEIGHT, FabGui.HOVERED_ROW);
             } else if (row % 2 == 1) {
-                graphics.fill(LEFT, top, RIGHT, top + GENE_HEIGHT, SECOND_ROW);
+                graphics.fill(LEFT, top, RIGHT, top + GENE_HEIGHT, FabGui.SECOND_ROW);
             }
             Holder.Reference<Crop> crop = line.crop().get();
             graphics.pose().pushPose();
@@ -471,7 +433,7 @@ public class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu> {
                 draw(graphics, fitting(soilName(crop.value()), barLeft - NEEDS_LEFT - 2), NEEDS_LEFT, textTop,
                         AnalyzerText.NORMAL);
             }
-            graphics.fill(barLeft, top + 2, BAR_RIGHT, top + GENE_HEIGHT - 2, HINT_FILL);
+            graphics.fill(barLeft, top + 2, BAR_RIGHT, top + GENE_HEIGHT - 2, FabGui.HOVERED_ROW);
             int barWidth = Math.max(1, (int) Math.round(line.chance() * (BAR_RIGHT - barLeft)));
             boolean parentCrop = parents.stream().anyMatch(parent -> parent.crop().is(crop.key()));
             graphics.fill(barLeft, top + 2, barLeft + barWidth, top + GENE_HEIGHT - 2,
@@ -483,7 +445,7 @@ public class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu> {
             int trackHeight = ROWS * GENE_HEIGHT;
             int thumbHeight = Math.max(4, trackHeight * ROWS / cropLines.size());
             int thumbTop = trackTop + (trackHeight - thumbHeight) * scroll / maxScroll();
-            graphics.fill(SCROLL_BAR_LEFT, trackTop, SCROLL_BAR_LEFT + 2, trackTop + trackHeight, HINT_FILL);
+            graphics.fill(SCROLL_BAR_LEFT, trackTop, SCROLL_BAR_LEFT + 2, trackTop + trackHeight, FabGui.HOVERED_ROW);
             graphics.fill(SCROLL_BAR_LEFT, thumbTop, SCROLL_BAR_LEFT + 2, thumbTop + thumbHeight, AnalyzerText.DIM);
         }
     }
@@ -496,7 +458,7 @@ public class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu> {
         }
         draw(graphics, label("header.child"), CHILD_LEFT, HEADER_TOP, AnalyzerText.DIM);
         drawRight(graphics, label("header.better"), HEADER_TOP, AnalyzerText.DIM);
-        graphics.fill(LEFT, GENES_TOP - 1, RIGHT, GENES_TOP, LINE);
+        graphics.fill(LEFT, GENES_TOP - 1, RIGHT, GENES_TOP, FabGui.RULE);
     }
 
     private void renderGene(GuiGraphics graphics, GeneRow gene, int top) {
@@ -508,7 +470,7 @@ public class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu> {
         renderBar(graphics, gene.child(), top + 1);
         if (gene.better().isPresent()) {
             Component better = Component.literal(AnalyzerText.percent(gene.better().getAsDouble()));
-            drawRight(graphics, better, textTop, AnalyzerText.BRIGHT);
+            drawRight(graphics, better, textTop, FabGui.GOOD);
         } else {
             drawRight(graphics, Component.literal("-"), textTop, AnalyzerText.DIM);
         }

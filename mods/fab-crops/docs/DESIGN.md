@@ -133,9 +133,10 @@ The counterpart of the mutation pools of CropsNH. A family is a tag of the crop 
 
 ## Crop Analyzer
 
-Mockups: [design/crop-analyzer](design/crop-analyzer/README.md) (version D; tabs from proposal A).
+Mockups: [design/crop-analyzer](design/crop-analyzer/README.md) (the dark frame; what it shows comes from version D and the tabs from proposal A).
 
 - Parents are plants in the world, seeds, or one of each. The crossed sticks are always the last of the selection, because the soil below them decides the child; they need not be near the parents.
+- It and the Seed Cabinet have the look of [Fab Core's machine screens](../../fab-core/docs/design/machine-ui/README.md) (Fabio, 2026-12-31), no longer the copper case.
 - Tabs **Genes** and **Crops**: two parents can have many children, whose percentages did not fit in one row.
 - **Open:** whether it also takes over the Seed Analyzer; the price of its recipe.
 
@@ -145,12 +146,12 @@ Mockups: [design/crop-analyzer](design/crop-analyzer/README.md) (version D; tabs
 
 ## Seed Cabinet
 
-Mockups: [design/seed-cabinet](design/seed-cabinet/README.md) (version A).
+Mockups: [design/seed-cabinet](design/seed-cabinet/README.md) (the dark frame with the layout of version A).
 
 - 3 × 2 × 1, looks like an old wooden seed cabinet, stores any number of `fabcrops:seed`, but no vanilla seeds. It keeps them when broken, like a shulker box.
 - Built in Java, not with MBD2, which can neither store any number of genomes nor show this screen.
 - Hoppers and pipes put seeds in, but only players take them out.
-- A **Cheat** button in creative mode gives any seed with any genes.
+- A **Cheat** tab in creative mode gives any seed with any genes.
 - **Open:** the crafting recipe; the item tag `fabcrops:seed_cabinet` for what it stores; whether the row tooltip hides alleles once the Seed Analyzer exists; under which family a crop without one shows (now only "All seeds").
 
 ## Managed Greenhouse

@@ -35,8 +35,8 @@ the place of selected plants, so you can also compare a plant with a seed.
 
 ## Results
 
-At the top, the screen shows how long the crossed sticks need on average, and the **soil** of the child. Below are two
-tabs, **Genes** and **Crops**.
+At the top, the screen shows how long the crossed sticks need on average, and the **soil** of the child. At the
+left are two tabs, **Genes** and **Crops**.
 
 ![The Crops tab of the Crop Analyzer, with the soil known](images/crop-analyzer-crops.png)
 
@@ -70,7 +70,7 @@ The **Genes** tab has a table with one line for each gene. Its columns:
 Hover over the alleles of a parent to see them in full. Hover over the rest of the line to see which alleles the child can
 get.
 
-**With Fertilizer** shows the chances for parents with enough [Nutrients](soil.md). It is on by itself if you selected two
+**Fertilizer**, at the top right, shows the chances for parents with enough [Nutrients](soil.md). It is on by itself if you selected two
 plants that both have enough. You can switch it to compare. It does not fertilize the plants.
 
 If a selected plant is infested by [weeds](weeds.md), the chances include the higher mutation chance of infested parents.

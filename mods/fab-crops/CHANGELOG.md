@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The Crop Analyzer and the Seed Cabinet have a new look: a dark metal frame with green lights and tabs at the left
+- The Cheat button of the Seed Cabinet is now a tab, still only in creative mode
+
 ## 0.31.0 (2026-12-30)
 
 - First release on CurseForge

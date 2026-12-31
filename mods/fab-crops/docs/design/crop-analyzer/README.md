@@ -1,9 +1,15 @@
 # Crop Analyzer: screen mockups
 
-**Version D was chosen and is built since 0.12.0.** A, B and C are the earlier proposals. They are kept for later ideas.
+**Since 0.32.0 the screen has the dark frame of Fab Core's machine screens** ([mockup](mockup_dark_frame.png)):
+
+![In game](ingame.png)
+
+The tabs are at the left of the frame, and the switch "Fertilizer" is in the header. `dev.fabmods.core.gui` draws the look.
+
+Before that it was version D (from 0.12.0) with the tabs described below. A, B and C are the earlier proposals. They are kept for later ideas.
 
 What the screen does is described in the guide book (page `crop-analyzer.md`), the decisions are in [DESIGN.md](../../DESIGN.md#crop-analyzer). The code is in `client/AnalyzerScreen`,
-`client/GeneRow`, `client/FertilizerButton` and `client/AnalyzerText`.
+`client/GeneRow` and `client/AnalyzerText`.
 
 ## Version D
 

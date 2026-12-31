@@ -23,13 +23,13 @@ import org.jetbrains.annotations.Nullable;
  * sends the list of them whenever it changes, and the client asks to extract seeds with {@link SeedCabinetPayloads}.
  */
 public class SeedCabinetMenu extends AbstractContainerMenu {
-    public static final int WIDTH = 248;
-    public static final int HEIGHT = 230;
-    public static final int DEPOSIT_LEFT = 9;
-    public static final int DEPOSIT_TOP = 152;
-    public static final int INVENTORY_LEFT = 82;
-    public static final int INVENTORY_TOP = 152;
-    public static final int HOTBAR_TOP = 210;
+    public static final int WIDTH = 270;
+    public static final int HEIGHT = 238;
+    public static final int DEPOSIT_LEFT = 10;
+    public static final int DEPOSIT_TOP = 165;
+    public static final int INVENTORY_LEFT = 95;
+    public static final int INVENTORY_TOP = 156;
+    public static final int HOTBAR_TOP = 214;
 
     /** The most seeds one press of Cheat gives. */
     public static final int CHEAT_MAX = 64 * 36;

@@ -1,16 +1,20 @@
 package dev.fabmods.crops.client;
 
+import dev.fabmods.core.gui.FabGui;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
 
-/** The colors and the number format that all parts of the Crop Analyzer screen share. */
+/** The colors that the screens of the mod share, and the number format of the Crop Analyzer. */
 final class AnalyzerText {
-    static final int BRIGHT = 0xFFF0FFF1;
-    static final int NORMAL = 0xFF8FF09A;
-    static final int DIM = 0xFF5AA868;
+    static final int BRIGHT = FabGui.TEXT;
+    static final int NORMAL = FabGui.LABEL;
+    static final int DIM = FabGui.DIM;
+    /** The green of the lights: slots, selected rows. */
+    static final int GREEN = 0xFF32C849;
+    static final int SELECTED_ROW = 0xFF1E4A28;
     static final int ON_BAR = 0xFF111111;
-    static final int TOOLTIP_BACKGROUND = 0xFF0A1511;
+    static final int TOOLTIP_BACKGROUND = 0xF0141418;
 
     private AnalyzerText() {}
 
