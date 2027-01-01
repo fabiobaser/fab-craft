@@ -44,6 +44,13 @@ Roxy's page before you update either. In the playground instance the jar is put 
 Voxy's author allows it in modpacks if the pack links to [its page on Modrinth](https://modrinth.com/mod/voxy) and uses a file from
 there, no unofficial port. The link is in the credits of `curseforge/overview.md`; keep it there.
 
+## Loaded chunks
+
+FTB Chunks lets players claim chunks and keep them loaded. `overrides/config/ftbchunks-world.snbt` differs from the defaults of the
+mod in two values: `force_load_mode: "always"`, because by default the chunks unload when nobody of the team is online, and
+`max_force_loaded_chunks: 100` for each player (default 25). A changed limit reaches a player at the next login. A party gets the
+highest limit of one member, not the sum. `ftbchunks-client.snbt` switches off the death waypoints, because JourneyMap sets its own.
+
 ## Machines
 
 `overrides/ldlib2/assets` holds the Multiblocked2 definitions of Fab Core's machines: multiblocks (`.mb`), hatches (`.sm`), Create
