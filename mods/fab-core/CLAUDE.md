@@ -47,6 +47,7 @@ All code is in `src/main/java/dev/fabmods/core`; the Javadoc of each class says 
 | `command` | the command `/fabcore` |
 | `sound` | sound events, machine sounds, ear protection |
 | `compat/<mod>` | classes of optional mods are used only here. MDG is not in the development runs (it needs Create, Create Deco and Copycats+) |
+| `compat/cirrus` | the machines and the Metalworking Bench as recipe systems of the planner Calculator Cirrus (compiled against, not in the development runs); `mixin/cirrus` keeps it from taking machine steps for recycling |
 | `compat/emi/recipedump` | `/recipedump`; its format is also in `apps/wiki/src/lib/recipe-viewer/dump.ts`, change both together |
 | `gametest` | game tests, left out of the released jar |
 

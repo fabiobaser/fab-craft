@@ -2,16 +2,23 @@ package dev.fabmods.ores.vein;
 
 import com.google.common.collect.MapMaker;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 
@@ -43,6 +50,25 @@ public final class OreTypes {
                 .filter(ore -> ores.stream().noneMatch(other -> same(ore, other)))
                 .ifPresent(ores::add)));
         return ores;
+    }
+
+    /**
+     * What mining these veins gives: the ores, and what has the same name as an ore in the tags {@code c:raw_materials/<name>}
+     * and {@code c:gems/<name>}. Only the server knows what a block really drops.
+     */
+    public static Set<Item> mined(Stream<Vein> veins) {
+        Set<Item> items = new LinkedHashSet<>();
+        veins.flatMap(vein -> vein.ores().blocks()).distinct().forEach(ore -> {
+            items.add(ore.asItem());
+            ore.builtInRegistryHolder().tags().map(TagKey::location)
+                    .filter(tag -> tag.getNamespace().equals("c") && tag.getPath().startsWith("ores/"))
+                    .map(tag -> tag.getPath().substring("ores/".length()))
+                    .flatMap(name -> Stream.of("raw_materials/" + name, "gems/" + name))
+                    .map(path -> TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", path)))
+                    .forEach(tag -> BuiltInRegistries.ITEM.getTagOrEmpty(tag).forEach(item -> items.add(item.value())));
+        });
+        items.remove(Items.AIR);
+        return items;
     }
 
     public static boolean same(Block a, Block b) {

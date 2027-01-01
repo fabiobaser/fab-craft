@@ -144,6 +144,27 @@ neoForge {
     }
 }
 
+// Optional for players: the planner Calculator Cirrus, which knows a mod's recipes through its compat/cirrus. Only for
+// compiling, because Cirrus needs JEI and does not start together with EMI. Parts of its API are in jars inside the jars.
+configurations {
+    cirrus {
+        transitive = false
+    }
+    compileOnly.extendsFrom cirrus
+}
+dependencies {
+    cirrus "curse.maven:calculatorcirrus-1844476:${project.property('cirrus_curse_file')}"
+    cirrus "curse.maven:cloudlib-1530472:${project.property('cloudlib_curse_file')}"
+    cirrus "curse.maven:jei-238222:${project.property('jei_curse_file')}"
+    compileOnly files(provider {
+        configurations.cirrus.files.collect { jar ->
+            zipTree(jar).matching {
+                include 'META-INF/jarjar/*cirrus-integration-*.jar', 'META-INF/jarjar/eclipse-collections-api-*.jar'
+            }
+        }
+    })
+}
+
 // "localRuntime": mods that are present in the development runs, but not a dependency of the released mod.
 configurations {
     localRuntime

@@ -22,6 +22,10 @@ config="${mod_id}.ultimineaddition.mixins.json"
 [[mixins]]
 config="${mod_id}.mbd2.mixins.json"
 
+# Plans with our machines in Calculator Cirrus; does nothing without that mod.
+[[mixins]]
+config="${mod_id}.cirrus.mixins.json"
+
 # Minecraft itself: leaving a world no longer hangs at "Saving worlds".
 [[mixins]]
 config="${mod_id}.minecraft.mixins.json"
@@ -108,4 +112,11 @@ config="${mod_id}.minecraft.mixins.json"
     type="optional"
     versionRange="[1.1,)"
     ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="calculator_cirrus"
+    type="optional"
+    versionRange="[0.1.2,)"
+    ordering="NONE"
     side="BOTH"

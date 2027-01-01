@@ -8,20 +8,19 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /**
  * Puts the part of all veins that is in one chunk there. A biome modifier adds it to every biome, once per chunk. It
  * never touches another chunk.
  */
-public class VeinFeature extends Feature<NoneFeatureConfiguration> {
+public class VeinFeature extends Feature<VeinConfiguration> {
     public VeinFeature() {
-        super(NoneFeatureConfiguration.CODEC);
+        super(VeinConfiguration.CODEC);
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+    public boolean place(FeaturePlaceContext<VeinConfiguration> context) {
         WorldGenLevel level = context.level();
         ServerLevel serverLevel = level.getLevel();
         ChunkPos chunk = new ChunkPos(context.origin());

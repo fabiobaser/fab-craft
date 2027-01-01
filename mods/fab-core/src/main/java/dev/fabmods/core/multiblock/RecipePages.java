@@ -303,7 +303,7 @@ public final class RecipePages {
     }
 
     /** Whether the recipes count strokes instead of ticks (the Stamp Mill). */
-    private static boolean strokes(MBDRecipe recipe) {
+    public static boolean strokes(MBDRecipe recipe) {
         for (MBDMachineDefinition machine : MBDRegistries.MACHINE_DEFINITIONS) {
             if (RepeatedColumns.countsStrokes(machine.id()) && machine.runsRecipeType(recipe.recipeType)) {
                 return true;

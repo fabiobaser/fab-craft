@@ -7,6 +7,7 @@ import dev.fabmods.ores.vein.Layer;
 import dev.fabmods.ores.vein.OreTypes;
 import dev.fabmods.ores.vein.PlacedVein;
 import dev.fabmods.ores.vein.Vein;
+import dev.fabmods.ores.vein.VeinConfiguration;
 import dev.fabmods.ores.vein.VeinFeature;
 import dev.fabmods.ores.vein.VeinGrid;
 import dev.fabmods.ores.vein.VeinSample;
@@ -19,6 +20,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -28,11 +30,13 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -224,6 +228,13 @@ public class VeinGameTests {
         helper.assertTrue(OreTypes.richIn(Blocks.COPPER_ORE, List.of(copper, gold), 0.25).equals(Set.of(copper.key().location())), "Copper");
         helper.assertTrue(OreTypes.richIn(Blocks.COPPER_ORE, List.of(copper, gold), 0).size() == 2, "Copper anywhere");
         helper.assertTrue(OreTypes.richIn(Blocks.EMERALD_ORE, List.of(copper, gold), 0.25).isEmpty(), "Emerald");
+        var mined = OreTypes.mined(Stream.of(copper.value(), gold.value()));
+        helper.assertTrue(mined.containsAll(List.of(Items.COPPER_ORE, Items.DEEPSLATE_GOLD_ORE, Items.RAW_COPPER, Items.RAW_GOLD)), "Mined: " + mined);
+        helper.assertFalse(mined.contains(Items.DIAMOND) || mined.contains(Items.COPPER_INGOT), "Not mined: " + mined);
+        Set<Block> listed = VeinConfiguration.ores(Stream.of(copper.value(), gold.value()))
+                .map(feature -> (OreConfiguration) feature.config())
+                .flatMap(config -> config.targetStates.stream().map(ore -> ore.state.getBlock())).collect(Collectors.toSet());
+        helper.assertTrue(listed.contains(Blocks.COPPER_ORE) && listed.stream().allMatch(ore -> mined.contains(ore.asItem())), "Listed: " + listed);
         helper.succeed();
     }
 

@@ -23,7 +23,7 @@ per screen with a README. Read it before you change a screen or design a new one
 - Make every mechanic configurable through JSON from the start. The mod must work well with KubeJS in a modpack.
 - Code, configuration, in-game text and documentation are in English. Use the terms from the design document (Growth, Yield, Allele, ...) in German conversation too.
 - Do not copy code or textures from CropsNH.
-- Fab Core, Multiblocked2 and LDLib2 are required (for the Managed Greenhouse, in `greenhouse`). Jade, EMI, GuideME and Mystical Agriculture are optional. Use their classes only in `compat/jade`, `compat/emi`, `compat/guideme` and `compat/mysticalagriculture`.
+- Fab Core, Multiblocked2 and LDLib2 are required (for the Managed Greenhouse, in `greenhouse`). Jade, EMI, GuideME, Mystical Agriculture and Calculator Cirrus are optional. Use their classes only in `compat/jade`, `compat/cirrus`, `compat/emi`, `compat/guideme` and `compat/mysticalagriculture`.
 - When you build or change a mechanic, update the guide book pages in `assets/fabcrops/guides/fabcrops/guide` in the same change. The wiki makes its pages from them (see the root `CLAUDE.md`).
 
 ## Commands
