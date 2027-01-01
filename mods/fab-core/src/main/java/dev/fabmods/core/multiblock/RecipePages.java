@@ -11,6 +11,7 @@ import com.lowdragmc.lowdraglib2.gui.ui.style.Stylesheet;
 import com.lowdragmc.lowdraglib2.gui.ui.style.StylesheetManager;
 import com.lowdragmc.lowdraglib2.gui.sync.bindings.impl.ScrollDataSource;
 import com.lowdragmc.lowdraglib2.integration.xei.IngredientIO;
+import com.lowdragmc.lowdraglib2.math.Size;
 import com.lowdragmc.mbd2.api.capability.recipe.IO;
 import com.lowdragmc.mbd2.api.capability.recipe.RecipeCapability;
 import com.lowdragmc.mbd2.api.recipe.MBDRecipe;
@@ -40,14 +41,14 @@ import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * The page of a machine recipe in EMI, in the look of the machine screens ({@link MachineScreens}): fuel and energy, the
+ * The page of a machine recipe in EMI and JEI, in the look of the machine screens ({@link MachineScreens}): fuel and energy, the
  * inputs, the ring with the time, the outputs, and the pipes between them ({@link MachineProcess}). It is made from the
  * recipe itself, so it shows everything a recipe takes and gives, whatever the UI of the recipe type has slots for. What is not
  * an item or a liquid is there in words: the power and the rotation.
  * <p>
  * The recipe types of fuels get a page too: the fuel, and how long it burns.
  * <p>
- * MBD2 always makes a page 176 wide. {@code mixin/mbd2} asks {@link #width} and {@link #height} instead.
+ * MBD2 always makes a page 176 wide. {@code mixin/mbd2} asks {@link #width} and {@link #height} instead, for JEI {@link #largest}.
  */
 public final class RecipePages {
     /** The width of a page with little on it, as EMI's own. */
@@ -128,6 +129,21 @@ public final class RecipePages {
             return PADDING_TOP + body + PADDING_BOTTOM;
         }
         return PADDING_TOP + PADDING_BOTTOM + (wordsInCorner(recipe) ? Math.max(body, TANK_AND_WORDS) : body + FOOTER);
+    }
+
+    /** The size that holds the page of every recipe of a type, for JEI. */
+    public static Size largest(MBDRecipeType type) {
+        return largest(type, ClientRecipes.manager());
+    }
+
+    public static Size largest(MBDRecipeType type, RecipeManager recipes) {
+        int width = MIN_WIDTH;
+        int height = 0;
+        for (RecipeHolder<MBDRecipe> holder : recipes.getAllRecipesFor(type)) {
+            width = Math.max(width, width(holder.value()));
+            height = Math.max(height, height(holder.value()));
+        }
+        return Size.of(width, height);
     }
 
     /** The corner under the outputs is free for the words about the power, unless pipes run there; then they get a row. */

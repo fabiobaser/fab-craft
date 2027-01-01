@@ -9,6 +9,7 @@
 - Hatches, Void, Redstone, Rotation and Energy are now tabs that change the whole machine screen; the hatch cards show what is inside, and the Energy tab explains overclocking
 - The Metalworking Bench and the Machine Projector have the new look too
 - Recipe pages in EMI look like the machine screens and show everything a recipe needs: fuel, energy, rotation, chances and tools that are kept
+- Fixed: with JEI instead of EMI, recipe pages of machines stuck out of their frame
 - The Hatches tab is only there on machines that take hatches, and the Void tab lists only what the machine makes
 - Every machine that takes rotation has the Rotation tab, not only the Stamp Mill
 - Fixed: a machine that was switched off ran again after its structure broke and formed again

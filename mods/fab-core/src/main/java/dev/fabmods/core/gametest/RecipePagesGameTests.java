@@ -1,6 +1,7 @@
 package dev.fabmods.core.gametest;
 
 import com.lowdragmc.lowdraglib2.gui.ui.UI;
+import com.lowdragmc.lowdraglib2.math.Size;
 import com.lowdragmc.mbd2.api.capability.recipe.RecipeCapability;
 import com.lowdragmc.mbd2.api.recipe.MBDRecipe;
 import com.lowdragmc.mbd2.api.recipe.MBDRecipeType;
@@ -53,6 +54,22 @@ public class RecipePagesGameTests {
             }
         }
         helper.assertTrue(pages > 0, "No recipes");
+        helper.succeed();
+    }
+
+    /** JEI has one size for all recipes of a type; no page may be larger. */
+    @GameTest(template = "gametest_empty")
+    public static void largestPageHoldsAll(GameTestHelper helper) {
+        RecipeManager recipes = helper.getLevel().getRecipeManager();
+        for (MBDRecipeType type : MBDRegistries.RECIPE_TYPES) {
+            if (RecipePages.covers(type)) {
+                Size size = RecipePages.largest(type, recipes);
+                for (RecipeHolder<MBDRecipe> holder : recipes.getAllRecipesFor(type)) {
+                    helper.assertTrue(RecipePages.width(holder.value()) <= size.width && RecipePages.height(holder.value()) <= size.height,
+                            holder.id() + " is larger than " + size);
+                }
+            }
+        }
         helper.succeed();
     }
 
