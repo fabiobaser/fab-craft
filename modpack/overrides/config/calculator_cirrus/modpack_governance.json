@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "packId": "fabrica",
+  "description": "A raw iron gives only one nugget in the furnace, for the first tools. Plans make iron ingots in the Bloomery, not from nine raw iron. The hashes come from Cirrus: change the rules in the game and export them.",
+  "rules": [
+    {
+      "ruleId": "fabrica:iron_ingot_from_nuggets",
+      "scope": "modpackDefault",
+      "strength": "hardBan",
+      "recipeKey": {
+        "system": "minecraft:crafting",
+        "explicitId": "minecraft:iron_ingot_from_nuggets",
+        "hash": 1143717220271443987
+      },
+      "kind": "recipe"
+    },
+    {
+      "ruleId": "fabrica:iron_ingot_from_nuggets/create_packing",
+      "scope": "modpackDefault",
+      "strength": "hardBan",
+      "recipeKey": {
+        "system": "jei:category/create/automatic_packing",
+        "explicitId": "minecraft:iron_ingot_from_nuggets",
+        "hash": -3755249344082327682
+      },
+      "kind": "recipe"
+    },
+    {
+      "ruleId": "fabrica:iron_ingot_from_nuggets/create_crafting",
+      "scope": "modpackDefault",
+      "strength": "hardBan",
+      "recipeKey": {
+        "system": "jei:category/create/automatic_shaped",
+        "explicitId": "minecraft:iron_ingot_from_nuggets",
+        "hash": 7738145325221612800
+      },
+      "kind": "recipe"
+    }
+  ]
+}
