@@ -9,6 +9,7 @@ import dev.vfyjxf.cirrus.api.plugin.CirrusPlugin;
 import dev.vfyjxf.cirrus.api.recipe.system.RecipeSystemTags;
 import dev.vfyjxf.cirrus.api.register.JeiRecipeTypeBridgeRegister;
 import dev.vfyjxf.cirrus.api.register.MachineEntryRegister;
+import dev.vfyjxf.cirrus.api.register.PlanningExtensionRegister;
 import dev.vfyjxf.cirrus.api.register.RecipeSystemRegister;
 import dev.vfyjxf.cirrus.api.register.RecipeSystemTagRegister;
 import dev.vfyjxf.cirrus.integration.common.JeiCategoryNamespaces;
@@ -82,6 +83,11 @@ public final class FabCoreCirrusPlugin implements CirrusPlugin {
             }
         });
         JeiCategoryNamespaces.markMirrorDuplicate(register, FabCore.MOD_ID, "metalworking");
+    }
+
+    @Override
+    public void registerPlanningExtension(PlanningExtensionRegister register) {
+        register.registerRecipeMetadataEnricher(new NotPlanned());
     }
 
     /** For the buttons on JEI's pages. */

@@ -21,6 +21,7 @@
 - For pack authors: the item predicate `fabcore:fluid` checks in advancements what a bucket, ladle or tank item holds
 - For pack authors: `/fabcore machines <stage>` builds all machines of a stage side by side for testing; the block tags `fabcore:machines/stage_1` to `stage_7` say which
 - Calculator Cirrus knows the machines with their time, energy, chemicals and chances, and that moulds and photomasks are kept
+- For pack authors: Calculator Cirrus does not plan the items of the tag `fabcore:cirrus/not_made_with/<mod id>` with the recipes of that mod
 
 ## 0.45.2 (2026-12-30)
 

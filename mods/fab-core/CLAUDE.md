@@ -47,7 +47,7 @@ All code is in `src/main/java/dev/fabmods/core`; the Javadoc of each class says 
 | `command` | the command `/fabcore` |
 | `sound` | sound events, machine sounds, ear protection |
 | `compat/<mod>` | classes of optional mods are used only here. MDG is not in the development runs (it needs Create, Create Deco and Copycats+) |
-| `compat/cirrus` | the machines and the Metalworking Bench as recipe systems of the planner Calculator Cirrus (compiled against, not in the development runs); `mixin/cirrus` keeps it from taking machine steps for recycling |
+| `compat/cirrus` | the machines and the Metalworking Bench as recipe systems of the planner Calculator Cirrus (compiled against, not in the development runs); `mixin/cirrus` keeps it from taking machine steps for recycling; the item tag `fabcore:cirrus/not_made_with/<mod id>` keeps it from making items with the recipes of that mod |
 | `compat/RecipeViewers`, `compat/emi`, `compat/jei` | the recipe pages and clicks in EMI and JEI. With both, only the code for EMI runs, because EMI shows the pages of JEI too |
 | `compat/recipedump` | `/recipedump`, from EMI or JEI (`RecipeSource`); its format is also in `apps/wiki/src/lib/recipe-viewer/dump.ts`, change both together |
 | `gametest` | game tests, left out of the released jar |

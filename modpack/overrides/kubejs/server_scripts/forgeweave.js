@@ -26,6 +26,11 @@ const PRE_INGOT_FORMS = [
 ]
 const PRE_INGOT_ITEMS = ['create:crushed_raw_%s']
 
+// What the smeltery casts from pack metals. It only melts finished metal again, so Calculator Cirrus must not plan with it:
+// it would melt lanterns and blocks without a recipe instead of using the machines. Tool parts and casts are not in here.
+const NOT_PLANNED_FROM_SMELTERY = 'fabcore:cirrus/not_made_with/forgeweave'
+const CAST_FORMS = ['ingots', 'nuggets', 'storage_blocks', 'plates', 'gears', 'rods', 'wires']
+
 const FORGEWEAVE_STEEL_PARTS = [
   'steel_plate', 'steel_double_plate', 'steel_gear', 'steel_rod', 'steel_wire',
   'steel_dust', 'steel_tiny_dust', 'steel_small_dust_from_dust', 'steel_small_dust_from_tiny_dust',
@@ -46,6 +51,11 @@ ServerEvents.tags('item', event => {
   })
   added.forEach(entry => event.add(NO_FORM_MELTING, entry))
   console.info(`Added ${added.length} pre-ingot forms of pack metals to ${NO_FORM_MELTING}`)
+
+  PACK_METALS.forEach(metal => CAST_FORMS.forEach(form => {
+    const formTag = `c:${form}/${metal}`
+    if (event.get(formTag).getObjectIds().size() > 0) event.add(NOT_PLANNED_FROM_SMELTERY, `#${formTag}`)
+  }))
 })
 
 ServerEvents.recipes(event => {

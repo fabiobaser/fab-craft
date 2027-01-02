@@ -171,6 +171,10 @@ materials, the FTB Materials metals (through their `c:` tags) and its own metals
   `c:raw_materials/iron`). `kubejs/server_scripts/forgeweave.js` puts the pre-ingot forms of pack metals
   (`PACK_METALS`) into the item tag `forgeweave:smeltery/no_form_melting`, which switches that off. Add new pack
   metals to `PACK_METALS`.
+- **Calculator Cirrus does not plan pack metals with the smeltery.** It would melt finished things without a recipe
+  (blocks, lanterns) and cast ingots from them. `forgeweave.js` puts the ingots, nuggets, blocks, plates, gears, rods and
+  wires of `PACK_METALS` into the item tag `fabcore:cirrus/not_made_with/forgeweave`, which Fab Core reads for Cirrus.
+  Tool parts, casts and Forgeweave's own metals are still planned with it.
 - **No ore doubling:** `oreToIngotRatio = 1.0` in `config/forgeweave/general-server.toml`.
 - **Gear only from Forgeweave.** Tools, weapons and armor of vanilla, AE2, Create (cardboard armor), Mystical
   Agriculture (all gear, soulium daggers) and Mekanism (Atomic Disassembler, Meka-Tool, Electric Bow) cannot be
