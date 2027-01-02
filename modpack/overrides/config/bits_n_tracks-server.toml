@@ -1,6 +1,3 @@
-#Write belt layout changes, kinetic repairs and a once a second wheel summary for every vehicle to the log. Use it to diagnose a track that wraps its cogwheels wrongly or throws its vehicle.
-debugLogging = false
-
 #Suspension response. Forces are sized per contact point: each cogwheel takes a share of the vehicle mass, so a long track does not apply the whole vehicle's suspension force once per wheel. Stiffness, damping, travel and spring strength are set on each cogwheel with the Suspension Tool.
 [suspension]
 	#How fast a drawn wheel catches up to the terrain under it. One snaps to every block edge, lower eases the step out over several ticks.
@@ -50,26 +47,28 @@ debugLogging = false
 	# Default: 0.35
 	# Range: 0.0 ~ 1.0
 	tractionResponse = 0.35
-	#How hard a driven track can push for each point of stress impact it carries: the impact of the cogwheels it wraps plus its share of the vehicle's weight (see weightStressImpact), the same stress impact Create charges per rpm. The push does not change with speed, and more or bigger cogwheels on a track push harder. Grip still limits it, and braking and holding still on a slope are not limited. 0 removes the limit.
-	# Default: 8.0
-	# Range: 0.0 ~ 10000.0
-	trackDriveForce = 8.0
-	#Share of its grip a powered cogwheel without a track can use to drive, so wheels on bare cogwheels push only weakly and tracks do the real work. Sideways grip and braking are not affected. 0 lets bare cogwheels only roll.
+	#Share of its grip a powered cogwheel without a track can use to drive, so wheels on bare cogwheels push only weakly and tracks do the real work. Turning by running bare cogwheels at different speeds is weakened by the same share. Holding against a sideways slide and braking are not affected. 0 lets bare cogwheels only roll.
 	# Default: 0.15
 	# Range: 0.0 ~ 1.0
 	bareDriveGrip = 0.15
-	#Share of its own speed a track can drive a floating vehicle at by paddling with the underside of its belt in water. A track that also touches the bottom or the shore drives as on land and only paddles while it is slower than that, so it can climb out but is never held back. 0 turns paddling off.
+	#Share of its own speed a track can drive a floating vehicle at by paddling with the underside of its belt in water. Paddling only pushes a vehicle up to that speed and never holds it back, so it glides on when its tracks stop. A track that also touches the bottom or the shore drives as on land as well, so it can climb out. 0 turns paddling off.
 	# Default: 0.15
 	# Range: 0.0 ~ 1.0
 	waterSpeed = 0.15
-	#How hard a paddling track can push for each square block of belt underside in the water. The push is still limited by the track's stress impact, like on land.
+	#How hard a paddling track can push for each square block of belt underside in the water. The push is still limited by the power the track gets, like on land (see trackDrivePower).
 	# Default: 80.0
 	# Range: 0.0 ~ 10000.0
 	waterGrip = 80.0
-	#Fastest a tracked vehicle turns, in degrees per second, however different its track speeds are; faster tracks slip instead. While moving, the turn is also held to what the tracks' sideways grip can carry, so a fast vehicle runs wide instead of spinning out.
+	#Fastest a vehicle turns by running its tracks or bare cogwheels at different speeds, in degrees per second, however different their speeds are; faster tracks slip instead. While moving, the turn is also held to what the tracks' sideways grip can carry, so a fast vehicle runs wide instead of spinning out.
 	# Default: 120.0
 	# Range: 1.0 ~ 3600.0
 	maxTurnRate = 120.0
+	#How hard a driven track can pull for each point of stress capacity its network has to spare, divided by the track's speed in blocks per second. The spare capacity is what the network's sources provide minus what everything other than tracks and powered cogwheels uses, shared between the driven tracks on that network by how hard each one can push. A stronger engine pulls harder, a slower track pulls harder and travels slower, and the number or size of the cogwheels adds nothing. Grip still limits it, and braking and holding still on a slope are not limited. 0 removes the limit.
+	# Default: 0.5
+	# Range: 0.0 ~ 10000.0
+	trackDrivePower = 0.5
+	#Let vehicles driving on Create's own belts climb edges up to a slab high. Off, those belts behave as they do without this mod and stop at any edge.
+	createBeltClimbing = true
 
 #Grip of the track on the ground. Only the track grips: cogwheels shape it and carry the suspension, and a cogwheel without a track rolls freely.
 [friction]
@@ -93,7 +92,7 @@ debugLogging = false
 	# Default: 0.7
 	# Range: 0.0 ~ 1.0
 	pivotScrub = 0.7
-	#Drag of a track that is not driven, as a share of the weight resting on it. A redstone brake raises it toward the track's full grip.
+	#Drag of a track that is not driven, as a share of the weight resting on it. Cogwheels without a track roll with a third of it. A redstone brake raises it toward the track's full grip.
 	# Default: 0.09
 	# Range: 0.0 ~ 1.0
 	trackRollingResistance = 0.09
@@ -159,7 +158,7 @@ debugLogging = false
 	# Range: 0.0 ~ 8.0
 	beltMaxHold = 2.0
 
-#Create stress consumed by each cogwheel size.
+#Create stress consumed by each cogwheel size while it works as a plain gear. Cogwheels with physics on charge only their share of the vehicle's weight.
 [stress]
 	# Default: 2.0
 	# Range: 0.0 ~ 1024.0
@@ -179,7 +178,7 @@ debugLogging = false
 	# Default: 8.0
 	# Range: 0.0 ~ 1024.0
 	largeStressImpact = 8.0
-	#Extra stress impact a vehicle's weight puts on its tracks, per kpg of the whole vehicle. It is shared evenly between the vehicle's tracks and spread over the cogwheels each track wraps, which carry it on top of their own stress impact. Create charges it per rpm like any stress impact, and each point of it also lets a track push harder (see trackDriveForce), so a heavy vehicle needs a stronger engine instead of slipping. 0 makes weight cost nothing.
+	#Stress impact a vehicle's weight puts on its tracks, per kpg of the whole vehicle. It is shared evenly between the vehicle's tracks and powered cogwheels without a track, and spread over the cogwheels each track wraps. Create charges it per rpm like any stress impact, and bigger cogwheels, which turn slower at the same speed, take more of it, so the cost follows how fast the vehicle travels whatever size its cogwheels are. The value is the cost per rpm on small cogwheels. A heavy vehicle needs a stronger engine to run at all. 0 makes weight cost nothing.
 	# Default: 0.3
 	# Range: 0.0 ~ 64.0
 	weightStressImpact = 0.3
@@ -192,3 +191,9 @@ debugLogging = false
 	# Default: 2.0
 	# Range: 0.0 ~ 256.0
 	landingSoundMinFallBlocks = 2.0
+
+#Sharing a world with other mods.
+[compatibility]
+	#Which mod adjusts Aeronautics wheel mounts when Create: Tracks or Create: Tracks+ is installed too. On, the Cog Alignment Lever and the Suspension Tool adjust them and the other mod's wheel mount settings are ignored. Off, the other mod adjusts them and this mod leaves them alone. Both mods keep their saved settings either way. Without the other mod this does nothing.
+	#We tried sharing custody of the wheels. It did not go well.
+	takeOverWheelMounts = true

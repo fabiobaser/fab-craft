@@ -251,3 +251,32 @@
 		# Default: 16
 		# Range: 4 ~ 64
 		crabVentActivationRange = 16
+
+[scanning]
+	#Whether the Thaumometer scans at once, in the world and in inventories, instead of after a short delay.
+	instantScanning = false
+
+[aspects]
+	#Recipe types that are never used to work out the aspects of an item, for example "minecraft:stonecutting". Recipe serializers such as "minecraft:crafting_shaped" work too.
+	#Takes effect after /reload or a restart.
+	ignoredRecipeTypes = []
+
+[levitator]
+	#Whether an Arcane Levitator on a Sable contraption can push other contraptions attached to its own.
+	pushesAttachedContraptions = true
+	#How many blocks of weight an Arcane Levitator can hold up on a Sable contraption with a range of 4 blocks.
+	# Default: 160.0
+	# Range: 0.0 ~ 100000.0
+	lift4 = 160.0
+	#How many blocks of weight an Arcane Levitator can hold up on a Sable contraption with a range of 8 blocks.
+	# Default: 128.0
+	# Range: 0.0 ~ 100000.0
+	lift8 = 128.0
+	#How many blocks of weight an Arcane Levitator can hold up on a Sable contraption with a range of 16 blocks.
+	# Default: 96.0
+	# Range: 0.0 ~ 100000.0
+	lift16 = 96.0
+	#How many blocks of weight an Arcane Levitator can hold up on a Sable contraption with a range of 32 blocks.
+	# Default: 64.0
+	# Range: 0.0 ~ 100000.0
+	lift32 = 64.0

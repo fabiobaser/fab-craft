@@ -4,6 +4,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 
 | Mod | File |
 |---|---|
+| [[QAPI] | Quantified API](https://www.curseforge.com/minecraft/mc-mods/quantified-api) | quantified-api-omni-2.2.5.jar |
 | [Advanced Core Info (ACI)](https://www.curseforge.com/minecraft/mc-mods/advanced-core-info) | AdvancedCoreInfo-neoforge-1.21.1-1.7.0.jar |
 | [Advanced Loot Info (ALI)](https://www.curseforge.com/minecraft/mc-mods/advanced-loot-info) | AdvancedLootInfo-neoforge-1.21.1-3.0.0.jar |
 | [Advanced Worldgen Info (AWI)](https://www.curseforge.com/minecraft/mc-mods/advanced-worldgen-info) | AdvancedWorldgenInfo-neoforge-1.21.1-1.4.0.jar |
@@ -20,7 +21,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Apotheosis](https://www.curseforge.com/minecraft/mc-mods/apotheosis) | Apotheosis-1.21.1-8.9.1.jar |
 | [Apothic Attributes](https://www.curseforge.com/minecraft/mc-mods/apothic-attributes) | ApothicAttributes-1.21.1-2.11.0.jar |
 | [Apothic Enchanting](https://www.curseforge.com/minecraft/mc-mods/apothic-enchanting) | ApothicEnchanting-1.21.1-1.6.4.jar |
-| [Apothic Spawners](https://www.curseforge.com/minecraft/mc-mods/apothic-spawners) | ApothicSpawners-1.21.1-1.4.0.jar |
+| [Apothic Spawners](https://www.curseforge.com/minecraft/mc-mods/apothic-spawners) | ApothicSpawners-1.21.1-1.4.1.jar |
 | [AppleSkin](https://www.curseforge.com/minecraft/mc-mods/appleskin) | appleskin-neoforge-mc1.21-3.0.9.jar |
 | [Applied Energistics 2](https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2) | appliedenergistics2-19.2.20.jar |
 | [Applied Energistics 2 Wireless Terminals](https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2-wireless-terminals) | ae2wtlib-19.6.1.jar |
@@ -39,16 +40,19 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Better P2P](https://www.curseforge.com/minecraft/mc-mods/betterp2p) | betterp2p-1.6.0.jar |
 | [BetterF3](https://www.curseforge.com/minecraft/mc-mods/betterf3) | BetterF3-11.0.3-NeoForge-1.21.1.jar |
 | [BetterF3 - Spark Module](https://www.curseforge.com/minecraft/mc-mods/betterf3-spark-module) | BetterF3-Spark-Module-NeoForge-5.0.0.jar |
+| [Bits 'n' Tracks Community Edition](https://www.curseforge.com/minecraft/mc-mods/bits-n-tracks-ce) | bits_n_tracks-3.2.0.jar |
 | [Book of Dragons](https://www.curseforge.com/minecraft/mc-mods/book-of-dragons) | bookofdragons-1.4.3-1.21.1.jar |
 | [Bookshelf](https://www.curseforge.com/minecraft/mc-mods/bookshelf) | bookshelf-neoforge-1.21.1-21.1.81.jar |
-| [Botania Revived](https://www.curseforge.com/minecraft/mc-mods/botania-revived) | Botania-Revived-1.21.1-3.0.10-NeoForge.jar |
+| [Botania Revived](https://www.curseforge.com/minecraft/mc-mods/botania-revived) | Botania-Revived-1.21.1-3.0.13-NeoForge.jar |
 | [Brandon's Core](https://www.curseforge.com/minecraft/mc-mods/brandons-core) | BrandonsCore-1.21.1-3.2.1.309.jar |
 | [Building Gadgets](https://www.curseforge.com/minecraft/mc-mods/building-gadgets) | buildinggadgets2-21.1.1.jar |
 | [Caelus API](https://www.curseforge.com/minecraft/mc-mods/caelus) | caelus-neoforge-7.0.1+1.21.1.jar |
+| [CalculatorCirrus](https://www.curseforge.com/minecraft/mc-mods/calculatorcirrus) | CalculatorCirrus-0.1.2.jar |
 | [Chat Heads](https://www.curseforge.com/minecraft/mc-mods/chat-heads) | chat_heads-0.15.9-neoforge-1.21.jar |
 | [Chipped](https://www.curseforge.com/minecraft/mc-mods/chipped) | chipped-neoforge-1.21.1-4.0.2.jar |
 | [Citadel (Unofficial Port)](https://www.curseforge.com/minecraft/mc-mods/citadel-1-21-1-port) | citadel-1.21.1-2.7.6.jar |
 | [Cloth Config API (Fabric/Forge/NeoForge)](https://www.curseforge.com/minecraft/mc-mods/cloth-config) | cloth-config-15.0.166-neoforge.jar |
+| [CloudLib](https://www.curseforge.com/minecraft/mc-mods/cloudlib) | cloudlib-0.2.2.jar |
 | [Clumps](https://www.curseforge.com/minecraft/mc-mods/clumps) | Clumps-neoforge-1.21.1-19.0.0.1.jar |
 | [CodeChicken Lib 1.8.+](https://www.curseforge.com/minecraft/mc-mods/codechicken-lib-1-8) | CodeChickenLib-1.21.1-4.6.1.537.jar |
 | [Cognition (Experience Obelisk)](https://www.curseforge.com/minecraft/mc-mods/cognition-mod) | Cognition-v2.4.13-1.21.1.jar |
@@ -79,9 +83,6 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Dashpanels](https://www.curseforge.com/minecraft/mc-mods/dashpanels) | dashpanels-2.1+neoforge1.21.1.jar |
 | [Draconic Evolution](https://www.curseforge.com/minecraft/mc-mods/draconic-evolution) | Draconic-Evolution-1.21.1-3.1.4.633.jar |
 | [Drippy Loading Screen](https://www.curseforge.com/minecraft/mc-mods/drippy-loading-screen) | drippyloadingscreen_neoforge_3.2.1_MC_1.21.1.jar |
-| [EMI](https://www.curseforge.com/minecraft/mc-mods/emi) | emi-1.1.24+1.21.1+neoforge.jar |
-| [EMI Ores](https://www.curseforge.com/minecraft/mc-mods/emi-ores) | emi_ores-1.3+1.21.1+neoforge.jar |
-| [EMI Search Plus (EMIS+)](https://www.curseforge.com/minecraft/mc-mods/emisp) | emi-search-plus-2.1.0-1.21.1-neoforge.jar |
 | [Enchantment Descriptions](https://www.curseforge.com/minecraft/mc-mods/enchantment-descriptions) | enchdesc-neoforge-1.21.1-21.1.11.jar |
 | [Entity Culling Fabric/Forge](https://www.curseforge.com/minecraft/mc-mods/entityculling) | entityculling-neoforge-1.12.3-mc1.21.1.jar |
 | [Entropy Lib/Cosmic Entropy](https://www.curseforge.com/minecraft/mc-mods/entropy-lib) | cosmicentropy-neoforge-1.21.1-0.0.6.jar |
@@ -93,13 +94,13 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Fancy Tab Sections](https://www.curseforge.com/minecraft/mc-mods/fancy-tab-sections) | fancytabsections-7.0-NEOFORGE-1.21.1.jar |
 | [FancyMenu](https://www.curseforge.com/minecraft/mc-mods/fancymenu) | fancymenu_neoforge_3.11.2_MC_1.21.1.jar |
 | [Fargo's Talismans](https://www.curseforge.com/minecraft/mc-mods/fargos-talismans) | fargostalismans-1.21.1-2.3.1.jar |
-| [Farmer's Delight](https://www.curseforge.com/minecraft/mc-mods/farmers-delight) | FarmersDelight-1.21.1-1.3.4.jar |
+| [Farmer's Delight](https://www.curseforge.com/minecraft/mc-mods/farmers-delight) | FarmersDelight-1.21.1-1.3.5.jar |
 | [Fast Leaf Decay](https://www.curseforge.com/minecraft/mc-mods/fast-leaf-decay) | fastleafdecay-35.jar |
 | [FastSuite](https://www.curseforge.com/minecraft/mc-mods/fastsuite) | FastSuite-1.21.1-6.0.7.jar |
 | [FAUNA Engine](https://www.curseforge.com/minecraft/mc-mods/fauna-engine) | faunaengine-1.4-1.21.1-neoforge.jar |
 | [FerriteCore ((Neo)Forge)](https://www.curseforge.com/minecraft/mc-mods/ferritecore) | ferritecore-7.0.3-neoforge.jar |
 | [Flux Networks](https://www.curseforge.com/minecraft/mc-mods/flux-networks) | FluxNetworks-1.21.1-8.0.0.jar |
-| [Forgeweave](https://www.curseforge.com/minecraft/mc-mods/forgeweave) | forgeweave-1.3.3.jar |
+| [Forgeweave](https://www.curseforge.com/minecraft/mc-mods/forgeweave) | forgeweave-1.3.5.jar |
 | [Forgified Fabric API](https://www.curseforge.com/minecraft/mc-mods/forgified-fabric-api) | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar |
 | [Fragmentum 🧩 NeoForge](https://www.curseforge.com/minecraft/mc-mods/fragmentum-neoforge) | fragmentum-5.6.0-1.21.1-neoforge.jar |
 | [FramedBlocks](https://www.curseforge.com/minecraft/mc-mods/framedblocks) | FramedBlocks-10.6.3.jar |
@@ -118,7 +119,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Glodium](https://www.curseforge.com/minecraft/mc-mods/glodium) | Glodium-1.21-2.2-neoforge.jar |
 | [GuideME](https://www.curseforge.com/minecraft/mc-mods/guideme) | guideme-21.1.22.jar |
 | [Holyhell](https://www.curseforge.com/minecraft/mc-mods/holyhell) | holyhell-2.0.2.jar |
-| [HPSlib](https://www.curseforge.com/minecraft/mc-mods/hpslib) | hpslib-1.21.1-neoforge-1.12.0.jar |
+| [HPSlib](https://www.curseforge.com/minecraft/mc-mods/hpslib) | hpslib-1.21.1-neoforge-1.13.0.jar |
 | [ImmediatelyFast](https://www.curseforge.com/minecraft/mc-mods/immediatelyfast) | ImmediatelyFast-NeoForge-1.6.16-1.21.1.jar |
 | [Immersive Damage Indicators](https://www.curseforge.com/minecraft/mc-mods/immersive-damage-indicators) | immersivedamageindicators-2.0.0-1.21.1-neoforge.jar |
 | [Immersive Messages API](https://www.curseforge.com/minecraft/mc-mods/immersive-messages-api) | immersivemessages-2.0.1-1.21.1-neoforge.jar |
@@ -128,24 +129,25 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Jade Addons (Neo/Forge)](https://www.curseforge.com/minecraft/mc-mods/jade-addons) | JadeAddons-1.21.1-NeoForge-6.1.2.jar |
 | [Jade 🔍](https://www.curseforge.com/minecraft/mc-mods/jade) | Jade-1.21.1-NeoForge-15.11.0.jar |
 | [Jauml](https://www.curseforge.com/minecraft/mc-mods/jauml) | jauml-neoforge-1.21.1-3.0.0.jar |
-| [JourneyMap](https://www.curseforge.com/minecraft/mc-mods/journeymap) | journeymap-neoforge-1.21.1-6.0.11.jar |
-| [Just Enough Structures - JES](https://www.curseforge.com/minecraft/mc-mods/just-enough-structures) | JustEnoughStructures-neoforge-1.21.1-1.4.1.jar |
+| [JourneyMap](https://www.curseforge.com/minecraft/mc-mods/journeymap) | journeymap-neoforge-1.21.1-6.0.12.jar |
+| [Just Enough Items (JEI)](https://www.curseforge.com/minecraft/mc-mods/jei) | jei-1.21.1-neoforge-19.76.1.484.jar |
+| [Just Enough Structures - JES](https://www.curseforge.com/minecraft/mc-mods/just-enough-structures) | JustEnoughStructures-neoforge-1.21.1-1.4.2.jar |
 | [Keymap [Maintained]](https://www.curseforge.com/minecraft/mc-mods/keymap-maintained) | keymap-1.21.1-NeoForge-0.11.3.jar |
-| [KilaGraph](https://www.curseforge.com/minecraft/mc-mods/kilagraph) | kilagraph-neoforge-1.21.1-21.1.0.21.a.jar |
+| [KilaGraph](https://www.curseforge.com/minecraft/mc-mods/kilagraph) | kilagraph-neoforge-1.21.1-21.1.0.22.jar |
 | [Konkrete](https://www.curseforge.com/minecraft/mc-mods/konkrete) | konkrete_neoforge_1.9.9_MC_1.21.jar |
 | [Kotlin for Forge](https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge) | kotlinforforge-5.14.0-all.jar |
 | [KubeJS](https://www.curseforge.com/minecraft/mc-mods/kubejs) | kubejs-neoforge-2101.7.2-build.381.jar |
 | [KubeJS Mekanism](https://www.curseforge.com/minecraft/mc-mods/kubejs-mekanism) | kubejs-mekanism-neoforge-2101.1.7-build.18.jar |
 | [KubeJS Powah](https://www.curseforge.com/minecraft/mc-mods/kubejs-powah) | kubejspowah-1.3.4.jar |
 | [L_Ender 's Cataclysm](https://www.curseforge.com/minecraft/mc-mods/lendercataclysm) | L_Ender's Cataclysm 1.21.1-3.33.jar |
-| [LDLib](https://www.curseforge.com/minecraft/mc-mods/ldlib) | ldlib2-neoforge-1.21.1-2.2.53-all.jar |
+| [LDLib](https://www.curseforge.com/minecraft/mc-mods/ldlib) | ldlib2-neoforge-1.21.1-2.2.54.a-all.jar |
 | [Let it Walk!](https://www.curseforge.com/minecraft/mc-mods/let-it-walk) | let_it_walk-1.0.0.jar |
 | [Let Me Despawn](https://www.curseforge.com/minecraft/mc-mods/let-me-despawn) | letmedespawn-neoforge-1.21.1-1.26.11.1.jar |
 | [LibTooltips](https://www.curseforge.com/minecraft/mc-mods/libtooltips) | libtooltips-4.0-NEOFORGE-1.21.1.jar |
 | [Lionfish API](https://www.curseforge.com/minecraft/mc-mods/lionfish-api) | lionfishapi-3.1.jar |
 | [Lithium (Fabric/NeoForge)](https://www.curseforge.com/minecraft/mc-mods/lithium) | lithium-neoforge-0.15.4+mc1.21.1.jar |
 | [Lithostitched](https://www.curseforge.com/minecraft/mc-mods/lithostitched) | lithostitched-1.8.1-neoforge-21.1.jar |
-| [Living Wind](https://www.curseforge.com/minecraft/mc-mods/living-wind) | LivingWind-NeoForge-1.21.1-v1.5.1.jar |
+| [Living Wind](https://www.curseforge.com/minecraft/mc-mods/living-wind) | LivingWind-NeoForge-1.21.1-v1.5.2.jar |
 | [Lodestone](https://www.curseforge.com/minecraft/mc-mods/lodestone) | lodestone-1.21.1-1.8.2.jar |
 | [Logistics Network](https://www.curseforge.com/minecraft/mc-mods/logistics-network) | logisticsnetworks-1.21.1-1.18.1.jar |
 | [Loot Integrations](https://www.curseforge.com/minecraft/mc-mods/loot-integrations) | lootintegrations-1.21.1-4.9.jar |
@@ -165,6 +167,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Mekanism Generators](https://www.curseforge.com/minecraft/mc-mods/mekanism-generators) | MekanismGenerators-1.21.1-10.7.20.86.jar |
 | [Melody](https://www.curseforge.com/minecraft/mc-mods/melody) | melody_neoforge_1.0.10_MC_1.21.jar |
 | [MES - Moog's End Structures](https://www.curseforge.com/minecraft/mc-mods/moogs-end-structures) | MoogsEndStructures-universal-1.21-2.2.1.jar |
+| [MezzConfig](https://www.curseforge.com/minecraft/mc-mods/mezzconfig) | mezz_config-1.21.1-neoforge-0.7.6-standalone.jar |
 | [MFR - Moog's Fortress Reimagined](https://www.curseforge.com/minecraft/mc-mods/mfr-moogs-fortress-reimagined) | MoogsFortressReimagined-universal-1.21-1.0.0.jar |
 | [MmmMmmMmmMmm (Target Dummy)](https://www.curseforge.com/minecraft/mc-mods/mmmmmmmmmmmm) | dummmmmmy-1.21-2.1.2-neoforge.jar |
 | [MMR - Moog's Mineshafts Reimagined](https://www.curseforge.com/minecraft/mc-mods/mmr-moogs-mineshafts-reimagined) | MoogsMineshaftsReimagined-universal-1.21-1.2.1.jar |
@@ -175,7 +178,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [ModernFix](https://www.curseforge.com/minecraft/mc-mods/modernfix) | modernfix-neoforge-5.29.2-mc1.21.1.jar |
 | [Modonomicon](https://www.curseforge.com/minecraft/mc-mods/modonomicon) | modonomicon-1.21.1-neoforge-1.124.1.jar |
 | [Moog's Structure Lib (moogs_structures)](https://www.curseforge.com/minecraft/mc-mods/moogs-structure-lib) | MoogsStructureLib-neoforge-1.21.1-4.1.1.jar |
-| [Moonlight Lib](https://www.curseforge.com/minecraft/mc-mods/selene) | moonlight-1.21.1-3.9.12-neoforge.jar |
+| [Moonlight Lib](https://www.curseforge.com/minecraft/mc-mods/selene) | moonlight-1.21.1-3.9.14-neoforge.jar |
 | [More Gateways](https://www.curseforge.com/minecraft/mc-mods/more-gateways) | more-gateways-1.0.2.jar |
 | [MOS - Moog's Ocean Structures](https://www.curseforge.com/minecraft/mc-mods/mos-moogs-ocean-structures) | MoogsOceanStructures-universal-1.21-1.2.1.jar |
 | [Mouse Tweaks](https://www.curseforge.com/minecraft/mc-mods/mouse-tweaks) | MouseTweaks-neoforge-mc1.21-2.26.1.jar |
@@ -187,7 +190,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Naturalist](https://www.curseforge.com/minecraft/mc-mods/naturalist) | naturalist-2.1.3-neoforge-1.21.1.jar |
 | [Naturalist Delight](https://www.curseforge.com/minecraft/mc-mods/naturalist-delight) | farmerd_naturalist_compat-0.2-1.21.1.jar |
 | [Nature's Compass](https://www.curseforge.com/minecraft/mc-mods/natures-compass) | NaturesCompass-1.21.1-3.4.0-neoforge.jar |
-| [Neo Vitae](https://www.curseforge.com/minecraft/mc-mods/neovitae) | neovitae-1.21.1-1.1.61.jar |
+| [Neo Vitae](https://www.curseforge.com/minecraft/mc-mods/neovitae) | neovitae-1.21.1-1.1.67.jar |
 | [NoisiumForked](https://www.curseforge.com/minecraft/mc-mods/noisiumforked) | noisium-neoforge-2.7.0+mc1.21-1.21.1.jar |
 | [Nordlogix Automation](https://www.curseforge.com/minecraft/mc-mods/nordlogix-automation) | nordlogix-automation-1.0.0.jar |
 | [Not Enough Glyphs](https://www.curseforge.com/minecraft/mc-mods/not-enough-glyphs) | not_enough_glyphs-1.21.1-4.6.4.jar |
@@ -231,19 +234,19 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Simple Discord Rich Presence (Forge /  Fabric)](https://www.curseforge.com/minecraft/mc-mods/simple-discord-rich-presence) | SimpleDiscordRichPresence-neoforge-88.0.1-build.54+mc1.21.1.jar |
 | [Simple Toolbelt](https://www.curseforge.com/minecraft/mc-mods/simpletoolbelt) | simpletoolbelt-1.21.1-neoforge-v1.3.0.jar |
 | [Sodium](https://www.curseforge.com/minecraft/mc-mods/sodium) | sodium-neoforge-0.8.15-mc1.21.1.jar |
-| [Sophisticated Backpacks](https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks) | sophisticatedbackpacks-1.21.1-3.26.28.2310.jar |
-| [Sophisticated Backpacks: Digital Storage (AE2, RS, TOMS, SCC,  ID)](https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks-digital-storage-expansion) | sophisticated_backpacks_digital_storages_expansion-0.12.0-beta.1-1.21.1-neoforge.jar |
-| [Sophisticated Core](https://www.curseforge.com/minecraft/mc-mods/sophisticated-core) | sophisticatedcore-1.21.1-1.5.55.2561.jar |
-| [Sophisticated Storage](https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage) | sophisticatedstorage-1.21.1-1.6.32.2295.jar |
+| [Sophisticated Backpacks](https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks) | sophisticatedbackpacks-1.21.1-3.26.30.2332.jar |
+| [Sophisticated Backpacks: Digital Storage (AE2, RS, TOMS, SCC,  ID)](https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks-digital-storage-expansion) | sophisticated_backpacks_digital_storages_expansion-0.13.0-beta.1-1.21.1-neoforge.jar |
+| [Sophisticated Core](https://www.curseforge.com/minecraft/mc-mods/sophisticated-core) | sophisticatedcore-1.21.1-1.5.56.2579.jar |
+| [Sophisticated Storage](https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage) | sophisticatedstorage-1.21.1-1.6.34.2313.jar |
 | [Sound Physics Remastered](https://www.curseforge.com/minecraft/mc-mods/sound-physics-remastered) | sound-physics-remastered-neoforge-1.21.1-1.5.5.jar |
 | [spark](https://www.curseforge.com/minecraft/mc-mods/spark) | spark-1.10.124-neoforge.jar |
 | [Spice of Life Onion](https://www.curseforge.com/minecraft/mc-mods/spice-of-life-onion) | Spice of Life Onion_NEOFORGE_v1.5.7_mc1.21.1.jar |
-| [Starcatcher](https://www.curseforge.com/minecraft/mc-mods/starcatcher) | starcatcher-6.4-NEOFORGE-1.21.1.jar |
+| [Starcatcher](https://www.curseforge.com/minecraft/mc-mods/starcatcher) | starcatcher-6.6-NEOFORGE-1.21.1.jar |
 | [Structure Layout Optimizer](https://www.curseforge.com/minecraft/mc-mods/structure-layout-optimizer) | structure_layout_optimizer-neoforge-1.0.14.jar |
 | [Strut Your Stuff (Struts)](https://www.curseforge.com/minecraft/mc-mods/strut-your-stuff) | struts-1.3.1.jar |
 | [SuperMartijn642's Core Lib](https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-core-lib) | supermartijn642corelib-1.1.30-neoforge-mc1.21.jar |
 | [Tempad](https://www.curseforge.com/minecraft/mc-mods/tempad) | tempad-1.21.1-3.0.4-all.jar |
-| [Thaumaturge](https://www.curseforge.com/minecraft/mc-mods/thaumaturge) | thaumaturge-1.21.1-NeoForge-1.1.1.jar |
+| [Thaumaturge](https://www.curseforge.com/minecraft/mc-mods/thaumaturge) | thaumaturge-1.21.1-NeoForge-1.2.2.jar |
 | [The Illusioner](https://www.curseforge.com/minecraft/mc-mods/the-illusioner) | the-illusioner-1.6.1-1.21.1-neoforge.jar |
 | [The Twilight Forest](https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest) | twilightforest-1.21.1-4.8.3345-universal.jar |
 | [Thunderbolt Core](https://www.curseforge.com/minecraft/mc-mods/thunderbolt-core) | thunderbolt-2.1.0.jar |

@@ -291,27 +291,27 @@
 		[compatibility.shaderBridge.euphoriaMotion]
 			#Adjust grass and flower bending. Reload shaders to apply.
 			# Default: 1.0
-			# Range: 0.0 ~ 3.0
+			# Range: 0.0 ~ 10.0
 			epFoliageMultiplier = 1.0
-			#Change leaf sway and the matching motion of attached vines. Reload shaders to apply.
-			# Default: 1.0
-			# Range: 0.0 ~ 3.0
+			#Scale the oscillating motion of leaf blocks in Euphoria. Reload shaders to apply.
+			# Default: 5.0
+			# Range: 0.0 ~ 20.0
 			epLeavesMultiplier = 1.0
 			#Scale vine movement relative to leaves. Keep 1.0 for matching wall vines. Reload shaders to apply.
 			# Default: 1.0
-			# Range: 0.0 ~ 3.0
+			# Range: 0.0 ~ 10.0
 			epVinesMultiplier = 1.0
 			#Scale how far flame tips lean in the wind. Reload shaders to apply.
 			# Default: 1.0
-			# Range: 0.0 ~ 3.0
+			# Range: 0.0 ~ 10.0
 			epFireMultiplier = 1.0
 			#Adjust vertical movement of lily pads. Reload shaders to apply.
 			# Default: 1.0
-			# Range: 0.0 ~ 3.0
+			# Range: 0.0 ~ 10.0
 			epLiliesMultiplier = 1.0
 			#Use gentle continuous sway along stacked stalks. Set 0 to keep them still. Reload shaders to apply.
 			# Default: 1.0
-			# Range: 0.0 ~ 3.0
+			# Range: 0.0 ~ 10.0
 			epStalksMultiplier = 1.0
 			#Nominal radius in blocks. The last 8 blocks allow for chunk alignment.
 			#Allowed Values: SHORT_16, MEDIUM_32, HIGH_48, FAR_64, ULTRA_96
@@ -335,12 +335,16 @@
 			epLanternMode = "AUTOMATIC"
 			#Swing amount for ordinary hanging lanterns. Reload shaders to apply.
 			# Default: 1.0
-			# Range: 0.0 ~ 3.0
+			# Range: 0.0 ~ 10.0
 			epLanternsMultiplier = 1.0
 			#Experimental. Tilt precipitation in the weather shader. Leave off if another mod moves precipitation. Reload shaders to apply.
 			# Default: 0.0
-			# Range: 0.0 ~ 3.0
+			# Range: 0.0 ~ 10.0
 			epWeatherMultiplier = 0.0
+			#Scale steady downwind leaf displacement and canopy draft. Reload shaders to apply.
+			# Default: 1.0
+			# Range: 0.0 ~ 5.0
+			epLeafLeanMultiplier = 1.0
 
 	#Fancy World Animations wind-responsive chains and lanterns.
 	[compatibility.fancyWorldAnimations]

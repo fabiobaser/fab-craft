@@ -1,0 +1,92 @@
+	[execution.overlay]
+		#Default execution overlay rate used for the recipe auto-step slider.
+		# Default: 4
+		# Range: 0 ~ 40
+		rate = 4
+		#Whether execution overlay visual trace is enabled by default.
+		trace_enabled = false
+		#How rebuild planning treats newly observed stock. consumeObservedStock uses live inventory by default; preservePlannedStock ignores unexpected additions unless planned.
+		#Allowed Values: consumeObservedStock, preservePlannedStock
+		observed_stock_policy = "consumeObservedStock"
+
+	[execution.routing]
+		#Whether execution routing uses the calculator path settings, including active recipe database, rule profile, planner mode, and inventory sensitivity.
+		use_calculator_path_settings = true
+
+	[execution.jei]
+		#Whether clicking the JEI recipe target button closes the JEI recipes screen after selecting a target.
+		target_button_auto_close = true
+
+		[execution.calculator.database]
+			#Whether the calculator database page rebuilds its index from registered systems when opened.
+			auto_refresh = true
+			#Whether projection details opened from the calculator use the saved global recipe database context. Disabled keeps projection details local to the current calculator recipe.
+			projection_uses_global_database = false
+
+		[execution.calculator.rules]
+			#Whether the calculator rules page may list rule files from other saves.
+			read_other_worlds = false
+			#Routing rule used by the calculator process graph.
+			#Allowed Values: preview, active, execution, strict, assured
+			calculator_rule = "preview"
+
+		[execution.calculator.planning]
+			#Whether calculator previews read the player's current inventory as routing stock.
+			use_live_stock = false
+			#Whether recipe screening filters junk/duplicate recipes out of planning and marks them in the database browser.
+			recipe_screening_enabled = true
+			#Whether the calculator automatically continues planning with a larger budget when the first wave stops on budget limits with pending inputs.
+			auto_deepen = true
+			#Upper bound on generated candidates across all auto-deepen waves of one calculator request.
+			# Default: 240000
+			# Range: 60000 ~ 960000
+			deepen_max_generated = 240000
+
+		[execution.calculator.workbench]
+			#Workbench theme used by the fullscreen planning workbench.
+			#Allowed Values: obsidianBlueprint, atelierStone
+			workbench_theme = "obsidianBlueprint"
+			#Whether the workbench reduces pulse and flow animations.
+			workbench_reduced_motion = false
+			#Default DAG layout direction used when the workbench canvas opens.
+			#Allowed Values: horizontalLr, verticalTb, horizontalRl, verticalBt, systemSwimlane
+			workbench_default_dag_layout = "horizontalLr"
+			#Default DAG edge routing style (orthogonal, straight, or curved).
+			#Allowed Values: orthogonal, straight, curved
+			workbench_default_dag_edge_style = "orthogonal"
+			#Default composable strategy preset ID for new planning sessions ('balanced' or a custom preset ID).
+			workbench_default_strategy_preset = "cirrus:minimal_steps"
+			#Interactive soft planning budget in milliseconds.
+			# Default: 80
+			# Range: 20 ~ 2000
+			workbench_soft_budget_ms = 80
+			#Hard planning budget in milliseconds.
+			# Default: 250
+			# Range: 80 ~ 5000
+			workbench_hard_budget_ms = 250
+			#Whether human feedback is persisted to the world save by default.
+			workbench_default_persist_world = false
+			#Whether the DAG canvas snaps dragged nodes to the 8px grid by default.
+			workbench_grid_snap = true
+			#Workbench UI density mode: adaptive (crisp GUI-scale-independent), fixed (explicit physical density), or vanilla (follow Minecraft guiScale).
+			#Allowed Values: adaptive, fixed, vanilla
+			workbench_ui_scale_mode = "adaptive"
+			#Scale multiplier in adaptive mode (default 1.0) or target physical pixel density in fixed mode.
+			# Default: 1.25
+			# Range: 0.5 ~ 4.0
+			workbench_ui_scale_factor = 1.0
+			#Whether the collapsible OreUI edge dock handle is shown on container/JEI screens.
+			edge_dock_enabled = true
+			#Whether holding the workbench hotkey over a hovered item charges a Ponder-style tooltip bar to plan it directly.
+			hold_to_plan_enabled = true
+			#Whether the Execution Overlay automatically opens on matching container screens when an active plan exists.
+			execution_auto_peek_enabled = true
+			#Whether the left Plans dock in the workbench starts collapsed (remembered across sessions).
+			workbench_left_dock_collapsed = true
+			#Right Co-Pilot assistant dock state preference: auto (collapsed until a recipe/target is chosen), open, or collapsed.
+			#Allowed Values: auto, open, collapsed
+			workbench_right_dock_preference = "open"
+			#Whether the DAG stage locator ruler starts expanded (remembered across sessions).
+			workbench_locator_ruler_visible = true
+			#Whether the workbench DAG stock-sensitive live inventory toggle is enabled (remembered across sessions).
+			workbench_use_live_stock = true

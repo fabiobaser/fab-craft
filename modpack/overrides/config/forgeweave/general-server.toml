@@ -22,8 +22,9 @@
 	chestsKeepInventory = true
 	#Players who enter the world for the first time get the guide book.
 	spawnWithBook = false
-	#How many ingots one ore melts into at the top smeltery core tier. Lower tiers scale
-	#down from this by their own yield multiplier. Cannot go below 1.
+	#How many ingots one ore melts into in a smeltery with a Nether Core. The other cores scale
+	#with it: a Standard Core gives 0.75 times this, an End Core 1.25 times and a Deep Core
+	#1.5 times. At 2, that is 1.5, 2, 2.5 and 3 ingots from Standard to Deep. Cannot go below 1.
 	# Default: 2.0
 	# Range: 1.0 ~ 64.0
 	oreToIngotRatio = 1.0

@@ -34,6 +34,12 @@
 	# Default: 2.0
 	# Range: 0.0 ~ 64.0
 	shaderPackFaceSize = 2.0
+	#Whether the parts of a model marked Static Batching are drawn merged, a few draws for many
+	#parts. The merged copies take as much video memory again as the parts they are made of.
+	#
+	#Off, every part is drawn on its own, as it always used to be: the switch to turn if a part
+	#marked so is ever seen drawn wrong. Takes effect at once.
+	staticBatching = true
 
 #Physics
 [physics]
@@ -55,3 +61,38 @@
 	#abilities play, the effects their notifies spawn, the prefabs they spawn, its scripts. Its first use then does
 	#not stall. Off, each is loaded the moment it is first used.
 	preloadOnSpawn = true
+
+#Bars over bodies in the world
+[bars]
+	#When a body's bars (health, stamina, mana, poise) show over its head on this screen:
+	#OFF never; HURT for a while after it is hurt; HURT_OR_AIMED also while the crosshair
+	#is on it; ALWAYS whenever it is near enough. How they look is the body's World Bars
+	#component's; a body without one shows them only with worldBarsOnEveryBody.
+	#Allowed Values: OFF, HURT, HURT_OR_AIMED, ALWAYS
+	worldBars = "HURT_OR_AIMED"
+	#Whether every living body shows its bars, vanilla mobs included, in worldBarsStyle;
+	#off, only a body whose prefab has a World Bars component does.
+	worldBarsOnEveryBody = false
+	#The UI of the bars over a body without a World Bars component: es:world_bars/plain, or any
+	#UI of the library or another mod. One nobody has is plain.
+	worldBarsStyle = "es:world_bars/plain"
+	#How far away, in blocks, a body's bars still show.
+	# Default: 32
+	# Range: 4 ~ 128
+	worldBarsDistance = 32
+	#Seconds the bars stay after the body was last hurt or aimed at, the last half second
+	#fading out.
+	# Default: 4.0
+	# Range: 0.5 ~ 60.0
+	worldBarsLinger = 4.0
+
+#What bodies do when they are hit
+[hitReactions]
+	#How far a body Minecraft draws (a vanilla mob, another mod's, a player in the vanilla model)
+	#leans away from a hit and while it is staggered: 1 as made, less for less of it. 0 leaves
+	#every one standing as it is, knocked down or thrown in the air too. Only what this screen
+	#shows. A body drawn by an ES prefab is not touched: its Hit Reaction component says.
+	#A pack leaves single mobs out with the entity type tag es:no_hit_tilt.
+	# Default: 1.0
+	# Range: 0.0 ~ 1.5
+	vanillaHitTilt = 1.0

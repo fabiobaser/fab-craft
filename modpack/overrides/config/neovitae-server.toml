@@ -86,6 +86,8 @@ evolution_upgrade_points = 300
 	#Allow Blood and Demon Lanterns to suppress non-monster spawns.
 	#Disable to bypass lantern indexing and spawn suppression. Demon Lantern hostile spawning is unaffected.
 	spawn_suppression = true
+	#Allow mob spawners within 16 blocks of a Blood or Demon Lantern to ignore light level.
+	spawners_ignore_light = true
 
 #Demon Lantern Configuration
 [demon_lantern]
@@ -93,6 +95,10 @@ evolution_upgrade_points = 300
 	# Default: 20
 	# Range: 0 ~ 1000000
 	upkeep_per_second = 20
+	#How many times faster mob spawners within 16 blocks run while a Demon Lantern is fueled. 1 disables the bonus.
+	# Default: 2
+	# Range: 1 ~ 100
+	spawner_speed_multiplier = 2
 
 #Athanor Configuration
 [athanor]
@@ -322,3 +328,11 @@ evolution_upgrade_points = 300
 	overcharge_bonus = 0.5
 	#Spiritus drain per swing rises with overcharge too.
 	overcharge_drain = true
+
+#Vitae Link Configuration
+[vitae_link]
+	#How many blocks away, along each axis, a Vitae Link or Orb Vitae Link can bind to an Ara Vitae.
+	#Links bound to an altar farther away than this look for a closer one.
+	# Default: 32
+	# Range: 1 ~ 64
+	range = 32

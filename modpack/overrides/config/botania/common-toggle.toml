@@ -1,0 +1,118 @@
+#Set this to true to invert the Ring of Magnetization's controls (from shift to stop to shift to work)
+invertMagnetRing = false
+#Set to false to disable the ability for the Hand of Ender to pickpocket other players' ender chests
+enderPickpocket = true
+#Set this to false to disable the Relic System. This only disables the entries, drops and achievements. Old ones that are already in the world will stay.
+relics = true
+#Set this to false to disable the Mana Enchanter. Since some people find it OP or something. This only disables the entry and creation. Old ones that are already in the world will stay.
+manaEnchanter = true
+#Turn this off ONLY IF you're on an extremely large world with an exaggerated count of Mana Spreaders/Mana Pools and are experiencing TPS lag. This toggles whether flowers are strict with their checking for connecting to pools/spreaders or just check whenever possible.
+flowerBindingForceCheck = true
+#Set this to false to disable the animation when an item is charging on top of a mana pool
+chargeAnimation = true
+
+[manaSpreaders]
+	#Set this to true to disable the mana spreader shooting sound
+	silent = false
+
+[blockBreakingParticles]
+	#Set this to false to remove the block breaking particles from the Terra Shatterer, as there can be a good amount in higher levels.
+	toolEnabled = true
+	#Set this to false to remove the block breaking particles from the flowers and other items in the mod.
+	enabled = true
+
+[witherManaRose]
+	enabled = true
+
+[performance]
+	reduced_update_frequency = true
+
+[asgardandelion]
+	enabled = true
+
+	[balance.flowers]
+		orechid_ignem_any_dimension = true
+		entropinnyum_accept_overflow = true
+
+	[balance.mana_spark]
+		batch_transfer = true
+
+[gardenOfGlass]
+	#Set this to false to disable spawning with a Lexica Botania in Garden of Glass worlds, if you are modifying the modpack's progression to not start with Botania.
+	spawnWithLexicon = true
+
+		[integrations.create.mana_motor]
+			#Enables the Mana Motor. When false it accepts no mana and generates no rotation.
+			enabled = true
+
+		[integrations.ars_nouveau.player_mana]
+			botania_pays_spells = true
+			ars_powers_botania_items = true
+			overflow_charges_botania_items = false
+
+		[integrations.ars_nouveau.items]
+			mana_cookie_regen = true
+
+		[integrations.sophisticated.mana_pile]
+			receive_from_world = true
+			migrate_defaults = true
+			charge_items = true
+			absorb_from_items = true
+			capacity_migrated = true
+			infusion_auto_feed = true
+			infusion_auto_output = true
+			absorb_from_slot = true
+			pull_from_player_items = true
+
+		[integrations.sophisticated.mana_link]
+			enabled = true
+
+		[integrations.sophisticated.backpacks]
+			enabled = true
+
+		[integrations.sophisticated.brewery]
+			enabled = true
+
+		[integrations.sophisticated.terra_plate]
+			auto_feed = true
+			enabled = true
+			require_spark = true
+
+		[integrations.sophisticated.runic_altar]
+			enabled = true
+			require_wand = true
+
+		[integrations.sophisticated.storage]
+			enabled = true
+
+		[integrations.sophisticated.stations]
+			auto_feed = true
+
+		[integrations.sophisticated.petal_apothecary]
+			auto_feed = true
+			consume_water = true
+			enabled = true
+
+		[integrations.sophisticated.elven_portal]
+			require_pylons = true
+			enabled = true
+
+		[integrations.thaumaturge.node_boost]
+			#Whether aura nodes speed up generating flowers.
+			affect_generating_flowers = true
+			#Whether aura nodes speed up functional flowers.
+			affect_functional_flowers = true
+			#Whether aura nodes speed up mana spreaders.
+			affect_spreaders = true
+			#Whether aura nodes speed up the Runic Altar.
+			affect_runic_altar = true
+			#Whether aura nodes speed up the mana transfer of Mana Sparks.
+			affect_sparks = true
+			#Whether aura nodes speed up the Botanical Brewery.
+			affect_brewery = true
+			#Whether aura nodes speed up the Alfheim Portal trades.
+			affect_elven_portal = true
+			#Only used when Thaumaturge is installed. An aura node near a generating flower, a functional flower or a mana spreader makes it work faster.
+			enabled = true
+			#Whether aura nodes speed up the Mana Enchanter.
+			affect_mana_enchanter = true
