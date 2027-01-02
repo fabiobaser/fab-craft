@@ -26,7 +26,7 @@ Every machine's screen is laid out the same way:
 - **Middle:** pipes lead from the inputs into a ring and from the ring to the outputs. The ring fills while a recipe
   runs, with the percent and the time left inside. The pipes that the recipe uses are lit. Purple stands for items, cyan
   for fluids, yellow for chemicals and orange for fuel; slots and tanks have a line in the same colour. Click the ring
-  to see the machine's recipes in EMI.
+  to see the machine's recipes in JEI or EMI.
 - **Below:** facts such as [recipes at once](parallel_recipes.md), columns and [overclocking](overclocking.md), only for
   machines that have them. While a recipe runs, a lock button appears on the right: click it and the machine runs only
   this recipe from then on; click it again to unlock. Then comes your inventory.

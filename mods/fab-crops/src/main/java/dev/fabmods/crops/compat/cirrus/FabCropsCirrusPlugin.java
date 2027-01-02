@@ -11,6 +11,7 @@ import dev.vfyjxf.cirrus.api.register.PlanningExtensionRegister;
 import dev.vfyjxf.cirrus.api.register.RecipeSystemRegister;
 import dev.vfyjxf.cirrus.api.register.RecipeSystemTagRegister;
 import dev.vfyjxf.cirrus.integration.common.IntegrationWorldKnowledge;
+import dev.vfyjxf.cirrus.integration.common.JeiCategoryNamespaces;
 import dev.vfyjxf.cloudlib.api.plugin.PluginMarker;
 import dev.vfyjxf.cloudlib.api.util.Namespace;
 import java.util.List;
@@ -47,6 +48,11 @@ public final class FabCropsCirrusPlugin implements CirrusPlugin {
             register.registerSystemTagEntry(RecipeSystemTags.resourceGen, system.systemId());
             register.registerSystemTagEntry(RecipeSystemTags.folder("native", FabCrops.MOD_ID), system.systemId());
         }
+        // Cirrus reads every page of JEI too. These are the same recipes again; a family is none.
+        JeiCategoryNamespaces.markMirrorDuplicate(register, FabCrops.MOD_ID, "crop");
+        JeiCategoryNamespaces.markMirrorDuplicate(register, FabCrops.MOD_ID, "crossbreeding");
+        register.registerSystemTagEntry(
+                RecipeSystemTags.displayOnly, JeiCategoryNamespaces.jeiCategory(FabCrops.MOD_ID, "family"));
     }
 
     /** How long breeding takes depends on luck. */

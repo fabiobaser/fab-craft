@@ -8,7 +8,7 @@ import {bySimplicity, isNatural, isRegularSource} from './preference';
 export interface Group {
   /** The same for all slots with the same choice, see `groupKey` */
   key: string;
-  /** Tag id, if EMI knows the slot as a tag */
+  /** Tag id, if the viewer knows the slot as a tag */
   tag: string | null;
   /** All stacks the slot takes, the item itself included */
   options: readonly Stack[];
@@ -220,9 +220,12 @@ function groupsOf(slots: Iterable<Slot>): Group[] {
   return Array.from(groups.values());
 }
 
+/** Mekanism's class in a dump made with EMI or with JEI */
+export const isChemical = (otherType?: string | null): boolean => /\.Chemical(Emi)?Stack$/.test(otherType ?? '');
+
 /** Fluids and Mekanism chemicals are measured in mB, from 1000 mB in B; everything else in pieces. */
 export function quantity({kind, otherType}: Stack, amount: number, format: (n: number) => string = String): string {
-  if (kind !== 'fluid' && !otherType?.endsWith('.ChemicalEmiStack')) return `${format(amount)}×`;
+  if (kind !== 'fluid' && !isChemical(otherType)) return `${format(amount)}×`;
   return amount >= 1000 ? `${format(amount / 1000)} B` : `${format(amount)} mB`;
 }
 

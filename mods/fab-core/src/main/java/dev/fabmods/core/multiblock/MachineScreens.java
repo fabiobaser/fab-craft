@@ -21,6 +21,7 @@ import com.lowdragmc.mbd2.common.trait.IUIProviderTrait;
 import com.lowdragmc.mbd2.common.trait.RecipeCapabilityTraitDefinition;
 import com.lowdragmc.mbd2.common.trait.item.ItemSlotCapabilityTraitDefinition;
 import dev.fabmods.core.FabCore;
+import dev.fabmods.core.compat.RecipeViewers;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -44,7 +45,7 @@ import net.neoforged.neoforge.common.NeoForge;
  *     <li>resources: fuel (flame with the fuel slot under it), energy, heat and other bars</li>
  *     <li>inputs: item slots, then tanks</li>
  *     <li>progress: a ring with percent and time left, and pipes from the inputs and to the outputs
- *     ({@link MachineProcess}); a click shows the machine's recipes in EMI</li>
+ *     ({@link MachineProcess}); a click shows the machine's recipes in the recipe viewer</li>
  *     <li>outputs, like the inputs</li>
  *     <li>footer: parallel recipes, columns, overclocking (only what the machine has) and the recipe lock</li>
  *     <li>the player's inventory</li>
@@ -286,7 +287,7 @@ public final class MachineScreens {
         return header;
     }
 
-    /** The texts in the ring of {@link MachineProcess}; a click shows the recipes in EMI, also while the machine is idle. */
+    /** The texts in the ring of {@link MachineProcess}; a click shows the recipes in the recipe viewer, also while the machine is idle. */
     private static UIElement progress(MBDMachine machine) {
         UIElement progress = element("fab-progress");
         progress.addClass("fab-ring-text");
@@ -302,9 +303,7 @@ public final class MachineScreens {
         progress.addChildren(percent, time);
         progress.style(s -> s.tooltips(Component.translatable("fabcore.machine.show_recipes")));
         progress.addEventListener(UIEvents.CLICK, e -> {
-            if (ModList.get().isLoaded("emi")) {
-                dev.fabmods.core.compat.emi.RecipeLookup.show(machine.getRecipeType());
-            }
+            RecipeViewers.showRecipes(machine.getRecipeType());
         });
         return progress;
     }

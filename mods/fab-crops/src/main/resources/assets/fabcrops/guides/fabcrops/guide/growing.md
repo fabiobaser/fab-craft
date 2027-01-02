@@ -21,7 +21,7 @@ point of [Yield](genetics.md) above 1 gives 25% more items.
 
 A harvest gives no extra seeds. To get more plants, [breed](breeding.md) them.
 
-If EMI is installed, look up the recipe of a harvest item, such as a potato. It shows the seed, its soil, what one
+If JEI or EMI is installed, look up the recipe of a harvest item, such as a potato. It shows the seed, its soil, what one
 harvest gives, the nutrient demand and how long a new seed takes to ripen.
 
 Use a <ItemLink id="spade" /> to take a plant out, or break the sticks. You always get its seed back, and the harvest too if it is ripe. You cannot lose a

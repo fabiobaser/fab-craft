@@ -18,7 +18,7 @@ config="${mod_id}.corequests.mixins.json"
 [[mixins]]
 config="${mod_id}.ultimineaddition.mixins.json"
 
-# The size of the machine recipes in EMI; does nothing without EMI.
+# The size of the machine recipes in EMI and JEI; does nothing without them.
 [[mixins]]
 config="${mod_id}.mbd2.mixins.json"
 
@@ -92,6 +92,13 @@ config="${mod_id}.minecraft.mixins.json"
     versionRange="[21.1,)"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="jei"
+    type="optional"
+    versionRange="[19,)"
+    ordering="NONE"
+    side="CLIENT"
 
 [[dependencies.${mod_id}]]
     modId="emi"

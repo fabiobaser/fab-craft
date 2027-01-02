@@ -110,7 +110,7 @@ The recipes come from:
 | `data/<namespace>/fabcrops/crop/*.json` | Harvest of a crop: seed → harvest items |
 | `data/<namespace>/fabcrops/crossbreeding/*.json` | Crossbreeding: parent seeds → new seed |
 | The `## Recipes` section of a page with `items` | Machine recipes, one per table row; the machine is the first entry of `items` |
-| The imported recipe dump, if there is one | Every other recipe EMI knows that makes or uses an item of the mods, also of other mods. Data pack recipes it has replace the wiki's own copy; its categories of the mods themselves and of Multiblocked2 are left out, since the rows above say more |
+| The imported recipe dump, if there is one | Every other recipe JEI or EMI knows that makes or uses an item of the mods, also of other mods. Data pack recipes it has replace the wiki's own copy; its categories of the mods themselves and of Multiblocked2 are left out, since the rows above say more |
 
 With a dump, an item that a recipe makes also gets a link to its plan in the Recipe Viewer, and items of other mods get
 their names and icons from it.
@@ -127,9 +127,9 @@ raw materials, with amounts, machines and excess. Click a node to choose another
 mark an item as input, or to set the amount. When the wiki has a page about the item (or, for a recipe, about its machine), **Show in Guide** opens it. **Calculation** lists machines, tools and raw materials. **Defaults** keeps
 preferred recipes, group items and inputs for all plans in the browser (localStorage).
 
-The recipes come from Fab Core's client command `/recipedump` (needs EMI):
+The recipes come from Fab Core's client command `/recipedump` (needs JEI or EMI):
 
-1. In the playground instance, join a world, wait until EMI has loaded, and run `/recipedump static` (or `animated` for
+1. In the playground instance, join a world, wait until the recipe viewer has loaded, and run `/recipedump static` (or `animated` for
    moving icons, which takes longer). It writes `<instance>/recipe-dumps/latest.json` and `icons/`.
 2. Run `npm run import-recipes`. It finds the instance through `playground_mods_dir` in the repository's
    `local.properties`; `-- --dump <file>` takes another dump. It keeps the recipes that make or use an item of the mods,

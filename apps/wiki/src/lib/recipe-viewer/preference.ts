@@ -29,6 +29,8 @@ const CATEGORY_RANK: Record<string, number> = {
   'mekanism:nucleosynthesizing': 8,
 };
 const DEFAULT_RANK = 3;
+/** Other pages of EMI and JEI themselves: anvil, grindstone, fuel … */
+const MAKES_NOTHING = /^(emi:|jei:|minecraft:(anvil|grindstone|brewing|compostable|fuel|tag_recipes\/.*)$)/;
 
 /** Smelting tools and armour is recycling. */
 const GEAR = /_(sword|pickaxe|paxel|axe|shovel|hoe|helmet|chestplate|leggings|boots|horse_armor)$/;
@@ -36,8 +38,7 @@ const LAST_RESORT = 8;
 
 function categoryRank({category, inputs}: Recipe): number {
   if (/smelting|blasting/.test(category) && GEAR.test(inputs[0]?.options[0].id ?? '')) return LAST_RESORT;
-  // Other EMI categories (anvil, grindstone, fuel …) do not really make anything.
-  return CATEGORY_RANK[category] ?? (category.startsWith('emi:') ? 9 : DEFAULT_RANK);
+  return CATEGORY_RANK[category] ?? (MAKES_NOTHING.test(category) ? 9 : DEFAULT_RANK);
 }
 
 /** Whether the recipe counts as a real source of an item, not only as a last resort */

@@ -2,6 +2,7 @@ package dev.fabmods.core.mixin.corequests;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import dev.fabmods.core.compat.RecipeViewers;
 import dev.fabmods.core.compat.corequests.QuestPanelText;
 import dev.nightbeam.corerpg.quests.client.screen.QuestBookScreen;
 import java.util.ArrayList;
@@ -15,7 +16,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.fml.ModList;
 import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -27,7 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * The open quest of Core RPG - Quests Engine: lines of the description may be JSON text components and can be clicked,
- * and the item under the mouse is noted for EMI. The mod has neither. No injection is required, so that another version
+ * and the item under the mouse is noted for the recipe viewer. The mod has neither. No injection is required, so that another version
  * of the mod costs these two and not the start of the game.
  */
 @Pseudo
@@ -60,7 +60,7 @@ abstract class QuestPanelMixin {
     private List<Component> fabcore$noteItem(Minecraft minecraft, ItemStack stack, Operation<List<Component>> original) {
         QuestPanelText.hover(stack);
         List<Component> lines = new ArrayList<>(original.call(minecraft, stack));
-        if (!screen.editing() && ModList.get().isLoaded("emi")) {
+        if (!screen.editing() && RecipeViewers.isLoaded()) {
             lines.add(Component.translatable("fabcore.quest_book.recipes").withStyle(ChatFormatting.DARK_GRAY));
         }
         return lines;

@@ -3,7 +3,7 @@ package dev.fabmods.ores.compat.journeymap;
 import com.mojang.logging.LogUtils;
 import dev.fabmods.ores.FabOres;
 import dev.fabmods.ores.FabOresClient;
-import dev.fabmods.ores.compat.emi.VeinPages;
+import dev.fabmods.ores.compat.RecipeViewers;
 import dev.fabmods.ores.prospecting.ClientVeins;
 import dev.fabmods.ores.prospecting.KnownVeins;
 import dev.fabmods.ores.prospecting.KnownVeins.Known;
@@ -47,7 +47,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.fml.ModList;
 import org.slf4j.Logger;
 
 /**
@@ -115,9 +114,9 @@ public class JourneyMapVeins implements IClientPlugin {
         } else {
             menu.addMenuItem(text("add_waypoint"), pos -> addWaypoint(vein));
         }
-        if (ModList.get().isLoaded("emi")) {
+        if (RecipeViewers.isLoaded()) {
             // Later, because JourneyMap still works with its screen after the click.
-            menu.addMenuItem(text("open_page"), pos -> Minecraft.getInstance().tell(() -> VeinPages.open(vein.place().vein())));
+            menu.addMenuItem(text("open_page"), pos -> Minecraft.getInstance().tell(() -> RecipeViewers.open(vein.place().vein())));
         }
         menu.addMenuItem(text(vein.mined() ? "not_mined" : "mined"), pos -> KnownVeins.requestMark(vein.place(), !vein.mined()));
     }

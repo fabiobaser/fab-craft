@@ -16,11 +16,14 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const FORMAT_VERSION = 3;
-/** Categories that do not make an ingredient for a plan: EMI's own (world interaction, anvil, grindstone …) and others */
+/** Categories that do not make an ingredient for a plan: those of EMI and JEI (world interaction, anvil, fuel …) and others */
 const NOT_FOR_PLANS =
-  /^(emi:|ali:|justenoughstructures:|emi_ores:|awi:|starcatcher:|twilightforest:uncrafting$|ars_nouveau:(apparatus_enchanting|armor_upgrade)$|forgeweave:tool_repair$|minecraft:(overworld|the_nether|the_end)$)/;
-/** Left out also for the mods' items: Twilight Forest takes every crafting recipe apart again. */
-const LEFT_OUT = new Set(['twilightforest:uncrafting']);
+  /^(emi:|jei:|minecraft:(anvil|grindstone|brewing|compostable|fuel)$|ali:|justenoughstructures:|emi_ores:|awi:|starcatcher:|twilightforest:uncrafting$|ars_nouveau:(apparatus_enchanting|armor_upgrade)$|forgeweave:tool_repair$|minecraft:(overworld|the_nether|the_end)$)/;
+/**
+ * Left out also for the mods' items: Twilight Forest takes every crafting recipe apart again, Create shows in JEI what
+ * its machines can craft, cut and pack too, and JEI has a page for each tag.
+ */
+const LEFT_OUT = /^(twilightforest:uncrafting|create:(automatic_(shaped|shapeless|packing|brewing)|block_cutting)|minecraft:tag_recipes\/.*)$/;
 const MAX_OPTIONS = 24;
 const wikiDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = path.resolve(wikiDir, '../..');
@@ -83,7 +86,7 @@ function selectRecipes(recipes, inNamespace) {
   const kept = new Set(
     recipes.filter(
       (recipe) =>
-        !LEFT_OUT.has(recipe.category) &&
+        !LEFT_OUT.test(recipe.category) &&
         (recipe.outputs.some(inNamespace) || [...recipe.inputs, ...recipe.catalysts].some(uses)),
     ),
   );
@@ -95,7 +98,7 @@ function selectRecipes(recipes, inNamespace) {
       if (seen.has(key)) continue;
       seen.add(key);
       for (const maker of makers.get(key) ?? []) {
-        if (kept.has(maker) || NOT_FOR_PLANS.test(maker.category)) continue;
+        if (kept.has(maker) || NOT_FOR_PLANS.test(maker.category) || LEFT_OUT.test(maker.category)) continue;
         kept.add(maker);
         queue.push(maker);
       }

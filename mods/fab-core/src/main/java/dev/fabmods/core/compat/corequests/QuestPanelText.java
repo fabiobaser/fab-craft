@@ -13,8 +13,8 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * What the open quest of Core RPG - Quests Engine shows, noted anew in every frame by {@code mixin/corequests}: the lines
- * of its description that can be clicked, and the item of the task or reward under the mouse (for EMI's recipe keys,
- * {@code compat/emi/QuestBookEmi}). Client only; needs none of the mod's classes.
+ * of its description that can be clicked, and the item of the task or reward under the mouse (for the recipe keys
+ * of EMI and JEI, {@code QuestBookEmi} and {@code QuestBookJei}). Client only; needs none of the mod's classes.
  */
 public final class QuestPanelText {
     private record Line(FormattedCharSequence text, int x, int y) {

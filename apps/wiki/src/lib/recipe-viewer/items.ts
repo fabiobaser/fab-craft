@@ -71,7 +71,7 @@ export function findByLink(items: readonly Item[], link: ItemLink): Item | undef
 }
 
 /**
- * For Mekanism, EMI lists as catalysts the items the machine gets the needed chemical from (and a chemical tank).
+ * For Mekanism, the viewers list as catalysts the items the machine gets the needed chemical from (and a chemical tank).
  * They are no further ingredient: the chemical is already an input.
  */
 function withoutChemicalSupply(recipe: Recipe): Recipe {

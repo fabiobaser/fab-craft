@@ -33,7 +33,7 @@ advises against finding out by smell which ones.
 | Ammonia | [Haber-Bosch Converter](../machines/haber_bosch_converter.md) | nitrogen + hydrogen |
 | Nitrogen, Oxygen, Argon | [Air Separator](../machines/air_separator.md) | Compressed Air |
 
-The machines without a link are Mekanism's. EMI shows the exact amounts.
+The machines without a link are Mekanism's. JEI or EMI shows the exact amounts.
 
 Mekanism's Electrolytic Separator, Chemical Oxidizer, Chemical Infuser, Chemical Dissolution Chamber and Pressurized
 Reaction Chamber need the parts of stage 7. By then you want them for fissile fuel, not for acids.

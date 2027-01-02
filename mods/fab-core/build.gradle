@@ -37,7 +37,7 @@ dependencies {
     // Optional: Mekanism Diesel Generators, whose exhaust pipes and stacks take the fumes of burning machines
     // (compat/mdg). Only for compiling: at runtime it needs Create, Create Deco and Copycats+.
     compileOnly "curse.maven:mekanism-diesel-generator-1721405:${mdg_curse_file}"
-    // Optional: /recipedump exports every recipe EMI knows for the wiki's Recipe Viewer (compat/emi). The full jar,
+    // Optional: /recipedump exports every recipe EMI or JEI knows for the wiki's Recipe Viewer (compat/recipedump). The full jar,
     // since the export reads EmiReloadManager, which is not in EMI's API package.
     // Also in the game tests, because a server of the modpack has EMI too (see mixin/mbd2/LDLib2Mixin).
     compileOnly "maven.modrinth:emi:${emi_version}"
@@ -61,7 +61,7 @@ dependencies {
     localRuntime "curse.maven:ftb-economy-1860700:${ftbeconomy_curse_file}"
 
     // Optional: Core RPG - Quests Engine, the quest book: coins as a reward, its stages for the Vending Machine, links in
-    // the descriptions and EMI's recipe keys (compat/corequests, mixin/corequests, compat/emi).
+    // the descriptions and the recipe keys of EMI and JEI (compat/corequests, mixin/corequests, compat/emi, compat/jei).
     compileOnly "curse.maven:core-rpg-quests-engine-1585209:${corequests_curse_file}"
     localRuntime "curse.maven:core-rpg-quests-engine-1585209:${corequests_curse_file}"
 
@@ -82,6 +82,6 @@ tasks.named('test', Test).configure {
 publishMods {
     curseforge {
         requires 'multiblocked2', 'ldlib', 'geckolib', 'applied-energistics-2', 'mekanism', 'applied-mekanistics'
-        optional 'create', 'mekanism-diesel-generator', 'ftb-materials', 'ftb-economy', 'core-rpg-quests-engine', 'emi', 'guideme', 'calculatorcirrus'
+        optional 'create', 'mekanism-diesel-generator', 'ftb-materials', 'ftb-economy', 'core-rpg-quests-engine', 'jei', 'emi', 'guideme', 'calculatorcirrus'
     }
 }

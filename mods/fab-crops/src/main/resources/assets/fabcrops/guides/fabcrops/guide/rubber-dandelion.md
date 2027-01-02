@@ -27,5 +27,5 @@ it is ripe, and can be bred and improved.
 The Rubber Dandelion comes only from breeding; there is no other seed for it. It grows on farmland and gives about
 2 Latex per harvest, more with a higher Yield. Breed it further like any other crop.
 
-If EMI is installed, look up the Rubber Dandelion seed there: the Crossbreeding view shows both parents and the genes
+If JEI or EMI is installed, look up the Rubber Dandelion seed there: the Crossbreeding view shows both parents and the genes
 they need.

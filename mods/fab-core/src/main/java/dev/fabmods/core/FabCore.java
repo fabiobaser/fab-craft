@@ -7,7 +7,8 @@ import dev.fabmods.core.command.MachinesCommand;
 import dev.fabmods.core.compat.corequests.QuestBook;
 import dev.fabmods.core.compat.create.KineticColumns;
 import dev.fabmods.core.compat.create.ShaftInputs;
-import dev.fabmods.core.compat.emi.recipedump.RecipeDump;
+import dev.fabmods.core.compat.RecipeViewers;
+import dev.fabmods.core.compat.recipedump.RecipeDump;
 import dev.fabmods.core.compat.ftbeconomy.VendingMachine;
 import dev.fabmods.core.compat.mekanism.ChemicalContents;
 import dev.fabmods.core.compat.mekanism.ChemicalOutputs;
@@ -104,7 +105,7 @@ public class FabCore {
         if (ModList.get().isLoaded(QuestBook.MOD_ID) && ModList.get().isLoaded("ftblibrary")) {
             QuestBook.register();
         }
-        if (FMLEnvironment.dist.isClient() && ModList.get().isLoaded("emi")) {
+        if (FMLEnvironment.dist.isClient() && RecipeViewers.isLoaded()) {
             RecipeDump.register();
         }
         LOGGER.info("Fab Core {} loaded", modContainer.getModInfo().getVersion());

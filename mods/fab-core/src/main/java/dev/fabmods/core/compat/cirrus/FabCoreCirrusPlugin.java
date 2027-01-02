@@ -81,6 +81,7 @@ public final class FabCoreCirrusPlugin implements CirrusPlugin {
                 JeiCategoryNamespaces.markMirrorDuplicate(register, id.getNamespace(), id.getPath());
             }
         });
+        JeiCategoryNamespaces.markMirrorDuplicate(register, FabCore.MOD_ID, "metalworking");
     }
 
     /** For the buttons on JEI's pages. */

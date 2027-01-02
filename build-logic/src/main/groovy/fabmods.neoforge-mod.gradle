@@ -145,7 +145,7 @@ neoForge {
 }
 
 // Optional for players: the planner Calculator Cirrus, which knows a mod's recipes through its compat/cirrus. Only for
-// compiling, because Cirrus needs JEI and does not start together with EMI. Parts of its API are in jars inside the jars.
+// compiling, because Cirrus needs JEI and does not start together with EMI. The JEI here is also what compat/jei uses. Parts of its API are in jars inside the jars.
 configurations {
     cirrus {
         transitive = false

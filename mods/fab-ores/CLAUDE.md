@@ -8,7 +8,7 @@ Large ore veins and prospectors for Minecraft 1.21.1, NeoForge 21.1 and Java 21.
 
 ## Rules
 
-- The mod needs no other mod. EMI, JourneyMap and Calculator Cirrus are optional; use their classes only in `compat/emi`, `compat/journeymap` and `compat/cirrus`.
+- The mod needs no other mod. EMI, JEI, JourneyMap and Calculator Cirrus are optional; use their classes only in `compat/emi`, `compat/jei`, `compat/journeymap` and `compat/cirrus`.
 - The mod has layers but no veins. The veins of the pack are in `modpack/overrides/kubejs/data/fabcraft/fabores/vein` and come from `modpack/ore_veins/generate.py`.
 - A vein must follow from the world seed and the data files alone. Never read or write another chunk while a chunk generates.
 - The guide page is `ore_veins.md` in Fab Core's book, in `modpack/overrides/kubejs/assets/fabcore/guides`, because its tables are the pack's veins. Change it together with what players see.
@@ -49,4 +49,5 @@ All code is in `src/main/java/dev/fabmods/ores`; the Javadoc of each class says 
 | `command` | `/fabores` |
 | `mixin` | switches off Minecraft's own large veins |
 | `compat/<mod>` | classes of optional mods are used only here |
+| `compat/page` | the page of a vein; `compat/emi` and `compat/jei` only draw it (with both mods, only EMI does) |
 | `gametest` | game tests, left out of the released jar |

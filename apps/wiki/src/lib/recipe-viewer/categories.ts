@@ -6,7 +6,7 @@ export type Categories = ReadonlyMap<string, Category>;
 /** The recipe categories of the loaded dump, by id */
 export const CategoriesContext = createContext<Categories>(new Map());
 
-/** The name on EMI's recipe tab, or the id without one */
+/** The name on the recipe tab in the game, or the id without one */
 export function categoryName(categories: Categories, id: string): string {
   return categories.get(id)?.name ?? id;
 }

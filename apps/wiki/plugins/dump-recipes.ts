@@ -1,10 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {isChemical} from '../src/lib/recipe-viewer/recipeGraph';
 import type {Recipe, Stack} from '../src/lib/recipes';
 
 /**
  * Recipes for the item pages from the recipe dump that `npm run import-recipes` puts into static/recipes/: every
- * recipe EMI knows that makes or uses an item of the wiki's mods.
+ * recipe JEI or EMI knows that makes or uses an item of the wiki's mods.
  *
  * Recipe categories of the mods themselves and of Multiblocked2 are left out: the wiki reads those from the mods'
  * data files and the machine pages, which say more (time, power, genes).
@@ -100,7 +101,7 @@ export function readDumpRecipes(staticDir: string, namespaces: string[], baseUrl
 }
 
 function quantity(stack: DumpStack, amount: number): string | undefined {
-  const measured = stack.kind === 'fluid' || stack.otherType?.endsWith('.ChemicalEmiStack');
+  const measured = stack.kind === 'fluid' || isChemical(stack.otherType);
   if (!measured) return undefined;
   return amount >= 1000 ? `${+(amount / 1000).toFixed(3)} B` : `${amount} mB`;
 }

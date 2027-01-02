@@ -28,7 +28,7 @@ Library mod for the other mods in this repository: items, blocks and systems tha
 | `./gradlew :fab-core:runClient` | Start a development client with Fab Core alone |
 | `./gradlew :fab-core:deploy` | Build the mod and replace the old version in the playground instance |
 | `./gradlew :fab-core:test` | Run the unit tests (the recipe dump's writer); `build` runs them too |
-| `/recipedump static` (in game, with EMI) | Export every recipe EMI knows to `<game dir>/recipe-dumps/` for the wiki's Recipe Viewer; see the wiki README |
+| `/recipedump static` (in game, with JEI or EMI) | Export every recipe the viewer knows to `<game dir>/recipe-dumps/` for the wiki's Recipe Viewer; see the wiki README |
 | `/fabcore machines <stage>` (in game, operators) | Build all machines of a stage side by side in front of you; a new machine goes into its block tag `fabcore:machines/stage_<n>` |
 | `./gradlew :fab-core:importMultiblocks` | Copy the finished `fabcore:` recipe types and machines of Multiblocked2 from the playground instance into Fab Core |
 
@@ -48,7 +48,8 @@ All code is in `src/main/java/dev/fabmods/core`; the Javadoc of each class says 
 | `sound` | sound events, machine sounds, ear protection |
 | `compat/<mod>` | classes of optional mods are used only here. MDG is not in the development runs (it needs Create, Create Deco and Copycats+) |
 | `compat/cirrus` | the machines and the Metalworking Bench as recipe systems of the planner Calculator Cirrus (compiled against, not in the development runs); `mixin/cirrus` keeps it from taking machine steps for recycling |
-| `compat/emi/recipedump` | `/recipedump`; its format is also in `apps/wiki/src/lib/recipe-viewer/dump.ts`, change both together |
+| `compat/RecipeViewers`, `compat/emi`, `compat/jei` | the recipe pages and clicks in EMI and JEI. With both, only the code for EMI runs, because EMI shows the pages of JEI too |
+| `compat/recipedump` | `/recipedump`, from EMI or JEI (`RecipeSource`); its format is also in `apps/wiki/src/lib/recipe-viewer/dump.ts`, change both together |
 | `gametest` | game tests, left out of the released jar |
 
 ## Multiblocks

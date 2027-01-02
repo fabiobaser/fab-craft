@@ -18,7 +18,7 @@ export type Recipe = {
   kind: 'shaped' | 'shapeless' | 'smelting' | 'machine' | 'harvest' | 'crossbreeding';
   /** The block that makes it: a machine, a crafting table, a furnace, crop sticks */
   by?: string;
-  /** Icon URL when there is no `by`, such as the icon of an EMI recipe category */
+  /** Icon URL when there is no `by`, such as the icon of a recipe category of the dump */
   byIcon?: string;
   /** What the recipe is, such as "Crafting" or "Blast Furnace" */
   label: string;

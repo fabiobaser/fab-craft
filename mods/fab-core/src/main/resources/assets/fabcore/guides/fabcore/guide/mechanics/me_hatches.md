@@ -49,7 +49,7 @@ is online. When the hatch is broken, also in creative mode, the cell drops with 
 
 The <ItemLink id="fabcore:me_stocking_input_hatch" /> keeps ingredients in stock from the ME network it is connected
 to; it needs a channel. Its top row has 9 slots, each for an item, fluid or chemical and the amount to keep: drag an
-ingredient from EMI onto a slot, or click it with a stack, a bucket or a tank. A new slot keeps 64 items or 1,000 mB. Click a
+ingredient from JEI or EMI onto a slot, or click it with a stack, a bucket or a tank. A new slot keeps 64 items or 1,000 mB. Click a
 set slot with an empty hand to type the amount, or turn the mouse wheel over it (±1, with Shift ±64 or ±1,000 mB),
 up to 4,096 items or 64,000 mB. A right-click clears it. The row below shows what the hatch holds. Every tick it
 fills each slot up to its amount and gives back what is over or no longer set, and the machine takes its inputs from

@@ -1,6 +1,6 @@
 /**
  * The format of a recipe dump (formatVersion 3), as Fab Core's /recipedump writes it
- * (mods/fab-core/src/main/java/dev/fabmods/core/compat/emi/recipedump). The wiki imports a dump with
+ * (mods/fab-core/src/main/java/dev/fabmods/core/compat/recipedump). The wiki imports a dump with
  * `npm run import-recipes` into static/recipes/.
  */
 
@@ -8,7 +8,7 @@ export const FORMAT_VERSION = 3;
 
 export type StackKind = 'item' | 'fluid' | 'other';
 
-/** A concrete stack: an item, a fluid or another EMI stack such as a Mekanism chemical. */
+/** A concrete stack: an item, a fluid or another ingredient such as a Mekanism chemical. */
 export interface Stack {
   readonly kind: StackKind;
   readonly id: string | null;
@@ -16,7 +16,7 @@ export interface Stack {
   readonly amount: number;
   /** 1 = always. Outputs below 1 are chance outputs. */
   readonly chance: number;
-  /** For kind "other": Java class of the EMI stack, such as Mekanism's ChemicalEmiStack. */
+  /** For kind "other": Java class of EMI's stack or JEI's ingredient, such as Mekanism's ChemicalEmiStack or ChemicalStack. */
   readonly otherType: string | null;
   /** Data component patch, only when it differs from the default. */
   readonly components: {readonly [key: string]: unknown} | null;
@@ -33,7 +33,7 @@ export interface Slot {
   readonly amount: number;
   readonly chance: number;
   readonly options: readonly [Stack, ...Stack[]];
-  /** Tag id, when EMI shows the slot as one tag */
+  /** Tag id, when the viewer shows the slot as one tag */
   readonly tag: string | null;
   readonly tagRegistry: string | null;
 }
@@ -52,7 +52,7 @@ export interface Recipe {
   readonly key: string;
   readonly id: string | null;
   readonly category: string;
-  /** true when no data pack recipe is behind it (made by EMI or a plugin) */
+  /** true when no data pack recipe is behind it (made by the viewer or a plugin) */
   readonly synthetic: boolean;
   readonly inputs: readonly Slot[];
   readonly catalysts: readonly Slot[];
@@ -62,7 +62,7 @@ export interface Recipe {
 
 export interface Category {
   readonly id: string;
-  /** English name, as on EMI's recipe tab */
+  /** English name, as on the recipe tab in the game */
   readonly name: string | null;
   readonly icon: string | null;
 }

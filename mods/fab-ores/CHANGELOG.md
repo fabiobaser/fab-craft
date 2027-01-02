@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Mods that draw far land from the seed, such as Voxy SeedGen, no longer add veins of land that does not exist yet to what the prospectors find
+- JEI shows the pages of the veins too, like EMI
 - Calculator Cirrus knows that the ores of the veins are mined
 
 ## 0.4.0 (2026-12-31)

@@ -128,7 +128,7 @@ control panel as its controller: the <ItemLink id="mekanismdieselgenerators:cont
 units, the <ItemLink id="mekanismdieselgenerators:controller_utilities" /> for pumps, the compressor, the flare and the
 air cooler, the <ItemLink id="mekanismdieselgenerators:controller_storage" /> for the storage tank. Units with a moving
 part are turned by a Create shaft on their drive end (the three-phase motors of Mekanism Diesel Generators turn power
-into rotation); the others take energy in a port. EMI shows the recipe of each unit.
+into rotation); the others take energy in a port. JEI or EMI shows the recipe of each unit.
 
 | Unit | In | Out |
 |---|---|---|

@@ -23,7 +23,7 @@ per screen with a README. Read it before you change a screen or design a new one
 - Make every mechanic configurable through JSON from the start. The mod must work well with KubeJS in a modpack.
 - Code, configuration, in-game text and documentation are in English. Use the terms from the design document (Growth, Yield, Allele, ...) in German conversation too.
 - Do not copy code or textures from CropsNH.
-- Fab Core, Multiblocked2 and LDLib2 are required (for the Managed Greenhouse, in `greenhouse`). Jade, EMI, GuideME, Mystical Agriculture and Calculator Cirrus are optional. Use their classes only in `compat/jade`, `compat/cirrus`, `compat/emi`, `compat/guideme` and `compat/mysticalagriculture`.
+- Fab Core, Multiblocked2 and LDLib2 are required (for the Managed Greenhouse, in `greenhouse`). Jade, EMI, JEI, GuideME, Mystical Agriculture and Calculator Cirrus are optional. Use their classes only in `compat/jade`, `compat/cirrus`, `compat/emi`, `compat/jei`, `compat/guideme` and `compat/mysticalagriculture`.
 - When you build or change a mechanic, update the guide book pages in `assets/fabcrops/guides/fabcrops/guide` in the same change. The wiki makes its pages from them (see the root `CLAUDE.md`).
 
 ## Commands
@@ -53,6 +53,7 @@ All code is in `src/main/java/dev/fabmods/crops`; the Javadoc of each class says
 | `analyzer`, `cabinet`, `greenhouse` | Crop Analyzer, Seed Cabinet, Managed Greenhouse (MBD2, `src/main/mbd2/managed_greenhouse`) |
 | `client` | plant models, seed looks, screens |
 | `compat/<mod>` | classes of optional mods are used only here |
+| `compat/page` | the pages of crops, crossbreeding and families; `compat/emi` and `compat/jei` only draw them (with both mods, only EMI does) |
 | `gametest` | game tests, left out of the released jar |
 
 - Data files are in `src/main/resources/data/fabcrops`; crop files for other mods are in the namespace of that mod.

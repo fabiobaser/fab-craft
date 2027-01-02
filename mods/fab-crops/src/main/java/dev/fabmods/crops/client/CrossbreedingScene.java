@@ -8,7 +8,7 @@ import net.minecraft.core.Holder;
 
 /**
  * A 3D picture of the crossbreeding setup: the two parents, ripe, on their soil, with crossed crop sticks between them.
- * An optional mod draws it (LDLib2), so views such as EMI ask {@link #create} and show nothing when it is empty.
+ * An optional mod draws it (LDLib2), so recipe pages ask {@link #create} and show nothing when it is empty.
  */
 public interface CrossbreedingScene {
     /** Draws the scene into the given area of the screen, slowly turning. */

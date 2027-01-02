@@ -14,7 +14,7 @@ since_sections:
 Some crops exist only through breeding. You need the right two parents, and often both parents need certain genes. Then
 each child has a chance to be the new crop.
 
-If EMI is installed, look up a seed there. It shows both parents, the chance, the genes they need, the soil and the
+If JEI or EMI is installed, look up a seed there. It shows both parents, the chance, the genes they need, the soil and the
 genome of a new seed, and what you can breed from it. With LDLib2 installed, it also shows the setup in 3D: both
 parents ripe on their soil, with crossed crop sticks between them.
 
@@ -36,7 +36,7 @@ both parents come first; the family shares the rest.
 - Two parents of the same crop can also give another crop of their family.
 - If the parents share several families, the crops of all of them count, each once.
 
-If EMI is installed, look up a seed there. The Crop Family view lists all crops of a family by tier. The tooltip of each
+If JEI or EMI is installed, look up a seed there. The Crop Family view lists all crops of a family by tier. The tooltip of each
 seed shows its tier and the genes both parents need. The Crop view lists the families of a crop.
 
 With [Mystical Agriculture](mystical-agriculture.md) installed, Fab Crops has families for its crops. Modpacks can add more.
