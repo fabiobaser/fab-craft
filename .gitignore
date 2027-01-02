@@ -49,6 +49,10 @@ __pycache__/
 modpack/overrides/config/**/*.bak
 modpack/overrides/config/mallard_guard/.state.json
 
+### JourneyMap writes its own themes next to ours; the Fab Launcher reads this too ###
+/modpack/overrides/journeymap/icon/theme/*/
+!/modpack/overrides/journeymap/icon/theme/fabrica/
+
 ### Personal settings of the player, not for the modpack (also left out in modpack/build.gradle) ###
 modpack/overrides/config/emisearchplus-history.json
 modpack/overrides/config/iris.properties

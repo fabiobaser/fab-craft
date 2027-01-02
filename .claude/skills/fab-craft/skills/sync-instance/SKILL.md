@@ -5,7 +5,7 @@ description: Bring the changes the user made in the CurseForge instance of the m
 
 # Bring changes of the instance into the repository
 
-The instance's `config`, `defaultconfigs`, `kubejs` and `ldlib2` are copies of `modpack/overrides/`. The Fab Launcher shows what differs in
+The instance's `config`, `defaultconfigs`, `kubejs`, `ldlib2` and `journeymap/icon/theme` are copies of `modpack/overrides/`. The Fab Launcher shows what differs in
 its Workbench, and the user can commit simple changes there with "Save to repo". This skill is for when they want the changes checked and
 sorted: the work is to tell their changes from what the game wrote by itself, and from what the repository is only ahead in.
 The instance is the parent folder of `playground_mods_dir` in `local.properties`. Only read there; never write into it.
@@ -16,7 +16,7 @@ Invoking this skill is the user's go-ahead to commit on `main` and push. Talk to
 
 1. **Compare.** `fab status` lists the differences with the side that changed, and `fab diff <name>` shows the lines (see "`fab`" in `CLAUDE.md`).
    Candidates are under "Not in repo" and "Changed on both sides"; what is under "Missing in instance" stays out.
-   Without `fab`, for each of the four folders `git diff --no-index --stat --ignore-cr-at-eol modpack/overrides/<folder> "<instance>/<folder>"`.
+   Without `fab`, for each of these folders `git diff --no-index --stat --ignore-cr-at-eol modpack/overrides/<folder> "<instance>/<folder>"`.
    A difference has two possible reasons, and they need opposite answers:
    - The user or the game changed it in the instance: a candidate for the repository.
    - The repository changed and the instance was not updated yet: leave it, "Update instance" in the launcher brings it over. Look at

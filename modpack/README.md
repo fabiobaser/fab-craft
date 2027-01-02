@@ -6,14 +6,15 @@ The modpack is a CurseForge profile. Players import a new profile zip for each v
 |---|---|
 | `manifest.json` | Minecraft and NeoForge version and every CurseForge mod (project and file ID); written by `gradlew syncModpack` |
 | `modlist.md` | The same mods with names and links, to read in the Git diff |
-| `overrides/` | `config/`, `defaultconfigs/`, `kubejs/` and `ldlib2/` of the pack |
+| `overrides/` | `config/`, `defaultconfigs/`, `kubejs/`, `ldlib2/` and `journeymap/icon/theme/` of the pack |
+| `journeymap_theme/` | Draws the theme of the map, see [Map](#map) |
 | `gradle.properties` | Name, author and version of the pack |
 | `logo/` | The pack icon `fabrica.jpeg` (2048×2048), made by Fabio. The other files belong to the earlier icon with the grass block: `fabrica-logo.html` draws it (the render command is at the top of the file), `fabrica.bbmodel` is its 3D scene for Blockbench with the plugin Minecraft Title Generator; `fabrica_bbmodel.py` generates it |
 | `curseforge/` | The page of the CurseForge project, which is called "Fabrica: Protocol 4718" because "Fabrica" was taken: `overview.md` is the text for the Description tab, `fabrica-logo.png` the logo. The export also puts it into the zip as the picture of the profile. In the game and in the zip the pack is still "Fabrica" |
 | `build.gradle` | The tasks `syncModpack` and `exportModpack` |
 
 The playground instance is the CurseForge instance that `playground_mods_dir` in `local.properties` points to.
-Its `config`, `defaultconfigs`, `kubejs` and `ldlib2` folders are copies of `overrides/`. The Fab Launcher (Dev Mode, page Workbench) compares
+Its `config`, `defaultconfigs`, `kubejs`, `ldlib2` and `journeymap/icon/theme` folders are copies of `overrides/`. The Fab Launcher (Dev Mode, page Workbench) compares
 them with the last commit and brings changes over, in both directions:
 
 - **Missing in instance:** committed here, but not in the instance yet. "Update instance" writes it there and installs our own mods.
@@ -85,6 +86,20 @@ Mojang's feedback and bug report buttons. FancyMenu knows some buttons only by n
 If a mod update moves one, or `ButtonRow` or `ButtonOffsetX` in `create-client.toml` changes, the button leaves the column: look up its
 new number in the editor. A screen only uses its layout if its
 class is listed in `overrides/config/fancymenu/customizablemenus.txt`.
+
+## Map
+
+JourneyMap has the theme "Fabrica" in the look of our machine screens: `overrides/journeymap/icon/theme/fabrica/`. It covers the minimap
+and the buttons of the big map, also those of JourneyMap Integration for claims; JourneyMap's options and waypoint screens cannot have
+a theme. `journeymap_theme/make_theme.py` draws all pictures and writes the JSON, with the icons from `icons.txt`. Change these two and run
+
+```powershell
+python modpack/journeymap_theme/make_theme.py modpack/overrides/journeymap/icon/theme
+```
+
+`default.theme.config` next to it makes it the theme of new players. Whoever has played before keeps the theme in their
+`journeymap/config`, and changes it with "UI Theme" at the bottom left of the big map. The rest of the folder `journeymap` are
+the maps and settings of the player: never add it to `overrides/`. JourneyMap writes its own themes next to ours; `.gitignore` leaves them out.
 
 ## Duplicate materials
 
