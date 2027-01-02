@@ -100,7 +100,7 @@ lead, uranium, fluorite; Create: zinc, brass and sheets; AE2: silicon). FTB Mate
   ```
   /ftbmaterials dev build-unifier-db
   ```
-- **Hiding the duplicates:** `kubejs/client_scripts/unification.js` hides every item of the DB from EMI, and
+- **Hiding the duplicates:** `kubejs/client_scripts/unification.js` hides every item of the DB from JEI, and
   `kubejs/startup_scripts/unification.js` removes them from the creative tabs listed in `UNIFIED_TABS`. Restart the
   game after rebuilding the DB.
 - **No shortcuts:** metals and ores are processed in machines. `kubejs/server_scripts/unification.js` removes every
@@ -174,7 +174,7 @@ materials, the FTB Materials metals (through their `c:` tags) and its own metals
 - **No ore doubling:** `oreToIngotRatio = 1.0` in `config/forgeweave/general-server.toml`.
 - **Gear only from Forgeweave.** Tools, weapons and armor of vanilla, AE2, Create (cardboard armor), Mystical
   Agriculture (all gear, soulium daggers) and Mekanism (Atomic Disassembler, Meka-Tool, Electric Bow) cannot be
-  crafted and are hidden in EMI. The list is `kubejs/startup_scripts/forgeweave_gear.js`, which also names what stays
+  crafted and are hidden in JEI. The list is `kubejs/startup_scripts/forgeweave_gear.js`, which also names what stays
   on purpose (Farmer's Delight knives, diving gear, MekaSuit, shears, ...). `kubejs/server_scripts/forgeweave.js`
   removes the recipes, plus Mystical Agriculture's augments and souls. Recipes that use removed vanilla gear as an
   ingredient (dispenser, cooking pot, Mekanism modules, MekaSuit, ...) get one item of its material instead.
@@ -211,7 +211,7 @@ the addons). Change them together.
 ## Disabled items
 
 Items of the AE2 addons (Advanced AE, AE2 Lightning Tech, ExtendedAE) that are too strong cannot be made and are hidden
-in EMI: Quantum Armor, Celestweave armor, the Electromagnetic Railgun, the infinite cells and the Overloaded
+in JEI: Quantum Armor, Celestweave armor, the Electromagnetic Railgun, the infinite cells and the Overloaded
 Controllers, with the parts that serve only them. The same goes for all generators (Furnator, Magmator, Thermo
 Generator, Solar Panel, Reactor) and energy storage (Energy Cell, Ender Cell, Battery) of Powah, which would skip the
 pack's three power stages. For the same reason the Generator and Reactor of Draconic Evolution and the Honey Generator of

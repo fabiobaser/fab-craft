@@ -2,7 +2,7 @@
 // Steam Cracker; mods/fab-core/docs/decisions/chemistry.md).
 // - The five machines need parts of stage 7. They are still needed then: for fissile and fusion fuel, for heavy water, and
 //   for the pellets.
-// - Their recipes that the multiblocks took over are gone, so EMI shows one way to each gas.
+// - Their recipes that the multiblocks took over are gone, so JEI shows one way to each gas.
 
 const REPLACED_RECIPES = [
   'mekanism:separator/water',

@@ -1,5 +1,5 @@
 // Hides the items that FTB Materials replaces with its own (ingots, ores, dusts, ... of Mekanism, Mekanism Diesel
-// Generators and other mods) from EMI. The list comes from the unifier DB of FTB Materials, so nothing here needs
+// Generators and other mods) from JEI. The list comes from the unifier DB of FTB Materials, so nothing here needs
 // changing when mods are added: rebuild the DB with '/ftbmaterials dev build-unifier-db' (see modpack/README.md).
 // The same list is removed from the creative tabs in startup_scripts/unification.js.
 

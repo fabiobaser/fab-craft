@@ -1,4 +1,4 @@
-// Written by modpack/loot_bags/generate.py: the themed loot bags in the creative tab of Mob Lootbags, where EMI finds them.
+// Written by modpack/loot_bags/generate.py: the themed loot bags in the creative tab of Mob Lootbags, where JEI finds them.
 
 const LOOT_BAGS = [
   {"id": "mob_loot_bags:uncommonlootbag", "count": 1, "components": {"minecraft:custom_data": {"mob_loot_bags": {"theme": "magic"}}, "minecraft:custom_model_data": 1, "minecraft:item_name": {"color": "#55c04a", "translate": "item.fabcraft.loot_bag.magic_novice"}}},

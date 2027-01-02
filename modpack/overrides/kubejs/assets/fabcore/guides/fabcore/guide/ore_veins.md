@@ -87,7 +87,7 @@ The colored area is the vein from above, and the icon shows its main ore. Hold t
 height and ores. **Right-click** it for a menu:
 
 - **Add waypoint to the vein** puts one in its middle, at the right height.
-- **Show the vein in EMI** opens its page, with the share of each ore, a cut through the vein and its heights.
+- **Show the page of the vein** opens it in JEI, with the share of each ore, a cut through the vein and its heights.
 - **Mark the vein as mined out** makes it gray and takes it off the minimap. The same menu brings it back.
 
 The button with the hammer at the right edge of the large map hides all veins. The settings of the mod Fab Ores change the

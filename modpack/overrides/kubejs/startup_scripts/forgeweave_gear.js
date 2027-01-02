@@ -1,5 +1,5 @@
 // Tools, weapons and armor are made with Forgeweave. The gear of other mods that does the same job is switched off:
-// server_scripts/forgeweave.js removes every recipe that makes it, client_scripts/forgeweave_gear.js hides it in EMI.
+// server_scripts/forgeweave.js removes every recipe that makes it, client_scripts/forgeweave_gear.js hides it in JEI.
 // The list is a global so that both scripts read the same one. IDs of items that do not exist are skipped there.
 //
 // Kept on purpose: Farmer's Delight knives (the cutting board needs c:tools/knife, which no Forgeweave tool has),

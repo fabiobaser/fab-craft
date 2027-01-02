@@ -178,7 +178,7 @@ pays a reward, and the end of the gate pays the most. They also have a branch in
 | Apothic Pinnacle | 4 | Craig | mythic gear, perfect gems, the pearl of the endless gate |
 
 The last four belong to the World Tiers of Apotheosis. Each opens only while its own tier is active, which you choose with
-Ctrl+T, and gives you three lives. EMI shows how to make each pearl.
+Ctrl+T, and gives you three lives. JEI shows how to make each pearl.
 
 ## What to wear
 

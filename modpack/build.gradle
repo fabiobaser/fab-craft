@@ -122,7 +122,7 @@ tasks.register('exportModpack', Zip) {
     from(profileImageFile) { into 'profileImage' }
     from('overrides') {
         into 'overrides'
-        // the EMI search history, and which shader is on: personal, and also in .gitignore
+        // the search history of EMI and JEI, and which shader is on: personal, and also in .gitignore
         exclude 'config/emisearchplus-history.json', 'config/iris.properties'
         // written by the game, also in .gitignore
         exclude 'config/**/*.bak', 'config/mallard_guard/.state.json'

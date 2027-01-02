@@ -1,7 +1,7 @@
 // Items of the AE2 addons that are too strong for this modpack, the generators of Powah, Draconic Evolution and Productive
 // Bees and Powah's energy storage, which would skip the pack's own way to power, and the quarry cards of RFTools Builder
 // and Mekanism's Digital Miner, which would mine whole areas alone, and the Talisman Pedestal. server_scripts/disabled_items.js removes every recipe
-// that makes them, client_scripts/disabled_items.js hides them in EMI. The list is a global so that both scripts read
+// that makes them, client_scripts/disabled_items.js hides them in JEI. The list is a global so that both scripts read
 // the same one. IDs of items that do not exist are skipped there.
 //
 // The guide page (kubejs/assets/fabcore/guides/fabcore/guide/disabled_items.md) lists every disabled item: change it

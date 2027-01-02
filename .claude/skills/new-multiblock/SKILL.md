@@ -68,7 +68,7 @@ Models and textures must be real resources; MBD2 does not find them in `<instanc
 | `<name>_<effect>.fx` (Photon effect) | `<instance>/kubejs/assets/fabcore/fx/<name>_<effect>.fx` |
 | translations | `<instance>/kubejs/assets/fabcore/lang/en_us.json` |
 
-Names shown in Jade, tooltips and EMI come from translation keys: the machine block and its item use `block.fabcore.<name>`. Minecraft merges the language files of all packs, so the instance file only adds keys. When a raw key shows up somewhere else (recipe type, trait), add exactly that key. They move into Fab Core's `lang/en_us.json` in step 6.
+Names shown in Jade, tooltips and JEI come from translation keys: the machine block and its item use `block.fabcore.<name>`. Minecraft merges the language files of all packs, so the instance file only adds keys. When a raw key shows up somewhere else (recipe type, trait), add exactly that key. They move into Fab Core's `lang/en_us.json` in step 6.
 
 Create the folders and copy the files there when the user exports (or tell the user to export straight into them). Changes show after **F3+T** in game, no rebuild. If the model shows as the missing-model cube, check the log (`<instance>/logs/latest.log`) for the model location first.
 

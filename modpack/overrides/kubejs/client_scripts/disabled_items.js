@@ -1,4 +1,4 @@
-// Hides the disabled items (AE2 addons, Powah, Draconic Evolution, ...) from EMI. The list is in startup_scripts/disabled_items.js.
+// Hides the disabled items (AE2 addons, Powah, Draconic Evolution, ...) from JEI. The list is in startup_scripts/disabled_items.js.
 
 RecipeViewerEvents.removeEntries('item', event => {
   const ids = global.DISABLED_ADDON_ITEMS.filter(id => Item.exists(id))

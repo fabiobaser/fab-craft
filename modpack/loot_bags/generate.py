@@ -386,7 +386,7 @@ def main():
         return json.dumps(item)
 
     lines = ',\n  '.join(script_item(name) for name in THEMED)
-    SCRIPT.write_bytes(f'''// Written by modpack/loot_bags/generate.py: the themed loot bags in the creative tab of Mob Lootbags, where EMI finds them.
+    SCRIPT.write_bytes(f'''// Written by modpack/loot_bags/generate.py: the themed loot bags in the creative tab of Mob Lootbags, where JEI finds them.
 
 const LOOT_BAGS = [
   {lines}

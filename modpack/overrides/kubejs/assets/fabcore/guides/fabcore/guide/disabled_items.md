@@ -7,7 +7,7 @@ navigation:
 
 # Disabled Items
 
-This modpack switches some items off: nothing makes them any more, and EMI does not show them. This page lists all of
+This modpack switches some items off: nothing makes them any more, and JEI does not show them. This page lists all of
 them. An item you already have keeps working.
 
 ## Too strong
@@ -429,7 +429,7 @@ Tools, weapons and armor come from Forgeweave. The gear of the other mods that d
 ## Augments and souls
 
 The augments of Mystical Agriculture only fit its own gear, and the mob drops its souls would give come from Fab Crops.
-EMI still shows these items, but nothing makes them.
+JEI still shows these items, but nothing makes them.
 
 - <ItemLink id="mysticalagriculture:soul_extractor" />
 - <ItemLink id="mysticalagriculture:soul_jar" />
@@ -492,5 +492,5 @@ EMI still shows these items, but nothing makes them.
 ## Not switched off: replaced materials
 
 Several mods bring the same metals, ores and dusts. The pack keeps one of each, from FTB Materials, and hides the
-duplicates in EMI, such as the tin ingot of Mekanism or the silicon of Applied Energistics 2. Recipes give and take the
+duplicates in JEI, such as the tin ingot of Mekanism or the silicon of Applied Energistics 2. Recipes give and take the
 item of FTB Materials instead, so nothing is missing.

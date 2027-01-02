@@ -1,5 +1,5 @@
 // Removes the items that FTB Materials replaces with its own from the creative tabs of the mods that add them.
-// The list comes from the unifier DB of FTB Materials (see client_scripts/unification.js, which hides them in EMI).
+// The list comes from the unifier DB of FTB Materials (see client_scripts/unification.js, which hides them in JEI).
 // A mod that adds more duplicates needs its creative tab ID in UNIFIED_TABS.
 
 const FTBM_UNIFIER_DB = 'config/ftbmaterials/unifier-db.json'
