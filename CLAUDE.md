@@ -27,7 +27,7 @@ The modpack is in [modpack](modpack): a CurseForge profile. `manifest.json` list
 
 ### `fab`: the launcher for agents
 
-`fab.exe` is the Workbench without a window. It is `publish/fab.exe` in the checkout of `fab-launcher` next to this one (`../fab-launcher/publish/fab.exe`); it knows the instance and the repository from the launcher. If it is missing, the user has no launcher checkout on this computer: go on without it.
+`fab.exe` is the Workbench without a window. It comes with the installed launcher: `%LOCALAPPDATA%\FabLauncher\current\fab.exe`. If that is missing, take `../fab-launcher/publish/fab.exe`, an own build in the checkout of `fab-launcher` next to this one. It knows the instance and the repository from the launcher. If both are missing, the user has no launcher on this computer: go on without it.
 
 | Command | Purpose |
 |---|---|
