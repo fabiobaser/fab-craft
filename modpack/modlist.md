@@ -105,6 +105,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Fragmentum 🧩 NeoForge](https://www.curseforge.com/minecraft/mc-mods/fragmentum-neoforge) | fragmentum-5.6.0-1.21.1-neoforge.jar |
 | [FramedBlocks](https://www.curseforge.com/minecraft/mc-mods/framedblocks) | FramedBlocks-10.6.3.jar |
 | [FTB Backups 3](https://www.curseforge.com/minecraft/mc-mods/ftb-backups-3) | ftb-backups-3-21.1.6.jar |
+| [FTB Chunks (NeoForge)](https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge) | ftb-chunks-neoforge-2101.1.25.jar |
 | [FTB Economy](https://www.curseforge.com/minecraft/mc-mods/ftb-economy) | ftb-economy-21.1.1.jar |
 | [FTB Essentials (Forge & Fabric)](https://www.curseforge.com/minecraft/mc-mods/ftb-essentials) | ftb-essentials-neoforge-2101.1.10.jar |
 | [FTB Filter System](https://www.curseforge.com/minecraft/mc-mods/ftb-filter-system) | ftb-filter-system-neoforge-21.1.5.jar |
@@ -130,6 +131,7 @@ Written by `gradlew syncModpack`. Our own mods are not listed; the export adds t
 | [Jade 🔍](https://www.curseforge.com/minecraft/mc-mods/jade) | Jade-1.21.1-NeoForge-15.11.0.jar |
 | [Jauml](https://www.curseforge.com/minecraft/mc-mods/jauml) | jauml-neoforge-1.21.1-3.0.0.jar |
 | [JourneyMap](https://www.curseforge.com/minecraft/mc-mods/journeymap) | journeymap-neoforge-1.21.1-6.0.12.jar |
+| [JourneyMap Integration](https://www.curseforge.com/minecraft/mc-mods/journeymap-integration) | jmi-neoforge-1.21.1-1.9.1.jar |
 | [Just Enough Items (JEI)](https://www.curseforge.com/minecraft/mc-mods/jei) | jei-1.21.1-neoforge-19.76.1.484.jar |
 | [Just Enough Structures - JES](https://www.curseforge.com/minecraft/mc-mods/just-enough-structures) | JustEnoughStructures-neoforge-1.21.1-1.4.2.jar |
 | [Keymap [Maintained]](https://www.curseforge.com/minecraft/mc-mods/keymap-maintained) | keymap-1.21.1-NeoForge-0.11.3.jar |
