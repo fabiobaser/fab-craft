@@ -48,9 +48,15 @@ there, no unofficial port. The link is in the credits of `curseforge/overview.md
 ## Loaded chunks
 
 FTB Chunks lets players claim chunks and keep them loaded. `overrides/config/ftbchunks-world.snbt` differs from the defaults of the
-mod in two values: `force_load_mode: "always"`, because by default the chunks unload when nobody of the team is online, and
-`max_force_loaded_chunks: 100` for each player (default 25). A changed limit reaches a player at the next login. A party gets the
-highest limit of one member, not the sum. `ftbchunks-client.snbt` switches off the death waypoints, because JourneyMap sets its own.
+mod in three values: `force_load_mode: "always"`, because by default the chunks unload when nobody of the team is online,
+`max_force_loaded_chunks: 100` for each player (default 25), and `require_game_stage: true`. Nobody gets that stage, so the map and the
+minimap of FTB Chunks stay off and M opens JourneyMap; the claim window still works. A changed limit reaches a player at the next
+login. A party gets the highest limit of one member, not the sum. `ftbchunks-client.snbt` switches off the death waypoints, because
+JourneyMap sets its own.
+
+JourneyMap Integration draws the claims on the fullscreen map of JourneyMap. Its claiming mode (the grid button on the right) hatches
+the loaded chunks up to 7 chunks around the player: left click claims, right click unclaims, with Shift they load and unload. The mod
+is only for the client, so it is in `server/client-only.txt`.
 
 ## Machines
 
