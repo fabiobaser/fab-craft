@@ -40,6 +40,7 @@ import dev.fabmods.core.multiblock.RepeatedColumns;
 import dev.fabmods.core.projector.MachineBuilder;
 import dev.fabmods.core.sound.EarProtection;
 import dev.fabmods.core.sound.ModSounds;
+import dev.fabmods.core.worldinfo.WorldInfo;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -61,6 +62,7 @@ public class FabCore {
         FluidContentPredicate.register(modEventBus);
         ModSounds.register(modEventBus, modContainer);
         EarProtection.register(modEventBus);
+        WorldInfo.register(modEventBus);
         HiddenItems.register(modEventBus);
         Mbd2Definitions.register(modEventBus, modContainer);
         MachineNamespaces.register(modEventBus);

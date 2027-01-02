@@ -65,6 +65,12 @@ dependencies {
     compileOnly "curse.maven:core-rpg-quests-engine-1585209:${corequests_curse_file}"
     localRuntime "curse.maven:core-rpg-quests-engine-1585209:${corequests_curse_file}"
 
+    // Optional: FTB Chunks with FTB Teams, whose claims the world info overlay shows (compat/ftbchunks).
+    compileOnly "curse.maven:ftb-chunks-forge-314906:${ftbchunks_curse_file}"
+    localRuntime "curse.maven:ftb-chunks-forge-314906:${ftbchunks_curse_file}"
+    compileOnly "curse.maven:ftb-teams-forge-404468:${ftbteams_curse_file}"
+    localRuntime "curse.maven:ftb-teams-forge-404468:${ftbteams_curse_file}"
+
     // Unit tests of the recipe dump's writer (plain JUnit, no game)
     testImplementation 'com.google.code.gson:gson:2.10.1'
     testImplementation platform('org.junit:junit-bom:5.11.4')
@@ -82,6 +88,6 @@ tasks.named('test', Test).configure {
 publishMods {
     curseforge {
         requires 'multiblocked2', 'ldlib', 'geckolib', 'applied-energistics-2', 'mekanism', 'applied-mekanistics'
-        optional 'create', 'mekanism-diesel-generator', 'ftb-materials', 'ftb-economy', 'core-rpg-quests-engine', 'jei', 'emi', 'guideme', 'calculatorcirrus'
+        optional 'create', 'mekanism-diesel-generator', 'ftb-materials', 'ftb-economy', 'ftb-chunks-forge', 'core-rpg-quests-engine', 'jei', 'emi', 'guideme', 'calculatorcirrus'
     }
 }

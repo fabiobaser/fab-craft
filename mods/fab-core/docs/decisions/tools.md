@@ -32,6 +32,12 @@ Mockup: [design/machine-projector](../design/machine-projector/README.md).
 - `/fabcore machines <stage>` builds all machines of a stage side by side on one level (Fabio, 2026-12-31), to test them in the game.
 - Claude's choice, **Open**: it builds nothing if a block is in the way, so that a typing error destroys no base; the Orbital Anchor stands only in its first phase, in stage 4.
 
+## World info overlay
+
+- Our own overlay after the one of GregTech: New Horizons, instead of a mod (Fabio, 2027-01-02): Simple Text Overlay has six fixed rows and no chunk, so rows of our own would need code anyway. It is at the bottom right by default (Fabio).
+- **Open:** which rows there are and which are on from the start is Claude's proposal. So is that the stages 1 to 3 count from the opening quest of their chapter, because only the stages 4 to 7 are stages of the quest book.
+- The client settings are a `.toml` like those of Fab Ores, so that players can change them in the game; what the server tells and the list of stages are JSON.
+
 ## Guide book
 
 - The guide answers "How does X work? How do I make Y?", the quest book "What do I have to do next?". So the guide explains mechanics and production lines and has no pages per stage; a stage is only named as a fact about a machine. Quests link to the page that explains their subject.

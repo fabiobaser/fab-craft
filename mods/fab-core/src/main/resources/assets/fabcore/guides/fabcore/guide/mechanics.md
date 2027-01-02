@@ -23,3 +23,4 @@ crew would know this. The archive assumes nothing.
 | [Exhaust](mechanics/exhaust.md) | fumes and how to lead them away |
 | [Fluid Ladle](mechanics/fluid_ladle.md) | carrying liquids by hand |
 | [Water](mechanics/water.md) | pumps, and how much water machines need |
+| [World Info Overlay](mechanics/world_info.md) | the lines in the corner of the screen: position, chunk, light and more |

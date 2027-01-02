@@ -45,6 +45,7 @@ All code is in `src/main/java/dev/fabmods/core`; the Javadoc of each class says 
 | `gui` | the look of the machine screens for screens without LDLib2: frame, slots, buttons, tabs; Fab Crops uses it too |
 | `projector` | the Machine Projector and its hologram, building whole machines |
 | `command` | the command `/fabcore` |
+| `worldinfo` | the world info overlay: its rows (`InfoRow`), what the server tells it, and the drawing and client settings (`client`) |
 | `sound` | sound events, machine sounds, ear protection |
 | `compat/<mod>` | classes of optional mods are used only here. MDG is not in the development runs (it needs Create, Create Deco and Copycats+) |
 | `compat/cirrus` | the machines and the Metalworking Bench as recipe systems of the planner Calculator Cirrus (compiled against, not in the development runs); `mixin/cirrus` keeps it from taking machine steps for recycling; the item tag `fabcore:cirrus/not_made_with/<mod id>` keeps it from making items with the recipes of that mod |
